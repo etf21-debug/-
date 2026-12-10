@@ -285,16 +285,26 @@
   .dock .d-book{background:linear-gradient(145deg,#f2dcae,var(--gold) 60%,var(--gold-deep));color:#2a1e05}
   .dock .d-book span{font-size:11px;font-weight:700;opacity:.78}
   @media(min-width:820px){
-    .dock{left:auto;right:22px;bottom:22px;padding:9px;border:1px solid var(--line);border-radius:16px;max-width:420px}
+    .dock{left:auto;right:22px;bottom:22px;padding:9px;border:1px solid var(--line);border-radius:16px;max-width:420px;box-shadow:0 16px 34px -20px rgba(9,25,52,.55)}
+    .dock a{flex:0 0 auto;flex-direction:row;gap:8px;padding:11px 18px;white-space:nowrap;font-size:14px}
+    .dock .d-call span,.dock .d-book span{display:none}
     body{padding-bottom:24px}
   }
 
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
   .reveal.in{opacity:1;transform:none}
+  [id]{scroll-margin-top:76px}
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none;transition:none}
     .story:hover,.btn:hover{transform:none}
+  }
+  @media print{
+    .topbar,.dock{display:none !important}
+    body{background:#fff;padding-bottom:0}
+    .reveal{opacity:1 !important;transform:none !important}
+    .card,.story,.step{box-shadow:none}
+    section{break-inside:avoid}
   }
 </style>
 </head>
