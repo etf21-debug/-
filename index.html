@@ -172,7 +172,14 @@
 
   /* ── 이벤트 / 혜택 ── */
   .promo-grid{display:grid;grid-template-columns:1fr;gap:18px}
-  @media(min-width:820px){.promo-grid{grid-template-columns:1fr 1fr;align-items:start}}
+  .promo-split{display:grid;grid-template-columns:1fr;gap:0}
+  @media(min-width:820px){
+    .promo-split{grid-template-columns:1fr 380px;align-items:center}
+    .promo-split .promo-head{padding:26px 24px 26px 30px;border-bottom:0}
+    .promo-split .promo-body{padding:18px 20px 18px 0}
+    .promo-split .promo-foot{grid-column:1;padding:0 30px 26px}
+  }
+  .promo-wide{margin-top:18px}
   .promo{padding:0;overflow:hidden;display:flex;flex-direction:column}
   .promo-head{padding:18px 20px 14px;border-bottom:1px solid var(--line)}
   .promo-head .tag{
@@ -403,7 +410,7 @@
   <section style="padding-top:0">
     <div class="wrap">
       <div class="promo-grid">
-        <article class="card promo reveal">
+        <article class="card promo promo-split reveal">
           <div class="promo-head">
             <span class="tag gold">12월 주말 EVENT</span>
             <h3>주말 경품 EVENT</h3>
@@ -415,10 +422,10 @@
           <div class="promo-foot">참여대상 : 견본주택 상담 고객 · 당일 추첨 시간 전까지 응모함 투척</div>
         </article>
 
-        <article class="card promo reveal">
+        <article class="card promo promo-wide reveal">
           <div class="promo-head">
             <span class="tag">VISIT BENEFITS</span>
-            <h3>방문예약 고객 통큰 혜택</h3>
+            <h3>방문예약 고객 통큰 혜택 5종</h3>
             <p>방문예약 후 상담 시 다이소 상품권 1만 원 + 특별 혜택 5종</p>
           </div>
           <div class="promo-body">
