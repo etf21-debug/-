@@ -13,9 +13,23 @@
 </head>
 <body>
   <div class="row">
-    <div class="col"><div class="cap">360</div><iframe src="index.html#event" width="360" height="1200" title="360px 미리보기"></iframe></div>
-    <div class="col"><div class="cap">390</div><iframe src="index.html#event" width="390" height="1200" title="390px 미리보기"></iframe></div>
-    <div class="col"><div class="cap">414</div><iframe src="index.html#event" width="414" height="1200" title="414px 미리보기"></iframe></div>
+    <div class="col"><div class="cap">360</div><iframe src="index.html" width="360" height="900" title="360px 미리보기"></iframe></div>
+    <div class="col"><div class="cap">390</div><iframe src="index.html" width="390" height="900" title="390px 미리보기"></iframe></div>
+    <div class="col"><div class="cap">414</div><iframe src="index.html" width="414" height="900" title="414px 미리보기"></iframe></div>
   </div>
+  <script>
+    document.querySelectorAll('iframe').forEach(function (f) {
+      f.addEventListener('load', function () {
+        try {
+          var d = f.contentDocument;
+          var el = d.querySelector('.giftcard-feature');
+          if (el) {
+            var y = el.getBoundingClientRect().top + d.documentElement.scrollTop - 70;
+            f.contentWindow.scrollTo(0, y);
+          }
+        } catch (e) {}
+      });
+    });
+  </script>
 </body>
 </html>
