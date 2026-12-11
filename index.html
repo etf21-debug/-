@@ -472,6 +472,69 @@
     </div>
   </section>
 
+  <!-- 단지 스펙 · 평형별 맞춤 예약 -->
+  <section id="specs" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">MASTER PLAN &amp; UNIT TYPE</span>
+        <h2>총 1,679세대 · 내게 맞는 평형 고르기</h2>
+        <p>A3블록 1,095세대 + A4블록 584세대. 관심 평형을 누르면 바로 방문예약에 입력됩니다.</p>
+      </div>
+      <div class="card reveal" style="padding:20px 18px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px;">
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;text-align:center;">
+            <div style="font-size:11.5px;font-weight:700;color:#64748b;">A3 BLOCK</div>
+            <div style="font-size:18px;font-weight:900;color:#12233f;margin-top:2px;">1,095세대</div>
+            <div style="font-size:12px;color:#475569;">84 · 109 · 135㎡</div>
+          </div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;text-align:center;">
+            <div style="font-size:11.5px;font-weight:700;color:#64748b;">A4 BLOCK</div>
+            <div style="font-size:18px;font-weight:900;color:#12233f;margin-top:2px;">584세대</div>
+            <div style="font-size:12px;color:#475569;">전 세대 84㎡</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" id="unitTabs">
+          <button type="button" class="btn btn-navy" data-unit="84" onclick="selectUnit('84')" style="flex:1;min-width:95px;padding:10px 12px;font-size:13.5px;">84㎡ (국민평형)</button>
+          <button type="button" class="btn btn-soft" data-unit="109" onclick="selectUnit('109')" style="flex:1;min-width:95px;padding:10px 12px;font-size:13.5px;">109㎡ (중대형)</button>
+          <button type="button" class="btn btn-soft" data-unit="135" onclick="selectUnit('135')" style="flex:1;min-width:95px;padding:10px 12px;font-size:13.5px;">135㎡ (프리미엄)</button>
+        </div>
+        <div id="unitBox" style="background:#fffbeb;border:1px solid #e8d5a3;border-radius:12px;padding:14px 16px;">
+          <div style="font-size:15.5px;font-weight:900;color:#12233f;" id="unitTitle">84㎡ A · B · C 타입 (A3BL + A4BL 주력)</div>
+          <div style="font-size:13px;color:#475569;margin-top:6px;line-height:1.6;" id="unitDesc">84A 742세대(A3 457·A4 285) · 84B 228세대(A3 97·A4 131) 등 가장 선호도 높은 실수요 중심 평형입니다.</div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-gold" href="#reserve" onclick="applyUnitReserve()" style="padding:10px 16px;font-size:13.5px;">📝 이 타입으로 방문예약 →</a>
+            <a class="btn btn-soft" href="tel:01046052925" style="padding:10px 14px;font-size:13.5px;">📞 잔여 동·호 문의</a>
+          </div>
+        </div>
+        <p class="tip" style="margin-top:10px;">※ 상기 세대수는 전체 공급 세대수이며, 현재 계약 가능한 잔여 동·호수는 유옥 대표(010-4605-2925) 상담을 통해 확인하실 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 입지 · 생활 인프라 -->
+  <section id="infra" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">LOCATION INFRA</span>
+        <h2>웅천과 죽림을 잇는 소제지구 핵심 입지</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+        <div class="card reveal" style="padding:16px;">
+          <div style="font-weight:900;color:#12233f;font-size:14.5px;margin-bottom:6px;">🚗 사통팔달 교통망</div>
+          <div style="font-size:13px;color:#516175;line-height:1.6;">소호로·쌍봉로·22번 지방도, KTX 여천역·여수공항·여수국가산단 빠른 접근</div>
+        </div>
+        <div class="card reveal" style="padding:16px;">
+          <div style="font-weight:900;color:#12233f;font-size:14.5px;margin-bottom:6px;">🛒 풍부한 생활 인프라</div>
+          <div style="font-size:13px;color:#516175;line-height:1.6;">하나로마트·여수시청·쌍봉도서관 및 웅천·죽림 상권 공유</div>
+        </div>
+        <div class="card reveal" style="padding:16px;">
+          <div style="font-weight:900;color:#12233f;font-size:14.5px;margin-bottom:6px;">🌊 오션·힐링 자연</div>
+          <div style="font-size:13px;color:#516175;line-height:1.6;">가막만 오션뷰(일부 세대)·소호동동다리·이순신공원·안심산 폭포공원</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 이벤트 · 혜택 -->
   <section id="event" style="padding-top:0">
     <div class="wrap">
@@ -649,6 +712,43 @@
     </div>
   </section>
 </main>
+<script>
+  var UNIT_DATA = {
+    '84': {
+      title: '84㎡ A · B · C 타입 (A3BL + A4BL 주력)',
+      desc: '84A 742세대(A3 457·A4 285) · 84B 228세대(A3 97·A4 131) 등 가장 선호도 높은 실수요 중심 평형입니다.',
+      note: '[관심 타입] 84㎡ (A·B·C) 잔여 세대 및 방문예약 상담 희망'
+    },
+    '109': {
+      title: '109㎡ A · B 타입 (A3BL 중대형)',
+      desc: '여유로운 공간 설계의 A3블록 중대형 평형으로, 쾌적한 주거 환경을 원하는 가족 단위 고객에게 추천합니다.',
+      note: '[관심 타입] 109㎡ (A·B) 잔여 세대 및 방문예약 상담 희망'
+    },
+    '135': {
+      title: '135㎡ A · T 타입 (A3BL 희소 대형 · 테라스형)',
+      desc: '135A 30세대 · 135T(테라스) 6세대 등 소제지구 내 희소가치가 높은 프리미엄 대형 평형입니다.',
+      note: '[관심 타입] 135㎡ (A·T) 잔여 세대 및 방문예약 상담 희망'
+    }
+  };
+  var currentUnit = '84';
+  function selectUnit(u) {
+    currentUnit = u;
+    var d = UNIT_DATA[u];
+    document.getElementById('unitTitle').textContent = d.title;
+    document.getElementById('unitDesc').textContent = d.desc;
+    var btns = document.querySelectorAll('#unitTabs button');
+    for (var i = 0; i < btns.length; i++) {
+      var active = btns[i].getAttribute('data-unit') === u;
+      btns[i].className = active ? 'btn btn-navy' : 'btn btn-soft';
+    }
+  }
+  function applyUnitReserve() {
+    var noteEl = document.getElementById('f-note');
+    if (noteEl && UNIT_DATA[currentUnit]) {
+      noteEl.value = UNIT_DATA[currentUnit].note;
+    }
+  }
+</script>
 
 <footer>
   <div class="wrap">
