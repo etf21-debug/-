@@ -968,13 +968,9 @@
         <div class="stat-box"><div class="s-label">총 투자 원금</div><div class="s-val mono" id="stPrincipal">-</div></div>
         <div class="stat-box"><div class="s-label">순수익</div><div class="s-val mono c-green" id="stProfit">-</div></div>
         <div class="stat-box"><div class="s-label">총 수익률</div><div class="s-val mono c-green" id="stRet">-</div></div>
-        <div class="stat-box"><div class="s-label">세후 수익률</div><div class="s-val mono c-green" id="stAfterTax">-</div></div>
         <div class="stat-box"><div class="s-label">CAGR</div><div class="s-val mono c-green" id="stCagr">-</div></div>
         <div class="stat-box"><div class="s-label">MDD</div><div class="s-val mono c-red" id="stMdd">-</div></div>
         <div class="stat-box"><div class="s-label">최장 회복기간</div><div class="s-val c-amber" id="stRecovery">-</div></div>
-        <div class="stat-box"><div class="s-label">Calmar 지수</div><div class="s-val mono" id="stCalmar">-</div></div>
-        <div class="stat-box"><div class="s-label">변동성</div><div class="s-val mono" id="stVol">-</div></div>
-        <div class="stat-box"><div class="s-label">샤프 지수</div><div class="s-val mono" id="stSharpe">-</div></div>
         <div class="stat-box"><div class="s-label">최고 수익률</div><div class="s-val mono c-green" id="stMaxRet">-</div></div>
         <div class="stat-box"><div class="s-label">누적 재투자 배당금</div><div class="s-val mono c-blue" id="stDivTotal">-</div></div>
       </div>
@@ -1672,7 +1668,7 @@ function runAll() {
   const levs = state.lev === "all" ? [1, 2, 3] : [Number(state.lev)];
   const results = levs.map(l => ({ lev: l, r: simulate(state.idx, l, state.startDate, state.endDate) })).filter(x => x.r);
   if (results.length === 0) {
-    ["stFinal","stPrincipal","stProfit","stRet","stAfterTax","stCagr","stMdd","stRecovery","stCalmar","stVol","stSharpe","stMaxRet","stDivTotal"].forEach(id => {
+    ["stFinal","stPrincipal","stProfit","stRet","stCagr","stMdd","stRecovery","stMaxRet","stDivTotal"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.textContent = "-";
     });
@@ -1695,13 +1691,9 @@ function runAll() {
   profitEl.textContent = fmtExactWon(primary.profit);
   profitEl.className = "s-val mono " + (primary.profit >= 0 ? "c-green" : "c-red");
   document.getElementById("stRet").textContent = fmtPct(primary.totalRet);
-  document.getElementById("stAfterTax").textContent = fmtPct(primary.afterTaxRet);
   document.getElementById("stCagr").textContent = fmtPct(primary.cagr);
   document.getElementById("stMdd").textContent = fmtPct(primary.mdd);
   document.getElementById("stRecovery").textContent = fmtRecovery(primary.maxRecDays);
-  document.getElementById("stCalmar").textContent = primary.calmar.toFixed(2);
-  document.getElementById("stVol").textContent = fmtPct(primary.vol);
-  document.getElementById("stSharpe").textContent = primary.sharpe.toFixed(2);
   document.getElementById("stMaxRet").textContent = fmtPct(primary.maxTotalRet);
   document.getElementById("stDivTotal").textContent = fmtExactWon(primary.totalDividend);
 
