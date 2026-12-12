@@ -172,6 +172,7 @@
   .b-area{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:6px;background:#f1f5f9;color:#334155}
   .b-date{font-size:11px;color:#64748b;font-weight:600}
   .ltitle{margin:6px 0 2px;font-size:15.5px;font-weight:900;color:var(--navy-950)}
+  .b-src{color:#7c8798;font-weight:900;margin-right:4px;font-size:14px;vertical-align:1px}
   .lprice{font-size:19px;font-weight:900;color:var(--navy-900);letter-spacing:-.3px;margin-bottom:5px}
   .lspec{font-size:13px;color:var(--muted);font-weight:600}
   .lactions{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:8px;border-top:1px dashed var(--line)}
@@ -275,6 +276,8 @@
       <button class="chip" data-area="죽림">죽림(소라)</button>
       <button class="chip" data-area="여서동">여서동</button>
       <button class="chip" data-area="둔덕동">둔덕동</button>
+      <button class="chip" data-area="광무동">광무동</button>
+      <button class="chip" data-area="덕충동">덕충동</button>
       <button class="chip" data-area="소제지구">소제지구</button>
     </div>
     <div class="chips" id="typeChips">
@@ -325,7 +328,7 @@
 
     <div class="sec-head">
       <h2>📌 여수 추천 확인 매물</h2>
-      <span class="sec-count" id="countLabel">총 23건</span>
+      <span class="sec-count" id="countLabel">총 64건</span>
     </div>
 
     <div class="grid" id="listingGrid"></div>
@@ -432,50 +435,70 @@
 
 <script>
 const LISTINGS = [
-  {area:"소제지구",type:"분양권",title:"여수 소제 중흥S-클래스 우미린",dong:"A3·A4블록",price:"전매 매칭 접수",spec:"84·109·135㎡ · 계약금 1,000만 원 · 중도금 무이자",date:"26.12.12"},
-  {area:"웅천동",type:"매매",title:"여수웅천포레나2단지",dong:"204동",price:"3억 5,500만 원",spec:"100B/75㎡ · 19/29층 · 남서향",date:"26.12.10"},
-  {area:"웅천동",type:"매매",title:"여수웅천포레나2단지",dong:"206동",price:"3억 3,900만 원",spec:"99A/75㎡ · 7/23층 · 남동향",date:"26.12.10"},
-  {area:"웅천동",type:"매매",title:"여수웅천포레나2단지",dong:"207동",price:"5억 2,900만 원",spec:"130A/100㎡ · 27/29층 · 남동향",date:"26.12.10"},
-  {area:"웅천동",type:"매매",title:"웅천더힐1단지",dong:"103동",price:"4억 3,000만 원",spec:"109A/84㎡ · 20/25층 · 남서향",date:"26.12.11"},
-  {area:"웅천동",type:"매매",title:"웅천더힐1단지",dong:"105동",price:"4억 500만 원",spec:"109A/84㎡ · 24/24층 · 남동향",date:"26.12.10"},
-  {area:"웅천동",type:"매매",title:"웅천더힐1단지",dong:"104동",price:"3억 9,000만 원",spec:"108B/84㎡ · 25/25층 · 남동향",date:"26.12.10"},
-  {area:"웅천동",type:"매매",title:"웅천지웰2차",dong:"204동",price:"4억 1,000만 원",spec:"110A/84㎡ · 10/22층 · 남향",date:"26.12.11"},
-  {area:"웅천동",type:"매매",title:"웅천지웰2차",dong:"206동",price:"3억 9,000만 원",spec:"110A/84㎡ · 17/25층 · 남동향",date:"26.12.10"},
-  {area:"웅천동",type:"전세",title:"웅천지웰2차",dong:"206동",price:"전세 2억 7,000만 원",spec:"111B/84㎡ · 17/25층 · 남서향",date:"26.12.10"},
-  {area:"학동",type:"매매",title:"e편한세상여수더퍼스트",dong:"104동",price:"3억 8,000만 원",spec:"81/59㎡ · 14/25층 · 남서향",date:"26.12.10"},
-  {area:"학동",type:"매매",title:"e편한세상여수더퍼스트",dong:"101동",price:"4억 2,000만 원",spec:"98B/73㎡ · 11/25층 · 남서향",date:"26.12.10"},
-  {area:"학동",type:"매매",title:"e편한세상여수더퍼스트",dong:"102동",price:"5억 4,000만 원",spec:"109A/84㎡ · 23/25층 · 남서향",date:"26.12.10"},
-  {area:"문수동",type:"매매",title:"세종캐슬하임",dong:"101동",price:"5억 3,000만 원",spec:"200/174㎡ · 5/10층 · 남향 · 올리모델링",date:"26.12.12"},
-  {area:"문수동",type:"매매",title:"세종캐슬하임",dong:"102동",price:"3억 9,000만 원",spec:"163/141㎡ · 9/10층 · 남향 · 가격 조율",date:"26.12.11"},
-  {area:"죽림",type:"매매",title:"죽림호반베르디움",dong:"102동",price:"4억 900만 원",spec:"112A/84㎡ · 11/20층 · 남향",date:"26.12.10"},
-  {area:"죽림",type:"매매",title:"죽림호반베르디움",dong:"102동",price:"4억 1,000만 원",spec:"112A/84㎡ · 17/20층 · 남향",date:"26.12.10"},
-  {area:"죽림",type:"매매",title:"죽림호반베르디움",dong:"104동",price:"4억 3,000만 원",spec:"112A/84㎡ · 18/18층 · 남서향",date:"26.12.10"},
-  {area:"죽림",type:"전세",title:"죽림호반베르디움",dong:"103동",price:"전세 2억 8,000만 원",spec:"113B/84㎡ · 14/20층 · 남서향",date:"26.12.04"},
-  {area:"죽림",type:"매매",title:"여수죽림사랑으로부영1차",dong:"105동",price:"2억 8,000만 원",spec:"109C/84㎡ · 14/15층 · 남동향",date:"26.12.10"},
-  {area:"죽림",type:"매매",title:"여수죽림사랑으로부영1차",dong:"115동",price:"2억 9,000만 원",spec:"108A/84㎡ · 14/15층 · 남향",date:"26.12.09"},
-  {area:"죽림",type:"매매",title:"여수죽림사랑으로부영1차",dong:"110동",price:"2억 1,500만 원",spec:"80/59㎡ · 2/15층 · 동향",date:"26.12.07"},
-  {area:"죽림",type:"매매",title:"죽림양우내안애",dong:"109동",price:"2억 4,000만 원",spec:"84B/59㎡ · 1/15층 · 남서향 · 급매",date:"26.12.11"},
-  {area:"죽림",type:"매매",title:"죽림양우내안애",dong:"104동",price:"3억 2,000만 원",spec:"100B/74㎡ · 9/15층 · 남서향 · 급매",date:"26.12.11"},
-  {area:"죽림",type:"매매",title:"죽림양우내안애",dong:"115동",price:"3억 8,000만 원",spec:"112A/84㎡ · 12/15층 · 남동향 · 산뷰",date:"26.12.11"},
-  {area:"죽림",type:"전세",title:"죽림양우내안애",dong:"111동",price:"전세 2억 원",spec:"84B/59㎡ · 2/15층 · 남동향",date:"26.12.11"},
-  {area:"소호동",type:"매매",title:"소호 주은금호",dong:"201동",price:"1억 4,000만 원",spec:"104/73㎡ · 5/15층 · 동향",date:"26.12.10"},
-  {area:"소호동",type:"매매",title:"소호 주은금호",dong:"202동",price:"2억 1,000만 원",spec:"104/73㎡ · 4/15층 · 동향",date:"26.12.10"},
-  {area:"소호동",type:"전세",title:"소호 주은금호",dong:"305동",price:"전세 1억 4,500만 원",spec:"104/73㎡ · 6/15층 · 동향",date:"26.12.09"},
-  {area:"소호동",type:"매매",title:"소호 프레지던트",dong:"110동",price:"1억 9,000만 원",spec:"113/84㎡ · 2/12층 · 남동향",date:"26.12.10"},
-  {area:"소호동",type:"매매",title:"소호 프레지던트",dong:"102동",price:"3억 2,000만 원",spec:"157/124㎡ · 10/15층 · 남향",date:"26.12.10"},
-  {area:"소호동",type:"매매",title:"금호어울림오션테라스",dong:"104동",price:"3억 8,000만 원",spec:"136/101㎡ · 1/4층 · 남동향 · 복층 테라스 초급매",date:"26.12.12"},
-  {area:"소호동",type:"매매",title:"금호어울림오션테라스",dong:"106동",price:"5억 3,000만 원",spec:"113/84㎡ · 3/4층 · 남동향",date:"26.12.10"},
-  {area:"소호동",type:"전세",title:"금호어울림오션테라스",dong:"109동",price:"전세 3억 4,000만 원",spec:"113/84㎡ · 2/4층 · 동향",date:"26.12.09"},
-  {area:"여서동",type:"매매",title:"여수부영5단지",dong:"508동",price:"1억 2,500만 원",spec:"112/84㎡ · 11/12층 · 남서향",date:"26.12.10"},
-  {area:"여서동",type:"매매",title:"여수부영5단지",dong:"508동",price:"1억 1,500만 원",spec:"112/84㎡ · 10/12층 · 남향",date:"26.12.09"},
-  {area:"신기동",type:"매매",title:"여수신기휴스티지(주상복합)",dong:"101동",price:"3억 6,000만 원",spec:"생활권 우수 · 교차로·까치정보 등록",date:"26.12.12"},
-  {area:"신기동",type:"매매",title:"신화아파트",dong:"3동",price:"1억 7,000만 원",spec:"신기동 학군 · 교차로·까치정보 등록",date:"26.12.12"},
-  {area:"학동",type:"매매",title:"신동아파밀리에",dong:"109동",price:"2억 3,000만 원",spec:"여천 중심 학군 · 교차로·까치정보 등록",date:"26.12.12"},
-  {area:"학동",type:"매매",title:"신동아파밀리에",dong:"119동",price:"2억 9,800만 원",spec:"여천 중심 학군 · 교차로·까치정보 등록",date:"26.12.12"},
-  {area:"학동",type:"매매",title:"더모스트라이프(주상복합)",dong:"1동",price:"5,800만 원",spec:"소형·실투자 · 교차로·까치정보 등록",date:"26.12.12"},
-  {area:"여서동",type:"매매",title:"경남1단지",dong:"106동",price:"1억 원",spec:"여서동 생활권 · 교차로·까치정보 등록",date:"26.12.12"},
-  {area:"여서동",type:"매매",title:"경남2단지",dong:"112동",price:"2억 3,500만 원",spec:"여서동 생활권 · 교차로·까치정보 등록",date:"26.12.12"},
-  {area:"둔덕동",type:"매매",title:"중앙하이츠",dong:"5동",price:"9,000만 원",spec:"가성비 실거주 · 교차로·까치정보 등록",date:"26.12.12"}
+  {src:"",area:"소제지구",type:"분양권",title:"여수 소제 중흥S-클래스 우미린",dong:"A3·A4블록",price:"전매 매칭 접수",spec:"84·109·135㎡ · 계약금 1,000만 원 · 중도금 무이자",date:"26.12.12"},
+  {src:"①",area:"웅천동",type:"매매",title:"여수웅천포레나2단지",dong:"204동",price:"3억 5,500만 원",spec:"100B/75㎡ · 19/29층 · 남서향",date:"26.12.10"},
+  {src:"①",area:"웅천동",type:"매매",title:"여수웅천포레나2단지",dong:"206동",price:"3억 3,900만 원",spec:"99A/75㎡ · 7/23층 · 남동향",date:"26.12.10"},
+  {src:"①",area:"웅천동",type:"매매",title:"여수웅천포레나2단지",dong:"207동",price:"5억 2,900만 원",spec:"130A/100㎡ · 27/29층 · 남동향",date:"26.12.10"},
+  {src:"①",area:"웅천동",type:"매매",title:"웅천더힐1단지",dong:"103동",price:"4억 3,000만 원",spec:"109A/84㎡ · 20/25층 · 남서향",date:"26.12.11"},
+  {src:"①",area:"웅천동",type:"매매",title:"웅천더힐1단지",dong:"105동",price:"4억 500만 원",spec:"109A/84㎡ · 24/24층 · 남동향",date:"26.12.10"},
+  {src:"①",area:"웅천동",type:"매매",title:"웅천더힐1단지",dong:"104동",price:"3억 9,000만 원",spec:"108B/84㎡ · 25/25층 · 남동향",date:"26.12.10"},
+  {src:"①",area:"웅천동",type:"매매",title:"웅천지웰2차",dong:"204동",price:"4억 1,000만 원",spec:"110A/84㎡ · 10/22층 · 남향",date:"26.12.11"},
+  {src:"①",area:"웅천동",type:"매매",title:"웅천지웰2차",dong:"206동",price:"3억 9,000만 원",spec:"110A/84㎡ · 17/25층 · 남동향",date:"26.12.10"},
+  {src:"①",area:"웅천동",type:"전세",title:"웅천지웰2차",dong:"206동",price:"전세 2억 7,000만 원",spec:"111B/84㎡ · 17/25층 · 남서향",date:"26.12.10"},
+  {src:"①",area:"학동",type:"매매",title:"e편한세상여수더퍼스트",dong:"104동",price:"3억 8,000만 원",spec:"81/59㎡ · 14/25층 · 남서향",date:"26.12.10"},
+  {src:"①",area:"학동",type:"매매",title:"e편한세상여수더퍼스트",dong:"101동",price:"4억 2,000만 원",spec:"98B/73㎡ · 11/25층 · 남서향",date:"26.12.10"},
+  {src:"①",area:"학동",type:"매매",title:"e편한세상여수더퍼스트",dong:"102동",price:"5억 4,000만 원",spec:"109A/84㎡ · 23/25층 · 남서향",date:"26.12.10"},
+  {src:"①",area:"문수동",type:"매매",title:"세종캐슬하임",dong:"101동",price:"5억 3,000만 원",spec:"200/174㎡ · 5/10층 · 남향 · 올리모델링",date:"26.12.12"},
+  {src:"①",area:"문수동",type:"매매",title:"세종캐슬하임",dong:"102동",price:"3억 9,000만 원",spec:"163/141㎡ · 9/10층 · 남향 · 가격 조율",date:"26.12.11"},
+  {src:"①",area:"죽림",type:"매매",title:"죽림호반베르디움",dong:"102동",price:"4억 900만 원",spec:"112A/84㎡ · 11/20층 · 남향",date:"26.12.10"},
+  {src:"①",area:"죽림",type:"매매",title:"죽림호반베르디움",dong:"102동",price:"4억 1,000만 원",spec:"112A/84㎡ · 17/20층 · 남향",date:"26.12.10"},
+  {src:"①",area:"죽림",type:"매매",title:"죽림호반베르디움",dong:"104동",price:"4억 3,000만 원",spec:"112A/84㎡ · 18/18층 · 남서향",date:"26.12.10"},
+  {src:"①",area:"죽림",type:"전세",title:"죽림호반베르디움",dong:"103동",price:"전세 2억 8,000만 원",spec:"113B/84㎡ · 14/20층 · 남서향",date:"26.12.04"},
+  {src:"①",area:"죽림",type:"매매",title:"여수죽림사랑으로부영1차",dong:"105동",price:"2억 8,000만 원",spec:"109C/84㎡ · 14/15층 · 남동향",date:"26.12.10"},
+  {src:"①",area:"죽림",type:"매매",title:"여수죽림사랑으로부영1차",dong:"115동",price:"2억 9,000만 원",spec:"108A/84㎡ · 14/15층 · 남향",date:"26.12.09"},
+  {src:"①",area:"죽림",type:"매매",title:"여수죽림사랑으로부영1차",dong:"110동",price:"2억 1,500만 원",spec:"80/59㎡ · 2/15층 · 동향",date:"26.12.07"},
+  {src:"①",area:"죽림",type:"매매",title:"죽림양우내안애",dong:"109동",price:"2억 4,000만 원",spec:"84B/59㎡ · 1/15층 · 남서향 · 급매",date:"26.12.11"},
+  {src:"①",area:"죽림",type:"매매",title:"죽림양우내안애",dong:"104동",price:"3억 2,000만 원",spec:"100B/74㎡ · 9/15층 · 남서향 · 급매",date:"26.12.11"},
+  {src:"①",area:"죽림",type:"매매",title:"죽림양우내안애",dong:"115동",price:"3억 8,000만 원",spec:"112A/84㎡ · 12/15층 · 남동향 · 산뷰",date:"26.12.11"},
+  {src:"①",area:"죽림",type:"전세",title:"죽림양우내안애",dong:"111동",price:"전세 2억 원",spec:"84B/59㎡ · 2/15층 · 남동향",date:"26.12.11"},
+  {src:"①",area:"소호동",type:"매매",title:"소호 주은금호",dong:"201동",price:"1억 4,000만 원",spec:"104/73㎡ · 5/15층 · 동향",date:"26.12.10"},
+  {src:"①",area:"소호동",type:"매매",title:"소호 주은금호",dong:"202동",price:"2억 1,000만 원",spec:"104/73㎡ · 4/15층 · 동향",date:"26.12.10"},
+  {src:"①",area:"소호동",type:"전세",title:"소호 주은금호",dong:"305동",price:"전세 1억 4,500만 원",spec:"104/73㎡ · 6/15층 · 동향",date:"26.12.09"},
+  {src:"①",area:"소호동",type:"매매",title:"소호 프레지던트",dong:"110동",price:"1억 9,000만 원",spec:"113/84㎡ · 2/12층 · 남동향",date:"26.12.10"},
+  {src:"①",area:"소호동",type:"매매",title:"소호 프레지던트",dong:"102동",price:"3억 2,000만 원",spec:"157/124㎡ · 10/15층 · 남향",date:"26.12.10"},
+  {src:"①",area:"소호동",type:"매매",title:"금호어울림오션테라스",dong:"104동",price:"3억 8,000만 원",spec:"136/101㎡ · 1/4층 · 남동향 · 복층 테라스 초급매",date:"26.12.12"},
+  {src:"①",area:"소호동",type:"매매",title:"금호어울림오션테라스",dong:"106동",price:"5억 3,000만 원",spec:"113/84㎡ · 3/4층 · 남동향",date:"26.12.10"},
+  {src:"①",area:"소호동",type:"전세",title:"금호어울림오션테라스",dong:"109동",price:"전세 3억 4,000만 원",spec:"113/84㎡ · 2/4층 · 동향",date:"26.12.09"},
+  {src:"①",area:"여서동",type:"매매",title:"여수부영5단지",dong:"508동",price:"1억 2,500만 원",spec:"112/84㎡ · 11/12층 · 남서향",date:"26.12.10"},
+  {src:"①",area:"여서동",type:"매매",title:"여수부영5단지",dong:"508동",price:"1억 1,500만 원",spec:"112/84㎡ · 10/12층 · 남향",date:"26.12.09"},
+  {src:"④",area:"신기동",type:"매매",title:"여수신기휴스티지(주상복합)",dong:"101동",price:"3억 6,000만 원",spec:"주상복합 · 신기동 생활권",date:"26.12.12"},
+  {src:"④",area:"신기동",type:"매매",title:"신화아파트",dong:"3동",price:"1억 7,000만 원",spec:"신기동 학군 인접",date:"26.12.12"},
+  {src:"④",area:"학동",type:"매매",title:"신동아파밀리에",dong:"109동",price:"2억 3,000만 원",spec:"여천 중심 학군",date:"26.12.12"},
+  {src:"④",area:"학동",type:"매매",title:"신동아파밀리에",dong:"119동",price:"2억 9,800만 원",spec:"여천 중심 학군",date:"26.12.12"},
+  {src:"④",area:"학동",type:"매매",title:"더모스트라이프(주상복합)",dong:"1동",price:"5,800만 원",spec:"소형 · 실투자",date:"26.12.12"},
+  {src:"④",area:"여서동",type:"매매",title:"경남1단지",dong:"106동",price:"1억 원",spec:"여서동 생활권",date:"26.12.12"},
+  {src:"④",area:"여서동",type:"매매",title:"경남2단지",dong:"112동",price:"2억 3,500만 원",spec:"여서동 생활권",date:"26.12.12"},
+  {src:"④",area:"둔덕동",type:"매매",title:"중앙하이츠",dong:"5동",price:"9,000만 원",spec:"가성비 실거주",date:"26.12.12"},
+  {src:"②",area:"웅천동",type:"매매",title:"신영웅천지웰3차",dong:"308동",price:"4억 4,000만 원",spec:"84㎡ · 19/22층 · 남향 · 맨앞동 파노라마 오션뷰",date:"26.12.12"},
+  {src:"②",area:"웅천동",type:"매매",title:"웅천더힐1단지",dong:"108동",price:"3억 4,000만 원",spec:"84㎡ · 4/20층 · 남서향 · 4BAY · 급매 최저가",date:"26.12.12"},
+  {src:"②",area:"웅천동",type:"매매",title:"웅천지웰",dong:"116동",price:"3억 7,000만 원",spec:"84㎡ · 12/15층 · 남서향 · A타입 로얄층",date:"26.12.12"},
+  {src:"②",area:"웅천동",type:"월세",title:"여수웅천포레나2단지",dong:"210동",price:"1억 / 80만 원",spec:"75㎡ · 22층 반전세 · 가전·가구 협의 양도",date:"26.12.12"},
+  {src:"②",area:"문수동",type:"매매",title:"대성베르힐",dong:"103동",price:"4억 3,000만 원",spec:"84㎡ · 8/15층 · 남향 · 시스템에어컨 5기",date:"26.12.12"},
+  {src:"②",area:"덕충동",type:"매매",title:"파르테논더테라스1차",dong:"301동",price:"4억 1,000만 원",spec:"84㎡ · 1/4층 · 남동향 · 4방3욕 · 바다뷰",date:"26.12.12"},
+  {src:"②",area:"덕충동",type:"매매",title:"엑스포힐스테이트1단지",dong:"115동",price:"3억 5,800만 원",spec:"101㎡ · 11/15층 · 남서향 · A타입 넓은 평수",date:"26.12.12"},
+  {src:"②",area:"광무동",type:"매매",title:"여수브리온오션프랑테라스",dong:"109동",price:"6억 7,000만 원",spec:"110㎡ · 4/4층 · 남향 · 복층 테라스 · 올수리",date:"26.12.12"},
+  {src:"②",area:"죽림",type:"매매",title:"죽림양우내안애",dong:"103동",price:"3억 6,500만 원",spec:"84㎡ · 3/15층 · 남동향 · 전실 시스템에어컨 · 공실",date:"26.12.12"},
+  {src:"②",area:"죽림",type:"매매",title:"힐스테이트죽림젠트리스",dong:"118동",price:"3억 3,000만 원",spec:"59㎡ · 5/15층 · 동향 · 거실확장 · 탁트인 전망",date:"26.12.12"},
+  {src:"②",area:"죽림",type:"매매",title:"힐스테이트죽림젠트리스",dong:"104동",price:"4억 1,500만 원",spec:"84㎡ · 4/15층 · 동향 · 풀옵션 급매",date:"26.12.12"},
+  {src:"②",area:"죽림",type:"전세",title:"죽림양우내안애",dong:"115동",price:"전세 3억 원",spec:"84㎡ · 12/15층 · 남동향 · 로얄층 · 산뷰",date:"26.12.12"},
+  {src:"②",area:"죽림",type:"전세",title:"죽림양우내안애",dong:"106동",price:"전세 2억 4,000만 원",spec:"74㎡ · 11/15층 · 남동향 · 반전세 가능 · 즉시입주",date:"26.12.12"},
+  {src:"②",area:"소호동",type:"매매",title:"주은금호2차",dong:"202동",price:"1억 6,800만 원",spec:"72㎡ · 6/15층 · 동향 · 부분수리 · 바다조망",date:"26.12.12"},
+  {src:"②",area:"소호동",type:"매매",title:"소호 금호",dong:"2동",price:"1억 5,000만 원",spec:"84㎡ · 7/13층 · 남향 · 공실 · 즉시입주",date:"26.12.12"},
+  {src:"②",area:"소호동",type:"매매",title:"우미오션빌",dong:"103동",price:"4억 1,000만 원",spec:"120㎡ · 11/15층 · 남동향 · 올수리 · 오션뷰",date:"26.12.12"},
+  {src:"②",area:"학동",type:"매매",title:"부영1차",dong:"101동",price:"2억 7,000만 원",spec:"84㎡ · 15/15층 · 남향 · 올수리 · 세입자 안고 매매",date:"26.12.12"},
+  {src:"②",area:"학동",type:"전세",title:"신동아파밀리에",dong:"109동",price:"전세 1억 9,000만 원",spec:"59㎡ · 8/21층 · 동향 · 3월 말 입주",date:"26.12.12"},
+  {src:"②",area:"여서동",type:"매매",title:"여서 금호",dong:"3동",price:"1억 8,000만 원",spec:"119㎡ · 14/15층 · 남향 · 대형평수 급매",date:"26.12.12"},
+  {src:"②",area:"여서동",type:"매매",title:"여서 현대건설",dong:"107동",price:"2억 1,000만 원",spec:"84㎡ · 5/15층 · 남서향 · 부분수리 · 조용한 동",date:"26.12.12"},
 ];
 
 let selArea = "전체";
@@ -518,7 +541,7 @@ function render(){
             </div>
             <span class="b-date">${item.date} 확인</span>
           </div>
-          <div class="ltitle">${item.title} · ${item.dong}</div>
+          <div class="ltitle">${item.src?`<span class="b-src">${item.src}</span>`:""}${item.title} · ${item.dong}</div>
           <div class="lprice">${item.price}</div>
           <div class="lspec">${item.spec}</div>
         </div>
