@@ -537,6 +537,144 @@
     .wsm-col-title { font-size: 16.5px; }
     .wsm-body { font-size: 12.8px; }
   }
+
+  /* 🗺️ 한눈에 보는 ETF 맵 — 컴팩트 배너 버튼 (딥 에메랄드 + 골드) */
+  .etfmap-btn {
+    position: relative; display: flex; align-items: center; gap: 10px;
+    width: 100%; margin: 0 0 16px; padding: 9px 12px; border-radius: 14px;
+    text-align: left; cursor: pointer; font-family: inherit; color: #EAF4F0;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(251, 191, 36, 0.15) 0%, rgba(251, 191, 36, 0) 56%),
+      linear-gradient(142deg, #07251F 0%, #0B3A32 55%, #0F5248 100%);
+    border: 1px solid rgba(245, 208, 138, 0.42);
+    box-shadow: 0 8px 22px rgba(7, 37, 31, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.16s ease, box-shadow 0.16s ease; min-width: 0;
+  }
+  .etfmap-btn:active { transform: scale(0.995); box-shadow: 0 4px 12px rgba(7, 37, 31, 0.2); }
+  .etfmap-btn:focus-visible { outline: 2px solid #F3C98A; outline-offset: 2px; }
+  .emb-seal {
+    flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 17px;
+    background: radial-gradient(circle at 32% 26%, #FBE3B6 0%, #E9C071 44%, #C9963F 100%);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+  }
+  .emb-head { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+  .emb-eyebrow { font-size: 9.5px; font-weight: 800; letter-spacing: 0.02em; color: #F3C98A; }
+  .emb-title { font-size: 12.4px; font-weight: 900; line-height: 1.3; letter-spacing: -0.01em; color: #FFFFFF; word-break: keep-all; }
+  .emb-cta {
+    flex: 0 0 auto; font-size: 10.6px; font-weight: 900; padding: 5px 9px; border-radius: 999px;
+    background: rgba(251, 191, 36, 0.16); color: #FBE3B6; border: 1px solid rgba(245, 208, 138, 0.45);
+  }
+  @media (min-width: 560px) {
+    .etfmap-btn { padding: 10px 14px; }
+    .emb-title { font-size: 13px; }
+  }
+
+  /* 🗺️ ETF 맵 팝업 (#etfMapModal) */
+  #etfMapModal {
+    --emm-accent: #0F5248; --emm-soft: rgba(15, 82, 72, 0.07);
+    --emm-gold: #8A5A12; --emm-rule: rgba(15, 82, 72, 0.14);
+    position: fixed; inset: 0; z-index: 10000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 12px 12px calc(16px + env(safe-area-inset-bottom));
+    background: rgba(7, 28, 24, 0.86); backdrop-filter: blur(5px);
+  }
+  @media (prefers-color-scheme: dark) {
+    #etfMapModal {
+      --emm-accent: #6FD8C4; --emm-soft: rgba(111, 216, 196, 0.12);
+      --emm-gold: #F3C98A; --emm-rule: rgba(111, 216, 196, 0.20);
+    }
+  }
+  body.emm-open { overflow: hidden; }
+  .emm-sheet {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: 18px; width: 100%; max-width: 620px; max-height: 90vh;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .emm-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 13px 15px; background: linear-gradient(135deg, #0A302B, #0F5248); color: #fff; flex: 0 0 auto;
+  }
+  .emm-head strong { display: block; font-size: 14.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.35; word-break: keep-all; }
+  .emm-head small { display: block; margin-top: 3px; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.80); }
+  .emm-close {
+    flex: 0 0 auto; border: 0; background: rgba(255, 255, 255, 0.16); color: #fff;
+    border-radius: 8px; padding: 6px 10px; font-weight: 700; font-size: 12.5px;
+    cursor: pointer; font-family: inherit;
+  }
+  .emm-tabs { display: flex; gap: 5px; padding: 8px 12px 0; background: var(--surface); border-bottom: 1px solid var(--border); flex: 0 0 auto; }
+  .emm-tab {
+    flex: 1 1 0; min-width: 0; border: 1px solid var(--border); border-bottom: 0;
+    background: var(--surface-2); color: var(--text-muted); font-family: inherit;
+    font-size: 12px; font-weight: 800; padding: 8px 4px; border-radius: 10px 10px 0 0;
+    cursor: pointer; white-space: nowrap;
+  }
+  .emm-tab.active { background: var(--surface); color: var(--emm-accent); box-shadow: inset 0 2px 0 #C9963F; }
+  .emm-body {
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 12px 13px calc(16px + env(safe-area-inset-bottom));
+    font-size: 12.8px; line-height: 1.7; letter-spacing: -0.005em; word-break: keep-all;
+  }
+  .emm-seg { display: flex; gap: 5px; padding: 4px; margin-bottom: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
+  .emm-seg-btn {
+    flex: 1 1 0; border: 0; background: transparent; color: var(--text-muted); font-family: inherit;
+    font-size: 12.2px; font-weight: 800; padding: 8px 4px; border-radius: 9px; cursor: pointer;
+  }
+  .emm-seg-btn.active { background: #0F5248; color: #fff; box-shadow: 0 2px 8px rgba(15, 82, 72, 0.28); }
+  .emm-lead { margin: 0 0 10px; font-size: 11.7px; line-height: 1.65; color: var(--text-muted); }
+  .emm-lead b { color: var(--emm-gold); font-weight: 900; }
+  .emm-row { border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; margin-bottom: 8px; background: var(--surface); }
+  .emm-row-h { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+  .emm-row-label { font-size: 12.5px; font-weight: 900; letter-spacing: -0.01em; }
+  .emm-row-sub { font-size: 10.2px; font-weight: 600; color: var(--text-muted); text-align: right; }
+  .emm-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .emm-badge {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0;
+    padding: 7px 3px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-family: inherit; text-align: center;
+    cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .emm-badge:active { transform: scale(0.97); }
+  .emm-badge .eb-lv { font-size: 9.2px; font-weight: 800; color: var(--text-muted); letter-spacing: 0.02em; }
+  .emm-badge .eb-t { font-size: 11.2px; font-weight: 900; line-height: 1.25; word-break: break-word; }
+  .emm-badge .eb-go { font-size: 9.2px; font-weight: 800; color: var(--emm-gold); }
+  .emm-badge.on { border-color: #C9963F; background: rgba(201, 150, 63, 0.12); box-shadow: inset 0 0 0 1px rgba(201, 150, 63, 0.45); }
+  .emm-badge.off { opacity: 0.62; }
+  .emm-badge.off .eb-go { color: var(--text-muted); }
+  .emm-badge.none { opacity: 0.5; cursor: default; }
+  .emm-note {
+    margin: 10px 0 0; padding: 9px 11px; border-radius: 10px; background: var(--surface-2);
+    border: 1px dashed var(--emm-rule); font-size: 11.5px; line-height: 1.7; color: var(--text-muted);
+  }
+  .emm-note strong { color: var(--text); font-weight: 900; }
+  .emm-cards { display: grid; gap: 9px; }
+  .emm-card { border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px; background: var(--surface); }
+  .emm-card-h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+  .emm-card-t { font-size: 13.4px; font-weight: 900; letter-spacing: -0.01em; }
+  .emm-chip { font-size: 10.2px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--emm-soft); color: var(--emm-accent); border: 1px solid var(--emm-rule); }
+  .emm-chip.mult { background: rgba(224, 109, 90, 0.12); color: #C24E38; border-color: rgba(224, 109, 90, 0.3); }
+  .emm-card p { margin: 0 0 5px; font-size: 12.1px; line-height: 1.7; }
+  .emm-card .emm-warn { font-size: 11.5px; color: var(--text-muted); }
+  .emm-card .emm-warn b { color: #B45309; font-weight: 900; }
+  .emm-go-btn {
+    width: 100%; margin-top: 3px; border: 0; border-radius: 9px; padding: 8px;
+    background: linear-gradient(135deg, #0E423B, #0F5549); color: #fff;
+    font-family: inherit; font-size: 11.8px; font-weight: 900; cursor: pointer;
+  }
+  .emm-go-btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .emm-disclaimer {
+    margin-top: 12px; padding: 10px 11px; border-radius: 10px;
+    background: rgba(194, 54, 43, 0.06); border: 1px solid rgba(194, 54, 43, 0.24);
+    font-size: 11.2px; line-height: 1.75; color: var(--text);
+  }
+  .emm-disclaimer b { font-weight: 900; }
+  .emm-foot { padding: 10px 14px; border-top: 1px solid var(--border); background: var(--surface); flex: 0 0 auto; }
+  .emm-foot button {
+    width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+    background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 12.5px;
+    font-weight: 800; cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -580,6 +718,15 @@
       <p class="sub">QQQ·QLD·TQQQ 등 대표 지수 7개, 미국채 20년+(TLT·UBT·TMF), 나스닥100 대표 종목 8개를 실제 일간 데이터로 학습·비교해 보세요. 원화(₩)와 달러($) 중 골라 계산할 수 있어요. (과거 데이터 교육용)</p>
     </div>
   </header>
+  <button type="button" class="etfmap-btn" onclick="openEtfMapModal('map')" aria-haspopup="dialog" aria-controls="etfMapModal">
+    <span class="emb-seal" aria-hidden="true">🗺️</span>
+    <span class="emb-head">
+      <span class="emb-eyebrow">1x · 2x · 3x · 인버스 한눈에</span>
+      <span class="emb-title">미국 ETF 맵 &amp; 한국인이 사랑하는 ETF</span>
+    </span>
+    <span class="emb-cta">열기 ›</span>
+  </button>
+
 
   <div class="layout">
     <!-- 왼쪽: 투자 조건 설정 -->
@@ -872,7 +1019,8 @@
         </div>
         <div class="disclaimer">
           ※ 본 시뮬레이터는 과거 주가지수 데이터를 활용한 <strong>교육·참고용 계산 도구</strong>이며, 특정 금융투자상품의 매매·투자 권유가 아닙니다.<br>
-          ※ 과거 성과 및 시뮬레이션 결과는 <strong>미래의 수익률을 보장하지 않으며</strong>, 레버리지 투자는 변동성 확대·음의 복리·원금 전액 손실 위험이 있습니다. 투자를 권유하지 않으며 투자는 각자의 책임입니다.
+          ※ 과거 성과 및 시뮬레이션 결과는 <strong>미래의 수익률을 보장하지 않으며</strong>, 레버리지 투자는 변동성 확대·음의 복리·원금 전액 손실 위험이 있습니다. 투자를 권유하지 않으며 투자는 각자의 책임입니다.<br>
+          ※ <strong>ETF는 원금 손실이 가능한 상품이며, 과거 수익률이 미래 수익률을 보장하지 않습니다. 모든 투자 결정과 그 결과의 책임은 투자자 본인에게 있습니다.</strong>
         </div>
         <div class="quote-bar">"부자는 복리를 믿고, 공부하고 적립하며 인내한다." — 왕교수 주식재테크</div>
       </div>
@@ -2572,5 +2720,276 @@ document.addEventListener("keydown", function (e) {
     </div>
   </div>
 </div>
+
+<!-- 🗺️ 한눈에 보는 미국 ETF 맵 & 한국인이 사랑하는 ETF 팝업 -->
+<div id="etfMapModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="etfMapHeadTitle" onclick="if(event.target===this) closeEtfMapModal()">
+  <div class="emm-sheet">
+    <div class="emm-head">
+      <div>
+        <strong id="etfMapHeadTitle">🗺️ 한눈에 보는 미국 ETF 맵</strong>
+        <small>1배 · 2배 · 3배 · 인버스 구조 안내 · 티커를 누르면 계산기로 연결</small>
+      </div>
+      <button type="button" class="emm-close" onclick="closeEtfMapModal()">✕ 닫기</button>
+    </div>
+    <div class="emm-tabs" role="tablist">
+      <button type="button" class="emm-tab active" role="tab" data-etab="map" aria-selected="true" onclick="etfMapTab('map')">🗺️ ETF 맵</button>
+      <button type="button" class="emm-tab" role="tab" data-etab="popular" aria-selected="false" onclick="etfMapTab('popular')">❤️ 인기 미국 ETF</button>
+    </div>
+    <div class="emm-body">
+      <!-- 탭 1: 한눈에 보는 ETF 맵 -->
+      <div class="emm-pane" data-epane="map">
+        <div class="emm-seg" role="group" aria-label="레버리지·인버스 전환">
+          <button type="button" class="emm-seg-btn active" data-edir="long" onclick="etfMapDir('long')">📈 레버리지(상승)</button>
+          <button type="button" class="emm-seg-btn" data-edir="inv" onclick="etfMapDir('inv')">📉 인버스(하락)</button>
+        </div>
+        <p class="emm-lead">행은 투자 대상, 열은 배율이에요. <b>‘계산 →’이 붙은 티커</b>를 누르면 그 지수·배율로 계산기가 바로 세팅됩니다.</p>
+        <div data-edir-pane="long" id="etfMapLongRows"></div>
+        <div data-edir-pane="inv" class="hidden" id="etfMapInvRows"></div>
+        <div class="emm-note" data-edir-note="long">
+          <strong>읽는 법</strong> — 1배는 지수를 그대로, 2·3배는 하루 수익률의 2·3배를 추종해요. 배율이 높을수록 상승장에선 빠르지만 하락장 낙폭과 음의 복리도 커집니다. 이 계산기는 실제 일간 종가로 1·2·3배를 가정해 굴려 봅니다(차입비용·운용보수는 반영하지 않은 교육용 근사).<br>
+          <strong>중국</strong> FXI·XPP·YINN은 이 계산기의 ‘중국 H지수(HSCE)’ 데이터로 근사해 계산합니다.
+        </div>
+        <div class="emm-note hidden" data-edir-note="inv">
+          <strong>인버스(하락)는 계산하지 않습니다.</strong> 인버스 상품은 장기 적립 시 음의 복리(변동성 손실) 위험이 커서, 이 계산기에서는 상승 1·2·3배만 계산해요. 아래 티커는 구조를 이해하기 위한 교육용 맵입니다.<br>
+          <strong>한국·중국</strong> 인버스는 상품 구조가 달라 이 맵에서 다루지 않아요.
+        </div>
+      </div>
+
+      <!-- 탭 2: 한국인이 사랑하는 미국 ETF -->
+      <div class="emm-pane hidden" data-epane="popular">
+        <p class="emm-lead">한국 투자자가 많이 찾는 5개 ETF를 <b>성격 · 배율 · 초보자 유의점</b>으로 정리했어요. 수익률 비교가 아니라 구조 공부용입니다.</p>
+        <div class="emm-cards">
+          <div class="emm-card">
+            <div class="emm-card-h">
+              <span class="emm-card-t">VOO</span>
+              <span class="emm-chip">뱅가드 S&amp;P500</span>
+              <span class="emm-chip mult">1배</span>
+            </div>
+            <p>미국 대표 대형주 500곳을 한 바구니에 담는 기본 상품. 운용보수 0.03%로 낮은 편이고, 한 종목이 흔들려도 전체가 함께 무너지지 않는 분산 구조예요.</p>
+            <p class="emm-warn"><b>초보자 포인트</b> · 가장 먼저 비교해 볼 1배 기본값. ‘매달 같은 금액’ 규칙과 함께 10년 이상 기간으로 확인해 보세요.</p>
+            <button type="button" class="emm-go-btn" onclick="etfMapPick('GSPC',1,'VOO')">📊 S&amp;P500 1배로 계산해 보기</button>
+          </div>
+          <div class="emm-card">
+            <div class="emm-card-h">
+              <span class="emm-card-t">QQQ</span>
+              <span class="emm-chip">인베스코 나스닥100</span>
+              <span class="emm-chip mult">1배</span>
+            </div>
+            <p>나스닥 대형 기술주 100곳. 성장주 비중이 높아 상승 탄력이 큰 대신, 2000~2002년 닷컴 붕괴에서 -80%대 낙폭을 겪었어요.</p>
+            <p class="emm-warn"><b>초보자 포인트</b> · 기간을 길게 잡고 MDD(최대 낙폭)와 회복기간을 꼭 함께 보세요. 내가 버틸 수 있는 낙폭인지가 먼저입니다.</p>
+            <button type="button" class="emm-go-btn" onclick="etfMapPick('IXIC',1,'QQQ')">📊 나스닥100 1배로 계산해 보기</button>
+          </div>
+          <div class="emm-card">
+            <div class="emm-card-h">
+              <span class="emm-card-t">SOXL</span>
+              <span class="emm-chip">디렉시온 반도체</span>
+              <span class="emm-chip mult">3배</span>
+            </div>
+            <p>반도체 지수 하루 변화의 3배를 추종해요. 상승장에서는 빠르게 불어나지만, 하루 단위로 리셋되는 구조라 긴 보유에는 불리합니다.</p>
+            <p class="emm-warn"><b>초보자 포인트</b> · 반도체 조정에서 -90% 안팎 낙폭이 나온 구간을 먼저 계산해 보세요. 3배는 ‘오래 버티는 상품’이 아니에요.</p>
+            <button type="button" class="emm-go-btn" onclick="etfMapPick('SOX',3,'SOXL')">📊 반도체 3배로 계산해 보기</button>
+          </div>
+          <div class="emm-card">
+            <div class="emm-card-h">
+              <span class="emm-card-t">SCHD</span>
+              <span class="emm-chip">슈왑 미국 배당주</span>
+              <span class="emm-chip mult">1배</span>
+            </div>
+            <p>배당을 꾸준히 늘려 온 미국 기업 100곳. 가격 차익보다 배당 현금흐름이 중심이라, 시장이 옆으로 가도 버티는 힘이 있어요.</p>
+            <p class="emm-warn"><b>초보자 포인트</b> · 성과의 큰 부분이 배당 재투자예요. 이 계산기에는 SCHD 지수 데이터가 없어, S&amp;P500에서 ‘배당금 재투자 반영’을 켜 개념을 익히면 됩니다.</p>
+            <button type="button" class="emm-go-btn ghost" onclick="etfMapNotice('schd')">💡 배당 재투자는 어떻게 볼까요?</button>
+          </div>
+          <div class="emm-card">
+            <div class="emm-card-h">
+              <span class="emm-card-t">TQQQ</span>
+              <span class="emm-chip">프로셰어즈 나스닥100</span>
+              <span class="emm-chip mult">3배</span>
+            </div>
+            <p>나스닥100 하루 수익률의 3배. 2010년대 긴 상승장에서 크게 불었지만 2022년에는 -80%를 겪었습니다. 같은 기간 1배와 나란히 비교해 보면 차이가 보여요.</p>
+            <p class="emm-warn"><b>초보자 포인트</b> · 3배는 ‘짧게 검증하는 상품’. 적립 금액을 감당 가능한 선으로 정하고, 1배와 3배 결과를 나란히 놓고 보세요.</p>
+            <button type="button" class="emm-go-btn" onclick="etfMapPick('IXIC',3,'TQQQ')">📊 나스닥100 3배로 계산해 보기</button>
+          </div>
+        </div>
+        <div class="emm-note">
+          <strong>여기 없는 ETF도 근사해서 볼 수 있어요.</strong> 같은 지수·배율의 티커를 누르면 됩니다. 예) IVV → S&amp;P500 1배, QLD → 나스닥100 2배, SPXL → S&amp;P500 3배.
+        </div>
+      </div>
+
+      <div class="emm-disclaimer">
+        <b>ETF는 원금 손실이 가능한 상품이며, 과거 수익률이 미래 수익률을 보장하지 않습니다. 모든 투자 결정과 그 결과의 책임은 투자자 본인에게 있습니다.</b><br>
+        이 맵은 상품 구조를 공부하기 위한 교육·참고용 자료이며, 특정 상품의 매수·매도 권유가 아닙니다. 실시간 시세가 아닌 과거 일간 종가 시뮬레이션만 제공합니다.
+      </div>
+    </div>
+    <div class="emm-foot">
+      <button type="button" onclick="closeEtfMapModal()">닫고 계산기로 돌아가기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 🗺️ 한눈에 보는 미국 ETF 맵 · 한국인 인기 ETF — 구조 안내와 계산기 연결 */
+var ETF_MAP_LONG_ROWS = [
+  { label: "🇺🇸 S&P500", sub: "미국 대표 500개 기업", cells: [
+    { t: "VOO·IVV·SPY", lv: "1배", idx: "GSPC", lev: 1 },
+    { t: "SSO", lv: "2배", idx: "GSPC", lev: 2 },
+    { t: "UPRO·SPXL", lv: "3배", idx: "GSPC", lev: 3 }
+  ] },
+  { label: "💻 나스닥100", sub: "미국 기술주 100곳", cells: [
+    { t: "QQQ·QQQM", lv: "1배", idx: "IXIC", lev: 1 },
+    { t: "QLD", lv: "2배", idx: "IXIC", lev: 2 },
+    { t: "TQQQ", lv: "3배", idx: "IXIC", lev: 3 }
+  ] },
+  { label: "🔌 미국 반도체", sub: "반도체 기업 바구니", cells: [
+    { t: "SOXX·SMH", lv: "1배", idx: "SOX", lev: 1 },
+    { t: "USD", lv: "2배", idx: "SOX", lev: 2 },
+    { t: "SOXL", lv: "3배", idx: "SOX", lev: 3 }
+  ] },
+  { label: "🏦 미국 장기채 20년+", sub: "금리와 반대로 움직여요", cells: [
+    { t: "TLT", lv: "1배", idx: "TLT", lev: 1 },
+    { t: "UBT", lv: "2배", idx: "TLT", lev: 2 },
+    { t: "TMF", lv: "3배", idx: "TLT", lev: 3 }
+  ] },
+  { label: "🥇 금 · 금광주", sub: "금 현물 / 금광 기업", cells: [
+    { t: "GLD·IAU", lv: "1배", notice: "gold" },
+    { t: "UGL", lv: "2배", notice: "gold" },
+    { t: "GDXU", lv: "3배", idx: "GDX", lev: 3 }
+  ] },
+  { label: "🇰🇷 한국", sub: "MSCI 한국 지수", cells: [
+    { t: "EWY", lv: "1배", idx: "EWY", lev: 1 },
+    { t: "", lv: "2배" },
+    { t: "KORU", lv: "3배", idx: "EWY", lev: 3 }
+  ] },
+  { label: "🇨🇳 중국", sub: "계산기는 H지수로 근사", cells: [
+    { t: "FXI", lv: "1배", idx: "HSCE", lev: 1 },
+    { t: "XPP", lv: "2배", idx: "HSCE", lev: 2 },
+    { t: "YINN", lv: "3배", idx: "HSCE", lev: 3 }
+  ] }
+];
+var ETF_MAP_INV_ROWS = [
+  { label: "🇺🇸 S&P500", sub: "지수가 내리면 오르는 구조", cells: [
+    { t: "SH", lv: "-1배" }, { t: "SDS", lv: "-2배" }, { t: "SPXU", lv: "-3배" }
+  ] },
+  { label: "💻 나스닥100", sub: "지수가 내리면 오르는 구조", cells: [
+    { t: "PSQ", lv: "-1배" }, { t: "QID", lv: "-2배" }, { t: "SQQQ", lv: "-3배" }
+  ] },
+  { label: "🔌 미국 반도체", sub: "지수가 내리면 오르는 구조", cells: [
+    { t: "", lv: "-1배" }, { t: "SSG", lv: "-2배" }, { t: "SOXS", lv: "-3배" }
+  ] },
+  { label: "🏦 미국 장기채 20년+", sub: "금리가 오르면 오르는 구조", cells: [
+    { t: "TBF", lv: "-1배" }, { t: "TBT", lv: "-2배" }, { t: "TMV", lv: "-3배" }
+  ] },
+  { label: "🥇 금 · 금광주", sub: "금이 내리면 오르는 구조", cells: [
+    { t: "DGZ", lv: "-1배" }, { t: "DZZ", lv: "-2배" }, { t: "JDST", lv: "-3배" }
+  ] }
+];
+var ETF_MAP_NOTICES = {
+  inv: "인버스·숏 ETF는 장기 적립 시 음의 복리(변동성 손실) 위험이 커서 이 계산기에서는 계산하지 않아요. 구조를 이해하는 교육용 맵으로만 안내합니다.",
+  gold: "금 현물(GLD·IAU·UGL)의 일간 가격 데이터는 이 계산기에 없어요. 같은 행의 금광주 3배(GDXU)를 누르면 금광주(GDX) 데이터로 체험할 수 있습니다.",
+  schd: "SCHD(배당주 지수) 일간 데이터는 이 계산기에 없어요. 대신 S&P500을 고르고 ‘배당금 재투자 반영’ 스위치를 켜면 배당 복리 효과를 확인할 수 있습니다.",
+  none: "이 칸에 해당하는 상품은 없거나 이 계산기에서 지원하지 않아요."
+};
+function etfMapCellsHTML(cells) {
+  return cells.map(function (c) {
+    if (!c.t) {
+      return '<div class="emm-badge none"><span class="eb-lv">' + c.lv + '</span><span class="eb-t">—</span><span class="eb-go">없음</span></div>';
+    }
+    if (c.idx) {
+      return '<button type="button" class="emm-badge" data-idx="' + c.idx + '" data-lev="' + c.lev + '" onclick="etfMapPick(\'' + c.idx + '\',' + c.lev + ',\'' + c.t + '\')">'
+        + '<span class="eb-lv">' + c.lv + '</span><span class="eb-t">' + c.t + '</span><span class="eb-go">계산 →</span></button>';
+    }
+    return '<button type="button" class="emm-badge off" onclick="etfMapNotice(\'' + (c.notice || 'inv') + '\')">'
+      + '<span class="eb-lv">' + c.lv + '</span><span class="eb-t">' + c.t + '</span><span class="eb-go">안내</span></button>';
+  }).join("");
+}
+function etfMapRenderRows() {
+  var longBox = document.getElementById("etfMapLongRows");
+  var invBox = document.getElementById("etfMapInvRows");
+  if (longBox) {
+    longBox.innerHTML = ETF_MAP_LONG_ROWS.map(function (row) {
+      return '<div class="emm-row"><div class="emm-row-h"><span class="emm-row-label">' + row.label + '</span><span class="emm-row-sub">' + row.sub + '</span></div>'
+        + '<div class="emm-cells">' + etfMapCellsHTML(row.cells) + '</div></div>';
+    }).join("");
+  }
+  if (invBox) {
+    invBox.innerHTML = ETF_MAP_INV_ROWS.map(function (row) {
+      return '<div class="emm-row"><div class="emm-row-h"><span class="emm-row-label">' + row.label + '</span><span class="emm-row-sub">' + row.sub + '</span></div>'
+        + '<div class="emm-cells">' + etfMapCellsHTML(row.cells) + '</div></div>';
+    }).join("");
+  }
+}
+function etfMapTab(name) {
+  var root = document.getElementById("etfMapModal");
+  if (!root) return;
+  var tabs = root.querySelectorAll(".emm-tab");
+  for (var i = 0; i < tabs.length; i++) {
+    var on = tabs[i].getAttribute("data-etab") === name;
+    tabs[i].classList.toggle("active", on);
+    tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+  }
+  var panes = root.querySelectorAll(".emm-pane");
+  for (var j = 0; j < panes.length; j++) {
+    panes[j].classList.toggle("hidden", panes[j].getAttribute("data-epane") !== name);
+  }
+  var body = root.querySelector(".emm-body");
+  if (body) body.scrollTop = 0;
+}
+function etfMapDir(dir) {
+  var root = document.getElementById("etfMapModal");
+  if (!root) return;
+  var btns = root.querySelectorAll(".emm-seg-btn");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", btns[i].getAttribute("data-edir") === dir);
+  var panes = root.querySelectorAll("[data-edir-pane]");
+  for (var j = 0; j < panes.length; j++) panes[j].classList.toggle("hidden", panes[j].getAttribute("data-edir-pane") !== dir);
+  var notes = root.querySelectorAll("[data-edir-note]");
+  for (var k = 0; k < notes.length; k++) notes[k].classList.toggle("hidden", notes[k].getAttribute("data-edir-note") !== dir);
+}
+function etfMapRefreshActive() {
+  var root = document.getElementById("etfMapModal");
+  if (!root) return;
+  var btns = root.querySelectorAll(".emm-badge[data-idx]");
+  for (var i = 0; i < btns.length; i++) {
+    var on = btns[i].getAttribute("data-idx") === state.idx && btns[i].getAttribute("data-lev") === String(state.lev);
+    btns[i].classList.toggle("on", on);
+  }
+}
+function openEtfMapModal(tab) {
+  var el = document.getElementById("etfMapModal");
+  if (!el) return;
+  etfMapTab(tab || "map");
+  etfMapDir("long");
+  etfMapRefreshActive();
+  el.classList.remove("hidden");
+  document.body.classList.add("emm-open");
+}
+function closeEtfMapModal() {
+  var el = document.getElementById("etfMapModal");
+  if (el) el.classList.add("hidden");
+  document.body.classList.remove("emm-open");
+}
+function etfMapNotice(kind) {
+  if (typeof showShareToast === "function") showShareToast(ETF_MAP_NOTICES[kind] || ETF_MAP_NOTICES.none);
+}
+/* 티커 → 계산기 세팅 (지원하는 지수·1·2·3배만) */
+function etfMapPick(idx, lev, label) {
+  try {
+    if (typeof IDX_META === "undefined" || !IDX_META[idx]) { etfMapNotice("none"); return; }
+    state.idx = idx;
+    state.lev = String(lev);
+    state.divYield = IDX_META[idx].div;
+    state.dipTrigger = lev === 1 ? 20 : (lev === 2 ? 30 : 40);
+    var minD = getFirstValidDate(idx);
+    if (!state.startDate || state.startDate < minD) state.startDate = minD;
+    saveState(); syncUI(); runAll();
+    closeEtfMapModal();
+    if (typeof showShareToast === "function") showShareToast(label + " · " + IDX_META[idx].name + " " + lev + "배로 계산기를 세팅했어요");
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+  } catch (err) { /* noop */ }
+}
+etfMapRenderRows();
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" || e.keyCode === 27) closeEtfMapModal();
+});
+</script>
+
 </body>
 </html>
