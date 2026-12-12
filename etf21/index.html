@@ -19,36 +19,60 @@
 <meta name="twitter:description" content="나스닥100·레버리지(TQQQ)와 미국채 20년+(TLT·TMF) 적립식 복리 시뮬레이터. 원화·달러 지원, 교육용.">
 <style>
   :root {
-    --bg: #f4f6fb;
-    --surface: #ffffff;
-    --surface-2: #f1f5f9;
-    --border: #e2e8f0;
-    --text: #0f172a;
-    --text-muted: #64748b;
-    --primary: #2563eb;
-    --primary-weak: rgba(37, 99, 235, 0.1);
-    --green: #059669;
-    --red: #dc2626;
-    --red-weak: rgba(220, 38, 38, 0.1);
-    --amber: #d97706;
-    --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    --bg: #F8FAF9;
+    --surface: #FFFFFF;
+    --surface-2: #F1F6F4;
+    --border: #DEEAE6;
+    --text: #0B2B26;
+    --text-muted: #5C7671;
+    --primary: #0F5248;
+    --primary-deep: #0A302B;
+    --primary-mid: #0E423B;
+    --primary-weak: rgba(15, 82, 72, 0.09);
+    --btn-grad: linear-gradient(135deg, #0E423B 0%, #0F5549 58%, #146B5E 100%);
+    --accent: #E06D5A;
+    --accent-2: #F48472;
+    --accent-deep: #C24E38;
+    --accent-weak: rgba(224, 109, 90, 0.10);
+    --peach: #FFCDBC;
+    --gold: #D97706;
+    --gold-bright: #FBBF24;
+    --num-a: #0A302B;
+    --num-b: #C24E38;
+    --green: #0E7C5A;
+    --red: #C2362B;
+    --red-weak: rgba(194, 54, 43, 0.08);
+    --amber: #B45309;
+    --shadow: 0 6px 20px rgba(10, 48, 43, 0.06);
     --radius: 16px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #263248;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-weak: rgba(59, 130, 246, 0.16);
-      --green: #10b981;
-      --red: #f87171;
-      --red-weak: rgba(248, 113, 113, 0.16);
-      --amber: #fbbf24;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --bg: #071C18;
+      --surface: #0B2924;
+      --surface-2: #10352E;
+      --border: #1E4A42;
+      --text: #F2F7F5;
+      --text-muted: #9DB8B1;
+      --primary: #64CFBC;
+      --primary-deep: #0A302B;
+      --primary-mid: #0E423B;
+      --primary-weak: rgba(100, 207, 188, 0.14);
+      --btn-grad: linear-gradient(135deg, #1B5E55 0%, #24786B 60%, #2A8074 100%);
+      --accent: #F48472;
+      --accent-2: #FFA08E;
+      --accent-deep: #E06D5A;
+      --accent-weak: rgba(244, 132, 114, 0.14);
+      --peach: #FFCDBC;
+      --gold: #FBBF24;
+      --gold-bright: #FCD34D;
+      --num-a: #8FE3D1;
+      --num-b: #FFB3A3;
+      --green: #4FD1A5;
+      --red: #F58C82;
+      --red-weak: rgba(245, 140, 130, 0.14);
+      --amber: #FBBF24;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -64,6 +88,7 @@
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     font-variant-numeric: tabular-nums;
   }
+  ::selection { background: rgba(224, 109, 90, 0.24); color: var(--text); }
   .wrap {
     max-width: 1200px;
     margin: 0 auto;
@@ -72,16 +97,17 @@
   header { margin-bottom: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .brand-logo {
     width: 48px; height: 48px; flex: 0 0 auto; border-radius: 13px;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    box-shadow: 0 4px 14px rgba(15, 82, 72, 0.28);
   }
   .brand-text { min-width: 0; flex: 1 1 240px; }
   .badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
   .badge {
     font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    background: var(--primary-weak); color: var(--primary);
+    background: linear-gradient(135deg, rgba(255, 205, 188, 0.55), rgba(224, 109, 90, 0.16));
+    color: var(--primary-deep); border: 1px solid rgba(224, 109, 90, 0.28);
   }
   .updated { font-size: 12px; color: var(--text-muted); }
-  h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--primary); }
   .sub { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
 
   .layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -108,7 +134,7 @@
     border: 0; background: transparent; color: var(--text-muted);
     font-weight: 700; font-size: 14px; padding: 8px; border-radius: 9px; cursor: pointer;
   }
-  .tab-btn.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .tab-btn.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 5px rgba(10, 48, 43, 0.10), inset 0 -2px 0 var(--accent); }
   /* 통화 선택 토글 (원화 · 달러) */
   .cur-toggle {
     display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
@@ -118,7 +144,7 @@
     border: 0; background: transparent; color: var(--text-muted);
     font-weight: 800; font-size: 13.5px; padding: 8px 6px; border-radius: 9px; cursor: pointer;
   }
-  .cur-btn.active { background: var(--primary); color: #fff; box-shadow: 0 1px 6px rgba(37, 99, 235, 0.28); }
+  .cur-btn.active { background: var(--btn-grad); color: #fff; box-shadow: 0 2px 8px rgba(10, 48, 43, 0.26); }
   .fx-note { font-size: 11.5px; color: var(--text-muted); font-weight: 600; margin: 0 0 12px; }
   .field { margin-bottom: 13px; }
   .field:last-child { margin-bottom: 0; }
@@ -131,7 +157,7 @@
     border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
     border-radius: 10px; padding: 9px 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
   }
-  .chip-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .chip-btn.active { background: var(--btn-grad); border-color: transparent; color: #fff; box-shadow: 0 2px 8px rgba(10, 48, 43, 0.18); }
   .scroll-chips {
     display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
   }
@@ -140,11 +166,15 @@
     flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
     border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
-  .mini-chip.active { background: var(--primary-weak); border-color: var(--primary); color: var(--primary); }
+  .mini-chip.active { background: rgba(255, 205, 188, 0.42); border-color: var(--accent); color: var(--accent-deep); font-weight: 700; }
   .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   input[type="number"], input[type="date"], select {
     width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
     background: var(--surface-2); color: var(--text); font-size: 13.5px; font-weight: 600; font-family: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  input[type="number"]:focus, input[type="date"]:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(224, 109, 90, 0.14);
   }
   .quick-amts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
   .amt-pill {
@@ -164,9 +194,9 @@
     content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
     background: #fff; border-radius: 50%; transition: 0.2s;
   }
-  .switch input:checked + .slider { background: var(--primary); }
+  .switch input:checked + .slider { background: var(--btn-grad); }
   .switch input:checked + .slider:before { transform: translateX(18px); }
-  .sub-box { border-left: 3px solid var(--primary); padding-left: 10px; margin: 8px 0 12px; }
+  .sub-box { border-left: 3px solid var(--accent); padding-left: 10px; margin: 8px 0 12px; }
 
   /* BUSTUDY 스타일 3열 지표 카드 그리드 */
   .stat-grid {
@@ -179,17 +209,35 @@
     .stat-grid { grid-template-columns: repeat(3, 1fr); }
   }
   .stat-box {
+    position: relative;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 13px 10px;
+    padding: 14px 10px 13px;
     text-align: center;
     box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .stat-box::before {
+    content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 34px; height: 3px; border-radius: 0 0 3px 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+  }
+  .stat-box:first-child {
+    border-color: rgba(224, 109, 90, 0.38);
+    background: linear-gradient(180deg, rgba(255, 205, 188, 0.28) 0%, var(--surface) 72%);
   }
   .stat-box .s-label { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 5px; }
   .stat-box .s-val { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; }
   .stat-box .s-sub { font-size: 10.5px; font-weight: 700; color: var(--text-muted); margin-top: 3px; word-break: keep-all; }
   .c-blue { color: var(--primary); }
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .c-blue {
+      background-image: linear-gradient(100deg, var(--num-a) 0%, var(--num-b) 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+    }
+  }
   .c-green { color: var(--green); }
   .c-red { color: var(--red); }
   .c-amber { color: var(--amber); }
@@ -211,7 +259,7 @@
   th, td { padding: 8px 7px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; font-weight: 700; }
   th { font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
-  tr.highlight { background: var(--primary-weak); }
+  tr.highlight { background: var(--primary-weak); box-shadow: inset 3px 0 0 var(--accent); }
   .note-box {
     background: var(--surface-2); border-radius: 11px; padding: 11px 12px;
     font-size: 12.5px; color: var(--text-muted); margin-top: 12px;
@@ -232,18 +280,21 @@
   }
   .top-ad-banner {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
+    background:
+      radial-gradient(120% 160% at 100% 0%, rgba(224, 109, 90, 0.28) 0%, rgba(224, 109, 90, 0) 55%),
+      radial-gradient(90% 140% at 0% 100%, rgba(251, 191, 36, 0.14) 0%, rgba(251, 191, 36, 0) 60%),
+      linear-gradient(135deg, #0A302B 0%, #0E423B 62%, #0F5248 100%);
     color: #fff; border-radius: 14px; padding: 11px 14px; margin-bottom: 14px;
-    box-shadow: 0 6px 20px rgba(30, 58, 138, 0.22);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 24px rgba(10, 48, 43, 0.28);
+    border: 1px solid rgba(255, 205, 188, 0.22);
   }
   .top-ad-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .top-ad-tag {
     display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800;
-    color: #fde047; letter-spacing: 0.02em;
+    color: var(--gold-bright); letter-spacing: 0.02em;
   }
   .top-ad-title { font-size: 15px; font-weight: 800; line-height: 1.3; color: #fff; }
-  .top-ad-sub { font-size: 12.5px; font-weight: 600; color: #e2e8f0; }
+  .top-ad-sub { font-size: 12.5px; font-weight: 600; color: #D7E8E3; }
   .top-ad-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .top-ad-btn {
     display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
@@ -251,17 +302,17 @@
     white-space: nowrap; transition: transform 0.12s ease;
   }
   .top-ad-btn:active { transform: scale(0.97); }
-  .top-ad-btn.call { background: #fde047; color: #0f172a; }
-  .top-ad-btn.site { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+  .top-ad-btn.call { background: linear-gradient(135deg, #FCD34D 0%, #FBBF24 100%); color: #3B2210; }
+  .top-ad-btn.site { background: rgba(255, 205, 188, 0.16); color: #fff; border: 1px solid rgba(255, 205, 188, 0.42); }
   /* 🎄 12월 크리스마스 이벤트 띠 */
   .top-ad-event {
     flex: 1 1 100%; min-width: 0;
     display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
-    background: linear-gradient(90deg, #fef08a 0%, #fde047 45%, #fbbf24 100%);
-    color: #3b2504; border-radius: 10px; padding: 8px 12px;
+    background: linear-gradient(90deg, #FFCDBC 0%, #FBBF24 55%, #F59E0B 100%);
+    color: #3B2210; border-radius: 10px; padding: 8px 12px;
     font-size: 13px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em;
-    box-shadow: 0 3px 12px rgba(251, 191, 36, 0.38);
-    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 3px 12px rgba(224, 109, 90, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.5);
   }
   .top-ad-event strong { font-weight: 900; text-decoration: underline; text-underline-offset: 2px; }
 
@@ -269,8 +320,8 @@
   .next-step-card { display: grid; gap: 10px; margin-top: 14px; }
   .house-banner {
     display: flex; align-items: center; gap: 12px; text-decoration: none;
-    background: linear-gradient(135deg, var(--primary-weak), rgba(37, 99, 235, 0.16));
-    border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px;
+    background: linear-gradient(135deg, rgba(255, 205, 188, 0.4) 0%, rgba(255, 255, 255, 0.92) 58%, var(--primary-weak) 100%);
+    border: 1px solid rgba(224, 109, 90, 0.28); border-radius: 14px; padding: 13px 15px;
     color: var(--text); box-shadow: var(--shadow);
   }
   .house-banner:active { transform: scale(0.995); }
@@ -281,8 +332,8 @@
   .tax-cta {
     display: flex; align-items: center; justify-content: center; gap: 7px; text-align: center; text-decoration: none;
     padding: 12px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 800; line-height: 1.4;
-    color: #fff; background: linear-gradient(135deg, #0f766e 0%, #059669 100%);
-    border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
+    color: #fff; background: linear-gradient(135deg, #0E423B 0%, #0F5248 62%, #146B5E 100%);
+    border: 1px solid rgba(255, 205, 188, 0.26); box-shadow: 0 6px 18px rgba(10, 48, 43, 0.24);
   }
   .tax-cta:active { transform: scale(0.99); }
 
@@ -305,8 +356,8 @@
     border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
   }
   .lecture-btn:active { transform: scale(0.985); }
-  .lecture-btn.primary { background: linear-gradient(135deg, #059669, #047857); color: #fff; border-color: rgba(255, 255, 255, 0.16); box-shadow: 0 5px 16px rgba(5, 150, 105, 0.22); }
-  .lecture-btn.blue { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .lecture-btn.primary { background: var(--btn-grad); color: #fff; border-color: rgba(255, 205, 188, 0.3); box-shadow: 0 5px 16px rgba(10, 48, 43, 0.22); }
+  .lecture-btn.blue { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%); color: #fff; border-color: rgba(255, 205, 188, 0.35); box-shadow: 0 5px 16px rgba(224, 109, 90, 0.26); }
   .lecture-btn.yt { background: #dc2626; color: #fff; border-color: #dc2626; }
   .yt-channel-banner {
     display: flex; align-items: center; gap: 13px; text-decoration: none; margin-top: 14px;
@@ -329,7 +380,7 @@
   .share-toast {
     position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
     transform: translate(-50%, 14px); opacity: 0; pointer-events: none;
-    background: #0f172a; color: #fff; font-size: 13px; font-weight: 700;
+    background: var(--primary-deep); color: #fff; font-size: 13px; font-weight: 700;
     padding: 10px 16px; border-radius: 999px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
     transition: opacity 0.22s ease, transform 0.22s ease; z-index: 9998;
     max-width: calc(100% - 32px); text-align: center; line-height: 1.4;
@@ -360,8 +411,8 @@
     <svg class="brand-logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="왕교수 주식재테크 로고">
       <defs>
         <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1e40af"/>
-          <stop offset="100%" stop-color="#2563eb"/>
+          <stop offset="0%" stop-color="#0A302B"/>
+          <stop offset="100%" stop-color="#0F5549"/>
         </linearGradient>
         <linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#fde047"/>
@@ -369,10 +420,10 @@
         </linearGradient>
       </defs>
       <rect width="64" height="64" rx="16" fill="url(#logoBg)"/>
-      <path d="M12 44 L24 33 L33 39 L48 20" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M40 20 H49 V29" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 44 L24 33 L33 39 L48 20" fill="none" stroke="#FFCDBC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M40 20 H49 V29" fill="none" stroke="#FFCDBC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M22 17 L26 22 L32 14 L38 22 L42 17 L40 25 H24 Z" fill="url(#logoGold)"/>
-      <text x="32" y="55" text-anchor="middle" font-size="9.5" font-weight="800" fill="#e2e8f0" font-family="Pretendard, sans-serif">WANG</text>
+      <text x="32" y="55" text-anchor="middle" font-size="9.5" font-weight="800" fill="#EAF6F2" font-family="Pretendard, sans-serif">WANG</text>
     </svg>
     <div class="brand-text">
       <div class="badge-row">
@@ -600,7 +651,7 @@
         <div class="chart-toolbar">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a class="btn-dl" id="csvLink" download="wang_backtest.csv" href="#">📥 엑셀(CSV) 다운로드</a>
-            <button class="btn-dl" onclick="openShortsModal()" style="background:var(--primary); color:#fff; border-color:var(--primary);">🎬 쇼츠 영상 만들기</button>
+            <button class="btn-dl" onclick="openShortsModal()" style="background:var(--btn-grad); color:#fff; border-color:transparent;">🎬 쇼츠 영상 만들기</button>
             <button class="btn-dl" id="shareResultBtn" onclick="shareResult()">🔗 계산 결과 복사·공유</button>
           </div>
           <div style="display:flex; align-items:center; gap:10px;">
@@ -1362,7 +1413,7 @@ function buildCsvLink(series) {
 function renderChart(results) {
   const box = document.getElementById("growthChart");
   const legendEl = document.getElementById("chartLegend");
-  const colors = { 1: "#64748b", 2: "#10b981", 3: "#2563eb" };
+  const colors = { 1: "#4F8A7D", 2: "#D97706", 3: "#E06D5A" };
   legendEl.innerHTML = results.map(x => `<span><span class="dot" style="background:${colors[x.lev]}"></span>${levLongLabel(state.idx, x.lev)}</span>`).join("")
     + `<span><span class="dot" style="background:#94a3b8"></span>투자원금</span>`;
 
@@ -1488,7 +1539,7 @@ init();
 </script>
 
 <!-- 쇼츠 영상 제작 모달 -->
-<div id="shortsModal" class="hidden" style="position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.82); backdrop-filter:blur(4px); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px 12px calc(16px + env(safe-area-inset-bottom)); overflow-y:auto;">
+<div id="shortsModal" class="hidden" style="position:fixed; inset:0; z-index:9999; background:rgba(7,28,24,0.84); backdrop-filter:blur(4px); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px 12px calc(16px + env(safe-area-inset-bottom)); overflow-y:auto;">
   <div style="background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:18px; width:100%; max-width:440px; padding:14px; box-shadow:0 20px 50px rgba(0,0,0,0.4);">
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
       <strong style="font-size:15px;">🎬 9:16 쇼츠 영상 만들기</strong>
@@ -1503,7 +1554,7 @@ init();
       </select>
     </div>
 
-    <div style="display:flex; justify-content:center; background:#e2e8f0; border-radius:14px; padding:8px; margin-bottom:10px;">
+    <div style="display:flex; justify-content:center; background:var(--surface-2); border-radius:14px; padding:8px; margin-bottom:10px;">
       <canvas id="shortsCanvas" width="540" height="960" style="width:100%; max-width:250px; aspect-ratio:9/16; border-radius:10px; background:#ffffff; box-shadow:0 6px 20px rgba(0,0,0,0.18);"></canvas>
     </div>
 
@@ -1511,7 +1562,7 @@ init();
 
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
       <button id="shortsPreviewBtn" onclick="previewShorts()" style="border:1px solid var(--border); background:var(--surface-2); color:var(--text); border-radius:10px; padding:10px; font-size:13.5px; font-weight:700; cursor:pointer;">▶️ 미리보기 재생</button>
-      <a id="shortsPickleMainBtn" onclick="saveShortsReq()" href="prompt:미니앱에서 고른 조건으로 30초 정식 MP4 쇼츠 영상을 만들어 채팅으로 보내 주세요." style="display:flex; align-items:center; justify-content:center; border:0; background:var(--primary); color:#fff; border-radius:10px; padding:10px; font-size:13px; font-weight:700; text-decoration:none; text-align:center;">🎬 정식 MP4 받기</a>
+      <a id="shortsPickleMainBtn" onclick="saveShortsReq()" href="prompt:미니앱에서 고른 조건으로 30초 정식 MP4 쇼츠 영상을 만들어 채팅으로 보내 주세요." style="display:flex; align-items:center; justify-content:center; border:0; background:var(--btn-grad); color:#fff; border-radius:10px; padding:10px; font-size:13px; font-weight:700; text-decoration:none; text-align:center;">🎬 정식 MP4 받기</a>
     </div>
     <div style="margin-top:8px; font-size:11.5px; color:var(--text-muted); text-align:center;">
       미리보기로 확인한 뒤 <strong>[🎬 정식 MP4 받기]</strong>를 누르면 피클이 갤러리 저장·유튜브 30초 규격의 고화질 MP4를 채팅으로 바로 보내드려요.
@@ -1630,18 +1681,18 @@ function drawShortsFrame(progress) {
   ctx.fillRect(0, 0, W, H);
 
   // 상단 포인트 바
-  ctx.fillStyle = "#2563eb";
+  ctx.fillStyle = "#0F5248";
   ctx.fillRect(0, 0, W, 12);
 
   // 상단 배지
   drawRoundedRect(ctx, 44, 52, 340, 42, 21);
-  ctx.fillStyle = "#eff6ff";
+  ctx.fillStyle = "#FFF1EC";
   ctx.fill();
-  ctx.fillStyle = "#1d4ed8";
+  ctx.fillStyle = "#C24E38";
   ctx.font = "700 20px Pretendard, sans-serif";
   ctx.fillText("📚 교육·학습용 지수 시뮬레이션 (권유 아님)", 62, 80);
 
-  ctx.fillStyle = "#64748b";
+  ctx.fillStyle = "#5C7671";
   ctx.font = "700 21px JetBrains Mono, monospace";
   ctx.textAlign = "right";
   ctx.fillText(`${state.startDate.slice(0,7)} ~ ${state.endDate.slice(0,7)}`, W - 44, 80);
@@ -1649,7 +1700,7 @@ function drawShortsFrame(progress) {
 
   // 제목 (최대 2줄)
   const titleText = (document.getElementById("shortsTitleInput").value || buildDefaultShortsTitle()).trim();
-  ctx.fillStyle = "#0f172a";
+  ctx.fillStyle = "#0A302B";
   ctx.font = "800 38px Pretendard, sans-serif";
   const words = titleText.split(" ");
   let line1 = "", line2 = "";
@@ -1669,27 +1720,27 @@ function drawShortsFrame(progress) {
 
   // 현재 연도 & 평가액 카드
   drawRoundedRect(ctx, 44, 236, W - 88, 176, 20);
-  ctx.fillStyle = "#f8fafc";
+  ctx.fillStyle = "#F8FAF9";
   ctx.fill();
-  ctx.strokeStyle = "#e2e8f0";
+  ctx.strokeStyle = "#DEEAE6";
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = "#475569";
+  ctx.fillStyle = "#5C7671";
   ctx.font = "700 26px JetBrains Mono, monospace";
   ctx.fillText(`📅 ${cur.d.slice(0, 7)}`, 72, 286);
 
   ctx.textAlign = "right";
-  ctx.fillStyle = curRet >= 0 ? "#059669" : "#dc2626";
+  ctx.fillStyle = curRet >= 0 ? "#0E7C5A" : "#C2362B";
   ctx.font = "800 28px JetBrains Mono, monospace";
   ctx.fillText(`${curRet >= 0 ? "+" : ""}${curRet.toFixed(1)}%`, W - 72, 286);
   ctx.textAlign = "left";
 
-  ctx.fillStyle = "#2563eb";
+  ctx.fillStyle = "#0F5248";
   ctx.font = "800 62px Pretendard, sans-serif";
   ctx.fillText(fmtShortsWon(cur.val), 72, 366);
 
-  ctx.fillStyle = "#64748b";
+  ctx.fillStyle = "#5C7671";
   ctx.font = "600 22px Pretendard, sans-serif";
   ctx.fillText(`누적 원금 ${fmtShortsWon(cur.principal)}`, 72, 398);
 
@@ -1713,13 +1764,13 @@ function drawShortsFrame(progress) {
   };
 
   // 눈금선
-  ctx.strokeStyle = "#e2e8f0";
+  ctx.strokeStyle = "#DEEAE6";
   ctx.lineWidth = 1.5;
   for (let k = 0; k <= 4; k++) {
     const y = cY + (cH * k) / 4;
     ctx.beginPath(); ctx.moveTo(cX, y); ctx.lineTo(cX + cW, y); ctx.stroke();
     const rawV = state.logScale ? Math.pow(10, maxV - (span * k) / 4) : maxV - (span * k) / 4;
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = "#8AA39D";
     ctx.font = "600 18px JetBrains Mono, monospace";
     ctx.textAlign = "right";
     ctx.fillText(fmtShortWon(rawV), cX - 10, y + 6);
@@ -1729,7 +1780,7 @@ function drawShortsFrame(progress) {
   // 투자 원금 선 (점선)
   ctx.save();
   ctx.setLineDash([8, 6]);
-  ctx.strokeStyle = "#94a3b8";
+  ctx.strokeStyle = "#8AA39D";
   ctx.lineWidth = 3;
   ctx.beginPath();
   for (let i = 0; i <= curIdx; i++) {
@@ -1745,7 +1796,7 @@ function drawShortsFrame(progress) {
     const x = pxAt(i), y = pyAt(series[i].val);
     if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   }
-  ctx.strokeStyle = "#2563eb";
+  ctx.strokeStyle = "#0F5248";
   ctx.lineWidth = 6;
   ctx.lineJoin = "round";
   ctx.stroke();
@@ -1755,8 +1806,8 @@ function drawShortsFrame(progress) {
     ctx.lineTo(pxAt(0), cY + cH);
     ctx.closePath();
     const grad = ctx.createLinearGradient(0, cY, 0, cY + cH);
-    grad.addColorStop(0, "rgba(37, 99, 235, 0.24)");
-    grad.addColorStop(1, "rgba(37, 99, 235, 0.01)");
+    grad.addColorStop(0, "rgba(15, 82, 72, 0.26)");
+    grad.addColorStop(1, "rgba(15, 82, 72, 0.01)");
     ctx.fillStyle = grad;
     ctx.fill();
   }
@@ -1764,7 +1815,7 @@ function drawShortsFrame(progress) {
   // 현재 끝점 원
   ctx.beginPath();
   ctx.arc(pxAt(curIdx), pyAt(cur.val), 9, 0, Math.PI * 2);
-  ctx.fillStyle = "#2563eb";
+  ctx.fillStyle = "#E06D5A";
   ctx.fill();
   ctx.lineWidth = 3;
   ctx.strokeStyle = "#ffffff";
@@ -1775,25 +1826,25 @@ function drawShortsFrame(progress) {
     ? displayName(state.idx, sim.lev)
     : `${IDX_META[state.idx].name} · ${displayName(state.idx, sim.lev)}`;
   ctx.textAlign = "left";
-  ctx.fillStyle = "#1e293b";
+  ctx.fillStyle = "#0B2B26";
   ctx.font = "800 22px Pretendard, sans-serif";
   ctx.fillText(instLabel, 96, 936);
 
   const boxes = [
-    { label: "연복리(CAGR)", val: fmtPct(r.cagr), color: "#059669" },
-    { label: "최대낙폭(MDD)", val: fmtPct(r.mdd), color: "#dc2626" },
-    { label: "세후 수익률", val: fmtPct(r.afterTaxRet), color: "#2563eb" }
+    { label: "연복리(CAGR)", val: fmtPct(r.cagr), color: "#0E7C5A" },
+    { label: "최대낙폭(MDD)", val: fmtPct(r.mdd), color: "#C2362B" },
+    { label: "세후 수익률", val: fmtPct(r.afterTaxRet), color: "#D97706" }
   ];
   const bw = (W - 88 - 20) / 3;
   boxes.forEach((b, idx) => {
     const bx = 44 + idx * (bw + 10);
     drawRoundedRect(ctx, bx, 954, bw, 112, 16);
-    ctx.fillStyle = "#f8fafc";
+    ctx.fillStyle = "#F8FAF9";
     ctx.fill();
-    ctx.strokeStyle = "#e2e8f0";
+    ctx.strokeStyle = "#DEEAE6";
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    ctx.fillStyle = "#64748b";
+    ctx.fillStyle = "#5C7671";
     ctx.font = "700 20px Pretendard, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(b.label, bx + bw / 2, 992);
@@ -1805,17 +1856,17 @@ function drawShortsFrame(progress) {
 
   // 하단 브랜딩 & 면책
   drawRoundedRect(ctx, 44, 1094, W - 88, 92, 16);
-  ctx.fillStyle = "#eff6ff";
+  ctx.fillStyle = "#FFF1EC";
   ctx.fill();
-  ctx.fillStyle = "#1e3a8a";
+  ctx.fillStyle = "#0A302B";
   ctx.font = "800 24px Pretendard, sans-serif";
   ctx.textAlign = "center";
   ctx.fillText("왕교수 주식재테크TV (@etf21TV)", W / 2, 1134);
-  ctx.fillStyle = "#3b82f6";
+  ctx.fillStyle = "#C24E38";
   ctx.font = "700 20px Pretendard, sans-serif";
   ctx.fillText('"부자는 복리를 믿고, 공부하고 적립하며 인내합니다."', W / 2, 1168);
 
-  ctx.fillStyle = "#94a3b8";
+  ctx.fillStyle = "#8AA39D";
   ctx.font = "500 17px Pretendard, sans-serif";
   ctx.fillText("※ 과거 지수 기반 교육·참고용 시뮬레이션이며 투자 권유가 아닙니다.", W / 2, 1232);
   ctx.textAlign = "left";
