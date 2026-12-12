@@ -760,7 +760,7 @@
         </div>
         <div class="lecture-actions">
           <a class="lecture-btn primary" href="https://forms.gle/tSDnLa1L9hhQfvbJA" target="_blank" rel="noopener">🎓 무료 특강·재능기부 출강 신청</a>
-          <a class="lecture-btn blue" href="https://forms.gle/tSDnLa1L9hhQfvbJA" target="_blank" rel="noopener">📩 1:1 무료 계좌개설 안내</a>
+          <button type="button" class="lecture-btn blue" onclick="openSamsungGuideModal()">📩 1:1 무료 계좌개설 안내</button>
           <a class="lecture-btn" href="tel:061-684-2220">📞 강의·상담 문의 061-684-2220</a>
           <a class="lecture-btn yt" href="https://www.youtube.com/@etf21TV" target="_blank" rel="noopener">▶️ 유튜브 왕교수 주식재테크TV</a>
         </div>
@@ -2193,5 +2193,120 @@ async function shareResult() {
   } catch (e) { /* noop */ }
 })();
 </script>
+function openSamsungGuideModal() {
+  var el = document.getElementById("samsungGuideModal");
+  if (el) el.classList.remove("hidden");
+}
+function closeSamsungGuideModal() {
+  var el = document.getElementById("samsungGuideModal");
+  if (el) el.classList.add("hidden");
+}
+</script>
+
+<!-- 삼성증권 mPOP 5단계 계좌개설 안내 모달 -->
+<div id="samsungGuideModal" class="hidden" onclick="if(event.target===this) closeSamsungGuideModal()" style="position:fixed; inset:0; z-index:9999; background:rgba(7,28,24,0.82); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:12px 12px calc(16px + env(safe-area-inset-bottom));">
+  <div style="background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:18px; width:100%; max-width:560px; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 24px 60px rgba(0,0,0,0.45); overflow:hidden;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px 16px; background:linear-gradient(135deg,#0A302B,#0F5248); color:#fff;">
+      <div>
+        <strong style="font-size:15px; display:block;">📘 삼성증권 mPOP 초보자 5단계 안내</strong>
+        <span style="font-size:11.5px; color:rgba(255,255,255,0.82);">2026년 12월 앱 화면 기준 · 왕교수(안왕섭)</span>
+      </div>
+      <button type="button" onclick="closeSamsungGuideModal()" style="border:0; background:rgba(255,255,255,0.16); color:#fff; border-radius:8px; padding:6px 10px; font-weight:700; font-size:12.5px; cursor:pointer; flex-shrink:0;">✕ 닫기</button>
+    </div>
+
+    <div style="padding:14px 16px; overflow-y:auto; font-size:13px; line-height:1.65; display:grid; gap:12px;">
+      <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:12.5px;">
+        스마트폰 하나로 <strong>계좌개설 → 미국주식 매수 → 자동 적립 → 공모주 청약</strong>까지 다섯 단계로 끝냅니다.<br>
+        모든 단계는 화면 아래 <strong>'줄 세 개(≡) 메뉴'</strong>에서 시작합니다.
+      </div>
+
+      <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px;">
+        <div style="font-weight:800; color:#0F5248; margin-bottom:4px;">0. 다섯 단계 한눈에 보기</div>
+        <div style="font-size:12.5px;">
+          • <strong>1단계</strong> 계좌개설(주식거래+CMA, 투자성향 설문) — 10~15분<br>
+          • <strong>2단계</strong> 투자권유대행인 등록(코드 <strong>TS 0406</strong>) — 2~3분<br>
+          • <strong>3단계</strong> 해외주식거래 + 통합증거금 신청 — 3분<br>
+          • <strong>4단계</strong> 레버리지 ETF/ETP 교육 이수와 등록 — 40~60분<br>
+          • <strong>5단계</strong> 매매·잔고·이체·모으기·공모주 — 손에 익을 때까지
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px;">
+        <div style="font-weight:800; color:#0F5248; margin-bottom:4px;">1단계. 계좌개설 — 주식거래(종합)+CMA</div>
+        <div style="font-size:12.5px;">
+          1. 플레이스토어/앱스토어에서 <strong>'삼성증권 mPOP'</strong> 설치·실행<br>
+          2. 하단 줄 세 개(≡) 메뉴 → 상단 <strong>'고객서비스'</strong> 클릭<br>
+          3. <strong>'계좌개설'</strong> → <strong>'주식거래(종합)+CMA'</strong> 선택<br>
+          4. 본인인증 후 신분증 촬영, 주소·직업·투자목적 입력<br>
+          5. 투자성향서 설문은 <strong>'적극적'</strong>을 선택해 초고위험 등급으로 설정<br>
+          <span style="color:var(--muted); font-size:11.5px;">※ 성향을 낮게 잡으면 레버리지 ETF·해외주식 거래가 막힐 수 있습니다. 실제 위험은 적립 원칙과 레버리지 상한으로 관리합니다.</span>
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px;">
+        <div style="font-weight:800; color:#0F5248; margin-bottom:4px;">2단계. 투자권유대행인 등록 — 코드 TS 0406</div>
+        <div style="font-size:12.5px;">
+          1. mPOP 로그인 → 하단 메뉴(≡) → <strong>'고객서비스'</strong><br>
+          2. 좌측 <strong>'신청/변경'</strong> 클릭<br>
+          3. 우측 화면을 아래로 올려 <strong>'투자권유대행인/모집인'</strong> 클릭<br>
+          4. <strong>'투자권유대행인 등록'</strong> → 코드란에 <strong>TS 0406</strong>(안왕섭) 입력<br>
+          5. 등록 가능 계좌 선택 → 완료<br>
+          <span style="color:var(--muted); font-size:11.5px;">※ 영문 두 글자 + 띄어쓰기 + 숫자 네 자리, <strong>'TS 0406'</strong> 그대로 입력하세요. (TS0406은 미인식)<br>※ 계좌 목록이 비어 있으면 1단계 개설 완료 안내 후 다시 시도하세요.</span>
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px;">
+        <div style="font-weight:800; color:#0F5248; margin-bottom:4px;">3단계. 해외주식 거래 + 통합증거금 신청</div>
+        <div style="font-size:12.5px;">
+          1. 하단 메뉴(≡) → <strong>'고객서비스'</strong> → <strong>'고객서비스이용신청'</strong><br>
+          2. <strong>'해외주식거래이용신청'</strong> 클릭 → 약관 동의 후 완료<br>
+          3. 같은 화면에서 <strong>'통합증거금신청'</strong>까지 완료<br>
+          <span style="color:var(--muted); font-size:11.5px;">※ 통합증거금을 신청하면 원화 예수금으로 미국주식을 바로 살 수 있습니다(환율 변동은 반영).</span>
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px;">
+        <div style="font-weight:800; color:#0F5248; margin-bottom:4px;">4단계. 레버리지 ETF·ETP — 교육 이수와 등록</div>
+        <div style="font-size:12.5px;">
+          <strong>(1) 교육 이수 — 금융투자교육원</strong><br>
+          1. <a href="https://www.kifin.or.kr" target="_blank" rel="noopener" style="color:#0F5248; font-weight:700;">kifin.or.kr</a> 접속 → 회원가입·로그인<br>
+          2. <strong>'레버리지 ETF/ETN'</strong> 과정 신청 및 수료 후 <strong>이수번호</strong> 메모<br><br>
+          <strong>(2) 앱 등록 — mPOP</strong><br>
+          1. 하단 메뉴(≡) → <strong>'고객서비스'</strong> → <strong>'고객서비스이용신청'</strong><br>
+          2. <strong>'파생ETF/ETP거래이용신청'</strong> → <strong>'ETP교육이수등록'</strong>에 번호 입력<br>
+          3. <strong>'해외ETP'</strong> 선택 후 거래 계좌 지정<br>
+          <span style="color:var(--muted); font-size:11.5px;">※ 해외 레버리지 ETF/ETP 거래 시 기본예탁금 1,000만 원이 계좌에 남아 있어야 합니다.</span>
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px;">
+        <div style="font-weight:800; color:#0F5248; margin-bottom:4px;">5단계. 매매·잔고·이체·모으기·공모주</div>
+        <div style="font-size:12.5px;">
+          • <strong>국내주식(삼성전자 등)</strong>: 주식/파생 → 국내주식 → 현재가 → 매수<br>
+          • <strong>해외주식(TQQQ 등)</strong>: 주식/파생 → 해외주식 → 해외주식 현재가 → 티커 검색 → 매수<br>
+          • <strong>잔고·이체</strong>: 자산/대출 → 계좌잔고(통합잔고) / 이체·출금(즉시이체)<br>
+          • <strong>주식모으기(자동 적립)</strong>: 해외주식 → 주식모으기 → 종목·금액·주기 선택<br>
+          • <strong>공모주 청약</strong>: 주식/파생 → 좌측 '권리/청약' → 우측 '공모주 청약'
+        </div>
+      </div>
+
+      <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:12px;">
+        <strong>자주 막히는 곳</strong><br>
+        • 투자권유대행인 코드 오류 → 띄어쓰기 포함 <strong>TS 0406</strong> 확인<br>
+        • 레버리지 상품 미표시 → 4단계 교육 이수·ETP 등록 확인<br>
+        • 해외ETP 신청 막힘 → 기본예탁금 1,000만 원 충족 확인<br><br>
+        <strong>참고 영상 · 블로그</strong><br>
+        • 영상: <a href="https://youtu.be/bMkTEtstS24" target="_blank" rel="noopener" style="color:#0F5248; font-weight:700;">삼성증권 계좌개설 유튜브 안내</a><br>
+        • 블로그: <a href="https://blog.naver.com/etf21/224287133985" target="_blank" rel="noopener" style="color:#0F5248; font-weight:700;">왕교수 블로그 글 안내</a><br>
+        <span style="color:var(--muted); display:block; margin-top:4px;">"계좌를 여는 데 15분, 자동 적립을 거는 데 5분이면 됩니다. 남는 일은 그 설정을 10년 동안 건드리지 않는 것입니다." — 왕교수</span>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:12px 16px; border-top:1px solid var(--border); background:var(--surface);">
+      <a href="https://forms.gle/tSDnLa1L9hhQfvbJA" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; justify-content:center; padding:10px; border-radius:10px; background:linear-gradient(135deg,#C4563F,#E06D5A); color:#fff; font-weight:800; font-size:12.5px; text-decoration:none;">📝 1:1 상담 신청하기</a>
+      <a href="tel:061-684-2220" style="display:inline-flex; align-items:center; justify-content:center; padding:10px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); color:var(--text); font-weight:800; font-size:12.5px; text-decoration:none;">📞 문의 061-684-2220</a>
+    </div>
+  </div>
+</div>
 </body>
 </html>
