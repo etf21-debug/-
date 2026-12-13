@@ -675,6 +675,108 @@
     background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 12.5px;
     font-weight: 800; cursor: pointer;
   }
+
+  /* ===== 🎯 목표 자산 역산 · ⚖️ 1배 vs 3배 비교 (2026-12-13 추가) ===== */
+  .tcalc-sec, .pcmp-sec { --tc-gold: #C9963F; --tc-gold-line: rgba(201, 150, 63, 0.45); margin-top: 14px; }
+  .tcalc-h, .pcmp-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .tcalc-title, .pcmp-title { font-size: 16px; font-weight: 900; letter-spacing: -0.01em; color: var(--text); }
+  .tcalc-sub, .pcmp-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.65; }
+  .tcalc-sub strong, .pcmp-sub strong { color: var(--text); font-weight: 800; }
+  .gold-chip {
+    font-size: 10.5px; font-weight: 900; color: #5B3A05; white-space: nowrap;
+    background: linear-gradient(135deg, #F7E3A8 0%, #E8C260 100%);
+    border: 1px solid #C9963F; border-radius: 999px; padding: 3px 9px;
+  }
+  .tcalc-block { margin-top: 11px; }
+  .tcalc-label { font-size: 12px; font-weight: 800; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .tcalc-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tcalc-chip {
+    font-family: inherit; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .tcalc-chip:hover { border-color: var(--tc-gold-line); }
+  .tcalc-chip.active { background: var(--btn-grad, var(--primary)); color: #fff; border-color: transparent; box-shadow: 0 2px 8px rgba(10, 48, 43, 0.18); }
+  .tcalc-chip.gold.active { background: linear-gradient(135deg, #B8860B 0%, #D4AF37 100%); color: #2A1D02; box-shadow: 0 2px 8px rgba(201, 150, 63, 0.28); }
+  .tcalc-inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .tcalc-input { flex: 1 1 130px; min-width: 0; }
+  .tcalc-age { width: 88px; flex: 0 0 auto; }
+  .tcalc-out {
+    margin-top: 12px; padding: 13px; border-radius: 14px;
+    border: 1px solid var(--tc-gold-line);
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.11) 0%, rgba(212, 175, 55, 0) 64%);
+  }
+  .tcalc-out .to-head { font-size: 12px; font-weight: 800; color: var(--text-muted); line-height: 1.6; }
+  .tcalc-out .to-big { font-size: 21px; font-weight: 900; color: var(--primary); letter-spacing: -0.02em; line-height: 1.4; margin-top: 3px; word-break: keep-all; }
+  .tcalc-out .to-big em { font-style: normal; color: #B8860B; }
+  .tcalc-out .to-line { font-size: 12.5px; color: var(--text); margin-top: 6px; line-height: 1.65; }
+  .tcalc-meter { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin-top: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+  .tcalc-meter .m-pr { background: #94A3B8; }
+  .tcalc-meter .m-pf { background: linear-gradient(90deg, #C9963F 0%, #FBBF24 100%); }
+  .tcalc-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-muted); margin-top: 6px; }
+  .tcalc-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  .tcalc-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 11px; }
+  .tcalc-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 9px; min-width: 0; }
+  .tcalc-cell .cl { font-size: 10.5px; font-weight: 800; color: var(--text-muted); line-height: 1.4; }
+  .tcalc-cell .cv { font-size: 13px; font-weight: 900; margin-top: 2px; color: var(--text); word-break: break-all; }
+  .tcalc-quote {
+    margin-top: 11px; padding: 9px 11px; border-radius: 0 9px 9px 0; border-left: 3px solid var(--tc-gold);
+    background: var(--surface-2); font-size: 12px; font-weight: 800; color: var(--text); line-height: 1.65;
+  }
+  .tcalc-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 11px; }
+  .tcalc-actions a, .tcalc-actions button {
+    flex: 1 1 150px; text-align: center; text-decoration: none; font-family: inherit; font-size: 12.5px; font-weight: 800;
+    border-radius: 10px; padding: 10px; cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  }
+  .tcalc-actions .primary { background: var(--btn-grad, var(--primary)); color: #fff; border-color: transparent; }
+  .tcalc-actions .call { background: linear-gradient(135deg, #FCD34D 0%, #FBBF24 100%); color: #3B2210; border-color: #C9963F; }
+  .tcalc-note { font-size: 11px; color: var(--text-muted); line-height: 1.75; margin-top: 9px; }
+  .tcalc-note b { color: var(--text); font-weight: 800; }
+  .pcmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 11px; }
+  .pcmp-box { border: 1px solid var(--border); border-radius: 13px; padding: 11px; background: var(--surface); min-width: 0; }
+  .pcmp-box.lev3 {
+    border-color: var(--tc-gold-line);
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.14) 0%, var(--surface) 66%);
+    box-shadow: 0 4px 16px rgba(201, 150, 63, 0.16);
+  }
+  .pcmp-tag { display: inline-block; font-size: 10px; font-weight: 900; border-radius: 999px; padding: 2px 7px; margin-bottom: 5px; background: var(--primary-weak); color: var(--primary); }
+  .pcmp-box.lev3 .pcmp-tag { background: rgba(201, 150, 63, 0.22); color: #7A5206; }
+  .pcmp-name { font-size: 13px; font-weight: 900; color: var(--text); }
+  .pcmp-val { font-size: 17.5px; font-weight: 900; color: var(--primary); margin-top: 3px; letter-spacing: -0.02em; word-break: break-all; }
+  .pcmp-box.lev3 .pcmp-val { color: #B8860B; }
+  .pcmp-rows { margin-top: 7px; display: grid; gap: 3px; }
+  .pcmp-row { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; }
+  .pcmp-row span:first-child { color: var(--text-muted); font-weight: 700; }
+  .pcmp-row span:last-child { font-weight: 800; color: var(--text); }
+  .pcmp-bars { margin-top: 12px; display: grid; gap: 6px; }
+  .pcmp-bar-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 7px; font-size: 11px; font-weight: 800; color: var(--text); }
+  .pcmp-track { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; height: 13px; overflow: hidden; }
+  .pcmp-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+  .pcmp-fill.l1 { background: linear-gradient(90deg, #4F8A7D 0%, #7FB3A5 100%); }
+  .pcmp-fill.l3 { background: linear-gradient(90deg, #C9963F 0%, #FBBF24 100%); }
+  .pcmp-gap {
+    margin-top: 11px; padding: 11px; border-radius: 12px; font-size: 13px; font-weight: 800; line-height: 1.6;
+    background: rgba(201, 150, 63, 0.12); border: 1px solid var(--tc-gold-line); color: var(--text);
+  }
+  .pcmp-gap em { font-style: normal; color: #B8860B; }
+  .pcmp-warn {
+    margin-top: 9px; padding: 10px 11px; border-radius: 10px; font-size: 11.3px; line-height: 1.75; color: var(--text);
+    background: rgba(194, 54, 43, 0.07); border: 1px solid rgba(194, 54, 43, 0.28);
+  }
+  .pcmp-warn b { font-weight: 900; }
+  @media (prefers-color-scheme: dark) {
+    .gold-chip { color: #2A1D02; }
+    .pcmp-box.lev3 .pcmp-tag { color: #FBBF24; }
+    .pcmp-box.lev3 .pcmp-val { color: #FBBF24; }
+    .tcalc-out .to-big em, .pcmp-gap em { color: #FBBF24; }
+    .tcalc-cell .cv { color: var(--text); }
+  }
+  @media (max-width: 430px) {
+    .pcmp-val { font-size: 15.5px; }
+    .tcalc-out .to-big { font-size: 19px; }
+    .tcalc-rows { gap: 6px; }
+    .tcalc-cell .cv { font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -945,6 +1047,8 @@
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a class="btn-dl" id="csvLink" download="wang_backtest.csv" href="#">📥 엑셀(CSV) 다운로드</a>
             <button class="btn-dl" onclick="openShortsModal()" style="background:var(--btn-grad); color:#fff; border-color:transparent;">🎬 쇼츠 영상 만들기</button>
+            <button class="btn-dl" onclick="scrollToId('targetCalcSection')" style="border-color:rgba(201,150,63,0.55); font-weight:800;">🎯 목표 역산</button>
+            <button class="btn-dl" onclick="scrollToId('compareSection')" style="border-color:rgba(201,150,63,0.55); font-weight:800;">⚖️ 1배 vs 3배</button>
             <button class="btn-dl" id="shareResultBtn" onclick="shareResult()">🔗 계산 결과 복사·공유</button>
           </div>
           <div style="display:flex; align-items:center; gap:10px;">
@@ -973,6 +1077,79 @@
         <div class="stat-box"><div class="s-label">최장 회복기간</div><div class="s-val c-amber" id="stRecovery">-</div></div>
         <div class="stat-box"><div class="s-label">최고 수익률</div><div class="s-val mono c-green" id="stMaxRet">-</div></div>
         <div class="stat-box"><div class="s-label">누적 재투자 배당금</div><div class="s-val mono c-blue" id="stDivTotal">-</div></div>
+      </div>
+
+
+      <!-- 🎯 1안. 목표 자산 역산 계산기 -->
+      <div class="card tcalc-sec" id="targetCalcSection">
+        <div class="tcalc-h">
+          <div>
+            <div class="tcalc-title">🎯 목표 자산 역산 계산기</div>
+            <div class="tcalc-sub">목표 금액과 종목만 고르면 <strong>몇 년 몇 개월</strong> 걸리는지, 원금과 복리수익이 각각 얼마인지 바로 계산해 드려요.</div>
+          </div>
+          <span class="gold-chip">1안 · 역산</span>
+        </div>
+
+        <div class="tcalc-block">
+          <div class="tcalc-label"><span>① 목표 자산</span><span id="tcTargetTxt">3억 원</span></div>
+          <div class="tcalc-chips" id="tcTargetChips">
+            <button type="button" class="tcalc-chip" data-tc-target="100000000">1억</button>
+            <button type="button" class="tcalc-chip active" data-tc-target="300000000">3억</button>
+            <button type="button" class="tcalc-chip" data-tc-target="500000000">5억</button>
+            <button type="button" class="tcalc-chip" data-tc-target="1000000000">10억</button>
+            <button type="button" class="tcalc-chip" data-tc-target="3000000000">30억</button>
+          </div>
+          <div class="tcalc-inline" style="margin-top:7px;">
+            <input class="tcalc-input" id="tcTargetInput" type="number" inputmode="numeric" step="10000000" min="1000000" value="300000000" aria-label="목표 자산 직접 입력(원)" oninput="tcOnNumber('target')">
+            <span class="updated">원 · 직접 입력</span>
+          </div>
+        </div>
+
+        <div class="tcalc-block">
+          <div class="tcalc-label"><span>② 종목 (레버리지는 일간 배수 가정)</span><span id="tcRateTxt">-</span></div>
+          <div class="tcalc-chips" id="tcPickChips"></div>
+        </div>
+
+        <div class="tcalc-block">
+          <div class="tcalc-label"><span>③ 매월 적립액</span><span id="tcMonthlyTxt">30만 원</span></div>
+          <div class="tcalc-chips" id="tcMonthlyChips">
+            <button type="button" class="tcalc-chip" data-tc-monthly="100000">10만</button>
+            <button type="button" class="tcalc-chip active" data-tc-monthly="300000">30만</button>
+            <button type="button" class="tcalc-chip" data-tc-monthly="500000">50만</button>
+            <button type="button" class="tcalc-chip" data-tc-monthly="1000000">100만</button>
+          </div>
+          <div class="tcalc-inline" style="margin-top:7px;">
+            <input class="tcalc-input" id="tcMonthlyInput" type="number" inputmode="numeric" step="100000" min="10000" value="300000" aria-label="매월 적립액 직접 입력(원)" oninput="tcOnNumber('monthly')">
+            <span class="updated">원/월 · 직접 입력</span>
+          </div>
+        </div>
+
+        <div class="tcalc-block">
+          <div class="tcalc-label"><span>④ 가정 수익률 기간 <span class="updated">(과거 실제 데이터)</span></span><span class="tcalc-inline" style="gap:5px;"><span class="updated">현재 나이(만)</span><input class="tcalc-age" id="tcAgeInput" type="number" inputmode="numeric" step="1" min="0" max="100" value="58" aria-label="현재 나이(만)" oninput="tcOnNumber('age')"><span class="updated">세</span></span></div>
+          <div class="tcalc-chips" id="tcBasisChips">
+            <button type="button" class="tcalc-chip" data-tc-basis="10y">최근 10년</button>
+            <button type="button" class="tcalc-chip active" data-tc-basis="20y">최근 20년 (권장)</button>
+            <button type="button" class="tcalc-chip" data-tc-basis="full">전체 기간</button>
+          </div>
+        </div>
+
+        <div class="tcalc-out" id="tcOut"></div>
+      </div>
+
+      <!-- ⚖️ 2안. 1배수 vs 3배수 1초 비교 -->
+      <div class="card pcmp-sec" id="compareSection">
+        <div class="pcmp-h">
+          <div>
+            <div class="pcmp-title">⚖️ 1배수 vs 3배수 한눈에 비교</div>
+            <div class="pcmp-sub">위에서 고른 <strong>기간·매월 적립액 그대로</strong> 1배 지수와 3배 레버리지에 넣었을 때, 최종 자산이 얼마나 벌어지는지 좌우로 바로 보여 드려요.</div>
+          </div>
+          <span class="gold-chip">2안 · 1초 비교</span>
+        </div>
+        <div class="tcalc-chips" id="pcPairChips" style="margin-top:11px;"></div>
+        <div id="pcBody"></div>
+        <div class="pcmp-warn">
+          <b>⚠️ 레버리지는 하락장 변동성을 견디는 인내가 필수입니다.</b> 3배 상품은 급락 뒤 회복에 더 오랜 시간이 걸리고(음의 복리), 횡보장에서도 잠식될 수 있어요. 과거 성과가 미래 수익을 보장하지 않으며 원금 손실 위험이 있으므로, <b>분할 적립과 장기 인내·공부</b>가 필요합니다. (교육용 계산이며 투자 권유가 아닙니다)
+        </div>
       </div>
 
       <!-- 롤링 백테스트 결과 카드 -->
@@ -1701,6 +1878,7 @@ function runAll() {
   renderChart(results);
   buildCsvLink(results[results.length - 1].r.series);
   renderCompare();
+  renderPairCompare();
   if (state.mode === "pro") renderPro(primary);
 }
 
@@ -1788,6 +1966,261 @@ function renderChart(results) {
   svg.addEventListener("touchmove", e => { if (e.touches[0]) handleMove(e.touches[0].clientX); }, { passive: true });
 }
 
+function scrollToId(id) {
+  const el = document.getElementById(id);
+  if (el) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); } }
+}
+
+
+/* ===== 🎯 1안. 목표 자산 역산 계산기 ===== */
+const TC_PICKS = [
+  { id: "TQQQ", key: "IXIC", lev: 3, name: "TQQQ", sub: "나스닥 3배" },
+  { id: "QLD",  key: "IXIC", lev: 2, name: "QLD",  sub: "나스닥 2배" },
+  { id: "QQQ",  key: "IXIC", lev: 1, name: "QQQ",  sub: "나스닥 1배" },
+  { id: "UPRO", key: "GSPC", lev: 3, name: "UPRO", sub: "S&P 3배" },
+  { id: "SPY",  key: "GSPC", lev: 1, name: "SPY",  sub: "S&P 1배" },
+  { id: "SOXL", key: "SOX",  lev: 3, name: "SOXL", sub: "반도체 3배" },
+  { id: "NVDA", key: "NVDA", lev: 1, name: "NVDA", sub: "엔비디아" }
+];
+const TC_STORE = "wang_target_calc_v1";
+const PC_STORE = "wang_pair_compare_v1";
+const PC_PAIRS = [
+  { id: "ndx", key: "IXIC", market: "나스닥 100", l1: "QQQ",  l3: "TQQQ" },
+  { id: "spx", key: "GSPC", market: "S&P 500",   l1: "SPY",  l3: "UPRO" },
+  { id: "sox", key: "SOX",  market: "반도체",    l1: "SOXX", l3: "SOXL" }
+];
+let tcState = { target: 300000000, pick: "TQQQ", monthly: 300000, age: 58, basis: "20y" };
+let pcState = { pair: "ndx" };
+
+function tcSave() { try { localStorage.setItem(TC_STORE, JSON.stringify(tcState)); } catch (e) {} }
+function pcSave() { try { localStorage.setItem(PC_STORE, JSON.stringify(pcState)); } catch (e) {} }
+function tcLoadSaved() {
+  try {
+    const raw = localStorage.getItem(TC_STORE);
+    if (raw) Object.assign(tcState, JSON.parse(raw));
+    const raw2 = localStorage.getItem(PC_STORE);
+    if (raw2) Object.assign(pcState, JSON.parse(raw2));
+  } catch (e) {}
+  if (!TC_PICKS.some(p => p.id === tcState.pick)) tcState.pick = "TQQQ";
+  if (!PC_PAIRS.some(p => p.id === pcState.pair)) pcState.pair = "ndx";
+  tcState.target = Math.max(0, Number(tcState.target) || 0);
+  tcState.monthly = Math.max(0, Number(tcState.monthly) || 0);
+  tcState.age = Math.max(0, Math.min(120, Number(tcState.age) || 0));
+  if (!["10y", "20y", "full"].includes(tcState.basis)) tcState.basis = "20y";
+}
+
+// 금액을 "3억" "10만" 처럼 짧게 (역산 카드 라벨용)
+function tcWonLabel(v) {
+  if (!isFinite(v) || v <= 0) return "0";
+  if (v >= 1e8) { const eok = v / 1e8; return (Math.abs(eok - Math.round(eok)) < 1e-9 ? Math.round(eok) : eok.toFixed(1)) + "억"; }
+  if (v >= 1e4) return Math.round(v / 1e4).toLocaleString() + "만";
+  return Math.round(v).toLocaleString();
+}
+function shiftYearsISO(iso, years) {
+  const d = new Date(iso + "T00:00:00");
+  d.setFullYear(d.getFullYear() + years);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function addMonthsToYear(months) {
+  const d = new Date();
+  d.setMonth(d.getMonth() + Math.max(0, Math.round(months)));
+  return d.getFullYear();
+}
+
+function tcInit() {
+  tcLoadSaved();
+  const tWrap = document.getElementById("tcTargetChips");
+  if (!tWrap || !DATA) return;
+  tWrap.addEventListener("click", function (ev) {
+    const b = ev.target.closest("[data-tc-target]");
+    if (!b) return;
+    tcState.target = Number(b.dataset.tcTarget) || 0;
+    tcSync(true);
+  });
+  document.getElementById("tcPickChips").addEventListener("click", function (ev) {
+    const b = ev.target.closest("[data-tc-pick]");
+    if (!b) return;
+    tcState.pick = b.dataset.tcPick;
+    tcSync(true);
+  });
+  document.getElementById("tcMonthlyChips").addEventListener("click", function (ev) {
+    const b = ev.target.closest("[data-tc-monthly]");
+    if (!b) return;
+    tcState.monthly = Number(b.dataset.tcMonthly) || 0;
+    tcSync(true);
+  });
+  document.getElementById("tcBasisChips").addEventListener("click", function (ev) {
+    const b = ev.target.closest("[data-tc-basis]");
+    if (!b) return;
+    tcState.basis = b.dataset.tcBasis;
+    tcSync(true);
+  });
+  tcSync(true);
+}
+
+function tcOnNumber(field) {
+  if (field === "target") tcState.target = Math.max(0, Number(document.getElementById("tcTargetInput").value) || 0);
+  else if (field === "monthly") tcState.monthly = Math.max(0, Number(document.getElementById("tcMonthlyInput").value) || 0);
+  else if (field === "age") tcState.age = Math.max(0, Math.min(120, Number(document.getElementById("tcAgeInput").value) || 0));
+  tcSync(false);
+}
+
+function tcSync(fillInputs) {
+  const pick = TC_PICKS.find(p => p.id === tcState.pick) || TC_PICKS[0];
+  document.querySelectorAll("[data-tc-target]").forEach(b => b.classList.toggle("active", Number(b.dataset.tcTarget) === tcState.target));
+  document.querySelectorAll("[data-tc-pick]").forEach(b => b.classList.toggle("active", b.dataset.tcPick === tcState.pick));
+  document.querySelectorAll("[data-tc-monthly]").forEach(b => b.classList.toggle("active", Number(b.dataset.tcMonthly) === tcState.monthly));
+  document.querySelectorAll("[data-tc-basis]").forEach(b => b.classList.toggle("active", b.dataset.tcBasis === tcState.basis));
+  const pickWrap = document.getElementById("tcPickChips");
+  if (pickWrap && !pickWrap.dataset.built) {
+    pickWrap.innerHTML = TC_PICKS.map(p => `<button type="button" class="tcalc-chip${p.lev === 3 ? " gold" : ""}" data-tc-pick="${p.id}"><strong>${p.name}</strong> · ${p.sub}</button>`).join("");
+    pickWrap.dataset.built = "1";
+    document.querySelectorAll("[data-tc-pick]").forEach(b => b.classList.toggle("active", b.dataset.tcPick === tcState.pick));
+  }
+  if (fillInputs) {
+    document.getElementById("tcTargetInput").value = tcState.target;
+    document.getElementById("tcMonthlyInput").value = tcState.monthly;
+    document.getElementById("tcAgeInput").value = tcState.age;
+  }
+  document.getElementById("tcTargetTxt").textContent = tcWonLabel(tcState.target) + " 원";
+  document.getElementById("tcMonthlyTxt").textContent = tcWonLabel(tcState.monthly) + " 원";
+  tcSave();
+  tcRender(pick);
+}
+
+function tcRender(pick) {
+  const out = document.getElementById("tcOut");
+  if (!out || !DATA) return;
+  const meta = IDX_META[pick.key];
+  const fullStart = getFirstValidDate(pick.key);
+  let start = fullStart;
+  if (tcState.basis === "10y") start = shiftYearsISO(DATA.updated, -10);
+  else if (tcState.basis === "20y") start = shiftYearsISO(DATA.updated, -20);
+  if (start < fullStart) start = fullStart;
+  const basisLabel = tcState.basis === "10y" ? "최근 10년" : tcState.basis === "20y" ? "최근 20년" : "전체 기간";
+  const simOpts = { inv: "lump", initAmount: 1000000, monthlyAmt: 0, dcaInit: 0, dcaFreq: "monthly", dcaGrowth: 0, useDiv: true, divYield: meta.div, divFreq: "quarterly", useWithdraw: false, useDip: false };
+  const base = simulate(pick.key, pick.lev, start, DATA.updated, simOpts);
+  const cagr = base && isFinite(base.cagr) ? base.cagr : 0;
+  document.getElementById("tcRateTxt").textContent = `${pick.name} · ${basisLabel} ${cagr.toFixed(2)}% (${start.slice(0, 4)}~)`;
+
+  const T = tcState.target, P = tcState.monthly;
+  let months = 0;
+  if (T > 0 && P > 0 && cagr > 0) {
+    const i = Math.pow(1 + cagr / 100, 1 / 12) - 1;
+    const n = Math.log(1 + (T * i) / P) / Math.log(1 + i);
+    if (isFinite(n) && n > 0) months = Math.max(1, Math.ceil(n));
+  }
+
+  const actions = `<div class="tcalc-actions">
+      <a class="primary" href="https://forms.gle/tSDnLa1L9hhQfvbJA" target="_blank" rel="noopener">📋 이 목표로 1:1 상담 신청</a>
+      <a class="call" href="tel:061-684-2220">📞 전화 문의 061-684-2220</a>
+    </div>`;
+
+  if (!months) {
+    const why = cagr <= 0
+      ? `이 기간 ${pick.name}의 연평균 수익률이 <strong class="mono c-red">${cagr.toFixed(2)}%</strong>로 마이너스·0%라서, 월 적립만으로는 목표를 계산할 수 없어요. 기간(최근 10년)이나 종목을 바꿔 보세요.`
+      : `목표 자산과 매월 적립액을 입력해 주세요.`;
+    out.innerHTML = `<div class="to-head">계산 결과</div><div class="to-line">${why}</div>${actions}`;
+    return;
+  }
+
+  const y = Math.floor(months / 12), mo = months % 12;
+  const durText = `${y > 0 ? y + "년 " : ""}${mo > 0 ? mo + "개월" : (y > 0 ? "" : "1개월 미만")}`.trim();
+  const principal = P * months;
+  const profit = Math.max(0, T - principal);
+  const profitShare = T > 0 ? Math.min(100, Math.max(0, (profit / T) * 100)) : 0;
+  const prShare = 100 - profitShare;
+  const endYear = addMonthsToYear(months);
+  const ageEnd = Math.floor(tcState.age + months / 12);
+  const hist = simulate(pick.key, pick.lev, start, DATA.updated, { inv: "dca", monthlyAmt: P, dcaInit: 0, dcaFreq: "monthly", dcaGrowth: 0, useDiv: true, divYield: meta.div, divFreq: "quarterly", useWithdraw: false, useDip: false });
+  const longNote = y >= 50 ? `<div class="tcalc-note" style="color:var(--amber);">⏳ 50년 이상 걸리는 목표예요. 적립액을 늘리거나 목표를 낮춰 보세요.</div>` : "";
+
+  out.innerHTML = `
+    <div class="to-head">🎯 매월 ${tcWonLabel(P)}원 · ${pick.name}(${pick.sub}) 적립 → 목표 ${tcWonLabel(T)}원</div>
+    <div class="to-big">약 <em>${durText}</em> 뒤 달성 예상<div class="to-line" style="font-size:12.5px;color:var(--text-muted);">${endYear}년 · 만 ${ageEnd}세 (현재 만 ${tcState.age}세 기준)</div></div>
+    <div class="tcalc-rows">
+      <div class="tcalc-cell"><div class="cl">총 투입 원금</div><div class="cv mono">${fmtShortKrw(principal)}원</div></div>
+      <div class="tcalc-cell"><div class="cl">복리 수익</div><div class="cv mono c-green">${fmtShortKrw(profit)}원</div></div>
+      <div class="tcalc-cell"><div class="cl">복리가 만든 비중</div><div class="cv mono" style="color:#B8860B;">${profitShare.toFixed(0)}%</div></div>
+    </div>
+    <div class="tcalc-meter" role="img" aria-label="원금 ${prShare.toFixed(0)}%, 복리 수익 ${profitShare.toFixed(0)}%">
+      <div class="m-pr" style="width:${prShare.toFixed(1)}%"></div>
+      <div class="m-pf" style="width:${profitShare.toFixed(1)}%"></div>
+    </div>
+    <div class="tcalc-legend"><span><i style="background:#94A3B8"></i>내가 넣은 원금 ${fmtShortKrw(principal)}원</span><span><i style="background:linear-gradient(90deg,#C9963F,#FBBF24)"></i>복리가 만든 돈 ${fmtShortKrw(profit)}원</span></div>
+    <div class="tcalc-quote">"부자는 복리를 믿고, 공부하고 적립하며 인내한다." — 왕교수 주식재테크<br><span style="font-weight:700;color:var(--text-muted);font-size:11.5px;">월 ${tcWonLabel(P)}원으로 ${tcWonLabel(T)} 만들기 · ${pick.name} 적립 시 약 ${durText}</span></div>
+    ${hist ? `<div class="tcalc-note">📌 참고: 같은 금액을 ${start}~${DATA.updated} 실제 데이터로 적립했다면 최종 <b>${fmtShortKrw(hist.finalVal)}원</b> (원금 ${fmtShortKrw(hist.principal)}원 · 수익률 ${hist.totalRet.toFixed(0)}% · MDD ${hist.mdd.toFixed(0)}%)</div>` : ""}
+    ${longNote}
+    <div class="tcalc-note">※ ${cagr.toFixed(2)}%는 ${basisLabel}(${start}~${DATA.updated}) ${pick.name} 실제 일간 데이터의 연평균(CAGR)이고, 레버리지는 원지수 일간 수익률 ×${pick.lev}로 가정한 값입니다(배당 재투자 반영). 실제 ETF는 운용보수·차입비용 때문에 이보다 낮을 수 있으며, <b>과거 성과는 미래 수익을 보장하지 않습니다.</b></div>
+    ${actions}`;
+}
+
+/* ===== ⚖️ 2안. 1배수 vs 3배수 1초 비교 ===== */
+function pcInit() {
+  const wrap = document.getElementById("pcPairChips");
+  if (!wrap || !DATA) return;
+  wrap.innerHTML = PC_PAIRS.map(p => `<button type="button" class="tcalc-chip${p.id === pcState.pair ? " active" : ""}" data-pc-pair="${p.id}">${p.market} ${p.l1} vs ${p.l3}</button>`).join("");
+  wrap.addEventListener("click", function (ev) {
+    const b = ev.target.closest("[data-pc-pair]");
+    if (!b) return;
+    pcState.pair = b.dataset.pcPair;
+    document.querySelectorAll("[data-pc-pair]").forEach(x => x.classList.toggle("active", x.dataset.pcPair === pcState.pair));
+    pcSave();
+    renderPairCompare();
+  });
+  renderPairCompare();
+}
+
+function renderPairCompare() {
+  const body = document.getElementById("pcBody");
+  if (!body || !DATA) return;
+  const pair = PC_PAIRS.find(p => p.id === pcState.pair) || PC_PAIRS[0];
+  const meta = IDX_META[pair.key];
+  const opts = { inv: "dca", monthlyAmt: state.monthlyAmt, dcaInit: state.dcaInit, dcaFreq: state.dcaFreq, dcaGrowth: state.dcaGrowth, useDiv: state.useDiv, divYield: meta.div, divFreq: state.divFreq || "quarterly", useWithdraw: false, useDip: false };
+  const freqText = state.dcaFreq === "monthly" ? "매월" : state.dcaFreq === "daily" ? "매일" : "매년";
+  const head = `<div class="updated" style="margin-top:10px; line-height:1.7;">📅 ${state.startDate} ~ ${state.endDate} · ${freqText} ${fmtExactWon(state.monthlyAmt)} 적립${state.dcaInit > 0 ? " · 최초 " + fmtExactWon(state.dcaInit) : ""} · 배당 재투자 ${state.useDiv ? "반영" : "미반영"} · ${pair.l3}은 원지수 일간 수익률 ×3 가정</div>`;
+  const r1 = simulate(pair.key, 1, state.startDate, state.endDate, opts);
+  const r3 = simulate(pair.key, 3, state.startDate, state.endDate, opts);
+  if (!r1 || !r3) {
+    body.innerHTML = head + `<div class="note-box" style="margin-top:9px;">이 기간에는 ${pair.market} 비교 데이터가 없어요. 위에서 시작일을 데이터가 있는 날짜로 조정해 주세요.</div>`;
+    return;
+  }
+  const maxV = Math.max(r1.finalVal, r3.finalVal, 1);
+  const w1 = Math.max(2, (r1.finalVal / maxV) * 100);
+  const w3 = Math.max(2, (r3.finalVal / maxV) * 100);
+  const gap = r1.finalVal > 0 ? r3.finalVal / r1.finalVal : 0;
+  const gapWin = gap >= 1;
+  const diff = r3.finalVal - r1.finalVal;
+  const gapHtml = gapWin
+    ? `⚖️ 3배수(${pair.l3}) 최종 자산이 1배수(${pair.l1})의 <em>${gap.toFixed(2)}배</em> — 차액 <em>+${fmtShortWon(diff)}</em>`
+    : `⚠️ 이 기간엔 3배수(${pair.l3})가 1배수(${pair.l1})의 <em>${gap.toFixed(2)}배</em> — 차액 ${fmtShortWon(diff)}. 급락 뒤 회복이 늦고 횡보에서 잠식되는 <b>변동성(음의 복리)</b> 때문이에요.`;
+  const cell = (label, r, lev) => `
+    <div class="pcmp-box${lev === 3 ? " lev3" : ""}">
+      <span class="pcmp-tag">${lev}배 · ${lev === 1 ? pair.l1 : pair.l3}</span>
+      <div class="pcmp-name">${pair.market} ${lev}배</div>
+      <div class="pcmp-val mono">${fmtExactWon(r.finalVal)}</div>
+      <div class="pcmp-rows">
+        <div class="pcmp-row"><span>총 수익률</span><span class="mono ${r.totalRet >= 0 ? "c-green" : "c-red"}">${fmtPct(r.totalRet)}</span></div>
+        <div class="pcmp-row"><span>총 투입 원금</span><span class="mono">${fmtExactWon(r.principal)}</span></div>
+        <div class="pcmp-row"><span>순수익</span><span class="mono ${r.profit >= 0 ? "c-green" : "c-red"}">${fmtShortWon(r.profit)}</span></div>
+        <div class="pcmp-row"><span>CAGR</span><span class="mono ${r.cagr >= 0 ? "c-green" : "c-red"}">${fmtPct(r.cagr)}</span></div>
+        <div class="pcmp-row"><span>최대 낙폭(MDD)</span><span class="mono c-red">${fmtPct(r.mdd)}</span></div>
+      </div>
+    </div>`;
+  body.innerHTML = head + `
+    <div class="pcmp-grid">${cell("1배", r1, 1)}${cell("3배", r3, 3)}</div>
+    <div class="pcmp-bars">
+      <div class="pcmp-bar-row"><span>1배 ${pair.l1}</span><div class="pcmp-track"><div class="pcmp-fill l1" style="width:${w1.toFixed(1)}%"></div></div></div>
+      <div class="pcmp-bar-row"><span>3배 ${pair.l3}</span><div class="pcmp-track"><div class="pcmp-fill l3" style="width:${w3.toFixed(1)}%"></div></div></div>
+    </div>
+    <div class="pcmp-gap"${gapWin ? "" : ' style="background:rgba(194,54,43,0.09);border-color:rgba(194,54,43,0.32);"'} data-gap="${gap.toFixed(4)}">${gapHtml}</div>
+    <div class="tcalc-note">같은 돈을 넣어도 <b>상승장이 길면 3배수가 크게 벌어지고, 급락장을 끼면 격차가 줄거나 뒤집힙니다.</b> 위에서 기간·적립액·배율을 바꾸면 이 카드가 바로 다시 계산돼요.</div>`;
+}
+
 function renderCompare() {
   const tbody = document.getElementById("compareBody");
   const rows = [];
@@ -1841,6 +2274,8 @@ function renderPro(cur) {
 }
 
 init();
+tcInit();
+pcInit();
 </script>
 
 <!-- 쇼츠 영상 제작 모달 -->
