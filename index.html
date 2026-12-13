@@ -1495,8 +1495,10 @@
     var cls = sc >= 90 ? "best" : (sc >= 80 ? "good" : (sc >= 68 ? "ok" : "bad"));
     return {
       sc: sc, cls: cls, tag: areaR.tag, label: t.k,
-      why: "면적 " + t.a + "㎡ 수리 " + ar + " → " + US_EH[ae] + "(" + ae + ") · "
-        + areaR.why + ". " + (letter === "T" ? "테라스형 " : letter + "타입 ") + "수리 " + (li % 10) + " → " + US_EH[le] + "(" + le + ") · " + letterR.why + "."
+      why: (ae === le
+        ? "면적 " + t.a + "㎡ 수리 " + ar + " → " + US_EH[ae] + "(" + ae + "), " + (letter === "T" ? "테라스형 " : letter + "타입 ") + "수리 " + (li % 10) + "도 같은 " + US_EH[le] + "(" + le + ") · " + areaR.why + "."
+        : "면적 " + t.a + "㎡ 수리 " + ar + " → " + US_EH[ae] + "(" + ae + ") · " + areaR.why + ". "
+          + (letter === "T" ? "테라스형 " : letter + "타입 ") + "수리 " + (li % 10) + " → " + US_EH[le] + "(" + le + ") · " + letterR.why + ".")
     };
   }
 
