@@ -1085,7 +1085,7 @@
         <div class="tcalc-h">
           <div>
             <div class="tcalc-title">🎯 목표 자산 역산 계산기</div>
-            <div class="tcalc-sub">목표 금액과 종목만 고르면 <strong>몇 년 몇 개월</strong> 걸리는지, 원금과 복리수익이 각각 얼마인지 바로 계산해 드려요.</div>
+            <div class="tcalc-sub">목표 금액과 종목만 고르면 <strong>몇 년 몇 개월</strong> 걸리는지, 원금과 복리수익이 각각 얼마인지 바로 계산해 드려요. <span style="color:var(--text-muted);">(금액은 원 기준)</span></div>
           </div>
           <span class="gold-chip">1안 · 역산</span>
         </div>
@@ -2136,7 +2136,8 @@ function tcRender(pick) {
   const prShare = 100 - profitShare;
   const endYear = addMonthsToYear(months);
   const ageEnd = Math.floor(tcState.age + months / 12);
-  const hist = simulate(pick.key, pick.lev, start, DATA.updated, { inv: "dca", monthlyAmt: P, dcaInit: 0, dcaFreq: "monthly", dcaGrowth: 0, useDiv: true, divYield: meta.div, divFreq: "quarterly", useWithdraw: false, useDip: false });
+  const histFrom = (shiftYearsISO(DATA.updated, -10) < fullStart) ? fullStart : shiftYearsISO(DATA.updated, -10);
+  const hist = simulate(pick.key, pick.lev, histFrom, DATA.updated, { inv: "dca", monthlyAmt: P, dcaInit: 0, dcaFreq: "monthly", dcaGrowth: 0, useDiv: true, divYield: meta.div, divFreq: "quarterly", useWithdraw: false, useDip: false });
   const longNote = y >= 50 ? `<div class="tcalc-note" style="color:var(--amber);">⏳ 50년 이상 걸리는 목표예요. 적립액을 늘리거나 목표를 낮춰 보세요.</div>` : "";
 
   out.innerHTML = `
@@ -2153,7 +2154,7 @@ function tcRender(pick) {
     </div>
     <div class="tcalc-legend"><span><i style="background:#94A3B8"></i>내가 넣은 원금 ${fmtShortKrw(principal)}원</span><span><i style="background:linear-gradient(90deg,#C9963F,#FBBF24)"></i>복리가 만든 돈 ${fmtShortKrw(profit)}원</span></div>
     <div class="tcalc-quote">"부자는 복리를 믿고, 공부하고 적립하며 인내한다." — 왕교수 주식재테크<br><span style="font-weight:700;color:var(--text-muted);font-size:11.5px;">월 ${tcWonLabel(P)}원으로 ${tcWonLabel(T)} 만들기 · ${pick.name} 적립 시 약 ${durText}</span></div>
-    ${hist ? `<div class="tcalc-note">📌 참고: 같은 금액을 ${start}~${DATA.updated} 실제 데이터로 적립했다면 최종 <b>${fmtShortKrw(hist.finalVal)}원</b> (원금 ${fmtShortKrw(hist.principal)}원 · 수익률 ${hist.totalRet.toFixed(0)}% · MDD ${hist.mdd.toFixed(0)}%)</div>` : ""}
+    ${hist ? `<div class="tcalc-note">📌 참고: 같은 금액을 최근 10년(${histFrom}~${DATA.updated}) 실제 데이터로 적립했다면 최종 <b>${fmtShortKrw(hist.finalVal)}원</b> (원금 ${fmtShortKrw(hist.principal)}원 · 수익률 ${hist.totalRet.toFixed(0)}% · MDD ${hist.mdd.toFixed(0)}%)</div>` : ""}
     ${longNote}
     <div class="tcalc-note">※ ${cagr.toFixed(2)}%는 ${basisLabel}(${start}~${DATA.updated}) ${pick.name} 실제 일간 데이터의 연평균(CAGR)이고, 레버리지는 원지수 일간 수익률 ×${pick.lev}로 가정한 값입니다(배당 재투자 반영). 실제 ETF는 운용보수·차입비용 때문에 이보다 낮을 수 있으며, <b>과거 성과는 미래 수익을 보장하지 않습니다.</b></div>
     ${actions}`;
@@ -2182,11 +2183,15 @@ function renderPairCompare() {
   const meta = IDX_META[pair.key];
   const opts = { inv: "dca", monthlyAmt: state.monthlyAmt, dcaInit: state.dcaInit, dcaFreq: state.dcaFreq, dcaGrowth: state.dcaGrowth, useDiv: state.useDiv, divYield: meta.div, divFreq: state.divFreq || "quarterly", useWithdraw: false, useDip: false };
   const freqText = state.dcaFreq === "monthly" ? "매월" : state.dcaFreq === "daily" ? "매일" : "매년";
-  const head = `<div class="updated" style="margin-top:10px; line-height:1.7;">📅 ${state.startDate} ~ ${state.endDate} · ${freqText} ${fmtExactWon(state.monthlyAmt)} 적립${state.dcaInit > 0 ? " · 최초 " + fmtExactWon(state.dcaInit) : ""} · 배당 재투자 ${state.useDiv ? "반영" : "미반영"} · ${pair.l3}은 원지수 일간 수익률 ×3 가정</div>`;
+  const head = `<div class="updated" style="margin-top:10px; line-height:1.7;">📅 ${state.startDate} ~ ${state.endDate} · ${freqText} ${fmtExactWon(state.monthlyAmt)} 적립${state.dcaInit > 0 ? " · 최초 " + fmtExactWon(state.dcaInit) : ""} · 배당 재투자 ${state.useDiv ? "반영" : "미반영"} · ${pair.l3}는 원지수 일간 수익률 ×3 가정</div>`;
   const r1 = simulate(pair.key, 1, state.startDate, state.endDate, opts);
   const r3 = simulate(pair.key, 3, state.startDate, state.endDate, opts);
   if (!r1 || !r3) {
     body.innerHTML = head + `<div class="note-box" style="margin-top:9px;">이 기간에는 ${pair.market} 비교 데이터가 없어요. 위에서 시작일을 데이터가 있는 날짜로 조정해 주세요.</div>`;
+    return;
+  }
+  if (r1.finalVal <= 0 && r3.finalVal <= 0) {
+    body.innerHTML = head + `<div class="note-box" style="margin-top:9px;">위 <strong>매회 적립금</strong>을 입력하면 이 비교가 바로 계산돼요.</div>`;
     return;
   }
   const maxV = Math.max(r1.finalVal, r3.finalVal, 1);
