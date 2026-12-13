@@ -1934,7 +1934,7 @@ function renderRiskVerdict(primary) {
   if (!el) return;
   const mult = primary.principal > 0 ? primary.finalVal / primary.principal : 0;
   const yrs = Math.max(0.01, (new Date(state.endDate) - new Date(state.startDate)) / 3.15576e10);
-  const yrsTxt = state.bbt === "rolling" ? `롤링 ${state.rollingYears}년` : (yrs >= 1 ? `${yrs.toFixed(1).replace(/\.0$/, "")}년` : `${Math.max(1, Math.round(yrs * 12))}개월`);
+  const yrsTxt = yrs >= 1 ? `${yrs.toFixed(1).replace(/\.0$/, "")}년` : `${Math.max(1, Math.round(yrs * 12))}개월`;
   let line;
   if (mult <= 0) {
     line = "계산 결과가 없어 요약을 만들 수 없어요.";
