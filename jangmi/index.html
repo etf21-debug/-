@@ -425,7 +425,42 @@
   .iring span em{font-size:10.5px;font-style:normal;font-weight:800;margin-left:1px}
   .iscore-t{font-size:12px;font-weight:700;color:#4A5148;line-height:1.55}
   .iscore-t b{display:block;font-size:13px;color:#0D3B34;margin-bottom:2px}
+  /* 행운 숫자·색상 · 손없는 날·이사 길일 */
+  .iluck,.idaybox{background:linear-gradient(160deg,#FFFDF8,#FBF4E4);border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:13px;margin-bottom:10px}
+  .iluck h4,.idaybox h4{margin:0 0 8px;font-size:13px;font-weight:900;color:#0D3B34;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .iluck h4 .iminor,.idaybox h4 .iminor{font-size:10.5px;font-weight:800;color:#8A7A46;background:#F2E7C9;border-radius:999px;padding:2px 8px}
+  .isajubar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+  .isajubar span{font-size:10.5px;font-weight:800;color:#4A4636;background:#F6EFDC;border:1px solid #E7DCC2;border-radius:8px;padding:3px 7px;line-height:1.4}
+  .isajubar b{color:#0D3B34;font-weight:900}
+  .inumchips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+  .inumchip{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:21px;font-weight:900;line-height:1}
+  .inumchip.main{background:linear-gradient(135deg,#E8CE86,#D4AF37 60%,#A9822C);color:#22301F;box-shadow:0 8px 16px -10px rgba(212,175,55,.95)}
+  .inumchip.sub{background:#FFFDF8;color:#8A7A46;border:1.5px dashed #D4AF37}
+  .iswrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .isw{display:flex;align-items:center;gap:5px;background:#FFFDF8;border:1px solid #E7DCC2;border-radius:10px;padding:4px 8px 4px 5px}
+  .isw.alt{border-style:dashed}
+  .isw i{width:22px;height:22px;border-radius:7px;display:block;border:1px solid rgba(0,0,0,.16)}
+  .isw b{font-size:11px;font-weight:900;color:#26302A;white-space:nowrap}
+  .ilucknote{font-size:10.5px;font-weight:700;color:#6B6A60;line-height:1.6}
+  .ilucknote b{color:#0D3B34}
+  .idayleg{font-size:10.5px;font-weight:700;color:#8A7A46;line-height:1.55;margin-bottom:9px}
+  .idaylist{display:grid;gap:6px}
+  .iday{display:flex;align-items:center;gap:10px;background:#FFFDF8;border:1px solid #EADFC7;border-radius:10px;padding:8px 10px}
+  .iday.best{background:linear-gradient(135deg,#FFF8E4,#FBEFCD);border-color:#D4AF37;box-shadow:0 6px 14px -10px rgba(212,175,55,.9)}
+  .iday.bad{opacity:.7}
+  .iday-w{display:flex;flex-direction:column;align-items:center;min-width:42px;flex:0 0 auto}
+  .iday-w b{font-size:15px;font-weight:900;color:#0D3B34;line-height:1.15}
+  .iday-w span{font-size:10px;font-weight:800;color:#8A7A46}
+  .iday-b{flex:1;min-width:0}
+  .iday-m{font-size:11.5px;font-weight:900;color:#26302A;line-height:1.4}
+  .iday-k{font-size:10.5px;font-weight:700;color:#6B6A60;line-height:1.45;margin-top:2px}
+  .itag{flex:0 0 auto;font-size:9.5px;font-weight:900;border-radius:999px;padding:3px 7px;white-space:nowrap;line-height:1.2}
+  .itag.best{background:linear-gradient(135deg,#E8CE86,#D4AF37);color:#22301F}
+  .itag.good{background:#EAF3EA;color:#2F6B3F;border:1px solid #CBE0CE}
+  .itag.ok{background:#F6EFDC;color:#8A7A46;border:1px solid #E7DCC2}
+  .itag.bad{background:#F3EDEA;color:#9A6B60;border:1px solid #E2D3CE}
   .iacts{display:grid;gap:8px;margin-top:12px}
+
   .ibtn-2{
     display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;
     padding:12px 10px;border-radius:11px;font-size:13.5px;font-weight:900;cursor:pointer;
@@ -702,7 +737,7 @@
 
     <div class="iching-result" id="ichingResult" hidden></div>
 
-    <div class="iching-disclaimer">본 주역 운세·집터 궁합은 전통 역학 수리를 바탕으로 한 참고용 콘텐츠입니다.</div>
+    <div class="iching-disclaimer">본 주역 운세·집터 궁합은 전통 역학 수리를 바탕으로 한 참고용 콘텐츠입니다. 행운 숫자·색상은 용신·희신 오행 기준, 손없는 날은 음력 9·10·19·20·29·30일 기준이며, 이사 길일은 그날의 일진과 내 일간을 함께 본 참고 지표입니다. 음력·절기는 한국천문연구원 달력자료를 따랐고 절입일은 해마다 하루이틀 달라질 수 있습니다.</div>
   </div>
 </div>
 
@@ -1096,6 +1131,211 @@ function ichingFloorBand(f){
   return 0;
 }
 
+/* ===== 음력 월초 표 — 한국천문연구원 달력자료 기준 [양력 yyyymmdd, 음력년, 음력월, 윤달] ===== */
+var ICH_LUNAR_START = [
+[20251220,2025,11,0],[20260119,2025,12,0],[20260217,2026,1,0],[20260319,2026,2,0],[20260417,2026,3,0],
+[20260517,2026,4,0],[20260615,2026,5,0],[20260714,2026,6,0],[20260813,2026,7,0],[20260911,2026,8,0],
+[20261011,2026,9,0],[20261109,2026,10,0],[20261209,2026,11,0],[20270108,2026,12,0],[20270207,2027,1,0],
+[20270308,2027,2,0],[20270407,2027,3,0],[20270506,2027,4,0],[20270605,2027,5,0],[20270704,2027,6,0],
+[20270802,2027,7,0],[20270901,2027,8,0],[20270930,2027,9,0],[20271029,2027,10,0],[20271128,2027,11,0],
+[20271228,2027,12,0],[20280127,2028,1,0],[20280225,2028,2,0],[20280326,2028,3,0],[20280425,2028,4,0],
+[20280524,2028,5,0],[20280623,2028,5,1],[20280722,2028,6,0],[20280820,2028,7,0],[20280919,2028,8,0],
+[20281018,2028,9,0],[20281116,2028,10,0],[20281216,2028,11,0],[20290115,2028,12,0],[20290213,2029,1,0],
+[20290315,2029,2,0],[20290414,2029,3,0],[20290513,2029,4,0],[20290612,2029,5,0],[20290712,2029,6,0],
+[20290810,2029,7,0],[20290908,2029,8,0],[20291008,2029,9,0],[20291106,2029,10,0],[20291205,2029,11,0],
+[20300104,2029,12,0],[20300203,2030,1,0],[20300304,2030,2,0],[20300403,2030,3,0],[20300502,2030,4,0],
+[20300601,2030,5,0],[20300701,2030,6,0],[20300730,2030,7,0],[20300829,2030,8,0],[20300927,2030,9,0],
+[20301027,2030,10,0],[20301125,2030,11,0],[20301225,2030,12,0],[20310123,2031,1,0],[20310222,2031,2,0],
+[20310323,2031,3,0],[20310422,2031,3,1],[20310521,2031,4,0],[20310620,2031,5,0],[20310719,2031,6,0],
+[20310818,2031,7,0],[20310917,2031,8,0],[20311016,2031,9,0],[20311115,2031,10,0],[20311214,2031,11,0],
+[20320113,2031,12,0],[20320211,2032,1,0],[20320312,2032,2,0],[20320410,2032,3,0],[20320509,2032,4,0],
+[20320608,2032,5,0],[20320707,2032,6,0],[20320806,2032,7,0],[20320905,2032,8,0],[20321004,2032,9,0],
+[20321103,2032,10,0],[20321203,2032,11,0],[20330101,2032,12,0]
+];
+var ICH_BRANCH_ELEM = ["수","토","목","목","토","화","화","토","금","금","토","수"];
+var ICH_ELEM_NUMS = {목:[3,8], 화:[2,7], 토:[5,0], 금:[4,9], 수:[1,6]};
+var ICH_ELEM_COLORS = {
+  목:[["에메랄드","#2E8B57"],["청록","#0F6E63"],["우드그린","#4A6B3D"]],
+  화:[["버건디","#7B1E2B"],["코랄","#F2705A"],["웜레드","#C0392B"]],
+  토:[["골드","#C8A24A"],["베이지","#E7D8BB"],["황토","#A9762F"]],
+  금:[["화이트","#FAF8F3"],["실버","#C9CDD2"],["샴페인골드","#E3CFA2"]],
+  수:[["네이비","#1B2A4A"],["딥블루","#1F4E79"],["차콜","#3A3A3C"]]
+};
+var ICH_SONEOP = [9, 10, 19, 20, 29, 30];   /* 손없는 날 = 음력 9·10·19·20·29·30일 */
+var ICH_WEEKDAY = "일월화수목금토";
+
+/* 양력 날짜 → 음력 (표 범위 밖이면 null) */
+function ichingLunar(dt){
+  var y = dt.getFullYear(), m = dt.getMonth() + 1, d = dt.getDate();
+  var key = y * 10000 + m * 100 + d, st = null, i;
+  for (i = ICH_LUNAR_START.length - 1; i >= 0; i--) {
+    if (ICH_LUNAR_START[i][0] <= key) { st = ICH_LUNAR_START[i]; break; }
+  }
+  if (!st) return null;
+  var sy = Math.floor(st[0] / 10000), sm = Math.floor(st[0] / 100) % 100, sd = st[0] % 100;
+  var off = ichingJdn(y, m, d) - ichingJdn(sy, sm, sd);
+  if (off < 0 || off > 29) return null;
+  return { y: st[1], m: st[2], d: off + 1, leap: !!st[3] };
+}
+
+/* 일진(일주) — 60갑자 */
+function ichingDayPillar(y, m, d){
+  var p = (ichingJdn(y, m, d) + 49) % 60;
+  return { stem: p % 10, branch: p % 12 };
+}
+/* 절기 기준 월지 (입춘 2/4 · 경칩 3/5 · 청명 4/5 · 입하 5/5 · 망종 6/6 · 소서 7/7 · 입추 8/7 · 백로 9/7 · 한로 10/8 · 입동 11/7 · 대설 12/7 · 소한 1/5) */
+function ichingMonthBranch(m, d){
+  if (m === 1) return d >= 5 ? 1 : 0;
+  if (m === 2) return d >= 4 ? 2 : 1;
+  if (m === 3) return d >= 5 ? 3 : 2;
+  if (m === 4) return d >= 5 ? 4 : 3;
+  if (m === 5) return d >= 5 ? 5 : 4;
+  if (m === 6) return d >= 6 ? 6 : 5;
+  if (m === 7) return d >= 7 ? 7 : 6;
+  if (m === 8) return d >= 7 ? 8 : 7;
+  if (m === 9) return d >= 7 ? 9 : 8;
+  if (m === 10) return d >= 8 ? 10 : 9;
+  if (m === 11) return d >= 7 ? 11 : 10;
+  return d >= 7 ? 0 : 11;
+}
+/* 년주(입춘 기준) · 월간(오호둔) */
+function ichingYearPillar(y, m, d){
+  var yy = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+  return { stem: ((yy - 4) % 10 + 10) % 10, branch: ((yy - 4) % 12 + 12) % 12 };
+}
+function ichingMonthStem(yStem, mb){
+  var base = ((yStem % 5) * 2 + 2) % 10;
+  return (base + ((mb - 2 + 12) % 12)) % 10;
+}
+
+/* 여섯 글자(시주 제외)로 보는 사주 — 일간·신강약·용신·희신 */
+function ichingSaju(b){
+  var dp = ichingDayPillar(b.y, b.m, b.d);
+  var yp = ichingYearPillar(b.y, b.m, b.d);
+  var mb = ichingMonthBranch(b.m, b.d);
+  var ms = ichingMonthStem(yp.stem, mb);
+  var elem = ICH_STEM_ELEM[dp.stem];
+  var slots = [
+    [ICH_STEM_ELEM[yp.stem], 1], [ICH_BRANCH_ELEM[yp.branch], 1],
+    [ICH_STEM_ELEM[ms], 1], [ICH_BRANCH_ELEM[mb], 2],
+    [ICH_STEM_ELEM[dp.stem], 1], [ICH_BRANCH_ELEM[dp.branch], 1]
+  ];
+  var dist = { 목: 0, 화: 0, 토: 0, 금: 0, 수: 0 }, i;
+  for (i = 0; i < slots.length; i++) dist[slots[i][0]] += slots[i][1];
+  var sup = dist[elem] + dist[ICH_GENERATED_BY[elem]];
+  var drn = dist[ICH_GENERATES[elem]] + dist[ICH_CONTROLS[elem]] + dist[ICH_CONTROLLED_BY[elem]];
+  var ratio = (sup + drn) ? sup / (sup + drn) : 0.5;
+  var strong = ratio >= 0.5;
+  var yong = strong ? ICH_CONTROLS[elem] : ICH_GENERATED_BY[elem];   /* 신강→재성, 신약→인성 */
+  var hee = strong ? ICH_GENERATES[elem] : elem;                     /* 신강→식상, 신약→비겁 */
+  var label = ratio >= 0.62 ? "신강 · 기운이 강함" : (ratio <= 0.38 ? "신약 · 기운이 약함" : (strong ? "신강 · 조금 강함" : "신약 · 조금 약함"));
+  return {
+    pillars: [
+      { h: ICH_STEM_H[yp.stem] + ICH_BRANCH_H[yp.branch], k: ICH_STEM_K[yp.stem] + ICH_BRANCH_K[yp.branch] },
+      { h: ICH_STEM_H[ms] + ICH_BRANCH_H[mb], k: ICH_STEM_K[ms] + ICH_BRANCH_K[mb] },
+      { h: ICH_STEM_H[dp.stem] + ICH_BRANCH_H[dp.branch], k: ICH_STEM_K[dp.stem] + ICH_BRANCH_K[dp.branch] }
+    ],
+    dist: dist, sup: sup, drn: drn, ratio: ratio, strong: strong, strengthLabel: label,
+    elem: elem, yong: yong, hee: hee,
+    dayBranch: dp.branch, dayBranchHan: ICH_BRANCH_H[dp.branch],
+    nums: ICH_ELEM_NUMS[yong].concat(ICH_ELEM_NUMS[hee]),
+    colors: ICH_ELEM_COLORS[yong], colorsSub: ICH_ELEM_COLORS[hee].slice(0, 2)
+  };
+}
+
+/* 오늘부터 span일 안의 손없는 날 + 사주 길일 판정 */
+function ichingMovingDays(s, span){
+  var out = [], i;
+  var base = new Date();
+  var start = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+  for (i = 0; i <= span; i++) {
+    var dt = new Date(start.getTime());
+    dt.setDate(start.getDate() + i);
+    var lun = ichingLunar(dt);
+    if (!lun || ICH_SONEOP.indexOf(lun.d) < 0) continue;
+    var pil = ichingDayPillar(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+    var de = ICH_STEM_ELEM[pil.stem], rel = "", why = "", add = 0;
+    if (de === ICH_GENERATED_BY[s.elem]) { rel = "인성"; why = "나를 생해 주는 문서·터 기운"; add = 2; }
+    else if (de === ICH_GENERATES[s.elem]) { rel = "식상"; why = "나를 펼치는 이동·활동 기운"; add = 2; }
+    else if (de === s.elem) { rel = "비겁"; why = "나와 같은 기운"; add = 1; }
+    else if (de === ICH_CONTROLS[s.elem]) { rel = "재성"; why = "내가 다스리는 재물 기운"; add = 0; }
+    else { rel = "관성"; why = "나를 누르는 기운"; add = -1; }
+    var clash = ((((pil.branch - s.dayBranch) % 12) + 12) % 12) === 6;
+    var score = 3 + add - (clash ? 3 : 0);
+    var tier = score >= 5 ? "best" : (score >= 4 ? "good" : (score >= 3 ? "ok" : "bad"));
+    out.push({
+      m: dt.getMonth() + 1, d: dt.getDate(), wd: dt.getDay(),
+      lunM: lun.m, lunD: lun.d, leap: lun.leap,
+      pilHan: ICH_STEM_H[pil.stem] + ICH_BRANCH_H[pil.branch],
+      pilK: ICH_STEM_K[pil.stem] + ICH_BRANCH_K[pil.branch],
+      elem: de, rel: rel, why: why, clash: clash, score: score, tier: tier, today: i === 0
+    });
+  }
+  return out;
+}
+
+function ichingLuckyHtml(r){
+  var s = r.saju;
+  if (!s) return "";
+  var i, chips = "", sws = "", pil = "";
+  var pilNames = ["년주", "월주", "일주"];
+  for (i = 0; i < 3; i++) {
+    pil += '<span>' + pilNames[i] + ' <b>' + s.pillars[i].k + '</b> ' + s.pillars[i].h + '</span>';
+  }
+  pil += '<span>일간 <b>' + r.stemHan + '(' + r.elem + ')</b> ' + s.strengthLabel + '</span>';
+  for (i = 0; i < s.nums.length; i++) {
+    chips += '<span class="inumchip ' + (i < 2 ? "main" : "sub") + '">' + s.nums[i] + '</span>';
+  }
+  for (i = 0; i < s.colors.length; i++) {
+    sws += '<span class="isw"><i style="background:' + s.colors[i][1] + '"></i><b>' + s.colors[i][0] + '</b></span>';
+  }
+  for (i = 0; i < s.colorsSub.length; i++) {
+    sws += '<span class="isw alt"><i style="background:' + s.colorsSub[i][1] + '"></i><b>' + s.colorsSub[i][0] + '</b></span>';
+  }
+  return '<div class="iluck">'
+    + '<h4>🔢 내 사주 행운 숫자 <span class="iminor">용신 ' + s.yong + '(' + ICH_ELEM_H[s.yong] + ')</span></h4>'
+    + '<div class="isajubar">' + pil + '</div>'
+    + '<div class="inumchips">' + chips + '</div>'
+    + '<div class="ilucknote">금색 숫자 두 개가 <b>용신 ' + s.yong + '의 수 ' + ICH_ELEM_NUMS[s.yong].join("·") + '</b>, 점선 두 개가 희신 ' + s.hee + '의 수 ' + ICH_ELEM_NUMS[s.hee].join("·") + '입니다. 동·호수, 층수, 현관 비밀번호, 차량 번호 끝자리에 쓰면 기운이 맞습니다.</div>'
+    + '</div>'
+    + '<div class="iluck">'
+    + '<h4>🎨 내 사주 행운 색상 <span class="iminor">주색 ' + s.yong + ' · 보조 ' + s.hee + '</span></h4>'
+    + '<div class="iswrow">' + sws + '</div>'
+    + '<div class="ilucknote">커튼·러그·쿠션 같은 실내 소품과 이사 당일 옷 색으로 쓰면 좋습니다. 앞의 세 색이 <b>용신 ' + s.yong + '</b>, 점선 두 색이 희신 ' + s.hee + '입니다.</div>'
+    + '</div>';
+}
+
+function ichingDaysHtml(r){
+  var s = r.saju;
+  if (!s) return "";
+  var head = '<div class="idaybox"><h4>📅 손없는 날 · 이사 길일 <span class="iminor">오늘부터 45일</span></h4>';
+  var days = ichingMovingDays(s, 45), i, rows = "", best = [];
+  if (!days.length) {
+    return head + '<div class="idayleg">이 기간의 음력 자료를 찾지 못해 손없는 날을 계산하지 못했습니다.</div></div>';
+  }
+  var tag = { best: "★ 최고 길일", good: "○ 좋음", ok: "△ 무난", bad: "✕ 피함" };
+  for (i = 0; i < days.length; i++) {
+    var d = days[i];
+    rows += '<div class="iday ' + d.tier + '">'
+      + '<div class="iday-w"><b>' + d.m + '/' + d.d + '</b><span>(' + ICH_WEEKDAY.charAt(d.wd) + ')</span></div>'
+      + '<div class="iday-b">'
+      + '<div class="iday-m">음력 ' + (d.leap ? "윤" : "") + d.lunM + '/' + d.lunD + ' · ' + d.pilK + '(' + d.pilHan + ')' + (d.today ? ' · 오늘' : '') + '</div>'
+      + '<div class="iday-k">' + d.rel + ' · ' + d.why + (d.clash ? ' · 일지 ' + s.dayBranchHan + '와 충' : '') + '</div>'
+      + '</div>'
+      + '<span class="itag ' + d.tier + '">' + tag[d.tier] + '</span>'
+      + '</div>';
+    if (d.tier === "best") best.push(d.m + '월 ' + d.d + '일(' + ICH_WEEKDAY.charAt(d.wd) + ')');
+  }
+  var note = best.length
+    ? '가장 좋은 날은 <b>' + best.join(' · ') + '</b>입니다. 손없는 날은 이삿짐·사다리차 예약이 몰리니 날짜가 정해지면 먼저 잡아 두세요.'
+    : '이 기간에는 ★ 최고 길일이 없습니다. ○좋음·△무난 날짜 중에서 고르세요.';
+  return head
+    + '<div class="idayleg">손없는 날 = 음력 9·10·19·20·29·30일. ★는 손없는 날이면서 그날 일진이 일간 ' + r.stemHan + '(' + r.elem + ')을 돕는 날(인성·식상)이고 일지 충이 없는 날입니다.</div>'
+    + '<div class="idaylist">' + rows + '</div>'
+    + '<div class="ilucknote">' + note + '</div>'
+    + '</div>';
+}
+
 function ichingCompute(v){
   var now = new Date();
   var y = now.getFullYear(), mo = now.getMonth() + 1, da = now.getDate();
@@ -1204,7 +1444,8 @@ function ichingCompute(v){
     floorFit: floorFit, dirFit: dirFit,
     addrElem: addrElem, addrElemHan: addrElem ? ICH_ELEM_H[addrElem] : "",
     addrN: addrN,
-    score: score, scoreLabel: scoreLabel, scoreReason: scoreReason, relation: relation
+    score: score, scoreLabel: scoreLabel, scoreReason: scoreReason, relation: relation,
+    saju: ichingSaju(v.b)
   };
 }
 
@@ -1270,6 +1511,8 @@ function ichingRender(r){
   +   fitHtml
   +   scoreHtml
   + '</div>'
+  + ichingLuckyHtml(r)
+  + ichingDaysHtml(r)
   + '<div class="iacts">'
   +   '<button class="ibtn-2 ibtn-view" type="button" id="icGoList">🏡 내 운세에 맞는 여수 매물 보기</button>'
   +   '<button class="ibtn-2 ibtn-consult" type="button" id="icGoConsult">📋 유옥 대표 1:1 이사·매물 상담</button>'
