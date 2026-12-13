@@ -548,6 +548,143 @@
   .rt-empty{padding:18px;text-align:center;font-size:12.5px;font-weight:700;color:#6B6A60}
   .rt-sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   .rt-sheet-actions a{display:block;text-align:center;padding:12px;border-radius:12px;font-size:13.5px;font-weight:900}
+  /* JMC:START 🧮 실입주금 계산기 · 원터치 정렬 · 1:1 급매 알림 */
+  .jmc-toolbar{display:flex;gap:7px;margin:0 0 8px;max-width:560px}
+  .jmc-sort{
+    flex:1;min-width:0;padding:9px 32px 9px 12px;border:1.5px solid var(--line);border-radius:10px;
+    background-color:#FBF8F2;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--navy-950);
+    cursor:pointer;appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230D3B34' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 11px center;
+  }
+  .jmc-quickbtn{
+    flex:0 0 auto;padding:9px 11px;border-radius:10px;border:1.5px solid var(--gold-400);
+    background:#FFFCF3;color:var(--navy-950);font-family:inherit;font-size:12.5px;font-weight:900;
+    cursor:pointer;white-space:nowrap;letter-spacing:-.2px;
+  }
+  .jmc-quickbtn:active{background:#F7EFD8}
+  .jmc-feat-row{align-items:center}
+  .jmc-feat-hint{font-size:11px;font-weight:800;color:#8A8578;padding-right:1px}
+  .jmc-feat{background:#F1F5F1;color:#2C4A41;border:1px solid #DDE7DF}
+  .jmc-feat.active{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+
+  .jmc-cashbtn{
+    display:flex;align-items:center;justify-content:center;gap:5px;width:100%;
+    margin:1px 0 8px;padding:8px 10px;border-radius:9px;
+    border:1.2px solid var(--gold-400);background:#FFFCF3;color:var(--navy-950);
+    font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.2px;cursor:pointer;
+  }
+  .jmc-cashbtn:active{background:#F7EFD8;transform:translateY(1px)}
+
+  .jmc-banner{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-family:inherit;
+    margin:12px 0 2px;padding:12px 13px;border-radius:14px;border:1px solid #E7D8A8;
+    background:linear-gradient(135deg,#FFF8E6,#FDF0CE);cursor:pointer;
+    box-shadow:0 8px 18px -14px rgba(169,130,44,.75);
+  }
+  .jmc-banner:active{transform:translateY(1px)}
+  .jmc-banner .ico{font-size:19px;flex:0 0 auto;line-height:1}
+  .jmc-banner-txt{flex:1;min-width:0}
+  .jmc-banner b{display:block;font-size:13.5px;font-weight:900;color:var(--navy-950);letter-spacing:-.2px;line-height:1.3}
+  .jmc-banner i{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:#6B5A2E;line-height:1.45;margin-top:2px;word-break:keep-all}
+  .jmc-banner .go{flex:0 0 auto;font-size:12px;font-weight:900;color:#fff;background:var(--navy-900);padding:7px 10px;border-radius:9px}
+
+  .jmc-ov{position:fixed;inset:0;z-index:290;background:rgba(8,24,20,.64);display:flex;align-items:flex-end;justify-content:center}
+  .jmc-ov[hidden]{display:none!important}
+  @media(min-width:760px){.jmc-ov{align-items:center;padding:22px}}
+  .jmc-sheet{
+    width:100%;max-width:560px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;
+    background:#FFFDF8;border-radius:20px 20px 0 0;box-shadow:0 -18px 48px rgba(0,0,0,.36);
+    padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  @media(min-width:760px){.jmc-sheet{border-radius:18px;max-height:90vh;padding-bottom:18px}}
+  .jmc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .jmc-kicker{display:inline-block;font-size:11px;font-weight:900;color:#8A6A16;background:#F7EBCB;border-radius:999px;padding:3px 9px;margin-bottom:5px}
+  .jmc-head h2{margin:0;font-size:17.5px;font-weight:900;color:var(--navy-950);letter-spacing:-.4px;line-height:1.3}
+  .jmc-head p{margin:3px 0 0;font-size:11.5px;font-weight:700;color:#6B6A60;line-height:1.45;word-break:keep-all}
+  .jmc-x{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy-900);font-size:15px;font-weight:900;cursor:pointer;font-family:inherit}
+
+  .jmc-field{margin-bottom:11px}
+  .jmc-field>label{display:block;font-size:12px;font-weight:900;color:var(--navy-950);margin-bottom:5px;letter-spacing:-.1px}
+  .jmc-field>label b{color:var(--coral-deep);font-weight:900}
+  .jmc-tiny{font-style:normal;font-size:10.5px;font-weight:700;color:#8A8578;margin-left:4px}
+  .jmc-price{display:flex;align-items:center;gap:6px;background:#FBF8F2;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px}
+  .jmc-price input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;text-align:right;
+    font-family:inherit;font-size:19px;font-weight:900;color:var(--navy-950);letter-spacing:-.3px;
+    font-variant-numeric:tabular-nums;
+  }
+  .jmc-price input::-webkit-outer-spin-button,.jmc-price input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .jmc-price span{font-size:12.5px;font-weight:800;color:var(--muted);flex:0 0 auto}
+  .jmc-price-read{margin-top:4px;font-size:11.5px;font-weight:800;color:var(--navy-800);text-align:right}
+  .jmc-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .jmc-seg.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .jmc-seg button{
+    padding:9px 3px;border-radius:9px;border:1.5px solid var(--line);background:#fff;
+    font-family:inherit;font-size:11.5px;font-weight:800;color:#4A4636;cursor:pointer;line-height:1.25;
+  }
+  .jmc-seg button.on{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+  .jmc-custom{display:flex;align-items:center;gap:8px;margin-top:7px}
+  .jmc-custom[hidden]{display:none!important}
+  .jmc-custom input[type=range]{flex:1;min-width:0;accent-color:var(--rose-600)}
+  .jmc-custom b{font-size:12px;font-weight:900;color:var(--navy-950);min-width:38px;text-align:right}
+  .jmc-field input[type=range]{width:100%;accent-color:var(--rose-600);margin:2px 0 0}
+  .jmc-scale{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#A0A99E;margin-top:-2px}
+  .jmc-field input[type=text],.jmc-field input[type=tel]{
+    width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+    font-family:inherit;font-size:14px;color:var(--ink);outline:none;background:#fff;
+  }
+  .jmc-field input[type=text]:focus,.jmc-field input[type=tel]:focus{border-color:var(--navy-800)}
+  .jmc-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .jmc-pick{display:flex;flex-wrap:wrap;gap:5px}
+  .jmc-pick button{
+    padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;
+    font-family:inherit;font-size:12px;font-weight:800;color:#4A4636;cursor:pointer;
+  }
+  .jmc-pick button.on{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+
+  .jmc-receipt{margin-top:6px;border-top:2px dashed #E2D7BC;padding-top:12px}
+  .jmc-total{
+    position:relative;overflow:hidden;border-radius:14px;padding:13px 14px 14px;color:#fff;
+    background:linear-gradient(150deg,#0B332C 0%,#145045 100%);
+  }
+  .jmc-total:after{
+    content:"확인";position:absolute;right:11px;bottom:9px;
+    font-size:11px;font-weight:900;color:#D8B85A;border:2px solid #D8B85A;border-radius:6px;
+    padding:2px 6px;transform:rotate(-9deg);opacity:.9;letter-spacing:1px;
+  }
+  .jmc-total span{display:block;font-size:11.5px;font-weight:800;color:#CFE0D7;letter-spacing:.2px}
+  .jmc-total b{display:block;margin:3px 0 2px;font-size:clamp(25px,7.6vw,33px);font-weight:900;letter-spacing:-1px;color:#fff;font-variant-numeric:tabular-nums;line-height:1.15}
+  .jmc-total i{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:#A9C4B8;line-height:1.4;padding-right:44px}
+  .jmc-month{
+    display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:8px;
+    border:1.5px solid #E2D7BC;background:#fff;border-radius:12px;padding:10px 13px;
+  }
+  .jmc-month span{font-size:11.5px;font-weight:900;color:#6B5A2E}
+  .jmc-month b{font-size:20px;font-weight:900;color:var(--rose-600);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+  .jmc-month i{flex:1 1 100%;font-style:normal;font-size:10.5px;font-weight:700;color:#8A8578;margin-top:-3px}
+  .jmc-lines{margin-top:8px}
+  .jmc-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dotted #E2D7BC;font-size:12.5px}
+  .jmc-line:last-child{border-bottom:0}
+  .jmc-line span{color:#5C5A4E;font-weight:700}
+  .jmc-line span em{font-style:normal;font-size:10.5px;font-weight:800;color:#8A8578;margin-left:3px}
+  .jmc-line b{color:var(--navy-950);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .jmc-note{margin:9px 0 0;font-size:10.5px;line-height:1.55;color:#8A8578;font-weight:600;word-break:keep-all}
+
+  .jmc-actions{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
+  .jmc-actions a,.jmc-actions button{
+    display:block;width:100%;text-align:center;padding:12px;border-radius:12px;
+    font-family:inherit;font-size:13.5px;font-weight:900;border:0;cursor:pointer;letter-spacing:-.2px;
+  }
+  .jmc-cta-main{background:linear-gradient(135deg,var(--coral-light),var(--coral) 58%,var(--coral-deep));color:#fff;box-shadow:0 8px 18px -10px rgba(200,90,83,.85)}
+  .jmc-cta-sub{background:#F5F0E6;color:var(--navy-950);border:1px solid #E7DDCB!important}
+  .jmc-draft{
+    width:100%;min-height:152px;padding:10px 11px;border:1px dashed #C9A94E;border-radius:10px;
+    background:#FFFCF3;font-family:inherit;font-size:12px;line-height:1.6;color:#2B2A20;resize:vertical;
+  }
+  .jmc-err{font-size:12px;font-weight:800;color:var(--coral-deep);min-height:0}
+  .jmc-err:not(:empty){margin:-2px 0 8px}
+  /* JMC:END */
 </style>
 </head>
 <body>
@@ -622,7 +759,35 @@
       <button class="chip rt-chip" type="button" id="tradeOnlyChip" aria-pressed="false">📊 실거래가 이하·근접만 <span class="rt-cnt" id="tradeOnlyCnt">0</span></button>
       <button class="chip rt-chip" type="button" id="tradeOpen">📊 단지별 실거래 vs 호가</button>
     </div>
+    <!-- JMC:TOOLBAR:START -->
+    <div class="jmc-toolbar">
+      <select class="jmc-sort" id="jmcSort" aria-label="매물 정렬">
+        <option value="기본">기본 추천순</option>
+        <option value="cheapSale">실거래 대비 싼 순</option>
+        <option value="low">가격 낮은순</option>
+        <option value="high">가격 높은순</option>
+      </select>
+      <button class="jmc-quickbtn" type="button" id="jmcQuickCalc">🧮 실입주금 계산</button>
+    </div>
+    <div class="chips jmc-feat-row" id="jmcFeatChips">
+      <span class="jmc-feat-hint">원터치 특징</span>
+      <button class="chip jmc-feat" type="button" data-feat="bargain" aria-pressed="false">🔥 급매·무피/마피</button>
+      <button class="chip jmc-feat" type="button" data-feat="new" aria-pressed="false">🏗 신축·입주예정</button>
+      <button class="chip jmc-feat" type="button" data-feat="view" aria-pressed="false">🌊 바다·조망뷰</button>
+    </div>
+    <!-- JMC:TOOLBAR:END -->
   </div>
+
+  <!-- JMC:BANNER:START -->
+  <button class="jmc-banner" type="button" id="jmcAlertBanner" aria-label="찾는 매물 급매 알림 신청">
+    <span class="ico">🔔</span>
+    <span class="jmc-banner-txt">
+      <b>찾는 매물 급매 나오면 먼저 연락받기</b>
+      <i>동네·평형·예산만 남기면, 조건에 맞는 매물이 나올 때 유옥 대표가 먼저 연락드립니다.</i>
+    </span>
+    <span class="go">신청</span>
+  </button>
+  <!-- JMC:BANNER:END -->
 
   <section id="video-intro" class="section" style="padding:20px 0 2px">
     <div class="vid-card">
@@ -849,6 +1014,153 @@
     <div class="iching-disclaimer">본 주역 운세·집터 궁합은 전통 역학 수리를 바탕으로 한 참고용 콘텐츠입니다. 행운 숫자·색상은 용신·희신 오행 기준, 손없는 날은 음력 9·10·19·20·29·30일 기준이며, 이사 길일은 그날의 일진과 내 일간을 함께 본 참고 지표입니다. 음력·절기는 한국천문연구원 달력자료를 따랐고 절입일은 해마다 하루이틀 달라질 수 있습니다.</div>
   </div>
 </div>
+
+<!-- JMC:MODALS:START -->
+<div class="jmc-ov" id="cashCalcModal" hidden>
+  <div class="jmc-sheet" role="dialog" aria-modal="true" aria-labelledby="jmcCashTitle">
+    <div class="jmc-head">
+      <div>
+        <span class="jmc-kicker">🧮 10초 실입주금 계산기</span>
+        <h2 id="jmcCashTitle">실입주금 · 취득세 · 중개보수</h2>
+        <p id="jmcCashSub">매물을 고르거나 금액을 직접 입력하세요</p>
+      </div>
+      <button class="jmc-x" type="button" id="jmcCashClose" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="jmc-field">
+      <label for="jmcPrice">매물 가격 <span class="jmc-tiny">만원 단위</span></label>
+      <div class="jmc-price">
+        <input id="jmcPrice" type="number" inputmode="numeric" min="1000" max="200000" step="100" value="40000" aria-label="매물 가격 만원">
+        <span>만원</span>
+      </div>
+      <div class="jmc-price-read" id="jmcPriceRead">4억 원</div>
+    </div>
+
+    <div class="jmc-field">
+      <label>대출 비율 <span class="jmc-tiny">LTV 참고</span></label>
+      <div class="jmc-seg" id="jmcLtvSeg">
+        <button type="button" data-ltv="70" class="on" aria-pressed="true">무주택 70%</button>
+        <button type="button" data-ltv="80" aria-pressed="false">생애최초 80%</button>
+        <button type="button" data-ltv="60" aria-pressed="false">1주택 60%</button>
+        <button type="button" data-ltv="custom" aria-pressed="false">직접 입력</button>
+      </div>
+      <div class="jmc-custom" id="jmcLtvCustomWrap" hidden>
+        <input id="jmcLtvCustom" type="range" min="0" max="90" step="5" value="70" aria-label="대출 비율 직접 입력">
+        <b id="jmcLtvVal">70%</b>
+      </div>
+    </div>
+
+    <div class="jmc-field">
+      <label for="jmcRate">예상 금리 <b id="jmcRateVal">4.5%</b></label>
+      <input id="jmcRate" type="range" min="3.5" max="6" step="0.1" value="4.5" aria-label="예상 금리">
+      <div class="jmc-scale"><span>3.5%</span><span>6.0%</span></div>
+    </div>
+
+    <div class="jmc-field">
+      <label>대출 기간</label>
+      <div class="jmc-seg cols3" id="jmcTermSeg">
+        <button type="button" data-term="20" aria-pressed="false">20년</button>
+        <button type="button" data-term="30" class="on" aria-pressed="true">30년</button>
+        <button type="button" data-term="40" aria-pressed="false">40년</button>
+      </div>
+    </div>
+
+    <div class="jmc-receipt">
+      <div class="jmc-total">
+        <span>필요한 실입주 현금</span>
+        <b id="jmcCashBig">-</b>
+        <i>계약금 + 잔금 자기자본 + 취득세 + 중개보수</i>
+      </div>
+      <div class="jmc-month">
+        <span>예상 월 원리금</span>
+        <b id="jmcMonthBig">-</b>
+        <i id="jmcMonthDesc">원리금균등 · 30년 · 연 4.5%</i>
+      </div>
+      <div class="jmc-lines">
+        <div class="jmc-line"><span>대출금</span><b id="jmcLoan">-</b></div>
+        <div class="jmc-line"><span>계약금 <em>10%</em></span><b id="jmcDeposit">-</b></div>
+        <div class="jmc-line"><span>잔금 자기자본</span><b id="jmcBalance">-</b></div>
+        <div class="jmc-line"><span>취득세·지방교육세 <em id="jmcTaxRate"></em></span><b id="jmcTax">-</b></div>
+        <div class="jmc-line"><span>중개보수 상한 <em id="jmcFeeRate"></em></span><b id="jmcFee">-</b></div>
+      </div>
+      <p class="jmc-note" id="jmcTaxNote">※ 취득세는 1주택 기준 자동 계산입니다. 생애최초 감면·다주택 중과·조정대상지역 여부는 상담으로 확인해 주세요.</p>
+    </div>
+
+    <div class="jmc-actions">
+      <a class="jmc-cta-main" href="tel:010-4605-2925">📞 이 자금 조건으로 상담하기</a>
+      <button class="jmc-cta-sub" type="button" id="jmcCashAsk">💬 이 매물 문의로 넘기기</button>
+    </div>
+  </div>
+</div>
+
+<div class="jmc-ov" id="alertReqModal" hidden>
+  <div class="jmc-sheet" role="dialog" aria-modal="true" aria-labelledby="jmcAlertTitle">
+    <div class="jmc-head">
+      <div>
+        <span class="jmc-kicker">🔔 1:1 급매 알림</span>
+        <h2 id="jmcAlertTitle">찾는 매물 나오면 먼저 연락받기</h2>
+        <p>동네·평형·예산만 남기면 조건에 맞는 매물이 나올 때 먼저 연락드립니다.</p>
+      </div>
+      <button class="jmc-x" type="button" id="jmcAlertClose" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="jmc-field">
+      <label>희망 동네 <span class="jmc-tiny">여러 개 선택 가능</span></label>
+      <div class="jmc-pick" id="jmcAlertDongs">
+        <button type="button" data-v="죽림" aria-pressed="false">죽림</button>
+        <button type="button" data-v="소제" aria-pressed="false">소제 우미린</button>
+        <button type="button" data-v="웅천" aria-pressed="false">웅천</button>
+        <button type="button" data-v="학동" aria-pressed="false">학동</button>
+        <button type="button" data-v="여서·문수" aria-pressed="false">여서·문수</button>
+        <button type="button" data-v="기타" aria-pressed="false">기타 여수</button>
+      </div>
+    </div>
+
+    <div class="jmc-field">
+      <label>희망 평형 <span class="jmc-tiny">여러 개 선택 가능</span></label>
+      <div class="jmc-pick" id="jmcAlertSizes">
+        <button type="button" data-v="59㎡" aria-pressed="false">59㎡</button>
+        <button type="button" data-v="84㎡" aria-pressed="false">84㎡</button>
+        <button type="button" data-v="109㎡ 이상" aria-pressed="false">109㎡ 이상</button>
+        <button type="button" data-v="상관없음" aria-pressed="false">상관없음</button>
+      </div>
+    </div>
+
+    <div class="jmc-field">
+      <label for="jmcAlertBudget">희망 예산 <span class="jmc-tiny">선택</span></label>
+      <input id="jmcAlertBudget" type="text" placeholder="예: 4억 5,000만 원 이하 (전세는 보증금 기준)" autocomplete="off">
+    </div>
+
+    <div class="jmc-row2">
+      <div class="jmc-field">
+        <label for="jmcAlertName">이름 *</label>
+        <input id="jmcAlertName" type="text" placeholder="예: 홍길동" autocomplete="name">
+      </div>
+      <div class="jmc-field">
+        <label for="jmcAlertPhone">연락처 *</label>
+        <input id="jmcAlertPhone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+      </div>
+    </div>
+    <div class="jmc-err" id="jmcAlertErr"></div>
+
+    <div class="jmc-actions" style="margin-top:2px">
+      <button class="jmc-cta-main" type="button" id="jmcAlertMake">📩 상담 문자 초안 만들기</button>
+    </div>
+
+    <div id="jmcAlertDraftWrap" hidden>
+      <textarea class="jmc-draft" id="jmcAlertDraft" readonly aria-label="상담 문자 초안"></textarea>
+      <div class="jmc-actions">
+        <button class="jmc-cta-sub" type="button" id="jmcAlertCopy">📋 초안 복사하기</button>
+        <button class="jmc-cta-sub" type="button" id="jmcAlertToForm">📋 매물 접수 폼에 이 내용 채우기</button>
+        <a class="jmc-cta-sub" href="tel:010-4605-2925">📞 유옥 대표 010-4605-2925</a>
+        <a class="jmc-cta-sub" href="tel:061-684-2220">📞 장미부동산 061-684-2220</a>
+        
+      </div>
+    </div>
+    <p class="jmc-note">※ 남긴 내용은 이 화면에만 저장되고 저절로 전송되지는 않습니다. 초안을 복사해 문자로 보내시거나, 위 상담 전화로 바로 이어 주세요.</p>
+  </div>
+</div>
+<!-- JMC:MODALS:END -->
 
 <div class="dock">
   <div class="dock-in">
@@ -1272,6 +1584,8 @@ function rtSyncChip(){
 let selArea = "전체";
 let selType = "전체";
 let qText = "";
+let selSort = "기본";
+let selFeat = { bargain: false, new: false, view: false };
 
 function typeClass(t){
   if(t==="전세") return "b-jeonse";
@@ -1283,17 +1597,18 @@ function typeClass(t){
 function render(){
   const grid = document.getElementById("listingGrid");
   const q = qText.trim().toLowerCase();
-  const filtered = LISTINGS.filter(item => {
+  const filtered = jmcSortList(LISTINGS.filter(item => {
     if(selArea !== "전체" && item.area !== selArea) return false;
     if(selType !== "전체" && item.type !== selType) return false;
     if(onlyTrade && !rtNearSale(item)) return false;
+    if(!jmcFeatMatch(item)) return false;
     if(q){
       const hay = `${item.area} ${item.type} ${item.title} ${item.dong} ${item.price} ${item.spec}`.toLowerCase();
       if(!hay.includes(q)) return false;
     }
     return true;
-  });
-  document.getElementById("countLabel").textContent = (onlyTrade ? `실거래 근접 ${filtered.length}건` : `총 ${filtered.length}건`);
+  }));
+  document.getElementById("countLabel").textContent = (onlyTrade ? `실거래 근접 ${filtered.length}건` : `총 ${filtered.length}건`) + jmcSortLabel();
   if(!filtered.length){
     grid.innerHTML = `<div class="empty">조건에 맞는 매물이 없습니다. '전체'를 누르시거나 아래 폼으로 희망 조건을 남겨주세요!</div>`;
     return;
@@ -1313,6 +1628,7 @@ function render(){
           <div class="ltitle">${item.src?`<span class="b-src">${item.src}</span>`:""}${item.title} · ${item.dong}</div>
           <div class="lprice">${item.price}</div>
           <div class="lspec">${item.spec}</div>
+          ${jmcCalcBtn(item)}
           ${rtTradeHtml(item)}
         </div>
         <div class="lactions">
@@ -1341,6 +1657,7 @@ function renderBargains(){
           <div class="bspec">${b.spec}</div>
           <div class="breason">${b.reason}</div>
           ${rtMiniBadge(b)}
+          ${jmcCalcBtn(b)}
         </div>
         <div class="lactions">
           <button class="lbtn lbtn-inq" type="button" onclick="inquireItem('${label.replace(/'/g,"\\'")}')">📋 이 매물 문의</button>
@@ -2141,6 +2458,417 @@ function ichingGoConsult(){
   } catch (e) {}
 })();
 
+/* JMC:JS:START 🧮 실입주금 계산기 · 원터치 정렬 · 1:1 급매 알림 */
+var JMC_CUR = null;
+var JMC_TOTALS = { cash: 0, month: 0 };
+var JMC_ALERT_KEY = "jangmi_alert_req";
+
+function jmcId(it){
+  var s = String(it.title) + "|" + String(it.dong) + "|" + String(it.price), h = 5381;
+  for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+function jmcAllItems(){
+  var out = [];
+  if (typeof LISTINGS !== "undefined") out = out.concat(LISTINGS);
+  if (typeof TODAY_BARGAINS !== "undefined") out = out.concat(TODAY_BARGAINS);
+  return out;
+}
+function jmcFind(k){
+  var all = jmcAllItems();
+  for (var i = 0; i < all.length; i++) if (jmcId(all[i]) === k) return all[i];
+  return null;
+}
+function jmcItemPrice(it){
+  if (!it || typeof rtPrice !== "function") return null;
+  var man = rtPrice(it);
+  return man == null ? null : man * 10000;
+}
+function jmcWon(w){
+  w = Math.round(w || 0);
+  var neg = w < 0;
+  if (neg) w = -w;
+  var eok = Math.floor(w / 1e8), man = Math.round((w - eok * 1e8) / 1e4);
+  if (man === 10000) { eok += 1; man = 0; }
+  var s = eok > 0 ? (eok + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만" : "")) : (man.toLocaleString("ko-KR") + "만");
+  return (neg ? "-" : "") + s;
+}
+function jmcWonFull(w){ return jmcWon(w) + " 원"; }
+
+function jmcCalcBtn(it){
+  if (!it || (it.type !== "매매" && it.type !== "분양권")) return "";
+  if (jmcItemPrice(it) == null) return "";
+  return '<button class="jmc-cashbtn" type="button" data-cash="' + jmcId(it) + '">🧮 실입주금 10초 계산</button>';
+}
+
+function jmcSortLabel(){
+  if (selSort === "low") return " · 가격 낮은순";
+  if (selSort === "high") return " · 가격 높은순";
+  if (selSort === "cheapSale") return " · 실거래 대비 싼 순";
+  return "";
+}
+function jmcSaleRatio(it){
+  if (typeof rtSaleRef !== "function") return null;
+  var ref = rtSaleRef(it);
+  if (!ref || !ref.b || !ref.b.med) return null;
+  return ref.price / ref.b.med;
+}
+function jmcSortList(arr){
+  var out = arr.slice();
+  if (selSort === "low" || selSort === "high"){
+    out.sort(function(a, b){
+      var pa = jmcItemPrice(a), pb = jmcItemPrice(b);
+      if (pa == null && pb == null) return 0;
+      if (pa == null) return 1;   /* 가격 표기가 없는 매물은 항상 뒤로 */
+      if (pb == null) return -1;
+      return selSort === "high" ? pb - pa : pa - pb;
+    });
+  } else if (selSort === "cheapSale"){
+    out.sort(function(a, b){
+      var ra = jmcSaleRatio(a), rb = jmcSaleRatio(b);
+      if (ra == null && rb == null) return 0;  /* 실거래 표본이 없는 매물은 뒤로 */
+      if (ra == null) return 1;
+      if (rb == null) return -1;
+      if (ra === rb) return (jmcItemPrice(a) || 0) - (jmcItemPrice(b) || 0);
+      return ra - rb;
+    });
+  }
+  return out;
+}
+function jmcFeatMatch(it){
+  var s = String(it.spec || "") + " " + String(it.title || "") + " " + String(it.reason || "");
+  if (selFeat.bargain && !/급매|무피|마이너스\s*프리미엄|마피/.test(s)) return false;
+  if (selFeat.new && !/신축|입주\s*예정|입주\s*협의|첫\s*입주|즉시\s*입주|상반기\s*입주|말\s*입주/.test(s)) return false;
+  if (selFeat.view && !/바다|오션|조망|전망|뷰/.test(s)) return false;
+  return true;
+}
+
+/* 취득세 근사: 6억 이하 1% · 6~9억 누진(1~3%) · 9억 초과 3% (1주택 기준) */
+function jmcAcqRate(p){
+  if (p <= 600000000) return 0.01;
+  if (p <= 900000000) return (p / 3e8 * 2 - 3) / 100;
+  return 0.03;
+}
+/* 법정 중개보수 상한요율 (주택 매매) */
+function jmcFeeCalc(p){
+  var rate = 0.007, cap = 0;
+  if (p < 50000000) { rate = 0.006; cap = 250000; }
+  else if (p < 200000000) { rate = 0.005; cap = 800000; }
+  else if (p < 900000000) rate = 0.004;
+  else if (p < 1200000000) rate = 0.005;
+  else if (p < 1500000000) rate = 0.006;
+  var raw = p * rate, fee = raw;
+  if (cap && raw > cap) fee = cap;
+  return { rate: rate, fee: Math.round(fee), vat: Math.round(fee * 0.1), capped: !!(cap && raw > cap) };
+}
+function jmcMonthly(loan, ratePct, years){
+  if (loan <= 0) return 0;
+  var r = ratePct / 100 / 12, n = Math.round(years * 12);
+  if (!r) return loan / n;
+  var f = Math.pow(1 + r, n);
+  return loan * r * f / (f - 1);
+}
+function jmcRate(){ var el = document.getElementById("jmcRate"); return el ? (parseFloat(el.value) || 4.5) : 4.5; }
+function jmcLtv(){
+  var act = document.querySelector("#jmcLtvSeg button.on");
+  var v = act ? act.getAttribute("data-ltv") : "70";
+  if (v === "custom") { var c = document.getElementById("jmcLtvCustom"); return c ? (parseFloat(c.value) || 0) : 0; }
+  return parseFloat(v) || 0;
+}
+function jmcTerm(){
+  var act = document.querySelector("#jmcTermSeg button.on");
+  return act ? (parseFloat(act.getAttribute("data-term")) || 30) : 30;
+}
+function jmcCalc(){
+  var priceEl = document.getElementById("jmcPrice");
+  if (!priceEl) return;
+  var price = Math.round((parseFloat(priceEl.value) || 0) * 10000);
+  if (price < 0) price = 0;
+  var ltv = jmcLtv(), rate = jmcRate(), term = jmcTerm();
+  document.getElementById("jmcRateVal").textContent = rate.toFixed(1) + "%";
+  document.getElementById("jmcPriceRead").textContent = price > 0 ? jmcWonFull(price) : "금액을 입력하세요";
+
+  var loan = Math.floor(price * ltv / 100 / 10000) * 10000;
+  var own = price - loan;
+  var deposit = Math.round(price * 0.1);
+  var balance = Math.max(0, own - deposit);
+  var taxRate = jmcAcqRate(price);
+  var area = (JMC_CUR && typeof rtArea === "function") ? rtArea(JMC_CUR) : null;
+  var tax = price * taxRate;
+  var edu = tax * 0.1;
+  var farm = (area != null && area > 85) ? price * 0.002 : 0;
+  var taxTotal = Math.round(tax + edu + farm);
+  var fee = jmcFeeCalc(price);
+  var feeTotal = fee.fee + fee.vat;
+  var cash = own + taxTotal + feeTotal;
+  var month = jmcMonthly(loan, rate, term);
+  JMC_TOTALS = { cash: cash, month: month };
+
+  document.getElementById("jmcCashBig").textContent = price > 0 ? jmcWonFull(cash) : "-";
+  document.getElementById("jmcMonthBig").textContent = loan > 0 ? jmcWonFull(month) : "-";
+  document.getElementById("jmcMonthDesc").textContent = "원리금균등 · " + term + "년 · 연 " + rate.toFixed(1) + "%";
+  document.getElementById("jmcLoan").textContent = jmcWonFull(loan);
+  document.getElementById("jmcDeposit").textContent = jmcWonFull(deposit);
+  document.getElementById("jmcBalance").textContent = jmcWonFull(balance);
+  document.getElementById("jmcTax").textContent = jmcWonFull(taxTotal);
+  document.getElementById("jmcTaxRate").textContent = (taxRate * 100).toFixed(1) + "%" + (farm ? " +농특" : "");
+  document.getElementById("jmcFee").textContent = jmcWonFull(feeTotal);
+  document.getElementById("jmcFeeRate").textContent = (fee.rate * 100).toFixed(1) + "%" + (fee.capped ? " 한도" : "") + " · VAT 포함";
+
+  var note = "※ 취득세는 1주택 기준 자동 계산(지방교육세 포함" + (farm ? ", 85㎡ 초과 농어촌특별세 0.2%" : "") + ")입니다. 생애최초 감면·다주택 중과·조정대상지역 여부는 상담으로 확인해 주세요.";
+  if (JMC_CUR && JMC_CUR.type === "분양권") note += " 분양권은 입주·잔금 시 취득세가 부과됩니다(전매 취득가 기준 참고).";
+  document.getElementById("jmcTaxNote").textContent = note;
+}
+function jmcBodyLock(on){ document.body.style.overflow = on ? "hidden" : ""; }
+function jmcOpenCash(key){
+  var it = key ? jmcFind(key) : null;
+  JMC_CUR = it;
+  var price = it ? jmcItemPrice(it) : null;
+  if (price == null) price = 400000000;
+  document.getElementById("jmcPrice").value = String(Math.round(price / 10000));
+  var sub = document.getElementById("jmcCashSub");
+  if (sub) sub.textContent = it ? (it.title + " · " + it.dong + " · " + it.type + " " + it.price) : "매물을 고르거나 금액을 직접 입력하세요";
+  var ask = document.getElementById("jmcCashAsk");
+  if (ask) ask.textContent = it ? "💬 이 매물 문의로 넘기기" : "💬 상담 접수로 넘기기";
+  document.getElementById("cashCalcModal").hidden = false;
+  jmcBodyLock(true);
+  jmcCalc();
+}
+function jmcCloseCash(){
+  var el = document.getElementById("cashCalcModal");
+  if (el) el.hidden = true;
+  jmcBodyLock(false);
+}
+function jmcAsk(){
+  var label = "";
+  if (JMC_CUR){
+    label = "[" + JMC_CUR.area + "] " + JMC_CUR.title + " " + JMC_CUR.dong + " (" + JMC_CUR.type + " " + JMC_CUR.price + ") · 실입주금 " + jmcWon(JMC_TOTALS.cash) + " · 월 " + jmcWon(JMC_TOTALS.month) + " 조건 상담";
+  }
+  jmcCloseCash();
+  if (JMC_CUR && typeof prefillConsult === "function") {
+    prefillConsult(JMC_CUR);
+    var fi0 = document.getElementById("f-item");
+    if (fi0 && label) fi0.value = label;
+    return;
+  }
+  if (label && typeof inquireItem === "function") { inquireItem(label); return; }
+  var c = document.getElementById("consult");
+  if (c && c.scrollIntoView) c.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function jmcSavedAlert(){
+  try { return JSON.parse(localStorage.getItem(JMC_ALERT_KEY) || "null"); } catch (e) { return null; }
+}
+function jmcOpenAlert(){
+  var el = document.getElementById("alertReqModal");
+  if (!el) return;
+  el.hidden = false;
+  jmcBodyLock(true);
+  document.getElementById("jmcAlertErr").textContent = "";
+  var saved = jmcSavedAlert();
+  var n = document.getElementById("jmcAlertName"), p = document.getElementById("jmcAlertPhone");
+  if (saved){
+    if (n && !n.value && saved.name) n.value = saved.name;
+    if (p && !p.value && saved.phone) p.value = saved.phone;
+    if (document.getElementById("jmcAlertBudget") && !document.getElementById("jmcAlertBudget").value && saved.budget) {
+      document.getElementById("jmcAlertBudget").value = saved.budget;
+    }
+    var dongs = document.querySelectorAll("#jmcAlertDongs button");
+    for (var i = 0; i < dongs.length; i++) {
+      if ((saved.dongs || []).indexOf(dongs[i].getAttribute("data-v")) !== -1) { dongs[i].classList.add("on"); dongs[i].setAttribute("aria-pressed", "true"); }
+    }
+    var sizes = document.querySelectorAll("#jmcAlertSizes button");
+    for (var j = 0; j < sizes.length; j++) {
+      if ((saved.sizes || []).indexOf(sizes[j].getAttribute("data-v")) !== -1) { sizes[j].classList.add("on"); sizes[j].setAttribute("aria-pressed", "true"); }
+    }
+  }
+}
+function jmcCloseAlert(){
+  var el = document.getElementById("alertReqModal");
+  if (el) el.hidden = true;
+  jmcBodyLock(false);
+}
+function jmcPickVals(id){
+  var out = [], wrap = document.getElementById(id);
+  if (!wrap) return out;
+  var bs = wrap.querySelectorAll("button.on");
+  for (var i = 0; i < bs.length; i++) out.push(bs[i].getAttribute("data-v"));
+  return out;
+}
+function jmcAlertDraft(){
+  var err = document.getElementById("jmcAlertErr");
+  var dongs = jmcPickVals("jmcAlertDongs");
+  var sizes = jmcPickVals("jmcAlertSizes");
+  var budgetEl = document.getElementById("jmcAlertBudget");
+  var budget = budgetEl ? budgetEl.value.trim() : "";
+  var nameEl = document.getElementById("jmcAlertName");
+  var phoneEl = document.getElementById("jmcAlertPhone");
+  var name = nameEl ? nameEl.value.trim() : "";
+  var phone = phoneEl ? phoneEl.value.trim() : "";
+  if (!name) { err.textContent = "이름을 입력해 주세요."; if (nameEl) nameEl.focus(); return null; }
+  if (phone.replace(/[^0-9]/g, "").length < 9) { err.textContent = "연락처를 숫자로 정확히 입력해 주세요."; if (phoneEl) phoneEl.focus(); return null; }
+  if (!dongs.length && !sizes.length) { err.textContent = "희망 동네나 평형 중 하나는 골라 주세요."; return null; }
+  err.textContent = "";
+  var rec = { dongs: dongs, sizes: sizes, budget: budget, name: name, phone: phone, savedAt: new Date().toISOString() };
+  try { localStorage.setItem(JMC_ALERT_KEY, JSON.stringify(rec)); } catch (e) {}
+  var lines = ["[장미부동산 급매 알림 신청]"];
+  if (dongs.length) lines.push("· 희망 동네: " + dongs.join(", "));
+  if (sizes.length) lines.push("· 희망 평형: " + sizes.join(", "));
+  if (budget) lines.push("· 희망 예산: " + budget);
+  lines.push("· 이름: " + name);
+  lines.push("· 연락처: " + phone);
+  lines.push("조건에 맞는 급매 매물이 나오면 가장 먼저 연락 주세요. (장미공인중개사사무소 061-684-2220 · 유옥 대표 010-4605-2925)");
+  var txt = lines.join("\n");
+  document.getElementById("jmcAlertDraft").value = txt;
+  var wrapEl = document.getElementById("jmcAlertDraftWrap");
+  wrapEl.hidden = false;
+  if (wrapEl.scrollIntoView) wrapEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  return txt;
+}
+function jmcCopyFallback(txt){
+  try {
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "-1000px";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+function jmcCopyText(txt, cb){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    try {
+      var p = navigator.clipboard.writeText(txt);
+      if (p && typeof p.then === "function"){
+        p.then(function(){ cb(true); }, function(){ cb(jmcCopyFallback(txt)); });
+        return;
+      }
+      cb(true);
+      return;
+    } catch (e) { /* fall through */ }
+  }
+  cb(jmcCopyFallback(txt));
+}
+function jmcAlertToForm(){
+  var d = jmcSavedAlert();
+  if (!d) { jmcAlertDraft(); d = jmcSavedAlert(); }
+  if (!d) return;
+  var summary = "[급매 알림] " + (d.dongs.length ? d.dongs.join("·") : "여수 전체") + " " + ((d.sizes || []).join("·") || "평형 무관") + (d.budget ? " " + d.budget : "") + " / " + d.name + " " + d.phone;
+  var fi = document.getElementById("f-item");
+  if (fi) fi.value = summary;
+  var fn = document.getElementById("f-name"), fp = document.getElementById("f-phone"), fk = document.getElementById("f-kind");
+  if (fn && !fn.value) fn.value = d.name;
+  if (fp && !fp.value) fp.value = d.phone;
+  if (fk) fk.value = "매수·전세 문의 (집 구하기)";
+  jmcCloseAlert();
+  var c = document.getElementById("consult");
+  if (c && c.scrollIntoView) c.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+(function jmcInit(){
+  var sortEl = document.getElementById("jmcSort");
+  if (sortEl) sortEl.addEventListener("change", function(){ selSort = this.value; render(); });
+
+  var featWrap = document.getElementById("jmcFeatChips");
+  if (featWrap) featWrap.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-feat]") : null;
+    if (!b) return;
+    var k = b.getAttribute("data-feat");
+    selFeat[k] = !selFeat[k];
+    b.classList.toggle("active", !!selFeat[k]);
+    b.setAttribute("aria-pressed", selFeat[k] ? "true" : "false");
+    render();
+  });
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-cash]") : null;
+    if (b) { e.preventDefault(); jmcOpenCash(b.getAttribute("data-cash")); }
+  }, false);
+
+  var quick = document.getElementById("jmcQuickCalc");
+  if (quick) quick.addEventListener("click", function(){ jmcOpenCash(null); });
+
+  var banner = document.getElementById("jmcAlertBanner");
+  if (banner) banner.addEventListener("click", jmcOpenAlert);
+
+  var cc = document.getElementById("jmcCashClose");
+  if (cc) cc.addEventListener("click", jmcCloseCash);
+  var ac = document.getElementById("jmcAlertClose");
+  if (ac) ac.addEventListener("click", jmcCloseAlert);
+
+  var cashOv = document.getElementById("cashCalcModal");
+  if (cashOv) cashOv.addEventListener("click", function(e){ if (e.target === cashOv) jmcCloseCash(); });
+  var alertOv = document.getElementById("alertReqModal");
+  if (alertOv) alertOv.addEventListener("click", function(e){ if (e.target === alertOv) jmcCloseAlert(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    if (cashOv && !cashOv.hidden) jmcCloseCash();
+    if (alertOv && !alertOv.hidden) jmcCloseAlert();
+  });
+
+  var priceEl = document.getElementById("jmcPrice");
+  if (priceEl) priceEl.addEventListener("input", jmcCalc);
+  var rateEl = document.getElementById("jmcRate");
+  if (rateEl) rateEl.addEventListener("input", jmcCalc);
+
+  var lseg = document.getElementById("jmcLtvSeg");
+  if (lseg) lseg.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-ltv]") : null;
+    if (!b) return;
+    var bs = lseg.querySelectorAll("button");
+    for (var i = 0; i < bs.length; i++) { bs[i].classList.remove("on"); bs[i].setAttribute("aria-pressed", "false"); }
+    b.classList.add("on"); b.setAttribute("aria-pressed", "true");
+    var custom = b.getAttribute("data-ltv") === "custom";
+    document.getElementById("jmcLtvCustomWrap").hidden = !custom;
+    jmcCalc();
+  });
+  var lc = document.getElementById("jmcLtvCustom");
+  if (lc) lc.addEventListener("input", function(){
+    document.getElementById("jmcLtvVal").textContent = this.value + "%";
+    jmcCalc();
+  });
+
+  var tseg = document.getElementById("jmcTermSeg");
+  if (tseg) tseg.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-term]") : null;
+    if (!b) return;
+    var bs = tseg.querySelectorAll("button");
+    for (var i = 0; i < bs.length; i++) { bs[i].classList.remove("on"); bs[i].setAttribute("aria-pressed", "false"); }
+    b.classList.add("on"); b.setAttribute("aria-pressed", "true");
+    jmcCalc();
+  });
+
+  var ask = document.getElementById("jmcCashAsk");
+  if (ask) ask.addEventListener("click", jmcAsk);
+
+  ["jmcAlertDongs", "jmcAlertSizes"].forEach(function(id){
+    var wrap = document.getElementById(id);
+    if (!wrap) return;
+    wrap.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("button[data-v]") : null;
+      if (!b) return;
+      b.classList.toggle("on");
+      b.setAttribute("aria-pressed", b.classList.contains("on") ? "true" : "false");
+    });
+  });
+  var make = document.getElementById("jmcAlertMake");
+  if (make) make.addEventListener("click", jmcAlertDraft);
+  var copy = document.getElementById("jmcAlertCopy");
+  if (copy) copy.addEventListener("click", function(){
+    var ta = document.getElementById("jmcAlertDraft");
+    copy.textContent = "복사 중…";
+    jmcCopyText(ta.value || "", function(ok){
+      copy.textContent = ok ? "✅ 복사했어요 · 문자에 붙여넣기" : "길게 눌러 직접 복사해 주세요";
+      if (!ok) { ta.focus(); if (ta.select) ta.select(); }
+      setTimeout(function(){ copy.textContent = "📋 초안 복사하기"; }, 2600);
+    });
+  });
+  var toForm = document.getElementById("jmcAlertToForm");
+  if (toForm) toForm.addEventListener("click", jmcAlertToForm);
+})();
+/* JMC:JS:END */
 </script>
 </body>
 </html>
