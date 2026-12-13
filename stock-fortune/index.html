@@ -236,8 +236,9 @@
   .gl.broken{background:transparent;display:flex;justify-content:space-between;}
   .gl.broken::before,.gl.broken::after{content:"";width:22px;height:7px;border-radius:2px;
     background:linear-gradient(90deg,#EFD98E,#D4AF37);}
-  .glrow.moving::after{content:"";position:absolute;right:-10px;top:1px;width:5px;height:5px;
+  .glrow.moving::after{content:"";position:absolute;left:-12px;top:1px;width:5px;height:5px;
     border-radius:50%;background:#F6E7B0;box-shadow:0 0 0 2px rgba(246,231,176,.25);}
+  .gua-head{gap:18px;}
   .gua-num{font-size:10.5px;letter-spacing:.16em;color:#B9CCC5;}
   .gua-name{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:1px 0 2px;
     font-family:"Hahmlet","Nanum Myeongjo",serif;color:#FBF4E2;}
@@ -338,7 +339,7 @@
       <div class="seal">王</div>
       <div>
         <h1><span class="han">易 · 財 · 積立</span>왕교수 주역 주식운세</h1>
-        <p class="sub">4대국 바닥 적립 연구소 · 미국·중국·한국·유럽 지수</p>
+        <p class="sub">4대국 바닥 적립 연구소 · 미국·중국·한국·유럽</p>
       </div>
     </div>
     <div class="meta">
@@ -502,7 +503,8 @@
     </div>
     <footer>
       ⓒ 2026 왕교수재테크TV · 왕교수 주역 주식운세 &amp; 4대국 바닥 적립 연구소<br>
-      지수 데이터: Yahoo Finance (2026-12-11 종가 기준) · 주역 64괘 · Slow Stochastic 14,3,3
+      지수 데이터: Yahoo Finance 일간 OHLC (2026-12-11 종가 기준 · 2026-12-13 계산)<br>
+      Slow Stochastic 14,3,3 · 주역 64괘 · 오행 수리 — 참고용 교육 콘텐츠
     </footer>
   </section>
 
@@ -977,7 +979,7 @@ function renderIndustry(me){
   document.getElementById("indIntro").style.display = "block";
   document.getElementById("indIntroText").innerHTML = me
     ? "내 일간 <b>" + me + "(" + ELEM_H[me] + ")</b> · 오늘 <b>" + tElem + "(" + ELEM_H[tElem] + ")일</b>을 겹쳐 계산했습니다. 1순위 <b>" + first.el + "(" + ELEM_H[first.el] + ")</b>, 2순위 <b>" + second.el + "(" + ELEM_H[second.el] + ")</b>입니다."
-    : "아직 생년월일을 넣지 않아 <b>오늘 기운(" + tElem + ")" + "</b>만으로 정렬했습니다. 생년월일을 넣으면 내 사주까지 겹쳐 1·2순위가 다시 정해집니다.";
+    : "<b>오늘 기운(" + tElem + ")</b>만으로 정렬했습니다. 위에서 <b>오늘의 괘 보기</b>를 누르면 내 사주(일간 오행)까지 겹쳐 1·2순위가 다시 정해집니다.";
 
   var html = "";
   ELEMS.forEach(function(E){
