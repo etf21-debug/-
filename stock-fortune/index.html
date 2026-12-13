@@ -857,8 +857,8 @@ function adviceTail(x){
 function countryNote(c){
   var p = M[c.primary], adv = actionVerdict(p);
   var fear = '<div class="tri-row"><span class="tri-l">③</span>'
-    + '<span class="tri-b ' + fearTone() + '">공포 ' + FEAR.sentiment.label + '</span>'
-    + '<span class="tri-v">VIX <b>' + fmt(FEAR.vix.close,2) + '</b> (' + sgn(FEAR.vix.chgPct,1) + '%) · CNN <b>' + fmt(FEAR.cnn.score,1) + '</b> · 1년 상위 ' + fmt(100 - FEAR.cnn.pctile1y,0) + '%</span></div>';
+    + '<span class="tri-b ' + fearTone() + '">' + FEAR.sentiment.label + '</span>'
+    + '<span class="tri-v">VIX <b>' + fmt(FEAR.vix.close,2) + '</b> (' + sgn(FEAR.vix.chgPct,1) + '%) · CNN <b>' + fmt(FEAR.cnn.score,1) + '</b> · VIX 1년 상위 ' + fmt(100 - FEAR.vix.pctile1y,0) + '%</span></div>';
   var main = '<div style="margin-top:6px"><b>' + esc(p.label) + '</b> 5·20·60일선 <b>' + p.align + '</b> · 20일선 이격 ' + sgn(p.gap20,1) + '% · 60일선 이격 ' + sgn(p.gap60,1) + '%. '
     + '거래량 20일 평균의 <b>' + fmt(p.vr,0) + '%</b>(' + p.vs + '·' + volWord(p) + '), %K <b>' + fmt(p.k,1) + '</b>(보조) → <b>' + adv.s + '</b>. '
     + adviceTail(p) + '</div>';
@@ -911,7 +911,7 @@ function fearReading(){
     : "VIX는 아직 20일선(" + fmt(v.ma20,2) + ") 위에 있어 공포가 진정되지 않았습니다";
   return '<b>VIX ' + fmt(v.close,2) + '</b>는 1년 범위(' + fmt(v.lo52,1) + '~' + fmt(v.hi52,1) + ')의 상위 '
     + fmt(100 - v.pctile1y,0) + '% 수준이고, CNN 공포·탐욕 <b>' + fmt(c.score,1) + '</b>는 <b>' + s.label
-    + '</b>으로 1주 전(' + fmt(c.prevWeek,1) + ')보다 ' + (deep ? "더 깊어졌습니다" : "완화됐습니다") + ". " + vixPos + ".<br>"
+    + '</b> 단계로 1주 전(' + fmt(c.prevWeek,1) + ')보다 ' + (deep ? "더 깊어졌습니다" : "완화됐습니다") + ". " + vixPos + ".<br>"
     + '공포가 극단이면 지수는 <b>바닥을 다지는 자리</b>이지만, 공포만으로 바닥이 확정되지는 않습니다 — 이평선이 역배열인 동안은 &lsquo;모으는 날&rsquo;이고, <b>20일선 회복 + 거래량 급증</b>이 함께 나올 때 분할을 시작합니다.';
 }
 function renderSummary(){
@@ -1188,7 +1188,7 @@ function volSentence(x){
     : x.vr >= 75 ? "평소 수준 — 아직 방향을 정한 수급이 아닙니다."
     : "평균보다 줄어든 한산한 장 — 관심이 식은 자리입니다.";
   return "최근 거래량 <b>" + fmt(x.vol,0) + "</b>, 20일 평균 <b>" + fmt(x.v20,0) + "</b> → <b>" + fmt(x.vr,1) + "%</b>로 <b>" + x.vs + "</b>. "
-    + dayTxt + "거래량이 " + (x.vr >= 110 ? "늘어 " : "줄어 ") + m + "이 나타난 자리입니다. " + concl;
+    + dayTxt + "거래량이 " + (x.vr >= 110 ? "늘어 " : "줄어 ") + m + " 흐름이 나타난 자리입니다. " + concl;
 }
 function stochSentence(x){
   var cross = x.k > x.d ? "골든크로스, %K가 %D 위" : x.k < x.d ? "데드크로스, %K가 %D 아래" : "%K와 %D 동일";
@@ -1219,13 +1219,13 @@ function comboReading(r, T){
   else if (x.align === "역배열") agree = "추세(이평선)가 서지 않았고 ④ 보조지표도 중립이라 괘의 <b>" + esc(r.hex.act) + "</b> 태도가 지표와도 맞습니다";
   else agree = "지표가 한 방향으로 모이지 않아 괘의 <b>" + esc(r.hex.act) + "</b> 태도가 가장 안전합니다";
   var fearLine = t <= 1
-    ? " ③ 공포지수가 <b>" + FEAR.sentiment.label + "</b>이라 바닥 다지기가 진행 중일 수 있지만, 이평선이 역배열인 동안은 분할로만 접근합니다."
+    ? " ③ 공포지수가 <b>" + FEAR.sentiment.label + "</b> 단계라 바닥 다지기가 진행 중일 수 있습니다. 그래도 추세가 확정되기 전에는 분할로만 접근합니다."
     : t === 2 ? " ③ 공포가 아직 우위라 반등은 확인 후에 믿습니다."
     : t === 3 ? " ③ 심리는 중립이라 지표가 시키는 만큼만 합니다."
     : " ③ 탐욕 구간이라 추격보다 이익 실현이 먼저입니다.";
   return "괘는 <b>제" + r.hex.n + "괘 " + esc(r.hex.k) + "</b> — " + esc(r.hex.act) + ". 오행으로는 오늘 <b>" + r.todayElem + "(" + ELEM_H[r.todayElem] + ")</b>일이 내 일간 <b>" + r.birthElem + "(" + ELEM_H[r.birthElem] + ")</b>에 <b>" + esc(r.rel.short) + "</b>으로 작용하고, 괘의 기운은 <b>" + el + "(" + ELEM_H[el] + ")" + "</b> — " + esc(INDUSTRY[el]) + " 쪽입니다. "
     + "지표를 겹치면 <b>" + esc(x.label) + "</b>은 ① 이평선 <b>" + x.align + "</b>(" + maW + "), ② 거래량 <b>" + fmt(x.vr,0) + "%</b>로 " + x.vs + ", ③ 공포지수 <b>" + FEAR.sentiment.label + "</b>, ④ %K <b>" + fmt(x.k,1) + "</b>(보조)입니다. "
-    + "그래서 " + agree + "." + fearLine + "<br><b>오늘 실행</b>: " + adv.t + " — " + adviceTail(x);
+    + "그래서 " + agree + "." + fearLine + "<br><b>오늘 실행</b>: " + adv.t + ". " + adviceTail(x);
 }
 
 /* ── 8. 오행 × 산업 ─────────────────────────────── */
