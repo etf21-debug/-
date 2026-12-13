@@ -238,7 +238,7 @@
   @media (min-width:520px){ .sim-grid{grid-template-columns:1fr 1fr;} }
   .field{display:block;}
   .field span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600;}
-  input[type=text],input[type=date],input[type=number],select{
+  input[type=text],input[type=date],input[type=time],input[type=number],select{
     width:100%;font-family:inherit;font-size:14px;color:var(--ink);
     background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:9px 11px;
     -webkit-appearance:none;appearance:none;
@@ -340,6 +340,71 @@
     background:linear-gradient(150deg,rgba(212,175,55,.12),transparent 70%);}
   .strat h4{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--gold-2);letter-spacing:.02em;}
   .strat li{font-size:12.3px;color:var(--ink-2);margin-bottom:5px;line-height:1.6;}
+
+  /* ── 사주 과부족 · 성향 선택 · 포트폴리오 ── */
+  .pick{margin-top:13px;padding-top:11px;border-top:1px dashed var(--line);}
+  .pick-t{font-size:11px;font-weight:800;color:var(--gold-2);letter-spacing:.04em;margin-bottom:6px;}
+  .pick-t em{font-style:normal;font-weight:600;color:var(--muted);letter-spacing:0;}
+  .pick-t + .pick-t{margin-top:13px;}
+  .pick-d + .pick-t{margin-top:14px;}
+  .pick-d{margin-top:6px;font-size:10.6px;color:var(--muted);line-height:1.6;}
+  .con-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .con-chips .chip{flex:1 1 calc(50% - 3px);font-size:11px;padding:8px 6px;text-align:center;}
+  .con-chips .chip small{display:block;font-weight:600;font-size:9.5px;opacity:.82;margin-top:1px;letter-spacing:-.01em;}
+  .mq{display:grid;gap:6px;}
+  .mq-row{display:flex;align-items:stretch;gap:6px;}
+  .mq-n{flex:0 0 14px;font-size:10px;font-weight:800;color:var(--gold-2);line-height:1.5;padding-top:7px;}
+  .mq-a{flex:1 1 0;min-width:0;appearance:none;border:1px solid var(--line);background:var(--bg-2);color:var(--ink-2);
+    font-family:inherit;font-size:10.8px;font-weight:700;padding:7px 5px;border-radius:10px;cursor:pointer;line-height:1.35;}
+  .mq-a.on{background:linear-gradient(135deg,var(--gold),var(--gold-2));border-color:var(--gold-2);color:#231A02;
+    box-shadow:0 3px 10px rgba(169,133,42,.25);}
+
+  .pf-head{font-size:12.5px;font-weight:800;color:var(--gold-2);letter-spacing:.02em;margin:0 0 4px;}
+  .saju-tbl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 4px;}
+  .saju-p{border:1px solid var(--line);border-radius:11px;padding:7px 3px;text-align:center;background:var(--bg);min-width:0;}
+  .saju-p .pk{font-size:9px;color:var(--muted);letter-spacing:.06em;}
+  .saju-p .pv{font-size:14.5px;font-weight:800;font-family:"Hahmlet","Nanum Myeongjo",serif;margin-top:2px;line-height:1.2;}
+  .saju-p .pe{font-size:9.5px;color:var(--gold-2);font-weight:700;margin-top:2px;}
+  .obar{display:grid;gap:8px;margin-top:9px;}
+  .obar-row{display:grid;grid-template-columns:32px minmax(0,1fr) 42px;align-items:center;gap:8px;}
+  .obar-l{font-size:11.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;}
+  .obar-l i{font-style:normal;font-size:9.5px;color:var(--muted);font-weight:600;margin-left:2px;}
+  .obar-track{position:relative;height:13px;border-radius:7px;background:var(--bg-2);border:1px solid var(--line);overflow:hidden;}
+  .obar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;}
+  .f-목{background:linear-gradient(90deg,#2F7A4F,#4FAE7A);}
+  .f-화{background:linear-gradient(90deg,#B2452F,#D9694C);}
+  .f-토{background:linear-gradient(90deg,#9C7A34,#C2A055);}
+  .f-금{background:linear-gradient(90deg,#5D6B72,#8B9AA1);}
+  .f-수{background:linear-gradient(90deg,#2A5470,#4A81A6);}
+  .obar-avg{position:absolute;top:0;bottom:0;width:1px;background:var(--gold-2);opacity:.55;}
+  .obar-v{text-align:right;font-size:11px;font-weight:800;font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--ink-2);}
+  .obar-v .vt{display:block;font-family:inherit;font-size:9px;font-weight:800;letter-spacing:0;color:var(--muted);}
+  .obar-row.lack .obar-v .vt{color:var(--red);}
+  .obar-row.excess .obar-v .vt{color:var(--amber);}
+  .obar-note{margin:8px 0 0;font-size:10.1px;color:var(--muted);line-height:1.6;}
+  .pf-item{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);}
+  .pf-item:first-of-type{border-top:0;margin-top:6px;padding-top:0;}
+  .pfc-avoid{border-color:rgba(176,58,46,.32);background:linear-gradient(150deg,rgba(176,58,46,.075),var(--card) 58%);}
+  .pfc-fill{border-color:var(--line-gold);background:linear-gradient(150deg,rgba(212,175,55,.13),var(--card) 62%);}
+  .pf-bar{display:flex;height:28px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-top:9px;}
+  .pf-seg{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;
+    font-size:10px;font-weight:800;font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:-.02em;}
+  .pf-seg.g{background:linear-gradient(135deg,#E7C664,#BE901F);color:#231A02;}
+  .pf-seg.b{background:linear-gradient(135deg,#2E9B78,#1D7A5F);color:#EAFFF7;}
+  .pf-seg.d{background:linear-gradient(135deg,#4A585F,#2A3338);color:#EAEFF1;}
+  .pf-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:10.1px;color:var(--muted);}
+  .pf-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle;}
+  .pf-row{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);}
+  .pf-row.first{border-top:0;padding-top:0;margin-top:8px;}
+  .pf-k{display:flex;align-items:baseline;gap:6px;font-size:11.8px;font-weight:800;color:var(--ink);line-height:1.4;}
+  .pf-k .pc{margin-left:auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-weight:800;color:var(--gold-2);}
+  .pf-v{font-size:11.4px;color:var(--ink-2);line-height:1.62;margin-top:3px;}
+  .pf-v b{color:var(--ink);}
+  .pf-mkt{margin-top:5px;font-size:10.2px;color:var(--muted);line-height:1.55;border-top:1px dashed var(--line);padding-top:5px;}
+  .pf-mkt b{color:var(--ink-2);}
+  .pf-tag{display:inline-block;margin-left:5px;font-size:9px;font-weight:800;padding:1px 6px;border-radius:999px;vertical-align:1px;}
+  .pf-tag.etf{background:var(--emerald-soft);color:var(--emerald-2);}
+  .pf-tag.warn{background:var(--red-soft);color:var(--red);}
 
   /* ── 철학 · 연결 ── */
   .creed{margin:4px 0 12px;padding:18px 16px;border-radius:18px;text-align:center;
@@ -480,7 +545,7 @@
     <div class="shead">
       <span class="num">03</span>
       <h2>🔮 주역 오늘의 투자 운세</h2>
-      <span class="h2sub">64괘 · 오행 × 4박자 지표</span>
+      <span class="h2sub">64괘 · 사주 오행 · 체질 · MPTI</span>
     </div>
 
     <div class="card" id="fortuneForm">
@@ -491,7 +556,10 @@
         <label class="field"><span>생년월일</span>
           <input type="date" id="fBirth" min="1930-01-01" max="2026-12-31">
         </label>
-        <label class="field"><span>오늘의 관심 국가</span>
+        <label class="field"><span>태어난 시간 (선택)</span>
+          <input type="time" id="fTime">
+        </label>
+        <label class="field wide"><span>오늘의 관심 국가</span>
           <select id="fCountry">
             <option value="전체">전체 (4대국)</option>
             <option value="미국">미국</option>
@@ -501,10 +569,60 @@
           </select>
         </label>
       </div>
+
+      <div class="pick">
+        <div class="pick-t">사상체질 <em>— 선택하면 포트폴리오가 정밀해집니다</em></div>
+        <div class="con-chips" id="conChips">
+          <button class="chip" type="button" data-con="태양">태양인<small>추진·결단</small></button>
+          <button class="chip" type="button" data-con="태음">태음인<small>묵직·장기축적</small></button>
+          <button class="chip" type="button" data-con="소양">소양인<small>순발·트렌드</small></button>
+          <button class="chip" type="button" data-con="소음">소음인<small>치밀·안정방어</small></button>
+        </div>
+        <div class="pick-d" id="conDesc">안 고르면 <b>중화형</b>(방어 35% 기준)으로 계산합니다.</div>
+
+        <div class="pick-t">투자 MBTI (MPTI) <em>— 4문항 초간단</em></div>
+        <div class="mq" id="mbtiQ">
+          <div class="mq-row"><span class="mq-n">①</span>
+            <button class="mq-a" type="button" data-ax="risk" data-v="R">리스크 감수</button>
+            <button class="mq-a" type="button" data-ax="risk" data-v="P">안정 방어</button></div>
+          <div class="mq-row"><span class="mq-n">②</span>
+            <button class="mq-a" type="button" data-ax="info" data-v="D">데이터·실적형</button>
+            <button class="mq-a" type="button" data-ax="info" data-v="I">미래·비전형</button></div>
+          <div class="mq-row"><span class="mq-n">③</span>
+            <button class="mq-a" type="button" data-ax="horizon" data-v="L">장기 적립·계획형</button>
+            <button class="mq-a" type="button" data-ax="horizon" data-v="S">유연 대응형</button></div>
+          <div class="mq-row"><span class="mq-n">④</span>
+            <button class="mq-a" type="button" data-ax="alloc" data-v="C">집중 투자</button>
+            <button class="mq-a" type="button" data-ax="alloc" data-v="A">분산 투자</button></div>
+        </div>
+        <div class="pick-d" id="mbtiDesc">4문항을 모두 고르면 16유형 코드가 나옵니다. (안 고르면 중립형으로 계산)</div>
+        <label class="field" style="margin-top:8px;"><span>또는 16유형 직접 선택</span>
+          <select id="fMbti">
+            <option value="">— 선택 안 함 (중립) —</option>
+            <option value="RDLC">RDLC 🦅 확신의 저격수</option>
+            <option value="RDLA">RDLA 🦉 자산 설계사</option>
+            <option value="RDSC">RDSC 🐆 데이터 스나이퍼</option>
+            <option value="RDSA">RDSA 🐺 시스템 아비트리저</option>
+            <option value="RILC">RILC 🐉 비전 사냥꾼</option>
+            <option value="RILA">RILA 🐬 트렌드 항해자</option>
+            <option value="RISC">RISC 🔥 열혈 승부사</option>
+            <option value="RISA">RISA 🦦 감각 분산가</option>
+            <option value="PDLC">PDLC 🦫 원칙 고집러</option>
+            <option value="PDLA">PDLA 🐢 느긋한 수호자</option>
+            <option value="PDSC">PDSC 🦊 영리한 관찰자</option>
+            <option value="PDSA">PDSA 🐘 묵직한 수집가</option>
+            <option value="PILC">PILC 🐂 낭만적 농부</option>
+            <option value="PILA">PILA 🐰 평화로운 정원사</option>
+            <option value="PISC">PISC 🐿️ 조심스러운 다람쥐</option>
+            <option value="PISA">PISA 🐜 찍먹 개미</option>
+          </select>
+        </label>
+        <div class="pick-d">4축 구조는 16investor.com I.T.I.(위험 R/P · 정보 D/I · 호흡 L/S · 배분 C/A) 방식을 참고했습니다. 사상체질 투자 성향은 사상의학을 증권투자에 적용한 국내 연구·기사(한양증권·중앙일보 등)를 참고했습니다.</div>
+      </div>
       <div class="err" id="fErr"></div>
-      <button class="btn-main" type="button" id="fRun">🔮 오늘의 괘 보기</button>
+      <button class="btn-main" type="button" id="fRun">🔮 오늘의 괘 · 포트폴리오 보기</button>
       <div style="margin-top:8px;font-size:10.5px;color:var(--muted);text-align:center;line-height:1.6;">
-        생년월일의 일간(日干) 오행과 오늘 일진으로 괘를 세웁니다 · 입력값은 내 기기에만 저장됩니다
+        생년월일의 사주(년·월·일·시) 4주와 오늘 일진으로 괘를 세우고 오행 과부족을 계산합니다 · 입력값은 내 기기에만 저장됩니다
       </div>
     </div>
 
@@ -541,7 +659,24 @@
     <div class="strat" id="stratBox"><!-- JS --></div>
   </section>
 
-  <!-- ⑤ 철학 · 연결 -->
+  <!-- ⑤ 내 사주 × 사상체질 × 투자 MBTI 포트폴리오 -->
+  <section id="portfolio">
+    <div class="shead">
+      <span class="num">05</span>
+      <h2>🧬 내 사주 × 사상체질 × 투자 MBTI 맞춤 포트폴리오</h2>
+      <span class="h2sub">오행 과부족 · 주의 산업 · 비중 제안</span>
+    </div>
+
+    <div class="card" id="pfEmpty" style="padding:13px;">
+      <div style="font-size:11.6px;color:var(--ink-2);line-height:1.68;">
+        위 <b>③</b>에서 생년월일(과 시간·체질·투자 MBTI)을 넣고 <b>[🔮 오늘의 괘 · 포트폴리오 보기]</b>를 누르면,
+        여기에 <b>내 사주 오행의 부족·과다</b>, <b>피해야 할 산업</b>, <b>채워야 할 산업</b>, <b>성향별 비중(%)</b>이 나옵니다.
+      </div>
+    </div>
+    <div id="pfBody" style="display:none"></div>
+  </section>
+
+  <!-- ⑥ 철학 · 연결 -->
   <section id="contact">
     <div class="creed">
       <p>&ldquo;부자는 복리를 믿고,<br>공부하고 적립하며 인내한다.&rdquo;</p>
@@ -1308,6 +1443,412 @@ function renderStrat(me, tElem, first, second){
 }
 
 /* ── 9. 이벤트 · 초기화 ─────────────────────────── */
+/* ── 8-1. 사주 4주 · 오행 과부족 · 사상체질 · 투자 MBTI ─────── */
+/* 지지 오행 */
+const BR_EL = {자:"수",축:"토",인:"목",묘:"목",진:"토",사:"화",오:"화",미:"토",신:"금",유:"금",술:"토",해:"수"};
+/* 지지 오행을 지지 순서(자·축·인…)로 — 인덱스 조회용 */
+const BR_EL_ARR = ["수","토","목","목","토","화","화","토","금","금","토","수"];
+/* 절기 기준일(월·일, 근사값) */
+const MONTH_TERM = {1:6, 2:4, 3:6, 4:5, 5:6, 6:6, 7:7, 8:8, 9:8, 10:8, 11:7, 12:7};
+/* 절기 이후 그 달의 지지 : 1월(소한)=축 … 12월(대설)=자 */
+const MONTH_BR_AFTER = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6, 7:7, 8:8, 9:9, 10:10, 11:11, 12:0};
+/* 년간 → 인월 천간 (갑·기→병, 을·경→무, 병·신→경, 정·임→임, 무·계→갑) */
+const MONTH_STEM_START = [2,4,6,8,0,2,4,6,8,0];
+/* 일간 → 자시 천간 (갑·기→갑, 을·경→병, 병·신→무, 정·임→경, 무·계→임) */
+const HOUR_STEM_START = [0,2,4,6,8,0,2,4,6,8];
+
+/* 오행별 대표 산업·ETF 예시(교육용) */
+const SECTOR = {
+  목:{core:"바이오·헬스케어 · 친환경/2차전지", more:"교육·콘텐츠 · 농업·식품",
+      etf:"XBI·IBB(미국 바이오) · TIGER 헬스케어 · KODEX 2차전지산업"},
+  화:{core:"반도체 · AI·로봇 · 전력기기", more:"소프트웨어 · 미디어·엔터",
+      etf:"SMH·SOXX(반도체) · BOTZ(AI·로봇) · TIGER 반도체"},
+  토:{core:"건설·리츠 · 인프라", more:"부동산 · 유통·식품",
+      etf:"SCHH(미국 리츠) · PAVE(인프라) · KODEX 건설"},
+  금:{core:"은행·증권 · 자동차·기계·중공업", more:"철강·비철 · 방산",
+      etf:"XLF(미국 금융) · ITA(방산) · TIGER 은행"},
+  수:{core:"플랫폼·인터넷 · 해운·물류", more:"통신 · 유틸리티·수자원",
+      etf:"KWEB(중국 인터넷) · IYZ(통신) · TIGER 차이나전기차"}
+};
+
+/* 사상체질 4유형 — 사상의학을 증권투자에 적용한 국내 연구·기사 참고 */
+const CON = {
+  태양:{bel:"태양인", han:"太陽", base:15, line:"추진·결단 — 과감하게 밀고 집중하는 체질",
+    tip:"승부욕이 강해 손실을 만회하려 판을 키우기 쉽습니다. 한 종목 한도(전체의 20%)를 종이에 적어 두고, 그 선을 넘으면 화면을 닫으세요."},
+  태음:{bel:"태음인", han:"太陰", base:35, line:"묵직·장기축적 — 끈기로 모으는 체질",
+    tip:"'도끼를 갈아 바늘을 만드는' 끈기가 강점이지만, 만기·이자·리밸런싱을 미루는 게으름과 더 모으려는 탐욕이 약점입니다. 분기마다 점검일을 달력에 박아 두세요."},
+  소양:{bel:"소양인", han:"少陽", base:30, line:"순발·트렌드 — 재치와 정보가 빠른 체질",
+    tip:"정보에 민감해서 뇌동·충동매매가 잦습니다. 종목마다 목표수익률과 손절선을 미리 적고, 매수 전 24시간 대기 규칙을 두세요."},
+  소음:{bel:"소음인", han:"少陰", base:50, line:"치밀·안정방어 — 꼼꼼하게 계산하는 체질",
+    tip:"불안이 크면 좋은 자리에서도 못 들어가고, 남의 수익 소식에 늦게 뛰어듭니다. 큰 그림(지수·ETF) 비중을 정해 두고 소외주 비중은 줄이세요."}
+};
+
+/* 투자 MBTI(MPTI) 16유형 — 4축: 위험 R/P · 정보 D/I · 호흡 L/S · 배분 C/A */
+const MPTI = {
+  RDLC:{n:"확신의 저격수", e:"🦅"}, RDLA:{n:"자산 설계사", e:"🦉"},
+  RDSC:{n:"데이터 스나이퍼", e:"🐆"}, RDSA:{n:"시스템 아비트리저", e:"🐺"},
+  RILC:{n:"비전 사냥꾼", e:"🐉"}, RILA:{n:"트렌드 항해자", e:"🐬"},
+  RISC:{n:"열혈 승부사", e:"🔥"}, RISA:{n:"감각 분산가", e:"🦦"},
+  PDLC:{n:"원칙 고집러", e:"🦫"}, PDLA:{n:"느긋한 수호자", e:"🐢"},
+  PDSC:{n:"영리한 관찰자", e:"🦊"}, PDSA:{n:"묵직한 수집가", e:"🐘"},
+  PILC:{n:"낭만적 농부", e:"🐂"}, PILA:{n:"평화로운 정원사", e:"🐰"},
+  PISC:{n:"조심스러운 다람쥐", e:"🐿️"}, PISA:{n:"찍먹 개미", e:"🐜"}
+};
+const AXIS_WORD = {
+  R:"위험을 감수하고 크게 거는", P:"위험을 줄이고 지키는",
+  D:"숫자·실적을 먼저 보는", I:"미래·비전을 먼저 보는",
+  L:"길게 들고 가는", S:"짧게 대응하는",
+  C:"한 곳에 모으는", A:"여러 곳에 나누는"
+};
+const AXIS_TIP = {
+  R:"확신이 서면 크게 겁니다 — 손실이 커질 때 '본전 오면' 기다리는 습관이 가장 비쌉니다.",
+  P:"안전을 먼저 보다 좋은 자리를 놓칩니다. 정해 둔 1회차 분할은 예외 없이 실행하세요.",
+  D:"근거가 완벽해질 때까지 기다리다 바닥을 놓칩니다. 3분할 중 1회차는 근거 70%에서 넣는 규칙을 두세요.",
+  I:"뉴스 한 줄로 결단이 나옵니다. 매수 전에 매출·영업이익·부채 3줄을 확인하는 절차를 넣으세요.",
+  L:"계획이 틀렸을 때 고치지 못하고 버팁니다. 반기마다 '이 가설이 아직 맞나'를 적어 보세요.",
+  S:"잦은 매매로 수수료·세금이 새 나갑니다. 한 달 매매 횟수 상한을 정하세요.",
+  C:"한 종목에 몰아넣기 쉽습니다. 한 종목 최대 20~25% 규칙을 두세요.",
+  A:"너무 흔어져 어느 것도 못 키웁니다. 핵심 3~5개로 줄이고 나머지는 지수로 대체하세요."
+};
+
+/* 상태 */
+var lastRun = null;
+var pickCon = null;
+var pickMbti = null;
+var pickAxes = {risk:null, info:null, horizon:null, alloc:null};
+
+/* 4주 산출 (절기는 대표일 근사, 시간 미입력 시 6글자) */
+function sajuPillars(by, bm, bd, hh, mm){
+  var sy = (bm < 2 || (bm === 2 && bd < 4)) ? by - 1 : by;
+  var yp = (((sy - 4) % 60) + 60) % 60;
+  var yStem = yp % 10, yBranch = yp % 12;
+  var term = MONTH_TERM[bm];
+  var mBranch = (bd >= term) ? MONTH_BR_AFTER[bm] : MONTH_BR_AFTER[(bm === 1 ? 12 : bm - 1)];
+  var mFromIn = ((mBranch - 2) + 12) % 12;
+  var mStem = (MONTH_STEM_START[yStem] + mFromIn) % 10;
+  var dp = pil(by, bm, bd);
+  var dStem = dp % 10, dBranch = dp % 12;
+  var hStem = null, hBranch = null;
+  if (hh !== null && hh !== undefined && hh !== ""){
+    hBranch = Math.floor((((parseInt(hh, 10) * 60) + parseInt(mm || 0, 10) + 30) % 1440) / 120);
+    hStem = (HOUR_STEM_START[dStem] + hBranch) % 10;
+  }
+  return {yStem:yStem, yBranch:yBranch, mStem:mStem, mBranch:mBranch,
+          dStem:dStem, dBranch:dBranch, hStem:hStem, hBranch:hBranch};
+}
+
+/* 오행 분포 · 강약 · 용신/기신 */
+function sajuChart(by, bm, bd, hh, mm){
+  var p = sajuPillars(by, bm, bd, hh, mm);
+  var w = {목:0, 화:0, 토:0, 금:0, 수:0};
+  function add(el, wt){ w[el] = w[el] + wt; }
+  add(STEM_EL[p.yStem], 1);   add(BR_EL_ARR[p.yBranch], 1);
+  add(STEM_EL[p.mStem], 1);   add(BR_EL_ARR[p.mBranch], 2);
+  add(STEM_EL[p.dStem], 1.5); add(BR_EL_ARR[p.dBranch], 1);
+  if (p.hStem !== null){ add(STEM_EL[p.hStem], 1); add(BR_EL_ARR[p.hBranch], 1); }
+
+  var total = 0;
+  ELEMS.forEach(function(E){ total += w[E]; });
+  var arr = ELEMS.map(function(E){ return {el:E, w:w[E], pct: w[E] / total * 100}; });
+  var pct = {};
+  arr.forEach(function(x){ pct[x.el] = x.pct; });
+
+  var dayEl = STEM_EL[p.dStem];
+  var support = w[dayEl] + w[GEN_BY[dayEl]];
+  var ratio = support / total;
+  var strength = ratio >= 0.5 ? "신강" : (ratio <= 0.34 ? "신약" : "중화");
+
+  var excess = arr.filter(function(x){ return x.pct >= 28; });
+  var lack = arr.filter(function(x){ return x.pct <= 12; });
+  var yong, gi;
+  if (strength === "신강"){ yong = [GEN[dayEl], CTRL[dayEl]]; gi = [GEN_BY[dayEl], dayEl]; }
+  else if (strength === "신약"){ yong = [GEN_BY[dayEl], dayEl]; gi = [CTRL[dayEl], CTRL_BY[dayEl]]; }
+  else {
+    yong = lack.slice().sort(function(a, b){ return a.pct - b.pct; }).map(function(x){ return x.el; });
+    if (!yong.length) yong = [GEN_BY[dayEl]];
+    gi = excess.map(function(x){ return x.el; });
+  }
+  yong = yong.slice(0, 2).sort(function(a, b){
+    return (w[a] - w[b]) || (ELEMS.indexOf(a) - ELEMS.indexOf(b));
+  });
+
+  var branches = [p.yBranch, p.mBranch, p.dBranch];
+  if (p.hBranch !== null) branches.push(p.hBranch);
+  var CLASH = {0:6, 6:0, 1:7, 7:1, 2:8, 8:2, 3:9, 9:3, 4:10, 10:4, 5:11, 11:5};
+  var clashes = [];
+  for (var i = 0; i < branches.length; i++){
+    for (var j = i + 1; j < branches.length; j++){
+      if (CLASH[branches[i]] === branches[j]) clashes.push(BRANCH_K[branches[i]] + BRANCH_K[branches[j]] + "충");
+    }
+  }
+
+  return {p:p, w:w, total:total, arr:arr, pct:pct, dayEl:dayEl, strength:strength, ratio:ratio,
+          excess:excess.map(function(x){ return x.el; }),
+          lack:lack.map(function(x){ return x.el; }),
+          yong:yong, gi:gi.slice(0, 2), clashes:clashes};
+}
+
+function elNames(list, ch){
+  if (!list.length) return "없음";
+  return list.map(function(E){
+    return E + "(" + ELEM_H[E] + ")" + (ch ? " " + fmt(ch.pct[E], 0) + "%" : "");
+  }).join(" · ");
+}
+function giReason(ch, E){
+  var rel = relationOf(ch.dayEl, E);
+  var p = ch.pct[E];
+  var out = [];
+  if (E === ch.dayEl){
+    out.push("이미 " + fmt(p, 0) + "%로 넘치는 비겁(比劫) 기운 — 같은 기운의 업종은 경쟁과 변동성에 그대로 노출됩니다.");
+  } else if (rel.key === "인성"){
+    out.push("내 일간 " + ch.dayEl + "(" + ELEM_H[ch.dayEl] + ")를 생해 주는 인성(印星)인데, 내 기운이 이미 "
+      + fmt(ch.pct[ch.dayEl], 0) + "%로 강해 더하면 무거워집니다.");
+  } else if (rel.key === "식상"){
+    out.push("내 기운을 밖으로 빼는 식상(食傷) — 지금 사주에는 빼줄 힘이 모자라 버티기 어렵습니다.");
+  } else if (rel.key === "재성"){
+    out.push("내가 감당해야 할 재성(財星) — 신약한 사주에서는 재물이 오히려 부담이 됩니다.");
+  } else {
+    out.push("나를 누르는 관성(官星) — 과하면 압박과 규제에 그대로 노출됩니다.");
+  }
+  if (p >= 28 && E !== ch.dayEl) out.push("오행 비중 " + fmt(p, 0) + "%로 과다한 기운입니다.");
+  if (p <= 12) out.push("비중은 " + fmt(p, 0) + "%로 적지만, 이 사주에는 보태면 균형이 무너지는 방향입니다.");
+  return out.join(" ");
+}
+function yongReason(ch, E){
+  var rel = relationOf(ch.dayEl, E);
+  var s = "내 일간 " + ch.dayEl + "(" + ELEM_H[ch.dayEl] + ")에게 " + rel.short + " — ";
+  if (rel.key === "식상") s += "넘치는 기운을 밖으로 풀어내는 방향이라 강한 사주에 약이 됩니다.";
+  else if (rel.key === "재성") s += "내가 다스리는 재물의 자리라 강한 기운을 쓸 곳이 생깁니다.";
+  else if (rel.key === "인성") s += "기운을 받쳐 주는 어머니 자리라 약한 사주를 세워 줍니다.";
+  else if (rel.key === "비화") s += "같은 기운으로 힘을 보태는 자리입니다.";
+  else s += "규율과 절제로 판을 바로 세우는 자리입니다.";
+  if (ch.pct[E] <= 12) s += " 지금 비중은 " + fmt(ch.pct[E], 0) + "%로 부족합니다.";
+  return s;
+}
+function elMarket(E){
+  var px = M[EL_PROXY[E]];
+  return {px:px, adv:actionVerdict(px)};
+}
+function pillarBox(label, s, b){
+  return '<div class="saju-p"><div class="pk">' + label + '</div>'
+    + '<div class="pv">' + STEM_K[s] + BRANCH_K[b] + '</div>'
+    + '<div class="pe">' + STEM_EL[s] + '·' + BR_EL_ARR[b] + '</div></div>';
+}
+
+/* 사상체질 + MPTI + 사주 → 비중 */
+function portfolioOf(ch, conKey, code){
+  var con = conKey ? CON[conKey] : null;
+  var baseDef = con ? con.base : 35;
+  var why = [(con ? con.bel : "체질 미선택(중화형)") + " 기본 방어 " + baseDef + "%"];
+  var def = baseDef, ax = null;
+  if (code && code.length === 4 && MPTI[code]){
+    ax = {risk:code.charAt(0), info:code.charAt(1), hor:code.charAt(2), alloc:code.charAt(3)};
+    if (ax.risk === "P"){ def += 8; why.push("위험회피(P) +8"); }
+    else { def -= 8; why.push("위험선호(R) −8"); }
+    if (ax.alloc === "A"){ def += 4; why.push("분산(A) +4"); }
+    else { def -= 4; why.push("집중(C) −4"); }
+  }
+  if (ch.excess.length >= 2){ def += 5; why.push("사주 넘침 " + ch.excess.length + "개 +5"); }
+  def = clamp(Math.round(def), 10, 55);
+  var bal = 25 + 7 * ch.lack.length;
+  if (ax && ax.alloc === "A"){ bal += 5; why.push("분산(A) 보완 +5"); }
+  if (ax && ax.info === "I"){ bal += 3; }
+  bal = clamp(Math.round(bal), 20, 45);
+  var growth = 100 - def - bal;
+  if (growth < 20){ growth = 20; bal = 100 - def - growth; }
+  if (bal < 12){ bal = 12; growth = 100 - def - bal; }
+  return {growth:growth, balance:bal, defense:def, why:why.join(" · "), ax:ax};
+}
+
+function renderConDesc(){
+  var el = document.getElementById("conDesc");
+  if (!el) return;
+  var con = pickCon ? CON[pickCon] : null;
+  el.innerHTML = con
+    ? "선택: <b>" + con.bel + "(" + con.han + ")</b> — " + con.line + " · 기본 방어 비중 " + con.base + "%"
+    : "안 고르면 <b>중화형</b>(방어 35% 기준)으로 계산합니다.";
+}
+function renderMbtiDesc(){
+  var el = document.getElementById("mbtiDesc");
+  if (!el) return;
+  var mt = (pickMbti && MPTI[pickMbti]) ? MPTI[pickMbti] : null;
+  if (mt){
+    var c = pickMbti;
+    el.innerHTML = "선택: <b>" + c + " " + mt.e + " " + mt.n + "</b> — "
+      + AXIS_WORD[c.charAt(0)] + " · " + AXIS_WORD[c.charAt(1)] + " · "
+      + AXIS_WORD[c.charAt(2)] + " · " + AXIS_WORD[c.charAt(3)] + " 투자자";
+  } else {
+    var n = 0;
+    ["risk","info","horizon","alloc"].forEach(function(k){ if (!pickAxes[k]) n++; });
+    el.innerHTML = n === 4
+      ? "4문항을 모두 고르면 16유형 코드가 나옵니다. (안 고르면 중립형으로 계산)"
+      : "4문항 중 <b>" + (4 - n) + "개</b> 선택됨 — " + n + "개 더 고르면 16유형 코드가 나옵니다.";
+  }
+}
+function rerenderPortfolio(){
+  if (lastRun) renderPortfolio(lastRun.v, lastRun.r);
+}
+
+/* 결과 카드 */
+function renderPortfolio(v, r){
+  var empty = document.getElementById("pfEmpty"), box = document.getElementById("pfBody");
+  if (!box) return;
+  var ch = sajuChart(v.by, v.bm, v.bd, v.hh, v.mm);
+  var con = pickCon ? CON[pickCon] : null;
+  var code = (pickMbti && MPTI[pickMbti]) ? pickMbti : null;
+  var mt = code ? MPTI[code] : null;
+  var pf = portfolioOf(ch, pickCon, code);
+  var p = ch.p;
+
+  /* ① 4주 + 오행 막대 */
+  var pcs = pillarBox("년주", p.yStem, p.yBranch) + pillarBox("월주", p.mStem, p.mBranch)
+    + pillarBox("일주", p.dStem, p.dBranch)
+    + (p.hStem !== null ? pillarBox("시주", p.hStem, p.hBranch)
+      : '<div class="saju-p"><div class="pk">시주</div><div class="pv">—</div><div class="pe">시간 미입력</div></div>');
+
+  var bars = "";
+  ch.arr.forEach(function(x){
+    var tag = x.pct < 0.5 ? "없음" : (x.pct <= 12 ? "부족" : (x.pct >= 28 ? "과다" : "보통"));
+    var cls = x.pct <= 12 ? " lack" : (x.pct >= 28 ? " excess" : "");
+    bars += '<div class="obar-row' + cls + '">'
+      + '<div class="obar-l">' + x.el + '<i>' + ELEM_H[x.el] + '</i></div>'
+      + '<div class="obar-track"><span class="obar-fill f-' + x.el + '" style="width:' + clamp(x.pct, 0, 100).toFixed(1) + '%"></span>'
+      +   '<span class="obar-avg" style="left:20%"></span></div>'
+      + '<div class="obar-v">' + fmt(x.pct, 0) + '%<span class="vt">' + tag + '</span></div></div>';
+  });
+
+  var strongTxt = ch.strength === "신강"
+    ? "나를 돕는 비겁·인성이 <b>" + fmt(ch.ratio * 100, 0) + "%</b> — <b>기운이 강한(신강)</b> 사주입니다. 강한 기운은 덜어내고(식상) 쓸 곳(재성)을 만들어야 균형이 맞습니다."
+    : ch.strength === "신약"
+    ? "나를 돕는 비겁·인성이 <b>" + fmt(ch.ratio * 100, 0) + "%</b> — <b>기운이 약한(신약)</b> 사주입니다. 받쳐 주는 인성·비겁이 약이 되고, 재성·관성은 부담이 됩니다."
+    : "나를 돕는 비겁·인성이 <b>" + fmt(ch.ratio * 100, 0) + "%</b> — <b>중화</b>에 가까워, 부족한 오행을 고루 채우는 것이 답입니다.";
+
+  var lackExtra = ch.lack.filter(function(E){ return ch.gi.indexOf(E) >= 0; });
+  var lackTxt = elNames(ch.lack, ch) + (lackExtra.length
+    ? ' <span class="pf-tag warn">기신 포함</span> — 비중은 적지만 이 사주에는 보태면 무거워지는 방향입니다'
+    : "");
+
+  var avoidItems = "";
+  var giList = ch.gi.filter(function(E){ return ch.yong.indexOf(E) < 0; }).sort(function(a, b){
+    return (ch.excess.indexOf(b) >= 0 ? 1 : 0) - (ch.excess.indexOf(a) >= 0 ? 1 : 0);
+  });
+  giList.forEach(function(E){
+    var mk = elMarket(E);
+    var tag = ch.excess.indexOf(E) >= 0 ? "과다" : "기신";
+    avoidItems += '<div class="pf-item"><div class="ind-head">'
+      + '<span class="ind-el el-' + E + '">' + E + '</span>'
+      + '<span class="ind-name">' + E + '(' + ELEM_H[E] + ') — ' + SECTOR[E].core + '</span>'
+      + '<span class="ind-rank rk-avoid">' + tag + '</span></div>'
+      + '<div class="ind-why">' + giReason(ch, E) + '</div>'
+      + '<div class="prox">겹치는 업종: <b>' + SECTOR[E].more + '</b><br>참고 지수 <b>' + esc(mk.px.label) + '</b> ① '
+      +   mk.px.align + ' · ② ' + fmt(mk.px.vr, 0) + '%(' + mk.px.vs + ') · ④ %K ' + fmt(mk.px.k, 1) + ' → ' + mk.adv.s + '</div></div>';
+  });
+  if (!avoidItems){
+    avoidItems = '<div class="pf-item"><div class="ind-why">지금 사주는 특정 오행이 과하게 치우치지 않아 <b>회피로 정할 산업이 없습니다</b>. 다만 추격 매수 대신 분할로만 접근하고, 한 섹터 25% 한도는 지키세요.</div></div>';
+  }
+
+  var fillItems = "";
+  var y0 = ch.yong[0] || GEN[ch.dayEl];
+  var y1 = ch.yong[1] || y0;
+  ch.yong.forEach(function(E, i){
+    var mk = elMarket(E);
+    fillItems += '<div class="pf-item"><div class="ind-head">'
+      + '<span class="ind-el el-' + E + '">' + E + '</span>'
+      + '<span class="ind-name">' + (i === 0 ? "1순위 " : "2순위 ") + E + '(' + ELEM_H[E] + ') — ' + SECTOR[E].core + '</span>'
+      + '<span class="ind-rank ' + (i === 0 ? "rk1" : "rk2") + '">' + (i === 0 ? "핵심" : "보완") + '</span></div>'
+      + '<div class="ind-why">' + yongReason(ch, E) + '</div>'
+      + '<div class="ind-list">대표 섹터·ETF 예시 — ' + SECTOR[E].etf + '</div>'
+      + '<div class="prox">참고 지수 <b>' + esc(mk.px.label) + '</b>(' + EL_PROXY_NOTE[E] + ') ① 이평선 ' + mk.px.align
+      +   ' · ② 거래량 ' + fmt(mk.px.vr, 0) + '%(' + mk.px.vs + ') · ③ 공포 ' + FEAR.sentiment.label
+      +   ' · ④ %K ' + fmt(mk.px.k, 1) + '(보조) → 오늘 태도 <b>' + mk.adv.t + '</b></div></div>';
+  });
+
+  /* ④ 비중 */
+  var g = Math.round(pf.growth), b = Math.round(pf.balance), d = 100 - g - b;
+  var growthWhy = SECTOR[y0].core + (ch.pct[y0] <= 12 ? " — 부족한 " + y0 + "(" + ELEM_H[y0] + ") 보충" : " — 용신 " + y0 + "(" + ELEM_H[y0] + ")")
+    + (pf.ax && pf.ax.alloc === "C" ? " · 집중(C): 1개 섹터에 모으되 한 종목 20~25% 한도" : " · 분산(A): 성장 안에서 2개 섹터로 나눔");
+  var balWhy = SECTOR[y1].core + (y1 !== y0 ? " — 2순위 " + y1 + "(" + ELEM_H[y1] + ") 보충" : " — 성장과 방어 사이 완충")
+    + (ch.excess.length ? " · 넘치는 " + ch.excess.join("·") + " 비중은 여기서 늘리지 않습니다" : "");
+  var defWhy = "현금성(MMF·CD) · 단기 국채 · 배당주(SCHD·TIGER 배당) — "
+    + (con ? con.bel : "중화형") + (pf.ax && pf.ax.risk === "P" ? " · 위험회피(P) 성향 반영" : "")
+    + (ch.excess.length >= 2 ? " · 사주 과다 " + ch.excess.length + "개 반영" : "");
+
+  /* ⑤ 팁 */
+  var tips = [];
+  tips.push("<b>사주</b> — " + ch.dayEl + "(" + ELEM_H[ch.dayEl] + ") 일간 " + ch.strength + ". "
+    + (ch.gi.length ? "넘치거나 무거운 " + ch.gi.join("·") + " 업종은 한 섹터 20% 이내로 제한하세요." : "치우침이 적으니 넓게 나누어 담으세요."));
+  if (con) tips.push("<b>" + con.bel + "</b> — " + con.tip);
+  if (code){
+    var axTips = [];
+    [code.charAt(0), code.charAt(1), code.charAt(2), code.charAt(3)].forEach(function(k){
+      if (AXIS_TIP[k]) axTips.push(AXIS_TIP[k]);
+    });
+    tips.push("<b>" + code + " " + mt.e + " " + mt.n + "</b> — " + axTips.join("<br>"));
+  } else {
+    tips.push("<b>투자 MBTI 미선택</b> — 위 4문항을 고르면 내 성향의 실수 패턴까지 짚어 드립니다.");
+  }
+  if (ch.clashes.length) tips.push("<b>지지 충</b> — " + ch.clashes.join(" · ") + "이 있습니다. 부딪히는 달에는 변동성이 커지니 분할 간격을 넓히세요.");
+
+  var h = "";
+
+  /* 카드 1 — 오행 과부족 */
+  h += '<div class="card">'
+    + '<div class="pf-head">🌱 내 사주 오행 과부족 — 부족한 기운 vs 넘치는 기운</div>'
+    + '<div class="saju-tbl">' + pcs + '</div>'
+    + '<div class="obar">' + bars + '</div>'
+    + '<div class="obar-note">월지(계절) 2 · 일간 1.5 · 나머지 1의 참고 가중치로 ' + (p.hStem !== null ? "8글자" : "6글자(시간 미입력)") + '를 셉니다. 금색 세로선은 균형선 20%.</div>'
+    + row("내 일간 · 강약", strongTxt, "hi")
+    + row("부족한 오행 → 채울 기운", lackTxt)
+    + row("넘치는 오행 → 덜어낼 기운", elNames(ch.excess, ch) === "없음" ? "없음 — 크게 치우치지 않았습니다." : elNames(ch.excess, ch))
+    + row("용신 · 기신", "용신 <b>" + ch.yong.join("·") + "</b> / 기신 <b>" + (ch.gi.join("·") || "없음") + "</b> — 용신은 채우고, 기신은 비중을 줄입니다.")
+    + (ch.clashes.length ? row("지지 충", ch.clashes.join(" · ") + " — 부딪히는 기운은 변동성으로 나타납니다.") : "")
+    + '</div>';
+
+  /* 카드 2 — 피해야 할 산업 */
+  h += '<div class="card pfc-avoid" style="margin-top:10px;">'
+    + '<div class="pf-head">🚫 피해야 할 산업 — 주의 섹터</div>'
+    + avoidItems
+    + '<div class="prox" style="border-top:1px dashed var(--line);margin-top:9px;">과다·기신 오행 업종은 <b>새로 사지 않고, 이미 있으면 비중을 줄이는</b> 쪽으로 씁니다. 기계·자동차처럼 겹치는 업종에서 손실이 반복됐다면 이 자리를 먼저 점검하세요.</div>'
+    + '</div>';
+
+  /* 카드 3 — 채워야 할 산업 */
+  h += '<div class="card pfc-fill" style="margin-top:10px;">'
+    + '<div class="pf-head">✅ 채워야 할 추천 산업 &amp; 대표 섹터/ETF</div>'
+    + fillItems
+    + '<div class="prox" style="border-top:1px dashed var(--line);margin-top:9px;">위 4박자(① 이평선 · ② 거래량 · ③ 공포 · ④ %K)는 ' + esc(META.asOfLabel)
+    +   ' 기준입니다. 섹터가 좋아도 <b>①·②가 서지 않으면 정액 적립만</b>, ④는 보조로만 봅니다.</div>'
+    + '</div>';
+
+  /* 카드 4 — 비중 */
+  h += '<div class="card" style="margin-top:10px;">'
+    + '<div class="pf-head">📊 맞춤 포트폴리오 비중</div>'
+    + '<div style="font-size:11px;color:var(--muted);line-height:1.6;">' + (con ? con.bel : "중화형")
+    +   (code ? " · " + code + " " + mt.e + " " + mt.n : " · MPTI 중립") + ' 기준 — 사주 용신 <b>' + ch.yong.join("·") + '</b>을 성장·보완 섹터에 배분했습니다.</div>'
+    + '<div class="pf-bar">'
+    +   '<div class="pf-seg g" style="width:' + g + '%">' + (g >= 12 ? g + "%" : "") + '</div>'
+    +   '<div class="pf-seg b" style="width:' + b + '%">' + (b >= 12 ? b + "%" : "") + '</div>'
+    +   '<div class="pf-seg d" style="width:' + d + '%">' + (d >= 12 ? d + "%" : "") + '</div>'
+    + '</div>'
+    + '<div class="pf-legend"><span><i style="background:#D4AF37"></i>핵심 성장</span><span><i style="background:#2E9B78"></i>균형 보완</span><span><i style="background:#46545B"></i>현금·국채·배당 방어</span></div>'
+    + '<div class="pf-row first"><div class="pf-k">핵심 성장 섹터<span class="pc">' + g + '%</span></div><div class="pf-v">' + growthWhy + '</div></div>'
+    + '<div class="pf-row"><div class="pf-k">균형 보완 섹터<span class="pc">' + b + '%</span></div><div class="pf-v">' + balWhy + '</div></div>'
+    + '<div class="pf-row"><div class="pf-k">현금·국채·배당 방어<span class="pc">' + d + '%</span></div><div class="pf-v">' + defWhy + '</div></div>'
+    + '<div class="pf-row"><div class="pf-v">월 <b>100만원</b> 기준이면 성장 <b>' + g + '만</b> · 보완 <b>' + b + '만</b> · 방어 <b>' + d + '만</b>원입니다. ' + (pf.ax && pf.ax.hor === "S" ? "짧게 대응하는 성향이라 분할 간격을 2주로 좁혀도 됩니다." : "적립은 같은 날짜·같은 금액으로 기계적으로.") + '</div></div>'
+    + '<div class="pf-mkt">계산 근거 — ' + pf.why + ' → 방어 ' + d + '% · 보완 ' + b + '% · 성장 ' + g + '%</div>'
+    + '</div>';
+
+  /* 카드 5 — 팁 */
+  h += '<div class="strat" style="margin-top:10px;">'
+    + '<h4>⚠ 내 성향별 흔한 실수 방지 팁</h4>'
+    + '<ul style="margin:0;padding-left:16px">' + tips.map(function(x){ return "<li>" + x + "</li>"; }).join("") + '</ul>'
+    + '<div style="margin-top:8px;font-size:10.2px;color:var(--muted);line-height:1.6;">이 카드는 전통 사주·오행과 사상체질·투자 성향을 결합한 <b>교육·참고용</b> 내용입니다. 특정 종목·ETF의 매수·매도 권유가 아니며, 수익을 보장하지 않습니다. 사주 풀이는 절기 기준일을 대표일로 근사했고, 시간 미입력 시 6글자로 계산합니다. 최종 판단과 책임은 본인에게 있습니다.</div>'
+    + '</div>';
+
+  box.innerHTML = h;
+  box.style.display = "block";
+  if (empty) empty.style.display = "none";
+}
+
 function showErr(msg){
   var el = document.getElementById("fErr");
   if (!msg) { el.textContent = ""; el.classList.remove("show"); return; }
@@ -1327,10 +1868,20 @@ function runFortune(){
   if (dt > new Date()) { showErr("생년월일이 오늘보다 뒤입니다. 다시 확인해 주세요."); return; }
   if (by < 1900) { showErr("1900년 이후 생년월일만 계산할 수 있습니다."); return; }
 
-  var r = buildFortune({name: name, by: by, bm: bm, bd: bd, country: country});
+  var timeVal = (document.getElementById("fTime").value || "").trim();
+  var hh = null, mi = null;
+  if (timeVal){
+    var tm = /^(\d{2}):(\d{2})$/.exec(timeVal);
+    if (tm){ hh = parseInt(tm[1], 10); mi = parseInt(tm[2], 10); }
+  }
+
+  var v = {name: name, by: by, bm: bm, bd: bd, hh: hh, mm: mi, country: country};
+  var r = buildFortune(v);
   renderFortune(r);
   renderIndustry(r.birthElem);
-  try { localStorage.setItem("ws_sf_profile", JSON.stringify({name: name, birth: birth, country: country})); } catch(e){}
+  lastRun = {v: v, r: r};
+  renderPortfolio(v, r);
+  try { localStorage.setItem("ws_sf_profile", JSON.stringify({name: name, birth: birth, time: timeVal, country: country, con: pickCon || "", mbti: pickMbti || ""})); } catch(e){}
 }
 
 function init(){
@@ -1375,11 +1926,71 @@ function init(){
       document.getElementById("fName").value = p.name || "";
       document.getElementById("fBirth").value = p.birth || "";
       document.getElementById("fCountry").value = p.country || "전체";
+      if (p.time) document.getElementById("fTime").value = p.time;
+      if (p.con && CON[p.con]){
+        pickCon = p.con;
+        Array.prototype.forEach.call(document.querySelectorAll("#conChips .chip"), function(b){
+          b.classList.toggle("on", b.getAttribute("data-con") === pickCon);
+        });
+      }
+      if (p.mbti && MPTI[p.mbti]){
+        pickMbti = p.mbti;
+        document.getElementById("fMbti").value = pickMbti;
+      }
     }
   } catch(e){}
 
   renderSim();
   renderIndustry(null);
+  renderConDesc();
+  renderMbtiDesc();
+
+  /* 사상체질 선택 */
+  var conBtns = document.querySelectorAll("#conChips .chip");
+  Array.prototype.forEach.call(conBtns, function(btn){
+    btn.addEventListener("click", function(){
+      var v = btn.getAttribute("data-con");
+      if (pickCon === v){ pickCon = null; btn.classList.remove("on"); }
+      else {
+        pickCon = v;
+        Array.prototype.forEach.call(conBtns, function(b){ b.classList.toggle("on", b === btn); });
+      }
+      renderConDesc();
+      rerenderPortfolio();
+    });
+  });
+
+  /* 투자 MBTI 4문항 */
+  var mqBtns = document.querySelectorAll("#mbtiQ .mq-a");
+  function syncMbti(){
+    if (pickAxes.risk && pickAxes.info && pickAxes.horizon && pickAxes.alloc){
+      pickMbti = pickAxes.risk + pickAxes.info + pickAxes.horizon + pickAxes.alloc;
+      document.getElementById("fMbti").value = pickMbti;
+    } else {
+      pickMbti = null;
+      document.getElementById("fMbti").value = "";
+    }
+    renderMbtiDesc();
+    rerenderPortfolio();
+  }
+  Array.prototype.forEach.call(mqBtns, function(btn){
+    btn.addEventListener("click", function(){
+      var ax = btn.getAttribute("data-ax"), v = btn.getAttribute("data-v");
+      pickAxes[ax] = (pickAxes[ax] === v) ? null : v;
+      Array.prototype.forEach.call(mqBtns, function(x){
+        if (x.getAttribute("data-ax") === ax) x.classList.toggle("on", x.getAttribute("data-v") === pickAxes[ax]);
+      });
+      syncMbti();
+    });
+  });
+  document.getElementById("fMbti").addEventListener("change", function(){
+    var val = this.value;
+    pickMbti = (val && MPTI[val]) ? val : null;
+    pickAxes = {risk:null, info:null, horizon:null, alloc:null};
+    Array.prototype.forEach.call(mqBtns, function(x){ x.classList.remove("on"); });
+    renderMbtiDesc();
+    rerenderPortfolio();
+  });
 
   document.getElementById("fRun").addEventListener("click", runFortune);
   document.getElementById("fBirth").addEventListener("keydown", function(e){ if (e.key === "Enter") runFortune(); });
