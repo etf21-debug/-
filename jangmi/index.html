@@ -290,6 +290,154 @@
   .d1{background:var(--navy-950);color:#fff}
   .d2{background:var(--gold-400);color:var(--navy-950)}
   .d3{background:var(--rose-600);color:#fff}
+
+  /* ===== 🧭 주역 오늘의 운세 · 집터/이사 궁합 ===== */
+  .btn-iching{
+    background:linear-gradient(135deg,#0D3B34 0%,#155A4C 55%,#0D3B34 100%);
+    color:#F0DC9A;border:1px solid rgba(212,175,55,.8);
+    box-shadow:0 10px 22px -12px rgba(212,175,55,.85),inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .btn-iching:hover{color:#fff}
+  .iching-match{
+    background:linear-gradient(135deg,#0D3B34,#155A4C);
+    border:1px solid rgba(212,175,55,.6);border-radius:12px;
+    color:#F6EBC8;font-size:12.5px;font-weight:700;line-height:1.65;
+    padding:11px 13px;margin:0 0 12px;position:relative;
+  }
+  .iching-match b{color:#fff}
+  .iching-match .im-x{
+    float:right;border:0;background:transparent;color:#D4AF37;
+    font-size:14px;line-height:1;cursor:pointer;padding:0 0 0 8px;margin-top:-2px;
+  }
+  body.iching-open{overflow:hidden}
+  .iching-ov{
+    position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(5,22,19,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    padding:0;overscroll-behavior:contain;
+  }
+  .iching-ov[hidden]{display:none!important}
+  @media(min-width:700px){.iching-ov{align-items:center;padding:24px}}
+  .iching-sheet{
+    position:relative;width:100%;max-width:560px;max-height:94vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:radial-gradient(120% 58% at 84% -8%,rgba(212,175,55,.24),rgba(212,175,55,0) 62%),linear-gradient(168deg,#0A2E29 0%,#0D3B34 46%,#11463C 100%);
+    border:1px solid rgba(212,175,55,.55);
+    border-radius:22px 22px 0 0;
+    padding:18px 16px calc(22px + env(safe-area-inset-bottom));
+    box-shadow:0 -20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.18);
+    color:#F4F1E8;
+  }
+  @media(min-width:700px){.iching-sheet{border-radius:22px;max-height:88vh;padding-bottom:22px}}
+  .iching-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px}
+  .iching-kicker{
+    display:inline-block;background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.45);
+    color:#F0DC9A;font-size:11px;font-weight:900;letter-spacing:.04em;
+    padding:3px 10px;border-radius:999px;margin-bottom:8px;
+  }
+  .iching-top h2{margin:0;font-size:19px;font-weight:900;letter-spacing:-.4px;color:#fff;line-height:1.3}
+  .iching-top h2 .dot{color:#D4AF37}
+  .iching-date{margin:5px 0 0;font-size:12px;font-weight:700;color:#C9D8CE}
+  .iching-x{
+    flex:0 0 auto;width:32px;height:32px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);
+    color:#F0DC9A;font-size:14px;cursor:pointer;line-height:1;
+  }
+  .iching-form{display:block}
+  .iching-form[hidden],.iching-result[hidden]{display:none!important}
+  .ifield{margin-bottom:11px;min-width:0}
+  .ifield label{display:block;font-size:12.5px;font-weight:800;color:#F0DC9A;margin-bottom:5px}
+  .ifield label .opt{color:#9FB9AC;font-weight:700;font-size:11px;margin-left:3px}
+  .ifield label .req{color:#E8B9B1;font-weight:800;font-size:11px;margin-left:3px}
+  .ifield input,.ifield select{
+    width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.3);
+    background:rgba(255,255,255,.07);color:#fff;font-size:15px;font-family:inherit;outline:none;
+    -webkit-appearance:none;appearance:none;
+  }
+  .ifield select{background-image:linear-gradient(45deg,transparent 50%,#D4AF37 50%),linear-gradient(135deg,#D4AF37 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+  .ifield input::placeholder{color:#8FA79C}
+  .ifield input:focus,.ifield select:focus{border-color:#D4AF37;background:rgba(255,255,255,.13)}
+  .ifield select option{color:#1B241F;background:#fff}
+  .ifield input[type="date"]{color-scheme:dark}
+  .ifield-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:380px){.ifield-row{grid-template-columns:1fr}}
+  .ihint{font-size:11px;color:#9FB9AC;margin-top:4px;font-weight:600}
+  .ierr{
+    display:none;margin:2px 0 10px;background:rgba(200,90,83,.18);
+    border:1px solid rgba(232,150,138,.55);color:#FFD9D2;border-radius:9px;
+    padding:8px 11px;font-size:12.5px;font-weight:800;
+  }
+  .ierr.show{display:block}
+  .ibtn-main{
+    width:100%;padding:13px;border:0;border-radius:12px;cursor:pointer;
+    background:linear-gradient(135deg,#E8CE86,#D4AF37 55%,#A9822C);color:#22301F;
+    font-size:15px;font-weight:900;letter-spacing:-.2px;
+    box-shadow:0 12px 24px -14px rgba(212,175,55,.9);
+  }
+  .inote{margin:9px 0 0;font-size:10.5px;color:#93AA9F;line-height:1.55;font-weight:600}
+  .iching-disclaimer{
+    margin-top:14px;padding-top:10px;border-top:1px dashed rgba(212,175,55,.28);
+    font-size:10.5px;color:#8FA79C;line-height:1.55;font-weight:600;
+  }
+  .ires-head{
+    background:linear-gradient(165deg,#FFFDF8,#FAF7F2);border:1px solid rgba(212,175,55,.5);
+    border-radius:16px;padding:14px;color:#1B241F;
+    display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-bottom:10px;
+  }
+  .igua{
+    display:grid;gap:5px;width:78px;padding:10px;border-radius:12px;
+    background:linear-gradient(160deg,#0D3B34,#155A4C);border:1px solid rgba(212,175,55,.45);
+    box-shadow:inset 0 0 14px rgba(0,0,0,.28);
+  }
+  .igl{height:7px;border-radius:2px;background:linear-gradient(90deg,#E8CE86,#D4AF37);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+  .igl.broken{background:linear-gradient(90deg,#E8CE86 0 42%,transparent 42% 58%,#E8CE86 58% 100%)}
+  .inum{font-size:10.5px;font-weight:900;color:#A9822C;letter-spacing:.04em;margin-bottom:2px}
+  .iname{font-size:19px;font-weight:900;color:#0D3B34;letter-spacing:-.4px;line-height:1.25;font-family:'Hahmlet','Nanum Myeongjo',Georgia,serif}
+  .iname span{font-size:14px;color:#8A7A46;font-weight:700;margin-left:3px;letter-spacing:0}
+  .isag{margin-top:5px;font-size:12px;font-weight:700;color:#3C463E;line-height:1.55}
+  .itrig{margin-top:4px;font-size:10.5px;font-weight:700;color:#8A8578}
+  .iwho{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.3);
+    border-radius:10px;padding:8px 11px;margin-bottom:10px;
+    font-size:11.5px;font-weight:800;color:#EEDFB0;line-height:1.5;
+  }
+  .icats{background:linear-gradient(165deg,#FFFDF8,#FAF7F2);border:1px solid rgba(212,175,55,.42);border-radius:14px;padding:6px 12px;margin-bottom:10px}
+  .icat{display:grid;grid-template-columns:auto 1fr;gap:9px;padding:8px 0;border-bottom:1px dashed #E7DCC2;align-items:start}
+  .icat:last-child{border-bottom:0}
+  .icat .ico{font-size:15px;line-height:1.2;margin-top:1px}
+  .icat .lbl{font-size:12.5px;font-weight:900;color:#0D3B34;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.3}
+  .istars{color:#D4AF37;letter-spacing:1.5px;font-size:11.5px;font-weight:900}
+  .icat .txt{font-size:12px;color:#4A5148;line-height:1.55;margin-top:3px;font-weight:600}
+  .imatch{background:linear-gradient(160deg,#FFFDF8,#FBF4E4);border:1px solid rgba(212,175,55,.45);border-radius:14px;padding:13px;margin-bottom:10px}
+  .imatch h4{margin:0 0 8px;font-size:13px;font-weight:900;color:#0D3B34;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .imatch h4 .iminor{font-size:10.5px;font-weight:800;color:#8A7A46;background:#F2E7C9;border-radius:999px;padding:2px 8px}
+  .imrow{display:grid;grid-template-columns:80px 1fr;gap:8px;font-size:12.5px;padding:6px 0;border-bottom:1px dashed #EADFC7}
+  .imrow:last-child{border-bottom:0}
+  .imrow .k{color:#8A7A46;font-weight:900;font-size:11.5px;line-height:1.5}
+  .imrow .v{color:#26302A;font-weight:800;line-height:1.5}
+  .imrow .v small{display:block;font-weight:600;color:#6B6A60;font-size:11px;margin-top:2px;line-height:1.5}
+  .iscore{display:flex;align-items:center;gap:13px;margin-top:10px;padding-top:11px;border-top:1px solid #EFE4CB}
+  .iring{
+    width:62px;height:62px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    background:conic-gradient(#D4AF37 calc(var(--p) * 1%),#E8E0CD 0);position:relative;
+  }
+  .iring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#FFFDF8}
+  .iring span{position:relative;font-size:19px;font-weight:900;color:#0D3B34;line-height:1}
+  .iring span em{font-size:10.5px;font-style:normal;font-weight:800;margin-left:1px}
+  .iscore-t{font-size:12px;font-weight:700;color:#4A5148;line-height:1.55}
+  .iscore-t b{display:block;font-size:13px;color:#0D3B34;margin-bottom:2px}
+  .iacts{display:grid;gap:8px;margin-top:12px}
+  .ibtn-2{
+    display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;
+    padding:12px 10px;border-radius:11px;font-size:13.5px;font-weight:900;cursor:pointer;
+    border:0;font-family:inherit;line-height:1.3;
+  }
+  .ibtn-view{background:linear-gradient(135deg,#E8CE86,#D4AF37 55%,#A9822C);color:#22301F;box-shadow:0 12px 24px -14px rgba(212,175,55,.9)}
+  .ibtn-consult{background:rgba(255,255,255,.1);color:#F6EBC8;border:1px solid rgba(212,175,55,.55)}
+  .iretry{
+    display:block;width:100%;margin-top:6px;background:none;border:0;
+    color:#9FB9AC;font-size:11.5px;font-weight:700;cursor:pointer;
+    text-decoration:underline;padding:8px;font-family:inherit;
+  }
 </style>
 </head>
 <body>
@@ -316,6 +464,7 @@
       <a class="btn btn-gold" href="tel:01046052925">📞 유옥 대표 010-4605-2925</a>
       <a class="btn btn-ghost" href="#consult">📋 매물 구하기 · 내놓기</a>
       <a class="btn btn-ghost" href="../">🏠 중흥S-클래스|우미Lynn 분양</a>
+      <button class="btn btn-iching" type="button" id="ichingOpen">🧭 주역 오늘의 운세 · 이사궁합</button>
     </div>
   </div>
 </section>
@@ -399,6 +548,8 @@
       <h2>📌 여수 추천 확인 매물</h2>
       <span class="sec-count" id="countLabel">총 84건</span>
     </div>
+
+    <div class="iching-match" id="ichingMatchNote" hidden></div>
 
     <div class="grid" id="listingGrid"></div>
   </section>
@@ -493,6 +644,65 @@
     <div style="margin-top:6px;color:#A0A99E">※ 표시된 매물은 확인일 기준 정보이며, 거래 완료 여부 및 세부 조건은 전화 상담 시 최신 상태로 안내해 드립니다.</div>
   </div>
 </footer>
+
+<div class="iching-ov" id="ichingModal" hidden>
+  <div class="iching-sheet" id="ichingSheet" role="dialog" aria-modal="true" aria-labelledby="ichingTitle">
+    <div class="iching-top">
+      <div>
+        <span class="iching-kicker">🌹 장미부동산 · 전통 역학 상담</span>
+        <h2 id="ichingTitle">주역 오늘의 운세 <span class="dot">·</span> 집터·이사 궁합</h2>
+        <p class="iching-date" id="ichingDate">오늘</p>
+      </div>
+      <button class="iching-x" type="button" id="ichingClose" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="iching-form" id="ichingForm">
+      <div class="ifield">
+        <label for="ic-name">이름 또는 별명 <span class="opt">선택</span></label>
+        <input id="ic-name" type="text" placeholder="예: 왕교수" autocomplete="nickname" maxlength="20">
+      </div>
+      <div class="ifield">
+        <label for="ic-birth">생년월일 <span class="req">필수</span></label>
+        <input id="ic-birth" type="date" min="1930-01-01" max="2026-12-31">
+      </div>
+      <div class="ifield">
+        <label for="ic-addr">관심 주소 · 단지/동·호수 <span class="opt">선택</span></label>
+        <input id="ic-addr" type="text" placeholder="예: 여수시 소라면 죽림리 · 104동 1402호" autocomplete="off" maxlength="60">
+        <div class="ihint">비워두면 오늘의 운세만 봅니다.</div>
+      </div>
+      <div class="ifield-row">
+        <div class="ifield">
+          <label for="ic-floor">희망 층수 <span class="opt">선택</span></label>
+          <select id="ic-floor">
+            <option value="">상관없음</option>
+            <option value="저층">저층 (1~3층)</option>
+            <option value="중층">중층 (4~9층)</option>
+            <option value="고층">고층 (10층 이상)</option>
+          </select>
+        </div>
+        <div class="ifield">
+          <label for="ic-dir">희망 향 <span class="opt">선택</span></label>
+          <select id="ic-dir">
+            <option value="">상관없음</option>
+            <option value="남향">남향</option>
+            <option value="남동향">남동향</option>
+            <option value="남서향">남서향</option>
+            <option value="동향">동향</option>
+            <option value="서향">서향</option>
+            <option value="북향">북향</option>
+          </select>
+        </div>
+      </div>
+      <div class="ierr" id="ic-err"></div>
+      <button class="ibtn-main" type="button" id="ic-run">🧭 오늘의 괘 보기</button>
+      <p class="inote">생년월일과 주소는 이 화면 안에서만 계산에 쓰이고 어디로도 보내지 않습니다.</p>
+    </div>
+
+    <div class="iching-result" id="ichingResult" hidden></div>
+
+    <div class="iching-disclaimer">본 주역 운세·집터 궁합은 전통 역학 수리를 바탕으로 한 참고용 콘텐츠입니다.</div>
+  </div>
+</div>
 
 <div class="dock">
   <div class="dock-in">
@@ -727,6 +937,538 @@ document.getElementById("applyForm").addEventListener("submit", e => {
 
 renderBargains();
 render();
+
+/* ===== 🧭 주역 오늘의 운세 · 집터/이사 궁합 — 화면 안에서만 계산 (외부 요청 없음) ===== */
+const ICHING64 = [
+{n:1,k:"중천건",h:"乾爲天",s:"용이 하늘에 오르는 때. 강한 기운이 사방으로 뻗어 크게 이룬다.",w:4,d:4,m:3,wx:"재물은 스스로 나아가야 열린다. 기회는 잡되 한 걸음만 더 욕심내지 말 것.",dx:"계약·문서 모두 길하다. 주도권을 쥐고 조건을 먼저 정하라.",mx:"옮기는 것은 길하나 너무 높은 곳보다 볕 드는 자리가 맞다."},
+{n:2,k:"중지곤",h:"坤爲地",s:"대지가 만물을 품는 때. 따르고 받들어 크게 이룬다.",w:3,d:4,m:3,wx:"빌리고 모으는 방식으로 재물이 붙는다. 적립과 저축이 답이다.",dx:"보증과 확인이 튼튼하면 계약은 무난하다.",mx:"낮고 안정된 자리가 편하다. 조급히 옮기지 말 것."},
+{n:3,k:"준",h:"水雷屯",s:"싹이 얼음을 뚫는 때. 시작은 어려워도 끝내 열린다.",w:2,d:3,m:2,wx:"아직 쥘 때가 아니다. 지출을 묶고 버티면 곧 문이 열린다.",dx:"서류가 한 번 꼬일 수 있으니 사본과 확인을 남겨라.",mx:"이사를 한 주 미루면 오히려 좋은 자리가 온다."},
+{n:4,k:"몽",h:"山水蒙",s:"어린것을 가르치는 때. 물음을 가진 사람이 밝아진다.",w:2,d:3,m:3,wx:"모르는 것을 물어야 돈이 된다. 아는 사람의 조언을 구하라.",dx:"설명을 다시 요청하라. 모르고 서명하면 나중에 탈이 난다.",mx:"집을 보기 전에 그 동네를 두 번 걸어보라."},
+{n:5,k:"수",h:"水天需",s:"비를 기다리는 때. 때를 기다리면 반드시 온다.",w:3,d:4,m:3,wx:"기다리는 사이 이자가 붙는다. 성급한 매수는 금물.",dx:"시일을 두고 진행하면 순조롭게 통과된다.",mx:"입주 시기를 조금 늦추면 더 나은 자리가 들어온다."},
+{n:6,k:"송",h:"天水訟",s:"하늘과 물이 다투는 때. 이겨도 탈이 나니 화해가 상책이다.",w:2,d:2,m:2,wx:"다툼에 돈이 새어 나간다. 소송보다 합의가 남는 장사다.",dx:"문서 분쟁의 조짐. 날인 전에 문구를 다시 읽어라.",mx:"보증금·특약을 글로 남기지 않으면 이사 뒤 탈이 난다."},
+{n:7,k:"사",h:"地水師",s:"군사를 움직이는 때. 규율과 지도력이 성패를 가른다.",w:3,d:3,m:3,wx:"규율 있게 나누면 재물이 남는다. 충동 지출을 먼저 막아라.",dx:"절차를 지키면 그대로 통과된다.",mx:"크게 벌이기보다 안전한 쪽으로 옮겨라."},
+{n:8,k:"비",h:"水地比",s:"물과 땅이 가까운 때. 신뢰로 사람을 모은다.",w:3,d:4,m:4,wx:"사람을 통해 재물이 온다. 소개와 인연을 받아라.",dx:"함께 확인하고 함께 서명하면 계약이 굳는다.",mx:"이웃과 인연이 좋은 자리로 옮기면 길하다."},
+{n:9,k:"소축",h:"風天小畜",s:"구름은 모였으나 비는 아직. 작게 모아 크게 기다린다.",w:3,d:3,m:2,wx:"작게 모으는 시기. 큰돈보다 매달 적립이 유리하다.",dx:"작은 서류 하나가 나중에 크게 작용한다. 빠뜨리지 말 것.",mx:"아직 옮길 때가 아니다. 준비와 견적만 받아 두라."},
+{n:10,k:"이",h:"天澤履",s:"호랑이 꼬리를 밟는 때. 예의와 절제로 길하다.",w:3,d:4,m:3,wx:"예의를 지키면 재물이 따른다. 무리한 확장은 금물.",dx:"정중한 확인과 인사가 계약을 지켜준다.",mx:"조심스럽게 옮기면 탈이 없다. 급하면 밟힌다."},
+{n:11,k:"태",h:"地天泰",s:"하늘과 땅이 사귀어 만물이 통하는 때. 작은 것이 가고 큰 것이 온다.",w:4,d:4,m:4,wx:"큰 것이 들어오는 날. 계약금·보증금 흐름이 좋다.",dx:"문서와 계약이 트인다. 오늘 서명하면 오래 간다.",mx:"이사·이동 대길. 마음에 둔 집을 오늘 밀어붙여라."},
+{n:12,k:"비",h:"天地否",s:"하늘과 땅이 어긋난 때. 막히면 물러나 때를 기다린다.",w:2,d:2,m:2,wx:"돈이 막히는 날. 새 지출은 미루고 현금을 지켜라.",dx:"서류가 되돌아올 수 있다. 조건을 다시 맞춰라.",mx:"오늘 옮기면 두 번 옮긴다. 하루만 기다려라."},
+{n:13,k:"동인",h:"天火同人",s:"불이 하늘을 향하는 때. 뜻이 맞는 사람과 힘을 합친다.",w:3,d:4,m:3,wx:"혼자보다 함께일 때 재물이 커진다. 공동명의·동업을 검토하라.",dx:"공동 확인·공증이 있으면 계약이 단단해진다.",mx:"가족·동료와 상의한 뒤 옮기면 후회가 없다."},
+{n:14,k:"대유",h:"火天大有",s:"불이 하늘에 높이 걸린 때. 크게 소유하고 크게 베푼다.",w:4,d:4,m:3,wx:"재물이 크게 모인다. 다만 나눌 줄 알아야 오래 간다.",dx:"큰 계약에 좋은 날. 조건을 문서로 남기면 더 좋다.",mx:"옮기는 것도 좋으나 지금 자리를 지키는 것도 이익이다."},
+{n:15,k:"겸",h:"地山謙",s:"산이 땅 아래로 낮추는 때. 겸손이 가장 큰 복이다.",w:4,d:4,m:4,wx:"낮추면 높아진다. 무리한 가격 흥정보다 상생이 이익이다.",dx:"겸손하게 요청하면 조건이 좋아진다.",mx:"조용하고 편안한 자리로 옮기면 길하다."},
+{n:16,k:"예",h:"雷地豫",s:"우레가 땅을 울리는 때. 즐거움 속에 준비를 갖춘다.",w:3,d:3,m:4,wx:"들뜬 마음에 지출이 커진다. 예산을 먼저 정하라.",dx:"확인 없이 서명하면 뒤탈이 난다. 절차를 밟아라.",mx:"움직이기 좋은 날. 발품을 팔면 좋은 집을 만난다."},
+{n:17,k:"수",h:"澤雷隨",s:"연못이 우레를 따르는 때. 때를 따르면 흔들리지 않는다.",w:3,d:3,m:3,wx:"흐름을 따르면 재물이 붙는다. 혼자 역주행하지 말 것.",dx:"상대의 일정에 맞추면 계약이 빨라진다.",mx:"이사 날짜를 집주인·중개사와 맞추면 순조롭다."},
+{n:18,k:"고",h:"山風蠱",s:"그릇 속이 상한 때. 낡은 것을 고쳐 새 출발을 한다.",w:2,d:3,m:3,wx:"새는 곳을 막아야 재물이 남는다. 수리·교체를 미루지 말 것.",dx:"묵은 서류를 정리하면 막힌 계약이 풀린다.",mx:"고쳐 살지 옮길지 저울에 올려라. 고쳐 쓰면 답이 보인다."},
+{n:19,k:"임",h:"地澤臨",s:"땅이 연못을 굽어보는 때. 다가가면 기회가 열린다.",w:3,d:4,m:3,wx:"다가가는 만큼 재물이 열린다. 직접 확인하고 직접 물어라.",dx:"먼저 연락하면 계약 조건이 유리해진다.",mx:"모델하우스·현장을 직접 보면 판이 바뀐다."},
+{n:20,k:"관",h:"風地觀",s:"바람이 땅을 살피는 때. 보이지 않는 것까지 살펴야 한다.",w:2,d:3,m:2,wx:"지르지 말고 구경하라. 정보가 곧 돈이다.",dx:"계약서 이면의 조항까지 읽어라.",mx:"임장을 한 번 더. 지금은 보는 시기다."},
+{n:21,k:"서합",h:"火雷噬嗑",s:"우레와 번개가 물고 씹는 때. 막힌 것을 확실히 정리한다.",w:3,d:3,m:2,wx:"막힌 채권·미수금을 오늘 정리하면 재물이 돈다.",dx:"애매한 특약을 못 박아라. 물러서면 나중에 다툰다.",mx:"이사 전 하자·보증금 정산을 확실히 하라."},
+{n:22,k:"비",h:"山火賁",s:"산에 불이 비치는 때. 꾸밈이 있으면 빛이 난다.",w:3,d:3,m:3,wx:"집을 꾸며 값을 올리는 때. 인테리어·사진이 곧 돈이다.",dx:"서류의 형식과 문구가 통과를 가른다.",mx:"집을 예쁘게 보여주면 더 좋은 조건으로 옮긴다."},
+{n:23,k:"박",h:"山地剝",s:"산이 땅에서 깎이는 때. 물러나 지키고 때를 기다린다.",w:1,d:2,m:1,wx:"깎이는 날. 새 투자·새 지출을 세우지 말고 지켜라.",dx:"오늘 서명은 피하라. 하루만 넘겨도 달라진다.",mx:"이사는 보류. 지금 자리를 지키는 것이 이긴다."},
+{n:24,k:"복",h:"地雷復",s:"우레가 땅속에서 돌아오는 때. 다시 시작하면 반드시 이긴다.",w:3,d:3,m:3,wx:"한 번 놓친 기회가 돌아온다. 다시 연락해 보라.",dx:"반려된 서류를 다시 내면 통과된다.",mx:"재방문한 집이 이번엔 마음에 든다."},
+{n:25,k:"무망",h:"天雷无妄",s:"하늘과 우레가 순수한 때. 꾸밈없이 정직하면 길하다.",w:3,d:3,m:3,wx:"정직하게 부른 값이 결국 이익이다. 꼼수는 돌아온다.",dx:"있는 그대로 적은 서류가 가장 강하다.",mx:"집주인·중개사에게 사실대로 말하면 신뢰가 집이 된다."},
+{n:26,k:"대축",h:"山天大畜",s:"산이 하늘을 품는 때. 크게 모아 둔 것이 크게 쓰인다.",w:4,d:4,m:3,wx:"모아 둔 것이 힘이 된다. 큰 결정은 여유 있는 날 하라.",dx:"큰 문서·큰 계약에 길하다. 조건을 넉넉히 잡아라.",mx:"이사는 준비가 끝난 뒤에. 지금은 자금·서류 준비."},
+{n:27,k:"이",h:"山雷頤",s:"산이 우레를 기르는 때. 먹고 기르는 일이 근본이다.",w:3,d:3,m:3,wx:"먹고 사는 일이 먼저다. 생활비를 지키면 재물이 맞는다.",dx:"양육·부양 관련 서류가 들어온다. 꼼꼼히 보라.",mx:"주방·살림이 편한 집이 복을 부른다."},
+{n:28,k:"대과",h:"澤風大過",s:"연못이 나무를 덮는 때. 큰 것을 감당하려면 들보를 받쳐라.",w:2,d:3,m:2,wx:"무리한 대출은 들보를 꺾는다. 한도 안에서만.",dx:"큰 계약일수록 보증·공증을 세워라.",mx:"큰 집보다 감당할 수 있는 집이 오래 간다."},
+{n:29,k:"중수감",h:"坎爲水",s:"물이 겹겹이 흐르는 때. 험한 길도 물처럼 흐르면 통한다.",w:2,d:2,m:2,wx:"낮은 곳으로 흐르면 새지 않는다. 현금을 지켜라.",dx:"서류의 구멍을 메우는 날이다. 재확인 필수.",mx:"저지대·침수 이력은 꼭 확인하라. 물 빠짐이 좋은 자리."},
+{n:30,k:"중화리",h:"離爲火",s:"불이 거듭 타오르는 때. 밝게 비추고 의지할 곳을 잡는다.",w:3,d:4,m:3,wx:"밝은 곳에 재물이 모인다. 창밖이 트인 자리가 유리.",dx:"문서가 빛을 본다. 등기·공시를 오늘 확인하라.",mx:"볕 잘 드는 남향·남동향이 길하다."},
+{n:31,k:"함",h:"澤山咸",s:"산 위에 연못, 서로 느끼는 때. 인연과 만남이 이루어진다.",w:3,d:4,m:3,wx:"사람에게 통하는 날. 상담·소개에서 재물이 열린다.",dx:"상대와 마음이 맞으면 서명은 쉽다.",mx:"가족과 함께 보러 가면 결정이 빨라진다."},
+{n:32,k:"항",h:"雷風恆",s:"우레와 바람이 오래가는 때. 변하지 않는 것이 힘이다.",w:4,d:4,m:4,wx:"꾸준함이 이익이다. 오래된 거래·단골이 효자다.",dx:"장기 조건으로 묶으면 유리하다.",mx:"한 번 정한 자리를 오래 쓰는 집이 복이다."},
+{n:33,k:"둔",h:"天山遯",s:"산 아래 하늘, 물러나는 때. 멀리 피하면 해가 없다.",w:2,d:3,m:2,wx:"물러서면 지킨다. 손절도 재주다.",dx:"불리한 조항은 오늘 빼라. 물러서면 이긴다.",mx:"급매 유혹보다 한 걸음 물러나 비교하라."},
+{n:34,k:"대장",h:"雷天大壯",s:"우레가 하늘에 오르는 때. 힘을 쓰되 예를 지킨다.",w:3,d:3,m:3,wx:"힘이 세다. 세게 나가되 무례하면 되돌아온다.",dx:"목소리를 낮추면 계약이 더 잘 된다.",mx:"옮길 힘은 있다. 짐 싸기 전에 조건을 다시 봐라."},
+{n:35,k:"진",h:"火地晉",s:"해가 땅 위로 오르는 때. 나아가면 밝게 비친다.",w:3,d:4,m:4,wx:"나아가면 빛이 난다. 오늘 문의·상담은 좋은 답을 준다.",dx:"서류가 위로 올라가 통과된다.",mx:"이사·이동에 좋은 날. 해 뜨는 동향이 특히 길하다."},
+{n:36,k:"명이",h:"地火明夷",s:"불이 땅속에 든 때. 빛을 감추고 때를 기다린다.",w:2,d:2,m:2,wx:"재물을 드러내지 말 것. 조용히 지키는 날이다.",dx:"서명은 미루고 검토만. 숨은 조항을 찾아라.",mx:"이사는 내밀하게. 말이 새면 조건이 흔들린다."},
+{n:37,k:"가인",h:"風火家人",s:"바람이 불을 일으키는 때. 집안과 가족이 중심이다.",w:4,d:4,m:4,wx:"집안에서 재물이 모인다. 가족과 상의하면 답이 있다.",dx:"가족 동의·배우자 서류가 열쇠다.",mx:"가족이 함께 살 집을 고르면 길하다."},
+{n:38,k:"규",h:"火澤睽",s:"불과 연못이 어긋난 때. 작은 일을 어울리게 하라.",w:2,d:2,m:2,wx:"어긋남이 크다. 큰 지출은 피하고 작은 것부터 맞춰라.",dx:"당사자 간 해석 차이. 문구를 하나로 통일하라.",mx:"부부·가족의 희망이 다르면 먼저 맞춰라."},
+{n:39,k:"건",h:"水山蹇",s:"산 위에 물, 걸음이 막히는 때. 돌아가면 도리가 있다.",w:2,d:2,m:1,wx:"정면으로 밀지 말고 우회하라. 돈길도 돌아가면 열린다.",dx:"계약이 막히면 조건을 바꿔 다시 내라.",mx:"이사는 미루고 준비만. 지금은 길이 아니다."},
+{n:40,k:"해",h:"雷水解",s:"우레와 비가 풀어주는 때. 맺힌 것이 풀린다.",w:3,d:3,m:3,wx:"묶였던 돈이 풀린다. 미뤄둔 정산을 오늘 하라.",dx:"막힌 서류가 풀린다. 다시 제출하면 통과.",mx:"이사 일정이 풀린다. 미뤄둔 날짜를 잡아라."},
+{n:41,k:"손",h:"山澤損",s:"산 아래 연못, 덜어내는 때. 덜어내면 오히려 얻는다.",w:2,d:3,m:2,wx:"줄이면 남는다. 고정지출을 덜어내라.",dx:"불필요한 조항·옵션을 덜어내면 계약이 가벼워진다.",mx:"짐을 줄여야 옮기기 쉽다. 버릴 것을 먼저 버려라."},
+{n:42,k:"익",h:"風雷益",s:"바람과 우레, 더해주는 때. 남을 이롭게 하면 내가 이롭다.",w:4,d:4,m:4,wx:"베푸는 만큼 더해진다. 상담·소개가 재물이 된다.",dx:"상대에게 유리한 한 조항이 결국 나를 지킨다.",mx:"이사·이동에 큰 길. 좋은 자리가 더해진다."},
+{n:43,k:"쾌",h:"澤天夬",s:"연못이 하늘로 오르는 때. 결단해야 물이 흐른다.",w:2,d:3,m:3,wx:"미룬 결단이 돈을 막는다. 오늘 정리하라.",dx:"애매한 계약은 오늘 끊어라. 길게 끌면 손해다.",mx:"망설이던 집을 정하거나 놓아라. 미루면 더 비싸진다."},
+{n:44,k:"구",h:"天風姤",s:"하늘 아래 바람, 우연한 만남. 작은 것이 크게 될 수 있다.",w:2,d:3,m:2,wx:"우연한 소개·연락에 기회가 있다. 다만 경솔한 계약은 금물.",dx:"뜻밖의 문서가 온다. 조건을 꼼꼼히 보라.",mx:"발품 중 우연히 만난 집이 답일 수 있다."},
+{n:45,k:"췌",h:"澤地萃",s:"연못이 땅에 모이는 때. 사람과 재물이 모인다.",w:3,d:4,m:3,wx:"모이는 날이다. 상담·모임에서 고객과 재물이 만난다.",dx:"여럿이 모인 자리에서 계약이 성사된다.",mx:"가족·지인과 함께 보면 결정이 빨라진다."},
+{n:46,k:"승",h:"地風升",s:"땅속에서 나무가 자라는 때. 조금씩 올라가면 크게 된다.",w:3,d:3,m:3,wx:"한 계단씩. 작은 이익을 쌓으면 크게 된다.",dx:"단계별로 진행하면 통과된다. 급하면 무너진다.",mx:"한 층씩 올라가는 중층·고층이 길하다."},
+{n:47,k:"곤",h:"澤水困",s:"연못에 물이 마르는 때. 목숨을 걸지 말고 버틴다.",w:1,d:2,m:1,wx:"돈이 마른다. 새 약속을 잡지 말고 지출을 멈춰라.",dx:"서명은 피하라. 오늘의 문서는 나중에 후회한다.",mx:"이사는 절대 무리하지 말 것. 지금 자리를 지켜라."},
+{n:48,k:"정",h:"水風井",s:"우물이 나무를 기르는 때. 자리를 지키며 남에게 나눈다.",w:3,d:3,m:3,wx:"우물처럼 마르지 않는 수입을 만들어라. 월세·연금이 답.",dx:"기본 서류를 정비하면 두고두고 쓰인다.",mx:"오래 살 집을 고르는 날. 물·교통이 좋은 자리."},
+{n:49,k:"혁",h:"澤火革",s:"불과 연못이 변하는 때. 때가 되면 확실히 바꾼다.",w:3,d:4,m:3,wx:"바꿔야 돈이 된다. 낡은 계약·낡은 금리를 갈아라.",dx:"재작성·갱신에 길하다. 새 조건으로 다시 써라.",mx:"이사·이전에 좋은 때. 새 보금자리로 옮겨라."},
+{n:50,k:"정",h:"火風鼎",s:"바람이 불에 붙는 때. 새 그릇에 담아 대를 잇는다.",w:4,d:4,m:4,wx:"새 그릇에 담으면 재물이 크다. 기반을 새로 세워라.",dx:"장기·상속·명의 관련 문서에 길하다.",mx:"새 집·새 생활에 길한 날. 옮기면 자리가 잡힌다."},
+{n:51,k:"중뇌진",h:"震爲雷",s:"우레가 거듭 치는 때. 놀라도 웃음을 잃지 않으면 길하다.",w:2,d:2,m:2,wx:"갑작스러운 지출·소식. 놀라지 말고 확인하라.",dx:"깜짝 조건 변경. 다시 읽고 판단하라.",mx:"급한 이사 소식이 올 수 있다. 준비된 사람이 이긴다."},
+{n:52,k:"중산간",h:"艮爲山",s:"산이 겹쳐 서 있는 때. 멈춰야 할 때 멈추면 흔들리지 않는다.",w:2,d:3,m:3,wx:"멈추면 지켜진다. 오늘은 사지 말고 보라.",dx:"서명을 잠시 멈추면 조건을 다시 볼 수 있다.",mx:"이사는 잠시 멈춤. 대신 집 상태를 점검하라."},
+{n:53,k:"점",h:"風山漸",s:"산 위에 나무가 자라는 때. 차례대로 나아가면 이룬다.",w:3,d:4,m:3,wx:"서두르지 않으면 이긴다. 단계별로 값을 맞춰라.",dx:"절차를 차례로 밟으면 반드시 통과된다.",mx:"이사도 순서대로. 계약·잔금·입주를 나눠 잡아라."},
+{n:54,k:"귀매",h:"雷澤歸妹",s:"우레와 연못, 빨리 가면 위태롭다. 순서를 지켜야 길하다.",w:2,d:2,m:2,wx:"빨리 가면 손해다. 값을 먼저 확인하라.",dx:"순서를 건너뛰면 무효. 절차를 지켜라.",mx:"급하게 계약하면 나중에 후회한다."},
+{n:55,k:"풍",h:"雷火豐",s:"우레와 불이 함께 광대한 때. 풍성하되 화려함을 절제하라.",w:4,d:3,m:4,wx:"풍성한 날이다. 다만 화려한 지출이 재물을 먹는다.",dx:"큰 문서에 좋으나 조항을 화려하게 꾸미지 말 것.",mx:"이사·이동에 좋다. 큰 평수·밝은 자리가 맞는다."},
+{n:56,k:"여",h:"火山旅",s:"산 위에 불, 나그네의 때. 새 자리에서 겸손해야 한다.",w:2,d:2,m:2,wx:"낯선 곳에서 지출이 는다. 현금을 나눠 챙겨라.",dx:"타지 서류·원격 계약은 신중히.",mx:"이사·출장에 해당. 새 동네에서는 낮추고 물어라."},
+{n:57,k:"중풍손",h:"巽爲風",s:"바람이 겹치는 때. 부드러움이 강함을 이긴다.",w:3,d:3,m:3,wx:"부드럽게 요청하면 값이 내려간다. 강하게 밀지 말 것.",dx:"말씨가 계약을 좌우한다. 정중하게 다시 물어라.",mx:"바람이 통하는 맞통풍 집이 길하다."},
+{n:58,k:"중택태",h:"兌爲澤",s:"연못이 겹치는 때. 기쁨과 말로 통한다.",w:3,d:3,m:3,wx:"즐겁게 이야기하면 재물이 따른다. 웃는 얼굴이 값이다.",dx:"대화로 풀린다. 조건을 말로만 두지 말고 적어라.",mx:"가족과 웃으며 보면 좋은 집이 보인다."},
+{n:59,k:"환",h:"風水渙",s:"바람이 물 위를 지나는 때. 풀어 헤쳐 흩어지면 새로 모인다.",w:3,d:3,m:3,wx:"흩어진 돈을 모아라. 미수금·잔돈 정리에 길하다.",dx:"흩어진 서류를 한데 모으면 길이 보인다.",mx:"이사로 기운을 바꾸면 좋다. 막힌 흐름이 풀린다."},
+{n:60,k:"절",h:"水澤節",s:"물과 연못, 절제의 때. 한도를 정하면 길하다.",w:3,d:4,m:3,wx:"한도를 정하면 남는다. 예산·대출 한도를 지켜라.",dx:"조건에 한도를 넣으면 계약이 안전하다.",mx:"감당할 수 있는 범위의 집을 골라라."},
+{n:61,k:"중부",h:"風澤中孚",s:"바람이 연못을 어루만지는 때. 믿음이면 모두 통한다.",w:4,d:4,m:4,wx:"믿음이 재물을 부른다. 아는 사람과의 거래가 길하다.",dx:"서로 믿는 사이라면 서명은 형식일 뿐, 그래도 적어라.",mx:"믿는 중개사·집주인과 옮기면 탈이 없다."},
+{n:62,k:"소과",h:"雷山小過",s:"우레가 산 위에, 작게 넘는 때. 작은 일에 쓰고 큰일은 피한다.",w:2,d:3,m:2,wx:"작은 이익에 만족하라. 큰 베팅은 금물.",dx:"작은 수정으로 통과된다. 크게 고치지 말 것.",mx:"작은 이사·소소한 이동은 길하다."},
+{n:63,k:"기제",h:"水火旣濟",s:"물과 불이 제자리에, 이미 이룬 때. 이룬 뒤를 살펴야 한다.",w:3,d:3,m:2,wx:"이미 이룬 것을 지켜라. 새 확장은 다음 일이다.",dx:"끝난 계약의 사후 확인에 길하다. 등기·보존등기를 확인하라.",mx:"이사는 마무리 단계. 정산과 열쇠 인수에 신경 써라."},
+{n:64,k:"미제",h:"火水未濟",s:"불과 물이 어긋나 아직 이룬 때가 아니다. 마지막 계단에서 힘을 내라.",w:2,d:2,m:3,wx:"거의 다 왔다. 마지막 한 걸음에서 포기하지 마라.",dx:"한 항목만 더 채우면 통과된다. 서류를 다시 봐라.",mx:"이사는 아직 진행 중. 마지막 점검이 성패를 가른다."}
+];
+
+const ICH_STEM_K = ["갑","을","병","정","무","기","경","신","임","계"];
+const ICH_STEM_H = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const ICH_BRANCH_K = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+const ICH_BRANCH_H = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+const ICH_STEM_ELEM = ["목","목","화","화","토","토","금","금","수","수"];
+const ICH_ELEM_H = {목:"木",화:"火",토:"土",금:"金",수:"水"};
+const ICH_ELEM_DESC = {
+  목:"곧게 자라 뻗는 기운 · 성장과 시작",
+  화:"밝게 타오르는 기운 · 열정과 표현",
+  토:"품고 쌓는 기운 · 안정과 신뢰",
+  금:"단단히 벼리는 기운 · 결단과 정리",
+  수:"낮은 곳으로 흐르는 기운 · 지혜와 저축"
+};
+const ICH_ELEM_NUM = {목:"3 · 8층", 화:"2 · 7층", 토:"5 · 10층", 금:"4 · 9층", 수:"1 · 6층"};
+const ICH_ELEM_DIR = {목:"동향(동쪽)", 화:"남향(남쪽)", 토:"남서향(남서쪽)", 금:"서향(서쪽)", 수:"북향(북쪽)"};
+const ICH_DIR_NOTE = {목:"아침 볕과 성장의 방향", 화:"볕과 열이 모이는 방향", 토:"품어 주는 안정의 방향", 금:"맑게 트이는 결단의 방향", 수:"지혜와 저축이 고이는 방향"};
+const ICH_GENERATES = {목:"화", 화:"토", 토:"금", 금:"수", 수:"목"};        // 내가 생하는 오행
+const ICH_GENERATED_BY = {목:"수", 화:"목", 토:"화", 금:"토", 수:"금"};     // 나를 생하는 오행
+const ICH_CONTROLS = {목:"토", 화:"금", 토:"수", 금:"목", 수:"화"};         // 내가 극하는 오행(재성)
+const ICH_CONTROLLED_BY = {목:"금", 화:"수", 토:"목", 금:"화", 수:"토"};    // 나를 극하는 오행
+const ICH_FLOOR = {
+  목:{main:"3 · 8층", note:"3층 이상 중고층에서 기운이 자란다", band:[2,3]},
+  화:{main:"2 · 7층", note:"2층·7층과 중고층, 볕 드는 자리가 길하다", band:[2,3]},
+  토:{main:"5 · 10층", note:"5층·10층과 저·중층이 안정을 준다", band:[1,2]},
+  금:{main:"4 · 9층", note:"4층·9층과 고층, 맑게 트인 자리가 길하다", band:[3]},
+  수:{main:"1 · 6층", note:"1층·6층과 저층~중층, 물기 도는 자리가 길하다", band:[1,2]}
+};
+const ICH_TRIGRAM_H = {"天":"건(하늘)","地":"곤(땅)","水":"감(물)","火":"리(불)","雷":"진(우레)","山":"간(산)","風":"손(바람)","澤":"태(연못)"};
+const ICH_BITS = {"天":"111","地":"000","水":"010","火":"101","雷":"100","山":"001","風":"011","澤":"110"};
+const ICH_PROFILE_KEY = "jangmi_iching_profile";
+
+var ICH_LAST = null;
+
+function ichingEsc(v){
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+function ichingJdn(y, m, d){
+  var a = Math.floor((14 - m) / 12);
+  var yy = y + 4800 - a;
+  var mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy
+    + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+}
+function ichingHash(s){
+  var h = 5381;
+  for (var i = 0; i < s.length; i++) { h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; }
+  return h;
+}
+function ichingStars(n){
+  var out = "";
+  for (var i = 1; i <= 5; i++) { out += (i <= n) ? "★" : "☆"; }
+  return out;
+}
+function ichingClampStar(n){ return Math.max(1, Math.min(5, n)); }
+function ichingLines(h){
+  if (h.indexOf("爲") >= 0) {
+    var pure = ICH_BITS[h.charAt(2)] || "111";
+    return pure + pure;
+  }
+  var up = ICH_BITS[h.charAt(0)] || "111";
+  var low = ICH_BITS[h.charAt(1)] || "111";
+  return low + up; /* 아래에서 위로 */
+}
+function ichingTrigrams(h){
+  if (h.indexOf("爲") >= 0) {
+    var t = ICH_TRIGRAM_H[h.charAt(2)] || "건(하늘)";
+    return { up: t, low: t };
+  }
+  return { up: ICH_TRIGRAM_H[h.charAt(0)] || "건(하늘)", low: ICH_TRIGRAM_H[h.charAt(1)] || "건(하늘)" };
+}
+function ichingDirElem(d){
+  if (d === "남향") return "화";
+  if (d === "남동향") return "목";
+  if (d === "남서향") return "토";
+  if (d === "동향") return "목";
+  if (d === "서향") return "금";
+  if (d === "북향") return "수";
+  return "";
+}
+function ichingFloorBand(f){
+  if (f === "저층") return 1;
+  if (f === "중층") return 2;
+  if (f === "고층") return 3;
+  return 0;
+}
+
+function ichingCompute(v){
+  var now = new Date();
+  var y = now.getFullYear(), mo = now.getMonth() + 1, da = now.getDate();
+  var tPil = (ichingJdn(y, mo, da) + 49) % 60;
+  var tStem = tPil % 10, tBranch = tPil % 12;
+  var tElem = ICH_STEM_ELEM[tStem];
+
+  var bPil = (ichingJdn(v.b.y, v.b.m, v.b.d) + 49) % 60;
+  var bStem = bPil % 10, bBranch = bPil % 12;
+  var elem = ICH_STEM_ELEM[bStem];
+
+  var chars = 0, digits = 0;
+  for (var i = 0; i < v.addr.length; i++) {
+    var ch = v.addr.charAt(i);
+    if (ch === " " || ch === "\t") continue;
+    if (ch >= "0" && ch <= "9") digits += (ch.charCodeAt(0) - 48);
+    else chars++;
+  }
+  var addrN = chars + digits;
+
+  var seed = [y, mo, da, v.b.y, v.b.m, v.b.d, v.addr.replace(/\s+/g, ""), v.name].join("|");
+  var hex = ICHING64[ichingHash(seed) % 64];
+
+  var dayWealth = (ICH_CONTROLS[elem] === tElem);
+  var dayDoc = (ICH_GENERATED_BY[elem] === tElem);
+  var dayMove = (ICH_GENERATES[elem] === tElem);
+  var dayPress = (ICH_CONTROLLED_BY[elem] === tElem);
+  var daySame = (tElem === elem);
+
+  var wB = 0, dB = 0, mB = 0;
+  if (dayWealth) wB += 1;
+  if (dayDoc) dB += 1;
+  if (dayMove) mB += 1;
+  if (dayPress) { wB -= 1; mB -= 1; }
+
+  var trig = ichingTrigrams(hex.h);
+  var floorInfo = ICH_FLOOR[elem];
+  var bandChosen = ichingFloorBand(v.floor);
+  var floorFit = bandChosen > 0 && floorInfo.band.indexOf(bandChosen) >= 0;
+  var dirFit = v.dir ? (ichingDirElem(v.dir) === elem) : false;
+
+  /* 주소·집터 궁합 점수 (70 ~ 98) */
+  var score = null, scoreLabel = "", scoreReason = "", addrElem = "", relation = "";
+  if (addrN > 0) {
+    var elems = ["목", "화", "토", "금", "수"];
+    addrElem = elems[(chars * 3 + digits * 7 + addrN) % 5];
+    var s = 70 + ((chars * 3 + digits * 7 + addrN * 11) % 25);
+    if (addrElem === elem) { relation = "same"; s += 4; }
+    else if (addrElem === ICH_GENERATED_BY[elem]) { relation = "gen"; s += 3; }
+    else if (addrElem === ICH_GENERATES[elem]) { relation = "out"; s += 1; }
+    else if (addrElem === ICH_CONTROLLED_BY[elem]) { relation = "bad"; s -= 5; }
+    else { relation = "control"; s -= 1; }
+    if (floorFit) s += 2;
+    if (v.floor && bandChosen > 0 && !floorFit) s -= 2;
+    if (dirFit) s += 2;
+    if (v.dir && !dirFit) s -= 1;
+    score = Math.max(70, Math.min(98, s));
+    if (score >= 93) scoreLabel = "아주 좋음";
+    else if (score >= 86) scoreLabel = "좋음";
+    else if (score >= 80) scoreLabel = "무난함";
+    else scoreLabel = "주의 깊게";
+    var who = "주소 수리 " + addrN + "(" + ICH_ELEM_H[addrElem] + ")";
+    if (relation === "same") scoreReason = who + "가 일간 " + ICH_ELEM_H[elem] + "과 같은 기운 — 집이 나를 편안하게 받쳐 줍니다.";
+    else if (relation === "gen") scoreReason = who + "가 일간 " + ICH_ELEM_H[elem] + "을 생(生)해 주는 자리 — 재물과 건강이 붙는 터입니다.";
+    else if (relation === "out") scoreReason = who + "는 내가 기운을 나눠 주는 자리 — 채광과 환기가 좋아 생활이 가볍습니다.";
+    else if (relation === "bad") scoreReason = who + "가 일간 " + ICH_ELEM_H[elem] + "을 누르는 자리 — 계약서·등기 서류를 한 번 더 확인하세요.";
+    else scoreReason = who + "는 내가 다스리는 자리 — 관리가 되면 이익, 손대지 않으면 새는 터입니다.";
+    if (score >= 93) mB += 1;
+    else if (score <= 76) mB -= 1;
+  }
+
+  var relTag = "비화(같은 기운)";
+  if (dayWealth) relTag = "재성(財星) — 재물 기운";
+  else if (dayDoc) relTag = "인성(印星) — 문서 기운";
+  else if (dayMove) relTag = "식상(食傷) — 이동 기운";
+  else if (dayPress) relTag = "극(克) 기운 — 눌림";
+
+  return {
+    y: y, mo: mo, da: da,
+    todayHan: ICH_STEM_H[tStem] + ICH_BRANCH_H[tBranch],
+    todayK: ICH_STEM_K[tStem] + ICH_BRANCH_K[tBranch],
+    todayElem: tElem,
+    relTag: relTag,
+    stemHan: ICH_STEM_H[bStem],
+    stemK: ICH_STEM_K[bStem],
+    branchK: ICH_BRANCH_K[bBranch],
+    elem: elem,
+    elemHan: ICH_ELEM_H[elem],
+    elemDesc: ICH_ELEM_DESC[elem],
+    num: hex.n, hexName: hex.k, han: hex.h, sag: hex.s,
+    lines: ichingLines(hex.h),
+    up: trig.up, low: trig.low,
+    wStars: ichingClampStar(hex.w + wB),
+    dStars: ichingClampStar(hex.d + dB),
+    mStars: ichingClampStar(hex.m + mB),
+    wx: hex.wx, dx: hex.dx, mx: hex.mx,
+    floorMain: floorInfo.main,
+    floorNote: floorInfo.note,
+    floorAlt: ICH_ELEM_NUM[ICH_GENERATED_BY[elem]],
+    floorAvoid: ICH_ELEM_NUM[ICH_CONTROLLED_BY[elem]],
+    dirGood: ICH_ELEM_DIR[elem],
+    dirGoodNote: ICH_DIR_NOTE[elem],
+    dirDoc: ICH_ELEM_DIR[ICH_GENERATED_BY[elem]],
+    dirDocNote: ICH_DIR_NOTE[ICH_GENERATED_BY[elem]] + " (" + ICH_ELEM_H[ICH_GENERATED_BY[elem]] + ")",
+    addr: v.addr, name: v.name, floor: v.floor, dir: v.dir, birth: v.b,
+    floorFit: floorFit, dirFit: dirFit,
+    addrElem: addrElem, addrElemHan: addrElem ? ICH_ELEM_H[addrElem] : "",
+    addrN: addrN,
+    score: score, scoreLabel: scoreLabel, scoreReason: scoreReason, relation: relation
+  };
+}
+
+function ichingCatHtml(ico, label, stars, txt){
+  return '<div class="icat"><span class="ico">' + ico + '</span><div>'
+    + '<div class="lbl">' + label + ' <span class="istars" aria-label="5점 만점에 ' + stars + '점">' + ichingStars(stars) + '</span></div>'
+    + '<div class="txt">' + ichingEsc(txt) + '</div>'
+    + '</div></div>';
+}
+
+function ichingRender(r){
+  var box = document.getElementById("ichingResult");
+  var form = document.getElementById("ichingForm");
+  if (!box || !form) return;
+
+  var bits = r.lines.split("").reverse().map(function(bit){
+    return '<div class="igl' + (bit === "1" ? "" : " broken") + '"></div>';
+  }).join("");
+
+  var who = r.name ? ichingEsc(r.name) + " 님" : "오늘의 나";
+  var scoreHtml;
+  if (r.score) {
+    scoreHtml = '<div class="iscore">'
+      + '<div class="iring" style="--p:' + r.score + '"><span>' + r.score + '<em>점</em></span></div>'
+      + '<div class="iscore-t"><b>주소·집터 궁합 ' + r.scoreLabel + '</b>' + ichingEsc(r.scoreReason) + '</div>'
+      + '</div>';
+  } else {
+    scoreHtml = '<div class="imrow"><span class="k">집터 궁합</span><span class="v">주소를 넣으면 집터 점수(70~98점)까지 봅니다.'
+      + '<small>단지·동·호수를 적으면 글자 수와 숫자 합으로 수리를 계산합니다.</small></span></div>';
+  }
+
+  var fitHtml = "";
+  if (r.floor || r.dir) {
+    var fit = [];
+    if (r.floor) fit.push("희망 " + r.floor + " → " + (r.floorFit ? "추천 층수대에 맞습니다" : "추천 층수대에서 조금 벗어납니다"));
+    if (r.dir) fit.push("희망 " + r.dir + " → " + (r.dirFit ? "일간과 같은 기운이라 길합니다" : r.dirGood + "이 더 길합니다"));
+    fitHtml = '<div class="imrow"><span class="k">희망 조건</span><span class="v">' + fit.join("<br>") + '</span></div>';
+  }
+
+  box.innerHTML =
+    '<div class="ires-head">'
+  +   '<div class="igua" aria-hidden="true">' + bits + '</div>'
+  +   '<div>'
+  +     '<div class="inum">제' + r.num + '괘 · 주역 64괘</div>'
+  +     '<div class="iname">' + r.hexName + ' <span>' + r.han + '</span></div>'
+  +     '<div class="isag">' + ichingEsc(r.sag) + '</div>'
+  +     '<div class="itrig">상괘 ' + r.up + ' · 하괘 ' + r.low + '</div>'
+  +   '</div>'
+  + '</div>'
+  + '<div class="iwho">🌹 <span>' + who + ' · 일간 ' + r.stemHan + '(' + r.elem + ') · 오늘 ' + r.todayHan + '일 · ' + ichingEsc(r.relTag) + '</span></div>'
+  + '<div class="icats">'
+  +   ichingCatHtml("💰", "오늘의 재물운", r.wStars, r.wx)
+  +   ichingCatHtml("📜", "문서·계약운", r.dStars, r.dx)
+  +   ichingCatHtml("🏡", "이사·이동운", r.mStars, r.mx)
+  + '</div>'
+  + '<div class="imatch">'
+  +   '<h4>🏯 집터·이사 궁합 <span class="iminor">일간 ' + r.elemHan + '(' + r.elem + ') 기준</span></h4>'
+  +   '<div class="imrow"><span class="k">내 오행</span><span class="v">' + r.elemHan + '(' + r.elem + ') — ' + r.elemDesc + '</span></div>'
+  +   '<div class="imrow"><span class="k">추천 층수</span><span class="v">' + r.floorMain + ' (보조 ' + r.floorAlt + ')<small>' + r.floorNote + '</small></span></div>'
+  +   '<div class="imrow"><span class="k">길한 방향</span><span class="v">' + r.dirGood + '<small>' + r.dirGoodNote + '</small></span></div>'
+  +   '<div class="imrow"><span class="k">문서·계약 방향</span><span class="v">' + r.dirDoc + '<small>' + r.dirDocNote + ' — 계약서·등기 서류를 이 방향 자리에서 정리하면 트입니다</small></span></div>'
+  +   '<div class="imrow"><span class="k">피하면 좋은 층</span><span class="v">' + r.floorAvoid + '<small>일간을 누르는 오행의 수리 — 오래 머물면 기운이 상합니다</small></span></div>'
+  +   fitHtml
+  +   scoreHtml
+  + '</div>'
+  + '<div class="iacts">'
+  +   '<button class="ibtn-2 ibtn-view" type="button" id="icGoList">🏡 내 운세에 맞는 여수 매물 보기</button>'
+  +   '<button class="ibtn-2 ibtn-consult" type="button" id="icGoConsult">📋 유옥 대표 1:1 이사·매물 상담</button>'
+  + '</div>'
+  + '<button class="iretry" type="button" id="icAgain">↺ 생년월일·주소 바꿔 다시 보기</button>';
+
+  form.hidden = true;
+  box.hidden = false;
+  ICH_LAST = r;
+
+  var goList = document.getElementById("icGoList");
+  if (goList) goList.addEventListener("click", ichingGoList);
+  var goConsult = document.getElementById("icGoConsult");
+  if (goConsult) goConsult.addEventListener("click", ichingGoConsult);
+  var again = document.getElementById("icAgain");
+  if (again) again.addEventListener("click", ichingBackToForm);
+
+  var sheet = document.getElementById("ichingSheet");
+  if (sheet) sheet.scrollTop = 0;
+}
+function ichingError(msg){
+  var el = document.getElementById("ic-err");
+  if (!el) return;
+  if (!msg) { el.textContent = ""; el.classList.remove("show"); return; }
+  el.textContent = msg;
+  el.classList.add("show");
+}
+
+function ichingTodayLabel(){
+  var now = new Date();
+  var wd = ["일", "월", "화", "수", "목", "금", "토"][now.getDay()];
+  return now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일 (" + wd + ")";
+}
+
+function ichingRun(){
+  ichingError("");
+  var name = (document.getElementById("ic-name").value || "").trim();
+  var birth = (document.getElementById("ic-birth").value || "").trim();
+  var addr = (document.getElementById("ic-addr").value || "").trim();
+  var floor = document.getElementById("ic-floor").value || "";
+  var dir = document.getElementById("ic-dir").value || "";
+
+  var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(birth);
+  if (!m) {
+    ichingError("생년월일을 선택해 주세요. (운세의 기준이 됩니다)");
+    var bi = document.getElementById("ic-birth");
+    if (bi) bi.focus();
+    return;
+  }
+  var by = parseInt(m[1], 10), bm = parseInt(m[2], 10), bd = parseInt(m[3], 10);
+  if (by < 1930 || by > 2026 || bm < 1 || bm > 12 || bd < 1 || bd > 31) {
+    ichingError("생년월일을 다시 확인해 주세요.");
+    return;
+  }
+
+  var r = ichingCompute({ name: name, b: { y: by, m: bm, d: bd }, addr: addr, floor: floor, dir: dir });
+  ichingRender(r);
+
+  try {
+    localStorage.setItem(ICH_PROFILE_KEY, JSON.stringify({ name: name, birth: birth, addr: addr, floor: floor, dir: dir }));
+  } catch (e) {}
+}
+
+function ichingBackToForm(){
+  var box = document.getElementById("ichingResult");
+  var form = document.getElementById("ichingForm");
+  if (box) { box.hidden = true; box.innerHTML = ""; }
+  if (form) form.hidden = false;
+  var sheet = document.getElementById("ichingSheet");
+  if (sheet) sheet.scrollTop = 0;
+}
+
+function ichingOpen(){
+  var mod = document.getElementById("ichingModal");
+  if (!mod) return;
+  var dl = document.getElementById("ichingDate");
+  if (dl) dl.textContent = ichingTodayLabel();
+  mod.hidden = false;
+  document.body.classList.add("iching-open");
+  if (!ICH_LAST) {
+    var form = document.getElementById("ichingForm");
+    var box = document.getElementById("ichingResult");
+    if (form) form.hidden = false;
+    if (box) box.hidden = true;
+  }
+  var sheet = document.getElementById("ichingSheet");
+  if (sheet) sheet.scrollTop = 0;
+  var nameEl = document.getElementById("ic-name");
+  if (nameEl && !nameEl.value) { try { nameEl.focus(); } catch (e) {} }
+}
+
+function ichingClose(){
+  var mod = document.getElementById("ichingModal");
+  if (!mod) return;
+  mod.hidden = true;
+  document.body.classList.remove("iching-open");
+}
+
+function ichingResetFilters(){
+  var qi = document.getElementById("qInput");
+  if (qi) qi.value = "";
+  var area = document.querySelectorAll("#areaChips .chip");
+  for (var i = 0; i < area.length; i++) {
+    area[i].classList.toggle("active", area[i].getAttribute("data-area") === "전체");
+  }
+  var type = document.querySelectorAll("#typeChips .chip");
+  for (var j = 0; j < type.length; j++) {
+    type[j].classList.toggle("active", type[j].getAttribute("data-type") === "전체");
+  }
+  var fc = document.getElementById("favChip");
+  if (fc) { fc.classList.remove("active"); fc.setAttribute("aria-pressed", "false"); }
+  selArea = "전체";
+  selType = "전체";
+  qText = "";
+  if (typeof onlyFav !== "undefined") { onlyFav = false; }
+  if (typeof render === "function") render();
+}
+
+function ichingShowMatch(r){
+  var el = document.getElementById("ichingMatchNote");
+  if (!el) return;
+  var who = r.name ? ichingEsc(r.name) + " 님" : "내";
+  el.innerHTML = '<button class="im-x" type="button" id="ichingMatchX" aria-label="닫기">✕</button>'
+    + '<b>🧭 ' + who + ' 일간 ' + r.elemHan + '(' + r.elem + ') 기준 추천</b> — 층수 <b>' + r.floorMain + '</b>'
+    + ' · 길한 향 <b>' + r.dirGood + '</b> · 문서·계약 방향 <b>' + r.dirDoc + '</b>'
+    + (r.score ? ' · 집터 궁합 <b>' + r.score + '점</b>' : '')
+    + '<div style="margin-top:4px;color:#CFE0D4;font-weight:600">아래 매물에서 이 조건에 가까운 집을 골라 유옥 대표에게 물어보세요.</div>';
+  el.hidden = false;
+  var x = document.getElementById("ichingMatchX");
+  if (x) x.addEventListener("click", function(){ el.hidden = true; });
+}
+
+function ichingGoList(){
+  var r = ICH_LAST;
+  ichingClose();
+  ichingResetFilters();
+  if (r) ichingShowMatch(r);
+  var grid = document.getElementById("listingGrid");
+  var target = document.getElementById("ichingMatchNote") || grid;
+  if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function ichingGoConsult(){
+  var r = ICH_LAST;
+  var text = "주역 이사궁합 상담 요청";
+  if (r) {
+    text = "주역 이사궁합 상담 · ";
+    text += (r.name ? r.name + " 님 · " : "");
+    text += "일간 " + r.elemHan + '(' + r.elem + ') · 추천 ' + r.floorMain + ' · ' + r.dirGood;
+    if (r.addr) text += " · " + r.addr + " (집터 " + r.score + "점)";
+    else text += " · 주소 미입력";
+  }
+  var fItem = document.getElementById("f-item");
+  if (fItem) fItem.value = text;
+  var fKind = document.getElementById("f-kind");
+  if (fKind) { fKind.value = "매수·전세 문의 (집 구하기)"; }
+  ichingClose();
+  var consult = document.getElementById("consult");
+  if (consult && consult.scrollIntoView) consult.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+(function ichingInit(){
+  var openBtn = document.getElementById("ichingOpen");
+  if (openBtn) openBtn.addEventListener("click", ichingOpen);
+  var closeBtn = document.getElementById("ichingClose");
+  if (closeBtn) closeBtn.addEventListener("click", ichingClose);
+  var runBtn = document.getElementById("ic-run");
+  if (runBtn) runBtn.addEventListener("click", ichingRun);
+  var mod = document.getElementById("ichingModal");
+  if (mod) {
+    mod.addEventListener("click", function(e){ if (e.target === mod) ichingClose(); });
+  }
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") {
+      var mm = document.getElementById("ichingModal");
+      if (mm && !mm.hidden) ichingClose();
+    }
+  });
+
+  /* 생년월일은 오늘까지만 고를 수 있게 */
+  var bEl = document.getElementById("ic-birth");
+  if (bEl) {
+    var t2 = new Date();
+    var m2 = t2.getMonth() + 1, d2 = t2.getDate();
+    bEl.max = t2.getFullYear() + "-" + (m2 < 10 ? "0" : "") + m2 + "-" + (d2 < 10 ? "0" : "") + d2;
+  }
+
+  /* 저장해 둔 조건이 있으면 채워 둔다 (저장은 '오늘의 괘 보기'를 눌렀을 때만) */
+  try {
+    var raw = localStorage.getItem(ICH_PROFILE_KEY);
+    if (raw) {
+      var p = JSON.parse(raw);
+      var f1 = document.getElementById("ic-name"); if (f1 && p.name) f1.value = p.name;
+      var f2 = document.getElementById("ic-birth"); if (f2 && p.birth) f2.value = p.birth;
+      var f3 = document.getElementById("ic-addr"); if (f3 && p.addr) f3.value = p.addr;
+      var f4 = document.getElementById("ic-floor"); if (f4 && p.floor) f4.value = p.floor;
+      var f5 = document.getElementById("ic-dir"); if (f5 && p.dir) f5.value = p.dir;
+    }
+  } catch (e) {}
+})();
+
 </script>
 </body>
 </html>
