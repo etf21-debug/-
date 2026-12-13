@@ -1070,7 +1070,7 @@
           <a class="lecture-btn primary" href="https://forms.gle/tSDnLa1L9hhQfvbJA" target="_blank" rel="noopener">🎓 무료 특강·재능기부 출강 신청</a>
           <button type="button" class="lecture-btn blue" onclick="openSamsungGuideModal()">📩 1:1 무료 계좌개설 안내</button>
           <a class="lecture-btn" href="tel:061-684-2220">📞 강의·상담 문의 061-684-2220</a>
-          <a class="lecture-btn" href="mailto:etf21@naver.com">✉️ 이메일 문의 etf21@naver.com</a>
+          <button type="button" class="lecture-btn" onclick="openWangEmailModal()">✉️ 왕교수 이메일 etf21@naver.com</button>
           <a class="lecture-btn yt" href="https://www.youtube.com/@etf21TV" target="_blank" rel="noopener">▶️ 유튜브 왕교수 주식재테크TV</a>
         </div>
       </div>
@@ -2508,6 +2508,45 @@ function closeSamsungGuideModal() {
   if (el) el.classList.add("hidden");
 }
 
+function openWangEmailModal() {
+  var el = document.getElementById("wangEmailModal");
+  if (el) el.classList.remove("hidden");
+}
+function closeWangEmailModal() {
+  var el = document.getElementById("wangEmailModal");
+  if (el) el.classList.add("hidden");
+}
+function copyWangEmail() {
+  var addr = "etf21@naver.com";
+  var btn = document.getElementById("copyWangEmailBtn");
+  function done() {
+    if (btn) {
+      btn.textContent = "✅ 복사 완료! (etf21@naver.com)";
+      setTimeout(function () { btn.textContent = "📋 이메일 주소 복사하기"; }, 2200);
+    }
+    if (typeof showShareToast === "function") showShareToast("이메일 주소가 복사되었습니다: etf21@naver.com");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(addr).then(done).catch(function () {
+      var ta = document.createElement("textarea");
+      ta.value = addr;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    });
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = addr;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+}
+
 /* 🏅 왕교수 스토리·대표 칼럼 팝업 */
 function openWangStoryModal(tab) {
   var el = document.getElementById("wangStoryModal");
@@ -2541,6 +2580,28 @@ document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" || e.keyCode === 27) closeWangStoryModal();
 });
 </script>
+
+<!-- 왕교수 이메일 복사·바로가기 모달 -->
+<div id="wangEmailModal" class="hidden" onclick="if(event.target===this) closeWangEmailModal()" style="position:fixed; inset:0; z-index:9999; background:rgba(7,28,24,0.82); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:12px 12px calc(16px + env(safe-area-inset-bottom));">
+  <div style="background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:18px; width:100%; max-width:420px; display:flex; flex-direction:column; box-shadow:0 24px 60px rgba(0,0,0,0.45); overflow:hidden;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px 16px; background:linear-gradient(135deg,#0A302B,#0F5248); color:#fff;">
+      <div>
+        <strong style="font-size:15px; display:block;">✉️ 왕교수 이메일 안내</strong>
+        <span style="font-size:11.5px; color:rgba(255,255,255,0.82);">특강·강의·상담 문의</span>
+      </div>
+      <button type="button" onclick="closeWangEmailModal()" style="border:0; background:rgba(255,255,255,0.16); color:#fff; border-radius:8px; padding:6px 10px; font-weight:700; font-size:12.5px; cursor:pointer;">✕ 닫기</button>
+    </div>
+    <div style="padding:16px; display:grid; gap:10px; font-size:13.5px;">
+      <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px; text-align:center;">
+        <div style="font-size:11.5px; color:var(--muted); margin-bottom:4px;">왕교수(안왕섭) 공식 이메일</div>
+        <strong style="font-size:17px; color:var(--text); letter-spacing:0.2px;">etf21@naver.com</strong>
+      </div>
+      <button type="button" id="copyWangEmailBtn" onclick="copyWangEmail()" style="width:100%; padding:12px; border-radius:12px; border:0; background:linear-gradient(135deg,#0A302B,#0F5248); color:#fff; font-weight:800; font-size:13.5px; cursor:pointer;">📋 이메일 주소 복사하기</button>
+      <a href="mailto:etf21@naver.com" style="display:block; text-align:center; padding:12px; border-radius:12px; background:linear-gradient(135deg,#D4AF37,#B68C1E); color:#fff; font-weight:800; font-size:13.5px; text-decoration:none;">✉️ 메일 앱으로 바로 쓰기</a>
+      <a href="https://mail.naver.com" target="_blank" rel="noopener" style="display:block; text-align:center; padding:12px; border-radius:12px; background:linear-gradient(135deg,#03C75A,#02A94D); color:#fff; font-weight:800; font-size:13.5px; text-decoration:none;">🌐 네이버 메일 바로가기</a>
+    </div>
+  </div>
+</div>
 
 <!-- 삼성증권 mPOP 5단계 계좌개설 안내 모달 -->
 <div id="samsungGuideModal" class="hidden" onclick="if(event.target===this) closeSamsungGuideModal()" style="position:fixed; inset:0; z-index:9999; background:rgba(7,28,24,0.82); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:12px 12px calc(16px + env(safe-area-inset-bottom));">
