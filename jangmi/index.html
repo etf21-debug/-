@@ -215,6 +215,61 @@
     border-radius:12px;padding:13px;margin-top:12px;font-size:13.5px;font-weight:700;
   }
 
+  /* 🔥 오늘의 급매 · AI 시세 비교 */
+  .bargain-sec{
+    position:relative;overflow:hidden;
+    background:linear-gradient(158deg,#062B25 0%,#0B3B33 46%,#124A3E 100%);
+    border:1.5px solid rgba(224,201,133,.58);border-radius:20px;
+    padding:16px 16px 15px;margin:2px 0 20px;
+    box-shadow:0 18px 36px -24px rgba(6,43,37,.9);
+  }
+  .bargain-sec::before{
+    content:"";position:absolute;width:240px;height:240px;right:-80px;top:-115px;border-radius:50%;
+    background:radial-gradient(circle,rgba(232,150,138,.42),rgba(232,150,138,0) 68%);
+    pointer-events:none;
+  }
+  .bargain-sec::after{
+    content:"";position:absolute;width:210px;height:210px;left:-95px;bottom:-125px;border-radius:50%;
+    background:radial-gradient(circle,rgba(212,175,55,.26),rgba(212,175,55,0) 70%);
+    pointer-events:none;
+  }
+  .bargain-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+  .bargain-title{display:flex;align-items:center;gap:7px;margin:0;font-size:18px;font-weight:900;color:#fff;letter-spacing:-.3px;line-height:1.3}
+  .bargain-title .sep{color:#E8CE86;font-weight:900}
+  .rose-badge{
+    display:inline-flex;align-items:center;gap:4px;
+    background:linear-gradient(135deg,#F5CBBE 0%,#DE9A87 52%,#BC6F5F 100%);
+    color:#3D1207;font-size:10.5px;font-weight:900;letter-spacing:.02em;
+    padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;
+    box-shadow:0 5px 12px -8px rgba(0,0,0,.85);
+  }
+  .bargain-sub{position:relative;margin:0 0 13px;font-size:11.5px;font-weight:700;color:#C7DCCF;line-height:1.55}
+  .bargain-sub b{color:#F0DC9A;font-weight:900}
+  .bargain-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  @media(max-width:960px){.bargain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:540px){.bargain-grid{grid-template-columns:1fr}}
+  .bcard{
+    min-width:0;background:rgba(255,255,255,.98);border:1px solid rgba(224,201,133,.5);border-top:3px solid #D4AF37;
+    border-radius:14px;padding:11px 11px 10px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:9px;
+  }
+  .bcard .btop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .bcard .brank{
+    display:inline-flex;align-items:center;gap:3px;
+    background:linear-gradient(135deg,#E8CE86,#C9A235);color:#3A2A05;
+    font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;letter-spacing:.02em;white-space:nowrap;
+  }
+  .bcard h4{margin:7px 0 1px;font-size:13.5px;font-weight:900;line-height:1.34;color:var(--navy-950)}
+  .bcard .bprice{font-size:17.5px;font-weight:900;color:var(--navy-900);letter-spacing:-.4px;line-height:1.28;margin-bottom:3px}
+  .bcard .bspec{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45}
+  .bcard .breason{
+    margin-top:7px;background:#FBF4DE;border:1px solid #EBD79B;border-radius:8px;
+    padding:5px 7px;font-size:11.5px;font-weight:800;color:#6A4C0F;line-height:1.4;
+  }
+  .bcard .lactions{padding-top:7px}
+  .bcard .lbtn{font-size:12px;padding:7px 4px}
+  .bargain-note{position:relative;margin:11px 0 0;font-size:10.5px;color:#A8C0B2;font-weight:600;line-height:1.55}
+
   /* Footer */
   footer{
     margin-top:28px;background:var(--navy-950);color:#D6E3DA;
@@ -328,6 +383,16 @@
         <button class="btn btn-gold" onclick="inquireItem('[소제지구] 중흥S-클래스 우미린 분양·전매 상담')">📋 상담 접수</button>
         <a class="btn" style="background:var(--navy-900);color:#fff" href="tel:01046052925">📞 바로 통화</a>
       </div>
+    </div>
+
+    <div class="bargain-sec" aria-label="오늘의 급매">
+      <div class="bargain-head">
+        <h2 class="bargain-title">🔥 오늘의 급매 <span class="sep">·</span> AI 시세 비교</h2>
+        <span class="rose-badge">🌹 장미부동산 추천</span>
+      </div>
+      <p class="bargain-sub" id="bargainSub">오늘 확인 매물 전수 비교 · <b>동일 단지·동일 평형 최저가</b> 순</p>
+      <div class="bargain-grid" id="bargainGrid"></div>
+      <p class="bargain-note">※ 오늘 확인된 매물 중 같은 단지·같은 전용면적 매물과 비교해 상대적으로 낮은 가격만 골랐습니다. 표시 금액은 확인일 기준이며, 계약 전 최신 조건을 전화로 확인해 드립니다.</p>
     </div>
 
     <div class="sec-head">
@@ -525,6 +590,14 @@ const LISTINGS = [
   {src:"②",area:"여서동",type:"매매",title:"여서 현대건설",dong:"107동",price:"2억 1,000만 원",spec:"84㎡ · 5/15층 · 남서향 · 부분수리 · 조용한 동",date:"26.12.12"},
 ];
 
+/* 🔥 오늘의 급매 — 매일 09:45 갱신. 전체 매물 전수 비교 후 동일 단지·동일 평형 최저가 4건 (이 배열만 고친다) */
+const TODAY_BARGAINS = [
+  {src:"①",area:"소호동",type:"매매",title:"소호 주은금호",dong:"201동",price:"1억 4,000만 원",spec:"104/73㎡ · 5/15층 · 동향",reason:"동일 단지 73㎡ 2건 중 최저 · 202동(2억 1,000만 원) 대비 약 7,000만 원 저렴"},
+  {src:"②",area:"웅천동",type:"매매",title:"웅천더힐1단지",dong:"108동",price:"3억 4,000만 원",spec:"84㎡ · 4/20층 · 남서향 · 4BAY",reason:"동일 단지 84㎡ 4건 중 최저 · 2번째 매물(3억 9,000만 원) 대비 약 5,000만 원 저렴"},
+  {src:"①",area:"문수동",type:"매매",title:"흥화",dong:"6동",price:"1억 5,900만 원",spec:"101/84㎡ · 12/15층 · 남향 · 고층 확장형",reason:"동일 단지 84㎡ 중 최저 · 2동(2억 원) 대비 약 4,100만 원 저렴"},
+  {src:"①",area:"죽림",type:"분양권",title:"힐스테이트 죽림 더 프라우드",dong:"A2BL 213동",price:"4억 3,658만 원",spec:"110B/84㎡ · 2/20층 · 남동향 · 무피 · 단지 조경뷰",reason:"동일 단지 84㎡ 3건 중 최저 · 402동(4억 6,723만 원) 대비 약 3,000만 원 저렴"},
+];
+
 let selArea = "전체";
 let selType = "전체";
 let qText = "";
@@ -578,6 +651,33 @@ function render(){
   }).join("");
 }
 
+function renderBargains(){
+  const grid = document.getElementById("bargainGrid");
+  if(!grid) return;
+  grid.innerHTML = TODAY_BARGAINS.map((b, i) => {
+    const label = `[오늘의 급매] [${b.area}] ${b.title} ${b.dong} (${b.type} ${b.price})`;
+    return `
+      <article class="bcard">
+        <div>
+          <div class="btop">
+            <span class="brank">🔥 급매 ${i + 1}</span>
+            <span class="b-type ${typeClass(b.type)}">${b.type}</span>
+          </div>
+          <h4>${b.src?`<span class="b-src">${b.src}</span>`:""}${b.title} · ${b.dong}</h4>
+          <div class="bprice">${b.price}</div>
+          <div class="bspec">${b.spec}</div>
+          <div class="breason">${b.reason}</div>
+        </div>
+        <div class="lactions">
+          <button class="lbtn lbtn-inq" type="button" onclick="inquireItem('${label.replace(/'/g,"\\'")}')">📋 이 매물 문의</button>
+          <a class="lbtn lbtn-tel" href="tel:0616842220">📞 전화 문의</a>
+        </div>
+      </article>`;
+  }).join("");
+  const sub = document.getElementById("bargainSub");
+  if(sub) sub.innerHTML = `오늘 확인 매물 <b>${LISTINGS.length}건</b> 전수 비교 · <b>동일 단지·동일 평형 최저가</b> 순 · 매일 오전 9시 45분 자동 갱신`;
+}
+
 function inquireItem(text){
   document.getElementById("f-item").value = text;
   document.getElementById("consult").scrollIntoView({behavior:"smooth"});
@@ -625,6 +725,7 @@ document.getElementById("applyForm").addEventListener("submit", e => {
   }, 400);
 });
 
+renderBargains();
 render();
 </script>
 </body>
