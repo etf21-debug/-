@@ -104,14 +104,15 @@
 
   /* ── 섹션 ── */
   section{margin:0 0 18px;}
-  .shead{display:flex;align-items:baseline;gap:8px;margin:20px 2px 10px;}
+  .shead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;margin:20px 2px 10px;}
   .shead .num{
     font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--gold-2);
     border:1px solid var(--line-gold);border-radius:999px;padding:1px 7px;letter-spacing:.06em;
   }
-  .shead h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;
-    font-family:"Hahmlet","Nanum Myeongjo",serif;}
-  .shead .h2sub{font-size:11px;color:var(--muted);margin-left:auto;text-align:right;}
+  .shead h2{margin:0;flex:1 1 auto;min-width:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;
+    word-break:keep-all;font-family:"Hahmlet","Nanum Myeongjo",serif;}
+  .shead .h2sub{font-size:11px;color:var(--muted);margin-left:auto;text-align:right;white-space:nowrap;}
+  @media (max-width:759px){ .shead .h2sub{flex:1 1 100%;margin-left:0;text-align:left;} }
 
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:var(--r);
@@ -181,7 +182,8 @@
   }
   .chip.on{background:linear-gradient(135deg,var(--gold),var(--gold-2));border-color:var(--gold-2);
     color:#231A02;box-shadow:0 3px 10px rgba(169,133,42,.28);}
-  .sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+  .sim-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;}
+  @media (min-width:520px){ .sim-grid{grid-template-columns:1fr 1fr;} }
   .field{display:block;}
   .field span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600;}
   input[type=text],input[type=date],input[type=number],select{
@@ -306,6 +308,12 @@
 
   @media (min-width:760px){
     .hero{padding:30px 28px 24px;}
+    #fortuneResult.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start;}
+    #fortuneResult.show .rows{margin-top:0;}
+    #fortuneResult.show .retry{grid-column:1 / -1;}
+    .gua-lines{padding-right:6px;}
+    .gua-name{font-size:24px;}
+    .gua-sag{font-size:13px;}
     .hero h1{font-size:27px;}
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
     .grid-2 .cty + .cty{margin-top:0;}
@@ -330,7 +338,7 @@
       <div class="seal">王</div>
       <div>
         <h1><span class="han">易 · 財 · 積立</span>왕교수 주역 주식운세</h1>
-        <p class="sub">4대국 바닥 적립 연구소 · 미국 · 중국 · 한국 · 유럽</p>
+        <p class="sub">4대국 바닥 적립 연구소 · 미국·중국·한국·유럽 지수</p>
       </div>
     </div>
     <div class="meta">
@@ -948,7 +956,7 @@ function industryScore(me, today, E){
   if (me) {
     var r = relationOf(me, E);
     s += {재성:3, 인성:2, 비화:1, 식상:1, 관성:-1}[r.key];
-    reasons.push("내 일간 " + me + "에게 " + r.short);
+    reasons.push("내 일간 " + me + "(" + ELEM_H[me] + ")에게 " + r.short);
   }
   var td = "";
   if (E === today) { s += 2; td = "오늘 기운과 같은 방향"; }
@@ -977,12 +985,15 @@ function renderIndustry(me){
     var rank = "", cls = "";
     if (E === first.el) { rank = '<span class="ind-rank rk1">1순위</span>'; cls = "top"; }
     else if (E === second.el) { rank = '<span class="ind-rank rk2">2순위</span>'; cls = "top"; }
-    else if (E === last.el && sc.score <= 0) { rank = '<span class="ind-rank rk-avoid">조심</span>'; cls = "avoid"; }
+    else if (sc.score < 0) { rank = '<span class="ind-rank rk-avoid">조심</span>'; cls = "avoid"; }
     html += '<div class="ind ' + cls + '">'
       + '<div class="ind-head"><span class="ind-el el-' + E + '">' + E + '</span>'
       +   '<span class="ind-name">' + E + '(' + ELEM_H[E] + ') 산업</span>' + rank + '</div>'
       + '<div class="ind-list">' + INDUSTRY[E] + '</div>'
-      + '<div class="ind-why">' + esc(sc.why) + (sc.score >= 4 ? " — 오늘 가장 힘이 실리는 자리입니다." : sc.score <= 0 ? " — 오늘은 비중을 늘리지 않습니다." : "") + '</div>'
+      + '<div class="ind-why">' + esc(sc.why)
+      +   (E === first.el ? " — 오늘 가장 힘이 실리는 자리입니다."
+        : sc.score <= 0 ? " — 오늘은 비중을 늘리지 않습니다."
+        : sc.score >= 3 ? " — 힘이 실리는 자리입니다." : "") + '</div>'
       + '</div>';
   });
   document.getElementById("indGrid").innerHTML = html;
