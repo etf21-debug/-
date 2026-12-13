@@ -2728,31 +2728,20 @@ function jmcAlertDraft(){
   if (wrapEl.scrollIntoView) wrapEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
   return txt;
 }
-function jmcCopyFallback(txt){
+function jmcSelectAll(ta){
   try {
-    var ta = document.createElement("textarea");
-    ta.value = txt;
-    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "-1000px";
-    document.body.appendChild(ta);
-    ta.focus(); ta.select();
-    var ok = document.execCommand("copy");
-    document.body.removeChild(ta);
-    return ok;
-  } catch (e) { return false; }
+    if (ta.focus) ta.focus();
+    if (ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length);
+    else if (ta.select) ta.select();
+  } catch (e) {}
 }
-function jmcCopyText(txt, cb){
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    try {
-      var p = navigator.clipboard.writeText(txt);
-      if (p && typeof p.then === "function"){
-        p.then(function(){ cb(true); }, function(){ cb(jmcCopyFallback(txt)); });
-        return;
-      }
-      cb(true);
-      return;
-    } catch (e) { /* fall through */ }
-  }
-  cb(jmcCopyFallback(txt));
+/* 앱 화면(WebView)에는 클립보드 API 가 없어, 초안을 선택한 뒤 복사 명령을 시도하고
+   실패하면 선택 상태로 두어 길게 눌러 복사할 수 있게 한다. */
+function jmcCopyDraft(ta, cb){
+  jmcSelectAll(ta);
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  cb(ok);
 }
 function jmcAlertToForm(){
   var d = jmcSavedAlert();
@@ -2861,9 +2850,7 @@ function jmcAlertToForm(){
   var copy = document.getElementById("jmcAlertCopy");
   if (copy) copy.addEventListener("click", function(){
     var ta = document.getElementById("jmcAlertDraft");
-    copy.textContent = "복사 중…";
-    jmcCopyText(ta.value || "", function(ok){
-      if (!ok) { ta.focus(); if (ta.select) ta.select(); }
+    jmcCopyDraft(ta, function(ok){
       copy.textContent = ok ? "✅ 복사했어요 · 문자에 붙여넣기" : "☝ 전체 선택했어요 · 길게 눌러 복사";
       setTimeout(function(){ copy.textContent = "📋 초안 복사하기"; }, 3200);
     });
