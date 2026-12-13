@@ -682,6 +682,8 @@
     width:100%;min-height:152px;padding:10px 11px;border:1px dashed #C9A94E;border-radius:10px;
     background:#FFFCF3;font-family:inherit;font-size:12px;line-height:1.6;color:#2B2A20;resize:vertical;
   }
+  .jmc-copyhint{margin:5px 0 0;font-size:10.5px;font-weight:700;color:#8A6A16;line-height:1.5;word-break:keep-all}
+  .jmc-draft{-webkit-user-select:text;user-select:text}
   .jmc-err{font-size:12px;font-weight:800;color:var(--coral-deep);min-height:0}
   .jmc-err:not(:empty){margin:-2px 0 8px}
   /* JMC:END */
@@ -1149,6 +1151,7 @@
 
     <div id="jmcAlertDraftWrap" hidden>
       <textarea class="jmc-draft" id="jmcAlertDraft" readonly aria-label="상담 문자 초안"></textarea>
+      <p class="jmc-copyhint">문자로 보내려면 위 초안을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
       <div class="jmc-actions">
         <button class="jmc-cta-sub" type="button" id="jmcAlertCopy">📋 초안 복사하기</button>
         <button class="jmc-cta-sub" type="button" id="jmcAlertToForm">📋 매물 접수 폼에 이 내용 채우기</button>
@@ -2860,9 +2863,9 @@ function jmcAlertToForm(){
     var ta = document.getElementById("jmcAlertDraft");
     copy.textContent = "복사 중…";
     jmcCopyText(ta.value || "", function(ok){
-      copy.textContent = ok ? "✅ 복사했어요 · 문자에 붙여넣기" : "길게 눌러 직접 복사해 주세요";
       if (!ok) { ta.focus(); if (ta.select) ta.select(); }
-      setTimeout(function(){ copy.textContent = "📋 초안 복사하기"; }, 2600);
+      copy.textContent = ok ? "✅ 복사했어요 · 문자에 붙여넣기" : "☝ 전체 선택했어요 · 길게 눌러 복사";
+      setTimeout(function(){ copy.textContent = "📋 초안 복사하기"; }, 3200);
     });
   });
   var toForm = document.getElementById("jmcAlertToForm");
