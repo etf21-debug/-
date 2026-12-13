@@ -473,6 +473,81 @@
     color:#9FB9AC;font-size:11.5px;font-weight:700;cursor:pointer;
     text-decoration:underline;padding:8px;font-family:inherit;
   }
+/* ===== 📊 실거래가 vs 호가 비교 UI (스타일) ===== */
+  .rt{border:1px solid #E4E9E3;border-radius:11px;padding:8px 9px 7px;background:#F8FAF7;margin-top:8px}
+  .rt.rt-under{border-color:#B9D8CB;background:#F1F9F5}
+  .rt.rt-near{border-color:#E5DCC3;background:#FBF8F0}
+  .rt.rt-over{border-color:#EEC9C2;background:#FDF4F2}
+  .rt.rt-none{border-color:#E7E4DA;background:#FAF9F5}
+  .rt.rt-check{border-color:#DED5BF;border-style:dashed;background:#FBF9F2}
+  .rt-head{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;line-height:1.35}
+  .rt-k{font-size:10.5px;font-weight:900;color:#0D3B34;letter-spacing:-.2px}
+  .rt-val{font-size:14px;font-weight:900;color:#0D3B34;letter-spacing:-.4px}
+  .rt-m{font-size:10.5px;font-weight:700;color:#6B6A60}
+  .rt-bar{position:relative;height:6px;border-radius:99px;background:linear-gradient(90deg,#D8EBE0 0%,#EDE6D2 52%,#F2D8D2 100%);margin:7px 0 6px}
+  .rt-med{position:absolute;top:-2px;width:2px;height:10px;border-radius:2px;background:#0D3B34;opacity:.55}
+  .rt-dot{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid #0D3B34;transform:translateX(-50%)}
+  .rt.rt-over .rt-dot{border-color:#C85A53}
+  .rt.rt-near .rt-dot{border-color:#A9822C}
+  .rt-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .rt-pill{font-size:11px;font-weight:900;padding:2.5px 7px;border-radius:999px;letter-spacing:-.2px;white-space:nowrap}
+  .rt-pill.rt-under{background:#DCEFE6;color:#0B6152}
+  .rt-pill.rt-near{background:#F4EBD3;color:#7A5C15}
+  .rt-pill.rt-over{background:#FAE2DE;color:#A8433C}
+  .rt-pill.rt-check{background:#EEE7D3;color:#6B5A2E}
+  .rt-ghost{font-size:10.5px;font-weight:700;color:#6B6A60}
+  .rt-last{display:block;margin-top:3px;font-size:10px;font-weight:600;color:#8A8578;line-height:1.45;word-break:keep-all}
+  .rt-mini{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:5px}
+  .rt-mini .rt-m{font-size:10px}
+  .rt-src{margin:10px 0 0;font-size:10.5px;line-height:1.55;color:#8A8578;font-weight:600}
+  .rt-chip{background:#EAF3EE;color:#0D3B34;border-color:#C8DFD2}
+  .rt-chip.active{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+  .rt-chip .rt-cnt{font-weight:900;opacity:.8}
+
+  /* 비교표 모달 */
+  .rt-ov{position:fixed;inset:0;z-index:260;background:rgba(8,24,20,.62);display:flex;align-items:flex-end;justify-content:center;padding:0}
+  .rt-ov[hidden]{display:none!important}
+  @media(min-width:760px){.rt-ov{align-items:center;padding:22px}}
+  .rt-sheet{
+    width:100%;max-width:760px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;
+    background:#FFFDF8;border-radius:20px 20px 0 0;box-shadow:0 -18px 48px rgba(0,0,0,.34);
+    padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  @media(min-width:760px){.rt-sheet{border-radius:18px;max-height:88vh}}
+  .rt-sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .rt-sheet-head h2{margin:0;font-size:18px;font-weight:900;color:#082923;letter-spacing:-.4px;line-height:1.3}
+  .rt-sheet-head p{margin:4px 0 0;font-size:11.5px;font-weight:700;color:#6B6A60;line-height:1.5}
+  .rt-x{width:34px;height:34px;flex-shrink:0;border-radius:50%;border:1px solid #E4DCCB;background:#fff;color:#0D3B34;font-size:15px;font-weight:900;cursor:pointer}
+  .rt-legend{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+  .rt-legend span{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#F1EDE2;color:#4A4636}
+  .rt-legend .rt-under{background:#DCEFE6;color:#0B6152}
+  .rt-legend .rt-near{background:#F4EBD3;color:#7A5C15}
+  .rt-legend .rt-over{background:#FAE2DE;color:#A8433C}
+  .rt-legend .rt-check{background:#EEE7D3;color:#6B5A2E}
+  .rt-list{display:flex;flex-direction:column;gap:7px}
+  .rt-row-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;
+    background:#fff;border:1px solid #E9E2D6;border-radius:13px;padding:11px 12px;cursor:pointer;font-family:inherit;
+  }
+  .rt-row-btn:active{border-color:#0D3B34;background:#F7FBF8}
+  .rt-row-btn.rt-under{border-left:4px solid #2C9C80}
+  .rt-row-btn.rt-near{border-left:4px solid #C9A94E}
+  .rt-row-btn.rt-over{border-left:4px solid #C85A53}
+  .rt-row-btn.rt-check{border-left:4px solid #B7AC8E}
+  .rt-rl{min-width:0;flex:1}
+  .rt-rl b{display:block;font-size:13.5px;font-weight:900;color:#082923;letter-spacing:-.3px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rt-rl b em{font-style:normal;font-weight:800;font-size:11.5px;color:#0D3B34;background:#E8F0EA;border-radius:6px;padding:1px 5px;margin-left:3px}
+  .rt-rl i{display:block;font-style:normal;font-size:11px;font-weight:700;color:#6B6A60;line-height:1.5;margin-top:2px;word-break:keep-all}
+  .rt-rr{text-align:right;flex-shrink:0}
+  .rt-rr b{display:block;font-size:13px;font-weight:900;letter-spacing:-.3px}
+  .rt-rr b.rt-under{color:#0B6152}
+  .rt-rr b.rt-near{color:#7A5C15}
+  .rt-rr b.rt-over{color:#A8433C}
+  .rt-rr b.rt-check{color:#6B5A2E}
+  .rt-rr i{display:block;font-style:normal;font-size:10px;font-weight:700;color:#8A8578;margin-top:3px}
+  .rt-empty{padding:18px;text-align:center;font-size:12.5px;font-weight:700;color:#6B6A60}
+  .rt-sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .rt-sheet-actions a{display:block;text-align:center;padding:12px;border-radius:12px;font-size:13.5px;font-weight:900}
 </style>
 </head>
 <body>
@@ -543,6 +618,10 @@
       <button class="chip type-chip" data-type="월세">월세</button>
       <button class="chip type-chip" data-type="분양권">분양권·전매</button>
     </div>
+    <div class="chips" id="tradeChips">
+      <button class="chip rt-chip" type="button" id="tradeOnlyChip" aria-pressed="false">📊 실거래가 이하·근접만 <span class="rt-cnt" id="tradeOnlyCnt">0</span></button>
+      <button class="chip rt-chip" type="button" id="tradeOpen">📊 단지별 실거래 vs 호가</button>
+    </div>
   </div>
 
   <section id="video-intro" class="section" style="padding:20px 0 2px">
@@ -600,6 +679,7 @@
     <div class="iching-match" id="ichingMatchNote" hidden></div>
 
     <div class="grid" id="listingGrid"></div>
+    <p class="rt-src">📊 국토교통부 실거래가 공개시스템 기준 (확인일: 2026.12.13) · 동일 평형이라도 층·향·수리 상태에 따라 차이가 있을 수 있습니다. 카드의 실거래 중앙값은 최근 6개월 계약 신고 기준(3건 미만이면 최근 1년)이고, 신고 취소(해제) 건은 뺐습니다.</p>
   </section>
 
   <section id="consult" class="form-wrap">
@@ -692,6 +772,24 @@
     <div style="margin-top:6px;color:#A0A99E">※ 표시된 매물은 확인일 기준 정보이며, 거래 완료 여부 및 세부 조건은 전화 상담 시 최신 상태로 안내해 드립니다.</div>
   </div>
 </footer>
+
+<div class="rt-ov" id="rtModal" hidden>
+  <div class="rt-sheet" role="dialog" aria-modal="true" aria-labelledby="rtTitle">
+    <div class="rt-sheet-head">
+      <div>
+        <h2 id="rtTitle">📊 단지별 실거래 vs 호가</h2>
+        <p id="rtMeta">국토교통부 실거래가 공개시스템 · 확인일 2026.12.13</p>
+      </div>
+      <button class="rt-x" type="button" id="rtClose" aria-label="닫기">✕</button>
+    </div>
+    <div id="rtTable"></div>
+    <p class="rt-src">📊 국토교통부 실거래가 공개시스템 기준 (확인일: 2026.12.13) · 동일 평형이라도 층·향·수리 상태에 따라 차이가 있을 수 있습니다. 실거래 중앙값은 최근 6개월 계약 신고 기준(3건 미만이면 최근 1년)이며, 신고 취소(해제) 건은 뺐습니다. 분양권은 국토부 분양·입주권 실거래 기준입니다.</p>
+    <div class="rt-sheet-actions">
+      <a href="tel:0616842220" style="background:#0D3B34;color:#fff">📞 061-684-2220</a>
+      <a href="prompt:장미부동산 매물판 실거래가 비교표 보면서 상담 문구 만들어 줘" id="rtGoConsult" style="background:#F5F0E6;color:#0D3B34">💬 상담 문구</a>
+    </div>
+  </div>
+</div>
 
 <div class="iching-ov" id="ichingModal" hidden>
   <div class="iching-sheet" id="ichingSheet" role="dialog" aria-modal="true" aria-labelledby="ichingTitle">
@@ -854,7 +952,320 @@ const TODAY_BARGAINS = [
   {src:"②",area:"웅천동",type:"매매",title:"웅천더힐1단지",dong:"108동",price:"3억 4,000만 원",spec:"84㎡ · 4/20층 · 남서향 · 4BAY · 급매 최저가",reason:"동일 단지 84㎡ 4건 중 최저 · 104동(3억 9,000만 원) 대비 약 5,000만 원 저렴"},
   {src:"①",area:"문수동",type:"매매",title:"흥화",dong:"6동",price:"1억 5,900만 원",spec:"101/84㎡ · 12/15층 · 남향 · 고층 확장형",reason:"동일 단지 84㎡ 2건 중 최저 · 2동(2억 원) 대비 약 4,100만 원 저렴"},
   {src:"①",area:"죽림",type:"분양권",title:"힐스테이트 죽림 더 프라우드",dong:"A2BL 213동",price:"4억 3,658만 원",spec:"110B/84㎡ · 2/20층 · 남동향 · 무피 · 단지 조경뷰",reason:"동일 단지 84㎡ 3건 중 최저 · A4BL 402동(4억 6,723만 원) 대비 약 3,100만 원 저렴"},
-];
+]
+
+/* ===== 📊 국토교통부 실거래가 데이터 (자동 생성: work/realestate/gen_trades.py) =====
+   출처: 국토교통부 실거래가 공개시스템 조건별 자료제공 · 계약일 2025-12-14 ~ 2026-12-13 (계약일 기준) · 확인일 2026.12.13
+   ・매매 1739건 / 분양·입주권 92건 / 전세 3250건(신고 취소·해제 건 제외)
+   ・a 전용면적(㎡), n 거래건수, med 중앙값, last 최근거래일, maxP 신고 최고가, blo~bhi 10~90퍼센타일 (금액 만원)
+   ※ 이 블록은 매일 09:45 매물 갱신(jangmi-realestate-sync.py)이 건드리지 않습니다. */
+const REAL_TRADE_META = {"src":"국토교통부 실거래가 공개시스템 조건별 자료제공","period":"2025-12-14 ~ 2026-12-13 (계약일 기준)","checked":"2026.12.13","apt":1739,"pre":92,"rent":3250};
+const REAL_TRADES = {"e편한세상여수더퍼스트":{"src":"e편한세상여수더퍼스트","kind":"apt","a":[{"a":60.0,"n":3,"w":12,"nb":3,"med":35900,"lo":34000,"hi":37000,"blo":34380,"bhi":36780,"last":"26.10.13","lastP":34000,"lastF":"14","maxP":37000,"maxD":"26.01","maxF":"19","first":"26.01","unit":"391"},{"a":74.0,"n":22,"w":6,"nb":6,"med":42250,"lo":37000,"hi":46000,"blo":39410,"bhi":45450,"last":"26.12.07","lastP":42500,"lastF":"22","maxP":46000,"maxD":"26.04","maxF":"25","first":"25.12","unit":"391"},{"a":85.0,"n":24,"w":6,"nb":9,"med":48000,"lo":32400,"hi":53800,"blo":44150,"bhi":52200,"last":"26.11.11","lastP":48500,"lastF":"15","maxP":53800,"maxD":"25.12","maxF":"16","first":"25.12","unit":"391"}]},"여수웅천포레나2단지":{"src":"포레나여수웅천2단지","kind":"apt","a":[{"a":75.6,"n":14,"w":6,"nb":4,"med":35450,"lo":33900,"hi":36900,"blo":34000,"bhi":36000,"last":"26.10.29","lastP":34000,"lastF":"18","maxP":36900,"maxD":"26.05","maxF":"18","first":"26.01","unit":"1889-1"},{"a":85.0,"n":27,"w":6,"nb":9,"med":42000,"lo":38200,"hi":48500,"blo":39600,"bhi":46140,"last":"26.11.19","lastP":39000,"lastF":"6","maxP":48500,"maxD":"26.02","maxF":"19","first":"25.12","unit":"1889-1"},{"a":100.1,"n":16,"w":6,"nb":7,"med":48000,"lo":43000,"hi":53500,"blo":45550,"bhi":51450,"last":"26.12.08","lastP":50000,"lastF":"28","maxP":53500,"maxD":"26.04","maxF":"24","first":"26.01","unit":"1889-1"}]},"웅천더힐1단지":{"src":"웅천더힐1단지","kind":"apt","a":[{"a":84.9,"n":29,"w":6,"nb":11,"med":36000,"lo":29000,"hi":42000,"blo":34560,"bhi":39000,"last":"26.12.09","lastP":39600,"lastF":"17","maxP":42000,"maxD":"26.11","maxF":"18","first":"26.01","unit":"1843"}]},"웅천더힐2단지":{"src":"웅천더힐2단지","kind":"apt","a":[{"a":84.9,"n":30,"w":6,"nb":11,"med":35500,"lo":33000,"hi":39000,"blo":34040,"bhi":37550,"last":"26.12.09","lastP":34100,"lastF":"4","maxP":39000,"maxD":"26.03","maxF":"25","first":"26.01","unit":"1840"}]},"웅천지웰2차":{"src":"신영웅천지웰2차","kind":"apt","a":[{"a":84.9,"n":20,"w":6,"nb":9,"med":41300,"lo":36000,"hi":54000,"blo":36500,"bhi":45900,"last":"26.11.29","lastP":45000,"lastF":"15","maxP":54000,"maxD":"26.06","maxF":"17","first":"26.01","unit":"1642"}]},"신영웅천지웰3차":{"src":"신영웅천지웰3차","kind":"apt","a":[{"a":84.9,"n":28,"w":6,"nb":8,"med":39750,"lo":35300,"hi":46000,"blo":37850,"bhi":43150,"last":"26.10.29","lastP":38000,"lastF":"24","maxP":46000,"maxD":"26.03","maxF":"23","first":"25.12","unit":"303"},{"a":101.3,"n":4,"w":6,"nb":3,"med":50000,"lo":49500,"hi":57800,"blo":49650,"bhi":56960,"last":"26.12.07","lastP":50000,"lastF":"4","maxP":57800,"maxD":"26.10","maxF":"18","first":"26.04","unit":"1643"}]},"세종캐슬하임":{"src":"세종캐슬하임","kind":"apt","a":[{"a":141.2,"n":3,"w":12,"nb":3,"med":37000,"lo":33500,"hi":40500,"blo":34200,"bhi":39800,"last":"26.06.01","lastP":33500,"lastF":"2","maxP":40500,"maxD":"26.05","maxF":"8","first":"26.02","unit":"104"},{"a":174.6,"n":2,"w":12,"nb":2,"med":39000,"lo":38500,"hi":39500,"blo":38600,"bhi":39400,"last":"26.11.26","lastP":38500,"lastF":"6","maxP":39500,"maxD":"26.03","maxF":"6","first":"26.03","unit":"640-1"}]},"흥화":{"src":"흥화","kind":"apt","a":[{"a":69.9,"n":1,"w":12,"nb":1,"med":13450,"lo":13450,"hi":13450,"blo":13450,"bhi":13450,"last":"26.03.03","lastP":13450,"lastF":"14","maxP":13450,"maxD":"26.03","maxF":"14","first":"26.03","unit":"1"},{"a":85.0,"n":7,"w":6,"nb":4,"med":18500,"lo":14800,"hi":19300,"blo":16120,"bhi":19120,"last":"26.08.18","lastP":19300,"lastF":"1","maxP":19300,"maxD":"26.08","maxF":"1","first":"26.04","unit":"3"}]},"죽림호반베르디움":{"src":"죽림호반베르디움","kind":"apt","a":[{"a":84.9,"n":14,"w":6,"nb":10,"med":38900,"lo":38000,"hi":41500,"blo":38230,"bhi":40700,"last":"26.11.30","lastP":38400,"lastF":"9","maxP":41500,"maxD":"26.11","maxF":"16","first":"26.01","unit":"1117"}]},"여수죽림사랑으로부영1차":{"src":"여수죽림사랑으로부영1차","kind":"apt","a":[{"a":59.9,"n":16,"w":6,"nb":9,"med":19600,"lo":17400,"hi":24500,"blo":18500,"bhi":21700,"last":"26.11.04","lastP":20000,"lastF":"6","maxP":24500,"maxD":"26.01","maxF":"9","first":"25.12","unit":"102"},{"a":84.4,"n":34,"w":6,"nb":18,"med":26000,"lo":23500,"hi":31000,"blo":24590,"bhi":28570,"last":"26.12.01","lastP":24000,"lastF":"1","maxP":31000,"maxD":"26.11","maxF":"15","first":"25.12","unit":"1130"}]},"여수죽림사랑으로부영2차":{"src":"여수죽림사랑으로부영2차","kind":"apt","a":[{"a":59.9,"n":19,"w":6,"nb":10,"med":16975,"lo":15500,"hi":21000,"blo":16400,"bhi":19020,"last":"26.11.14","lastP":15500,"lastF":"2","maxP":21000,"maxD":"26.07","maxF":"10","first":"25.12","unit":"1111"}]},"죽림양우내안애":{"src":"죽림양우내안애아파트","kind":"apt","a":[{"a":59.9,"n":20,"w":6,"nb":13,"med":25000,"lo":22950,"hi":27400,"blo":23950,"bhi":26525,"last":"26.12.05","lastP":24500,"lastF":"6","maxP":27400,"maxD":"26.03","maxF":"9","first":"26.01","unit":"1247"},{"a":74.7,"n":8,"w":6,"nb":3,"med":34000,"lo":30600,"hi":35000,"blo":31230,"bhi":34860,"last":"26.09.15","lastP":34800,"lastF":"8","maxP":35000,"maxD":"26.01","maxF":"7","first":"26.01","unit":"1247"},{"a":85.0,"n":6,"w":12,"nb":6,"med":37750,"lo":35700,"hi":40000,"blo":36200,"bhi":40000,"last":"26.09.22","lastP":40000,"lastF":"15","maxP":40000,"maxD":"26.09","maxF":"15","first":"25.12","unit":"103동"}]},"힐스테이트죽림젠트리스":{"src":"힐스테이트죽림젠트리스","kind":"apt","a":[{"a":59.9,"n":15,"w":6,"nb":7,"med":30500,"lo":29000,"hi":33500,"blo":29500,"bhi":31920,"last":"26.10.01","lastP":33500,"lastF":"13","maxP":33500,"maxD":"26.10","maxF":"13","first":"26.02","unit":"118동"},{"a":77.0,"n":13,"w":6,"nb":6,"med":39300,"lo":35500,"hi":42000,"blo":37820,"bhi":41500,"last":"26.10.26","lastP":40300,"lastF":"14","maxP":42000,"maxD":"26.02","maxF":"14","first":"25.12","unit":"1254"},{"a":84.9,"n":36,"w":6,"nb":17,"med":42500,"lo":39000,"hi":46700,"blo":40500,"bhi":45550,"last":"26.12.03","lastP":44000,"lastF":"15","maxP":46700,"maxD":"26.02","maxF":"5","first":"25.12","unit":"1254"}]},"소호 주은금호":{"src":"여수주은금호2,3단지","kind":"apt","a":[{"a":64.0,"n":25,"w":6,"nb":13,"med":11000,"lo":10000,"hi":13500,"blo":10500,"bhi":12500,"last":"26.12.09","lastP":12500,"lastF":"4","maxP":13500,"maxD":"26.05","maxF":"4","first":"25.12","unit":"423"},{"a":73.6,"n":36,"w":6,"nb":20,"med":14200,"lo":12000,"hi":20000,"blo":12600,"bhi":18000,"last":"26.11.11","lastP":13200,"lastF":"14","maxP":20000,"maxD":"26.03","maxF":"12","first":"25.12","unit":"201"}]},"주은금호2차":{"src":"여수주은금호2,3단지","kind":"apt","a":[{"a":64.0,"n":25,"w":6,"nb":13,"med":11000,"lo":10000,"hi":13500,"blo":10500,"bhi":12500,"last":"26.12.09","lastP":12500,"lastF":"4","maxP":13500,"maxD":"26.05","maxF":"4","first":"25.12","unit":"423"},{"a":73.6,"n":36,"w":6,"nb":20,"med":14200,"lo":12000,"hi":20000,"blo":12600,"bhi":18000,"last":"26.11.11","lastP":13200,"lastF":"14","maxP":20000,"maxD":"26.03","maxF":"12","first":"25.12","unit":"201"}]},"소호 프레지던트":{"src":"프레지던트","kind":"apt","a":[{"a":84.9,"n":10,"w":12,"nb":10,"med":17250,"lo":15700,"hi":25000,"blo":15970,"bhi":23920,"last":"26.10.16","lastP":17500,"lastF":"2","maxP":25000,"maxD":"26.02","maxF":"7","first":"25.12","unit":"105"},{"a":178.9,"n":1,"w":12,"nb":1,"med":35000,"lo":35000,"hi":35000,"blo":35000,"bhi":35000,"last":"26.04.22","lastP":35000,"lastF":"2","maxP":35000,"maxD":"26.04","maxF":"2","first":"26.04","unit":"104"}]},"우미오션빌":{"src":"우미오션빌","kind":"apt","a":[{"a":84.9,"n":2,"w":12,"nb":2,"med":26550,"lo":25800,"hi":27300,"blo":25950,"bhi":27150,"last":"26.01.04","lastP":27300,"lastF":"5","maxP":27300,"maxD":"26.01","maxF":"5","first":"25.12","unit":"101"},{"a":120.3,"n":1,"w":12,"nb":1,"med":37000,"lo":37000,"hi":37000,"blo":37000,"bhi":37000,"last":"26.11.27","lastP":37000,"lastF":"5","maxP":37000,"maxD":"26.11","maxF":"5","first":"26.11","unit":"427"}]},"소호 금호":{"src":"금호(소호)","kind":"apt","a":[{"a":74.2,"n":6,"w":12,"nb":6,"med":12650,"lo":8000,"hi":14900,"blo":9850,"bhi":14650,"last":"26.09.08","lastP":13500,"lastF":"2","maxP":14900,"maxD":"26.07","maxF":"11","first":"25.12","unit":"5"},{"a":84.9,"n":14,"w":6,"nb":8,"med":15300,"lo":15000,"hi":18000,"blo":15060,"bhi":17130,"last":"26.11.02","lastP":15000,"lastF":"10","maxP":18000,"maxD":"26.07","maxF":"12","first":"26.01","unit":"3"},{"a":154.6,"n":1,"w":12,"nb":1,"med":27900,"lo":27900,"hi":27900,"blo":27900,"bhi":27900,"last":"26.07.31","lastP":27900,"lastF":"12","maxP":27900,"maxD":"26.07","maxF":"12","first":"26.07","unit":"1"}]},"여수부영5단지":{"src":"부영5차","kind":"apt","a":[{"a":60.0,"n":8,"w":6,"nb":4,"med":17750,"lo":17500,"hi":22500,"blo":17500,"bhi":21380,"last":"26.10.30","lastP":17500,"lastF":"2","maxP":22500,"maxD":"25.12","maxF":"17","first":"25.12","unit":"440"},{"a":84.8,"n":10,"w":6,"nb":3,"med":23200,"lo":21500,"hi":26800,"blo":23030,"bhi":26710,"last":"26.11.26","lastP":24200,"lastF":"14","maxP":26800,"maxD":"26.02","maxF":"19","first":"26.01","unit":"440"}]},"여수신기휴스티지(주상복합)":{"src":"여수신기휴스티지아파트","kind":"apt","a":[{"a":84.6,"n":7,"w":6,"nb":4,"med":34650,"lo":34500,"hi":37000,"blo":34500,"bhi":36700,"last":"26.11.18","lastP":34800,"lastF":"16","maxP":37000,"maxD":"26.03","maxF":"19","first":"26.03","unit":"11"}]},"신화아파트":{"src":"신화","kind":"apt","a":[{"a":59.8,"n":1,"w":12,"nb":1,"med":10500,"lo":10500,"hi":10500,"blo":10500,"bhi":10500,"last":"26.11.02","lastP":10500,"lastF":"10","maxP":10500,"maxD":"26.11","maxF":"10","first":"26.11","unit":"140"},{"a":85.0,"n":4,"w":12,"nb":4,"med":15000,"lo":13300,"hi":15800,"blo":13810,"bhi":15560,"last":"26.07.20","lastP":15000,"lastF":"3","maxP":15800,"maxD":"26.01","maxF":"11","first":"26.01","unit":"2"}]},"신동아파밀리에":{"src":"신동아파밀리에","kind":"apt","a":[{"a":59.6,"n":21,"w":6,"nb":10,"med":23000,"lo":19000,"hi":28000,"blo":22000,"bhi":26200,"last":"26.11.06","lastP":24000,"lastF":"14","maxP":28000,"maxD":"26.03","maxF":"9","first":"25.12","unit":"109"},{"a":84.6,"n":41,"w":6,"nb":26,"med":30750,"lo":26800,"hi":36900,"blo":28000,"bhi":33500,"last":"26.12.05","lastP":29000,"lastF":"16","maxP":36900,"maxD":"25.12","maxF":"17","first":"25.12","unit":"54"},{"a":121.1,"n":4,"w":6,"nb":3,"med":44500,"lo":44000,"hi":48000,"blo":44150,"bhi":47100,"last":"26.11.03","lastP":48000,"lastF":"18","maxP":48000,"maxD":"26.11","maxF":"18","first":"26.01","unit":"103"},{"a":130.8,"n":2,"w":12,"nb":2,"med":44500,"lo":41000,"hi":48000,"blo":41700,"bhi":47300,"last":"26.02.23","lastP":41000,"lastF":"1","maxP":48000,"maxD":"25.12","maxF":"11","first":"25.12","unit":"102"}]},"더모스트라이프(주상복합)":{"src":"더모스트라이프","kind":"apt","a":[{"a":22.8,"n":1,"w":12,"nb":1,"med":4700,"lo":4700,"hi":4700,"blo":4700,"bhi":4700,"last":"26.06.09","lastP":4700,"lastF":"5","maxP":4700,"maxD":"26.06","maxF":"5","first":"26.06","unit":"39-22"}]},"경남1단지":{"src":"경남1","kind":"apt","a":[{"a":73.4,"n":5,"w":6,"nb":3,"med":13000,"lo":11800,"hi":14500,"blo":12080,"bhi":13900,"last":"26.11.18","lastP":12500,"lastF":"8","maxP":14500,"maxD":"26.08","maxF":"15","first":"26.01","unit":"43-12"},{"a":85.0,"n":5,"w":6,"nb":3,"med":13000,"lo":12400,"hi":17600,"blo":12640,"bhi":16560,"last":"26.08.19","lastP":17600,"lastF":"10","maxP":17600,"maxD":"26.08","maxF":"10","first":"26.03","unit":"107"},{"a":119.4,"n":4,"w":12,"nb":4,"med":19500,"lo":19000,"hi":22000,"blo":19000,"bhi":21400,"last":"26.10.30","lastP":19000,"lastF":"8","maxP":22000,"maxD":"26.04","maxF":"11","first":"25.12","unit":"103"}]},"경남2단지":{"src":"경남2차","kind":"apt","a":[{"a":51.1,"n":4,"w":12,"nb":4,"med":9100,"lo":9000,"hi":10000,"blo":9000,"bhi":9760,"last":"26.09.08","lastP":9200,"lastF":"15","maxP":10000,"maxD":"26.02","maxF":"2","first":"26.02","unit":"108"},{"a":66.9,"n":3,"w":12,"nb":3,"med":11000,"lo":9500,"hi":12500,"blo":9800,"bhi":12200,"last":"26.12.04","lastP":12500,"lastF":"5","maxP":12500,"maxD":"26.12","maxF":"5","first":"26.06","unit":"43-3"},{"a":73.8,"n":2,"w":12,"nb":2,"med":14750,"lo":14000,"hi":15500,"blo":14150,"bhi":15350,"last":"26.11.16","lastP":15500,"lastF":"11","maxP":15500,"maxD":"26.11","maxF":"11","first":"26.05","unit":"43-3"},{"a":84.9,"n":9,"w":6,"nb":3,"med":17500,"lo":12000,"hi":18000,"blo":13600,"bhi":17600,"last":"26.10.01","lastP":17500,"lastF":"13","maxP":18000,"maxD":"26.09","maxF":"10","first":"26.01","unit":"112"},{"a":148.8,"n":1,"w":12,"nb":1,"med":23500,"lo":23500,"hi":23500,"blo":23500,"bhi":23500,"last":"26.02.08","lastP":23500,"lastF":"11","maxP":23500,"maxD":"26.02","maxF":"11","first":"26.02","unit":"113"}]},"중앙하이츠":{"src":"중앙하이츠","kind":"apt","a":[{"a":59.9,"n":6,"w":6,"nb":3,"med":8500,"lo":8000,"hi":8800,"blo":8150,"bhi":8750,"last":"26.12.01","lastP":8500,"lastF":"14","maxP":8800,"maxD":"26.11","maxF":"8","first":"26.03","unit":"583"},{"a":75.3,"n":9,"w":6,"nb":6,"med":8600,"lo":7500,"hi":12800,"blo":7900,"bhi":10960,"last":"26.11.16","lastP":9500,"lastF":"5","maxP":12800,"maxD":"26.04","maxF":"6","first":"26.03","unit":"제5"},{"a":85.0,"n":14,"w":6,"nb":8,"med":10850,"lo":8200,"hi":14700,"blo":9240,"bhi":12630,"last":"26.12.01","lastP":10700,"lastF":"5","maxP":14700,"maxD":"26.10","maxF":"3","first":"26.01","unit":"583"}]},"대성베르힐":{"src":"대성베르힐","kind":"apt","a":[{"a":81.7,"n":11,"w":6,"nb":7,"med":34500,"lo":30000,"hi":35300,"blo":33000,"bhi":35000,"last":"26.12.05","lastP":33000,"lastF":"6","maxP":35300,"maxD":"26.11","maxF":"12","first":"26.01","unit":"929"},{"a":84.9,"n":15,"w":6,"nb":6,"med":39500,"lo":36500,"hi":43000,"blo":37700,"bhi":42220,"last":"26.10.03","lastP":36500,"lastF":"1","maxP":43000,"maxD":"26.06","maxF":"14","first":"26.01","unit":"929"}]},"엑스포힐스테이트1단지":{"src":"엑스포힐스테이트1단지","kind":"apt","a":[{"a":85.0,"n":8,"w":6,"nb":6,"med":30250,"lo":27500,"hi":32000,"blo":29250,"bhi":31860,"last":"26.12.08","lastP":27500,"lastF":"2","maxP":32000,"maxD":"26.10","maxF":"11","first":"26.01","unit":"2038"},{"a":101.6,"n":3,"w":12,"nb":3,"med":34900,"lo":30500,"hi":37500,"blo":31380,"bhi":36980,"last":"26.10.09","lastP":34900,"lastF":"9","maxP":37500,"maxD":"26.02","maxF":"9","first":"26.02","unit":"107"},{"a":118.9,"n":10,"w":12,"nb":10,"med":37500,"lo":36000,"hi":44000,"blo":36000,"bhi":42200,"last":"26.11.23","lastP":42000,"lastF":"8","maxP":44000,"maxD":"26.01","maxF":"5","first":"26.01","unit":"2038"}]},"부영1차":{"src":"부영1차","kind":"apt","a":[{"a":60.0,"n":1,"w":12,"nb":1,"med":14500,"lo":14500,"hi":14500,"blo":14500,"bhi":14500,"last":"26.02.11","lastP":14500,"lastF":"2","maxP":14500,"maxD":"26.02","maxF":"2","first":"26.02","unit":"104"},{"a":84.8,"n":6,"w":6,"nb":3,"med":23500,"lo":20000,"hi":24400,"blo":21150,"bhi":24350,"last":"26.11.24","lastP":23500,"lastF":"8","maxP":24400,"maxD":"26.01","maxF":"9","first":"26.01","unit":"111"}]},"여서 금호":{"src":"여서동금호","kind":"apt","a":[{"a":72.8,"n":9,"w":6,"nb":4,"med":15500,"lo":13000,"hi":16400,"blo":13400,"bhi":16080,"last":"26.10.29","lastP":16000,"lastF":"9","maxP":16400,"maxD":"26.07","maxF":"1","first":"25.12","unit":"2"},{"a":84.8,"n":5,"w":6,"nb":3,"med":17500,"lo":16200,"hi":19300,"blo":16320,"bhi":18580,"last":"26.12.07","lastP":16200,"lastF":"13","maxP":19300,"maxD":"26.02","maxF":"15","first":"26.02","unit":"238"},{"a":119.8,"n":7,"w":6,"nb":3,"med":18300,"lo":18000,"hi":26500,"blo":18180,"bhi":23200,"last":"26.08.20","lastP":18300,"lastF":"12","maxP":26500,"maxD":"26.07","maxF":"12","first":"25.12","unit":"3"}]},"여서 현대건설":{"src":"현대건설","kind":"apt","a":[{"a":48.5,"n":4,"w":12,"nb":4,"med":11350,"lo":10600,"hi":11900,"blo":10720,"bhi":11840,"last":"26.08.21","lastP":10600,"lastF":"4","maxP":11900,"maxD":"26.06","maxF":"9","first":"26.02","unit":"104"},{"a":62.3,"n":3,"w":12,"nb":3,"med":13600,"lo":13300,"hi":13600,"blo":13360,"bhi":13600,"last":"26.08.29","lastP":13600,"lastF":"5","maxP":13600,"maxD":"26.08","maxF":"5","first":"26.04","unit":"489-1"},{"a":73.7,"n":3,"w":12,"nb":3,"med":14100,"lo":10500,"hi":15400,"blo":11220,"bhi":15140,"last":"26.07.03","lastP":14100,"lastF":"13","maxP":15400,"maxD":"26.02","maxF":"15","first":"26.02","unit":"104"},{"a":74.4,"n":5,"w":6,"nb":5,"med":14800,"lo":14500,"hi":16400,"blo":14580,"bhi":16320,"last":"26.12.10","lastP":16200,"lastF":"11","maxP":16400,"maxD":"26.11","maxF":"11","first":"26.06","unit":"489-1"},{"a":84.9,"n":13,"w":6,"nb":6,"med":20650,"lo":17000,"hi":23000,"blo":19920,"bhi":22320,"last":"26.11.09","lastP":20300,"lastF":"6","maxP":23000,"maxD":"26.04","maxF":"7","first":"26.02","unit":"489-1"},{"a":146.7,"n":2,"w":12,"nb":2,"med":31350,"lo":31000,"hi":31700,"blo":31070,"bhi":31630,"last":"26.11.20","lastP":31700,"lastF":"7","maxP":31700,"maxD":"26.11","maxF":"7","first":"26.03","unit":"489-1"},{"a":163.7,"n":1,"w":12,"nb":1,"med":28300,"lo":28300,"hi":28300,"blo":28300,"bhi":28300,"last":"26.10.27","lastP":28300,"lastF":"15","maxP":28300,"maxD":"26.10","maxF":"15","first":"26.10","unit":"105"}]},"e편한세상여수글렌츠":{"src":"e편한세상 여수 글렌츠","kind":"pre","a":[{"a":59.9,"n":2,"w":12,"nb":2,"med":22402,"lo":22117,"hi":22687,"blo":22174,"bhi":22630,"last":"26.04.17","lastP":22687,"lastF":"25","maxP":22687,"maxD":"26.04","maxF":"25","first":"26.04","unit":"3"},{"a":85.0,"n":17,"w":6,"nb":6,"med":34988,"lo":32345,"hi":53950,"blo":32559,"bhi":42235,"last":"26.12.07","lastP":53950,"lastF":"17","maxP":53950,"maxD":"26.12","maxF":"17","first":"26.03","unit":"3"},{"a":130.0,"n":1,"w":12,"nb":1,"med":61189,"lo":61189,"hi":61189,"blo":61189,"bhi":61189,"last":"26.07.04","lastP":61189,"lastF":"19","maxP":61189,"maxD":"26.07","maxF":"19","first":"26.07","unit":"3"}]},"힐스테이트 죽림 더 프라우드":{"src":"힐스테이트 죽림더프라우드 A2BL","kind":"pre","a":[{"a":74.9,"n":4,"w":12,"nb":4,"med":44116,"lo":44008,"hi":45276,"blo":44010,"bhi":44959,"last":"26.09.11","lastP":44219,"lastF":"9","maxP":45276,"maxD":"26.02","maxF":"11","first":"26.02","unit":"BL-A2"},{"a":85.0,"n":27,"w":6,"nb":17,"med":49292,"lo":42723,"hi":51884,"blo":44717,"bhi":51009,"last":"26.11.28","lastP":51827,"lastF":"8","maxP":51884,"maxD":"26.09","maxF":"16","first":"25.12","unit":"BL-A2"},{"a":106.2,"n":5,"w":12,"nb":5,"med":63015,"lo":60435,"hi":68428,"blo":61025,"bhi":66317,"last":"26.10.15","lastP":60435,"lastF":"8","maxP":68428,"maxD":"26.05","maxF":"21","first":"26.02","unit":"BL-A2"}]},"웅천지웰":{"src":"웅천지웰1차(1·2블럭)","kind":"apt","a":[{"a":59.9,"n":16,"w":6,"nb":9,"med":28400,"lo":25314,"hi":30000,"blo":26150,"bhi":29650,"last":"26.10.24","lastP":27000,"lastF":"13","maxP":30000,"maxD":"26.09","maxF":"12","first":"25.12","unit":"106"},{"a":84.9,"n":38,"w":6,"nb":14,"med":33250,"lo":28000,"hi":44200,"blo":30140,"bhi":37980,"last":"26.11.23","lastP":34500,"lastF":"9","maxP":44200,"maxD":"26.07","maxF":"15","first":"26.01","unit":"1683"}]}};
+const REAL_JEONSE = {"e편한세상여수더퍼스트":{"src":"e편한세상여수더퍼스트","kind":"apt","a":[{"a":60.0,"n":6,"w":12,"nb":6,"med":27250,"lo":23000,"hi":28000,"blo":23000,"bhi":28000,"last":"26.08.01","lastP":28000,"lastF":"14","maxP":28000,"maxD":"26.08","maxF":"14","first":"26.01","unit":"391"},{"a":74.0,"n":7,"w":12,"nb":7,"med":31000,"lo":16000,"hi":36000,"blo":21400,"bhi":34200,"last":"26.08.25","lastP":28000,"lastF":"11","maxP":36000,"maxD":"26.02","maxF":"2","first":"25.12","unit":"391"},{"a":85.0,"n":20,"w":6,"nb":6,"med":35000,"lo":33000,"hi":41000,"blo":34450,"bhi":40050,"last":"26.12.10","lastP":35000,"lastF":"13","maxP":41000,"maxD":"26.02","maxF":"20","first":"25.12","unit":"391"}]},"여수웅천포레나2단지":{"src":"포레나여수웅천2단지","kind":"apt","a":[{"a":75.6,"n":12,"w":6,"nb":5,"med":29000,"lo":24000,"hi":31000,"blo":27100,"bhi":30000,"last":"26.11.20","lastP":30000,"lastF":"21","maxP":31000,"maxD":"26.02","maxF":"19","first":"25.12","unit":"1889-1"},{"a":85.0,"n":18,"w":6,"nb":9,"med":32000,"lo":19845,"hi":35700,"blo":25800,"bhi":34020,"last":"26.12.09","lastP":30000,"lastF":"15","maxP":35700,"maxD":"26.09","maxF":"17","first":"25.12","unit":"1889-1"},{"a":100.7,"n":4,"w":12,"nb":4,"med":35000,"lo":32000,"hi":40000,"blo":32900,"bhi":38500,"last":"26.07.06","lastP":35000,"lastF":"14","maxP":40000,"maxD":"26.05","maxF":"26","first":"26.04","unit":"1889-1"}]},"웅천더힐1단지":{"src":"웅천더힐1단지","kind":"apt","a":[{"a":84.9,"n":41,"w":6,"nb":19,"med":28000,"lo":20000,"hi":33000,"blo":23000,"bhi":31000,"last":"26.11.11","lastP":30000,"lastF":"21","maxP":33000,"maxD":"26.03","maxF":"17","first":"26.01","unit":"1843"}]},"웅천더힐2단지":{"src":"웅천더힐2단지","kind":"apt","a":[{"a":84.9,"n":18,"w":6,"nb":5,"med":28000,"lo":24000,"hi":31000,"blo":25700,"bhi":30150,"last":"26.08.28","lastP":30000,"lastF":"22","maxP":31000,"maxD":"26.01","maxF":"25","first":"26.01","unit":"1840"}]},"웅천지웰2차":{"src":"신영웅천지웰2차","kind":"apt","a":[{"a":84.8,"n":6,"w":12,"nb":6,"med":30000,"lo":28350,"hi":31000,"blo":28675,"bhi":30500,"last":"26.08.26","lastP":30000,"lastF":"3","maxP":31000,"maxD":"26.02","maxF":"19","first":"26.01","unit":"1642"}]},"신영웅천지웰3차":{"src":"신영웅천지웰3차","kind":"apt","a":[{"a":84.9,"n":8,"w":6,"nb":4,"med":26750,"lo":26000,"hi":36000,"blo":26000,"bhi":31450,"last":"26.11.06","lastP":28000,"lastF":"21","maxP":36000,"maxD":"26.01","maxF":"6","first":"25.12","unit":"1643"},{"a":101.3,"n":1,"w":12,"nb":1,"med":35000,"lo":35000,"hi":35000,"blo":35000,"bhi":35000,"last":"26.09.17","lastP":35000,"lastF":"12","maxP":35000,"maxD":"26.09","maxF":"12","first":"26.09","unit":"1643"}]},"세종캐슬하임":{"src":"세종캐슬하임","kind":"apt","a":[{"a":141.2,"n":1,"w":12,"nb":1,"med":25000,"lo":25000,"hi":25000,"blo":25000,"bhi":25000,"last":"26.06.24","lastP":25000,"lastF":"8","maxP":25000,"maxD":"26.06","maxF":"8","first":"26.06","unit":"640-1"}]},"흥화":{"src":"흥화","kind":"apt","a":[{"a":85.0,"n":1,"w":12,"nb":1,"med":14000,"lo":14000,"hi":14000,"blo":14000,"bhi":14000,"last":"26.01.12","lastP":14000,"lastF":"4","maxP":14000,"maxD":"26.01","maxF":"4","first":"26.01","unit":"675-1"}]},"죽림호반베르디움":{"src":"죽림호반베르디움","kind":"apt","a":[{"a":84.9,"n":3,"w":6,"nb":3,"med":30000,"lo":27000,"hi":31000,"blo":27600,"bhi":30800,"last":"26.10.21","lastP":31000,"lastF":"4","maxP":31000,"maxD":"26.10","maxF":"4","first":"26.06","unit":"1117"}]},"여수죽림사랑으로부영1차":{"src":"여수죽림사랑으로부영1차","kind":"apt","a":[{"a":59.9,"n":26,"w":6,"nb":5,"med":13064,"lo":9000,"hi":16000,"blo":12821,"bhi":13064,"last":"26.08.18","lastP":13064,"lastF":"2","maxP":16000,"maxD":"26.01","maxF":"5","first":"25.12","unit":"1130"},{"a":84.4,"n":56,"w":6,"nb":11,"med":17459,"lo":15203,"hi":24000,"blo":17134,"bhi":17459,"last":"26.10.07","lastP":24000,"lastF":"11","maxP":24000,"maxD":"26.10","maxF":"11","first":"25.12","unit":"1130"}]},"여수죽림사랑으로부영2차":{"src":"여수죽림사랑으로부영2차","kind":"apt","a":[{"a":59.9,"n":96,"w":6,"nb":30,"med":12767,"lo":8936,"hi":18000,"blo":12542,"bhi":12767,"last":"26.11.11","lastP":15000,"lastF":"14","maxP":18000,"maxD":"26.05","maxF":"14","first":"25.12","unit":"1111"}]},"죽림양우내안애":{"src":"죽림양우내안애아파트","kind":"apt","a":[{"a":60.0,"n":2,"w":12,"nb":2,"med":19000,"lo":18000,"hi":20000,"blo":18200,"bhi":19800,"last":"26.09.29","lastP":20000,"lastF":"11","maxP":20000,"maxD":"26.09","maxF":"11","first":"26.08","unit":"1247"},{"a":70.2,"n":2,"w":12,"nb":2,"med":21500,"lo":20000,"hi":23000,"blo":20300,"bhi":22700,"last":"26.09.12","lastP":20000,"lastF":"6","maxP":23000,"maxD":"26.01","maxF":"15","first":"26.01","unit":"1247"},{"a":74.7,"n":2,"w":12,"nb":2,"med":23500,"lo":20000,"hi":27000,"blo":20700,"bhi":26300,"last":"26.12.01","lastP":27000,"lastF":"4","maxP":27000,"maxD":"26.12","maxF":"4","first":"26.08","unit":"1247"},{"a":85.0,"n":2,"w":12,"nb":2,"med":20500,"lo":13000,"hi":28000,"blo":14500,"bhi":26500,"last":"26.05.22","lastP":13000,"lastF":"15","maxP":28000,"maxD":"26.05","maxF":"9","first":"26.05","unit":"1247"}]},"힐스테이트죽림젠트리스":{"src":"힐스테이트죽림젠트리스","kind":"apt","a":[{"a":59.9,"n":2,"w":12,"nb":2,"med":20500,"lo":20000,"hi":21000,"blo":20100,"bhi":20900,"last":"25.12.27","lastP":21000,"lastF":"3","maxP":21000,"maxD":"25.12","maxF":"3","first":"25.12","unit":"1254"},{"a":77.0,"n":9,"w":12,"nb":9,"med":31000,"lo":28000,"hi":33500,"blo":28000,"bhi":33100,"last":"26.11.26","lastP":28000,"lastF":"6","maxP":33500,"maxD":"26.04","maxF":"9","first":"25.12","unit":"1254"},{"a":84.9,"n":16,"w":6,"nb":3,"med":33000,"lo":24150,"hi":38000,"blo":25500,"bhi":35500,"last":"26.11.15","lastP":31000,"lastF":"2","maxP":38000,"maxD":"25.12","maxF":"2","first":"25.12","unit":"1254"}]},"소호 주은금호":{"src":"여수주은금호2,3단지","kind":"apt","a":[{"a":64.0,"n":19,"w":6,"nb":8,"med":11250,"lo":9500,"hi":12200,"blo":10320,"bhi":12000,"last":"26.11.12","lastP":12200,"lastF":"15","maxP":12200,"maxD":"26.11","maxF":"15","first":"26.01","unit":"423"},{"a":73.6,"n":31,"w":6,"nb":14,"med":14000,"lo":7000,"hi":16000,"blo":12000,"bhi":15000,"last":"26.11.17","lastP":14000,"lastF":"3","maxP":16000,"maxD":"26.05","maxF":"12","first":"25.12","unit":"423"}]},"주은금호2차":{"src":"여수주은금호2,3단지","kind":"apt","a":[{"a":64.0,"n":19,"w":6,"nb":8,"med":11250,"lo":9500,"hi":12200,"blo":10320,"bhi":12000,"last":"26.11.12","lastP":12200,"lastF":"15","maxP":12200,"maxD":"26.11","maxF":"15","first":"26.01","unit":"423"},{"a":73.6,"n":31,"w":6,"nb":14,"med":14000,"lo":7000,"hi":16000,"blo":12000,"bhi":15000,"last":"26.11.17","lastP":14000,"lastF":"3","maxP":16000,"maxD":"26.05","maxF":"12","first":"25.12","unit":"423"}]},"소호 프레지던트":{"src":"프레지던트","kind":"apt","a":[{"a":84.9,"n":2,"w":12,"nb":2,"med":14000,"lo":12000,"hi":16000,"blo":12400,"bhi":15600,"last":"26.08.01","lastP":16000,"lastF":"14","maxP":16000,"maxD":"26.08","maxF":"14","first":"26.05","unit":"423"},{"a":124.8,"n":1,"w":12,"nb":1,"med":23000,"lo":23000,"hi":23000,"blo":23000,"bhi":23000,"last":"26.06.22","lastP":23000,"lastF":"9","maxP":23000,"maxD":"26.06","maxF":"9","first":"26.06","unit":"423"}]},"우미오션빌":{"src":"우미오션빌","kind":"apt","a":[{"a":84.9,"n":2,"w":12,"nb":2,"med":18000,"lo":18000,"hi":18000,"blo":18000,"bhi":18000,"last":"26.06.09","lastP":18000,"lastF":"3","maxP":18000,"maxD":"26.06","maxF":"3","first":"26.01","unit":"427"},{"a":120.3,"n":1,"w":12,"nb":1,"med":25000,"lo":25000,"hi":25000,"blo":25000,"bhi":25000,"last":"26.03.09","lastP":25000,"lastF":"1","maxP":25000,"maxD":"26.03","maxF":"1","first":"26.03","unit":"427"}]},"소호 금호":{"src":"금호(소호)","kind":"apt","a":[{"a":74.2,"n":2,"w":12,"nb":2,"med":11850,"lo":11700,"hi":12000,"blo":11730,"bhi":11970,"last":"26.11.17","lastP":12000,"lastF":"15","maxP":12000,"maxD":"26.11","maxF":"15","first":"26.10","unit":"353"},{"a":84.4,"n":2,"w":12,"nb":2,"med":14500,"lo":14000,"hi":15000,"blo":14100,"bhi":14900,"last":"26.11.07","lastP":15000,"lastF":"4","maxP":15000,"maxD":"26.11","maxF":"4","first":"26.05","unit":"353"}]},"여수부영5단지":{"src":"부영5차","kind":"apt","a":[{"a":60.0,"n":54,"w":6,"nb":27,"med":6482,"lo":4394,"hi":15000,"blo":4755,"bhi":6482,"last":"26.11.27","lastP":6482,"lastF":"1","maxP":15000,"maxD":"26.01","maxF":"5","first":"25.12","unit":"243"},{"a":84.8,"n":2,"w":12,"nb":2,"med":18750,"lo":18000,"hi":19500,"blo":18150,"bhi":19350,"last":"26.10.08","lastP":18000,"lastF":"5","maxP":19500,"maxD":"26.02","maxF":"6","first":"26.02","unit":"440"}]},"여수신기휴스티지(주상복합)":{"src":"여수신기휴스티지아파트","kind":"apt","a":[{"a":84.4,"n":6,"w":6,"nb":4,"med":26500,"lo":25000,"hi":28000,"blo":25500,"bhi":27500,"last":"26.12.03","lastP":27000,"lastF":"17","maxP":28000,"maxD":"26.03","maxF":"20","first":"26.01","unit":"11"}]},"신화아파트":{"src":"신화","kind":"apt","a":[{"a":59.8,"n":3,"w":12,"nb":3,"med":7500,"lo":5000,"hi":7500,"blo":5500,"bhi":7500,"last":"26.11.05","lastP":5000,"lastF":"11","maxP":7500,"maxD":"26.07","maxF":"15","first":"26.04","unit":"140"},{"a":85.0,"n":2,"w":12,"nb":2,"med":11900,"lo":11800,"hi":12000,"blo":11820,"bhi":11980,"last":"26.11.16","lastP":12000,"lastF":"4","maxP":12000,"maxD":"26.11","maxF":"4","first":"26.08","unit":"140"}]},"신동아파밀리에":{"src":"신동아파밀리에","kind":"apt","a":[{"a":59.6,"n":10,"w":6,"nb":5,"med":21000,"lo":17000,"hi":21150,"blo":18350,"bhi":21015,"last":"26.10.17","lastP":21000,"lastF":"6","maxP":21150,"maxD":"26.02","maxF":"4","first":"26.01","unit":"54"},{"a":84.6,"n":15,"w":6,"nb":3,"med":25000,"lo":21000,"hi":29000,"blo":23200,"bhi":27600,"last":"26.08.18","lastP":25000,"lastF":"11","maxP":29000,"maxD":"26.04","maxF":"9","first":"26.01","unit":"54"},{"a":121.1,"n":1,"w":12,"nb":1,"med":39000,"lo":39000,"hi":39000,"blo":39000,"bhi":39000,"last":"26.10.14","lastP":39000,"lastF":"6","maxP":39000,"maxD":"26.10","maxF":"6","first":"26.10","unit":"54"},{"a":130.8,"n":1,"w":12,"nb":1,"med":40000,"lo":40000,"hi":40000,"blo":40000,"bhi":40000,"last":"26.04.11","lastP":40000,"lastF":"15","maxP":40000,"maxD":"26.04","maxF":"15","first":"26.04","unit":"54"}]},"더모스트라이프(주상복합)":{"src":"더모스트라이프","kind":"apt","a":[{"a":211.9,"n":1,"w":12,"nb":1,"med":25000,"lo":25000,"hi":25000,"blo":25000,"bhi":25000,"last":"26.04.14","lastP":25000,"lastF":"9","maxP":25000,"maxD":"26.04","maxF":"9","first":"26.04","unit":"39-22"}]},"경남1단지":{"src":"경남1","kind":"apt","a":[{"a":85.0,"n":2,"w":12,"nb":2,"med":10200,"lo":10000,"hi":10400,"blo":10040,"bhi":10360,"last":"26.08.12","lastP":10400,"lastF":"6","maxP":10400,"maxD":"26.08","maxF":"6","first":"26.01","unit":"43-12"},{"a":119.4,"n":2,"w":12,"nb":2,"med":16250,"lo":16000,"hi":16500,"blo":16050,"bhi":16450,"last":"26.11.18","lastP":16000,"lastF":"2","maxP":16500,"maxD":"25.12","maxF":"8","first":"25.12","unit":"43-12"}]},"경남2단지":{"src":"경남2차","kind":"apt","a":[{"a":51.1,"n":1,"w":12,"nb":1,"med":9000,"lo":9000,"hi":9000,"blo":9000,"bhi":9000,"last":"25.12.22","lastP":9000,"lastF":"12","maxP":9000,"maxD":"25.12","maxF":"12","first":"25.12","unit":"43-3"}]},"중앙하이츠":{"src":"중앙하이츠","kind":"apt","a":[{"a":59.9,"n":4,"w":12,"nb":4,"med":8300,"lo":6500,"hi":8800,"blo":6980,"bhi":8710,"last":"26.11.12","lastP":8500,"lastF":"13","maxP":8800,"maxD":"26.03","maxF":"11","first":"25.12","unit":"583"},{"a":75.3,"n":3,"w":12,"nb":3,"med":9700,"lo":9500,"hi":9800,"blo":9540,"bhi":9780,"last":"26.10.12","lastP":9500,"lastF":"3","maxP":9800,"maxD":"26.03","maxF":"12","first":"26.03","unit":"583"}]},"대성베르힐":{"src":"대성베르힐","kind":"apt","a":[{"a":81.7,"n":5,"w":12,"nb":5,"med":26000,"lo":20000,"hi":27000,"blo":22000,"bhi":26600,"last":"26.08.24","lastP":20000,"lastF":"7","maxP":27000,"maxD":"26.01","maxF":"8","first":"26.01","unit":"929"},{"a":85.0,"n":14,"w":6,"nb":9,"med":30000,"lo":28000,"hi":32000,"blo":28650,"bhi":30700,"last":"26.11.06","lastP":30000,"lastF":"2","maxP":32000,"maxD":"26.10","maxF":"7","first":"25.12","unit":"929"}]},"엑스포힐스테이트1단지":{"src":"엑스포힐스테이트1단지","kind":"apt","a":[{"a":84.9,"n":5,"w":6,"nb":3,"med":20000,"lo":20000,"hi":24150,"blo":20000,"bhi":23690,"last":"26.10.06","lastP":20000,"lastF":"3","maxP":24150,"maxD":"26.04","maxF":"14","first":"26.04","unit":"2038"},{"a":101.9,"n":4,"w":12,"nb":4,"med":30000,"lo":29000,"hi":30000,"blo":29300,"bhi":30000,"last":"26.10.26","lastP":30000,"lastF":"4","maxP":30000,"maxD":"26.10","maxF":"4","first":"26.02","unit":"2038"},{"a":118.9,"n":2,"w":12,"nb":2,"med":31000,"lo":31000,"hi":31000,"blo":31000,"bhi":31000,"last":"26.11.27","lastP":31000,"lastF":"9","maxP":31000,"maxD":"26.11","maxF":"9","first":"26.03","unit":"2038"}]},"부영1차":{"src":"부영1차","kind":"apt","a":[{"a":60.0,"n":1,"w":12,"nb":1,"med":8000,"lo":8000,"hi":8000,"blo":8000,"bhi":8000,"last":"26.05.06","lastP":8000,"lastF":"4","maxP":8000,"maxD":"26.05","maxF":"4","first":"26.05","unit":"111"}]},"여서 금호":{"src":"여서동금호","kind":"apt","a":[{"a":72.8,"n":1,"w":12,"nb":1,"med":13000,"lo":13000,"hi":13000,"blo":13000,"bhi":13000,"last":"26.06.11","lastP":13000,"lastF":"6","maxP":13000,"maxD":"26.06","maxF":"6","first":"26.06","unit":"238"}]},"여서 현대건설":{"src":"현대건설","kind":"apt","a":[{"a":74.4,"n":3,"w":12,"nb":3,"med":10000,"lo":10000,"hi":12600,"blo":10000,"bhi":12080,"last":"26.03.13","lastP":12600,"lastF":"10","maxP":12600,"maxD":"26.03","maxF":"10","first":"26.03","unit":"489-1"},{"a":84.9,"n":2,"w":12,"nb":2,"med":13000,"lo":13000,"hi":13000,"blo":13000,"bhi":13000,"last":"26.08.05","lastP":13000,"lastF":"2","maxP":13000,"maxD":"26.08","maxF":"2","first":"26.05","unit":"489-1"}]}};
+const REAL_TRADE_MISS = {"여수 소제 중흥S-클래스 우미린":"분양권 전매 매칭 접수 단계 — 국토부 매매·분양권 실거래 신고 없음(2027.5 전매 해제 예정)","금호어울림오션테라스":"연립(테라스) 준공 2023년 · 아파트 매매 실거래 없음 — 연립 실거래는 면적·구조가 달라 비교 보류","파르테논더테라스1차":"연립(테라스) 단지 — 국토부 아파트 매매 실거래 미신고, 비교 보류","여수브리온오션프랑테라스":"연립(테라스) 단지 — 국토부 아파트 매매 실거래 미신고, 비교 보류"};
+
+/* ===== 📊 실거래가 vs 호가 비교 — 계산·렌더 (외부 요청 없이 화면 안에서만) ===== */
+var onlyTrade = false;
+var RT_SOURCE = '국토교통부 실거래가 공개시스템 기준 (확인일: ' + (REAL_TRADE_META.checked || '2026.12.13') + ') · 동일 평형이라도 층·향·수리 상태에 따라 차이가 있을 수 있습니다';
+
+function rtEsc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function rtWon(w){
+  if (w == null || isNaN(w)) return '-';
+  w = Math.round(w);
+  var eok = Math.floor(w / 10000), man = w % 10000;
+  if (eok > 0 && man > 0) return eok + '억 ' + man.toLocaleString('ko-KR') + '만';
+  if (eok > 0) return eok + '억';
+  return man.toLocaleString('ko-KR') + '만';
+}
+function rtWonShort(w){
+  if (w == null || isNaN(w)) return '-';
+  w = Math.round(w);
+  var eok = Math.floor(w / 10000), man = w % 10000;
+  if (eok > 0 && man > 0) return eok + '억 ' + man.toLocaleString('ko-KR');
+  if (eok > 0) return eok + '억';
+  return man.toLocaleString('ko-KR') + '만';
+}
+function rtPrice(item){
+  var s = String(item.price || '').replace(/\s/g, '');
+  var m = s.match(/([0-9][0-9,]*(?:\.[0-9]+)?)억/);
+  var eok = m ? parseFloat(m[1].replace(/,/g, '')) : 0;
+  var rest = m ? s.slice(s.indexOf('억') + 1) : s;
+  var m2 = rest.match(/([0-9][0-9,]*)만/);
+  var man = m2 ? parseInt(m2[1].replace(/,/g, ''), 10) : 0;
+  if (!eok && !man) return null;
+  return Math.round(eok * 10000 + man);
+}
+function rtArea(item){
+  var m = String(item.spec || '').match(/([0-9]+(?:\.[0-9]+)?)\s*㎡/);
+  return m ? parseFloat(m[1]) : null;
+}
+function rtBlock(map, item){
+  var c = map && map[item.title];
+  if (!c || !c.a || !c.a.length) return null;
+  var a = rtArea(item);
+  if (a == null) {
+    return c.a.length === 1 ? { c: c, b: c.a[0], exact: false } : { c: c, b: null, exact: false };
+  }
+  var best = null, bd = 1e9;
+  for (var i = 0; i < c.a.length; i++) {
+    var d = Math.abs(c.a[i].a - a);
+    if (d < bd) { bd = d; best = c.a[i]; }
+  }
+  if (!best || bd > 4) return { c: c, b: null, exact: true };
+  return { c: c, b: best, exact: true };
+}
+function rtTone(price, med){
+  if (!med) return 'rt-near';
+  var r = price / med - 1;
+  if (r <= -0.35 || r >= 0.35) return 'rt-check';
+  if (r <= -0.02) return 'rt-under';
+  if (r < 0.03) return 'rt-near';
+  return 'rt-over';
+}
+function rtToneWord(tone){
+  return tone === 'rt-under' ? '실거래 이하' : tone === 'rt-over' ? '프리미엄' : tone === 'rt-check' ? '확인 필요' : '근접';
+}
+function rtDeltaText(price, base){
+  var d = Math.round(price - base);
+  var pct = Math.round(Math.abs(d / base) * 100);
+  if (d === 0) return '실거래와 같음';
+  return (d > 0 ? '+' : '-') + Math.abs(d).toLocaleString('ko-KR') + '만 (' + pct + '%' + (d > 0 ? '↑' : '↓') + ')';
+}
+function rtSaleRef(item){
+  if (item.type === '전세' || item.type === '월세') return null;
+  var f = rtBlock(REAL_TRADES, item);
+  if (!f || !f.b) return null;
+  var p = rtPrice(item);
+  if (p == null) return null;
+  return { c: f.c, b: f.b, price: p, exact: f.exact };
+}
+function rtNearSale(item){
+  var r = rtSaleRef(item);
+  if (!r) return false;
+  return (r.price <= r.b.med * 1.03) && rtTone(r.price, r.b.med) !== 'rt-check';
+}
+function rtUnitLabel(b){
+  var u = String(b.unit || '');
+  var m = u.match(/^BL-A([0-9])$/);
+  if (m) return 'A' + m[1] + 'BL';
+  return '';
+}
+function rtBasisLabel(ref, item){
+  var c = ref.c, b = ref.b;
+  var name = c.kind === 'pre' ? '분양권' : '매매';
+  var u = rtUnitLabel(b);
+  return '📊 ' + name + ' 실거래 중앙' + (u ? ' (' + u + ')' : '');
+}
+function rtBlockNote(item){
+  var t = String(item.title || '');
+  var d = String(item.dong || '');
+  if (t.indexOf('힐스테이트 죽림') === 0 && d.indexOf('A4BL') >= 0) {
+    return 'A4BL은 아직 분양권 실거래 신고가 없어 A2BL 동일 평형 기준으로 비교했습니다.';
+  }
+  return '';
+}
+function rtBarHtml(ref, price){
+  var b = ref.b;
+  var lo = b.blo != null ? b.blo : b.lo;
+  var hi = b.bhi != null ? b.bhi : b.hi;
+  if (hi <= lo) { hi = lo + 1; }
+  function pos(v){ return Math.max(2, Math.min(98, (v - lo) / (hi - lo) * 100)); }
+  var pm = pos(b.med), pp = pos(price);
+  return '<div class="rt-bar" title="실거래 분포 ' + rtWon(lo) + ' ~ ' + rtWon(hi) + '">'
+    + '<span class="rt-med" style="left:' + pm + '%"></span>'
+    + '<span class="rt-dot" style="left:' + pp + '%"></span>'
+    + '</div>';
+}
+function rtTradeHtml(item){
+  if (item.type === '전세' || item.type === '월세') return rtJeonseHtml(item);
+  var ref = rtSaleRef(item);
+  if (!ref) {
+    var miss = REAL_TRADE_MISS[item.title];
+    var why = miss ? miss
+      : (rtArea(item) == null ? '평형 표기가 없어 실거래 비교를 보류했습니다 (전화로 평형 확인)' : '이 평형은 최근 1년 국토부 실거래 신고가 없습니다 (호가로만 비교)');
+    return '<div class="rt rt-none"><div class="rt-head"><span class="rt-k">📊 실거래 확인 중</span>'
+      + '<span class="rt-m">' + rtEsc(why) + '</span></div></div>';
+  }
+  var b = ref.b, price = ref.price, tone = rtTone(price, b.med);
+  var maxDiff = b.maxP ? Math.round((price / b.maxP - 1) * 100) : null;
+  var note = rtBlockNote(item);
+  return '<div class="rt ' + tone + '"' + (note ? ' title="' + rtEsc(note) + '"' : '') + '>'
+    + '<div class="rt-head"><span class="rt-k">' + rtBasisLabel(ref, item) + '</span>'
+    + '<b class="rt-val">' + rtWon(b.med) + '</b>'
+    + '<span class="rt-m">' + b.a + '㎡ · ' + b.w + '개월 ' + b.nb + '건</span></div>'
+    + rtBarHtml(ref, price)
+    + '<div class="rt-row"><span class="rt-pill ' + tone + '">' + rtDeltaText(price, b.med) + '</span>'
+    + '<span class="rt-ghost">최고가 ' + rtWonShort(b.maxP) + ' 대비 ' + (maxDiff > 0 ? '+' : '') + maxDiff + '%</span></div>'
+    + '<span class="rt-last">' + (tone === 'rt-check' ? '⚠ 호가·면적 차이가 커 확인 필요 · ' : '') + '최근 거래 ' + b.last + ' · ' + b.lastF + '층 ' + rtWonShort(b.lastP) + ' (1년 ' + b.n + '건)</span>'
+    + '</div>';
+}
+function rtJeonseHtml(item){
+  var f = rtBlock(REAL_JEONSE, item);
+  if (!f || !f.b) return '';
+  var b = f.b, price = rtPrice(item);
+  if (price == null) return '';
+  var tone = rtTone(price, b.med);
+  return '<div class="rt rt-jeonse ' + tone + '">'
+    + '<div class="rt-head"><span class="rt-k">📊 전세 실거래 중앙</span>'
+    + '<b class="rt-val">' + rtWon(b.med) + '</b>'
+    + '<span class="rt-m">' + b.a + '㎡ · ' + b.w + '개월 ' + b.nb + '건</span></div>'
+    + '<div class="rt-row"><span class="rt-pill ' + tone + '">' + rtDeltaText(price, b.med) + '</span>'
+    + '<span class="rt-ghost">최근 ' + b.last + ' · ' + b.lastF + '층 ' + rtWonShort(b.lastP) + '</span></div>'
+    + '</div>';
+}
+function rtMiniBadge(item){
+  var ref = rtSaleRef(item);
+  if (!ref) return '';
+  var tone = rtTone(ref.price, ref.b.med);
+  return '<div class="rt-mini"><span class="rt-pill ' + tone + '">📊 실거래 ' + rtDeltaText(ref.price, ref.b.med) + '</span>'
+    + '<span class="rt-m">' + ref.b.a + '㎡ 중앙 ' + rtWonShort(ref.b.med) + '</span></div>';
+}
+
+/* ---------- 단지별 비교표 ---------- */
+function rtCompareRows(){
+  var byKey = {}, rows = [];
+  for (var i = 0; i < LISTINGS.length; i++) {
+    var item = LISTINGS[i];
+    var ref = rtSaleRef(item);
+    if (!ref) continue;
+    var key = item.title + '|' + ref.b.a;
+    if (!byKey[key]) {
+      byKey[key] = {
+        title: item.title, area: ref.b.a, c: ref.c, b: ref.b,
+        lo: ref.price, hi: ref.price, cnt: 1, dongs: [item.dong]
+      };
+      rows.push(byKey[key]);
+    } else {
+      var r0 = byKey[key];
+      r0.lo = Math.min(r0.lo, ref.price);
+      r0.hi = Math.max(r0.hi, ref.price);
+      r0.cnt++;
+    }
+  }
+  for (var j = 0; j < rows.length; j++) {
+    rows[j].diff = rows[j].lo - rows[j].b.med;
+    rows[j].pct = rows[j].diff / rows[j].b.med;
+    rows[j].tone = rtTone(rows[j].lo, rows[j].b.med);
+  }
+  rows.sort(function(a, b){
+    var ac = a.tone === 'rt-check' ? 1 : 0, bc = b.tone === 'rt-check' ? 1 : 0;
+    if (ac !== bc) return ac - bc;
+    return a.pct - b.pct;
+  });
+  return rows;
+}
+function rtCompareHtml(){
+  var rows = rtCompareRows();
+  var nUnder = 0, nNear = 0, nOver = 0, nCheck = 0;
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].tone === 'rt-under') nUnder++;
+    else if (rows[i].tone === 'rt-over') nOver++;
+    else if (rows[i].tone === 'rt-check') nCheck++;
+    else nNear++;
+  }
+  var legend = '<div class="rt-legend">'
+    + '<span class="rt-under">실거래 이하 ' + nUnder + '곳</span>'
+    + '<span class="rt-near">실거래 근접 ' + nNear + '곳</span>'
+    + '<span class="rt-over">프리미엄 ' + nOver + '곳</span>'
+    + (nCheck ? '<span class="rt-check">확인 필요 ' + nCheck + '곳</span>' : '') + '</div>';
+  if (!rows.length) {
+    return legend + '<div class="rt-empty">비교할 실거래가 확인된 매물이 없습니다.</div>';
+  }
+  var html = '';
+  for (var k = 0; k < rows.length; k++) {
+    var r = rows[k];
+    var basis = r.c.kind === 'pre' ? '분양권' : '매매';
+    var ask = r.lo === r.hi ? rtWonShort(r.lo) : rtWonShort(r.lo) + '~' + rtWonShort(r.hi);
+    html += '<button class="rt-row-btn ' + r.tone + '" type="button" data-rt-go="' + rtEsc(r.title) + '">'
+      + '<span class="rt-rl"><b>' + rtEsc(r.title) + '<em>' + r.area + '㎡</em></b>'
+      + '<i>' + basis + ' 실거래 중앙 ' + rtWonShort(r.b.med) + ' · 최고 ' + rtWonShort(r.b.maxP) + ' · 최근 ' + r.b.last + ' ' + r.b.lastF + '층</i>'
+      + '<i>장미 호가 ' + ask + ' (' + r.cnt + '건)</i></span>'
+      + '<span class="rt-rr"><b class="' + r.tone + '">' + (r.diff > 0 ? '+' : '') + Math.round(r.diff).toLocaleString('ko-KR') + '만</b>'
+      + '<i>' + (r.tone === 'rt-check' ? '확인 필요' : (r.pct > 0 ? '+' : '') + Math.round(r.pct * 100) + '%') + '</i></span>'
+      + '</button>';
+  }
+  return legend + '<div class="rt-list">' + html + '</div>';
+}
+function rtOpenCompare(){
+  var ov = document.getElementById('rtModal');
+  if (!ov) return;
+  var body = document.getElementById('rtTable');
+  if (body) body.innerHTML = rtCompareHtml();
+  var meta = document.getElementById('rtMeta');
+  if (meta) {
+    meta.innerHTML = '국토교통부 실거래가 공개시스템 · 계약일 ' + (REAL_TRADE_META.period || '2025-12-14 ~ 2026-12-13')
+      + ' · 확인일 ' + (REAL_TRADE_META.checked || '2026.12.13') + '<br>장미 호가 최저가와 실거래 중앙값을 비교했습니다. 낮은 순서입니다.';
+  }
+  ov.hidden = false;
+  document.body.style.overflow = 'hidden';
+  var x = document.getElementById('rtClose');
+  if (x) x.focus();
+}
+function rtCloseCompare(){
+  var ov = document.getElementById('rtModal');
+  if (ov) ov.hidden = true;
+  document.body.style.overflow = '';
+}
+function rtGoTitle(title){
+  rtCloseCompare();
+  onlyTrade = false;
+  rtSyncChip();
+  var q = document.getElementById('qInput');
+  if (q) q.value = title;
+  qText = title;
+  var area = document.querySelectorAll('#areaChips .chip');
+  for (var i = 0; i < area.length; i++) {
+    area[i].classList.toggle('active', area[i].getAttribute('data-area') === '전체');
+  }
+  selArea = '전체';
+  render();
+  var sec = document.getElementById('listingGrid');
+  if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function rtSyncChip(){
+  var chip = document.getElementById('tradeOnlyChip');
+  if (!chip) return;
+  chip.classList.toggle('active', onlyTrade);
+  chip.setAttribute('aria-pressed', onlyTrade ? 'true' : 'false');
+  var c = document.getElementById('tradeOnlyCnt');
+  if (c) {
+    var n = 0;
+    for (var i = 0; i < LISTINGS.length; i++) { if (rtNearSale(LISTINGS[i])) n++; }
+    c.textContent = n + '건';
+  }
+}
+(function rtInit(){
+  if (typeof LISTINGS === 'undefined') return;
+  var chip = document.getElementById('tradeOnlyChip');
+  if (chip) {
+    chip.addEventListener('click', function(){
+      onlyTrade = !onlyTrade;
+      rtSyncChip();
+      render();
+    });
+  }
+  var open = document.getElementById('tradeOpen');
+  if (open) open.addEventListener('click', function(){ rtOpenCompare(); });
+  var close = document.getElementById('rtClose');
+  if (close) close.addEventListener('click', rtCloseCompare);
+  var ov = document.getElementById('rtModal');
+  if (ov) {
+    ov.addEventListener('click', function(e){ if (e.target === ov) rtCloseCompare(); });
+    ov.addEventListener('click', function(e){
+      var t = e.target;
+      while (t && t !== ov && !(t.getAttribute && t.getAttribute('data-rt-go'))) t = t.parentNode;
+      if (t && t.getAttribute && t.getAttribute('data-rt-go')) rtGoTitle(t.getAttribute('data-rt-go'));
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') rtCloseCompare();
+  });
+  rtSyncChip();
+})();
+;
 
 let selArea = "전체";
 let selType = "전체";
@@ -873,13 +1284,14 @@ function render(){
   const filtered = LISTINGS.filter(item => {
     if(selArea !== "전체" && item.area !== selArea) return false;
     if(selType !== "전체" && item.type !== selType) return false;
+    if(onlyTrade && !rtNearSale(item)) return false;
     if(q){
       const hay = `${item.area} ${item.type} ${item.title} ${item.dong} ${item.price} ${item.spec}`.toLowerCase();
       if(!hay.includes(q)) return false;
     }
     return true;
   });
-  document.getElementById("countLabel").textContent = `총 ${filtered.length}건`;
+  document.getElementById("countLabel").textContent = (onlyTrade ? `실거래 근접 ${filtered.length}건` : `총 ${filtered.length}건`);
   if(!filtered.length){
     grid.innerHTML = `<div class="empty">조건에 맞는 매물이 없습니다. '전체'를 누르시거나 아래 폼으로 희망 조건을 남겨주세요!</div>`;
     return;
@@ -899,6 +1311,7 @@ function render(){
           <div class="ltitle">${item.src?`<span class="b-src">${item.src}</span>`:""}${item.title} · ${item.dong}</div>
           <div class="lprice">${item.price}</div>
           <div class="lspec">${item.spec}</div>
+          ${rtTradeHtml(item)}
         </div>
         <div class="lactions">
           <button class="lbtn lbtn-inq" type="button" onclick="inquireItem('${label.replace(/'/g,"\\'")}')">📋 이 매물 문의</button>
@@ -925,6 +1338,7 @@ function renderBargains(){
           <div class="bprice">${b.price}</div>
           <div class="bspec">${b.spec}</div>
           <div class="breason">${b.reason}</div>
+          ${rtMiniBadge(b)}
         </div>
         <div class="lactions">
           <button class="lbtn lbtn-inq" type="button" onclick="inquireItem('${label.replace(/'/g,"\\'")}')">📋 이 매물 문의</button>
