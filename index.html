@@ -565,6 +565,154 @@
 
 </style>
 <!--/US-SAJU-CSS-->
+<!--LOAN-CSS-->
+<style>
+  /* ── 💰 중도금 무이자 · 잔금 대출 계산기 ── */
+  .ln-overlay{
+    display:none;position:fixed;inset:0;z-index:10060;background:rgba(8,25,21,.80);
+    -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+    padding:10px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  .ln-overlay.on{display:flex;align-items:flex-start;justify-content:center}
+  .ln-panel{
+    width:100%;max-width:440px;margin:6px auto 18px;background:#FFFDF7;color:#1B241F;
+    border:2px solid #D4AF37;border-radius:18px;overflow:hidden;
+    box-shadow:0 26px 60px rgba(0,0,0,.48);position:relative;
+  }
+  .ln-head{
+    position:relative;padding:16px 48px 15px 16px;
+    background:radial-gradient(320px 140px at 100% 0%,rgba(212,175,55,.30),transparent 70%),linear-gradient(145deg,#0B322B,#14503F 68%,#1C6355);
+    color:#fff;
+  }
+  .ln-hk{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.04em;color:#F3D878;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:3px 9px;margin-bottom:7px;background:rgba(212,175,55,.16)}
+  .ln-head h3{margin:0 0 4px;font-size:18px;font-weight:900;letter-spacing:-.03em;line-height:1.32}
+  .ln-head p{margin:0;font-size:11.6px;color:#C7DBD1;line-height:1.55}
+  .ln-x{
+    position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.36);color:#fff;
+    font-size:15px;font-weight:900;line-height:1;cursor:pointer;
+  }
+  .ln-body{padding:14px 14px 10px}
+
+  /* 결과 하이라이트 (골드) */
+  .ln-hero{
+    border-radius:16px;padding:16px 16px 14px;text-align:center;color:#3A2B05;
+    background:radial-gradient(260px 120px at 50% 0%,rgba(255,255,255,.85),transparent 72%),linear-gradient(160deg,#FBEBB8,#EFD284 46%,#D9B75A);
+    border:1.5px solid #C79E2E;box-shadow:0 12px 26px -16px rgba(120,90,10,.75);
+  }
+  .ln-hero-k{font-size:11.5px;font-weight:900;color:#6B4E06;letter-spacing:-.01em}
+  .ln-hero-v{margin:2px 0 2px;font-size:38px;font-weight:900;letter-spacing:-.05em;line-height:1.05;font-variant-numeric:tabular-nums}
+  .ln-hero-v b{font-size:40px}
+  .ln-hero-v em{display:inline-block;font-style:normal;font-size:15px;font-weight:900;margin-left:3px;letter-spacing:-.02em}
+  .ln-hero-sub{margin:6px 0 0;font-size:12px;font-weight:700;color:#5E4707;line-height:1.5}
+  .ln-hero-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:10px}
+  .ln-hero-mini span{font-size:10.8px;font-weight:800;color:#4A3704;background:rgba(255,255,255,.62);border:1px solid rgba(140,105,15,.35);border-radius:999px;padding:3px 9px}
+  .ln-hero-mini b{color:#231A02;font-variant-numeric:tabular-nums}
+
+  /* 섹션 */
+  .ln-sec{margin-top:14px;border:1px solid #EAE2D3;border-radius:14px;background:#fff;padding:13px 12px 12px}
+  .ln-sec h4{margin:0 0 10px;font-size:13.5px;font-weight:900;color:#143A31;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+  .ln-sec h4 .ln-tag{font-size:10px;font-weight:900;color:#8F6A12;background:#FBF1D6;border:1px solid #E7D8A2;border-radius:999px;padding:2px 7px}
+  .ln-field{min-width:0;margin-bottom:9px}
+  .ln-field:last-child{margin-bottom:0}
+  .ln-field label{display:block;font-size:11.4px;font-weight:900;color:#3B473F;margin-bottom:4px}
+  .ln-field label b{color:#8F6A12;font-variant-numeric:tabular-nums}
+  .ln-field input[type=number],.ln-field select{
+    width:100%;padding:10px 11px;border-radius:10px;border:1px solid #E0D8C6;background:#FDFBF6;
+    font-family:inherit;font-size:14.5px;font-weight:800;color:#22302A;font-variant-numeric:tabular-nums;
+  }
+  .ln-field input:focus,.ln-field select:focus{outline:none;border-color:#1C6355;background:#fff;box-shadow:0 0 0 3px rgba(28,99,85,.13)}
+  .ln-two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .ln-hint{margin:5px 0 0;font-size:10.8px;color:#8B8574;line-height:1.5}
+
+  .ln-chips{display:flex;gap:6px;margin-bottom:9px}
+  .ln-chips button{
+    flex:1 1 0;min-width:0;padding:8px 4px;border-radius:11px;cursor:pointer;font-family:inherit;
+    border:1.5px solid #E0D8C6;background:#FDFBF6;color:#4E5A52;font-size:12px;font-weight:900;line-height:1.25;
+    letter-spacing:-.02em;transition:.15s;
+  }
+  .ln-chips button span{display:block;font-size:10.5px;font-weight:800;color:#8B8574;margin-top:1px}
+  .ln-chips button.on{border-color:#C79E2E;background:linear-gradient(160deg,#FBEBB8,#EFD284);color:#3A2B05;box-shadow:0 6px 14px -8px rgba(140,105,15,.6)}
+  .ln-chips button.on span{color:#6B4E06}
+
+  .ln-rate-row{display:flex;align-items:center;gap:9px}
+  .ln-rate-row input[type=range]{flex:1;min-width:0;accent-color:#1C6355;height:24px}
+  .ln-rate-row .ln-rv{flex:0 0 auto;font-size:13px;font-weight:900;color:#8F6A12;font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+  .ln-quick{display:flex;gap:5px;margin-top:6px}
+  .ln-quick button{
+    flex:1;padding:6px 0;border-radius:9px;border:1px solid #E0D8C6;background:#FDFBF6;
+    font-family:inherit;font-size:11.5px;font-weight:800;color:#5E6A62;cursor:pointer;
+  }
+  .ln-quick button.on{background:#143A31;border-color:#143A31;color:#F3D878}
+
+  .ln-detail{margin-top:9px;border-top:1px dashed #E7DFCF;padding-top:8px}
+  .ln-detail summary{cursor:pointer;font-size:11.4px;font-weight:900;color:#1C6355;list-style:none}
+  .ln-detail summary::-webkit-details-marker{display:none}
+  .ln-detail summary::before{content:"▸ ";color:#8F6A12}
+  .ln-detail[open] summary::before{content:"▾ "}
+  .ln-detail ul{margin:7px 0 0;padding-left:16px;font-size:11px;color:#6B6A60;line-height:1.6}
+  .ln-detail li{margin-bottom:3px}
+  .ln-detail li b{color:#3B473F}
+
+  /* 원리금균등 vs 원금균등 */
+  .ln-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ln-card{border:1.5px solid #EAE2D3;border-radius:13px;padding:10px 10px 9px;background:#FDFBF6}
+  .ln-card.best{border-color:#C79E2E;background:linear-gradient(165deg,#FFFDF4,#FBF2DC);box-shadow:0 8px 18px -14px rgba(140,105,15,.7)}
+  .ln-ct{font-size:11.5px;font-weight:900;color:#143A31;letter-spacing:-.02em;line-height:1.3}
+  .ln-ct span{display:block;font-size:9.8px;font-weight:800;color:#8F6A12;margin-top:1px}
+  .ln-cm{margin:6px 0 7px;font-size:19px;font-weight:900;letter-spacing:-.04em;color:#0D3B34;line-height:1.1;font-variant-numeric:tabular-nums;word-break:break-all}
+  .ln-cm small{font-size:10.5px;font-weight:800;color:#7C8279;letter-spacing:0}
+  .ln-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 6px;font-size:10.8px}
+  .ln-card dt{color:#7C8279;font-weight:800}
+  .ln-card dd{margin:0;text-align:right;font-weight:900;color:#22302A;font-variant-numeric:tabular-nums}
+  .ln-diff{margin-top:9px;padding:9px 11px;border-radius:11px;background:#F1F7F4;border:1px solid #CFE3D8;font-size:11.6px;color:#1B4A3F;font-weight:800;line-height:1.55;letter-spacing:-.01em}
+  .ln-diff b{color:#0D3B34}
+
+  .ln-bars{margin-top:10px;display:grid;gap:7px}
+  .ln-bar{display:grid;grid-template-columns:60px 1fr;gap:7px;align-items:center}
+  .ln-bar .bl{font-size:10.5px;font-weight:900;color:#5E6A62;letter-spacing:-.02em}
+  .ln-bar .bt{height:16px;border-radius:999px;overflow:hidden;display:flex;background:#EEE8DA;font-size:9.5px;font-weight:900;color:#fff}
+  .ln-bar .bt i{display:flex;align-items:center;justify-content:center;height:100%;font-style:normal;white-space:nowrap;overflow:hidden}
+  .ln-bar .bt .p{background:linear-gradient(90deg,#1C6355,#14503F)}
+  .ln-bar .bt .k{background:linear-gradient(90deg,#D9B75A,#A9822C)}
+
+  .ln-tablewrap{margin-top:11px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .ln-table{width:100%;border-collapse:collapse;font-size:10.8px;font-variant-numeric:tabular-nums}
+  .ln-table th,.ln-table td{padding:6px 5px;text-align:right;border-bottom:1px solid #F0EADC;white-space:nowrap}
+  .ln-table th:first-child,.ln-table td:first-child{text-align:left;font-weight:900;color:#3B473F}
+  .ln-table thead th{font-size:10px;color:#8F6A12;background:#FBF6E8;border-bottom:1px solid #E7D8A2}
+  .ln-table tbody tr:last-child td{border-bottom:0}
+  .ln-table td{color:#4E5A52;font-weight:800}
+
+  .ln-note{margin:11px 0 0;font-size:10.6px;color:#8B8574;line-height:1.6}
+  .ln-note b{color:#6B6A60}
+
+  .ln-foot{
+    position:sticky;bottom:0;display:grid;grid-template-columns:1fr auto;gap:8px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(180deg,rgba(255,253,247,.86),#FFFDF7 55%);
+    border-top:1px solid #EFE6D3;
+  }
+  .ln-fbook{
+    width:100%;padding:14px 10px;border:0;border-radius:12px;cursor:pointer;font-family:inherit;
+    font-size:13.6px;font-weight:900;letter-spacing:-.03em;line-height:1.28;color:#3A2B05;
+    background:linear-gradient(160deg,#FBEBB8,#EFD284 52%,#D4AF37);
+    box-shadow:0 10px 22px -14px rgba(140,105,15,.9);
+  }
+  .ln-fcall{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    padding:10px 13px;border-radius:12px;background:#143A31;color:#fff;text-decoration:none;
+    font-size:12.5px;font-weight:900;letter-spacing:-.02em;
+  }
+  .ln-fcall small{font-size:9.8px;font-weight:800;opacity:.85;letter-spacing:0}
+  @media(max-width:360px){
+    .ln-hero-v{font-size:33px}.ln-hero-v b{font-size:35px}
+    .ln-cmp{grid-template-columns:1fr}
+  }
+</style>
+<!--/LOAN-CSS-->
+
+
 </head>
 <body>
 
@@ -586,6 +734,9 @@
   <div class="wrap">
     <button type="button" onclick="window.usOpen()" style="display:block;width:100%;padding:0;margin:0 0 16px;border:1.5px solid rgba(212,175,55,.78);border-radius:16px;overflow:hidden;background:#0D3B34;cursor:pointer;box-shadow:0 10px 26px -12px rgba(13,59,52,.45);" aria-label="AI 주역 내 사주로 고르는 동·층·타입·방향 점수 확인">
       <img src="ai_iching_umilynn_saju_banner.png" alt="AI 주역 내 사주로 고르는 동·층·타입·방향 점수 확인" style="display:block;width:100%;height:auto;max-height:190px;object-fit:cover;">
+    </button>
+    <button type="button" onclick="window.loanOpen()" style="display:block;width:100%;padding:0;margin:0 0 14px;border:1.5px solid rgba(212,175,55,.85);border-radius:14px;overflow:hidden;background:#0D3B34;cursor:pointer;box-shadow:0 12px 26px -12px rgba(13,59,52,.55);" aria-label="중도금 전액 무이자 혜택 · 월 상환액 계산기 열기">
+      <img src="ai_umilynn_interest_banner.png" alt="중도금 전액 무이자 혜택 계산기 — 내 집 마련, 이자만 수천만 원 아끼는 법" style="display:block;width:100%;height:auto;max-height:180px;object-fit:cover;">
     </button>
     <span class="eyebrow">YEOSU SOJE DISTRICT · FIRST SALE</span>
     <h1>소제지구 A3·A4블록<br><span class="gold">총 1,679세대</span> 첫 분양</h1>
@@ -1791,5 +1942,434 @@
 
 </script>
 <!--/US-SAJU-BODY-->
+<!--LOAN-BODY-->
+<div id="umilynnLoanPopup" class="ln-overlay" role="dialog" aria-modal="true" aria-labelledby="lnTitle" onclick="if(event.target===this)window.loanClose()">
+  <div class="ln-panel">
+    <div class="ln-head">
+      <span class="ln-hk">중흥S-클래스 우미린 · 중도금 무이자</span>
+      <h3 id="lnTitle">중도금 무이자 혜택 · 잔금 대출 계산기</h3>
+      <p>중도금 전액 무이자가 만드는 실제 이자 절감액과, 입주 때 잔금 대출의 월 상환액을 한 화면에서 계산합니다.</p>
+      <button type="button" class="ln-x" onclick="window.loanClose()" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="ln-body">
+
+      <!-- A. 절감액 하이라이트 -->
+      <div class="ln-hero" aria-live="polite">
+        <div class="ln-hero-k">일반 이자후불제 아파트라면 내는 중도금 이자</div>
+        <div class="ln-hero-v"><b id="lnSave">0</b>만 원 <em>절감</em></div>
+        <p class="ln-hero-sub" id="lnSaveSub">중도금 <b>0</b>원 · 이자 <b>0</b>원 — 중흥 우미린은 <b>0원</b></p>
+        <div class="ln-hero-mini">
+          <span>분양가 <b id="lnPriceMini">4억 5,000만 원</b></span>
+          <span>중도금 <b id="lnMidMini">60%</b></span>
+          <span>평균 거치 <b id="lnAvgMini">17.1</b>개월</span>
+          <span>금리 <b id="lnRateMini">4.5%</b></span>
+        </div>
+      </div>
+
+      <!-- A. 입력 -->
+      <div class="ln-sec">
+        <h4>① 중도금 무이자 절감 계산 <span class="ln-tag">핵심</span></h4>
+        <div class="ln-chips" id="lnPresets">
+          <button type="button" data-price="45000" class="on">84㎡<span>4.5억 예시</span></button>
+          <button type="button" data-price="58000">109㎡<span>5.8억 예시</span></button>
+          <button type="button" data-price="72000">135㎡<span>7.2억 예시</span></button>
+        </div>
+        <div class="ln-field">
+          <label for="lnPrice">분양가 (만 원 단위)</label>
+          <input id="lnPrice" type="number" inputmode="numeric" min="10000" max="300000" step="500" value="45000">
+          <p class="ln-hint">예시 분양가 기준 시뮬레이션이며, 실제 동·호별 분양가는 모델하우스 상담 시 안내됩니다.</p>
+        </div>
+        <div class="ln-two">
+          <div class="ln-field">
+            <label for="lnRatio">중도금 비율</label>
+            <select id="lnRatio">
+              <option value="50">50%</option>
+              <option value="60" selected>60% (기본)</option>
+              <option value="70">70%</option>
+            </select>
+          </div>
+          <div class="ln-field">
+            <label for="lnTerm">입주까지 잔여 기간</label>
+            <select id="lnTerm">
+              <option value="24">24개월</option>
+              <option value="30" selected>30개월</option>
+              <option value="36">36개월</option>
+            </select>
+          </div>
+        </div>
+        <div class="ln-field">
+          <label for="lnRate">시중 중도금 대출금리 <b id="lnRateOut">4.5%</b></label>
+          <div class="ln-rate-row">
+            <input id="lnRate" type="range" min="3" max="7" step="0.1" value="4.5" aria-label="시중 중도금 대출금리">
+          </div>
+          <div class="ln-quick" id="lnRateQuick">
+            <button type="button" data-rate="4">4.0%</button>
+            <button type="button" data-rate="4.5" class="on">4.5%</button>
+            <button type="button" data-rate="5">5.0%</button>
+            <button type="button" data-rate="5.5">5.5%</button>
+          </div>
+        </div>
+        <details class="ln-detail">
+          <summary>계산 가정 보기 (회차별 중도금 잔여기간 합산)</summary>
+          <ul>
+            <li>중도금 <b>6회차(각 분양가의 10%)</b>가 입주까지 기간의 <b>8% · 22% · 36% · 50% · 64% · 78%</b> 시점에 순차 납입된다고 가정합니다.</li>
+            <li>각 회차는 납입일부터 입주일까지 시중 금리로 대출받는 것으로 보고, <b>회차별 (잔액 × 잔여 개월 ÷ 12 × 금리)</b>를 모두 더합니다.</li>
+            <li>계약금(1,000만 원)·잔금과 각종 부대비용은 제외한 <b>중도금 이자만</b> 비교한 금액입니다.</li>
+          </ul>
+        </details>
+      </div>
+
+      <!-- B. 잔금 대출 -->
+      <div class="ln-sec">
+        <h4>② 입주 시 잔금 대출 상환 계산 <span class="ln-tag">원리금균등 vs 원금균등</span></h4>
+        <div class="ln-two">
+          <div class="ln-field">
+            <label for="lnLoan">대출 원금 (만 원)</label>
+            <input id="lnLoan" type="number" inputmode="numeric" min="1000" max="300000" step="500" value="27000">
+            <p class="ln-hint" style="margin-top:4px;">기본값은 분양가의 60%입니다.</p>
+          </div>
+          <div class="ln-field">
+            <label for="lnLoanRate">연 금리</label>
+            <select id="lnLoanRate">
+              <option value="3.5">3.5%</option>
+              <option value="4">4.0%</option>
+              <option value="4.5" selected>4.5%</option>
+              <option value="5">5.0%</option>
+              <option value="5.5">5.5%</option>
+              <option value="6">6.0%</option>
+            </select>
+          </div>
+        </div>
+        <div class="ln-two">
+          <div class="ln-field">
+            <label for="lnYears">상환 기간</label>
+            <select id="lnYears">
+              <option value="10">10년</option>
+              <option value="20">20년</option>
+              <option value="30" selected>30년</option>
+              <option value="40">40년</option>
+            </select>
+          </div>
+          <div class="ln-field">
+            <label for="lnGrace">거치 기간</label>
+            <select id="lnGrace">
+              <option value="0" selected>없음</option>
+              <option value="1">1년</option>
+              <option value="2">2년</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ln-cmp" style="margin-top:4px;">
+          <div class="ln-card best" id="lnCardEq">
+            <div class="ln-ct">원리금균등상환<span>매월 납입액 같음</span></div>
+            <div class="ln-cm"><span id="lnEqPay">0</span><small>원/월</small></div>
+            <dl>
+              <dt>총 이자</dt><dd id="lnEqInt">0</dd>
+              <dt>총 상환액</dt><dd id="lnEqTot">0</dd>
+            </dl>
+          </div>
+          <div class="ln-card" id="lnCardPr">
+            <div class="ln-ct">원금균등상환<span>매월 원금 같음</span></div>
+            <div class="ln-cm"><span id="lnPrPay">0</span><small>원/월(첫 달)</small></div>
+            <dl>
+              <dt>총 이자</dt><dd id="lnPrInt">0</dd>
+              <dt>총 상환액</dt><dd id="lnPrTot">0</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="ln-diff" id="lnDiff">계산 중…</div>
+
+        <div class="ln-bars">
+          <div class="ln-bar">
+            <span class="bl">원리금균등</span>
+            <span class="bt"><i class="p" id="lnEqP" style="width:60%">원금</i><i class="k" id="lnEqK" style="width:40%">이자</i></span>
+          </div>
+          <div class="ln-bar">
+            <span class="bl">원금균등</span>
+            <span class="bt"><i class="p" id="lnPrP" style="width:60%">원금</i><i class="k" id="lnPrK" style="width:40%">이자</i></span>
+          </div>
+        </div>
+
+        <div class="ln-tablewrap">
+          <table class="ln-table">
+            <thead>
+              <tr><th>시점</th><th>원리금균등 잔액</th><th>원금균등 잔액</th></tr>
+            </thead>
+            <tbody id="lnTableBody"></tbody>
+          </table>
+        </div>
+        <p class="ln-note">※ 실제 대출 금리·한도·인정 소득은 금융기관 심사에 따라 달라지며, 본 계산기는 참고용 시뮬레이션입니다. <b>중도금 무이자 조건과 잔금 일정은 계약서와 모델하우스 상담으로 확인</b>하세요.</p>
+      </div>
+    </div>
+
+    <div class="ln-foot">
+      <button type="button" class="ln-fbook" onclick="window.loanGoReserve()">📝 이 자금 계획으로 모델하우스 방문예약 →</button>
+      <a class="ln-fcall" href="tel:01046052925">📞 유옥 팀장<small>010-4605-2925</small></a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== 💰 중도금 전액 무이자 · 원리금균등/원금균등 계산기 ===== */
+(function () {
+  'use strict';
+
+  /* 중도금 6회차 납입 시점 (입주까지 기간 대비 비율) — 평균 거치 ≈ 57% */
+  var INST = [0.08, 0.22, 0.36, 0.50, 0.64, 0.78];
+  var loanEdited = false;
+
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var e = $(id); return e ? parseFloat(e.value) : 0; }
+  function comma(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function fmtMan(man) { /* 만원 → 억/만원 표기 */
+    man = Math.round(man);
+    if (man === 0) return '0원';
+    if (man >= 10000) {
+      var eok = Math.floor(man / 10000), rest = man % 10000;
+      return eok + '억' + (rest ? ' ' + comma(rest) + '만' : '') + ' 원';
+    }
+    return comma(man) + '만 원';
+  }
+  function fmtWon(man) { return comma(man * 10000) + '원'; }
+
+  /* ── A. 중도금 무이자 절감 ── */
+  function midCalc() {
+    var P = val('lnPrice') || 0;
+    var ratio = val('lnRatio') || 60;
+    var T = val('lnTerm') || 30;
+    var r = val('lnRate') || 4.5;
+    var mid = P * ratio / 100;
+    var each = mid / 6;
+    var interest = 0, remSum = 0;
+    for (var i = 0; i < INST.length; i++) {
+      var rem = T * (1 - INST[i]);
+      remSum += rem;
+      interest += each * (r / 100) * (rem / 12);
+    }
+    return { P: P, ratio: ratio, T: T, r: r, mid: mid, each: each, interest: interest, avg: remSum / INST.length };
+  }
+
+  function renderMid() {
+    var m = midCalc();
+    $('lnSave').textContent = comma(m.interest);
+    $('lnSaveSub').innerHTML = '중도금 ' + fmtMan(m.mid) + '을 빌려도 이자는 <b>0원</b><br>일반 이자후불제라면 <b>' + fmtMan(m.interest) + '</b>을 냅니다 (실질 분양가 할인)';
+    $('lnPriceMini').textContent = fmtMan(m.P);
+    $('lnMidMini').textContent = m.ratio + '% · ' + fmtMan(m.mid);
+    $('lnAvgMini').textContent = m.avg.toFixed(1);
+    $('lnRateMini').textContent = m.r.toFixed(1) + '%';
+    $('lnRateOut').textContent = m.r.toFixed(1) + '%';
+    // 잔금 대출 기본값 동기화 (사용자가 직접 고치기 전까지)
+    if (!loanEdited) {
+      var el = $('lnLoan');
+      if (el) el.value = Math.round(m.P * 0.6);
+    }
+    renderLoan();
+  }
+
+  /* ── B. 잔금 대출 ── */
+  function loanCalc() {
+    var L = val('lnLoan') || 0;
+    var r = val('lnLoanRate') || 4.5;
+    var years = val('lnYears') || 30;
+    var graceM = (val('lnGrace') || 0) * 12;
+    var n = years * 12;
+    var m = n - graceM;
+    var i = r / 1200;
+
+    // 원리금균등
+    var pay = (i > 0 && m > 0) ? L * i / (1 - Math.pow(1 + i, -m)) : (m > 0 ? L / m : 0);
+    var intEq = pay * m + L * i * graceM - L;
+    if (intEq < 0) intEq = 0;
+
+    // 원금균등
+    var princ = m > 0 ? L / m : 0;
+    var firstPr = princ + L * i;
+    var lastPr = princ + princ * i;
+    var intPr = m > 0 ? (L * i * (m + 1) / 2) : 0;
+    intPr += L * i * graceM;
+
+    return {
+      L: L, r: r, years: years, graceM: graceM, n: n, m: m, i: i,
+      eqPay: pay, eqInt: intEq, eqTot: L + intEq,
+      prFirst: firstPr, prLast: lastPr, prInt: intPr, prTot: L + intPr
+    };
+  }
+
+  function eqBal(c, k) { /* k개월 후 잔액 (만원) */
+    if (k <= 0) return c.L;
+    if (k <= c.graceM) return c.L;
+    var t = k - c.graceM;
+    if (t >= c.m) return 0;
+    if (c.i === 0) return c.L - c.eqPay * t;
+    return c.L * Math.pow(1 + c.i, t) - c.eqPay * (Math.pow(1 + c.i, t) - 1) / c.i;
+  }
+  function prBal(c, k) {
+    if (k <= 0) return c.L;
+    if (k <= c.graceM) return c.L;
+    var t = Math.min(k - c.graceM, c.m);
+    return Math.max(0, c.L - (c.L / c.m) * t);
+  }
+
+  function renderLoan() {
+    var c = loanCalc();
+    $('lnEqPay').textContent = comma(c.eqPay * 10000);
+    $('lnEqInt').textContent = fmtMan(c.eqInt);
+    $('lnEqTot').textContent = fmtMan(c.eqTot);
+    $('lnPrPay').textContent = comma(c.prFirst * 10000);
+    $('lnPrInt').textContent = fmtMan(c.prInt);
+    $('lnPrTot').textContent = fmtMan(c.prTot);
+
+    var diff = c.eqInt - c.prInt;                 // 원금균등이 아끼는 이자
+    var monthly = c.prFirst - c.eqPay;            // 첫 달 차이
+    var el = $('lnDiff');
+    if (diff > 1) {
+      el.innerHTML = '원금균등상환이 총 이자를 <b>약 ' + fmtMan(diff) + '</b> 덜 냅니다. 다만 첫 달 납입액이 원리금균등보다 <b>약 ' + comma(monthly * 10000) + '원</b> 많고, 매달 납입액이 줄어듭니다.';
+    } else {
+      el.innerHTML = '두 방식의 총 이자 차이가 거의 없습니다. <b>매월 같은 금액</b>이 편하면 원리금균등상환이 유리합니다.';
+    }
+
+    // 원금 vs 이자 비중
+    var totEq = c.L + c.eqInt, totPr = c.L + c.prInt;
+    var kEq = totEq > 0 ? c.eqInt / totEq * 100 : 0;
+    var kPr = totPr > 0 ? c.prInt / totPr * 100 : 0;
+    $('lnEqP').style.width = (100 - kEq) + '%';
+    $('lnEqK').style.width = kEq + '%';
+    $('lnPrP').style.width = (100 - kPr) + '%';
+    $('lnPrK').style.width = kPr + '%';
+    $('lnEqP').textContent = (100 - kEq) >= 18 ? '원금' : '';
+    $('lnEqK').textContent = kEq >= 18 ? '이자 ' + kEq.toFixed(0) + '%' : '';
+    $('lnPrP').textContent = (100 - kPr) >= 18 ? '원금' : '';
+    $('lnPrK').textContent = kPr >= 18 ? '이자 ' + kPr.toFixed(0) + '%' : '';
+
+    // 주요 시점 요약표
+    var points = [1, 12, 60, 120, 240, 360, c.n];
+    var rows = [], seen = {};
+    for (var p = 0; p < points.length; p++) {
+      var k = points[p];
+      if (k < 1 || k > c.n || seen[k]) continue;
+      seen[k] = 1;
+      rows.push(k);
+    }
+    rows.sort(function (a, b) { return a - b; });
+    var html = '';
+    for (var j = 0; j < rows.length; j++) {
+      var kk = rows[j];
+      var label = kk === c.n ? (Math.round(c.n / 12) + '년(만기)') : (kk % 12 === 0 ? (kk / 12) + '년' : kk + '개월');
+      html += '<tr><td>' + label + '</td><td>' + fmtMan(eqBal(c, kk)) + '</td><td>' + fmtMan(prBal(c, kk)) + '</td></tr>';
+    }
+    $('lnTableBody').innerHTML = html;
+  }
+
+  /* ── 이벤트 ── */
+  function setPreset(btn) {
+    var price = parseFloat(btn.getAttribute('data-price'));
+    if (!price) return;
+    $('lnPrice').value = price;
+    var all = $('lnPresets').getElementsByTagName('button');
+    for (var i = 0; i < all.length; i++) all[i].className = all[i] === btn ? 'on' : '';
+    renderMid();
+  }
+  function setRate(v) {
+    $('lnRate').value = v;
+    var all = $('lnRateQuick').getElementsByTagName('button');
+    for (var i = 0; i < all.length; i++) {
+      all[i].className = parseFloat(all[i].getAttribute('data-rate')) === parseFloat(v) ? 'on' : '';
+    }
+    renderMid();
+  }
+
+  function init() {
+    var presets = $('lnPresets');
+    if (presets) {
+      presets.addEventListener('click', function (e) {
+        var t = e.target;
+        while (t && t !== presets && t.tagName !== 'BUTTON') t = t.parentNode;
+        if (t && t.tagName === 'BUTTON') setPreset(t);
+      });
+    }
+    var quick = $('lnRateQuick');
+    if (quick) {
+      quick.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t && t.tagName === 'BUTTON') setRate(parseFloat(t.getAttribute('data-rate')));
+      });
+    }
+    var rate = $('lnRate');
+    if (rate) rate.addEventListener('input', function () { setRate(parseFloat(rate.value)); });
+
+    var price = $('lnPrice');
+    if (price) price.addEventListener('input', function () {
+      var all = $('lnPresets').getElementsByTagName('button');
+      for (var i = 0; i < all.length; i++) {
+        all[i].className = parseFloat(all[i].getAttribute('data-price')) === parseFloat(price.value) ? 'on' : '';
+      }
+      renderMid();
+    });
+    var ratio = $('lnRatio'), term = $('lnTerm');
+    if (ratio) ratio.addEventListener('change', renderMid);
+    if (term) term.addEventListener('change', renderMid);
+
+    var loanEl = $('lnLoan');
+    if (loanEl) loanEl.addEventListener('input', function () { loanEdited = true; renderLoan(); });
+    var lr = $('lnLoanRate'), ly = $('lnYears'), lg = $('lnGrace');
+    if (lr) lr.addEventListener('change', renderLoan);
+    if (ly) ly.addEventListener('change', renderLoan);
+    if (lg) lg.addEventListener('change', renderLoan);
+
+    renderMid();
+  }
+
+  /* ── 열기 / 닫기 / 예약 연동 ── */
+  function loanOpen() {
+    var pop = $('umilynnLoanPopup');
+    if (!pop) return;
+    pop.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    renderMid();
+    try { pop.scrollTop = 0; } catch (e) {}
+  }
+  function loanClose() {
+    var pop = $('umilynnLoanPopup');
+    if (pop) pop.classList.remove('on');
+    document.body.style.overflow = '';
+  }
+  function loanGoReserve() {
+    var note = $('f-note');
+    var m = midCalc();
+    var c = loanCalc();
+    if (note) {
+      note.value = '[중도금 무이자 계산] 분양가 ' + fmtMan(m.P) +
+        ' / 중도금 ' + fmtMan(m.mid) + ' 전액 무이자 → 일반 이자후불제 대비 약 ' + comma(m.interest) + '만 원 절감' +
+        ' / 잔금 대출 ' + fmtMan(c.L) + ' · ' + c.years + '년 ' + c.r.toFixed(1) + '% · 원리금균등 월 ' + comma(c.eqPay * 10000) + '원' +
+        ' (원금균등 총이자 ' + fmtMan(c.prInt) + ' / 원리금균등 총이자 ' + fmtMan(c.eqInt) + ')' +
+        ' → 이 자금 계획으로 방문 상담 희망';
+      try { note.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+    }
+    loanClose();
+    var r = $('reserve');
+    if (r) { try { r.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { location.hash = 'reserve'; } }
+    return false;
+  }
+
+  window.loanOpen = loanOpen;
+  window.loanClose = loanClose;
+  window.loanGoReserve = loanGoReserve;
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) loanClose();
+  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!--/LOAN-BODY-->
+
+
+
 </body>
 </html>
