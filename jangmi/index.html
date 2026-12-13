@@ -1057,7 +1057,8 @@ function rtBasisLabel(ref, item){
   var c = ref.c, b = ref.b;
   var name = c.kind === 'pre' ? '분양권' : '매매';
   var u = rtUnitLabel(b);
-  return '📊 ' + name + ' 실거래 중앙' + (u ? ' (' + u + ')' : '');
+  var tail = u ? ' (' + u + ')' : (ref.exact === false ? ' (' + b.a + '㎡ 단일)' : '');
+  return '📊 ' + name + ' 실거래 중앙' + tail;
 }
 function rtBlockNote(item){
   var t = String(item.title || '');
@@ -1074,13 +1075,14 @@ function rtBarHtml(ref, price){
   if (hi <= lo) { hi = lo + 1; }
   function pos(v){ return Math.max(2, Math.min(98, (v - lo) / (hi - lo) * 100)); }
   var pm = pos(b.med), pp = pos(price);
-  return '<div class="rt-bar" title="실거래 분포 ' + rtWon(lo) + ' ~ ' + rtWon(hi) + '">'
+  return '<div class="rt-bar" title="' + (b.lo === b.hi ? '실거래 1건 ' + rtWon(b.lo) : '실거래 분포 ' + rtWon(lo) + ' ~ ' + rtWon(hi)) + '">'
     + '<span class="rt-med" style="left:' + pm + '%"></span>'
     + '<span class="rt-dot" style="left:' + pp + '%"></span>'
     + '</div>';
 }
 function rtTradeHtml(item){
-  if (item.type === '전세' || item.type === '월세') return rtJeonseHtml(item);
+  if (item.type === '월세') return '';
+  if (item.type === '전세') return rtJeonseHtml(item);
   var ref = rtSaleRef(item);
   if (!ref) {
     var miss = REAL_TRADE_MISS[item.title];
@@ -1104,7 +1106,7 @@ function rtTradeHtml(item){
 }
 function rtJeonseHtml(item){
   var f = rtBlock(REAL_JEONSE, item);
-  if (!f || !f.b) return '';
+  if (!f || !f.b || f.b.n < 3) return '';
   var b = f.b, price = rtPrice(item);
   if (price == null) return '';
   var tone = rtTone(price, b.med);
