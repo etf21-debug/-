@@ -834,9 +834,9 @@
       <div class="title-banner-row">
         <h1>왕교수 복리 연구소</h1>
       </div>
-      <a href="https://etf21-debug.github.io/-/stock-fortune/" target="_blank" rel="noopener" style="display:block;width:100%;max-width:460px;margin:10px 0 8px;border:1.5px solid rgba(212,175,55,.78);border-radius:14px;overflow:hidden;background:#0D3B34;box-shadow:0 8px 22px -10px rgba(13,59,52,.42);" aria-label="AI가 풀어주는 주역 · 나에게 맞는 종목 찾아드려요 바로가기">
+      <button type="button" onclick="document.getElementById('stockFortunePopup').style.display='flex'" style="display:block;width:100%;max-width:460px;padding:0;margin:10px 0 8px;border:1.5px solid rgba(212,175,55,.78);border-radius:14px;overflow:hidden;background:#0D3B34;cursor:pointer;box-shadow:0 8px 22px -10px rgba(13,59,52,.42);" aria-label="AI가 풀어주는 주역 · 나에게 맞는 종목 찾아드려요 바로가기">
         <img src="ai_iching_stock_banner.png" alt="AI가 풀어주는 주역 · 나에게 맞는 종목 찾아드려요 · 주식 바닥 적립" style="display:block;width:100%;height:auto;max-height:175px;object-fit:cover;">
-      </a>
+      </button>
       <p class="sub">QQQ·QLD·TQQQ 등 대표 지수 7개, 미국채 20년+(TLT·UBT·TMF), 나스닥100 대표 종목 8개를 실제 일간 데이터로 학습·비교해 보세요. 원화(₩)와 달러($) 중 골라 계산할 수 있어요. (과거 데이터 교육용)</p>
     </div>
   </header>
@@ -3504,6 +3504,16 @@ document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" || e.keyCode === 27) closeEtfMapModal();
 });
 </script>
+
+<div id="stockFortunePopup" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,30,26,.65);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:18px;">
+  <div style="width:100%;max-width:390px;background:#FFFDF7;border:2px solid #D4AF37;border-radius:20px;padding:22px 20px;box-shadow:0 24px 48px rgba(0,0,0,.3);text-align:center;color:#0D3B34;">
+    <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:#0D3B34;color:#FFE28A;font-size:12px;font-weight:800;margin-bottom:10px;">🔮 AI 주역 주식운세 · 바닥 적립</div>
+    <h3 style="margin:0 0 10px;font-size:18px;line-height:1.45;font-weight:900;color:#0D3B34;">AI가 주역으로 선정하는 종목<br>투자는 각자의 책임입니다.</h3>
+    <p style="margin:0 0 16px;font-size:13px;line-height:1.55;color:#475569;">주역 64괘·오행 운세와 주요 지수 바닥 적립 신호를 학습·참고용으로 바로 확인해 보세요.</p>
+    <a href="https://etf21-debug.github.io/-/stock-fortune/" target="_blank" rel="noopener" onclick="document.getElementById('stockFortunePopup').style.display='none'" style="display:block;width:100%;padding:13px 16px;border-radius:12px;background:linear-gradient(135deg,#0D3B34,#14544A);color:#FFE28A;font-size:15px;font-weight:900;text-decoration:none;border:1.5px solid #D4AF37;box-sizing:border-box;">🚀 주역 주식운세 보러가기 →</a>
+    <button type="button" onclick="document.getElementById('stockFortunePopup').style.display='none'" style="margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid #E2E8F0;background:#F8FAFC;color:#475569;font-size:13px;font-weight:700;cursor:pointer;">닫기</button>
+  </div>
+</div>
 
 </body>
 </html>
