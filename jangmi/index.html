@@ -145,12 +145,28 @@
   }
   .sp-chip.active b{color:#FFE28A}
   .sp-chip.active i{color:#D6E3DA}
+  .sp-birth-lbl{display:block;font-size:11px;font-weight:800;color:#6B6A60;margin:0 0 4px 2px;letter-spacing:-.1px}
   .sp-birth{display:flex;gap:6px}
   .sp-birth input{
     flex:1;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
     font-family:inherit;font-size:13px;font-weight:700;color:var(--navy-950);background:#fff;outline:none;
   }
   .sp-birth input:focus{border-color:var(--navy-800)}
+  /* 📅 생년월일 — 다크(자동 어둡게 포함)에서도 글자·테두리가 또렷하게 */
+  .sp-birth input[type="date"]{color-scheme:light}
+  @media (prefers-color-scheme:dark){
+    .sp-birth-lbl{color:#C6D6CB}
+    .sp-birth input[type="date"]{
+      color-scheme:dark;background:#0A2B25;color:#fff;border-color:rgba(212,175,55,.6);
+    }
+    .sp-birth input[type="date"]::-webkit-datetime-edit,
+    .sp-birth input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+    .sp-birth input[type="date"]::-webkit-datetime-edit-text,
+    .sp-birth input[type="date"]::-webkit-datetime-edit-month-field,
+    .sp-birth input[type="date"]::-webkit-datetime-edit-day-field,
+    .sp-birth input[type="date"]::-webkit-datetime-edit-year-field{color:#fff}
+    .sp-birth input[type="date"]::-webkit-calendar-picker-indicator{opacity:.95}
+  }
   .sp-birth button{
     flex:0 0 auto;padding:9px 12px;border:0;border-radius:10px;cursor:pointer;white-space:nowrap;
     background:linear-gradient(135deg,var(--coral-light),var(--coral) 60%,var(--coral-deep));color:#fff;
@@ -229,13 +245,15 @@
   .us-go{background:var(--navy-900);color:#FFE28A}
   .ys-go{background:#fff;color:#C85A53}
 
-  /* 🧭 주역 배너 (하단) */
+  /* 🧭 주역 배너 (매물 목록 바로 위) */
   .iching-banner{
     display:block;width:100%;max-width:620px;padding:0;margin:6px auto 0;border:1.5px solid rgba(212,175,55,.75);
     border-radius:16px;overflow:hidden;background:#0D3B34;cursor:pointer;
     box-shadow:0 10px 24px -18px rgba(13,59,52,.85);
   }
   .iching-banner img{display:block;width:100%;height:auto}
+  .iching-slot{margin:16px 0 18px}
+  .iching-slot .iching-banner{margin:0 auto}
 
   /* 🌊🪵🔥⛰️💎 사주 매물 카드 표시 */
   .b-saju{font-size:11px;font-weight:900;padding:3px 7px;border-radius:6px;background:#FFF6DC;color:#8A6A13;border:1px solid #EBD79B;white-space:nowrap}
@@ -463,7 +481,13 @@
   .ifield input::placeholder{color:#8FA79C}
   .ifield input:focus,.ifield select:focus{border-color:#D4AF37;background:rgba(255,255,255,.13)}
   .ifield select option{color:#1B241F;background:#fff}
-  .ifield input[type="date"]{color-scheme:dark}
+  .ifield input[type="date"]{color-scheme:dark;color:#fff}
+  .ifield input[type="date"]::-webkit-datetime-edit,
+  .ifield input[type="date"]::-webkit-datetime-edit-text,
+  .ifield input[type="date"]::-webkit-datetime-edit-month-field,
+  .ifield input[type="date"]::-webkit-datetime-edit-day-field,
+  .ifield input[type="date"]::-webkit-datetime-edit-year-field{color:#fff}
+  .ifield input[type="date"]::-webkit-calendar-picker-indicator{opacity:.9}
   .ifield-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media(max-width:380px){.ifield-row{grid-template-columns:1fr}}
   .ihint{font-size:11px;color:#9FB9AC;margin-top:4px;font-weight:600}
@@ -903,6 +927,7 @@
       <button class="sp-chip" type="button" data-elem="토" aria-pressed="false"><b>⛰️ 토</b><i>안정·신축</i></button>
       <button class="sp-chip" type="button" data-elem="금" aria-pressed="false"><b>💎 금</b><i>가치·급매</i></button>
     </div>
+    <label class="sp-birth-lbl" for="sajuBirth">📅 생년월일</label>
     <div class="sp-birth">
       <input id="sajuBirth" type="date" min="1930-01-01" aria-label="생년월일 (사주 오행 계산)">
       <button id="sajuRun" type="button">내 사주로 찾기</button>
@@ -1011,9 +1036,15 @@
       <p class="bargain-note">※ 오늘 확인된 매물 중 같은 단지·같은 전용면적 매물과 비교해 상대적으로 낮은 가격만 골랐습니다. 표시 금액은 확인일 기준이며, 계약 전 최신 조건을 전화로 확인해 드립니다.</p>
     </div>
 
+    <div class="iching-slot">
+      <button type="button" class="iching-banner" data-iching-open aria-label="AI 주역 오늘의 매물 · 이사 궁합 보기">
+        <img src="ai_iching_fortune_banner.png" alt="AI가 풀어주는 주역 오늘의 매물 · 내 사주·이사궁합·나에게 맞는 매물 실시간 찾아드려요">
+      </button>
+    </div>
+
     <div class="sec-head">
       <h2>📌 여수 추천 확인 매물</h2>
-      <span class="sec-count" id="countLabel">총 84건</span>
+      <span class="sec-count" id="countLabel">총 95건</span>
     </div>
 
     <div class="iching-match" id="ichingMatchNote" hidden></div>
@@ -1106,11 +1137,6 @@
     </div>
   </section>
 
-  <section style="padding:6px 0 0">
-    <button type="button" class="iching-banner" data-iching-open aria-label="AI 주역 오늘의 매물 · 이사 궁합 보기">
-      <img src="ai_iching_fortune_banner.png" alt="AI가 풀어주는 주역 오늘의 매물 · 내 사주·이사궁합·나에게 맞는 매물 실시간 찾아드려요">
-    </button>
-  </section>
 </div>
 
 <footer>
