@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """생성된 아이콘을 5개 사이트 폴더 + 루트 포털에 설치하고 manifest.json 을 쓴다."""
 import json, os, shutil
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "gh-yeosu-umilynn"))
@@ -43,13 +43,21 @@ SITES = {
 
 
 def maskable(src, size, dst):
-    """가운데 78%로 줄여 안전영역을 확보한 마스커블 아이콘"""
+    """가운데 78%로 줄여 안전영역을 확보한 마스커블 아이콘 (테두리 없이 feather 처리)"""
+    from PIL import ImageFilter
     im = Image.open(src).convert("RGB")
-    bg = im.getpixel((4, 4))
+    base = im.resize((size, size), Image.LANCZOS)
+    bg = base.filter(ImageFilter.GaussianBlur(size * 0.12))
     inner = int(round(size * 0.78))
-    im2 = im.resize((inner, inner), Image.LANCZOS)
-    canvas = Image.new("RGB", (size, size), bg)
-    canvas.paste(im2, ((size - inner) // 2, (size - inner) // 2))
+    art = im.resize((inner, inner), Image.LANCZOS)
+    mask = Image.new("L", (size, size), 0)
+    m = int(size * 0.055)
+    ImageDraw.Draw(mask).rounded_rectangle([m, m, size - m, size - m],
+                                           radius=int(size * 0.09), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(size * 0.02))
+    off = (size - inner) // 2
+    canvas = bg.copy()
+    canvas.paste(art, (off, off), mask.crop((off, off, off + inner, off + inner)))
     canvas.save(dst, optimize=True)
 
 
@@ -60,8 +68,8 @@ def main():
         assert os.path.isdir(dst), dst
         for f in ("icon-512.png", "icon-192.png", "apple-touch-icon.png", "favicon.ico"):
             shutil.copyfile(os.path.join(src, f), os.path.join(dst, f))
-        maskable(os.path.join(src, "icon-512.png"), 512, os.path.join(dst, "icon-512-maskable.png"))
-        maskable(os.path.join(src, "icon-512.png"), 192, os.path.join(dst, "icon-192-maskable.png"))
+        for f in ("icon-512-maskable.png", "icon-192-maskable.png"):
+            shutil.copyfile(os.path.join(src, f), os.path.join(dst, f))
 
         manifest = {
             "name": cfg["name"],

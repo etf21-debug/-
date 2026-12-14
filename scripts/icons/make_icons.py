@@ -27,20 +27,25 @@ def load_mask(name):
     return im.crop(bbox)
 
 
-def stamp_text(img, mask_name, cx, cy, height, color, shadow=0.0, glow=None, glow_alpha=0):
+def stamp_text(cont, mask_name, cx, cy, height, color, shadow=0.0, glow=None, glow_alpha=0):
     m = load_mask(mask_name)
     th = int(height)
     tw = int(round(th * m.size[0] / m.size[1]))
     m = m.resize((tw, th), Image.LANCZOS)
     x0, y0 = int(cx - tw / 2), int(cy - th / 2)
     if glow:
-        a = m.filter(ImageFilter.GaussianBlur(max(2, int(tw * 0.045))))
-        img.paste(Image.new("RGBA", (tw, th), tuple(glow) + (glow_alpha,)), (x0, y0), a)
+        a = m.filter(ImageFilter.GaussianBlur(max(2, int(tw * 0.045)))).point(lambda v: int(v * glow_alpha / 255))
+        lay = Image.new("RGBA", (tw, th), tuple(glow) + (255,))
+        lay.putalpha(a)
+        cont.alpha_composite(lay, (x0, y0))
     if shadow:
-        a = m.filter(ImageFilter.GaussianBlur(max(2, int(tw * 0.025))))
-        img.paste(Image.new("RGBA", (tw, th), (0, 0, 0, int(255 * shadow))),
-                  (x0 + int(tw * 0.012), y0 + int(th * 0.035)), a)
-    img.paste(Image.new("RGBA", (tw, th), tuple(color) + (255,)), (x0, y0), m)
+        a = m.filter(ImageFilter.GaussianBlur(max(2, int(tw * 0.025)))).point(lambda v: int(v * shadow))
+        lay = Image.new("RGBA", (tw, th), (0, 0, 0, 255))
+        lay.putalpha(a)
+        cont.alpha_composite(lay, (x0 + int(tw * 0.012), y0 + int(th * 0.035)))
+    lay = Image.new("RGBA", (tw, th), tuple(color) + (255,))
+    lay.putalpha(m)
+    cont.alpha_composite(lay, (x0, y0))
     return th
 
 
@@ -83,7 +88,8 @@ def wave(d, y, amp, period, width, color, phase=0.0, x0=-0.05, x1=1.05, n=240):
 # ---------------------------------------------------------------- 1. 우미린 분양
 def icon_umilynn():
     img = gradient("#10513D", "#04241C", glow="#1EA97C", glow_alpha=105)
-    d = ImageDraw.Draw(img)
+    cont = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    d = ImageDraw.Draw(cont)
     GOLD = hexc("#FACC15")
     GOLD2 = hexc("#FDE68A")
     DEEP = hexc("#052E22")
@@ -110,14 +116,15 @@ def icon_umilynn():
     wave(d, 0.512, 0.012, 0.36, 0.012, GOLD + (185,))
     wave(d, 0.548, 0.010, 0.30, 0.009, GOLD + (110,), phase=1.6)
 
-    stamp_text(img, "word1.png", 0.5 * W, 0.757 * W, 0.212 * W, GOLD)
-    return img
+    stamp_text(cont, "word1.png", 0.5 * W, 0.757 * W, 0.212 * W, GOLD)
+    return img, cont
 
 
 # ---------------------------------------------------------------- 2. 브리핑북
 def icon_deck():
     img = gradient("#0C674C", "#03302A", glow="#2FD8A0", glow_alpha=95)
-    d = ImageDraw.Draw(img)
+    cont = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    d = ImageDraw.Draw(cont)
     GOLD = hexc("#FACC15")
     CREAM = hexc("#FFFDF5")
     INK = hexc("#0B4A3A")
@@ -138,14 +145,15 @@ def icon_deck():
         d.rounded_rectangle([0.236 * W, yl, 0.428 * W, yl + 0.023 * W], radius=0.011 * W, fill=INK + (240,))
         d.rounded_rectangle([0.572 * W, yl, 0.764 * W, yl + 0.023 * W], radius=0.011 * W, fill=INK + (240,))
 
-    stamp_text(img, "word2.png", 0.5 * W, 0.757 * W, 0.212 * W, GOLD)
-    return img
+    stamp_text(cont, "word2.png", 0.5 * W, 0.757 * W, 0.212 * W, GOLD)
+    return img, cont
 
 
 # ---------------------------------------------------------------- 3. 장미부동산
 def icon_jangmi():
     img = gradient("#B41D43", "#5C0A22", glow="#E11D48", glow_alpha=125)
-    d = ImageDraw.Draw(img)
+    cont = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    d = ImageDraw.Draw(cont)
     GOLD = hexc("#FFD24A")
     PINK = hexc("#FCA5B8")
     ROSE = hexc("#FB7185")
@@ -169,14 +177,15 @@ def icon_jangmi():
     d.ellipse([cx - R * 0.33, cy - R * 0.33, cx + R * 0.33, cy + R * 0.33], fill=DEEP)
     d.ellipse([cx - R * 0.13, cy - R * 0.13, cx + R * 0.13, cy + R * 0.13], fill=hexc("#FDA4AF"))
 
-    stamp_text(img, "word3.png", 0.5 * W, 0.757 * W, 0.212 * W, hexc("#FFFFFF"))
-    return img
+    stamp_text(cont, "word3.png", 0.5 * W, 0.757 * W, 0.212 * W, hexc("#FFFFFF"))
+    return img, cont
 
 
 # ---------------------------------------------------------------- 4. 왕교수 복리
 def icon_etf21():
     img = gradient("#182743", "#080F1C", glow="#1E3A8A", glow_alpha=130)
-    d = ImageDraw.Draw(img)
+    cont = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    d = ImageDraw.Draw(cont)
     GOLD = hexc("#FACC15")
     JADE = hexc("#34D399")
 
@@ -199,14 +208,15 @@ def icon_etf21():
     d.polygon([(tx + 0.070 * W, ty - 0.010 * W), (tx - 0.030 * W, ty - 0.056 * W),
                (tx - 0.012 * W, ty + 0.050 * W)], fill=GOLD)
 
-    stamp_text(img, "word4.png", 0.5 * W, 0.757 * W, 0.212 * W, GOLD)
-    return img
+    stamp_text(cont, "word4.png", 0.5 * W, 0.757 * W, 0.212 * W, GOLD)
+    return img, cont
 
 
 # ---------------------------------------------------------------- 5. 주역 주식운세
 def icon_fortune():
     img = gradient("#11463A", "#03150F", glow="#0F766E", glow_alpha=120)
-    d = ImageDraw.Draw(img)
+    cont = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    d = ImageDraw.Draw(cont)
     GOLD = hexc("#FACC15")
     JADE = hexc("#5EEAD4")
 
@@ -234,14 +244,15 @@ def icon_fortune():
     d.ellipse([cx - r0 * 0.105, cy + r0 * 0.5 - r0 * 0.105,
                cx + r0 * 0.105, cy + r0 * 0.5 + r0 * 0.105], fill=JADE)
 
-    stamp_text(img, "word5.png", 0.5 * W, 0.762 * W, 0.212 * W, GOLD)
-    return img
+    stamp_text(cont, "word5.png", 0.5 * W, 0.762 * W, 0.212 * W, GOLD)
+    return img, cont
 
 
 # ---------------------------------------------------------------- 6. 루트 포털
 def icon_portal():
     img = gradient("#2C2214", "#0B0906", glow="#B45309", glow_alpha=140)
-    d = ImageDraw.Draw(img)
+    cont = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+    d = ImageDraw.Draw(cont)
     GOLD = hexc("#FACC15")
     AMBER = hexc("#FB923C")
 
@@ -252,14 +263,31 @@ def icon_portal():
         d.rounded_rectangle([x * W, y * W, (x + w) * W, (y + h) * W],
                             radius=0.055 * W, fill=col)
 
-    stamp_text(img, "word6.png", 0.5 * W, 0.757 * W, 0.212 * W, GOLD)
-    return img
+    stamp_text(cont, "word6.png", 0.5 * W, 0.757 * W, 0.212 * W, GOLD)
+    return img, cont
 
 
 # ---------------------------------------------------------------- output
-def save_all(img, folder):
+def compose(layers, scale=1.0):
+    bg, cont = layers
+    out = bg.copy()
+    if scale >= 0.999:
+        out.alpha_composite(cont)
+    else:
+        w = int(round(W * scale))
+        small = cont.resize((w, w), Image.LANCZOS)
+        off = (W - w) // 2
+        out.alpha_composite(small, (off, off))
+    return out
+
+
+def save_all(img, folder, maskable=False):
     os.makedirs(folder, exist_ok=True)
     base = img.resize((S, S), Image.LANCZOS).convert("RGB")
+    if maskable:
+        base.save(os.path.join(folder, "icon-512-maskable.png"), optimize=True)
+        base.resize((192, 192), Image.LANCZOS).save(os.path.join(folder, "icon-192-maskable.png"), optimize=True)
+        return base
     base.save(os.path.join(folder, "icon-512.png"), optimize=True)
     base.resize((192, 192), Image.LANCZOS).save(os.path.join(folder, "icon-192.png"), optimize=True)
     base.resize((180, 180), Image.LANCZOS).save(os.path.join(folder, "apple-touch-icon.png"), optimize=True)
@@ -316,9 +344,11 @@ def preview(imgs):
 def main():
     imgs = {}
     for key, fn in ICONS.items():
-        img = fn()
+        layers = fn()
+        img = compose(layers, 1.0)
         imgs[key] = img
         save_all(img, os.path.join(OUT, key))
+        save_all(compose(layers, 0.78).resize((S, S), Image.LANCZOS), os.path.join(OUT, key), maskable=True)
         print("saved", key)
     preview(imgs)
 
