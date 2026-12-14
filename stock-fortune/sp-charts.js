@@ -169,7 +169,7 @@
     var upT = (v.gender === 'F' ? YIN_T : YANG_T)[strongEl];
     var lowT = (v.gender === 'F' ? YIN_T : YANG_T)[fillEl];
     var hex = HEXMAP[upT + lowT] || HEXES[0];
-    var bits = TRIGRAM_BITS[upT] + TRIGRAM_BITS[lowT];
+    var bits = TRIGRAM_BITS[lowT] + TRIGRAM_BITS[upT];  /* 아래 효부터 위로 */
 
     var pillarsCard = '<div class="sp-card">'
       + '<div class="pf-head">① 사주 4주와 오행 비중</div>'
