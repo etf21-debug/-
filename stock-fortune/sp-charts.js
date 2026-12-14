@@ -8,6 +8,13 @@
 (function () {
   'use strict';
 
+  var DIAG = (window.__SPDIAG = window.__SPDIAG || []);
+  function diag(m) { try { DIAG.push(m); } catch (e) { } }
+  diag('start');
+  window.addEventListener('error', function (e) {
+    try { DIAG.push('ERR:' + e.message + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno + ':' + e.colno); } catch (x) { }
+  });
+
   var $ = function (id) { return document.getElementById(id); };
   var ELEM_ORDER = ['목', '화', '토', '금', '수'];
   var DATA = window.OHLCV || null;
@@ -437,12 +444,14 @@
 
   function drawChart() {
     try { drawChartInner(); } catch (e) {
+      diag('draw:catch:' + (e && e.message ? e.message : e));
       var el = $('chRead');
       if (el) el.innerHTML = '차트를 그리지 못했습니다. 페이지를 새로 고침해 주세요. (' + (e && e.message ? e.message : e) + ')';
     }
   }
 
   function drawChartInner() {
+    diag('draw:begin');
     var cv = $('chCanvas');
     if (!cv) return;
     if (!DATA || !hasSym(CH.sym)) {
@@ -802,7 +811,9 @@
 
   /* ── 5. 초기화 ───────────────────────────────────────────────────────── */
   function init() {
+    diag('init');
     /* 사주 폼 */
+    diag('init:saju');
     var calChips = document.querySelectorAll('#spCal .chip');
     Array.prototype.forEach.call(calChips, function (b) {
       b.addEventListener('click', function () {
@@ -846,14 +857,16 @@
       }
     } catch (e) { }
 
-    /* 차트 */
+    diag('init:chart');
     if (!DATA) {
       renderSymChips();
       return;
     }
     if (!hasSym(CH.sym)) CH.sym = Object.keys(DATA.symbols)[0];
     renderSymChips();
+    diag('init:chips');
 
+    diag('init:range');
     Array.prototype.forEach.call($('chRange').querySelectorAll('.chip'), function (b) {
       b.addEventListener('click', function () {
         CH.range = +b.getAttribute('data-r');
@@ -871,6 +884,7 @@
       });
     });
 
+    diag('init:canvas');
     var cv = $('chCanvas');
     function posIndex(ev) {
       var r = cv.getBoundingClientRect();
@@ -896,7 +910,9 @@
       rt = setTimeout(drawChart, 150);
     });
 
+    diag('init:draw');
     drawChart();
+    diag('init:done');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
