@@ -8,13 +8,6 @@
 (function () {
   'use strict';
 
-  var DIAG = (window.__SPDIAG = window.__SPDIAG || []);
-  function diag(m) { try { DIAG.push(m); } catch (e) { } }
-  diag('start');
-  window.addEventListener('error', function (e) {
-    try { DIAG.push('ERR:' + e.message + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno + ':' + e.colno); } catch (x) { }
-  });
-
   var $ = function (id) { return document.getElementById(id); };
   var ELEM_ORDER = ['목', '화', '토', '금', '수'];
   var DATA = window.OHLCV || null;
@@ -224,7 +217,7 @@
     /* 종목 카드 */
     var stk = '<div class="sp-card">'
       + '<div class="pf-head">③ 사주에 맞는 학습·관찰 종목</div>'
-      + '<div class="sp-kv" style="margin-bottom:8px;">보완 기운 <b>' + (yong.length ? yong.join('·') : '—') + '</b>을 종목으로 옮긴 목록입니다. 종목을 누르면 아래 차트가 바로 그 종목으로 바뀝니다.</div>'
+      + '<div class="sp-kv" style="margin-bottom:8px;">보완 기운 <b>' + (yong.length ? yong.join('·') : '—') + '</b>를 종목으로 옮긴 목록입니다. 종목을 누르면 아래 차트가 바로 그 종목으로 바뀝니다.</div>'
       + '<div class="stk-grid">';
 
     yong.forEach(function (E, idx) {
@@ -442,14 +435,12 @@
 
   function drawChart() {
     try { drawChartInner(); } catch (e) {
-      diag('draw:catch:' + (e && e.message ? e.message : e));
       var el = $('chRead');
       if (el) el.innerHTML = '차트를 그리지 못했습니다. 페이지를 새로 고침해 주세요. (' + (e && e.message ? e.message : e) + ')';
     }
   }
 
   function drawChartInner() {
-    diag('draw:begin');
     var cv = $('chCanvas');
     if (!cv) return;
     if (!DATA || !hasSym(CH.sym)) {
@@ -717,7 +708,7 @@
       + '<span class="' + (chg >= 0 ? 'up' : 'down') + '" style="font-weight:800">' + (chg >= 0 ? '+' : '') + fmt(chg, 2) + '%</span>'
       + '<span style="font-size:10.5px">20' + S.d[i].slice(0, 2) + '-' + S.d[i].slice(2, 4) + '-' + S.d[i].slice(4, 6) + ' 종가 · ' + esc(S.role) + '</span>';
     var m = $('chAsOf');
-    if (m) m.textContent = '기준 ' + DATA.meta.asOf + ' · Yahoo Finance 일간';
+    if (m) m.textContent = '기준 20' + S.d[i].slice(0, 2) + '-' + S.d[i].slice(2, 4) + '-' + S.d[i].slice(4, 6) + ' 종가 · Yahoo Finance 일간';
   }
   function updateLegend() {
     var el = $('chLeg'), h = '';
@@ -779,7 +770,11 @@
     var vcls = vr >= 150 ? 'p-neg' : vr >= 110 ? 'p-pos' : vr >= 75 ? 'p-mid' : 'p-neg';
     rows.push({
       k: '④ 거래량', b: vw, cls: vcls,
-      t: '오늘 <b>' + fmtVol(S.v[i]) + '천주</b> / 20일 평균 <b>' + fmtVol(I.vma[i] || 0) + '천주</b> = <b>' + fmt(vr, 0) + '%</b> — 종가는 전일보다 <b>' + (c >= S.c[i - 1] ? '+' : '−') + fmt(Math.abs(c / S.c[i - 1] - 1) * 100, 2) + '%</b>, 가격과 거래량이 ' + ((c >= S.c[i - 1] && vr >= 110) ? '같은 방향(매수 유입)' : (c < S.c[i - 1] && vr >= 110) ? '반대 방향(매도 물량)' : '엇갈림 없이 한산')
+      t: '오늘 <b>' + fmtVol(S.v[i]) + '천주</b> / 20일 평균 <b>' + fmtVol(I.vma[i] || 0) + '천주</b> = <b>' + fmt(vr, 0) + '%</b> — 종가는 전일보다 <b>' + (c >= S.c[i - 1] ? '+' : '−') + fmt(Math.abs(c / S.c[i - 1] - 1) * 100, 2) + '%</b>, ' + ((c >= S.c[i - 1] && vr >= 110) ? '가격 상승과 거래량 증가가 같은 방향(매수 유입)'
+        : (c < S.c[i - 1] && vr >= 110) ? '가격 하락에 거래량이 늘어 매도 물량 출회'
+        : (c >= S.c[i - 1] && vr < 75) ? '가격은 올랐지만 거래량이 한산해 힘이 약한 반등'
+        : (c < S.c[i - 1] && vr < 75) ? '가격과 거래량 모두 잠잠한 조정'
+        : '가격과 거래량이 평균 수준에서 함께 움직임')
     });
     /* ⑤ 스토캐스틱 */
     var K = I.K[i], D = I.D[i];
@@ -809,9 +804,7 @@
 
   /* ── 5. 초기화 ───────────────────────────────────────────────────────── */
   function init() {
-    diag('init');
     /* 사주 폼 */
-    diag('init:saju');
     var calChips = document.querySelectorAll('#spCal .chip');
     Array.prototype.forEach.call(calChips, function (b) {
       b.addEventListener('click', function () {
@@ -855,16 +848,18 @@
       }
     } catch (e) { }
 
-    diag('init:chart');
     if (!DATA) {
       renderSymChips();
       return;
     }
     if (!hasSym(CH.sym)) CH.sym = Object.keys(DATA.symbols)[0];
+    if (window.innerWidth < 760) {
+      CH.range = 126;
+      var rch = $('chRange').querySelectorAll('.chip');
+      Array.prototype.forEach.call(rch, function (x) { x.classList.toggle('on', x.getAttribute('data-r') === '126'); });
+    }
     renderSymChips();
-    diag('init:chips');
 
-    diag('init:range');
     Array.prototype.forEach.call($('chRange').querySelectorAll('.chip'), function (b) {
       b.addEventListener('click', function () {
         CH.range = +b.getAttribute('data-r');
@@ -882,7 +877,6 @@
       });
     });
 
-    diag('init:canvas');
     var cv = $('chCanvas');
     function posIndex(ev) {
       var r = cv.getBoundingClientRect();
@@ -908,9 +902,7 @@
       rt = setTimeout(drawChart, 150);
     });
 
-    diag('init:draw');
     drawChart();
-    diag('init:done');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
