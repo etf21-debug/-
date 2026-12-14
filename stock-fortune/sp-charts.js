@@ -415,7 +415,6 @@
     ELEM_ORDER.forEach(function (el) {
       var list = symListOf(el);
       if (!list.length) return;
-      var on = list.indexOf(CH.sym) >= 0;
       h += '<div class="ch-grp"><span class="ch-el el-' + el + '">' + el + '</span>';
       list.forEach(function (s) {
         h += '<button type="button" class="ch-sym' + (CH.sym === s ? ' on' : '') + '" data-sym="' + s + '">' + SHORT[s] + '</button>';
@@ -432,7 +431,6 @@
         syncStkButtons();
       });
     });
-    if (on) { /* noop */ }
   }
   function syncStkButtons() {
     Array.prototype.forEach.call(document.querySelectorAll('#spResult .stk-btn'), function (b) {
