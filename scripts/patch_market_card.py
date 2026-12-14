@@ -62,7 +62,7 @@ GRID_NEW = '    <div class="mk-grid" id="mkGrid">' + "".join(
 ) + "\n    </div>"
 
 SCRIPTS = """<script src="market-snapshot.js"></script>
-<script src="market-live.js"></script>
+<script src="market-live.js?v=20261215"></script>
 </body>"""
 
 CADENCE_OLD = """    </details>
