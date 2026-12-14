@@ -117,13 +117,20 @@ def summarize(spec: dict, res: dict, now: dt.datetime) -> dict:
     kind = spec["fmt"]
     price = meta.get("regularMarketPrice")
     chg_pct = meta.get("regularMarketChangePercent")
-    if kind == "yield":
-        # 금리는 %가 아니라 %p(금리 포인트) 변화로 보여 준다
-        chg_pct = meta.get("regularMarketChange")
     if price is None and closes:
         price = closes[-1]
     if price is None:
         raise ValueError("no price for " + spec["symbol"])
+
+    # 직전 거래일 종가 (장중이면 마지막 봉이 당일 봉)
+    prev_close = closes[-2] if len(closes) >= 2 else None
+    if kind == "yield":
+        # 금리는 %가 아니라 %p(금리 포인트) 변화로 보여 준다
+        chg_pct = meta.get("regularMarketChange")
+        if chg_pct is None and prev_close:
+            chg_pct = price - prev_close
+    elif chg_pct is None and prev_close:
+        chg_pct = (price / prev_close - 1) * 100
 
     # 1개월 등락률(거래일 22일 전 종가 기준)
     chg1m = None
