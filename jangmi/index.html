@@ -3660,11 +3660,10 @@ function jsxCopy(kind) {
   var box = document.getElementById("jsxCopyBox");
   var done = function (ok) {
     var label = kind === "yt" ? "유튜브" : (kind === "tt" ? "틱톡" : "당근");
+    if (box) { box.value = txt; box.style.display = "block"; }
     if (ok) {
-      jsxSetStatus("📋 " + label + " 제목·설명·해시태그를 복사했어요. 붙여넣기만 하면 됩니다.");
+      jsxSetStatus("📋 " + label + " 제목·설명·해시태그를 복사했어요. 붙여넣기가 안 되면 아래 칸을 길게 눌러 복사하세요.");
     } else if (box) {
-      box.value = txt;
-      box.style.display = "block";
       try { box.focus(); box.setSelectionRange(0, txt.length); } catch (e) {}
       jsxSetStatus("☝ " + label + " 문구를 아래 칸에 담았어요. 길게 눌러 전체 복사해 주세요.");
     }
