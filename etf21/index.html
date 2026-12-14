@@ -3494,8 +3494,7 @@ function shortsSyncControls() {
   if (lineEl) {
     const tail = ` · ${state.startDate.slice(0, 4)}년~ · 월 ${fmtExactWon(state.monthlyAmt)}`;
     if (compare && m) {
-      const etfAll = [1, 2, 3].map(l => (m.etfs && m.etfs[l]) || "").filter(Boolean).join("·");
-      lineEl.innerHTML = `현재: <strong>${m.name}</strong> 1·2·3배 모두비교${etfAll && !isStockIdx(state.idx) ? " (" + etfAll + ")" : ""}${tail}`;
+      lineEl.innerHTML = `현재: <strong>${m.name}</strong> 1·2·3배 모두비교${tail}`;
     } else {
       const etf = (m && m.etfs && m.etfs[levN]) || "";
       lineEl.innerHTML = `현재: <strong>${m ? m.name : "-"}</strong>${levN > 1 ? " " + levN + "배" : ""}${etf ? " (" + etf + ")" : ""}${tail}`;
