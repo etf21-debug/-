@@ -14,6 +14,7 @@
   var REFRESH_MS = 60 * 1000;
   var lastOk = 0;
   var busy = false;
+  var fails = 0;
 
   function $(id) { return document.getElementById(id); }
 
@@ -63,10 +64,7 @@
   }
 
   function showLive(d) {
-    var extra = "";
-    if (d.session && d.session.us && d.session.us.state === "open") extra = " · 미국 장중";
-    else if (d.session && d.session.kr && d.session.kr.state === "open") extra = " · 한국 장중";
-    setLive("live", "실시간 시세 · " + stampOf(d) + " 갱신" + extra + " · 60초마다 자동");
+    setLive("live", "실시간 시세 · " + stampOf(d) + " 갱신");
   }
 
   function showSnapshot(d, why) {
@@ -101,12 +99,13 @@
       })
       .then(function (d) {
         if (timer) clearTimeout(timer);
-        if (render(d)) { showLive(d); lastOk = Date.now(); }
+        if (render(d)) { showLive(d); lastOk = Date.now(); fails = 0; }
         return d;
       })
       .catch(function (err) {
         if (timer) clearTimeout(timer);
-        if (!lastOk) showSnapshot(null, "통신 차단");
+        fails += 1;
+        if (!lastOk) showSnapshot(null, "");
         return null;
       })
       .then(function (d) {
@@ -120,13 +119,14 @@
     snapshotRender();          // 네트워크가 막혀도 화면은 최신 저장값으로
     fetchData();               // 곧바로 한 번
     setInterval(function () {
+      if (fails >= 2) return;   // 통신이 막힌 곳(앱 미니앱 등)에서는 자동 재시도를 멈춘다
       if (document.visibilityState === "visible") fetchData();
     }, REFRESH_MS);
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible" && Date.now() - lastOk > REFRESH_MS) fetchData();
+      if (document.visibilityState === "visible" && fails < 2 && Date.now() - lastOk > REFRESH_MS) fetchData();
     });
     var btn = $("mkRefresh");
-    if (btn) btn.addEventListener("click", function (e) { e.preventDefault(); fetchData(); });
+    if (btn) btn.addEventListener("click", function (e) { e.preventDefault(); fails = 0; fetchData(); });
   }
 
   window.MarketPulse = { refresh: fetchData, render: render };

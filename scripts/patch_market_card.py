@@ -14,12 +14,12 @@ import sys
 
 CSS_ANCHOR = "  /* 👔 하단 단일 상담 CTA */"
 CSS_ADD = """  /* 🌐 시장 온도 실시간 갱신 (2026-12-15) */
-  .mk-live { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: -2px 0 10px; font-size: 10.6px; font-weight: 700; color: var(--text-muted); }
+  .mk-live { display: flex; align-items: center; gap: 7px; margin: -2px 0 10px; font-size: 10.6px; font-weight: 700; color: var(--text-muted); }
   .mk-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
   .mk-live-dot.live { background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,.16); }
   .mk-live-dot.stale { background: #F59E0B; }
-  #mkLiveText { min-width: 0; word-break: keep-all; }
-  #mkRefresh { margin-left: auto; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 3px 9px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  #mkLiveText { flex: 1 1 auto; min-width: 0; word-break: keep-all; }
+  #mkRefresh { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 3px 9px; cursor: pointer; font-family: inherit; white-space: nowrap; }
   #mkRefresh:active { transform: scale(.96); }
   #mkRefresh.spin { opacity: .5; }
 
@@ -65,6 +65,16 @@ SCRIPTS = """<script src="market-snapshot.js"></script>
 <script src="market-live.js"></script>
 </body>"""
 
+CADENCE_OLD = """    </details>
+  </section>
+
+  <div class="layout">"""
+CADENCE_NEW = """    </details>
+    <div class="mk-foot" style="margin-top:8px;">🔄 한국·미국 장중에는 30분마다 새 시세를 자동으로 받아 두고, 이 화면은 열 때마다 · 60초마다 다시 받아옵니다. (장 마감 뒤에는 최근 종가 기준)</div>
+  </section>
+
+  <div class="layout">"""
+
 
 def patch(path: str) -> None:
     src = open(path, encoding="utf-8").read()
@@ -95,6 +105,10 @@ def patch(path: str) -> None:
     if 'src="market-live.js"' not in src:
         src = re.sub(r"</body>", SCRIPTS, src, count=1)
         notes.append("scripts")
+
+    if "30분마다 새 시세를 자동으로" not in src and src.count(CADENCE_OLD) == 1:
+        src = src.replace(CADENCE_OLD, CADENCE_NEW, 1)
+        notes.append("cadence-note")
 
     if src != before:
         open(path, "w", encoding="utf-8").write(src)
