@@ -779,6 +779,16 @@
   .mk-verdict { margin: 0 0 14px; padding: 10px 12px; border-radius: 11px; font-size: 12px; font-weight: 700; line-height: 1.6; color: var(--text); background: var(--primary-weak); border: 1px solid var(--border); word-break: keep-all; }
   .mk-verdict b { font-weight: 900; }
 
+  /* 🌐 시장 온도 실시간 갱신 (2026-12-15) */
+  .mk-live { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: -2px 0 10px; font-size: 10.6px; font-weight: 700; color: var(--text-muted); }
+  .mk-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
+  .mk-live-dot.live { background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,.16); }
+  .mk-live-dot.stale { background: #F59E0B; }
+  #mkLiveText { min-width: 0; word-break: keep-all; }
+  #mkRefresh { margin-left: auto; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 3px 9px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  #mkRefresh:active { transform: scale(.96); }
+  #mkRefresh.spin { opacity: .5; }
+
   /* 👔 하단 단일 상담 CTA */
   .consult-lead { font-size: 12.5px; line-height: 1.62; color: var(--text); margin-bottom: 10px; word-break: keep-all; }
   .consult-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
@@ -857,18 +867,19 @@
   <section class="card mk-card" id="marketPulse" aria-labelledby="mkTitle">
     <div class="mk-head">
       <div style="min-width:0;">
-        <div class="mk-title" id="mkTitle">🌐 오늘의 시장 온도 <span class="mk-asof">2026.12.11(금) 종가</span></div>
+        <div class="mk-title" id="mkTitle">🌐 오늘의 시장 온도 <span class="mk-asof" id="mkAsOf">불러오는 중…</span></div>
         <div class="mk-sub">계산 전에 지금 시장 위치를 20초로 확인하세요.</div>
       </div>
-      <span class="mk-fear">공포·탐욕 <b>24.5</b> · 극단적 공포</span>
+      <span class="mk-fear" id="mkFear">공포·탐욕 <b id="mkFearScore">–</b> · <span id="mkFearLabel">–</span></span>
     </div>
-    <div class="mk-grid">
-      <div class="mk-tile"><div class="n">S&amp;P 500</div><div class="v">7,066.17</div><div class="c mk-up">▲ +0.28%</div><div class="p">52주 고점 49%</div></div>
-      <div class="mk-tile"><div class="n">나스닥 100</div><div class="v">26,312.85</div><div class="c mk-up">▲ +1.28%</div><div class="p">52주 41% · 1개월 -7.3%</div></div>
-      <div class="mk-tile"><div class="n">코스피</div><div class="v">5,064.32</div><div class="c mk-down">▼ -5.36%</div><div class="p">52주 20% · 1개월 -5.2%</div></div>
-      <div class="mk-tile"><div class="n">원/달러</div><div class="v">1,323.70원</div><div class="c mk-down">▼ -0.49%</div><div class="p">달러 약세면 원화 자산에 유리</div></div>
-      <div class="mk-tile"><div class="n">미 10년물</div><div class="v">4.883%</div><div class="c mk-down">▼ -0.05%p</div><div class="p">금리↓ → 장기채(TLT) 순풍</div></div>
-      <div class="mk-tile"><div class="n">VIX 공포지수</div><div class="v">23.25</div><div class="c mk-down">▼ -11.36%</div><div class="p">20 넘으면 변동성 큰 구간</div></div>
+    <div class="mk-live"><span class="mk-live-dot" id="mkLiveDot"></span><span id="mkLiveText">시세 불러오는 중…</span><button type="button" id="mkRefresh" aria-label="시세 새로고침">↻ 새로고침</button></div>
+    <div class="mk-grid" id="mkGrid">
+      <div class="mk-tile" data-k="sp500"><div class="n">S&amp;P 500</div><div class="v">–</div><div class="c mk-flat">–</div><div class="p"></div></div>
+      <div class="mk-tile" data-k="ndx"><div class="n">나스닥 100</div><div class="v">–</div><div class="c mk-flat">–</div><div class="p"></div></div>
+      <div class="mk-tile" data-k="kospi"><div class="n">코스피</div><div class="v">–</div><div class="c mk-flat">–</div><div class="p"></div></div>
+      <div class="mk-tile" data-k="fx"><div class="n">원/달러</div><div class="v">–</div><div class="c mk-flat">–</div><div class="p"></div></div>
+      <div class="mk-tile" data-k="tnx"><div class="n">미 10년물</div><div class="v">–</div><div class="c mk-flat">–</div><div class="p"></div></div>
+      <div class="mk-tile" data-k="vix"><div class="n">VIX 공포지수</div><div class="v">–</div><div class="c mk-flat">–</div><div class="p"></div></div>
     </div>
     <details class="mk-cal">
       <summary><span>📅 이번 주·다음 달 핵심 일정</span><span class="mk-sum">리밸런싱 · 고용 · CPI · FOMC</span></summary>
@@ -4348,5 +4359,7 @@ document.addEventListener("keydown", function (e) {
   </div>
 </div>
 
+<script src="market-snapshot.js"></script>
+<script src="market-live.js"></script>
 </body>
 </html>

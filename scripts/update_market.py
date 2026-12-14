@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""왕교수 복리 연구소 — '오늘의 시장 온도' 실시간 시세 수집
+
+Yahoo Finance chart API(^GSPC · ^NDX · ^KS11 · KRW=X · ^TNX · ^VIX)와
+CNN Fear & Greed 지수를 받아 다음 파일을 만든다.
+
+  etf21/market-data.json      웹페이지·미니앱이 fetch 로 읽는 원본 데이터
+  etf21/market-snapshot.js    같은 내용을 window.MARKET_SNAPSHOT 으로 심은 파일
+                              (fetch 가 막힌 환경·오프라인 대체용)
+
+실패한 지표는 직전 market-data.json 값을 그대로 남기고 stale 표시를 한다.
+표준 라이브러리만 사용한다(의존성 없음).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+from zoneinfo import ZoneInfo
+
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+
+KST = ZoneInfo("Asia/Seoul")
+WD = ["월", "화", "수", "목", "금", "토", "일"]
+
+# key, symbol, 표시 이름, 표시 형식, 날짜 기준 시간대
+SPECS = [
+    dict(key="sp500", symbol="^GSPC", name="S&P 500",    fmt="index", tz="America/New_York"),
+    dict(key="ndx",   symbol="^NDX",  name="나스닥 100",  fmt="index", tz="America/New_York"),
+    dict(key="kospi", symbol="^KS11", name="코스피",      fmt="index", tz="Asia/Seoul"),
+    dict(key="fx",    symbol="KRW=X", name="원/달러",     fmt="fx",    tz="Asia/Seoul"),
+    dict(key="tnx",   symbol="^TNX",  name="미 10년물",   fmt="yield", tz="America/New_York"),
+    dict(key="vix",   symbol="^VIX",  name="VIX 공포지수", fmt="vix",   tz="America/New_York"),
+]
+
+STATIC_NOTE = {
+    "fx":  "달러 약세면 원화 자산에 유리",
+    "tnx": "금리↓ → 장기채(TLT) 순풍",
+    "vix": "20 넘으면 변동성 큰 구간",
+}
+
+FEAR_KO = {"extreme fear": "극단적 공포", "fear": "공포", "neutral": "중립",
+           "greed": "탐욕", "extreme greed": "극단적 탐욕"}
+
+
+def http_json(url: str, headers: dict | None = None, timeout: int = 25):
+    h = {"User-Agent": UA, "Accept": "application/json"}
+    if headers:
+        h.update(headers)
+    req = urllib.request.Request(url, headers=h)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def fetch_chart(symbol: str, rng: str = "1y", tries: int = 3):
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
+           + urllib.parse.quote(symbol) + "?range=" + rng + "&interval=1d&includePrePost=false")
+    last = None
+    for i in range(tries):
+        try:
+            return http_json(url, timeout=30)["chart"]["result"][0]
+        except Exception as e:  # noqa: BLE001 - 네트워크 오류는 재시도
+            last = e
+            time.sleep(2 + 2 * i)
+    raise last  # type: ignore[misc]
+
+
+def weekday_ko(d: dt.date) -> str:
+    return WD[d.weekday()]
+
+
+def label_of(when: dt.datetime, state: str) -> str:
+    return "%d.%02d.%02d(%s) %s" % (when.year, when.month, when.day,
+                                    weekday_ko(when.date()), "장중" if state == "open" else "종가")
+
+
+def fmt_value(v: float, kind: str) -> str:
+    if kind == "fx":
+        return "{:,.2f}원".format(v)
+    if kind == "yield":
+        return "{:.3f}%".format(v)
+    if kind == "vix":
+        return "{:,.2f}".format(v)
+    return "{:,.2f}".format(v)
+
+
+def fmt_change(chg: float | None, kind: str) -> tuple[str, str]:
+    if chg is None:
+        return "–", "flat"
+    unit = "%p" if kind == "yield" else "%"
+    if abs(chg) < 0.005:
+        return "– " + ("0.000" if kind == "yield" else "0.00") + unit, "flat"
+    arrow = "▲" if chg > 0 else "▼"
+    num = "{:+.3f}".format(chg) if kind == "yield" else "{:+.2f}".format(chg)
+    return arrow + " " + num + unit, ("up" if chg > 0 else "down")
+
+
+def summarize(spec: dict, res: dict, now: dt.datetime) -> dict:
+    meta = res["meta"]
+    ts = res.get("timestamp") or []
+    q = res["indicators"]["quote"][0]
+    closes, highs = [], []
+    for i in range(len(ts)):
+        c = q["close"][i]
+        if c is None:
+            continue
+        closes.append(c)
+        h = q["high"][i]
+        highs.append(h if h is not None else c)
+
+    kind = spec["fmt"]
+    price = meta.get("regularMarketPrice")
+    chg_pct = meta.get("regularMarketChangePercent")
+    if kind == "yield":
+        # 금리는 %가 아니라 %p(금리 포인트) 변화로 보여 준다
+        chg_pct = meta.get("regularMarketChange")
+    if price is None and closes:
+        price = closes[-1]
+    if price is None:
+        raise ValueError("no price for " + spec["symbol"])
+
+    # 1개월 등락률(거래일 22일 전 종가 기준)
+    chg1m = None
+    if len(closes) >= 22 and closes[-22]:
+        chg1m = (price / closes[-22] - 1) * 100
+
+    # 52주 범위 내 위치 (0% = 52주 최저, 100% = 52주 최고)
+    pos52 = None
+    hi52 = max(highs) if highs else None
+    pos_lows = [x for x in (q["low"][i] for i in range(len(ts))) if x and x > 0]
+    lo52 = min(pos_lows) if pos_lows else None
+    if hi52 and lo52 and hi52 > lo52:
+        pos52 = max(0.0, min(100.0, (price - lo52) / (hi52 - lo52) * 100))
+
+    # 시세 기준 시각
+    rmt = meta.get("regularMarketTime")
+    tz = ZoneInfo(spec["tz"])
+    if rmt:
+        when = dt.datetime.fromtimestamp(rmt, tz)
+    elif ts:
+        when = dt.datetime.fromtimestamp(ts[-1], tz)
+    else:
+        when = now.astimezone(tz)
+
+    live = bool(rmt) and (now - dt.datetime.fromtimestamp(rmt, dt.timezone.utc)).total_seconds() < 20 * 60
+    # 휴장일 처리: 주말이면 장중으로 보지 않는다
+    if when.weekday() >= 5:
+        live = False
+    state = "open" if live else "closed"
+
+    if kind == "index":
+        if pos52 is None:
+            note = "1개월 {:+.1f}%".format(chg1m) if chg1m is not None else ""
+        elif chg1m is None:
+            note = "52주 범위 {:.0f}%".format(pos52)
+        else:
+            note = "52주 범위 {:.0f}% · 1개월 {:+.1f}%".format(pos52, chg1m)
+    elif kind == "fx":
+        note = STATIC_NOTE["fx"]
+    elif kind == "yield":
+        note = STATIC_NOTE["tnx"]
+    else:
+        note = STATIC_NOTE["vix"]
+
+    chg_text, trend = fmt_change(None if chg_pct is None else float(chg_pct), kind)
+    return {
+        "key": spec["key"], "name": spec["name"], "symbol": spec["symbol"],
+        "value": round(float(price), 4),
+        "text": fmt_value(float(price), kind),
+        "change": None if chg_pct is None else round(float(chg_pct), 4),
+        "changeText": chg_text, "trend": trend,
+        "note": note,
+        "pos52": None if pos52 is None else round(pos52, 1),
+        "chg1m": None if chg1m is None else round(chg1m, 2),
+        "quoteAt": when.isoformat(),
+        "dateLabel": label_of(when, state),
+        "state": state,
+    }
+
+
+def fetch_fear(now: dt.datetime) -> dict | None:
+    url = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
+    try:
+        g = http_json(url, {"Referer": "https://www.cnn.com/", "Accept": "application/json"}, timeout=25)
+        fg = g["fear_and_greed"]
+        rating = fg.get("rating")
+        return {
+            "score": round(float(fg["score"]), 1),
+            "rating": rating,
+            "label": FEAR_KO.get(rating, rating),
+            "prevClose": None if fg.get("previous_close") is None else round(float(fg["previous_close"]), 1),
+            "prevWeek": None if fg.get("previous_1_week") is None else round(float(fg["previous_1_week"]), 1),
+            "quoteAt": fg.get("timestamp"),
+            "asOfDate": (fg.get("timestamp") or "")[:10],
+        }
+    except Exception as e:  # noqa: BLE001
+        print("WARN cnn fear&greed:", e, file=sys.stderr)
+        return None
+
+
+def build(root: str) -> dict:
+    now = dt.datetime.now(dt.timezone.utc)
+    now_kst = now.astimezone(KST)
+    out_path = os.path.join(root, "etf21", "market-data.json")
+
+    old = {}
+    if os.path.exists(out_path):
+        try:
+            old = json.load(open(out_path, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            old = {}
+    old_tiles = {t.get("key"): t for t in (old.get("tiles") or []) if isinstance(t, dict)}
+
+    tiles, stale = [], []
+    for spec in SPECS:
+        try:
+            tiles.append(summarize(spec, fetch_chart(spec["symbol"]), now))
+            print("ok", spec["symbol"], tiles[-1]["text"], tiles[-1]["changeText"], file=sys.stderr)
+        except Exception as e:  # noqa: BLE001
+            print("FAIL", spec["symbol"], e, file=sys.stderr)
+            old_tile = old_tiles.get(spec["key"])
+            if old_tile:
+                keep = dict(old_tile)
+                keep["stale"] = True
+                tiles.append(keep)
+                stale.append(spec["key"])
+        time.sleep(0.8)
+
+    us_tiles = [t for t in tiles if t["key"] in ("sp500", "ndx")]
+    kr_tiles = [t for t in tiles if t["key"] == "kospi"]
+    us_state = "open" if any(t.get("state") == "open" and not t.get("stale") for t in us_tiles) else "closed"
+    kr_state = "open" if any(t.get("state") == "open" and not t.get("stale") for t in kr_tiles) else "closed"
+    us_label = us_tiles[0]["dateLabel"] if us_tiles else "—"
+    kr_label = kr_tiles[0]["dateLabel"] if kr_tiles else "—"
+
+    if us_state == "open":
+        headline = us_label + " 실시간"
+        status = "미국 정규장 진행 중"
+        status_note = "미국 장중에는 30분마다 자동 갱신 · 한국시간 23:30~06:00"
+    elif kr_state == "open":
+        headline = kr_label + " 실시간"
+        status = "한국 정규장 진행 중"
+        status_note = "한국 장중에는 30분마다 자동 갱신 · 한국시간 09:00~15:30"
+    else:
+        headline = us_label
+        status = "장 마감 · 최근 종가 기준"
+        status_note = "다음 자동 갱신은 다음 장 시작 30분 전후"
+
+    fear = fetch_fear(now) or old.get("fearGreed")
+
+    doc = {
+        "schema": 1,
+        "updated_at_kst": now_kst.isoformat(timespec="seconds"),
+        "updated_at_kst_text": "%d.%02d.%02d(%s) %02d:%02d KST" % (
+            now_kst.year, now_kst.month, now_kst.day, weekday_ko(now_kst.date()),
+            now_kst.hour, now_kst.minute),
+        "updated_at_utc": now.astimezone(dt.timezone.utc).isoformat(timespec="seconds"),
+        "headline": headline,
+        "session": {
+            "us": {"state": us_state, "label": us_label},
+            "kr": {"state": kr_state, "label": kr_label},
+            "status": status,
+            "note": status_note,
+        },
+        "fearGreed": fear,
+        "tiles": tiles,
+        "staleKeys": stale,
+        "source": "Yahoo Finance (지수·환율·금리·VIX) · CNN Fear & Greed",
+        "note": "교육·참고용 시세입니다. 투자 권유가 아니며 지연·오류가 있을 수 있습니다.",
+    }
+    return doc
+
+
+def write_outputs(doc: dict, root: str, extra_dirs: list[str]) -> None:
+    body = json.dumps(doc, ensure_ascii=False, indent=1)
+    targets = [os.path.join(root, "etf21")]
+    for d in extra_dirs:
+        if d and os.path.isdir(d):
+            targets.append(d)
+
+    for d in targets:
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "market-data.json"), "w", encoding="utf-8") as f:
+            f.write(body + "\n")
+        snap = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
+        with open(os.path.join(d, "market-snapshot.js"), "w", encoding="utf-8") as f:
+            f.write("/* 자동 생성 — scripts/update_market.py (수정하지 마세요) */\n")
+            f.write("window.MARKET_SNAPSHOT = " + snap + ";\n")
+        print("wrote", d, file=sys.stderr)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                    help="저장소 루트 (etf21/ 이 있는 곳)")
+    ap.add_argument("--extra-dir", action="append", default=[],
+                    help="같은 파일을 함께 쓸 추가 폴더 (예: 미니앱 폴더)")
+    args = ap.parse_args()
+
+    doc = build(args.root)
+    write_outputs(doc, args.root, args.extra_dir)
+    print(doc["updated_at_kst_text"], "|", doc["headline"], "|",
+          (doc.get("fearGreed") or {}).get("score"), (doc.get("fearGreed") or {}).get("label"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
