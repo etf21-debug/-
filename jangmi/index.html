@@ -1783,7 +1783,7 @@ function render(){
   grid.innerHTML = filtered.map(item => {
     const label = `[${item.area}] ${item.title} ${item.dong} (${item.type} ${item.price})`;
     return `
-      <article class="lcard" data-jsx-card="${jsxAttr(jsxKey(item))}">
+      <article class="lcard"${(typeof jsxAttr === "function" ? ` data-jsx-card="${jsxAttr(jsxKey(item))}"` : "")}>
         <div>
           <div class="ltop">
             <div class="badges">
@@ -1797,7 +1797,7 @@ function render(){
           <div class="lspec">${item.spec}</div>
           ${jmcCalcBtn(item)}
           ${rtTradeHtml(item)}
-          ${jsxPickBtn(item)}
+          ${(typeof jsxPickBtn === "function" ? jsxPickBtn(item) : "")}
         </div>
         <div class="lactions">
           <button class="lbtn lbtn-inq" type="button" onclick="inquireItem('${label.replace(/'/g,"\\'")}')">📋 이 매물 문의</button>
@@ -4244,6 +4244,8 @@ document.addEventListener("click", function (e) {
 });
 (function jsxInit() {
   try { jsxPickLoad(); jsxPickSync(); } catch (e) {}
+  /* 매물 카드의 담기 버튼은 두 번째 스크립트에 정의되므로 한 번 다시 그린다 */
+  try { if (typeof render === "function") render(); } catch (e) {}
 })();
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
