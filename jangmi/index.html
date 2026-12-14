@@ -3081,6 +3081,11 @@ function jsxBargain(it) {
   for (var i = 0; i < b.length; i++) { if (jsxKey(b[i]) === jsxKey(it)) return true; }
   return false;
 }
+function jsxBargainItem(it) {
+  var b = jsxBargains();
+  for (var i = 0; i < b.length; i++) { if (jsxKey(b[i]) === jsxKey(it)) return b[i]; }
+  return null;
+}
 function jsxAllBargain() {
   if (!jsxState.items.length) return false;
   for (var i = 0; i < jsxState.items.length; i++) { if (!jsxBargain(jsxState.items[i])) return false; }
@@ -3670,7 +3675,7 @@ function jsxDrawItem(ctx, t, sc) {
 
     jsxText(ctx, isB ? "✔ 왜 이 매물이 급매인가요?" : "✔ 매물 특징", 74, 734, "800 23px Pretendard, sans-serif", "#E8CE86", "left");
     ctx.font = "600 25px Pretendard, sans-serif";
-    var rs = jsxWrap(ctx, it.reason || jsxFeatureText(it), 566, 3);
+    var rs = jsxWrap(ctx, it.reason || ((jsxBargainItem(it) || {}).reason || jsxFeatureText(it)), 566, 3);
     var ry = 774;
     for (var k = 0; k < rs.length; k++) {
       jsxText(ctx, rs[k], 74, ry, "600 25px Pretendard, sans-serif", "rgba(234,242,237,.94)", "left");
@@ -4089,7 +4094,8 @@ function jsxDetail(it) {
     var lines = [];
     lines.push("<div style='margin-bottom:6px;color:#E8CE86;font-weight:800;'>✔ 한눈에 보는 매물 특징</div>");
     lines.push("<div style='margin-bottom:6px;'>" + jsxEsc(jsxFeatureText(it)) + "</div>");
-    if (it.reason) lines.push("<div style='margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.3);font-size:12.5px;'>🔥 " + jsxEsc(it.reason) + "</div>");
+    var rc = it.reason || ((jsxBargainItem(it) || {}).reason || "");
+    if (rc) lines.push("<div style='margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.3);font-size:12.5px;'>🔥 " + jsxEsc(rc) + "</div>");
     lines.push("<div style='margin-top:8px;font-size:12px;color:#B9CCC4;line-height:1.6;'>🎙️ 쇼츠 목소리 설명: “" + jsxEsc(jsxVoiceText(it)) + "”</div>");
     ft.innerHTML = lines.join("");
   }
