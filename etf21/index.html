@@ -2431,6 +2431,7 @@ pcInit();
             <button type="button" data-slev="1" onclick="shortsSetLev(1)" style="border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:9px; padding:7px 2px; font-size:12px; font-weight:800; cursor:pointer;">1배</button>
             <button type="button" data-slev="2" onclick="shortsSetLev(2)" style="border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:9px; padding:7px 2px; font-size:12px; font-weight:800; cursor:pointer;">2배</button>
             <button type="button" data-slev="3" onclick="shortsSetLev(3)" style="border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:9px; padding:7px 2px; font-size:12px; font-weight:800; cursor:pointer;">3배</button>
+            <button type="button" data-slev="all" onclick="shortsSetLev('all')" style="grid-column:1 / -1; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:9px; padding:6px 2px; font-size:11.5px; font-weight:800; cursor:pointer;">1·2·3배 모두비교</button>
           </div>
           <div id="shortsLevHint" style="font-size:10px; color:var(--text-muted); margin-top:3px; line-height:1.35;">2·3배는 가정</div>
         </div>
@@ -2519,14 +2520,20 @@ function fmtShortsWon(v) {
 
 function buildDefaultShortsTitle() {
   const sim = window.__LAST_SIM__;
-  const levN = sim ? sim.lev : (state.lev === "all" ? 3 : Number(state.lev));
-  const etfName = displayName(state.idx, levN);
+  const compare = state.lev === "all";
+  const levN = compare ? 3 : (sim ? sim.lev : Number(state.lev));
+  const m = IDX_META[state.idx];
+  const etfName = compare ? `${m.name} 1·2·3배 비교` : displayName(state.idx, levN);
   const sy = state.startDate.slice(0, 4);
   if (state.inv === "lump") {
-    return `${sy}년 ${fmtShortsWon(state.initAmount)}, ${etfName}에 굴렸다면?`;
+    return compare
+      ? `${sy}년 ${fmtShortsWon(state.initAmount)}, ${etfName}!`
+      : `${sy}년 ${fmtShortsWon(state.initAmount)}, ${etfName}에 굴렸다면?`;
   }
   const fTxt = state.dcaFreq === "daily" ? "매일" : (state.dcaFreq === "yearly" ? "매년" : "매월");
-  return `${sy}년부터 ${fTxt} ${fmtShortsWon(state.monthlyAmt)}, ${etfName} 결과!`;
+  return compare
+    ? `${sy}년부터 ${fTxt} ${fmtShortsWon(state.monthlyAmt)}, ${etfName}!`
+    : `${sy}년부터 ${fTxt} ${fmtShortsWon(state.monthlyAmt)}, ${etfName} 결과!`;
 }
 
 function saveShortsReq() {
@@ -2542,6 +2549,7 @@ function saveShortsReq() {
       dcaFreq: state.dcaFreq,
       dcaGrowth: state.dcaGrowth,
       lev: window.__LAST_SIM__ ? window.__LAST_SIM__.lev : (state.lev === "all" ? 3 : Number(state.lev)),
+      compare: state.lev === "all",
       startDate: state.startDate,
       endDate: state.endDate,
       useDiv: state.useDiv,
@@ -2591,42 +2599,59 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function drawShortsFrame(progress) {
+/* ---------- 쇼츠 캔버스 공통 색·머리 (2026-12-14 모두비교 추가분) ---------- */
+const SHORTS_PAL = {
+  topbar: "#0F5248",
+  badgeBg: "#FFF1EC", badgeFg: "#C24E38",
+  date: "#5C7671",
+  title: "#0A302B",
+  cardBg: "#F8FAF9", cardLine: "#DEEAE6",
+  muted: "#5C7671", faint: "#8AA39D",
+  strong: "#0F5248",
+  green: "#0E7C5A", red: "#C2362B", gold: "#D97706",
+  brandBg: "#FFF1EC", brandFg: "#0A302B", brandSub: "#C24E38",
+  lev: { 1: "#4F8A7D", 2: "#D97706", 3: "#E06D5A" }
+};
+function shortsLevColor(lev) {
+  return (SHORTS_PAL.lev && SHORTS_PAL.lev[Number(lev)]) || SHORTS_PAL.strong;
+}
+// 1·2·3배 모두비교에 쓸 결과(계산된 배율만 골라낸다)
+function shortsCompareResults() {
   const sim = window.__LAST_SIM__;
-  if (!sim) return;
-  const canvas = document.getElementById("shortsCanvas");
-  const ctx = canvas.getContext("2d");
-  ctx.setTransform(0.75, 0, 0, 0.75, 0, 0);
-  const W = 720, H = 1280;
-  const r = sim.primary;
-  const series = r.series;
-  if (!series || series.length < 2) return;
-
-  // 배경: 깔끔한 화이트
+  if (!sim || !sim.results) return [];
+  return sim.results.filter(x => x && x.r && x.r.series && x.r.series.length > 1);
+}
+function shortsIsCompare() {
+  return state.lev === "all" && shortsCompareResults().length >= 2;
+}
+function shortsTitleText() {
+  return (document.getElementById("shortsTitleInput").value || buildDefaultShortsTitle()).trim();
+}
+// 배경 · 상단 배지 · 기간 · 제목 — 단일 배율/모두비교 화면이 함께 쓴다
+function shortsDrawHeader(ctx, W) {
   ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, W, H);
+  ctx.fillRect(0, 0, W, 1280);
 
-  // 상단 포인트 바
-  ctx.fillStyle = "#0F5248";
+  ctx.fillStyle = SHORTS_PAL.topbar;
   ctx.fillRect(0, 0, W, 12);
 
-  // 상단 배지
   drawRoundedRect(ctx, 44, 52, 340, 42, 21);
-  ctx.fillStyle = "#FFF1EC";
+  ctx.fillStyle = SHORTS_PAL.badgeBg;
   ctx.fill();
-  ctx.fillStyle = "#C24E38";
+  ctx.fillStyle = SHORTS_PAL.badgeFg;
   ctx.font = "700 20px Pretendard, sans-serif";
+  ctx.textAlign = "left";
   ctx.fillText("📚 교육·학습용 지수 시뮬레이션 (권유 아님)", 62, 80);
 
-  ctx.fillStyle = "#5C7671";
+  ctx.fillStyle = SHORTS_PAL.date;
   ctx.font = "700 21px JetBrains Mono, monospace";
   ctx.textAlign = "right";
   ctx.fillText(`${state.startDate.slice(0,7)} ~ ${state.endDate.slice(0,7)}`, W - 44, 80);
   ctx.textAlign = "left";
 
   // 제목 (최대 2줄)
-  const titleText = (document.getElementById("shortsTitleInput").value || buildDefaultShortsTitle()).trim();
-  ctx.fillStyle = "#0A302B";
+  const titleText = shortsTitleText();
+  ctx.fillStyle = SHORTS_PAL.title;
   ctx.font = "800 38px Pretendard, sans-serif";
   const words = titleText.split(" ");
   let line1 = "", line2 = "";
@@ -2637,6 +2662,24 @@ function drawShortsFrame(progress) {
   }
   ctx.fillText(line1, 44, 152);
   if (line2) ctx.fillText(line2, 44, 200);
+}
+
+function drawShortsFrame(progress) {
+  const sim = window.__LAST_SIM__;
+  if (!sim) return;
+  const canvas = document.getElementById("shortsCanvas");
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(0.75, 0, 0, 0.75, 0, 0);
+  const W = 720, H = 1280;
+
+  // 배율 "모두비교"면 세 배율을 한 화면에 그리는 프레임으로 넘긴다
+  if (shortsIsCompare()) { drawShortsCompareFrame(ctx, W, H, progress); return; }
+
+  const r = sim.primary;
+  const series = r.series;
+  if (!series || series.length < 2) return;
+
+  shortsDrawHeader(ctx, W);
 
   // 진행률에 따른 현재 시점 계산 (앞 82% 동안 차트 상승, 뒤 18%는 최종 결과 고정)
   const chartProg = Math.min(1, progress / 0.82);
@@ -2793,6 +2836,179 @@ function drawShortsFrame(progress) {
   ctx.fillText('"부자는 복리를 믿고, 공부하고 적립하며 인내합니다."', W / 2, 1168);
 
   ctx.fillStyle = "#8AA39D";
+  ctx.font = "500 17px Pretendard, sans-serif";
+  ctx.fillText("※ 과거 지수 기반 교육·참고용 시뮬레이션이며 투자 권유가 아닙니다.", W / 2, 1232);
+  ctx.textAlign = "left";
+}
+
+/* ---------- 1·2·3배 모두비교 프레임 ----------
+   같은 종목·같은 원금·같은 기간으로 1배/2배/3배를 한 번에 계산해
+   세 줄 그래프 + 세 장 카드(평가금액·수익률·연복리·최대낙폭)로 보여준다. */
+function drawShortsCompareFrame(ctx, W, H, progress) {
+  const results = shortsCompareResults();
+  if (!results.length) return;
+  const P = SHORTS_PAL;
+  const m = IDX_META[state.idx] || {};
+  const base = results[0].r.series;
+  if (!base || base.length < 2) return;
+
+  shortsDrawHeader(ctx, W);
+
+  // 부제 — 무엇을 비교하는지
+  ctx.textAlign = "left";
+  ctx.fillStyle = P.muted;
+  ctx.font = "700 21px Pretendard, sans-serif";
+  ctx.fillText(`${m.name || ""} 1·2·3배 — 같은 원금·같은 기간`, 44, 234);
+
+  // 진행률 (앞 82% 동안 차트가 자라고, 뒤 18%는 최종 결과 고정)
+  const chartProg = Math.min(1, progress / 0.82);
+  const curIdx = Math.min(base.length - 1, Math.max(0, Math.floor(chartProg * (base.length - 1))));
+  const done = chartProg >= 1;
+
+  const cX = 96, cY = 258, cW = W - 140, cH = 400;
+  const LOGC = logRange();
+  let maxV = 1, minV = Infinity;
+  results.forEach(x => x.r.series.forEach(s => {
+    maxV = Math.max(maxV, s.val, s.principal);
+    if (s.val > 0) minV = Math.min(minV, s.val);
+    if (s.principal > 0) minV = Math.min(minV, s.principal);
+  }));
+  if (!isFinite(minV)) minV = 1;
+  if (state.logScale) {
+    minV = Math.log10(Math.max(LOGC.min, minV));
+    maxV = Math.log10(Math.max(LOGC.max, maxV));
+  } else {
+    minV = 0;
+  }
+  const span = Math.max(1e-6, maxV - minV);
+  const pxAt = i => cX + (i / Math.max(1, base.length - 1)) * cW;
+  const pyAt = v => {
+    const lv = state.logScale ? Math.log10(Math.max(LOGC.min, v)) : v;
+    return cY + cH - ((lv - minV) / span) * cH;
+  };
+
+  // 눈금선
+  ctx.strokeStyle = P.cardLine;
+  ctx.lineWidth = 1.5;
+  for (let k = 0; k <= 4; k++) {
+    const y = cY + (cH * k) / 4;
+    ctx.beginPath(); ctx.moveTo(cX, y); ctx.lineTo(cX + cW, y); ctx.stroke();
+    const rawV = state.logScale ? Math.pow(10, maxV - (span * k) / 4) : maxV - (span * k) / 4;
+    ctx.fillStyle = P.faint;
+    ctx.font = "600 18px JetBrains Mono, monospace";
+    ctx.textAlign = "right";
+    ctx.fillText(fmtShortWon(rawV), cX - 10, y + 6);
+  }
+  ctx.textAlign = "left";
+
+  // 누적 원금 (세 배율이 같으므로 한 줄)
+  ctx.save();
+  ctx.setLineDash([8, 6]);
+  ctx.strokeStyle = P.faint;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  for (let i = 0; i <= curIdx; i++) {
+    const x = pxAt(i), y = pyAt(base[i].principal);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // 1배 · 2배 · 3배 선
+  results.forEach(row => {
+    const series = row.r.series;
+    ctx.beginPath();
+    for (let i = 0; i <= curIdx; i++) {
+      const x = pxAt(i), y = pyAt(series[i].val);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = shortsLevColor(row.lev);
+    ctx.lineWidth = 5;
+    ctx.lineJoin = "round";
+    ctx.stroke();
+  });
+
+  // 선 끝점
+  results.forEach(row => {
+    const series = row.r.series;
+    const idx = Math.min(curIdx, series.length - 1);
+    ctx.beginPath();
+    ctx.arc(pxAt(idx), pyAt(series[idx].val), 8, 0, Math.PI * 2);
+    ctx.fillStyle = shortsLevColor(row.lev);
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+  });
+
+  // 세 배율 카드 — 평가금액 · 수익률 · 연복리 · 최대낙폭
+  const rowY = 682, rowH = 104, gap = 8;
+  const pct1 = v => (v > 0 ? "+" : "") + (isFinite(v) ? v.toFixed(1) + "%" : "-");
+  results.forEach((row, i) => {
+    const r = row.r;
+    const y = rowY + i * (rowH + gap);
+    const s = r.series[Math.min(curIdx, r.series.length - 1)];
+    const curRet = s.principal > 0 ? ((s.val - s.principal) / s.principal) * 100 : 0;
+
+    drawRoundedRect(ctx, 44, y, W - 88, rowH, 16);
+    ctx.fillStyle = P.cardBg;
+    ctx.fill();
+    ctx.strokeStyle = P.cardLine;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(74, y + 32, 7, 0, Math.PI * 2);
+    ctx.fillStyle = shortsLevColor(row.lev);
+    ctx.fill();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = P.title;
+    ctx.font = "800 28px Pretendard, sans-serif";
+    const levTxt = `${row.lev}배`;
+    ctx.fillText(levTxt, 92, y + 43);
+    const levW = ctx.measureText(levTxt).width;
+    const tick = isStockIdx(state.idx) ? (m.ticker || "") : ((m.etfs && m.etfs[row.lev]) || "");
+    if (tick) {
+      ctx.fillStyle = P.muted;
+      ctx.font = "700 20px JetBrains Mono, monospace";
+      ctx.fillText(tick, 92 + levW + 10, y + 42);
+    }
+
+    ctx.fillStyle = shortsLevColor(row.lev);
+    ctx.font = "800 34px JetBrains Mono, monospace";
+    ctx.textAlign = "right";
+    ctx.fillText(fmtShortsWon(s.val), W - 66, y + 45);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = P.muted;
+    ctx.font = "600 19px Pretendard, sans-serif";
+    const sub = done
+      ? `수익률 ${pct1(r.totalRet)} · 연복리 ${pct1(r.cagr)} · 최대낙폭 ${pct1(r.mdd)}`
+      : `수익률 ${pct1(curRet)} · 누적 원금 ${fmtShortsWon(s.principal)}`;
+    ctx.fillText(sub, 72, y + 82);
+  });
+
+  // 한 줄 해설
+  ctx.textAlign = "center";
+  ctx.fillStyle = P.title;
+  ctx.font = "700 20px Pretendard, sans-serif";
+  ctx.fillText("같은 돈·같은 기간, 배율만 1·2·3배로 바꿨습니다.", W / 2, 1050);
+  ctx.fillStyle = P.brandSub;
+  ctx.font = "700 19px Pretendard, sans-serif";
+  ctx.fillText("오르는 만큼 급락도 커집니다 — 최대낙폭(MDD)을 함께 보세요.", W / 2, 1078);
+
+  // 하단 브랜딩 & 면책 (단일 배율 화면과 같은 자리)
+  drawRoundedRect(ctx, 44, 1094, W - 88, 92, 16);
+  ctx.fillStyle = P.brandBg;
+  ctx.fill();
+  ctx.fillStyle = P.brandFg;
+  ctx.font = "800 24px Pretendard, sans-serif";
+  ctx.fillText("왕교수 주식재테크TV (@etf21TV)", W / 2, 1134);
+  ctx.fillStyle = P.brandSub;
+  ctx.font = "700 20px Pretendard, sans-serif";
+  ctx.fillText('"부자는 복리를 믿고, 공부하고 적립하며 인내합니다."', W / 2, 1168);
+  ctx.fillStyle = P.faint;
   ctx.font = "500 17px Pretendard, sans-serif";
   ctx.fillText("※ 과거 지수 기반 교육·참고용 시뮬레이션이며 투자 권유가 아닙니다.", W / 2, 1232);
   ctx.textAlign = "left";
@@ -3139,7 +3355,7 @@ function shortsQuickSearch(term) {
 
 function shortsSetLev(lev) {
   state.lev = String(lev);
-  shortsRecompute(`배율 ${lev}배로 다시 계산했어요.`);
+  shortsRecompute(lev === "all" ? "1·2·3배 모두 비교로 다시 계산했어요." : `배율 ${lev}배로 다시 계산했어요.`);
 }
 
 function shortsSetAmt(v) {
@@ -3233,9 +3449,10 @@ function shortsRecompute(msg) {
 }
 
 function shortsSyncControls() {
-  const levN = state.lev === "all" ? 3 : Number(state.lev);
+  const compare = state.lev === "all";
+  const levN = compare ? 3 : Number(state.lev);
   document.querySelectorAll("#shortsLevRow [data-slev]").forEach(b => {
-    const on = Number(b.dataset.slev) === levN;
+    const on = b.dataset.slev === String(state.lev);
     b.style.background = on ? "var(--primary)" : "var(--surface)";
     b.style.color = on ? "var(--surface)" : "var(--text)";
     b.style.borderColor = on ? "var(--primary)" : "var(--border)";
@@ -3267,11 +3484,19 @@ function shortsSyncControls() {
   const noteEl = document.getElementById("shortsDataNote");
   if (noteEl) noteEl.textContent = `${getFirstValidDate(state.idx)} ~ ${DATA.updated}`;
   const hintEl = document.getElementById("shortsLevHint");
-  if (hintEl) hintEl.textContent = (m && m.type === "stock") ? "2·3배는 가정" : "레버리지 가정";
+  if (hintEl) hintEl.textContent = compare
+    ? "1·2·3배 한 번에 비교 (2·3배는 가정)"
+    : ((m && m.type === "stock") ? "2·3배는 가정" : "레버리지 가정");
   const lineEl = document.getElementById("shortsPickLine");
   if (lineEl) {
-    const etf = (m && m.etfs && m.etfs[levN]) || "";
-    lineEl.innerHTML = `현재: <strong>${m ? m.name : "-"}</strong>${levN > 1 ? " " + levN + "배" : ""}${etf ? " (" + etf + ")" : ""} · ${state.startDate.slice(0, 4)}년~ · 월 ${fmtExactWon(state.monthlyAmt)}`;
+    const tail = ` · ${state.startDate.slice(0, 4)}년~ · 월 ${fmtExactWon(state.monthlyAmt)}`;
+    if (compare && m) {
+      const etfAll = [1, 2, 3].map(l => (m.etfs && m.etfs[l]) || "").filter(Boolean).join("·");
+      lineEl.innerHTML = `현재: <strong>${m.name}</strong> 1·2·3배 모두비교${etfAll && !isStockIdx(state.idx) ? " (" + etfAll + ")" : ""}${tail}`;
+    } else {
+      const etf = (m && m.etfs && m.etfs[levN]) || "";
+      lineEl.innerHTML = `현재: <strong>${m ? m.name : "-"}</strong>${levN > 1 ? " " + levN + "배" : ""}${etf ? " (" + etf + ")" : ""}${tail}`;
+    }
   }
   const popRow = document.getElementById("shortsPopular");
   if (popRow && !popRow.dataset.built) {
@@ -3293,9 +3518,14 @@ function shortsInitSearch() {
 /* ---------- 복사용 문구 (유튜브 · 틱톡 · 당근) ---------- */
 function shortsAssetName() {
   const sim = window.__LAST_SIM__;
-  const levN = sim ? sim.lev : (state.lev === "all" ? 3 : Number(state.lev));
   const m = IDX_META[state.idx];
   if (!m) return "";
+  if (state.lev === "all") {
+    if (m.type === "stock") return `${m.name}(${m.ticker}) 1·2·3배 비교`;
+    const etfAll = [1, 2, 3].map(l => (m.etfs && m.etfs[l]) || "").filter(Boolean).join("·");
+    return `${m.name} 1·2·3배 비교${etfAll ? ` (${etfAll})` : ""}`;
+  }
+  const levN = sim ? sim.lev : Number(state.lev);
   if (m.type === "stock") return levN === 1 ? `${m.name}(${m.ticker})` : `${m.name}(${m.ticker}) ${levN}배(가정)`;
   const etf = (m.etfs && m.etfs[levN]) || "";
   return `${m.name} ${levN}배${etf ? ` (${etf}${levN > 1 ? ", 가정" : ""})` : ""}`;
@@ -3321,19 +3551,31 @@ function shortsCopyText(kind) {
   const tags = ["#" + (sym.split(".")[0] || cleanName), "#" + cleanName, "#적립식투자", "#복리", "#주식공부", "#왕교수재테크", "#ETF"];
   if (Number(sim.lev) > 1) tags.push("#레버리지ETF");
   const tagLine = Array.from(new Set(tags.filter(t => t.length > 1))).join(" ");
-  const cmp = sim.results.length > 1
-    ? "· 배율 비교: " + sim.results.map(x => `${displayName(state.idx, x.lev)} ${fmtExactWon(x.r.finalVal)}`).join(" / ")
-    : "";
+  const isCmp = sim.results.length > 1;
+  const cmpRows = isCmp
+    ? sim.results.map(x => `  · ${displayName(state.idx, x.lev)}: 평가금액 ${fmtExactWon(x.r.finalVal)} · 수익률 ${shortsPctSigned(x.r.totalRet)} · 연복리 ${shortsPctSigned(x.r.cagr)} · 최대낙폭 ${fmtPct(x.r.mdd)}`)
+    : [];
+  const cmp = isCmp ? ["· 배율 비교 (같은 원금·같은 기간)", ...cmpRows].join("\n") : "";
   const disclaimer = "※ 본 콘텐츠는 과거 지수·주가 데이터를 이용한 교육·참고용 시뮬레이션이며, 특정 종목·ETF의 매수·매도를 권유하거나 수익을 보장하는 내용이 아닙니다. 투자 판단과 책임은 투자자 본인에게 있습니다. (왕교수 주식재테크TV · 삼성증권 투자권유대행인)";
   const siteUrl = "https://etf21-debug.github.io/-/etf21/";
 
   if (kind === "tt") {
+    const core = isCmp
+      ? [
+        `원금 ${fmtExactWon(p.principal)} · ${m.name || ""} 1·2·3배 비교`,
+        sim.results.map(x => `${x.lev}배 ${fmtExactWon(x.r.finalVal)} (${shortsPctSigned(x.r.totalRet)})`).join(" / "),
+        `연복리 ${sim.results.map(x => `${x.lev}배 ${shortsPctSigned(x.r.cagr)}`).join(" · ")}`,
+        `최대낙폭 ${sim.results.map(x => `${x.lev}배 ${fmtPct(x.r.mdd)}`).join(" · ")}`
+      ]
+      : [
+        `원금 ${fmtExactWon(p.principal)} → 최종 ${fmtExactWon(p.finalVal)}`,
+        `수익률 ${shortsPctSigned(p.totalRet)} · 연복리 ${shortsPctSigned(p.cagr)}`,
+        `최대 낙폭 ${fmtPct(p.mdd)}`
+      ];
     return [
       `${title} 📈`,
       "",
-      `원금 ${fmtExactWon(p.principal)} → 최종 ${fmtExactWon(p.finalVal)}`,
-      `수익률 ${shortsPctSigned(p.totalRet)} · 연복리 ${shortsPctSigned(p.cagr)}`,
-      `최대 낙폭 ${fmtPct(p.mdd)}`,
+      ...core,
       "",
       "과거 데이터 교육용 · 투자 권유 아님",
       "다른 종목·금액으로 직접 계산: 왕교수 복리 연구소",
@@ -3347,8 +3589,10 @@ function shortsCopyText(kind) {
       `· 종목: ${asset}`,
       `· 기간: ${period}`,
       `· 방식: ${plan}`,
-      `· 원금 ${fmtExactWon(p.principal)} → 평가금액 ${fmtExactWon(p.finalVal)} (${shortsPctSigned(p.totalRet)})`,
-      `· 연평균 수익률(CAGR) ${shortsPctSigned(p.cagr)} · 최대 낙폭 ${fmtPct(p.mdd)}`,
+      ...(isCmp ? [cmp] : [
+        `· 원금 ${fmtExactWon(p.principal)} → 평가금액 ${fmtExactWon(p.finalVal)} (${shortsPctSigned(p.totalRet)})`,
+        `· 연평균 수익률(CAGR) ${shortsPctSigned(p.cagr)} · 최대 낙폭 ${fmtPct(p.mdd)}`
+      ]),
       "",
       "실제 일간 데이터로 계산한 결과입니다. 다른 종목·금액·기간으로도 직접 계산해 보세요.",
       siteUrl,
@@ -3364,12 +3608,15 @@ function shortsCopyText(kind) {
     `· 종목: ${asset}`,
     `· 기간: ${period}`,
     `· 방식: ${plan}`,
-    `· 총 투자 원금: ${fmtExactWon(p.principal)}`,
-    `· 최종 평가금액: ${fmtExactWon(p.finalVal)}`,
-    `· 총 수익률: ${shortsPctSigned(p.totalRet)} (연평균 CAGR ${shortsPctSigned(p.cagr)})`,
-    `· 최대 낙폭(MDD): ${fmtPct(p.mdd)}`
+    `· 총 투자 원금: ${fmtExactWon(p.principal)}`
   ];
-  if (cmp) lines.push(cmp);
+  if (isCmp) {
+    lines.push(cmp);
+  } else {
+    lines.push(`· 최종 평가금액: ${fmtExactWon(p.finalVal)}`);
+    lines.push(`· 총 수익률: ${shortsPctSigned(p.totalRet)} (연평균 CAGR ${shortsPctSigned(p.cagr)})`);
+    lines.push(`· 최대 낙폭(MDD): ${fmtPct(p.mdd)}`);
+  }
   lines.push("");
   lines.push(disclaimer);
   lines.push("");
