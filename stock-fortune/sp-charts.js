@@ -616,8 +616,7 @@
       ctx.fillRect(X(p) - bw / 2, y0, Math.max(1, bw), vBot - y0);
     }
     drawLine(ctx, I.vma, start, n - 1, X, VY, '#D4AF37', 1.1, null, null, n);
-    ctx.fillStyle = muted; ctx.textAlign = 'left';
-    ctx.fillText('거래량(천주) · 20일선', padL + 2, vTop + 7);
+    panelLabel(ctx, '거래량(천주) · 20일선', padL + 2, vTop + 7, card, muted);
 
     /* ── 스토캐스틱 ── */
     var SY = function (v) { return sBot - v / 100 * (sBot - sTop); };
@@ -633,8 +632,7 @@
     ctx.fillRect(padL, SY(20), plotW, sBot - SY(20));
     drawLine(ctx, I.K, start, n - 1, X, SY, '#D4AF37', 1.2, null, null, n);
     drawLine(ctx, I.D, start, n - 1, X, SY, '#1D7A5F', 1.2, null, null, n);
-    ctx.fillStyle = muted; ctx.textAlign = 'left';
-    ctx.fillText('스토캐스틱 14,3,3 — %K(금) %D(녹)', padL + 2, sTop + 7);
+    panelLabel(ctx, '스토캐스틱 14,3,3 — %K(금) %D(녹)', padL + 2, sTop + 7, card, muted);
 
     /* ── x축 날짜 ── */
     ctx.fillStyle = muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
@@ -664,6 +662,18 @@
     updateNow(I);
     updateSig(I);
     updateLegend();
+  }
+
+  function panelLabel(ctx, text, x, y, card, muted) {
+    ctx.save();
+    ctx.font = '10px Pretendard, "Apple SD Gothic Neo", sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    var w = ctx.measureText(text).width;
+    ctx.globalAlpha = 0.84; ctx.fillStyle = card;
+    ctx.fillRect(x - 2, y - 7, w + 5, 14);
+    ctx.globalAlpha = 1; ctx.fillStyle = muted;
+    ctx.fillText(text, x, y);
+    ctx.restore();
   }
 
   function niceStep(range, ticks) {
