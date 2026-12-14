@@ -98,7 +98,6 @@ with sync_playwright() as p:
             cta: document.getElementById('shortsCtaNow').textContent})""")
         print("  all-lev rows:", vals2["rows"], "| cta:", vals2["cta"])
 
-        errs = [e for e in errs if "market" not in e.lower()] if arg_url else errs
         if errs:
             problems.append(f"{label}: console errors {errs}")
             print("  CONSOLE:", errs)
