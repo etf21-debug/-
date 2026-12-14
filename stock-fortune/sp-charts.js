@@ -436,6 +436,13 @@
   function fmtVol(v) { return fmt(v, 0); }
 
   function drawChart() {
+    try { drawChartInner(); } catch (e) {
+      var el = $('chRead');
+      if (el) el.innerHTML = '차트를 그리지 못했습니다. 페이지를 새로 고침해 주세요. (' + (e && e.message ? e.message : e) + ')';
+    }
+  }
+
+  function drawChartInner() {
     var cv = $('chCanvas');
     if (!cv) return;
     if (!DATA || !hasSym(CH.sym)) {
@@ -546,9 +553,9 @@
 
     /* ── 볼린저 ── */
     if (CH.bb) {
-      drawLine(ctx, I.bb.up, start, n - 1, X, Y, 'rgba(169,133,42,0.75)', 1, [3, 3], null, n);
-      drawLine(ctx, I.bb.mid, start, n - 1, X, Y, 'rgba(107,123,118,0.7)', 1, [2, 3], null, n);
-      drawLine(ctx, I.bb.dn, start, n - 1, X, Y, 'rgba(169,133,42,0.75)', 1, [3, 3], null, n);
+      drawLine(ctx, I.bb.up, start, n - 1, X, Y, 'rgba(169,133,42,0.75)', 1, [3, 3], null, null, n);
+      drawLine(ctx, I.bb.mid, start, n - 1, X, Y, 'rgba(107,123,118,0.7)', 1, [2, 3], null, null, n);
+      drawLine(ctx, I.bb.dn, start, n - 1, X, Y, 'rgba(169,133,42,0.75)', 1, [3, 3], null, null, n);
     }
 
     /* ── 캔들 ── */
@@ -566,20 +573,20 @@
       var top = Math.min(yo, yc), hgt = Math.max(1, Math.abs(yc - yo));
       ctx.fillRect(xc - bw / 2, top, bw, hgt);
     }
-    if (!CH.candle) drawLine(ctx, S.c, start, n - 1, X, Y, UP, 1.4, null, n);
+    if (!CH.candle) drawLine(ctx, S.c, start, n - 1, X, Y, UP, 1.4, null, null, n);
 
     /* ── 이동평균선 ── */
     if (CH.ma) {
-      drawLine(ctx, I.ma[5], start, n - 1, X, Y, '#D4AF37', 1.3, null, n);
-      drawLine(ctx, I.ma[20], start, n - 1, X, Y, '#1D7A5F', 1.3, null, n);
-      drawLine(ctx, I.ma[60], start, n - 1, X, Y, '#2A5470', 1.2, null, n);
-      drawLine(ctx, I.ma[120], start, n - 1, X, Y, '#8B6FB0', 1.1, null, n);
+      drawLine(ctx, I.ma[5], start, n - 1, X, Y, '#D4AF37', 1.3, null, null, n);
+      drawLine(ctx, I.ma[20], start, n - 1, X, Y, '#1D7A5F', 1.3, null, null, n);
+      drawLine(ctx, I.ma[60], start, n - 1, X, Y, '#2A5470', 1.2, null, null, n);
+      drawLine(ctx, I.ma[120], start, n - 1, X, Y, '#8B6FB0', 1.1, null, null, n);
     }
 
     /* ── 일목 전환·기준 ── */
     if (CH.ichi) {
-      drawLine(ctx, I.conv, start, n - 1, X, Y, '#C0562E', 1.2, null, n);
-      drawLine(ctx, I.base, start, n - 1, X, Y, '#2A5470', 1.2, [6, 3], null, n);
+      drawLine(ctx, I.conv, start, n - 1, X, Y, '#C0562E', 1.2, null, null, n);
+      drawLine(ctx, I.base, start, n - 1, X, Y, '#2A5470', 1.2, [6, 3], null, null, n);
       /* 후행스팬: 26일 전 자리에 오늘 종가 */
       ctx.strokeStyle = 'rgba(107,123,118,0.75)'; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
       ctx.beginPath();
@@ -610,7 +617,7 @@
       var y0 = VY(S.v[p]);
       ctx.fillRect(X(p) - bw / 2, y0, Math.max(1, bw), vBot - y0);
     }
-    drawLine(ctx, I.vma, start, n - 1, X, VY, '#D4AF37', 1.1, null, n);
+    drawLine(ctx, I.vma, start, n - 1, X, VY, '#D4AF37', 1.1, null, null, n);
     ctx.fillStyle = muted; ctx.textAlign = 'left';
     ctx.fillText('거래량(천주) · 20일선', padL + 2, vTop + 7);
 
@@ -626,8 +633,8 @@
     ctx.fillStyle = 'rgba(176,58,46,0.05)';
     ctx.fillRect(padL, sTop, plotW, SY(80) - sTop);
     ctx.fillRect(padL, SY(20), plotW, sBot - SY(20));
-    drawLine(ctx, I.K, start, n - 1, X, SY, '#D4AF37', 1.2, null, n);
-    drawLine(ctx, I.D, start, n - 1, X, SY, '#1D7A5F', 1.2, null, n);
+    drawLine(ctx, I.K, start, n - 1, X, SY, '#D4AF37', 1.2, null, null, n);
+    drawLine(ctx, I.D, start, n - 1, X, SY, '#1D7A5F', 1.2, null, null, n);
     ctx.fillStyle = muted; ctx.textAlign = 'left';
     ctx.fillText('스토캐스틱 14,3,3 — %K(금) %D(녹)', padL + 2, sTop + 7);
 
