@@ -3319,7 +3319,8 @@ function shortsCopyText(kind) {
   const m = IDX_META[state.idx] || {};
   const period = `${state.startDate} ~ ${state.endDate}${sharePeriodYears()}`;
   const plan = sharePlanLabel();
-  const sym = (m.ticker || "").replace("^", "");
+  const etfSym = (m.etfs && m.etfs[Number(sim.lev)]) || "";
+  const sym = String((m.type === "stock" ? m.ticker : (etfSym || m.ticker || m.name)) || "").replace(/^\^/, "");
   const cleanName = (m.name || "").replace(/\(.*?\)/g, "").replace(/\s+/g, "");
   const tags = ["#" + (sym.split(".")[0] || cleanName), "#" + cleanName, "#적립식투자", "#복리", "#주식공부", "#왕교수재테크", "#ETF"];
   if (Number(sim.lev) > 1) tags.push("#레버리지ETF");
