@@ -962,6 +962,8 @@
   }
   .es-btn.primary { background: var(--btn-grad); color: #fff; border-color: transparent; }
   .es-links .es-btn { margin-top: 0; }
+  /* 💬 카카오톡 오픈채팅 공부방 — 두 칸을 다 쓰는 한 줄, 카카오 노란색은 자동 어둡게에서도 유지 */
+  .es-links .es-btn.kakao { grid-column: 1 / -1; color-scheme: only dark; background-color: #FEE500; background-image: none; color: #3C1E1E; border-color: #E0C700; }
   .edu-foot { margin-top: 11px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 10.6px; line-height: 1.7; color: var(--text-muted); word-break: keep-all; }
   .edu-foot b { color: var(--text); font-weight: 900; }
   /* 더 깊이 계산하기 */
@@ -1460,6 +1462,7 @@
             <div class="es-links">
               <a class="es-btn primary" href="https://forms.gle/tSDnLa1L9hhQfvbJA" target="_blank" rel="noopener">🎓 1:1 상담·특강 신청</a>
               <a class="es-btn" href="tel:061-684-2220">📞 061-684-2220</a>
+              <a class="es-btn kakao" href="https://invite.kakao.com/tc/5U3GZmxBDX" target="_blank" rel="noopener">💬 무료 공부방 입장 (카톡 오픈채팅)</a>
             </div>
           </li>
         </ol>
@@ -3842,6 +3845,7 @@ function shortsCopyText(kind) {
   const cmp = isCmp ? ["· 배율 비교 (같은 원금·같은 기간)", ...cmpRows].join("\n") : "";
   const disclaimer = "※ 본 콘텐츠는 과거 지수·주가 데이터를 이용한 교육·참고용 시뮬레이션이며, 특정 종목·ETF의 매수·매도를 권유하거나 수익을 보장하는 내용이 아닙니다. 투자 판단과 책임은 투자자 본인에게 있습니다. (왕교수 주식재테크TV · 삼성증권 투자권유대행인)";
   const siteUrl = "https://etf21-debug.github.io/-/etf21/";
+  const openChatUrl = "https://invite.kakao.com/tc/5U3GZmxBDX";
 
   if (kind === "tt") {
     const core = isCmp
@@ -3863,6 +3867,7 @@ function shortsCopyText(kind) {
       "",
       "과거 데이터 교육용 · 투자 권유 아님",
       "다른 종목·금액으로 직접 계산: 왕교수 복리 연구소",
+      `💬 무료 공부방: ${openChatUrl}`,
       tagLine
     ].join("\n");
   }
@@ -3905,6 +3910,7 @@ function shortsCopyText(kind) {
   lines.push(disclaimer);
   lines.push("");
   lines.push(`왕교수 복리 연구소(무료 계산기): ${siteUrl}`);
+  lines.push(`💬 무료 공부방: ${openChatUrl}`);
   lines.push(tagLine);
   return lines.join("\n");
 }
