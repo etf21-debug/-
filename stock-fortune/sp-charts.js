@@ -400,6 +400,30 @@
     return v || fb;
   }
 
+  /* 라이트·다크 각각의 차트 색을 CSS 변수에서 읽어 온다.
+     다크모드(그리고 안드로이드 강제 다크)에서 선이 배경에 묻히지 않게 하려면
+     캔버스 색도 테마에 맞춰야 한다. */
+  function palette() {
+    return {
+      up: cssVar('--ch-up', UP), dn: cssVar('--ch-dn', DN),
+      volUp: cssVar('--ch-vol-up', 'rgba(192,57,43,.55)'),
+      volDn: cssVar('--ch-vol-dn', 'rgba(43,108,176,.55)'),
+      ma5: cssVar('--ch-ma5', '#B8860B'), ma20: cssVar('--ch-ma20', '#1D7A5F'),
+      ma60: cssVar('--ch-ma60', '#2A5470'), ma120: cssVar('--ch-ma120', '#7C5FA8'),
+      boll: cssVar('--ch-boll', 'rgba(169,133,42,.75)'),
+      bollMid: cssVar('--ch-boll-mid', 'rgba(107,123,118,.7)'),
+      conv: cssVar('--ch-conv', '#C0562E'), base: cssVar('--ch-base', '#2A5470'),
+      cloudUp: cssVar('--ch-cloud-up', 'rgba(29,122,95,.13)'),
+      cloudDn: cssVar('--ch-cloud-dn', 'rgba(176,58,46,.11)'),
+      cloudUpLine: cssVar('--ch-cloud-up-line', 'rgba(29,122,95,.55)'),
+      cloudDnLine: cssVar('--ch-cloud-dn-line', 'rgba(176,58,46,.5)'),
+      cross: cssVar('--ch-cross', 'rgba(20,33,30,.45)'),
+      panel: cssVar('--ch-panel', 'rgba(0,0,0,.015)'),
+      lastLine: cssVar('--ch-lastline', 'rgba(192,57,43,.35)'),
+      guide: cssVar('--ch-guide', 'rgba(176,58,46,.28)')
+    };
+  }
+
   function renderSymChips() {
     var box = $('chSyms');
     if (!box) return;
@@ -463,6 +487,7 @@
 
     var ink2 = cssVar('--ink-2', '#31433E'), muted = cssVar('--muted', '#6B7B76');
     var line = cssVar('--line', 'rgba(13,59,52,.14)'), card = cssVar('--card', '#FFFFFF');
+    var P = palette();
 
     var padR = mobile ? 46 : 56, padL = 6, padT = 8, padB = 20;
     var plotW = W - padL - padR;
@@ -511,7 +536,7 @@
     /* ── 패널 배경 ── */
     ctx.fillStyle = card;
     ctx.fillRect(padL, pTop, plotW, pBot - pTop);
-    ctx.fillStyle = 'rgba(0,0,0,0.015)';
+    ctx.fillStyle = P.panel;
     ctx.fillRect(padL, vTop, plotW, vBot - vTop);
     ctx.fillRect(padL, sTop, plotW, sBot - sTop);
 
@@ -541,26 +566,26 @@
         ctx.lineTo(X(p + 1), Y(b2)); ctx.lineTo(X(p), Y(b1));
         ctx.closePath();
         var bullish = (a1 + a2) >= (b1 + b2);
-        ctx.fillStyle = bullish ? 'rgba(29,122,95,0.13)' : 'rgba(176,58,46,0.11)';
+        ctx.fillStyle = bullish ? P.cloudUp : P.cloudDn;
         ctx.fill();
       }
       /* 선행스팬 경계 */
-      drawLine(ctx, I.spanA, start, endX, X, Y, 'rgba(29,122,95,0.55)', 1, [4, 3], spanVal, n);
-      drawLine(ctx, I.spanB, start, endX, X, Y, 'rgba(176,58,46,0.5)', 1, [4, 3], spanVal, n);
+      drawLine(ctx, I.spanA, start, endX, X, Y, P.cloudUpLine, 1, [4, 3], spanVal, n);
+      drawLine(ctx, I.spanB, start, endX, X, Y, P.cloudDnLine, 1, [4, 3], spanVal, n);
     }
 
     /* ── 볼린저 ── */
     if (CH.bb) {
-      drawLine(ctx, I.bb.up, start, n - 1, X, Y, 'rgba(169,133,42,0.75)', 1, [3, 3], null, null, n);
-      drawLine(ctx, I.bb.mid, start, n - 1, X, Y, 'rgba(107,123,118,0.7)', 1, [2, 3], null, null, n);
-      drawLine(ctx, I.bb.dn, start, n - 1, X, Y, 'rgba(169,133,42,0.75)', 1, [3, 3], null, null, n);
+      drawLine(ctx, I.bb.up, start, n - 1, X, Y, P.boll, 1, [3, 3], null, null, n);
+      drawLine(ctx, I.bb.mid, start, n - 1, X, Y, P.bollMid, 1, [2, 3], null, null, n);
+      drawLine(ctx, I.bb.dn, start, n - 1, X, Y, P.boll, 1, [3, 3], null, null, n);
     }
 
     /* ── 캔들 ── */
     var bw = Math.max(1, Math.min(9, xw * 0.62));
     for (p = start; p <= n - 1; p++) {
       var up = S.c[p] >= S.o[p];
-      var col = up ? UP : DN;
+      var col = up ? P.up : P.dn;
       ctx.strokeStyle = col;
       ctx.fillStyle = col;
       ctx.lineWidth = 1;
@@ -571,22 +596,22 @@
       var top = Math.min(yo, yc), hgt = Math.max(1, Math.abs(yc - yo));
       ctx.fillRect(xc - bw / 2, top, bw, hgt);
     }
-    if (!CH.candle) drawLine(ctx, S.c, start, n - 1, X, Y, UP, 1.4, null, null, n);
+    if (!CH.candle) drawLine(ctx, S.c, start, n - 1, X, Y, P.up, 1.4, null, null, n);
 
     /* ── 이동평균선 ── */
     if (CH.ma) {
-      drawLine(ctx, I.ma[5], start, n - 1, X, Y, '#D4AF37', 1.3, null, null, n);
-      drawLine(ctx, I.ma[20], start, n - 1, X, Y, '#1D7A5F', 1.3, null, null, n);
-      drawLine(ctx, I.ma[60], start, n - 1, X, Y, '#2A5470', 1.2, null, null, n);
-      drawLine(ctx, I.ma[120], start, n - 1, X, Y, '#8B6FB0', 1.1, null, null, n);
+      drawLine(ctx, I.ma[5], start, n - 1, X, Y, P.ma5, 1.4, null, null, n);
+      drawLine(ctx, I.ma[20], start, n - 1, X, Y, P.ma20, 1.4, null, null, n);
+      drawLine(ctx, I.ma[60], start, n - 1, X, Y, P.ma60, 1.3, null, null, n);
+      drawLine(ctx, I.ma[120], start, n - 1, X, Y, P.ma120, 1.2, null, null, n);
     }
 
     /* ── 일목 전환·기준 ── */
     if (CH.ichi) {
-      drawLine(ctx, I.conv, start, n - 1, X, Y, '#C0562E', 1.2, null, null, n);
-      drawLine(ctx, I.base, start, n - 1, X, Y, '#2A5470', 1.2, [6, 3], null, null, n);
+      drawLine(ctx, I.conv, start, n - 1, X, Y, P.conv, 1.3, null, null, n);
+      drawLine(ctx, I.base, start, n - 1, X, Y, P.base, 1.3, [6, 3], null, null, n);
       /* 후행스팬: 26일 전 자리에 오늘 종가 */
-      ctx.strokeStyle = 'rgba(107,123,118,0.75)'; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
+      ctx.strokeStyle = P.bollMid; ctx.lineWidth = 1; ctx.setLineDash([2, 3]);
       ctx.beginPath();
       var started = false;
       for (p = start; p <= n - 27; p++) {
@@ -600,7 +625,7 @@
 
     /* ── 현재가 점선 ── */
     var last = S.c[n - 1];
-    ctx.strokeStyle = 'rgba(192,57,43,0.35)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 0.8;
+    ctx.strokeStyle = P.lastLine; ctx.setLineDash([3, 3]); ctx.lineWidth = 0.8;
     ctx.beginPath(); ctx.moveTo(padL, Y(last)); ctx.lineTo(padL + plotW, Y(last)); ctx.stroke();
     ctx.setLineDash([]);
 
@@ -611,16 +636,16 @@
     vmax = vmax * 1.1 || 1;
     var VY = function (v) { return vBot - v / vmax * (vBot - vTop); };
     for (p = start; p <= n - 1; p++) {
-      ctx.fillStyle = S.c[p] >= S.o[p] ? 'rgba(192,57,43,0.55)' : 'rgba(43,108,176,0.55)';
+      ctx.fillStyle = S.c[p] >= S.o[p] ? P.volUp : P.volDn;
       var y0 = VY(S.v[p]);
       ctx.fillRect(X(p) - bw / 2, y0, Math.max(1, bw), vBot - y0);
     }
-    drawLine(ctx, I.vma, start, n - 1, X, VY, '#D4AF37', 1.1, null, null, n);
+    drawLine(ctx, I.vma, start, n - 1, X, VY, P.ma5, 1.2, null, null, n);
     panelLabel(ctx, '거래량(천주) · 20일선', padL + 2, vTop + 7, card, muted);
 
     /* ── 스토캐스틱 ── */
     var SY = function (v) { return sBot - v / 100 * (sBot - sTop); };
-    ctx.strokeStyle = 'rgba(176,58,46,0.28)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 0.8;
+    ctx.strokeStyle = P.guide; ctx.setLineDash([3, 3]); ctx.lineWidth = 0.8;
     [80, 20].forEach(function (lv) {
       ctx.beginPath(); ctx.moveTo(padL, SY(lv)); ctx.lineTo(padL + plotW, SY(lv)); ctx.stroke();
       ctx.fillStyle = muted; ctx.textAlign = 'left';
@@ -630,8 +655,8 @@
     ctx.fillStyle = 'rgba(176,58,46,0.05)';
     ctx.fillRect(padL, sTop, plotW, SY(80) - sTop);
     ctx.fillRect(padL, SY(20), plotW, sBot - SY(20));
-    drawLine(ctx, I.K, start, n - 1, X, SY, '#D4AF37', 1.2, null, null, n);
-    drawLine(ctx, I.D, start, n - 1, X, SY, '#1D7A5F', 1.2, null, null, n);
+    drawLine(ctx, I.K, start, n - 1, X, SY, P.ma5, 1.3, null, null, n);
+    drawLine(ctx, I.D, start, n - 1, X, SY, P.ma20, 1.3, null, null, n);
     panelLabel(ctx, '스토캐스틱 14,3,3 — %K(금) %D(녹)', padL + 2, sTop + 7, card, muted);
 
     /* ── x축 날짜 ── */
@@ -651,10 +676,10 @@
     /* ── 십자선 ── */
     if (CH.idx != null && CH.idx >= start && CH.idx <= n - 1) {
       var xi = X(CH.idx);
-      ctx.strokeStyle = 'rgba(20,33,30,0.45)'; ctx.lineWidth = 0.8; ctx.setLineDash([2, 2]);
+      ctx.strokeStyle = P.cross; ctx.lineWidth = 0.8; ctx.setLineDash([2, 2]);
       ctx.beginPath(); ctx.moveTo(xi, pTop); ctx.lineTo(xi, sBot); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = UP;
+      ctx.fillStyle = P.up;
       ctx.beginPath(); ctx.arc(xi, Y(S.c[CH.idx]), 2.6, 0, Math.PI * 2); ctx.fill();
     }
 
@@ -722,10 +747,10 @@
   }
   function updateLegend() {
     var el = $('chLeg'), h = '';
-    if (CH.candle) h += '<span><i style="background:' + UP + '"></i>양봉</span><span><i style="background:' + DN + '"></i>음봉</span>';
-    if (CH.ma) h += '<span><i style="background:#D4AF37"></i>5일</span><span><i style="background:#1D7A5F"></i>20일</span><span><i style="background:#2A5470"></i>60일</span><span><i style="background:#8B6FB0"></i>120일</span>';
-    if (CH.bb) h += '<span><i style="background:#A9852A;opacity:.75"></i>볼린저 ±2σ</span>';
-    if (CH.ichi) h += '<span><i style="background:#C0562E"></i>전환선9</span><span><i style="background:#2A5470"></i>기준선26</span><span><i style="background:rgba(29,122,95,.5)"></i>구름(양운)</span><span><i style="background:rgba(176,58,46,.45)"></i>구름(음운)</span>';
+    if (CH.candle) h += '<span><i style="background:var(--ch-up)"></i>양봉</span><span><i style="background:var(--ch-dn)"></i>음봉</span>';
+    if (CH.ma) h += '<span><i style="background:var(--ch-ma5)"></i>5일</span><span><i style="background:var(--ch-ma20)"></i>20일</span><span><i style="background:var(--ch-ma60)"></i>60일</span><span><i style="background:var(--ch-ma120)"></i>120일</span>';
+    if (CH.bb) h += '<span><i style="background:var(--ch-boll)"></i>볼린저 ±2σ</span>';
+    if (CH.ichi) h += '<span><i style="background:var(--ch-conv)"></i>전환선9</span><span><i style="background:var(--ch-base)"></i>기준선26</span><span><i style="background:var(--ch-cloud-up-line)"></i>구름(양운)</span><span><i style="background:var(--ch-cloud-dn-line)"></i>구름(음운)</span>';
     el.innerHTML = h;
   }
 
@@ -911,6 +936,14 @@
       clearTimeout(rt);
       rt = setTimeout(drawChart, 150);
     });
+
+    /* 시스템 다크모드가 도중에 바뀌어도 차트 색을 다시 칠한다 */
+    try {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onScheme = function () { drawChart(); };
+      if (mq.addEventListener) mq.addEventListener('change', onScheme);
+      else if (mq.addListener) mq.addListener(onScheme);
+    } catch (e) { }
 
     drawChart();
   }
