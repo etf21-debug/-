@@ -3962,6 +3962,163 @@ function jsxRecord() {
   } else go();
 }
 
+/* ---------- 한국어 목소리 (voice-map.js + audio 요소) ---------- */
+function jsxEsc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function jsxAttr(s) { return jsxEsc(s); }
+function jsxVoiceMap() {
+  if (!jsxV.map && typeof window !== "undefined" && window.JSX_VOICE && window.JSX_VOICE.items) jsxV.map = window.JSX_VOICE;
+  return jsxV.map;
+}
+function jsxVoiceEntry(kind, key) {
+  var m = jsxVoiceMap();
+  if (!m) return null;
+  var e = kind === "common" ? (m.common || {})[key] : (m.items || {})[key];
+  return e || null;
+}
+function jsxVoiceFor(it) {
+  var e = jsxVoiceEntry("item", jsxKey(it));
+  if (!e) return null;
+  try { if (e.t !== jsxVoiceText(it)) return null; } catch (err) { return null; }
+  return e;
+}
+function jsxVoiceUrl(f) {
+  var m = jsxVoiceMap();
+  return f + (m && m.v ? ("?v=" + encodeURIComponent(m.v)) : "");
+}
+function jsxAudioEl(f) {
+  if (jsxV.els[f]) return jsxV.els[f];
+  var a = document.createElement("audio");
+  a.preload = "auto";
+  a.setAttribute("playsinline", "");
+  a.setAttribute("webkit-playsinline", "");
+  a.src = jsxVoiceUrl(f);
+  a.style.display = "none";
+  document.body.appendChild(a);
+  jsxV.els[f] = a;
+  return a;
+}
+function jsxAudioCtx() {
+  if (jsxV.ctx) return jsxV.ctx;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  try { jsxV.ctx = new AC(); } catch (e) { return null; }
+  jsxV.gain = jsxV.ctx.createGain();
+  jsxV.gain.gain.value = 1;
+  try { jsxV.gain.connect(jsxV.ctx.destination); } catch (e) {}
+  return jsxV.ctx;
+}
+function jsxWire(el) {
+  if (el.__jsxNode) return true;
+  var ctx = jsxAudioCtx();
+  if (!ctx) return false;
+  try {
+    el.__jsxNode = ctx.createMediaElementSource(el);
+    el.__jsxNode.connect(jsxV.gain);
+    return true;
+  } catch (e) { jsxV.audioOk = false; return false; }
+}
+function jsxVoiceLoad(cb) {
+  var files = [], seen = {}, n = jsxState.items.length, i;
+  function add(e) { if (e && e.f && !seen[e.f]) { seen[e.f] = 1; files.push(e.f); } }
+  add(jsxVoiceEntry("common", "intro" + n) || jsxVoiceEntry("common", "intro4"));
+  for (i = 0; i < jsxState.items.length; i++) add(jsxVoiceFor(jsxState.items[i]));
+  add(jsxVoiceEntry("common", "outro"));
+  jsxAudioCtx();
+  if (!files.length) { cb(false); return; }
+  var left = files.length, ok = true, done = false;
+  function fin() { if (done) return; done = true; cb(ok); }
+  var guard = setTimeout(fin, 6000);
+  for (i = 0; i < files.length; i++) (function (f) {
+    var el = jsxAudioEl(f);
+    jsxWire(el);
+    function tick() { if (--left === 0) { clearTimeout(guard); fin(); } }
+    if (el.readyState >= 1) { tick(); return; }
+    var h = function () { el.removeEventListener("loadedmetadata", h); el.removeEventListener("error", h); tick(); };
+    el.addEventListener("loadedmetadata", h);
+    el.addEventListener("error", h);
+    try { el.load(); } catch (e) {}
+  })(files[i]);
+}
+function jsxVoiceStop() {
+  for (var i = 0; i < jsxV.timers.length; i++) clearTimeout(jsxV.timers[i]);
+  jsxV.timers = [];
+  for (var f in jsxV.els) { try { jsxV.els[f].pause(); } catch (e) {} }
+}
+function jsxVoiceSchedule(t0) {
+  jsxVoiceStop();
+  var ctx = jsxAudioCtx();
+  if (!ctx) return false;
+  try { if (ctx.state === "suspended") ctx.resume(); } catch (e) {}
+  var now = ctx.currentTime, scs = jsxState.scenes;
+  for (var i = 0; i < scs.length; i++) (function (sc) {
+    if (!sc.aud) return;
+    var el = jsxAudioEl(sc.aud.f);
+    if (!jsxWire(el)) return;
+    var d1 = Math.max(0, (t0 + sc.start - now) * 1000);
+    var d2 = Math.max(0, (t0 + sc.end - 0.06 - now) * 1000);
+    jsxV.timers.push(setTimeout(function () {
+      try { el.pause(); el.currentTime = sc.aud.s; var p = el.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    }, d1));
+    jsxV.timers.push(setTimeout(function () { try { el.pause(); } catch (e) {} }, d2));
+  })(scs[i]);
+  return true;
+}
+
+/* ---------- 매물 특징 시트 ---------- */
+function jsxDetail(it) {
+  if (!it) return;
+  jsxV.detailKey = jsxKey(it);
+  var sp = jsxSpecInfo(it);
+  var chips = [];
+  if (sp.area) chips.push("전용 " + sp.area.replace(/,/g, ", ") + "㎡");
+  if (sp.floor) chips.push("층 " + jsxFloorSay(sp.floor));
+  if (sp.dir) chips.push(sp.dir);
+  chips.push(it.type);
+  var t = document.getElementById("jsxDTitle");
+  if (t) t.textContent = it.title;
+  var sub = document.getElementById("jsxDSsub");
+  if (sub) sub.textContent = it.area + " · " + it.dong + (it.date ? " · " + it.date + " 확인" : "");
+  var pr = document.getElementById("jsxDSprice");
+  if (pr) pr.textContent = it.price;
+  var ch = document.getElementById("jsxDSchips");
+  if (ch) ch.innerHTML = chips.map(function (x) { return "<span>" + jsxEsc(x) + "</span>"; }).join("");
+  var ft = document.getElementById("jsxDSfeat");
+  if (ft) {
+    var lines = [];
+    lines.push("<div style='margin-bottom:6px;color:#E8CE86;font-weight:800;'>✔ 한눈에 보는 매물 특징</div>");
+    lines.push("<div style='margin-bottom:6px;'>" + jsxEsc(jsxFeatureText(it)) + "</div>");
+    if (it.reason) lines.push("<div style='margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.3);font-size:12.5px;'>🔥 " + jsxEsc(it.reason) + "</div>");
+    lines.push("<div style='margin-top:8px;font-size:12px;color:#B9CCC4;line-height:1.6;'>🎙️ 쇼츠 목소리 설명: “" + jsxEsc(jsxVoiceText(it)) + "”</div>");
+    ft.innerHTML = lines.join("");
+  }
+  var add = document.getElementById("jsxDSadd");
+  var on = jsxPickHas(jsxV.detailKey);
+  if (add) {
+    add.textContent = on ? "✓ 쇼츠에 담김 (빼기)" : "🎬 쇼츠에 담기";
+    add.onclick = function () {
+      jsxPickToggle(jsxV.detailKey);
+      var on2 = jsxPickHas(jsxV.detailKey);
+      add.textContent = on2 ? "✓ 쇼츠에 담김 (빼기)" : "🎬 쇼츠에 담기";
+    };
+  }
+  var inq = document.getElementById("jsxDSinq");
+  if (inq) inq.onclick = function () {
+    jsxDetailClose();
+    var label = "[" + it.area + "] " + it.title + " " + it.dong + " (" + it.type + " " + it.price + ")";
+    try { inquireItem(label); } catch (e) {}
+  };
+  var d = document.getElementById("jsxDetail");
+  if (d) { d.style.display = "block"; document.body.style.overflow = "hidden"; }
+}
+function jsxDetailClose() {
+  var d = document.getElementById("jsxDetail");
+  if (d) d.style.display = "none";
+  var m = document.getElementById("jsxModal");
+  if (!m || m.style.display !== "block") document.body.style.overflow = "";
+}
+
 /* ---------- 복사용 문구 ---------- */
 function jsxCopyText(kind) {
   var list = jsxState.items || [];
