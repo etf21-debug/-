@@ -3210,9 +3210,14 @@ function shortsRecompute(msg) {
   const ySel = document.getElementById("shortsYearSelect");
   const y = ySel ? Number(ySel.value) : 0;
   if (y) {
-    let sd = `${y}-01-01`;
-    if (sd < firstD) sd = firstD;
-    if (sd >= state.endDate) sd = firstD;
+    // 그 해 첫 거래일(값이 있는 날)로 맞춘다 — 표시 기간과 실제 계산 시작일을 같게
+    const cand = `${y}-01-01`;
+    const px = DATA.series[state.idx] || [];
+    let sd = "";
+    for (let i = 0; i < DATA.dates.length; i++) {
+      if (px[i] !== null && DATA.dates[i] >= cand) { sd = DATA.dates[i]; break; }
+    }
+    if (!sd || sd >= state.endDate) sd = firstD;
     state.startDate = sd;
   } else if (state.startDate < firstD) {
     state.startDate = firstD;
