@@ -1231,24 +1231,13 @@ function closeSheet(){ var sh=el('shareSheet'); if(sh) sh.hidden=true; }
 function doCopy(text){
   if(navigator.clipboard && window.isSecureContext){
     navigator.clipboard.writeText(text).then(function(){ toast('공유 문구를 복사했습니다'); })
-      .catch(function(){ legacyCopy(text); });
+      .catch(function(){ openSheet(text); toast('글상자를 길게 눌러 복사하십시오'); });
     return;
   }
-  legacyCopy(text);
-}
-function legacyCopy(text){
-  try{
-    var ta=document.createElement('textarea');
-    ta.value=text; ta.setAttribute('readonly','');
-    ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
-    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length);
-    var ok=document.execCommand('copy');
-    document.body.removeChild(ta);
-    if(ok){ toast('공유 문구를 복사했습니다'); return; }
-  }catch(e){}
+  /* 클립보드가 없는 화면(피클 미니앱·일부 안드로이드): 글상자로 안내 */
   openSheet(text);
+  toast('글상자를 길게 눌러 복사하십시오');
 }
-
 /* ── 저장 · 복원 ───────────────────────────────── */
 function saveLast(o){
   try{ localStorage.setItem('tarot.last', JSON.stringify(o)); }catch(e){}
