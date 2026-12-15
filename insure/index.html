@@ -774,14 +774,22 @@ var cl=function(n){return Math.round(n).toLocaleString('ko-KR');};
 var el=function(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;};
 
 /* ============ 복사 ============ */
-function copyText(text,btn){
+function selectNode(node){
+  try{
+    if(!node)return;
+    var r=document.createRange(); r.selectNodeContents(node);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }catch(e){}
+}
+function copyText(text,btn,src){
   var done=function(ok){
+    if(!ok)selectNode(src);
     if(!btn)return;
     var old=btn.getAttribute('data-label')||btn.textContent;
     btn.setAttribute('data-label',old);
     btn.textContent= ok?'복사됨 ✓':'길게 눌러 복사';
     btn.classList.toggle('done',ok);
-    setTimeout(function(){ btn.textContent=old; btn.classList.remove('done'); },1700);
+    setTimeout(function(){ btn.textContent=old; btn.classList.remove('done'); },1900);
   };
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallback(text));});
@@ -800,7 +808,8 @@ document.addEventListener('click',function(ev){
   var b=ev.target.closest('[data-cp]'); if(!b)return;
   var src=$('#'+b.getAttribute('data-cp')); if(!src)return;
   var t=('value' in src && src.tagName==='INPUT')?src.value:src.textContent;
-  copyText(t,b);
+  if(src.tagName==='INPUT'){ try{ src.select(); }catch(e){} }
+  copyText(t,b,src.tagName==='INPUT'?null:src);
 });
 
 /* ============ 탭 · 이동 ============ */
@@ -1217,7 +1226,7 @@ var CK=[
     });
     var left=CK.length-$$('#ckl .item.on').length;
     lines.push('','미확인 '+left+'건 / '+CK.length+'건');
-    copyText(lines.join('\n'),$('#btnCkCopy'));
+    copyText(lines.join('\n'),$('#btnCkCopy'),$('#ckl'));
   });
   upd();
 })();
