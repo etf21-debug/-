@@ -264,6 +264,7 @@ body::before{
 .disclaim h3{margin:0 0 7px; font-size:12.5px; font-weight:800; letter-spacing:.02em; color:var(--muted)}
 .disclaim p{margin:0 0 7px; font-size:12px; line-height:1.7; color:var(--muted)}
 .disclaim p:last-child{margin-bottom:0}
+.disclaim .clear{font-family:var(--sans); font-size:12px; font-weight:800; color:var(--ink-accent2); background:none; border:0; border-bottom:1px solid var(--line-gold); padding:0 1px 1px; cursor:pointer; letter-spacing:-.01em}
 footer{position:relative; z-index:1; padding:22px 16px calc(30px + var(--safe)); text-align:center; color:var(--muted); font-size:11.5px; line-height:1.9}
 footer .fb{font-family:var(--serif); font-size:14px; font-weight:700; color:var(--ink-accent); letter-spacing:.02em}
 footer a{color:var(--ink-accent2); text-decoration:none; border-bottom:1px solid var(--line-gold)}
@@ -415,7 +416,7 @@ footer a{color:var(--ink-accent2); text-decoration:none; border-bottom:1px solid
     <h3>알려 드립니다</h3>
     <p>본 별자리 운세는 서양 점성술의 12궁과 원소(불·흙·공기·물) 이론, 전통적인 궁합(삼분각·육분각) 원리를 참고해 오늘의 언어로 풀어낸 콘텐츠입니다. 점수와 문장은 입력한 별자리와 오늘 날짜로 매일 새로 계산됩니다.</p>
     <p>운세는 결정을 대신하지 않습니다. 계약·투자·치료 같은 중요한 판단은 반드시 사실과 전문가의 의견을 함께 확인하시기 바랍니다. 부자는 복리를 믿고, 공부하고 적립하며 인내합니다.</p>
-    <p>입력한 생일은 서버로 보내지 않고 이 브라우저 안에서만 쓰입니다. 언제든 지우실 수 있습니다.</p>
+    <p>입력한 생일은 서버로 보내지 않고 이 브라우저 안에서만 쓰입니다. 언제든 지우실 수 있습니다. <button type="button" class="clear" id="btnClear" hidden>저장한 생일 지우기</button></p>
   </div>
 </div>
 
@@ -1114,6 +1115,7 @@ function show(k, scroll){
   });
 
   try{
+    if ($('#btnClear')) $('#btnClear').hidden = false;
     localStorage.setItem('zodiac.last', s.k);
     localStorage.setItem('zodiac.birth', $('#selMonth').value + '-' + $('#selDay').value);
   }catch(e){}
@@ -1203,6 +1205,11 @@ async function doCopy(){
   $('#btnCopy').addEventListener('click', doCopy);
   $('#btnTop').addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
   $('#btnSheetClose').addEventListener('click', closeSheet);
+  $('#btnClear').addEventListener('click', function(){
+    try{ localStorage.removeItem('zodiac.birth'); localStorage.removeItem('zodiac.last'); }catch(e){}
+    this.hidden = true;
+    toast('저장한 생일을 지웠습니다');
+  });
   $('#btnSheetSelect').addEventListener('click', function(){
     const ta = $('#shareText'); ta.focus(); ta.setSelectionRange(0, ta.value.length);
     toast('전체 선택했습니다 — 길게 눌러 복사하세요');
@@ -1219,6 +1226,7 @@ async function doCopy(){
       syncDays();
       $('#selDay').value = String(Math.min(+p[1], 31));
       updateDetect();
+      $('#btnClear').hidden = false;
     }
     const last = localStorage.getItem('zodiac.last');
     if (last && byKey(last)) show(last, false);
