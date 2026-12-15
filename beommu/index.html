@@ -261,6 +261,45 @@ table.t td.l{text-align:left}
 .pcard li b{flex:0 0 auto;color:var(--gold2);font-size:12px}
 .pcard li span{flex:1 1 auto}
 
+/* ── 지인 소개(리퍼럴) ── */
+.ref-strip{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  padding:11px 16px;text-decoration:none;text-align:center;
+  background:linear-gradient(90deg,var(--gold-soft),var(--card) 62%,var(--em-soft));
+  border-bottom:1px solid var(--gold-line);color:var(--ink);font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.ref-strip .k{font-size:14px}
+.ref-strip .go{color:var(--gold2);font-weight:800}
+.ref-hero{position:relative;overflow:hidden;border-radius:14px;padding:16px;margin-bottom:12px;
+  background:linear-gradient(135deg,var(--em) 0%,#0A302A 58%,#123F36 100%);
+  border:1px solid var(--gold-line);color:#F8F3E6;display:flex;gap:12px;align-items:center;
+  box-shadow:var(--shadow)}
+.ref-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(transparent 0 24px, rgba(248,243,230,.05) 24px 25px)}
+.ref-hero .ic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(229,198,105,.14);border:1.5px solid var(--gold);font-size:21px}
+.ref-hero .tx{position:relative;z-index:1;min-width:0}
+.ref-hero b{display:block;font-size:14.5px;letter-spacing:-.03em;color:#FFFCF4;line-height:1.35}
+.ref-hero span{display:block;font-size:11.5px;color:rgba(248,243,230,.8);margin-top:2px;line-height:1.5}
+.refcode{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 10px;
+  padding:12px 13px;border-radius:12px;border:1px dashed var(--gold-line);background:var(--gold-soft)}
+.refcode .t{font-size:11.5px;font-weight:800;color:var(--muted)}
+.refcode b{font-family:var(--mono);font-size:19px;font-weight:800;color:var(--em);letter-spacing:-.02em}
+html[data-theme="dark"] .refcode b{color:var(--gold)}
+.refin{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 11px;border-radius:11px;
+  background:var(--em-soft);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink2)}
+.refin b{font-family:var(--mono);color:var(--em3)}
+.refin button{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  border-radius:8px;padding:4px 8px;font-size:11px;font-weight:800;cursor:pointer}
+.msglist{display:grid;gap:9px;margin-top:10px}
+.msg{border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:11px 12px}
+.msg .mh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.msg .mh b{font-size:11.5px;color:var(--em3);font-weight:800}
+.msg p{font-size:12.5px;line-height:1.62;color:var(--ink2);white-space:pre-wrap}
+.legal{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px}
+.legal h4{font-family:var(--sans);font-size:12px;font-weight:800;color:var(--rose);margin-bottom:6px;letter-spacing:-.01em}
+.legal ul{margin:0;padding-left:16px}
+.legal li{font-size:11.5px;line-height:1.62;color:var(--ink2);margin-bottom:3px}
+.legal li b{color:var(--ink)}
+
 /* ── 출력 ── */
 .out{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);overflow:hidden;display:none}
 .out.show{display:block}
@@ -361,13 +400,19 @@ footer .copy{font-size:10px;color:var(--muted);margin-top:8px;letter-spacing:.01
   </div>
 </header>
 
+<a class="ref-strip" href="#ref">
+  <span class="k">🤝</span> 지인 소개하고 소개 혜택 받기
+  <span class="go">고객 → 고객 추천 프로그램 ›</span>
+</a>
+
 <div class="tabbar">
   <nav class="nav" id="nav">
     <a href="#calc" class="on">01 등기비용</a>
     <a href="#docs">02 준비서류</a>
     <a href="#tip">03 성향 팁</a>
     <a href="#promo">04 홍보 문구</a>
-    <a href="#apply">05 상담 접수</a>
+    <a href="#ref">05 지인 소개</a>
+    <a href="#apply">06 상담 접수</a>
   </nav>
 </div>
 
@@ -638,10 +683,82 @@ footer .copy{font-size:10px;color:var(--muted);margin-top:8px;letter-spacing:.01
     </div>
   </section>
 
-  <!-- ═══════════ 05 상담 접수 ═══════════ -->
-  <section class="sec" id="apply">
+  <!-- ═══════════ 05 지인 소개 ═══════════ -->
+  <section class="sec" id="ref">
     <div class="sechead">
       <div class="caseno">사건 05</div>
+      <div>
+        <h2>지인 소개 · 내 추천 링크</h2>
+        <div class="sub">링크 하나로 소개 → 상담 접수까지 이어집니다</div>
+      </div>
+    </div>
+
+    <div class="ref-hero">
+      <div class="ic">🤝</div>
+      <div class="tx">
+        <b>지인 소개하고 소개 혜택 받기</b>
+        <span>고객이 고객을 소개하는 프로그램입니다. 성함과 전화 뒤 4자리만 넣으면 내 소개 링크와 카톡 전달 문구 3종이 바로 만들어집니다.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="refInBox" class="refin" style="display:none"></div>
+
+      <div class="two">
+        <div class="field" style="margin:0">
+          <div class="flabel">성함</div>
+          <input type="text" id="refName" placeholder="홍길동" autocomplete="off" aria-label="소개하는 분 성함">
+        </div>
+        <div class="field" style="margin:0">
+          <div class="flabel">전화 뒤 4자리</div>
+          <input type="text" id="refTel" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off" aria-label="전화 뒤 4자리">
+        </div>
+      </div>
+
+      <div class="refcode"><span class="t">내&nbsp;추천&nbsp;코드</span><b id="refCode">—</b></div>
+
+      <div class="field" style="margin-top:0">
+        <div class="flabel">내 소개 링크 <span class="hint">카톡·문자로 그대로 보내세요</span></div>
+        <input type="text" id="refLink" readonly placeholder="성함과 뒤 4자리를 넣으면 생성됩니다" aria-label="내 소개 링크">
+      </div>
+
+      <div class="btns">
+        <button class="btn primary" id="copyRefLink" type="button">🔗 링크 복사</button>
+        <button class="btn ghost sm" id="copyRefAll" type="button">📋 문구 3개 한 번에</button>
+      </div>
+
+      <div class="msglist" id="msgList"></div>
+
+      <div class="legal">
+        <h4>⚠️ 꼭 확인하세요 — 소개 프로그램 운영 기준</h4>
+        <ul>
+          <li><b>사건 수임과 연동한 소개료·수수료(성공 보수형)는 지급하지 않습니다.</b> 법무사법 제24조(부당한 사건유치의 금지)는 사건 알선을 업으로 하는 자를 이용하거나 그 밖의 부당한 방법으로 사건을 유치하는 행위를 금지하며, 위반하면 같은 법 제73조에 따라 형사처벌·징계 대상이 될 수 있습니다.</li>
+          <li>혜택은 <b>사전에 정한 소정의 감사 리워드</b>(예: 커피 기프티콘 1매, 1인 1회 한도)로 하고, 사건 결과·수임 금액과 연동하지 않습니다.</li>
+          <li><b>방문판매법상 다단계판매가 되지 않도록</b> 3단계 이상 연결, 가입 강요, 후원수당 구조를 두지 않습니다. 소개는 지인이 지인에게 알려 주는 <b>1단계 방식</b>만 운영합니다.</li>
+          <li>시행 전 <b>소속 지방법무사회·대한법무사협회 광고 규칙</b>과 사무소 방침을 확인하고, 리워드 종류·한도·지급 시점을 문서로 정해 접수 데스크에 게시하세요.</li>
+          <li>이 화면의 링크는 <b>광고·안내용</b>이며, 소개 링크로 들어온 분의 상담 접수 문구에 추천 코드가 함께 표시됩니다.</li>
+        </ul>
+      </div>
+
+      <details class="more">
+        <summary>소개 프로그램 운영 체크리스트 (사무소용)</summary>
+        <div class="body">
+          · 리워드 종류·금액·1인 한도를 사전에 정하고 접수 데스크에 게시<br>
+          · 사건 수임 여부와 무관하게 지급(성공 조건·비율 삭제)<br>
+          · 소개받은 고객에게 소개 사실을 알리고 개인정보 이용 동의 확인<br>
+          · 추천 코드는 이름+끝 4자리 조합이라 겹칠 수 있음 → 접수 시 연락처로 대조<br>
+          · 승소·성과 보장, “최저가” 같은 표현은 광고 규칙상 사용 금지
+        </div>
+      </details>
+
+      <div class="note gray"><span class="ic">🔒</span><span>성함과 전화 뒤 4자리는 <b>이 기기에만</b> 저장되며 사무소 서버로 전송되지 않습니다. 링크를 받은 분이 상담을 접수할 때 추천 코드가 함께 전달됩니다.</span></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 06 상담 접수 ═══════════ -->
+  <section class="sec" id="apply">
+    <div class="sechead">
+      <div class="caseno">사건 06</div>
       <div>
         <h2>간편 상담 접수 · 방문 안내</h2>
         <div class="sub">적어서 복사 → 카톡·문자로 보내면 접수됩니다</div>
@@ -651,6 +768,7 @@ footer .copy{font-size:10px;color:var(--muted);margin-top:8px;letter-spacing:.01
     <div class="cols">
       <div class="card">
         <h3><span class="dot"></span>상담 내용</h3>
+        <div id="refInLine" class="refin" style="display:none"></div>
         <div class="apply-grid">
           <div class="field" style="margin:0">
             <div class="flabel">사건 유형</div>
@@ -1330,6 +1448,74 @@ function blogScript(){
   return L.join('\n');
 }
 
+/* ══════════════════ 지인 소개 (리퍼럴) ══════════════════ */
+const SITE_URL = 'https://etf21-debug.github.io/-/beommu/';
+const REF = { name:'', tel4:'', incoming:'' };
+
+function refCleanName(v){ return String(v||'').replace(/[^가-힣a-zA-Z]/g,'').slice(0,8); }
+function refCleanTel(v){ return String(v||'').replace(/[^0-9]/g,'').slice(0,4); }
+function refSlug(){ return (REF.name || REF.tel4) ? (REF.name + REF.tel4) : ''; }
+function refUrl(){ const c = refSlug(); return c ? SITE_URL + '?ref=' + c : ''; }
+
+function refMessages(){
+  const code = refSlug();
+  const link = refUrl();
+  const nm = REF.name || '제';
+  return [
+    { h:'① 친근하게', t:'안녕하세요! 저번에 이야기한 평택 법무사 사무소예요. 등기비용 계산부터 준비서류 확인까지 한 화면에서 되더라고요.\n아래 링크로 들어가서 상담 접수하면 제 소개로 이어집니다 :)\n' + link + '\n(소개 코드 ' + code + ')' },
+    { h:'② 짧게', t:'평택 법무사 상담 링크입니다.\n' + link + '\n소개 코드: ' + code + ' (' + nm + ' 소개)' },
+    { h:'③ 정보형', t:'부동산 등기비용(취득세·국민주택채권·법무사 보수)과 상속·한정승인·개인회생 준비서류를 한 화면에서 확인할 수 있는 곳입니다.\n상담 접수 시 소개 코드가 함께 전달됩니다.\n' + link + '\n소개 코드: ' + code }
+  ];
+}
+
+function renderRefIn(){
+  const boxes = [$('#refInBox'), $('#refInLine')].filter(Boolean);
+  const on = !!REF.incoming;
+  boxes.forEach(b => {
+    b.style.display = on ? 'flex' : 'none';
+    if(on){
+      b.innerHTML = '<span>🤝 소개받고 오셨네요</span><b>' + REF.incoming + '</b>'
+        + '<button type="button" data-refclear="1">지우기</button>';
+    }
+  });
+  $$('[data-refclear]').forEach(b => b.onclick = () => {
+    REF.incoming = ''; store.set('bm_ref_in',''); renderRefIn(); toast('소개 코드를 지웠습니다');
+  });
+}
+
+function renderRef(){
+  const code = refSlug(), link = refUrl();
+  $('#refCode').textContent = code || '—';
+  $('#refLink').value = link;
+  const msgs = code ? refMessages() : [];
+  $('#msgList').innerHTML = msgs.length
+    ? msgs.map((m,i) => '<div class="msg"><div class="mh"><b>' + m.h + '</b>'
+        + '<button class="btn sm ghost" type="button" data-msg="' + i + '">복사</button></div>'
+        + '<p>' + m.t.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</p></div>').join('')
+    : '<div class="msg"><p>성함과 전화 뒤 4자리를 넣으면 카톡 전달 문구 3종이 이 자리에서 만들어집니다. (3초)</p></div>';
+  $$('[data-msg]').forEach(b => b.onclick = () => {
+    const m = refMessages()[Number(b.dataset.msg)];
+    if(m) copy(m.t, m.h.replace(/[①②③]\s*/,'') + ' 소개 문구');
+  });
+}
+
+$('#refName').addEventListener('input', e => {
+  e.target.value = refCleanName(e.target.value);
+  REF.name = e.target.value; store.set('bm_ref_name', REF.name); renderRef();
+});
+$('#refTel').addEventListener('input', e => {
+  e.target.value = refCleanTel(e.target.value);
+  REF.tel4 = e.target.value; store.set('bm_ref_tel4', REF.tel4); renderRef();
+});
+$('#copyRefLink').onclick = () => {
+  if(!refSlug()){ toast('성함과 전화 뒤 4자리를 먼저 넣어 주세요'); return; }
+  copy(refUrl(), '내 소개 링크');
+};
+$('#copyRefAll').onclick = () => {
+  if(!refSlug()){ toast('성함과 전화 뒤 4자리를 먼저 넣어 주세요'); return; }
+  copy(refMessages().map(m => m.h + '\n' + m.t).join('\n\n'), '소개 문구 3종');
+};
+
 /* ══════════════════ 접수 ══════════════════ */
 function applyText(){
   const v = id => ($('#'+id).value || '').trim();
@@ -1341,6 +1527,7 @@ function applyText(){
   if(v('apArea')) L.push('· 지역: ' + v('apArea'));
   if(v('apWhen')) L.push('· 희망 시간: ' + v('apWhen'));
   if(v('apMemo')) { L.push('· 메모: ' + v('apMemo')); }
+  if(REF.incoming) L.push('· 소개: ' + REF.incoming);
   L.push('');
   L.push('위 내용으로 상담 신청합니다.');
   return L.join('\n');
@@ -1460,7 +1647,7 @@ $('#copyApply').onclick = () => {
 });
 
 /* 탭 활성 */
-const secs = ['calc','docs','tip','promo','apply'];
+const secs = ['calc','docs','tip','promo','ref','apply'];
 const navLinks = $$('#nav a');
 function onScroll(){
   const y = window.scrollY + 130;
@@ -1500,6 +1687,17 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet();
     $$('#segArea button').forEach(x=>x.disabled = true);
     $$('#segRegion button').forEach(x=>x.disabled = true);
   }
+
+  REF.name = store.get('bm_ref_name','') || '';
+  REF.tel4 = store.get('bm_ref_tel4','') || '';
+  $('#refName').value = REF.name;
+  $('#refTel').value = REF.tel4;
+  try{
+    const q = new URLSearchParams(location.search).get('ref');
+    REF.incoming = q ? decodeURIComponent(q).slice(0,16) : (store.get('bm_ref_in','') || '');
+  }catch(e){ REF.incoming = store.get('bm_ref_in','') || ''; }
+  if(REF.incoming) store.set('bm_ref_in', REF.incoming);
+  renderRef(); renderRefIn();
 
   restoreApply();
   renderDocs(); renderTip(); renderPromo(); render(); onScroll();
