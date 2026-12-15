@@ -7022,7 +7022,8 @@ document.addEventListener("keydown", function (e) {
     lines.push("· 명단에 없는 분께는 연락하지 말아 주세요.");
     lines.push("· 진행 전에 통화 순서나 문구를 바꾸실 부분이 있으면 먼저 물어봐 주세요.");
     lines.push("");
-    lines.push("장미공인중개사사무소 061-684-2220 · 유옥 대표 010-4605-2925");
+    lines.push("장미공인중개사사무소 061-684-2220");
+    lines.push("유옥 대표 직통 010-4605-2925");
     return lines.join("\n");
   }
   function openSheet(txt){
@@ -7032,7 +7033,8 @@ document.addEventListener("keydown", function (e) {
     if (ov) ov.hidden = false;
     if (document.body) document.body.style.overflow = "hidden";
     if (ta && ta.focus) {
-      try { ta.focus(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      try { ta.focus(); ta.setSelectionRange(0, ta.value.length); ta.scrollTop = 0; } catch (e) {}
+      setTimeout(function(){ try { ta.scrollTop = 0; } catch (e) {} }, 60);
     }
   }
   function closeSheet(){
