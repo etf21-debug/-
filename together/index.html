@@ -429,9 +429,12 @@ html[data-senior="on"] footer{font-size:14.5px}
 /* ══════════ 자녀·손주 소식 바로보기 ══════════ */
 .fam{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:2px}
 @media(min-width:640px){.fam{grid-template-columns:repeat(3,1fr)}}
-.famcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;
-  text-decoration:none;background:var(--card);border:1.5px solid var(--gold-line);border-radius:16px;
-  padding:13px 12px;color:var(--ink);box-shadow:var(--shadow);min-height:96px}
+.famcard{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:2px;
+  background:var(--card);border:1.5px solid var(--gold-line);border-radius:16px;
+  padding:13px 12px;color:var(--ink);box-shadow:var(--shadow);min-height:96px;
+  font-family:inherit;text-align:left;width:100%;box-sizing:border-box;cursor:pointer}
+.famcard .famopen{display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  text-decoration:none;color:inherit;flex:1 1 auto;min-height:100%}
 .famcard:active{transform:translateY(1px)}
 .famcard .r{font-size:12px;font-weight:800;color:var(--gold2);letter-spacing:-.01em}
 .famcard .e{font-size:24px;line-height:1.1;margin:1px 0}
@@ -1155,14 +1158,19 @@ html[data-senior="on"] .famadd summary{font-size:16px}
   function famCardHTML(item, id, sample){
     var pf = PLAT[item.platform] || PLAT.youtube;
     var url = famUrl(item.platform, item.handle);
-    if(!url) return "";
-    return '<a class="famcard'+(sample?" sample":"")+'" href="'+url.replace(/"/g,"&quot;")+'" aria-label="'+item.role+' '+pf.n+' 열기">'
-      + (sample ? '' : '<button class="del" type="button" data-famdel="'+id+'" aria-label="지우기">✕</button>')
-      + '<span class="r">'+(sample?"예시 · ":"")+item.role+'</span>'
+    var inner = '<span class="r">'+(sample?"예시 · ":"")+item.role+'</span>'
       + '<span class="e">'+pf.e+'</span>'
       + '<b>'+(item.handle||"").replace(/</g,"&lt;")+'</b>'
-      + '<span class="pf">'+pf.n+' 열기 →</span>'
-      + '</a>';
+      + '<span class="pf">'+(sample ? "자녀가 등록하면 열립니다" : pf.n+' 열기 →')+'</span>';
+    if(sample){
+      /* 예시는 실제 주소가 아니므로 열지 않고, 등록 안내만 한다 */
+      return '<button class="famcard sample" type="button" data-famopen="1" aria-label="예시 카드 — 자녀 채널 등록 안내">'
+        + inner + '</button>';
+    }
+    return '<div class="famcard">'
+      + '<button class="del" type="button" data-famdel="'+id+'" aria-label="지우기">✕</button>'
+      + '<a class="famopen" href="'+url.replace(/"/g,"&quot;")+'" aria-label="'+item.role+' '+pf.n+' 열기">'+inner+'</a>'
+      + '</div>';
   }
   function renderFam(){
     var box=$("#famList"); if(!box) return;
@@ -1176,6 +1184,13 @@ html[data-senior="on"] .famadd summary{font-size:16px}
       html += famCardHTML({role:"손주", platform:"instagram", handle:"@손주아이디"}, "sample2", true);
     }
     box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-famopen]"), function(b){
+      b.addEventListener("click", function(){
+        var d=document.querySelector(".famadd");
+        if(d){ d.open=true; d.scrollIntoView({behavior:"smooth",block:"center"}); }
+        toast("아래 칸에 자녀 채널 아이디를 넣으면 버튼이 생깁니다");
+      });
+    });
     Array.prototype.forEach.call(box.querySelectorAll("[data-famdel]"), function(b){
       b.addEventListener("click", function(ev){
         ev.preventDefault(); ev.stopPropagation();
