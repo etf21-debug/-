@@ -732,7 +732,7 @@ footer .copy{font-size:10px;color:var(--muted);margin-top:8px;letter-spacing:.01
         <pre id="blogText"></pre>
       </div>
       <div class="btns">
-        <button class="btn primary" id="ttsShort" type="button">🔊 대본 30초 음성으로 미리 듣기</button>
+        <button class="btn primary" id="ttsShort" type="button" title="자막·촬영 팁을 빼고 나레이션만 읽습니다">🔊 대본 30초 음성으로 미리 듣기</button>
         <a class="btn gold" href="https://www.youtube.com/@etf21TV/shorts" target="_blank" rel="noopener">📺 유튜브 쇼츠 채널 바로 보기</a>
       </div>
       <div class="note gray" id="ttsNote" hidden><span class="ic">🎧</span><span id="ttsNoteText"></span></div>
@@ -1736,8 +1736,11 @@ function ttsStop(){
   if(ttsBtn){ ttsBtn.classList.remove('on'); ttsBtn.textContent = TTS_IDLE; ttsBtn.setAttribute('aria-pressed','false'); }
 }
 function ttsBody(){
-  return ($('#shortText').textContent || '')
-    .replace(/[#>*_`]/g, '').replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
+  const raw = ($('#shortText').textContent || '');
+  const head = raw.split(/\n\s*─/)[0];   /* 자막·촬영 팁 앞까지 = 나레이션 30초 */
+  return head.split('\n')
+    .map(l => l.replace(/^\[\d{2}:\d{2}~\d{2}:\d{2}\]\s*/, '').replace(/^훅\s*[—-]\s*/, '').trim())
+    .filter(Boolean).join(' ');
 }
 if(ttsBtn){
   ttsBtn.setAttribute('aria-pressed','false');
@@ -1758,9 +1761,12 @@ if(ttsBtn){
       const voices = (typeof synth.getVoices === 'function' ? synth.getVoices() : []) || [];
       const ko = voices.find(v => /^ko([-_]|$)/i.test(v.lang || ''));
       if(ko) u.voice = ko;
-      else ttsNoteShow('이 기기에 한국어 음성이 설치되어 있지 않으면 발음이 어색할 수 있습니다. 그때는 대본을 복사해 직접 녹음하세요.');
       u.onend = ttsStop;
-      u.onerror = () => { ttsStop(); toast('음성을 재생하지 못했습니다. 대본을 복사해 녹음해 주세요'); };
+      u.onerror = () => {
+        ttsStop();
+        ttsNoteShow('이 기기에서 음성을 재생하지 못했습니다. 위 「복사」로 대본을 복사해 휴대폰 음성 녹음으로 읽어 주세요.');
+        toast('음성을 재생하지 못했습니다. 대본을 복사해 녹음해 주세요');
+      };
       ttsOn = true;
       ttsBtn.classList.add('on'); ttsBtn.textContent = '⏸ 음성 멈추기'; ttsBtn.setAttribute('aria-pressed','true');
       synth.speak(u);
