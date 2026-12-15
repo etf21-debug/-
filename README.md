@@ -2,7 +2,7 @@
 
 여수 소제지구 A3·A4블록 총 1,679세대 첫 분양 홍보 + 실시간 방문예약 접수 랜딩 페이지입니다.
 
-- 라이브 주소 : https://etf21-debug.github.io/-/
+- 라이브 주소 : https://wangpro.kr/
 - 게시 방식 : GitHub Pages (legacy, `gh-pages` 브랜치 루트)
 - 방문예약 접수 : Google Forms `formResponse` 로 직접 POST → 응답 시트에 실시간 저장
 

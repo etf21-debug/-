@@ -10,7 +10,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "https://etf21-debug.github.io/-/etf21/market-data.json";
+  var DATA_URL = "https://wangpro.kr/etf21/market-data.json";
   var REFRESH_MS = 60 * 1000;
   var lastOk = 0;
   var busy = false;
