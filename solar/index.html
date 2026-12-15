@@ -1072,8 +1072,9 @@ function reportHTML(r){
   if(S.grid==="아직 조회 안 함" || !num(S.freeKw)) next.push("한전 접속가능 용량조회로 변전소·주변압기·배전선로 여유 확인");
   if(S.aspect==="북사면" || num(S.slope)>15) next.push("경사·방위 보완 설계 또는 인접 남향 필지 중개로 확장성 확보");
   if(S.expand==="단독" || S.expand==="모름") next.push("인접 필지 매입·공동참여 가능성 확인 — 100kW 미만은 계통·상한에서 불리");
-  if(next.length<3) next.push("농업경영체 등록확인서·주민등록초본으로 3년 거주·3 영농 증빙 준비");
+  if(next.length<3) next.push("농업경영체 등록확인서·주민등록초본으로 3년 거주·3년 영농 증빙 준비");
   if(next.length<3) next.push("영농계획서(80% 경작·차광률 30% 미만·높이 2.5m·기둥 4m) 작성 후 시·군 접수");
+  if(next.length<3) next.push("관할 시·군 농지·에너지 담당과 한전 지사에 서류 목록·접수 순서 확인");
   next = next.slice(0,3);
 
   var chkDone = CHECK_ITEMS2.filter(function(it){ return CHECKS[it.id]; }).length;
@@ -1092,7 +1093,7 @@ function reportHTML(r){
       cell("면적", fmt(round(c.m2))+"㎡ ("+fmt(round(c.m2/3.3058))+"평)")+
       cell("농업진흥지역", S.jinheung)+
       cell("경사·방위", S.aspect+" · "+fmt(num(S.slope))+"%")+
-      cell("확장 가능성", S.expand+(c.kwNear>0?" (인접 "+fmt(round(c.kwNear))+"kW)":""))+
+      cell("확장 가능성", expandLabel()+(c.kwNear>0?" (인접 "+fmt(round(c.kwNear))+"kW)":""))+
       cell("사업 주체", S.owner, true)+
     '</div></div>'+
 
@@ -1107,7 +1108,7 @@ function reportHTML(r){
     '<div class="rp-sec"><h2>3. 인허가·규제 체크 <em>확인 '+chkDone+'/'+CHECK_ITEMS2.length+'</em></h2><div class="rp-grid">'+
       cell("사업자 자격", okMark(S.owner!=="일반 사업자(비농업인)")+" "+S.owner)+
       cell("부지(진흥지역)", okMark(S.jinheung==="밖")+" "+S.jinheung)+
-      cell("이격거리 200m", '<span class="rp-wa">△</span> 조례·주택 호수 확인')+
+      cell("이격거리 200m", '<span class="rp-wa">△</span> 조례·주택 호수')+
       cell("영농 의무", '<span class="rp-ok">○</span> 80% 경작·차광 30% 미만')+
       cell("사업기간", "최초 5년 + 연장 18년 = 23년")+
       cell("개발행위허가", S.jibok==="임야"?'<span class="rp-wa">△</span> 산지전용 병행':'<span class="rp-wa">△</span> 별도 확인')+
@@ -1141,8 +1142,13 @@ function reportHTML(r){
   '</div>';
 
   function cell(k, val, full){
-    return '<div class="rp-cell'+(full?' full':'')+'"><div class="k">'+k+'</div><div class="v">'+val+'</div></div>';
+    return '<div class="rp-cell'+(full?' full':'')+'" style="word-break:keep-all"><div class="k">'+k+'</div><div class="v">'+val+'</div></div>';
   }
+}
+
+function expandLabel(){
+  var m = {"단독":"단독 필지", "추가 매입":"인접 추가 매입", "공동참여":"공동참여(협동조합)", "모름":"미확인"};
+  return m[S.expand] || S.expand;
 }
 
 function summaryText(r){
@@ -1153,7 +1159,7 @@ function summaryText(r){
   L.push("");
   L.push("■ 입지·확장성");
   L.push("- 설치 가능: "+fmt(round(c.kw))+"kW / 확장 시 "+fmt(round(c.kwTotal))+"kW ("+b.label+")");
-  L.push("- 방위: "+S.aspect+" ("+c.a.c.toFixed(2)+"×) · 경사 "+fmt(num(S.slope))+"% · 연 발전량 "+fmt(round(c.genY/1000))+"MWh");
+  L.push("- 방위: "+S.aspect+" ("+c.a.c.toFixed(2)+"×) · 경사 "+fmt(num(S.slope))+"% · 연 발전량 "+fmt(round(c.genY/1000))+"MWh · 확장 "+expandLabel());
   L.push("- 확장성: "+b.tip);
   L.push("");
   L.push("■ 인허가");
