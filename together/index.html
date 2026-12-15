@@ -338,6 +338,128 @@ footer b{color:var(--ink2)}
   box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.22s ease;z-index:80;max-width:88vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media print{.topbar,.ref-strip,.enter,footer .links{display:none}}
+
+/* ══════════ 마을회관 · 농어촌·도서 생활 도우미 ══════════ */
+.vil{margin-top:14px;border-radius:18px;padding:15px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#FFFDF7,#FBF3D9);border:1px solid var(--gold-line);
+  box-shadow:0 10px 26px rgba(176,140,36,.14)}
+html[data-theme="dark"] .vil{background:linear-gradient(180deg,#0B2A25,#2B2516);border-color:var(--gold-line)}
+.vil .vhead{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.vil .vhead .ic{width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--em);color:#F7E7AE;font-size:21px}
+.vil h2{font-size:19px;letter-spacing:-.04em}
+.vil .vsub{font-size:12.5px;color:var(--ink2);font-weight:700;margin-top:2px}
+.vil h3{font-size:14.5px;margin:14px 0 7px;letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
+.vil h3 .n{font-family:var(--mono);font-size:10px;background:var(--em);color:#F7E7AE;border-radius:6px;padding:2px 6px}
+.calls{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+@media(min-width:640px){.calls{grid-template-columns:repeat(3,1fr)}}
+.call{display:flex;align-items:center;gap:8px;text-decoration:none;background:var(--card);
+  border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink);
+  box-shadow:var(--shadow);min-height:62px}
+.call:active{transform:translateY(1px)}
+.call .e{font-size:22px;line-height:1;flex:0 0 auto}
+.call .t{min-width:0}
+.call .t b{display:block;font-size:14px;letter-spacing:-.03em;line-height:1.25}
+.call .t span{display:block;font-family:var(--mono);font-size:12px;color:var(--ink2);margin-top:1px}
+.call.urgent{background:#FDEDEA;border-color:#E0A9A1}
+html[data-theme="dark"] .call.urgent{background:#341E1C;border-color:#8E5B55}
+.call.urgent .t b{color:#9E3B32}
+html[data-theme="dark"] .call.urgent .t b{color:#F5AEA4}
+.big4{display:grid;gap:9px;grid-template-columns:1fr 1fr}
+.big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;
+  text-decoration:none;background:var(--card);border:1.5px solid var(--gold-line);border-radius:16px;
+  padding:14px 10px;color:var(--ink);box-shadow:var(--shadow);min-height:104px}
+.big:active{transform:translateY(1px)}
+.big .e{font-size:28px;line-height:1}
+.big b{font-size:14.5px;letter-spacing:-.03em;line-height:1.25}
+.big span{font-size:11px;color:var(--muted);font-weight:700;line-height:1.35}
+.ask{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:9px}
+.ask p.tip{font-size:12px;color:var(--ink2);margin-bottom:8px}
+.ask textarea{min-height:86px;font-size:12.5px}
+.ask .btns{margin-top:8px}
+
+/* ══════════ 어르신 큰글씨 모드 ══════════ */
+.seniorbar{max-width:940px;margin:10px auto 0;padding:0 16px;display:flex;gap:8px}
+.seniorbar button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:7px;
+  border-radius:13px;padding:12px 10px;font-size:13.5px;font-weight:800;font-family:inherit;
+  cursor:pointer;background:var(--card);color:var(--em);border:1.5px solid var(--line);letter-spacing:-.02em;
+  box-shadow:var(--shadow);min-height:52px}
+html[data-theme="dark"] .seniorbar button{color:var(--ink)}
+.seniorbar button[aria-pressed="true"]{background:var(--em);color:#FFF6D6;border-color:var(--em)}
+.seniorbar button.sp{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold2)}
+.seniorbar button.sp[aria-pressed="true"]{background:linear-gradient(180deg,#E5C669,#C9A22C);color:#2A1F05}
+html[data-theme="dark"] .seniorbar button.sp{background:var(--gold-soft);color:var(--gold)}
+
+/* 큰글씨 모드: 글자·버튼·입력칸을 키우고 문장을 짧게 */
+html[data-senior="on"] body{font-size:19px;line-height:1.72}
+html[data-senior="on"] .hero .lead{font-size:19px;line-height:1.75}
+html[data-senior="on"] .hero h1{font-size:clamp(34px,10vw,48px)}
+html[data-senior="on"] .sechead h2{font-size:23px}
+html[data-senior="on"] .sechead .sub{font-size:15px}
+html[data-senior="on"] .ph h3,.vil h3{font-size:19px}
+html[data-senior="on"] .ph p,.st p,.biz .feat,.prow p,.legal ol,.vil .vsub{font-size:16px;line-height:1.72}
+html[data-senior="on"] .biz .nm b,.st h3,.fb b{font-size:19px}
+html[data-senior="on"] .biz .nm span,.biz .tagline,.fb span{font-size:13px}
+html[data-senior="on"] .biz .benefit{font-size:16px;padding:10px 12px}
+html[data-senior="on"] .btn{font-size:17px;padding:15px 16px;min-height:56px;border-radius:14px}
+html[data-senior="on"] .biz .acts .btn{font-size:16px;min-height:54px}
+html[data-senior="on"] .fact{font-size:15px;padding:8px 13px}
+html[data-senior="on"] input[type=text],html[data-senior="on"] select,html[data-senior="on"] textarea{font-size:19px;padding:14px 13px}
+html[data-senior="on"] .flabel{font-size:15px}
+html[data-senior="on"] .flabel .hint{font-size:13px}
+html[data-senior="on"] .tabs button{font-size:16px;padding:13px 8px}
+html[data-senior="on"] .call{min-height:86px;padding:14px}
+html[data-senior="on"] .call .t b{font-size:19px}
+html[data-senior="on"] .call .t span{font-size:16px}
+html[data-senior="on"] .call .e{font-size:28px}
+html[data-senior="on"] .big{min-height:132px}
+html[data-senior="on"] .big .e{font-size:36px}
+html[data-senior="on"] .big b{font-size:19px}
+html[data-senior="on"] .big span{font-size:14px}
+html[data-senior="on"] .vil h2{font-size:24px}
+html[data-senior="on"] .seniorbar button{font-size:16px;min-height:60px}
+html[data-senior="on"] .receipt .code{font-size:28px}
+html[data-senior="on"] .receipt .link,html[data-senior="on"] .msg p,html[data-senior="on"] .out,html[data-senior="on"] .note{font-size:16px;line-height:1.7}
+html[data-senior="on"] .tbtn{font-size:15px;padding:9px 13px}
+html[data-senior="on"] .hero-facts{gap:8px}
+html[data-senior="on"] details summary{font-size:17px;padding:15px 14px}
+html[data-senior="on"] details .dbody,html[data-senior="on"] .legal li,html[data-senior="on"] .legal{font-size:15.5px}
+html[data-senior="on"] footer{font-size:14.5px}
+
+/* ══════════ 자녀·손주 소식 바로보기 ══════════ */
+.fam{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:2px}
+@media(min-width:640px){.fam{grid-template-columns:repeat(3,1fr)}}
+.famcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  text-decoration:none;background:var(--card);border:1.5px solid var(--gold-line);border-radius:16px;
+  padding:13px 12px;color:var(--ink);box-shadow:var(--shadow);min-height:96px}
+.famcard:active{transform:translateY(1px)}
+.famcard .r{font-size:12px;font-weight:800;color:var(--gold2);letter-spacing:-.01em}
+.famcard .e{font-size:24px;line-height:1.1;margin:1px 0}
+.famcard b{font-size:14.5px;letter-spacing:-.03em;word-break:break-all;line-height:1.25}
+.famcard .pf{font-size:10.5px;font-weight:800;color:var(--muted);margin-top:auto}
+.famcard .del{position:absolute;top:6px;right:6px;border:0;background:var(--paper2);color:var(--muted);
+  width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:800;cursor:pointer;line-height:1}
+.famcard.sample{opacity:.92;border-style:dashed}
+.famcard.sample .r{color:var(--muted)}
+.famadd{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:0;margin-top:9px;
+  box-shadow:none}
+.famadd summary{font-size:13px;font-weight:800;padding:11px 12px;cursor:pointer;list-style:none;
+  display:flex;align-items:center;gap:7px}
+.famadd summary::-webkit-details-marker{display:none}
+.famadd summary::after{content:"+";margin-left:auto;font-family:var(--mono);color:var(--gold2)}
+.famadd[open] summary::after{content:"−"}
+.famadd .in{padding:0 12px 12px}
+.famadd .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.famremind{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:9px}
+.famremind .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.famremind input[type=time]{font-family:var(--mono);font-size:15px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:10px;background:var(--card2);color:var(--ink)}
+html[data-senior="on"] .famcard{min-height:124px}
+html[data-senior="on"] .famcard b{font-size:18px}
+html[data-senior="on"] .famcard .r{font-size:15px}
+html[data-senior="on"] .famcard .pf{font-size:13px}
+html[data-senior="on"] .famcard .e{font-size:30px}
+html[data-senior="on"] .famadd summary{font-size:16px}
 </style>
 </head>
 <body>
@@ -354,6 +476,12 @@ footer b{color:var(--ink2)}
     </div>
   </div>
 </header>
+
+
+<div class="seniorbar">
+  <button type="button" id="seniorBtn" aria-pressed="false">👵 어르신 큰글씨 모드</button>
+  <button type="button" id="speakBtn" class="sp" aria-pressed="false">🔊 화면 읽어주기</button>
+</div>
 
 <div id="top"></div>
 
@@ -415,6 +543,113 @@ footer b{color:var(--ink2)}
     <span class="go">바로 만들기 →</span>
   </a>
 </div>
+
+<!-- 🏡 마을회관 · 농어촌·도서 생활 도우미 -->
+<section class="sec" id="village">
+  <div class="vil">
+    <div class="vhead">
+      <span class="ic">🏡</span>
+      <span>
+        <h2>마을회관 · 농어촌·도서 생활 도우미</h2>
+        <div class="vsub">전화 한 번, 버튼 한 번이면 됩니다. 글씨가 작으면 위의 <b>👵 큰글씨 모드</b>를 먼저 눌러 주세요.</div>
+      </span>
+    </div>
+
+    <h3><span class="n">1</span> 급할 때 바로 거는 전화</h3>
+    <div class="calls">
+      <a class="call urgent" href="tel:119"><span class="e">🚑</span><span class="t"><b>119 응급·구급</b><span>119</span></span></a>
+      <a class="call" href="tel:129"><span class="e">🤝</span><span class="t"><b>129 복지 상담</b><span>129</span></span></a>
+      <a class="call" href="tel:0616592114"><span class="e">🏛️</span><span class="t"><b>여수시 민원 콜</b><span>061-659-2114</span></span></a>
+      <a class="call" href="tel:16660910"><span class="e">⛴️</span><span class="t"><b>여객선·도서 교통</b><span>1666-0910</span></span></a>
+      <a class="call" href="tel:01090592925"><span class="e">👨‍🏫</span><span class="t"><b>왕교수 도움 전화</b><span>010-9059-2925</span></span></a>
+    </div>
+
+    <h3><span class="n">2</span> 마을회관에서 많이 찾는 것</h3>
+    <div class="big4">
+      <a class="big" href="https://etf21-debug.github.io/-/tojeong/"><span class="e">📜</span><b>오늘의 토정비결</b><span>올해 운세 보기</span></a>
+      <a class="big" href="https://etf21-debug.github.io/-/insure/"><span class="e">🛡️</span><b>숨은 보험금 찾기</b><span>보장 점검</span></a>
+      <a class="big" href="https://etf21-debug.github.io/-/solar/"><span class="e">☀️</span><b>내 땅 태양광 수익</b><span>농지·임야</span></a>
+      <a class="big" href="https://etf21-debug.github.io/-/beommu/"><span class="e">⚖️</span><b>상속·땅 등기</b><span>물어보기</span></a>
+    </div>
+
+    <h3><span class="n">3</span> 자녀·지인에게 대신 물어보기</h3>
+    <div class="ask">
+      <p class="tip">어르신이 직접 쓰기 어려우면, 아래 문구를 <b>복사해서 자녀·손자·지인에게 카톡으로 보내면</b> 됩니다. 보낸 분이 대신 접수해 드립니다.</p>
+      <div class="field" style="margin-bottom:8px">
+        <label class="flabel" for="vilTopic">무엇을 물어볼까요? <span class="hint">하나만 고르세요</span></label>
+        <div class="selwrap"><select id="vilTopic">
+          <option value="tojeong">📜 오늘의 토정비결 봐 주세요</option>
+          <option value="insure">🛡️ 숨은 보험금 있는지 봐 주세요</option>
+          <option value="solar">☀️ 내 땅에 태양광 되면 수익이 얼마인지 알아봐 주세요</option>
+          <option value="beommu">⚖️ 상속·땅 등기 어떻게 하는지 물어봐 주세요</option>
+          <option value="etc">🙋 그 밖에 궁금한 것</option>
+        </select></div>
+      </div>
+      <div class="field" style="margin-bottom:8px">
+        <label class="flabel" for="vilName">어르신 성함 <span class="hint">비워도 됩니다</span></label>
+        <input type="text" id="vilName" placeholder="예: 김말순" autocomplete="off" maxlength="12">
+      </div>
+      <div class="field" style="margin-bottom:8px">
+        <label class="flabel" for="vilWhere">사는 곳 <span class="hint">동·면·마을</span></label>
+        <input type="text" id="vilWhere" placeholder="예: 여수 돌산 읍포마을" autocomplete="off" maxlength="24">
+      </div>
+      <textarea id="vilOut" readonly rows="5">위에서 무엇을 물어볼지 고르면, 자녀에게 보낼 문구가 여기에 나옵니다.</textarea>
+      <div class="btns">
+        <button class="btn primary sm" type="button" id="vilCopy">📋 문구 복사</button>
+        <a class="btn gold sm" id="vilSms" href="sms:">📱 문자로 보내기</a>
+        <button class="btn ghost sm" type="button" id="vilSpeak">🔊 읽어 주기</button>
+      </div>
+      <div class="note"><span>🙏</span><span>전화번호·주소·주민번호는 이 문구에 넣지 마세요. 필요한 내용은 <b>보낸 분이 직접</b> 물어보게 되어 있습니다.</span></div>
+    </div>
+
+    <h3><span class="n">4</span> 👨‍👩‍👧‍👦 우리 자녀·손주 소식 바로보기</h3>
+    <p class="vsub" style="margin:-2px 0 8px">부담 없이 조용히 얼굴 보고 싶을 때, 버튼 한 번이면 됩니다. 검색할 필요 없습니다.</p>
+    <div class="fam" id="famList"></div>
+
+    <details class="famadd">
+      <summary>➕ 자녀·손주 채널 등록하기 (자녀가 대신 해 주세요)</summary>
+      <div class="in">
+        <div class="row2">
+          <div class="field">
+            <label class="flabel" for="famRole">누구인가요?</label>
+            <div class="selwrap"><select id="famRole">
+              <option>큰아들</option><option>작은아들</option><option>큰딸</option><option>작은딸</option>
+              <option>손주</option><option>며느리</option><option>사위</option><option>가족</option>
+            </select></div>
+          </div>
+          <div class="field">
+            <label class="flabel" for="famPlatform">어디에 올리나요?</label>
+            <div class="selwrap"><select id="famPlatform">
+              <option value="youtube">유튜브</option>
+              <option value="tiktok">틱톡</option>
+              <option value="instagram">인스타</option>
+            </select></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="flabel" for="famHandle">@아이디 또는 채널 주소 <span class="hint">예: @mydaughter</span></label>
+          <input type="text" id="famHandle" placeholder="@아이디  또는  https://... 주소" autocomplete="off" maxlength="200">
+        </div>
+        <div class="btns">
+          <button class="btn primary sm" type="button" id="famSave">💾 이 기기에 저장</button>
+          <button class="btn ghost sm" type="button" id="famAsk">📋 자녀에게 링크 달라고 하기</button>
+        </div>
+        <div class="note"><span>🔒</span><span>저장한 내용은 <b>이 기기(브라우저)에만</b> 남고 밖으로 보내지 않습니다. 공개된 채널·게시물만 연결하며, 비공개 계정을 여는 기능은 없습니다.</span></div>
+      </div>
+    </details>
+
+    <div class="famremind">
+      <div style="font-size:13px;font-weight:800;margin-bottom:7px">⏰ 매일 가족 소식 보는 시간 정하기</div>
+      <div class="row">
+        <input type="time" id="famTime" value="19:00" aria-label="알림 시간">
+        <button class="btn gold sm" type="button" id="famIcs">📅 달력에 알림 넣기</button>
+        <button class="btn ghost sm" type="button" id="famTimeSave">저장</button>
+      </div>
+      <p class="vsub" style="margin-top:7px">‘달력에 알림 넣기’를 누르면 휴대폰 캘린더에 매일 같은 시간 알림이 등록됩니다(가족 소식 보기 알림).</p>
+    </div>
+  </div>
+</section>
+
 
 <!-- ① 왜 상생인가 -->
 <section class="sec" id="why">
@@ -886,6 +1121,218 @@ footer b{color:var(--ink2)}
     toast("복사가 막혀 있어요. 칸을 길게 눌러 '복사'를 누르세요");
   }
 
+
+
+  /* ── 우리 자녀·손주 소식 바로보기 ───────────────── */
+  var PLAT = {
+    youtube:{ n:"유튜브", e:"▶️" },
+    tiktok:{ n:"틱톡", e:"🎵" },
+    instagram:{ n:"인스타", e:"📸" }
+  };
+  var FAM_MAX = 6;
+
+  function famIds(){
+    try{ var v=JSON.parse(store.get("tg_fam_ids","[]")); return Array.isArray(v)?v:[]; }catch(e){ return []; }
+  }
+  function famGet(id){
+    try{ return JSON.parse(store.get("tg_fam_"+id,"null")); }catch(e){ return null; }
+  }
+  function famSet(id,obj){ store.set("tg_fam_"+id, JSON.stringify(obj)); }
+  function famRemove(id){
+    try{ localStorage.removeItem("tg_fam_"+id); }catch(e){}
+    store.set("tg_fam_ids", JSON.stringify(famIds().filter(function(x){ return x!==id; })));
+  }
+  function famUrl(platform, raw){
+    var t = (raw||"").trim();
+    if(!t) return "";
+    if(/^https?:\/\//i.test(t)) return t;
+    var h = t.replace(/^@/,"").replace(/\s+/g,"");
+    if(!h) return "";
+    if(platform === "youtube") return "https://www.youtube.com/@" + h;
+    if(platform === "tiktok")  return "https://www.tiktok.com/@" + h;
+    return "https://www.instagram.com/" + h + "/";
+  }
+  function famCardHTML(item, id, sample){
+    var pf = PLAT[item.platform] || PLAT.youtube;
+    var url = famUrl(item.platform, item.handle);
+    if(!url) return "";
+    return '<a class="famcard'+(sample?" sample":"")+'" href="'+url.replace(/"/g,"&quot;")+'" aria-label="'+item.role+' '+pf.n+' 열기">'
+      + (sample ? '' : '<button class="del" type="button" data-famdel="'+id+'" aria-label="지우기">✕</button>')
+      + '<span class="r">'+(sample?"예시 · ":"")+item.role+'</span>'
+      + '<span class="e">'+pf.e+'</span>'
+      + '<b>'+(item.handle||"").replace(/</g,"&lt;")+'</b>'
+      + '<span class="pf">'+pf.n+' 열기 →</span>'
+      + '</a>';
+  }
+  function renderFam(){
+    var box=$("#famList"); if(!box) return;
+    var ids=famIds(), html="";
+    ids.forEach(function(id){
+      var it=famGet(id);
+      if(it) html += famCardHTML(it, id, false);
+    });
+    if(!ids.length){
+      html += famCardHTML({role:"큰아들", platform:"youtube", handle:"@자녀아이디"}, "sample1", true);
+      html += famCardHTML({role:"손주", platform:"instagram", handle:"@손주아이디"}, "sample2", true);
+    }
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-famdel]"), function(b){
+      b.addEventListener("click", function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        famRemove(b.getAttribute("data-famdel")); renderFam(); toast("지웠습니다");
+      });
+    });
+  }
+
+  function famSaveNew(){
+    var ids=famIds();
+    if(ids.length >= FAM_MAX){ toast("최대 " + FAM_MAX + "개까지 저장할 수 있습니다"); return; }
+    var role=($("#famRole")||{}).value||"가족";
+    var platform=($("#famPlatform")||{}).value||"youtube";
+    var handle=(($("#famHandle")||{}).value||"").trim();
+    if(!handle){ toast("아이디나 주소를 넣어 주세요"); return; }
+    var url=famUrl(platform, handle);
+    if(!/^https:\/\//i.test(url)){ toast("주소를 다시 확인해 주세요"); return; }
+    var id="f" + Date.now().toString(36);
+    famSet(id, { role:role, platform:platform, handle:handle, url:url });
+    ids.push(id); store.set("tg_fam_ids", JSON.stringify(ids));
+    if($("#famHandle")) $("#famHandle").value="";
+    renderFam();
+    toast(role + " 채널을 저장했습니다. 이제 버튼 한 번이면 열립니다");
+    speak(role + " 소식 보기 버튼을 만들었습니다. 누르면 바로 열립니다.");
+  }
+
+  function famAskText(){
+    var role = ($("#famRole")||{}).value || "자녀";
+    var plat = PLAT[($("#famPlatform")||{}).value || "youtube"];
+    return role + "에게 보내는 문구\n\n"
+      + role + "야, 엄마·아빠가 휴대폰에서 " + role + " 영상 보고 싶은데 잘 못 찾겠어.\n"
+      + plat.n + " 채널 주소(또는 @" + "아이디" + ")를 카톡으로 한 번만 보내줘.\n"
+      + "받은 주소는 내 앱에 저장해 두면 다음부터는 버튼 한 번으로 볼 수 있어.\n"
+      + "고맙다.";
+  }
+
+  /* ── 매일 알림 (.ics 달력 파일) ───────────────── */
+  function pad2(n){ return (n<10?"0":"")+n; }
+  function icsDownload(){
+    var t = ($("#famTime")||{}).value || "19:00";
+    var parts = t.split(":"); var hh = parseInt(parts[0]||"19",10), mm = parseInt(parts[1]||"0",10);
+    var now = new Date();
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+    if(start.getTime() < now.getTime()){ start = new Date(start.getTime() + 86400000); }
+    var end = new Date(start.getTime() + 20*60000);
+    function stamp(d){ return d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate())+"T"+pad2(d.getHours())+pad2(d.getMinutes())+"00"; }
+    var uid = "together-family-" + start.getTime() + "@etf21-debug.github.io";
+    var ics = [
+      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Together//Family News//KO","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+      "BEGIN:VTIMEZONE","TZID:Asia/Seoul","BEGIN:STANDARD","DTSTART:19700101T000000","TZOFFSETFROM:+0900","TZOFFSETTO:+0900","TZNAME:KST","END:STANDARD","END:VTIMEZONE",
+      "BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+(new Date().toISOString().replace(/[-:]/g,"").split(".")[0])+"Z",
+      "DTSTART;TZID=Asia/Seoul:"+stamp(start),
+      "DTEND;TZID=Asia/Seoul:"+stamp(end),
+      "RRULE:FREQ=DAILY",
+      "SUMMARY:우리 자녀·손주 소식 보기",
+      "DESCRIPTION:서로 돕고 살아요 앱에서 가족 소식 보기 버튼을 눌러 주세요.",
+      "BEGIN:VALARM","TRIGGER:-PT0M","ACTION:DISPLAY","DESCRIPTION:자녀·손주 소식 볼 시간입니다","END:VALARM",
+      "END:VEVENT","END:VCALENDAR"
+    ].join("\r\n");
+    var name = "가족소식_매일_" + pad2(hh) + pad2(mm) + ".ics";
+    try{
+      var blob = new Blob([ics], {type:"text/calendar;charset=utf-8"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1500);
+      store.set("tg_fam_time", t);
+      toast("달력 파일을 만들었습니다 — 내려받은 파일을 열어 '추가'를 누르세요");
+    }catch(e){
+      toast("달력 파일을 만들지 못했습니다. 캘린더 앱에서 매일 " + t + " 알림을 직접 넣어 주세요");
+    }
+  }
+
+  /* ── 어르신 큰글씨 모드 ─────────────────────────── */
+  var SENIOR = store.get("tg_senior","") === "1";
+
+  function applySenior(on){
+    SENIOR = !!on;
+    if(on) document.documentElement.setAttribute("data-senior","on");
+    else document.documentElement.removeAttribute("data-senior");
+    var b=$("#seniorBtn");
+    if(b){ b.setAttribute("aria-pressed", on?"true":"false"); b.innerHTML = on ? "👵 큰글씨 켜짐 · 끄기" : "👵 어르신 큰글씨 모드"; }
+    store.set("tg_senior", on?"1":"0");
+  }
+
+  /* ── 화면 읽어주기 (Web Speech) ─────────────────── */
+  var SPEAK_ON = false, canSpeak = (typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined");
+  var lastUtt = null;
+
+  function speak(text){
+    if(!canSpeak){ toast("이 화면에서는 읽어주기가 안 됩니다. 소리를 켜고 다시 해보세요"); return; }
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g," ").slice(0,600));
+      u.lang = "ko-KR"; u.rate = 0.92; u.pitch = 1.02;
+      var vs = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      for(var i=0;i<vs.length;i++){ if((vs[i].lang||"").indexOf("ko")===0){ u.voice=vs[i]; break; } }
+      lastUtt = u;
+      window.speechSynthesis.speak(u);
+      toast("읽어 드립니다. 멈추려면 🔊 버튼을 다시 누르세요");
+    }catch(e){ toast("읽어주기를 시작하지 못했습니다"); }
+  }
+  function stopSpeak(){
+    try{ if(canSpeak) window.speechSynthesis.cancel(); }catch(e){}
+  }
+  function setSpeak(on){
+    SPEAK_ON = !!on;
+    var b=$("#speakBtn");
+    if(b){ b.setAttribute("aria-pressed", on?"true":"false"); b.innerHTML = on ? "⏸ 읽기 멈춤" : "🔊 화면 읽어주기"; }
+    if(!on) stopSpeak();
+  }
+
+  /* 읽어줄 문장 (쉬운 말) */
+  function guideText(){
+    return "서로 돕고 살아요. 마을회관 생활 도우미입니다. "
+      + "급하면 119, 복지 상담은 129, 여수시 민원은 061-659-2114, 여객선과 섬 교통은 1666-0910 입니다. "
+      + "토정비결, 숨은 보험금, 내 땅 태양광, 상속과 등기는 아래 큰 버튼을 누르면 됩니다. "
+      + "자녀와 손주 소식은 가족 버튼 한 번으로 볼 수 있습니다. "
+      + "자녀에게 대신 물어보시려면, 문구를 복사해서 카톡으로 보내시면 됩니다. "
+      + "글씨가 작으면 위의 큰글씨 모드 버튼을 눌러 주세요.";
+  }
+
+  /* ── 자녀·지인에게 대신 물어보기 ───────────────── */
+  var VIL = {
+    tojeong:{ t:"오늘의 토정비결", u:SITE+"tojeong/", ask:"제 토정비결 좀 봐 주세요." },
+    insure:{ t:"숨은 보험금·보장 점검", u:SITE+"insure/", ask:"제 보험에 숨은 보험금이 있는지, 보장이 빠진 곳은 없는지 좀 봐 주세요." },
+    solar:{ t:"내 땅 태양광 수익", u:SITE+"solar/", ask:"제 땅(농지·임야)에 태양광을 하면 수익이 얼마쯤 되는지 알아봐 주세요." },
+    beommu:{ t:"상속·땅 등기", u:SITE+"beommu/", ask:"상속 등기와 땅 등기는 어떻게 하는지 물어봐 주세요." },
+    etc:{ t:"궁금한 것", u:SITE, ask:"궁금한 것이 있어서 여쭤봅니다." }
+  };
+
+  function vilText(){
+    var k = ($("#vilTopic")||{}).value || "tojeong";
+    var v = VIL[k] || VIL.tojeong;
+    var nm = (($("#vilName")||{}).value||"").trim();
+    var wh = (($("#vilWhere")||{}).value||"").trim();
+    var L = [];
+    var who = (nm ? nm : "어머니/아버지") + (wh ? " (" + wh + ")" : "");
+    L.push("[마을회관 생활 도우미 · 대신 물어보기]");
+    L.push(who + "께서 부탁하셨어요.");
+    L.push("· 물어볼 것 : " + v.ask);
+    if(k === "etc"){ L.push("· 궁금한 내용 : " + (($("#vilTopic")||{}).value ? "말씀하신 대로 적어 주세요" : "")); }
+    L.push("· 찾아볼 곳 : " + v.u);
+    L.push("");
+    L.push("제가 직접 하기 어려워서 부탁드립니다. 시간 될 때 한 번 봐 주세요. 고맙습니다.");
+    return L.join("\n");
+  }
+
+  function refreshVil(){
+    var t = vilText();
+    var out = $("#vilOut");
+    if(out){ if("value" in out) out.value = t; else out.textContent = t; }
+    var sms = $("#vilSms");
+    if(sms) sms.setAttribute("href", "sms:?body=" + encodeURIComponent(t));
+    return t;
+  }
+
   /* ── 업종 카드 ─────────────────────────────────── */
   function renderBiz(){
     var g=$("#bizGrid"); if(!g) return;
@@ -1049,6 +1496,45 @@ footer b{color:var(--ink2)}
   /* ── 초기화 ─────────────────────────────────── */
   function init(){
     renderSelects(); renderBiz(); renderPay();
+
+    /* 어르신 큰글씨 · 읽어주기 */
+    applySenior(SENIOR);
+    if($("#seniorBtn")) $("#seniorBtn").addEventListener("click", function(){
+      applySenior(!SENIOR);
+      toast(SENIOR ? "글씨를 크게 했습니다" : "글씨를 원래대로 했습니다");
+    });
+    if($("#speakBtn")) $("#speakBtn").addEventListener("click", function(){
+      if(SPEAK_ON){ setSpeak(false); return; }
+      setSpeak(true); speak(guideText());
+    });
+    if($("#vilSpeak")) $("#vilSpeak").addEventListener("click", function(){ speak(refreshVil()); });
+    if(!canSpeak && $("#speakBtn")) $("#speakBtn").setAttribute("title","이 기기에서는 음성 읽기를 지원하지 않을 수 있습니다");
+
+    /* 마을회관 대신 물어보기 */
+    refreshVil();
+    ["vilTopic","vilName","vilWhere"].forEach(function(id){
+      var el=$("#"+id); if(!el) return;
+      el.addEventListener("input", refreshVil);
+      el.addEventListener("change", refreshVil);
+    });
+    if($("#vilCopy")) $("#vilCopy").addEventListener("click", function(){
+      copy(refreshVil(), "자녀에게 보낼 문구", $("#vilOut"));
+    });
+
+    /* 자녀·손주 소식 */
+    renderFam();
+    if($("#famTime")){
+      var savedT = store.get("tg_fam_time","");
+      if(savedT) $("#famTime").value = savedT;
+    }
+    if($("#famSave")) $("#famSave").addEventListener("click", famSaveNew);
+    if($("#famAsk")) $("#famAsk").addEventListener("click", function(){ copy(famAskText(), "자녀에게 보낼 문구"); });
+    if($("#famIcs")) $("#famIcs").addEventListener("click", icsDownload);
+    if($("#famTimeSave")) $("#famTimeSave").addEventListener("click", function(){
+      var t = ($("#famTime")||{}).value || "19:00";
+      store.set("tg_fam_time", t); toast("매일 " + t + " 로 저장했습니다");
+    });
+
 
     /* 테마 */
     var tb=$("#themeBtn");
