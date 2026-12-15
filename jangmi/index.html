@@ -401,6 +401,12 @@
     font-size:12.5px;font-weight:900;background:linear-gradient(135deg,#0D3B34,#155A4C);color:#FFE28A;white-space:nowrap;
   }
   .tool-copy{background:#FFFDF3;color:#7A5C15;border:1.5px solid #E3C46E}
+  .tool-text{
+    display:block;width:100%;margin:0 0 9px;padding:10px;border:1px solid #EADFC8;border-radius:10px;
+    background:#fff;color:#1B241F;font-family:inherit;font-size:11.5px;font-weight:700;line-height:1.7;
+    resize:vertical;min-height:96px;user-select:text;-webkit-user-select:text;outline:none;
+  }
+  .tool-text[hidden]{display:none!important}
 
   /* 📄 매물 보고서 — 화면에서는 종이 한 장처럼, 인쇄하면 A4 한 장 */
   .rpt-ov{position:fixed;inset:0;z-index:135;background:rgba(5,22,19,.78);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:14px 10px 22px}
@@ -409,10 +415,17 @@
   .rpt-act{display:flex;gap:6px;flex-wrap:wrap;padding:9px 10px;background:linear-gradient(135deg,#0A2E29,#145045);position:sticky;top:0;z-index:2}
   .rpt-act button{
     flex:1;min-width:0;padding:9px 6px;border:1px solid rgba(212,175,55,.6);border-radius:9px;cursor:pointer;
-    font-family:inherit;font-size:11.5px;font-weight:900;background:rgba(255,255,255,.1);color:#FFE28A;white-space:nowrap;
+    font-family:inherit;font-size:11px;font-weight:900;background:rgba(255,255,255,.1);color:#FFE28A;
+    white-space:normal;word-break:keep-all;line-height:1.25;overflow:hidden;
   }
   .rpt-act #rptClose{flex:0 0 auto;padding:9px 11px;background:rgba(255,255,255,.06);color:#EAF2ED;border-color:rgba(255,255,255,.3)}
   .rpt-doc{padding:20px 18px 22px;color:#1B241F;background:#fff}
+  .rpt-text{
+    display:block;width:100%;margin:0;padding:10px 12px;border:0;border-bottom:1px solid #EFE8D6;
+    background:#FFFDF3;color:#1B241F;font-family:inherit;font-size:11.5px;font-weight:700;line-height:1.65;
+    resize:vertical;min-height:104px;user-select:text;-webkit-user-select:text;outline:none;
+  }
+  .rpt-text[hidden]{display:none!important}
   .rpt-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:2px solid #0D3B34;padding-bottom:10px;margin-bottom:12px}
   .rpt-brand{font-size:13px;font-weight:900;color:#0D3B34;letter-spacing:-.3px}
   .rpt-brand i{display:block;font-style:normal;font-size:10px;font-weight:700;color:#7A7565;margin-top:2px;letter-spacing:0}
@@ -462,6 +475,7 @@
     body.rpt-print .rpt-ct{padding:7px 10px;margin-top:7px}
     body.rpt-print .rpt-ct span{line-height:1.45}
     body.rpt-print .rpt-fine{font-size:7.5pt;margin-top:6px;padding-top:5px;line-height:1.45}
+    body.rpt-print .rpt-text{display:none!important}
     body.rpt-print .rpt-doc,body.rpt-print .rpt-doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 
@@ -1861,6 +1875,7 @@
       <button type="button" id="rptCopy">📋 카톡 전송용 요약 복사</button>
       <button type="button" id="rptClose">✕ 닫기</button>
     </div>
+    <textarea class="rpt-text" id="rptText" readonly hidden aria-label="카톡 전송용 요약 글 (길게 눌러 복사)"></textarea>
     <div class="rpt-doc" id="rptDoc"></div>
   </div>
 </div>
@@ -1926,6 +1941,7 @@
       </div>
       <div class="tool-res" id="fcRes"></div>
       <p class="tool-fine">※ 건폐율·용적률은 법정 상한과 비교한 값이며, 공장은 「산업집적활성화 및 공장설립에 관한 법률」에 따른 공장설립 승인·용도지역 제한을 함께 확인해야 합니다. 전력·용수·폐수는 계약 전에 한전·상수도·하수도 협의가 필요합니다.</p>
+      <textarea class="tool-text" id="fcText" readonly hidden aria-label="공장 분석 요약 글 (길게 눌러 복사)"></textarea>
       <div class="tool-cta">
         <button type="button" class="tool-ask" data-tool-ask="factory">📋 이 공장 상담 접수</button>
         <button type="button" class="tool-copy" id="fcCopy">📋 공장 분석 요약 복사</button>
@@ -3255,6 +3271,7 @@ function rptOpen(key){
   doc.innerHTML = rptHtml(it);
   var cp = document.getElementById("rptCopy");
   if (cp) cp.textContent = "📋 카톡 전송용 요약 복사";
+  rptHideText();
   ov.hidden = false;
   ov.scrollTop = 0;
   if (document.body) document.body.style.overflow = "hidden";
@@ -3284,6 +3301,17 @@ function rptCopyDone(msg){
   clearTimeout(cp._t);
   cp._t = setTimeout(function(){ cp.textContent = "📋 카톡 전송용 요약 복사"; }, 2600);
 }
+function rptShowText(){
+  var ta = document.getElementById("rptText");
+  if (!ta) return;
+  ta.value = RPT_TEXT || "";
+  ta.hidden = false;
+  try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); ta.scrollTop = 0; } catch (e) {}
+}
+function rptHideText(){
+  var ta = document.getElementById("rptText");
+  if (ta) ta.hidden = true;
+}
 function rptCopy(){
   var text = RPT_TEXT || "";
   if (!text) return;
@@ -3298,13 +3326,18 @@ function rptCopy(){
       ta.setSelectionRange(0, text.length);
       var ok = document.execCommand && document.execCommand("copy");
       document.body.removeChild(ta);
-      if (ok) { rptCopyDone("✅ 복사됨"); return; }
+      if (ok) {
+        if (!(navigator.clipboard && navigator.clipboard.writeText)) { rptShowText(); rptCopyDone("✅ 복사됨 · 아래 글 참고"); }
+        else rptCopyDone("✅ 복사됨");
+        return;
+      }
     } catch (e) {}
-    rptCopyDone("복사가 막혔어요 · 길게 눌러 복사");
+    rptShowText();
+    rptCopyDone("아래 글을 길게 눌러 복사");
   }
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function(){ rptCopyDone("✅ 복사됨"); }, fallback);
+      navigator.clipboard.writeText(text).then(function(){ rptHideText(); rptCopyDone("✅ 복사됨"); }, fallback);
       return;
     }
   } catch (e) {}
@@ -3560,6 +3593,17 @@ function toolCopyMsg(btn, msg){
   clearTimeout(btn._t);
   btn._t = setTimeout(function(){ btn.textContent = old; }, 2600);
 }
+function toolShowText(){
+  var ta = document.getElementById("fcText");
+  if (!ta) return;
+  ta.value = TOOL_TEXT.factory || "";
+  ta.hidden = false;
+  try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); ta.scrollTop = 0; } catch (e) {}
+}
+function toolShowTextHide(){
+  var ta = document.getElementById("fcText");
+  if (ta) ta.hidden = true;
+}
 function toolCopy(text, btn){
   if (!text) return;
   function fb(){
@@ -3570,14 +3614,18 @@ function toolCopy(text, btn){
       document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
       var ok = document.execCommand && document.execCommand("copy");
       document.body.removeChild(ta);
-      toolCopyMsg(btn, ok ? "✅ 복사됨" : "길게 눌러 복사해 주세요");
-      return;
+      if (ok) {
+        if (!(navigator.clipboard && navigator.clipboard.writeText)) { toolShowText(); toolCopyMsg(btn, "✅ 복사됨 · 아래 글 참고"); }
+        else toolCopyMsg(btn, "✅ 복사됨");
+        return;
+      }
     } catch (e) {}
-    toolCopyMsg(btn, "길게 눌러 복사해 주세요");
+    toolShowText();
+    toolCopyMsg(btn, "아래 글을 길게 눌러 복사");
   }
   try {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function(){ toolCopyMsg(btn, "✅ 복사됨"); }, fb);
+      navigator.clipboard.writeText(text).then(function(){ toolShowTextHide(); toolCopyMsg(btn, "✅ 복사됨"); }, fb);
       return;
     }
   } catch (e) {}
