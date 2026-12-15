@@ -58,7 +58,7 @@ html,body{margin:0;padding:0}
 body{
   background:var(--paper);color:var(--ink);font-family:var(--sans);
   font-size:15px;line-height:1.56;-webkit-text-size-adjust:100%;
-  overflow-x:hidden;
+  overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word;
 }
 img,svg{display:block;max-width:100%}
 button{font-family:inherit;color:inherit;cursor:pointer}
@@ -160,7 +160,7 @@ p{margin:0}
   display:flex;flex-direction:column;gap:1px;align-items:center;transition:.18s
 }
 .seg button b{font-size:12.5px}
-.seg button small{font-size:9.5px;color:var(--muted);line-height:1.25}
+.seg button small{font-size:9.2px;color:var(--muted);line-height:1.3;word-break:keep-all}
 .seg button[aria-pressed="true"]{background:var(--em);border-color:var(--em);color:#FFF7E4;box-shadow:0 5px 14px rgba(13,59,52,.22)}
 .seg button[aria-pressed="true"] small{color:#DCCDA2}
 .scope{display:grid;grid-template-columns:1fr 1fr;gap:7px}
@@ -526,6 +526,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
     <div class="sect-h"><span class="no">STEP 1</span><h2>공급면적</h2><span class="sub">전용면적이 아닌 공급면적 기준</span></div>
     <div class="card">
       <div class="seg" id="segArea" role="group" aria-label="평형 선택"></div>
+      <p style="font-size:10.5px;color:var(--muted);margin:9px 0 0;line-height:1.5">기준 평수는 공급면적이며, 단지·구조에 따라 실제 시공 면적은 달라집니다.</p>
       <div class="area-custom">
         <span>직접 입력</span>
         <input id="customArea" type="number" inputmode="numeric" min="8" max="90" step="1" placeholder="34" aria-label="직접 입력 평수">
@@ -901,7 +902,7 @@ function renderArea(){
   var box = $('#segArea');
   box.innerHTML = AREAS.map(function(a){
     var on = (state.custom === '' && state.areaKey === a.k);
-    return '<button type="button" data-area="'+a.k+'" aria-pressed="'+on+'"><b>'+a.t+'</b><small>'+a.py+'평 · '+a.n+'</small></button>';
+    return '<button type="button" data-area="'+a.k+'" aria-pressed="'+on+'"><b>'+a.t+'</b><small>'+a.py+'평 · '+(a.n.split('·')[0])+'</small></button>';
   }).join('');
   $$('#segArea button').forEach(function(b){
     b.addEventListener('click', function(){
