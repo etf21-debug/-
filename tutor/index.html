@@ -231,7 +231,7 @@ textarea{resize:vertical;line-height:1.6;font-size:13px}
 .kt .c b{display:block;font-family:var(--num);font-size:18px;color:var(--em3);line-height:1.1}
 .kt .c span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
 .lastdiag{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:7px 10px}
-.lastdiag b{margin-left:auto;color:var(--em3);font-size:12.5px}
+.lastdiag b{margin-left:auto;color:var(--em3);font-size:12px;font-weight:800}
 .plist{display:flex;flex-direction:column;gap:7px;margin-top:10px}
 .prow{display:flex;gap:9px;align-items:center;border:1px solid var(--line2);border-radius:12px;padding:9px 10px;background:var(--card);min-width:0}
 .prow.next{border-color:var(--gold);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent)}
@@ -356,7 +356,7 @@ footer.foot a.promo .ar{margin-left:auto;color:var(--gold2);font-weight:800}
           <div class="c"><b id="hToday">0</b><span>오늘 연락</span></div>
           <div class="c"><b id="hLeft">0</b><span>연락 대기</span></div>
         </div>
-        <div class="lastdiag">최근 아이 진단 <b id="hDiag">-</b></div>
+        <div class="lastdiag">최근 아이 진단 <b id="hDiag">아직 없음</b></div>
         <div class="acts2">
           <button class="btn em" type="button" id="homeNext">☎️ 다음 분 연락</button>
           <button class="btn ghost" type="button" data-jump="call">명단 보기</button>
@@ -1536,7 +1536,7 @@ footer.foot a.promo .ar{margin-left:auto;color:var(--gold2);font-weight:800}
   function updateHome(){
     if($("#hDiag")){
       var raw = read("diag");
-      var label = "-";
+      var label = "아직 없음";
       if(raw){
         try{ var d = JSON.parse(raw); if(d && TYPES[d.main]) label = TYPES[d.main].emoji + " " + TYPES[d.main].name; }catch(e){}
       }
