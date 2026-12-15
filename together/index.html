@@ -427,14 +427,14 @@ html[data-senior="on"] details .dbody,html[data-senior="on"] .legal li,html[data
 html[data-senior="on"] footer{font-size:14.5px}
 
 /* ══════════ 자녀·손주 소식 바로보기 ══════════ */
-.fam{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:2px}
+.fam{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:2px}
 @media(min-width:640px){.fam{grid-template-columns:repeat(3,1fr)}}
 .famcard{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:2px;
   background:var(--card);border:1.5px solid var(--gold-line);border-radius:16px;
   padding:13px 12px;color:var(--ink);box-shadow:var(--shadow);min-height:96px;
   font-family:inherit;text-align:left;width:100%;box-sizing:border-box;cursor:pointer}
 .famcard .famopen{display:flex;flex-direction:column;align-items:flex-start;gap:2px;
-  text-decoration:none;color:inherit;flex:1 1 auto;min-height:100%}
+  text-decoration:none;color:inherit;flex:1 1 auto;min-height:0}
 .famcard:active{transform:translateY(1px)}
 .famcard .r{font-size:12px;font-weight:800;color:var(--gold2);letter-spacing:-.01em}
 .famcard .e{font-size:24px;line-height:1.1;margin:1px 0}
@@ -461,6 +461,14 @@ html[data-senior="on"] .calls{grid-template-columns:1fr}
 html[data-senior="on"] .fam{grid-template-columns:1fr}
 html[data-senior="on"] .call .t span{white-space:nowrap}
 html[data-senior="on"] .vil .vhead{flex-wrap:wrap}
+.famcard .cheer{display:block;font-size:11.5px;color:var(--em3);font-weight:700;line-height:1.5;
+  background:var(--paper2);border-radius:8px;padding:5px 7px;margin:3px 0 2px}
+.famacts{display:flex;gap:5px;margin-top:7px;border-top:1px dashed var(--line2);padding-top:7px}
+.famacts button{flex:1 1 auto;border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold2);
+  border-radius:9px;padding:7px 8px;font-size:11.5px;font-weight:800;font-family:inherit;cursor:pointer}
+.famacts button.del2{flex:0 0 34px;background:var(--paper2);color:var(--muted);border-color:var(--line)}
+html[data-senior="on"] .famacts button{font-size:15px;min-height:48px}
+html[data-senior="on"] .famcard .cheer{font-size:15px}
 html[data-senior="on"] .famcard{min-height:124px}
 html[data-senior="on"] .famcard b{font-size:18px}
 html[data-senior="on"] .famcard .r{font-size:15px}
@@ -609,27 +617,38 @@ html[data-senior="on"] .famadd summary{font-size:16px}
       <div class="note"><span>🙏</span><span>전화번호·주소·주민번호는 이 문구에 넣지 마세요. 필요한 내용은 <b>보낸 분이 직접</b> 물어보게 되어 있습니다.</span></div>
     </div>
 
-    <h3><span class="n">4</span> 👨‍👩‍👧‍👦 우리 자녀·손주 소식 바로보기</h3>
-    <p class="vsub" style="margin:-2px 0 8px">부담 없이 조용히 얼굴 보고 싶을 때, 버튼 한 번이면 됩니다. 검색할 필요 없습니다.</p>
+    <h3><span class="n">4</span> 🌿 보고 싶은 인연 · 멀리서 응원하기</h3>
+    <p class="vsub" style="margin:-2px 0 8px">자녀·손주도, 오래 연락 못 한 형제도, 멀어진 옛 친구도 — 검색 없이 버튼 한 번으로 소식만 조용히 봅니다. 마음이 준비되면 한 줄 안부도 보낼 수 있습니다.</p>
     <div class="fam" id="famList"></div>
+    <div class="btns" style="margin-top:9px">
+      <button class="btn gold" type="button" id="famCourage">💌 용기 내어, 부담 없는 안부 문구 복사</button>
+    </div>
+    <p class="vsub" style="margin:6px 0 0">답장이 오지 않아도 괜찮습니다. 보내는 것만으로 마음은 이미 전해집니다.</p>
 
     <details class="famadd">
-      <summary>➕ 자녀·손주 채널 등록하기 (자녀가 대신 해 주세요)</summary>
+      <summary>➕ 보고 싶은 분 등록하기 (자녀·손주가 대신 해 주셔도 됩니다)</summary>
       <div class="in">
+        <div class="field">
+          <label class="flabel" for="famRel">어떤 인연인가요?</label>
+          <div class="selwrap"><select id="famRel">
+            <option value="family">👨‍👩‍👧‍👦 자녀·손주</option>
+            <option value="broken">🫶 어긋났던 가족·형제</option>
+            <option value="old">🌾 멀어진 옛 인연·친구</option>
+            <option value="grace">🕊️ 은인·고마운 분</option>
+          </select></div>
+        </div>
         <div class="row2">
           <div class="field">
-            <label class="flabel" for="famRole">누구인가요?</label>
-            <div class="selwrap"><select id="famRole">
-              <option>큰아들</option><option>작은아들</option><option>큰딸</option><option>작은딸</option>
-              <option>손주</option><option>며느리</option><option>사위</option><option>가족</option>
-            </select></div>
+            <label class="flabel" for="famRole">호칭 <span class="hint">예: 큰딸, 고3 손주</span></label>
+            <input type="text" id="famRole" placeholder="큰딸" autocomplete="off" maxlength="20" value="큰딸">
           </div>
           <div class="field">
-            <label class="flabel" for="famPlatform">어디에 올리나요?</label>
+            <label class="flabel" for="famPlatform">어디에 소식을 올리나요?</label>
             <div class="selwrap"><select id="famPlatform">
               <option value="youtube">유튜브</option>
               <option value="tiktok">틱톡</option>
               <option value="instagram">인스타</option>
+              <option value="blog">블로그</option>
             </select></div>
           </div>
         </div>
@@ -637,16 +656,20 @@ html[data-senior="on"] .famadd summary{font-size:16px}
           <label class="flabel" for="famHandle">@아이디 또는 채널 주소 <span class="hint">예: @mydaughter</span></label>
           <input type="text" id="famHandle" placeholder="@아이디  또는  https://... 주소" autocomplete="off" maxlength="200">
         </div>
+        <div class="field">
+          <label class="flabel" for="famCheer">멀리서 전하는 응원 한 줄 <span class="hint">내 기기에만 저장</span></label>
+          <textarea id="famCheer" rows="2" maxlength="120" placeholder="예: 늘 잘 지내길 바라고 있어. 보고 싶다."></textarea>
+        </div>
         <div class="btns">
           <button class="btn primary sm" type="button" id="famSave">💾 이 기기에 저장</button>
-          <button class="btn ghost sm" type="button" id="famAsk">📋 자녀에게 링크 달라고 하기</button>
+          <button class="btn ghost sm" type="button" id="famAsk">📋 채널 주소 보내 달라고 하기</button>
         </div>
-        <div class="note"><span>🔒</span><span>저장한 내용은 <b>이 기기(브라우저)에만</b> 남고 밖으로 보내지 않습니다. 공개된 채널·게시물만 연결하며, 비공개 계정을 여는 기능은 없습니다.</span></div>
+        <div class="note"><span>🔒</span><span>저장한 내용과 응원 한 줄은 <b>이 기기(브라우저)에만</b> 남고 밖으로 보내지 않습니다. 공개된 채널·게시물만 연결하며, 비공개 계정을 여는 기능은 없습니다.</span></div>
       </div>
     </details>
 
     <div class="famremind">
-      <div style="font-size:13px;font-weight:800;margin-bottom:7px">⏰ 매일 가족 소식 보는 시간 정하기</div>
+      <div style="font-size:13px;font-weight:800;margin-bottom:7px">⏰ 매일 그분 소식 보는 시간 정하기</div>
       <div class="row">
         <input type="time" id="famTime" value="19:00" aria-label="알림 시간">
         <button class="btn gold sm" type="button" id="famIcs">📅 달력에 알림 넣기</button>
@@ -1134,12 +1157,31 @@ html[data-senior="on"] .famadd summary{font-size:16px}
   var PLAT = {
     youtube:{ n:"유튜브", e:"▶️" },
     tiktok:{ n:"틱톡", e:"🎵" },
-    instagram:{ n:"인스타", e:"📸" }
+    instagram:{ n:"인스타", e:"📸" },
+    blog:{ n:"블로그", e:"📝" }
+  };
+  var REL = {
+    family:{ n:"자녀·손주", e:"👨‍👩‍👧‍👦" },
+    broken:{ n:"어긋났던 가족·형제", e:"🫶" },
+    old:{ n:"멀어진 옛 인연·친구", e:"🌾" },
+    grace:{ n:"은인·고마운 분", e:"🕊️" }
+  };
+  /* 멀리서 전하는 안부 — 부담 없는 한 줄 (관계별) */
+  var CHEER = {
+    family:"문득 생각나서 잘 지내는지만 보고 갑니다. 답장 안 해도 괜찮아요. 늘 응원합니다.",
+    broken:"오래 연락 못 했지요. 잘 지내시는지 문득 궁금했습니다. 답장은 안 하셔도 괜찮습니다. 그저 잘 지내시길 바라는 마음입니다.",
+    old:"오랜만입니다. 별일 없이 지내고 계신지, 그저 알고 싶었습니다. 답장은 안 해도 괜찮아요.",
+    grace:"그때 도와주신 일, 아직도 기억하고 있습니다. 잘 지내시는지 궁금해서 인사드립니다. 답장은 안 하셔도 괜찮습니다."
   };
   var FAM_MAX = 6;
 
   function famIds(){
-    try{ var v=JSON.parse(store.get("tg_fam_ids","[]")); return Array.isArray(v)?v:[]; }catch(e){ return []; }
+    try{
+      var v=JSON.parse(store.get("tg_fam_ids","[]"));
+      if(!Array.isArray(v)) return [];
+      var out=[]; v.forEach(function(x){ if(x && out.indexOf(x)===-1) out.push(x); });
+      return out;
+    }catch(e){ return []; }
   }
   function famGet(id){
     try{ return JSON.parse(store.get("tg_fam_"+id,"null")); }catch(e){ return null; }
@@ -1157,23 +1199,29 @@ html[data-senior="on"] .famadd summary{font-size:16px}
     if(!h) return "";
     if(platform === "youtube") return "https://www.youtube.com/@" + h;
     if(platform === "tiktok")  return "https://www.tiktok.com/@" + h;
+    if(platform === "blog")    return "https://blog.naver.com/" + h;
     return "https://www.instagram.com/" + h + "/";
   }
   function famCardHTML(item, id, sample){
     var pf = PLAT[item.platform] || PLAT.youtube;
+    var rl = REL[item.rel] || REL.family;
     var url = famUrl(item.platform, item.handle);
-    var inner = '<span class="r">'+(sample?"예시 · ":"")+item.role+'</span>'
+    var inner = '<span class="r">'+rl.e+' '+(sample?"예시 · ":"")+(item.role||"가족")+'</span>'
       + '<span class="e">'+pf.e+'</span>'
       + '<b>'+(item.handle||"").replace(/</g,"&lt;")+'</b>'
-      + '<span class="pf">'+(sample ? "자녀가 등록하면 열립니다" : pf.n+' 열기 →')+'</span>';
+      + (item.cheer ? '<span class="cheer">🌿 '+item.cheer.replace(/</g,"&lt;")+'</span>' : '')
+      + '<span class="pf">'+(sample ? "등록하면 버튼이 열립니다" : pf.n+' 소식 조용히 보기 →')+'</span>';
     if(sample){
       /* 예시는 실제 주소가 아니므로 열지 않고, 등록 안내만 한다 */
-      return '<button class="famcard sample" type="button" data-famopen="1" aria-label="예시 카드 — 자녀 채널 등록 안내">'
+      return '<button class="famcard sample" type="button" data-famopen="1" aria-label="예시 카드 — 등록 안내">'
         + inner + '</button>';
     }
     return '<div class="famcard">'
-      + '<button class="del" type="button" data-famdel="'+id+'" aria-label="지우기">✕</button>'
-      + '<a class="famopen" href="'+url.replace(/"/g,"&quot;")+'" aria-label="'+item.role+' '+pf.n+' 열기">'+inner+'</a>'
+      + '<a class="famopen" href="'+url.replace(/"/g,"&quot;")+'" aria-label="'+(item.role||"가족")+' '+pf.n+' 소식 열기">'+inner+'</a>'
+      + '<div class="famacts">'
+      +   '<button type="button" data-cheer="'+id+'">💌 안부 문구</button>'
+      +   '<button type="button" class="del2" data-famdel="'+id+'" aria-label="지우기">✕</button>'
+      + '</div>'
       + '</div>';
   }
   function renderFam(){
@@ -1184,8 +1232,8 @@ html[data-senior="on"] .famadd summary{font-size:16px}
       if(it) html += famCardHTML(it, id, false);
     });
     if(!ids.length){
-      html += famCardHTML({role:"큰아들", platform:"youtube", handle:"@자녀아이디"}, "sample1", true);
-      html += famCardHTML({role:"손주", platform:"instagram", handle:"@손주아이디"}, "sample2", true);
+      html += famCardHTML({rel:"family", role:"큰딸", platform:"youtube", handle:"@자녀아이디", cheer:"늘 잘 지내길 바라고 있어."}, "sample1", true);
+      html += famCardHTML({rel:"old", role:"옛 친구", platform:"instagram", handle:"@친구아이디"}, "sample2", true);
     }
     box.innerHTML = html;
     Array.prototype.forEach.call(box.querySelectorAll("[data-famopen]"), function(b){
@@ -1193,6 +1241,12 @@ html[data-senior="on"] .famadd summary{font-size:16px}
         var d=document.querySelector(".famadd");
         if(d){ d.open=true; d.scrollIntoView({behavior:"smooth",block:"center"}); }
         toast("아래 칸에 자녀 채널 아이디를 넣으면 버튼이 생깁니다");
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-cheer]"), function(b){
+      b.addEventListener("click", function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        copy(cheerBySavedId(b.getAttribute("data-cheer")), "안부 문구");
       });
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-famdel]"), function(b){
@@ -1206,29 +1260,45 @@ html[data-senior="on"] .famadd summary{font-size:16px}
   function famSaveNew(){
     var ids=famIds();
     if(ids.length >= FAM_MAX){ toast("최대 " + FAM_MAX + "개까지 저장할 수 있습니다"); return; }
-    var role=($("#famRole")||{}).value||"가족";
+    var rel=($("#famRel")||{}).value||"family";
+    var role=(($("#famRole")||{}).value||"").trim()||"가족";
     var platform=($("#famPlatform")||{}).value||"youtube";
     var handle=(($("#famHandle")||{}).value||"").trim();
+    var cheer=(($("#famCheer")||{}).value||"").trim().slice(0,120);
     if(!handle){ toast("아이디나 주소를 넣어 주세요"); return; }
     var url=famUrl(platform, handle);
     if(!/^https:\/\//i.test(url)){ toast("주소를 다시 확인해 주세요"); return; }
-    var id="f" + Date.now().toString(36);
-    famSet(id, { role:role, platform:platform, handle:handle, url:url });
+    var id="f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    famSet(id, { rel:rel, role:role, platform:platform, handle:handle, url:url, cheer:cheer });
     ids.push(id); store.set("tg_fam_ids", JSON.stringify(ids));
     if($("#famHandle")) $("#famHandle").value="";
     renderFam();
     toast(role + " 채널을 저장했습니다. 이제 버튼 한 번이면 열립니다");
-    speak(role + " 소식 보기 버튼을 만들었습니다. 누르면 바로 열립니다.");
+    speak(role + " 소식 보기 버튼을 만들었습니다. 누르면 바로 열립니다. 안부 문구도 함께 준비해 두었습니다.");
   }
 
   function famAskText(){
-    var role = ($("#famRole")||{}).value || "자녀";
+    var role = (($("#famRole")||{}).value||"").trim() || "자녀";
     var plat = PLAT[($("#famPlatform")||{}).value || "youtube"];
     return role + "에게 보내는 문구\n\n"
-      + role + "야, 엄마·아빠가 휴대폰에서 " + role + " 영상 보고 싶은데 잘 못 찾겠어.\n"
-      + plat.n + " 채널 주소(또는 @" + "아이디" + ")를 카톡으로 한 번만 보내줘.\n"
-      + "받은 주소는 내 앱에 저장해 두면 다음부터는 버튼 한 번으로 볼 수 있어.\n"
-      + "고맙다.";
+      + role + " 소식이 보고 싶은데 휴대폰에서 잘 못 찾겠어요.\n"
+      + plat.n + " 채널 주소(또는 @아이디)를 한 번만 보내 주세요.\n"
+      + "받은 주소는 제 앱에 저장해 두면 다음부터는 버튼 한 번으로 조용히 볼 수 있어요.\n"
+      + "바쁘면 나중에 보내 주셔도 괜찮습니다. 고맙습니다.";
+  }
+
+  /* ── 멀리서 전하는 안부 한 줄 ───────────────── */
+  function cheerFor(item){
+    var rel = (item && item.rel) || ($("#famRel")||{}).value || "family";
+    var role = (item && item.role) || (($("#famRole")||{}).value||"").trim();
+    var line = (item && item.cheer) ? item.cheer : (CHEER[rel] || CHEER.family);
+    var who = role ? (role + "에게") : "그분에게";
+    return who + "\n\n" + line + "\n\n답장은 안 하셔도 괜찮습니다. 잘 지내시는 것만 알면 됩니다.";
+  }
+  function cheerBySavedId(id, roleHint){
+    var it = famGet(id);
+    if(it) return cheerFor(it);
+    return cheerFor(null, roleHint);
   }
 
   /* ── 매일 알림 (.ics 달력 파일) ───────────────── */
@@ -1312,7 +1382,7 @@ html[data-senior="on"] .famadd summary{font-size:16px}
     return "서로 돕고 살아요. 마을회관 생활 도우미입니다. "
       + "급하면 119, 복지 상담은 129, 여수시 민원은 061-659-2114, 여객선과 섬 교통은 1666-0910 입니다. "
       + "토정비결, 숨은 보험금, 내 땅 태양광, 상속과 등기는 아래 큰 버튼을 누르면 됩니다. "
-      + "자녀와 손주 소식은 가족 버튼 한 번으로 볼 수 있습니다. "
+      + "보고 싶은 자녀, 형제, 옛 친구의 소식은 큰 버튼 한 번으로 조용히 볼 수 있고, 마음이 준비되면 안부 문구를 복사해 보낼 수 있습니다. "
       + "자녀에게 대신 물어보시려면, 문구를 복사해서 카톡으로 보내시면 됩니다. "
       + "글씨가 작으면 위의 큰글씨 모드 버튼을 눌러 주세요.";
   }
@@ -1547,7 +1617,11 @@ html[data-senior="on"] .famadd summary{font-size:16px}
       if(savedT) $("#famTime").value = savedT;
     }
     if($("#famSave")) $("#famSave").addEventListener("click", famSaveNew);
-    if($("#famAsk")) $("#famAsk").addEventListener("click", function(){ copy(famAskText(), "자녀에게 보낼 문구"); });
+    if($("#famAsk")) $("#famAsk").addEventListener("click", function(){ copy(famAskText(), "채널 주소 부탁 문구"); });
+    if($("#famCourage")) $("#famCourage").addEventListener("click", function(){
+      copy(cheerFor(null), "안부 문구");
+      speak("안부 문구를 복사했습니다. 카톡에 붙여 넣어 보내 보세요. 답장이 없어도 괜찮습니다.");
+    });
     if($("#famIcs")) $("#famIcs").addEventListener("click", icsDownload);
     if($("#famTimeSave")) $("#famTimeSave").addEventListener("click", function(){
       var t = ($("#famTime")||{}).value || "19:00";
