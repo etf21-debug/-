@@ -281,10 +281,9 @@ body{
 .advice p{margin:0;font-size:13.5px;line-height:1.75;color:var(--ink)}
 .sp-list{display:grid;gap:10px;margin:10px 0 0}
 .sp{display:flex;gap:11px;align-items:flex-start;padding:11px;border-radius:13px;background:var(--paper-2);border:1px solid var(--line-soft)}
-.sp .mini{flex:0 0 66px;width:66px}
-.sp .mini .cf-face{padding:5px 4px 6px;border-radius:8px;box-shadow:0 5px 12px rgba(13,59,52,.14)}
-.sp .mini .cf-num{font-size:8.5px;letter-spacing:.16em}
-.sp .mini .cf-name{font-size:9px}
+.sp .mini{flex:0 0 72px;width:72px}
+.sp .mini .cf-face{padding:4px;border-radius:8px;box-shadow:0 5px 12px rgba(13,59,52,.14)}
+.sp .mini .cf-num,.sp .mini .cf-name{display:none}
 .sp .txt{flex:1 1 0;min-width:0}
 .sp .txt .pt{font-family:var(--font-serif);font-size:11.5px;font-weight:700;color:var(--gold2);letter-spacing:.06em;margin:0 0 1px}
 @media (prefers-color-scheme: dark){ .sp .txt .pt{color:var(--gold)} }
@@ -889,6 +888,11 @@ var CARDS=[
 
 function el(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function josa(word){ /* 받치임 여부로 이/가 판별 */
+  var s=String(word||''), c=s.charCodeAt(s.length-1);
+  if(!(c>=0xAC00 && c<=0xD7A3)) return '이';
+  return ((c-0xAC00)%28>0) ? '이' : '가';
+}
 function rnd(n){ return Math.floor(Math.random()*n); }
 function shuffle(a){
   for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; }
@@ -1151,7 +1155,7 @@ function renderResult(data){
     });
     html+='</div>';
     var a=CARDS[data.cards[0].n], b=CARDS[data.cards[1].n], cc=CARDS[data.cards[2].n];
-    html+='<div class="quote"><div class="k">세 장의 종합</div><p>과거의 「'+esc(a.ko)+'」가 남긴 씨앗이 현재의 「'+esc(b.ko)+'」로 이어지고, 조언의 「'+esc(cc.ko)+'」가 다음 한 수를 가리킵니다. '+esc(CLOSE[domain]||CLOSE.all)+'</p></div>';
+    html+='<div class="quote"><div class="k">세 장의 종합</div><p>과거의 「'+esc(a.ko)+'」'+josa(a.ko)+' 남긴 씨앗이 현재의 「'+esc(b.ko)+'」로 이어지고, 조언의 「'+esc(cc.ko)+'」'+josa(cc.ko)+' 다음 한 수를 가리킵니다. '+esc(CLOSE[domain]||CLOSE.all)+'</p></div>';
     var adv=data.cards[2], advC=CARDS[adv.n], advS=adv.rev?advC.rev:advC.up;
     html+='<div class="advice"><div class="k">오늘 할 한 가지 · 조언 카드가 이끄는 대로</div><p>'+esc(advS.today)+'</p></div>';
     html+='<div class="block"><h3><span class="dot"></span>지금 카드가 하는 말</h3><p>'+esc((data.cards[1].rev?CARDS[data.cards[1].n].rev:CARDS[data.cards[1].n].up).core)+'</p></div>';
