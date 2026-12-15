@@ -13,7 +13,6 @@
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <link rel="shortcut icon" href="./favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="canonical" href="https://etf21-debug.github.io/-/solar/">
 <meta name="theme-color" content="#0D3B34">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -252,6 +251,9 @@ input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-8px;b
 .sheet .tools button.gold{background:linear-gradient(180deg,#E8C766,#D4AF37);color:#241C00;border-color:#D4AF37}
 .sheet .tools button.close{flex:0 0 42px;font-size:16px}
 #reportBody{padding:16px 16px 18px}
+#copyPane{background:#FFFBE9;border-bottom:2px solid #D4AF37;padding:9px 12px}
+#copyPane .cp-h{font-size:10.5px;font-weight:800;color:#8A6112;margin-bottom:4px}
+#copyPane pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-size:11px;line-height:1.55;color:#23302B;-webkit-user-select:text;user-select:text;max-height:40vh;overflow:auto}
 .rp{font-size:11.2px;line-height:1.5;color:#233}
 .rp-head{display:flex;align-items:flex-start;gap:10px;border-bottom:2.5px solid #0D3B34;padding-bottom:9px}
 .rp-head .rp-t{flex:1 1 auto;min-width:0}
@@ -694,6 +696,10 @@ input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-8px;b
         <button id="printBtn">🖨️ 인쇄 / PDF 저장</button>
         <button id="copyBtn" class="gold">📋 요약 복사</button>
         <button id="closeReport" class="close" aria-label="닫기">✕</button>
+      </div>
+      <div id="copyPane" hidden>
+        <div class="cp-h">아래 글을 길게 눌러 전체 선택 → 복사하세요</div>
+        <pre id="copyText"></pre>
       </div>
       <div id="reportBody"></div>
     </div>
@@ -1291,24 +1297,20 @@ function goStep(n){
 /* ---------- 복사 ---------- */
 function doCopy(){
   var txt = summaryText(CTX || render());
-  function done(ok){
-    var btn = document.getElementById("copyBtn");
-    btn.textContent = ok ? "✅ 복사됨" : "⚠️ 길게 눌러 복사";
-    setTimeout(function(){ btn.textContent = "📋 요약 복사"; }, 1800);
+  var pane = document.getElementById("copyPane");
+  var pre = document.getElementById("copyText");
+  var btn = document.getElementById("copyBtn");
+  pre.textContent = txt;
+  function ok(msg){ btn.textContent = msg; setTimeout(function(){ btn.textContent = "📋 요약 복사"; }, 2200); }
+  function showPane(){
+    pane.hidden = false;
+    try{ pane.scrollIntoView({block:"start", behavior:"smooth"}); }catch(e){}
+    ok("👇 아래 글을 길게 눌러 복사");
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ fallback(); });
-  }else{ fallback(); }
-  function fallback(){
-    try{
-      var ta = document.createElement("textarea");
-      ta.value = txt; ta.setAttribute("readonly","");
-      ta.style.cssText = "position:fixed;top:10%;left:5%;width:90%;height:60%;z-index:90;font-size:12px;padding:8px;border-radius:10px;border:1px solid #999";
-      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
-      var ok = document.execCommand && document.execCommand("copy");
-      done(!!ok);
-      setTimeout(function(){ ta.remove(); }, 6000);
-    }catch(e){ done(false); }
+    navigator.clipboard.writeText(txt).then(function(){ ok("✅ 복사됨"); }, showPane);
+  }else{
+    showPane();
   }
 }
 
