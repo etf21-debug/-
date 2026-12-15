@@ -103,6 +103,12 @@
   .search-input:focus{border-color:var(--navy-800);background:#fff}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
   .chips:last-child{margin-bottom:0}
+  /* 한 줄 가로 스크롤 — 상단 필터가 화면을 너무 많이 먹지 않게 */
+  .chips.row-scroll{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .chips.row-scroll::-webkit-scrollbar{display:none}
+  .chips.row-scroll .chip{flex:0 0 auto;white-space:nowrap}
+  /* 화면에는 보이지 않고 검색·스크린리더에만 남기는 제목 */
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .chip{
     padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700;
     background:#F5F0E6;color:#3A463F;border:1px solid transparent;cursor:pointer;
@@ -1428,21 +1434,10 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <span class="hero-badge">🌹 여수시 학동 장미부동산</span>
-    <h1>여수 아파트 매물, 실시간으로 한눈에</h1>
-    <p>웅천 · 소호 · 학동 · 죽림 · 여서동 확인 매물 <b id="heroCount">112건</b>을 <b>내 취향·성향에 맞춰</b> 먼저 걸러 드립니다. 소제지구 우미린 전매 매칭까지.</p>
-    <div class="hero-actions">
-      <a class="btn btn-gold" href="tel:01046052925">📞 유옥 대표 010-4605-2925</a>
-      <a class="btn btn-ghost" href="#consult">📋 매물 문의·접수</a>
-      <a class="btn btn-ghost" href="../">🏠 우미린 분양</a>
-    </div>
-  </div>
-</section>
+<h1 class="sr-only">여수 아파트 매물 실시간 확인 · 웅천·소호·학동·죽림 매매·전세·분양권 — 장미공인중개사무소</h1>
 
 <div class="wrap">
-  <!-- ⓪ 맨 위: 소제지구 우미린 분양·전매 — 카드 전체를 누르면 분양 사이트로 이동 -->
+  <!-- ① 1번째(최상단): 소제지구 중흥S-클래스 우미린 분양·전매 — 카드 전체를 누르면 https://wangpro.kr/ 로 이동 -->
   <section class="section feat-top" id="featured">
     <div class="featured feat-top-card">
       <a class="feat-hit" href="https://wangpro.kr/" aria-label="여수 소제지구 중흥S-클래스 우미린 분양·전매 안내 사이트로 이동"></a>
@@ -1450,31 +1445,42 @@
         <span class="tag">🔥 대표 집중 매칭 · 분양권·전매</span>
         <h3>여수 소제지구 중흥S-클래스 우미린 (84㎡ · 109㎡ · 135㎡)</h3>
         <p class="desc">분양가상한제 · 계약금 1,000만 원 입주 시까지 · 중도금 무이자 · 2027.5. 전매 제한 해제 후 매도·매수 매칭 예약 접수 중</p>
-        <span class="feat-go">🏠 분양 사이트 바로가기 →</span>
       </div>
       <div class="featured-btns">
-        <button class="btn btn-gold" type="button" onclick="inquireItem('[소제지구] 중흥S-클래스 우미린 분양·전매 상담')">📋 상담 접수</button>
-        <a class="btn" style="background:var(--navy-900);color:#fff" href="tel:01046052925">📞 바로 통화</a>
-        <a class="btn" style="background:#fff;color:var(--navy-900);border:1.5px solid var(--gold-400)" href="https://wangpro.kr/">🏠 방문예약</a>
+        <a class="btn btn-gold" href="https://wangpro.kr/">🏠 분양 사이트 · 방문예약</a>
+        <button class="btn" type="button" style="background:var(--navy-900);color:#fff" onclick="inquireItem('[소제지구] 중흥S-클래스 우미린 분양·전매 상담')">📋 상담 접수</button>
+        <a class="btn" style="background:#fff;color:var(--navy-900);border:1.5px solid var(--gold-400)" href="tel:01046052925">📞 바로 통화</a>
       </div>
     </div>
   </section>
 
-  <!-- ① 검색 & 지역 필터 -->
+  <!-- ② 2번째: 1-1. 오늘의 급매 · AI 시세 비교 -->
+  <section class="section" id="bargainSec">
+    <div class="bargain-sec" aria-label="오늘의 급매">
+      <div class="bargain-head">
+        <h2 class="bargain-title">🔥 오늘의 급매 <span class="sep">·</span> AI 시세 비교</h2>
+        <span class="rose-badge">🌹 장미부동산 추천</span>
+      </div>
+      <p class="bargain-sub" id="bargainSub">오늘 확인 매물 전수 비교 · <b>동일 단지·동일 평형 최저가</b> 순</p>
+      <div class="bargain-grid" id="bargainGrid"></div>
+      <p class="bargain-note">※ 오늘 확인된 매물 중 같은 단지·같은 전용면적 매물과 비교해 상대적으로 낮은 가격만 골랐습니다. 표시 금액은 확인일 기준이며, 계약 전 최신 조건을 전화로 확인해 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- ③ 검색 & 지역 필터 (매물 목록 바로 위) -->
   <div class="filter-box">
     <div class="search-row">
       <input id="qInput" class="search-input" type="search" placeholder="단지명, 동네, 평형, 가격 검색 (예: 포레나, 84, 죽림)">
     </div>
-    <div class="chips quick-tags" id="quickTags" role="group" aria-label="인기 태그 · 한 번 눌러 바로 보기">
+    <div class="chips quick-tags row-scroll" id="quickTags" role="group" aria-label="인기 태그 · 한 번 눌러 바로 보기">
       <span class="qt-hint">⚡ 원터치</span>
       <button class="chip qt qt-hot" type="button" data-qt="hot" aria-pressed="false">🔥 급매 <b id="qtHot">4</b>건</button>
       <button class="chip qt" type="button" data-qt="under3" aria-pressed="false">💎 3억 이하</button>
+      <button class="chip qt" type="button" data-qt="nopi" aria-pressed="false">🏷️ 무피·마피</button>
       <button class="chip qt" type="button" data-qt="view" aria-pressed="false">🌊 오션뷰</button>
-      <button class="chip qt" type="button" data-qt="nopi" aria-pressed="false">🏷️ 무피</button>
-      <button class="chip qt" type="button" data-qt="saju" aria-pressed="false">✨ 취향 맞춤</button>
-      <button class="chip qt qt-umilynn" type="button" data-qt="umilynn" aria-pressed="false">🏠 우미린 분양</button>
+      <button class="chip qt" type="button" data-qt="new" aria-pressed="false">🏗 신축·입주예정</button>
     </div>
-    <div class="chips" id="areaChips">
+    <div class="chips row-scroll" id="areaChips">
       <button class="chip active" data-area="전체">전체 지역</button>
       <button class="chip" data-area="웅천동">웅천동</button>
       <button class="chip" data-area="소호동">소호동</button>
@@ -1488,7 +1494,7 @@
       <button class="chip" data-area="덕충동">덕충동</button>
       <button class="chip" data-area="소제지구">소제지구</button>
     </div>
-    <div class="chips" id="typeChips">
+    <div class="chips row-scroll" id="typeChips">
       <button class="chip type-chip active" data-type="전체">거래 전체</button>
       <button class="chip type-chip" data-type="매매">매매</button>
       <button class="chip type-chip" data-type="전세">전세</button>
@@ -1509,42 +1515,10 @@
       </select>
       <button class="jmc-quickbtn" type="button" id="jmcQuickCalc">🧮 실입주금 계산</button>
     </div>
-    <button type="button" class="jsx-cta" onclick="jsxOpen('top')">🎬 매물 쇼츠 영상 만들기 <span class="jsx-cta-sub" id="jsxCtaSub">9:16 세로 · 매물 1~4개 선택 · 한국어 목소리</span></button>
-    <div class="chips jmc-feat-row" id="jmcFeatChips">
-      <span class="jmc-feat-hint">원터치 특징</span>
-      <button class="chip jmc-feat" type="button" data-feat="bargain" aria-pressed="false">🔥 급매·무피/마피</button>
-      <button class="chip jmc-feat" type="button" data-feat="new" aria-pressed="false">🏗 신축·입주예정</button>
-      <button class="chip jmc-feat" type="button" data-feat="view" aria-pressed="false">🌊 바다·조망뷰</button>
-    </div>
     <!-- JMC:TOOLBAR:END -->
   </div>
 
-  <!-- ② 1-1. 오늘의 급매 · AI 시세 비교 -->
-  <section class="section" id="bargainSec">
-    <div class="bargain-sec" aria-label="오늘의 급매">
-      <div class="bargain-head">
-        <h2 class="bargain-title">🔥 오늘의 급매 <span class="sep">·</span> AI 시세 비교</h2>
-        <span class="rose-badge">🌹 장미부동산 추천</span>
-      </div>
-      <p class="bargain-sub" id="bargainSub">오늘 확인 매물 전수 비교 · <b>동일 단지·동일 평형 최저가</b> 순</p>
-      <div class="bargain-grid" id="bargainGrid"></div>
-      <p class="bargain-note">※ 오늘 확인된 매물 중 같은 단지·같은 전용면적 매물과 비교해 상대적으로 낮은 가격만 골랐습니다. 표시 금액은 확인일 기준이며, 계약 전 최신 조건을 전화로 확인해 드립니다.</p>
-    </div>
-  </section>
-
-  <!-- ③ 1-2. 여수 추천 확인 매물 -->
-  <section class="section" id="listingSec">
-    <div class="sec-head">
-      <h2>📌 여수 추천 확인 매물</h2>
-      <span class="sec-count" id="countLabel">총 112건</span>
-    </div>
-    <div class="iching-match" id="ichingMatchNote" hidden></div>
-    <div class="grid" id="listingGrid"></div>
-
-    <p class="rt-src">📊 국토교통부 실거래가 공개시스템 기준 (확인일: 2026.12.13) · 동일 평형이라도 층·향·수리 상태에 따라 차이가 있을 수 있습니다. 카드의 실거래 중앙값은 최근 6개월 계약 신고 기준(3건 미만이면 최근 1년)이고, 신고 취소(해제) 건은 뺐습니다.</p>
-  </section>
-
-  <!-- ④ 매물 아래: 사주·오행 맞춤 + AI 주역 -->
+  <!-- ④ 3번째: ✨ 취향·성향 맞춤 매물 -->
   <!-- SAJU:PANEL:START ✨ 취향·성향 맞춤 매물 추천 (사주·타로·별자리·MBTI·혈액형) -->
   <section class="saju-panel taste-panel" id="sajuPanel" aria-labelledby="sajuTitle">
     <div class="sp-head">
@@ -1553,7 +1527,7 @@
         <h2 id="sajuTitle">나에게 딱 맞는 여수 매물 찾기</h2>
         <p class="sp-sub">믿는 것도 보는 것도 저마다 다르니까 — 사주·타로·별자리·MBTI·혈액형 중 편한 것 하나만 골라 보세요.</p>
       </div>
-      <button class="sp-more" type="button" data-iching-open aria-label="주역 오늘의 괘 · 이사 길일 보기">🧭 오늘의 괘<br>이사 길일</button>
+      <button class="sp-more" type="button" data-iching-open aria-label="주역 오늘의 괘 · 사주 숫자·색상 · 손없는 날 길일 보기">🧭 주역 오늘의 괘<br>사주숫자·길일</button>
     </div>
     <div class="sp-modes" id="tasteModes" role="tablist" aria-label="취향·성향을 고르는 방법">
       <button class="sp-mode" type="button" role="tab" data-mode="saju" aria-selected="true" aria-controls="pane-saju"><em>🔮</em>사주·오행</button>
@@ -1601,25 +1575,54 @@
     </div>
 
     <div class="sp-note" id="sajuNote" hidden></div>
-    <div class="sp-links">
-      <button type="button" data-iching-open>🔢 사주 숫자·색상</button>
-      <button type="button" data-iching-open>📆 손없는 날·길일</button>
-    </div>
   </section>
   <!-- SAJU:PANEL:END -->
 
-  <div class="iching-slot">
-    <button type="button" class="iching-banner" data-iching-open aria-label="AI 주역 오늘의 매물 · 이사 궁합 보기">
-      <img src="ai_iching_fortune_banner.png" alt="AI가 풀어주는 주역 오늘의 매물 · 내 사주·이사궁합·나에게 맞는 매물 실시간 찾아드려요">
+  <!-- ⑤ 🔔 찾는 매물 급매 나오면 먼저 연락받기 (체크 요청 · 상단 배치) -->
+  <section class="section" id="alertSec" aria-label="찾는 매물 급매 알림 신청" style="padding:14px 0 2px">
+  <!-- JMC:BANNER:START -->
+    <button class="jmc-banner" type="button" id="jmcAlertBanner" aria-label="찾는 매물 급매 알림 신청">
+      <span class="ico">🔔</span>
+      <span class="jmc-banner-txt">
+        <b>찾는 매물 급매 나오면 먼저 연락받기</b>
+        <i>동네·평형·예산만 남기면, 조건에 맞는 매물이 나올 때 유옥 대표가 먼저 연락드립니다.</i>
+      </span>
+      <span class="go">신청</span>
     </button>
-  </div>
+    <!-- JMC:BANNER:END -->
+  </section>
 
-  <!-- ⑥ 🧰 분석 도구 — 상가·원룸 수익률 / 토지·임야 / 공장 / 태양광 -->
+  <!-- ⑥ 1-2. 여수 추천 확인 매물 -->
+  <section class="section" id="listingSec">
+    <div class="sec-head">
+      <h2>📌 여수 추천 확인 매물</h2>
+      <span class="sec-count" id="countLabel">총 112건</span>
+    </div>
+    <div class="iching-match" id="ichingMatchNote" hidden></div>
+    <div class="grid" id="listingGrid"></div>
+
+    <p class="rt-src">📊 국토교통부 실거래가 공개시스템 기준 (확인일: 2026.12.13) · 동일 평형이라도 층·향·수리 상태에 따라 차이가 있을 수 있습니다. 카드의 실거래 중앙값은 최근 6개월 계약 신고 기준(3건 미만이면 최근 1년)이고, 신고 취소(해제) 건은 뺐습니다.</p>
+  </section>
+
+  <!-- ⑦ 유옥 대표 영상 -->
+  <section id="video-intro" class="section" style="padding:14px 0 2px">
+    <button class="vid-banner" type="button" id="vidOpen" aria-label="유옥 대표 매물 안내 영상 보기">
+      <span class="vb-play">▶</span>
+      <span class="vb-txt">
+        <b>유옥 대표 30초 매물 안내 영상</b>
+        <i>여수 10년 · 매매·전세·분양권 · 누르면 바로 재생됩니다</i>
+      </span>
+      <span class="vb-go">영상 보기</span>
+    </button>
+  </section>
+
+  <!-- ⑧ 🧰 분석 도구 — 매물 쇼츠 / 상가·원룸 / 토지·임야 / 공장 / 태양광 -->
   <section class="section tools-sec" id="tools">
     <div class="sec-head">
       <h2>🧰 장미부동산 분석 도구</h2>
       <span class="sec-count">눌러서 바로 계산</span>
     </div>
+    <button type="button" class="jsx-cta" onclick="jsxOpen('top')">🎬 매물 쇼츠 영상 만들기 <span class="jsx-cta-sub" id="jsxCtaSub">9:16 세로 · 매물 1~4개 선택 · 한국어 목소리</span></button>
     <div class="tool-cards">
       <button class="tool-card" type="button" data-tool="rent"><em>🏬</em><b>상가·원룸 수익률</b><i>보증금·월세로 표면·실질 수익률</i></button>
       <button class="tool-card" type="button" data-tool="land"><em>🌳</em><b>토지·임야 평단가</b><i>㎡·평 단가와 용도지역 건폐·용적률</i></button>
@@ -1628,7 +1631,7 @@
     </div>
   </section>
 
-  <!-- ⑦ 🏗️ 분양홍보 · 분양대행사 직거래 & MGM 제휴 등록 -->
+  <!-- ⑨ 🏗️ 분양홍보 · 분양대행사 직거래 & MGM 제휴 등록 -->
   <section class="section mgm-sec" id="mgm">
     <div class="mgm-card">
       <span class="mgm-kicker">🏗️ 분양홍보 · 제휴 수익</span>
@@ -1652,7 +1655,7 @@
     </div>
   </section>
 
-  <!-- ⑧ 📞 전화 목록 일괄 연락 · AI비서 순차 통화 요청 -->
+  <!-- ⑩ 📞 전화 목록 일괄 연락 · AI비서 순차 통화 요청 -->
   <section class="section cl-sec" id="calllist">
     <div class="cl-card">
       <div class="cl-head">
@@ -1735,29 +1738,10 @@
     </div>
   </div>
 
-  <!-- ⑤ 유옥 대표 영상 -->
-  <section id="video-intro" class="section" style="padding:14px 0 2px">
-    <button class="vid-banner" type="button" id="vidOpen" aria-label="유옥 대표 매물 안내 영상 보기">
-      <span class="vb-play">▶</span>
-      <span class="vb-txt">
-        <b>유옥 대표 30초 매물 안내 영상</b>
-        <i>여수 10년 · 매매·전세·분양권 · 누르면 바로 재생됩니다</i>
-      </span>
-      <span class="vb-go">영상 보기</span>
-    </button>
-  </section>
 
-  <!-- JMC:BANNER:START -->
-  <button class="jmc-banner" type="button" id="jmcAlertBanner" aria-label="찾는 매물 급매 알림 신청">
-    <span class="ico">🔔</span>
-    <span class="jmc-banner-txt">
-      <b>찾는 매물 급매 나오면 먼저 연락받기</b>
-      <i>동네·평형·예산만 남기면, 조건에 맞는 매물이 나올 때 유옥 대표가 먼저 연락드립니다.</i>
-    </span>
-    <span class="go">신청</span>
-  </button>
-  <!-- JMC:BANNER:END -->
 
+
+  <!-- ⑪ 매물 문의 · 접수 폼 -->
   <section id="consult" class="form-wrap">
     <h2>📋 매물 문의 · 집 내놓기 / 구하기 접수</h2>
     <p class="fsub">원하시는 조건이나 내놓으실 매물을 남겨주시면 장미부동산에서 확인 후 바로 연락드립니다.</p>
@@ -5589,6 +5573,7 @@ function qtSync(){
     var on = k === "under3" ? !!under3
       : k === "view" ? !!selFeat.view
       : k === "nopi" ? !!selFeat.bargain
+      : k === "new" ? !!selFeat.new
       : k === "saju" ? !!PICK.mode
       : false;
     tags[i].classList.toggle("active", on);
@@ -5615,8 +5600,8 @@ function qtSyncFeat(k){
     if (k === "saju") { qtScrollTo(document.getElementById("sajuPanel")); return; }
     if (k === "umilynn") { qtScrollTo(document.getElementById("featured")); return; }
     if (k === "under3") { under3 = !under3; render(); qtSync(); qtScrollTo(document.getElementById("listingSec")); return; }
-    if (k === "view" || k === "nopi") {
-      var f = k === "view" ? "view" : "bargain";
+    if (k === "view" || k === "nopi" || k === "new") {
+      var f = k === "view" ? "view" : (k === "new" ? "new" : "bargain");
       selFeat[f] = !selFeat[f];
       qtSyncFeat(f); render(); qtSync(); qtScrollTo(document.getElementById("listingSec"));
     }
