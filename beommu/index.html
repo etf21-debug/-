@@ -280,6 +280,20 @@ footer .disc{font-size:10.5px;color:var(--muted);line-height:1.65;margin-top:10p
   border-top:1px dashed var(--line);padding-top:9px}
 footer .copy{font-size:10px;color:var(--muted);margin-top:8px;letter-spacing:.01em}
 
+.sheet{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;background:rgba(6,20,18,.55);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.sheet.show{display:flex}
+.sheet .box{width:100%;max-width:820px;margin:0 auto;background:var(--card);border:1px solid var(--gold-line);
+  border-radius:18px 18px 0 0;padding:14px 14px calc(16px + var(--safe));box-shadow:var(--shadow-lg);
+  display:flex;flex-direction:column;gap:9px;max-height:85vh}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheet .hd b{font-size:13px;font-weight:800;color:var(--ink2)}
+.sheet .hd button{border:1px solid var(--line);background:var(--card2);color:var(--ink2);border-radius:10px;
+  padding:7px 12px;font-size:12.5px;font-weight:800;cursor:pointer}
+.sheet .hint{font-size:11px;color:var(--muted);font-weight:700}
+.sheet pre{margin:0;overflow:auto;background:var(--card2);border:1px solid var(--line);border-radius:12px;
+  padding:12px;font-family:var(--sans);font-size:13px;line-height:1.72;color:var(--ink);
+  white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
 .toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(18px + var(--safe));z-index:99;
   background:var(--em);color:#FFFCF4;font-size:12.5px;font-weight:800;padding:10px 15px;border-radius:999px;
   box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;max-width:88vw;text-align:center}
@@ -721,6 +735,13 @@ footer .copy{font-size:10px;color:var(--muted);margin-top:8px;letter-spacing:.01
   </div>
 </footer>
 
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="복사용 글">
+  <div class="box">
+    <div class="hd"><b id="sheetTitle">복사용 글</b><button type="button" id="sheetClose">닫기</button></div>
+    <div class="hint">이 화면에서는 자동 복사가 막혀 있습니다. 글을 길게 눌러 전체 선택한 뒤 복사해 붙여넣으세요.</div>
+    <pre id="sheetText"></pre>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -752,16 +773,26 @@ function toast(msg){
   clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2200);
 }
 
-/* ── 복사 ── */
+/* ── 복사 (자동 복사가 막히면 선택용 시트) ── */
+function openSheet(title, text){
+  $('#sheetTitle').textContent = title || '복사용 글';
+  $('#sheetText').textContent = text;
+  $('#sheet').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet(){
+  $('#sheet').classList.remove('show');
+  document.body.style.overflow = '';
+}
 function copy(text, label){
-  const done = ok => {
-    toast(ok ? (label||'복사했습니다') + ' · 붙여넣기 하세요' : '복사가 막혔습니다 · 아래 내용을 길게 눌러 복사하세요');
-    return ok;
-  };
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    return navigator.clipboard.writeText(text).then(()=>done(true)).catch(()=>done(fallbackCopy(text)));
-  }
-  return Promise.resolve(done(fallbackCopy(text)));
+  const okToast = () => toast((label || '내용') + ' 복사 완료 · 붙여넣기 하세요');
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(okToast, () => openSheet(label, text));
+      return;
+    }
+  }catch(e){}
+  if(fallbackCopy(text)) okToast(); else openSheet(label, text);
 }
 function fallbackCopy(text){
   const ta = document.createElement('textarea');
@@ -1378,10 +1409,10 @@ segGroup('#segArea','over85');
 segGroup('#segRegion','adj');
 
 /* 복사 버튼 */
-$('#copyCalc').onclick = () => copy(calcText(), '견적서 복사 완료');
+$('#copyCalc').onclick = () => copy(calcText(), '등기비용 견적서');
 
 /* 체크리스트 */
-$('#copyDocs').onclick = () => copy(docsText(), '준비서류 복사 완료');
+$('#copyDocs').onclick = () => copy(docsText(), '준비서류 목록');
 $('#resetDocs').onclick = () => {
   const c = CASES.find(x=>x.id===curCase);
   c.groups.forEach((g,gi)=>g.items.forEach((it,ii)=>store.del(docsKey(c.id,gi,ii))));
@@ -1392,7 +1423,7 @@ $('#resetDocs').onclick = () => {
 segGroup('#segOhaeng', null, v => { P.ohaeng = v; renderTip(); store.set('bm_oh', v); });
 segGroup('#segMbti', null, v => { P.mbti = v; renderTip(); store.set('bm_mbti', v); });
 segGroup('#segTopic', null, v => { P.topic = v; renderTip(); store.set('bm_topic', v); });
-$('#copyTip').onclick = () => copy(tipText(), '팁 복사 완료');
+$('#copyTip').onclick = () => copy(tipText(), '성향별 팁');
 
 /* 홍보 */
 segGroup('#segPTopic', null, v => { PG.topic = v; renderPromo(); store.set('bm_ptopic', v); });
@@ -1403,7 +1434,7 @@ function renderPromo(){
 }
 $$('[data-copy]').forEach(b => b.onclick = () => {
   const kind = b.dataset.copy;
-  copy(kind === 'short' ? shortScript() : blogScript(), kind === 'short' ? '쇼츠 대본 복사 완료' : '안내문 복사 완료');
+  copy(kind === 'short' ? shortScript() : blogScript(), kind === 'short' ? '30초 쇼츠 대본' : '블로그 안내문');
 });
 
 /* 접수 */
@@ -1411,7 +1442,7 @@ $('#copyApply').onclick = () => {
   const t = applyText();
   $('#applyText').textContent = t;
   $('#outApply').classList.add('show');
-  copy(t, '접수 내용 복사 완료');
+  copy(t, '상담 접수 내용');
 };
 ['apType','apName','apTel','apArea','apWhen','apMemo'].forEach(id => {
   const el = $('#'+id); if(el) el.addEventListener('input', persistApply);
@@ -1428,6 +1459,11 @@ function onScroll(){
   navLinks.forEach((a,i) => a.classList.toggle('on', i === idx));
 }
 window.addEventListener('scroll', onScroll, {passive:true});
+
+/* 시트 닫기 */
+$('#sheetClose').addEventListener('click', closeSheet);
+$('#sheet').addEventListener('click', e => { if(e.target.id === 'sheet') closeSheet(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeSheet(); });
 
 /* 시작 */
 (function init(){
