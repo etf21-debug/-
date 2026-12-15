@@ -1333,14 +1333,14 @@ document.getElementById("nextBtn").addEventListener("click", function(){
   if(cur===5) openReport(); else goStep(cur+1);
 });
 
-// URL 파라미터
+// URL 파라미터 (?step=1~5, ?report=1)
+var startStep = 1;
 try{
   var p = new URLSearchParams(location.search);
-  if(p.get("step")) goStep(+p.get("step"));
+  if(p.get("step")) startStep = +p.get("step") || 1;
+  goStep(startStep);
   if(p.get("report")) setTimeout(openReport, 150);
-}catch(e){}
-
-goStep(1);
+}catch(e){ goStep(1); }
 })();
 </script>
 </body>
