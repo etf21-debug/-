@@ -86,6 +86,15 @@ button{font-family:inherit}
 .tbtn.icon{padding:6px 9px;font-size:14px}
 
 /* ── 히어로 ── */
+/* 다크(시스템) 모드에서도 같은 덮어쓰기 */
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .hero h1{color:var(--ink)}
+  html:not([data-theme="light"]) .hero h1 em{color:var(--gold)}
+  html:not([data-theme="light"]) .btn.ghost{color:var(--ink)}
+  html:not([data-theme="light"]) .biz .benefit{color:#F0DFA8}
+  html:not([data-theme="light"]) .tabs button[aria-selected="true"]{color:var(--ink)}
+  html:not([data-theme="light"]) .receipt .code{color:var(--gold)}
+}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line2);
   background:
     radial-gradient(120% 80% at 82% 0%, rgba(212,175,55,.20), transparent 62%),
@@ -135,9 +144,11 @@ html[data-theme="dark"] .btn.ghost{color:var(--ink)}
 .ref-strip .tx{min-width:0;font-size:12.5px;font-weight:700;line-height:1.35}
 .ref-strip .tx b{color:#F7E7AE}
 .ref-strip .go{margin-left:auto;font-size:12px;font-weight:800;color:#F7E7AE;white-space:nowrap}
+@media(max-width:440px){.ref-strip .go{display:none}.ref-strip .tx{font-size:12px}}
 
 /* ── 섹션 ── */
-.sec{max-width:940px;margin:0 auto;padding:26px 16px 0}
+.sec{max-width:940px;margin:0 auto;padding:26px 16px 0;scroll-margin-top:62px}
+#top{scroll-margin-top:70px}
 .sechead{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
 .sechead .no{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
   background:var(--em);color:#F7E7AE;font-family:var(--mono);font-size:12px;font-weight:700}
@@ -230,7 +241,7 @@ textarea{min-height:74px;resize:vertical;line-height:1.55}
 .receipt .code{font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:.02em;color:var(--em);
   word-break:break-all;line-height:1.2}
 html[data-theme="dark"] .receipt .code{color:var(--gold)}
-.receipt .link{font-family:var(--mono);font-size:11px;color:var(--ink2);word-break:break-all;text-align:right}
+.receipt .link{font-family:var(--mono);font-size:10.5px;color:var(--ink2);word-break:break-all;text-align:left;display:block;margin-top:2px;width:100%;border:0;background:transparent;padding:0;-webkit-user-select:text;user-select:text}
 .receipt .empty{font-size:12px;color:var(--muted);font-weight:700}
 .btns{display:flex;flex-wrap:wrap;gap:7px}
 .btns .btn{flex:1 1 auto}
@@ -242,7 +253,8 @@ html[data-theme="dark"] .receipt .code{color:var(--gold)}
   padding:3px 8px;font-size:10.5px;font-weight:800;cursor:pointer}
 .msg p{font-size:11.8px;color:var(--ink2);white-space:pre-wrap;line-height:1.55;margin:0}
 .out{background:var(--paper2);border:1px solid var(--line);border-radius:11px;padding:10px;
-  font-size:12px;line-height:1.6;color:var(--ink2);white-space:pre-wrap;margin-top:10px;min-height:20px}
+  font-size:12px;line-height:1.6;color:var(--ink2);white-space:pre-wrap;margin-top:10px;min-height:20px;
+  width:100%;font-family:inherit;box-sizing:border-box;-webkit-user-select:text;user-select:text;resize:vertical}
 .msg.ok{background:var(--em-soft);border-color:var(--gold-line)}
 .msg.ok b{color:var(--em3)}
 .inbox{display:none;background:var(--gold-soft);border:1px dashed var(--gold-line);border-radius:11px;
@@ -506,7 +518,7 @@ footer b{color:var(--ink2)}
 
       <div class="receipt" id="refReceipt">
         <div class="rl"><span>추천 코드</span><span class="code" id="refCode">— — — —</span></div>
-        <div class="rl"><span>내 소개 링크</span><span class="link" id="refLink">성함과 뒤 4자리를 넣으면 생성됩니다</span></div>
+        <div class="rl"><span>내 소개 링크</span><input class="link" id="refLink" readonly value="" placeholder="성함과 뒤 4자리를 넣으면 생성됩니다" aria-label="내 소개 링크"></div>
       </div>
 
       <div class="btns">
@@ -564,7 +576,7 @@ footer b{color:var(--ink2)}
         <button class="btn ghost sm" id="copyLead" type="button">📋 복사</button>
       </div>
 
-      <div class="out" id="leadOut">위 내용을 채우고 [접수 문구 만들기]를 누르면, 그대로 보낼 수 있는 문구가 만들어집니다.</div>
+      <textarea class="out" id="leadOut" readonly rows="7">위 내용을 채우고 [접수 문구 만들기]를 누르면, 그대로 보낼 수 있는 문구가 만들어집니다.</textarea>
 
       <div class="btns" style="margin-top:8px">
         <a class="btn gold sm" id="smsLead" href="#">📱 문자로 보내기</a>
@@ -844,21 +856,34 @@ footer b{color:var(--ink2)}
   }
 
   /* ── 복사 ─────────────────────────────────── */
-  function copy(text,label){
+  function copy(text,label,el){
     if(!text){ toast("먼저 내용을 만들어 주세요"); return; }
     var done=function(){ toast((label||"복사")+" 완료 — 붙여넣기 하세요"); };
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done,function(){ fallback(text,done); });
-    } else { fallback(text,done); }
+      navigator.clipboard.writeText(text).then(done,function(){ fallback(text,done,el); });
+    } else { fallback(text,done,el); }
   }
-  function fallback(text,done){
+  function selectEl(el){
+    try{
+      if(!el) return;
+      if(el.select){ el.focus(); el.select(); return; }
+      var r=document.createRange(); r.selectNodeContents(el);
+      var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }catch(e){}
+  }
+  function fallback(text,done,el){
+    var ok=false;
     try{
       var ta=document.createElement("textarea");
       ta.value=text; ta.setAttribute("readonly","");
       ta.style.cssText="position:fixed;top:-1000px;left:-1000px;opacity:0";
       document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length);
-      document.execCommand("copy"); document.body.removeChild(ta); done();
-    }catch(e){ toast("복사가 안 되면 길게 눌러 직접 복사해 주세요"); }
+      ok=document.execCommand("copy"); document.body.removeChild(ta);
+    }catch(e){ ok=false; }
+    if(ok){ done(); return; }
+    /* 앱 화면(안드로이드 WebView)에는 클립보드가 없다 — 글자를 선택해 길게 눌러 복사하도록 */
+    selectEl(el);
+    toast("복사가 막혀 있어요. 칸을 길게 눌러 '복사'를 누르세요");
   }
 
   /* ── 업종 카드 ─────────────────────────────────── */
@@ -930,14 +955,17 @@ footer b{color:var(--ink2)}
   function refCode(){ return (REF.name && REF.tel4) ? (REF.name + REF.tel4) : ""; }
   function refUrl(){
     var c=refCode(); if(!c) return "";
-    return pathTo(bizById(REF.biz).path) + "?ref=" + encodeURIComponent(c);
+    return pathTo(bizById(REF.biz).path) + "?ref=" + c;
   }
 
   function renderRef(){
     var c=refCode(), u=refUrl();
     var codeEl=$("#refCode"), linkEl=$("#refLink");
     if(codeEl) codeEl.textContent = c || "— — — —";
-    if(linkEl) linkEl.textContent = u || "성함과 뒤 4자리를 넣으면 생성됩니다";
+    if(linkEl){
+      if("value" in linkEl) linkEl.value = u || "";
+      else linkEl.textContent = u || "성함과 뒤 4자리를 넣으면 생성됩니다";
+    }
     renderMsgs();
   }
 
@@ -964,7 +992,7 @@ footer b{color:var(--ink2)}
     $$("[data-mcopy]",box).forEach(function(btn){
       btn.addEventListener("click", function(){
         var m=msgSet()[+btn.getAttribute("data-mcopy")];
-        copy(m.t,"문구");
+        copy(m.t,"문구",document.querySelector('#msgList .msg:nth-child('+(+btn.getAttribute("data-mcopy")+1)+') p'));
       });
     });
   }
@@ -1012,7 +1040,7 @@ footer b{color:var(--ink2)}
   function refreshLead(validate){
     var txt=buildLead(validate);
     var out=$("#leadOut");
-    if(out && txt) out.textContent=txt;
+    if(out && txt){ if("value" in out) out.value=txt; else out.textContent=txt; }
     var a=$("#smsLead");
     if(a && txt) a.setAttribute("href","sms:"+OWNER_TEL+"?body="+encodeURIComponent(txt));
     return txt;
@@ -1060,19 +1088,21 @@ footer b{color:var(--ink2)}
 
     /* 입력 이벤트 */
     if($("#refName")) $("#refName").addEventListener("input", function(e){
-      REF.name=e.target.value.trim().slice(0,12); store.set("tg_ref_name",REF.name); renderRef();
+      REF.name=e.target.value.replace(/\s+/g,"").trim().slice(0,12); store.set("tg_ref_name",REF.name); renderRef();
     });
     if($("#refTel")) $("#refTel").addEventListener("input", function(e){
       var v=e.target.value.replace(/\D/g,"").slice(0,4); e.target.value=v;
       REF.tel4=v; store.set("tg_ref_tel4",v); renderRef();
     });
     if($("#refBiz")) $("#refBiz").addEventListener("change", function(e){
-      REF.biz=e.target.value; store.set("tg_ref_biz",REF.biz); renderRef();
+      REF.biz=e.target.value; store.set("tg_ref_biz",REF.biz);
+      if($("#ldBiz")) $("#ldBiz").value=REF.biz;
+      renderRef();
     });
 
     /* 복사 버튼 */
     if($("#copyRefLink")) $("#copyRefLink").addEventListener("click", function(){
-      copy(refUrl(), "소개 링크");
+      copy(refUrl(), "소개 링크", $("#refLink"));
     });
     if($("#copyRefAll")) $("#copyRefAll").addEventListener("click", function(){
       var ms=msgSet();
@@ -1090,7 +1120,7 @@ footer b{color:var(--ink2)}
       if(t) toast("접수 문구를 만들었습니다");
     });
     if($("#copyLead")) $("#copyLead").addEventListener("click", function(){
-      var t=refreshLead(true); copy(t,"접수 문구");
+      var t=refreshLead(true); copy(t,"접수 문구", $("#leadOut"));
     });
     ["ldBiz","ldFrom","ldFromTel","ldTo","ldToTel","ldWhen","ldMemo"].forEach(function(id){
       var el=$("#"+id); if(!el) return;
