@@ -1,11 +1,17 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow"><title>_m390 preview</title>
-<style>html,body{margin:0;padding:0;overflow:hidden;background:#888}iframe{position:fixed;top:0;left:0;width:390px;height:844px;border:0;background:#fff}</style>
+<style>html,body{margin:0;padding:0;overflow:hidden;background:#888}
+iframe{position:absolute;top:0;width:390px;height:844px;border:0;background:#fff}</style>
 </head><body>
 <script>
-var q=new URLSearchParams(location.search), y=parseInt(q.get('y')||'0',10);
-var f=document.createElement('iframe'); f.src='./index.html?py='+y;
-f.addEventListener('load',function(){ setTimeout(function(){ try{ f.contentWindow.scrollTo(0,y); }catch(e){} }, 600); });
-document.body.appendChild(f);
+var q=new URLSearchParams(location.search), base=parseInt(q.get('base')||'0',10);
+var offs=[base, base+620, base+1240, base+1860];
+offs.forEach(function(y,i){
+  var f=document.createElement('iframe');
+  f.style.left=(i*400)+'px';
+  f.src='./index.html?py='+y;
+  f.addEventListener('load',function(){ setTimeout(function(){ try{ f.contentWindow.scrollTo(0,y); }catch(e){} }, 700); });
+  document.body.appendChild(f);
+});
 </script>
 </body></html>
