@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""왕교수 AI 주역 주식운세 — 종목별 일간 OHLCV 수집
+"""wangpro AI 주역 주식운세 — 종목별 일간 OHLCV 수집
 
 Yahoo Finance chart API에서 최근 2년 일간 시세를 받아
 차트용 data-ohlcv.js 로 저장한다 (최근 400거래일 사용).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""왕교수 복리 연구소 — '오늘의 시장 온도' 실시간 시세 수집
+"""wangpro 복리 연구소 — '오늘의 시장 온도' 실시간 시세 수집
 
 Yahoo Finance chart API(^GSPC · ^NDX · ^KS11 · KRW=X · ^TNX · ^VIX)와
 CNN Fear & Greed 지수를 받아 다음 파일을 만든다.

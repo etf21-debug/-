@@ -85,7 +85,7 @@ for c in chips:
 
 # 하단 브랜드
 d.line([(72, 486), (W - 72, 486)], fill=(60, 116, 104), width=1)
-d.text((72, 508), "왕교수 학습지·방문교사 샘플", font=f_bold(35), fill=CREAM)
+d.text((72, 508), "wangpro 학습지·방문교사 샘플", font=f_bold(35), fill=CREAM)
 d.text((72, 556), "성향진단 · 무료체험 신청문구 · 지인소개 링크 · 순차 연락 명단", font=f_reg(26), fill=(176, 198, 188))
 
 # 오른쪽 학습지 도해
