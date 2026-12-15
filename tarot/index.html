@@ -113,7 +113,7 @@ body{
 .chip{
   flex:1 1 calc(50% - 4px);min-width:0;display:flex;align-items:center;gap:7px;justify-content:flex-start;
   appearance:none;border:1px solid var(--line);background:var(--paper-2);color:var(--ink2);
-  font-family:var(--font-sans);font-size:13px;font-weight:600;line-height:1.3;padding:11px 10px;border-radius:12px;cursor:pointer;transition:.18s;
+  font-family:var(--font-sans);font-size:12.5px;font-weight:600;line-height:1.3;padding:11px 9px;border-radius:12px;cursor:pointer;transition:.18s;
 }
 .chip .ico{font-size:15px;flex:0 0 auto}
 .chip[aria-pressed="true"]{
@@ -244,8 +244,8 @@ body{
 .badge.dom{background:var(--em-soft);border-color:var(--line);color:var(--em2)}
 @media (prefers-color-scheme: dark){ .badge.dom{color:var(--ink2)} }
 .bigcard-row{display:flex;gap:14px;align-items:flex-start;margin:6px 0 2px}
-.bigcard{flex:0 0 132px;width:132px}
-@media (min-width:520px){ .bigcard{flex-basis:154px;width:154px} }
+.bigcard{flex:0 0 140px;width:140px}
+@media (min-width:520px){ .bigcard{flex-basis:158px;width:158px} }
 .bigcard .cf-face{padding:8px 7px 9px;border-radius:12px}
 .bigcard .cf-num{font-size:11px}
 .bigcard .cf-name{font-size:12px}
@@ -371,8 +371,8 @@ footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
     <div class="chips" id="domChips" role="group" aria-label="질문 분야"></div>
 
     <div class="tabs" id="spreadTabs" role="tablist" aria-label="뽑기 방식">
-      <button type="button" role="tab" id="tab1" aria-selected="true" aria-controls="tableCard" data-spread="1">원카드 · 오늘의 타로</button>
-      <button type="button" role="tab" id="tab3" aria-selected="false" aria-controls="tableCard" data-spread="3">쓰리카드 · 과거 현재 조언</button>
+      <button type="button" role="tab" id="tab1" aria-selected="true" aria-controls="tableCard" data-spread="1">원카드 · 오늘</button>
+      <button type="button" role="tab" id="tab3" aria-selected="false" aria-controls="tableCard" data-spread="3">쓰리카드 · 3장</button>
     </div>
     <p class="spread-lead" id="spreadLead"></p>
 
@@ -490,14 +490,14 @@ var POS=[{k:'past',label:'과거',lead:'지나온 자리 — 지금의 상황이
 
 var ART=[
 /* 0 바보 */
-'<circle class="lng" cx="150" cy="52" r="15"/>'+
-'<path class="lng" d="M150 26v-7M150 85v7M124 52h-7M183 52h7M132 34l-5-5M168 70l5 5M168 34l5-5M132 70l-5 5"/>'+
-'<path class="fp ln" d="M16 214h70l16-18h46v46H16z"/>'+
-'<circle class="fe" cx="92" cy="148" r="8"/><path class="ln" d="M92 156v26"/>'+
-'<path class="ln2" d="M92 164l18-14M92 166l-12 10M92 182l-10 20M92 182l12 20"/>'+
-'<circle class="lng" cx="120" cy="142" r="6"/><path class="ln2" d="M112 146l10 8"/>'+
-'<path class="ln2" d="M132 208l8-12 6 8 8-4 4 10"/>'+
-'<path class="ln2" d="M16 214h166"/>',
+'<circle class="lng" cx="150" cy="50" r="14"/>'+
+'<path class="lng" d="M150 26v-7M150 83v7M124 50h-7M183 50h7M132 32l-5-5M168 68l5 5M168 32l5-5M132 68l-5 5"/>'+
+'<path class="fp ln" d="M112 216h72v-44h-26l-10 12-8-6-12 14-8-4z"/>'+
+'<circle class="fe" cx="86" cy="140" r="8"/><path class="ln" d="M86 148v24"/>'+
+'<path class="ln2" d="M86 156l16-12M86 158l-10 12M86 172l-8 20M86 172l14 18"/>'+
+'<circle class="lng" cx="118" cy="132" r="6"/><path class="ln2" d="M100 154l14-16"/>'+
+'<path class="ln2" d="M144 204l8-12 6 8 8-4 4 10"/>'+
+'<path class="ln2" d="M20 216h168"/>',
 /* 1 마법사 */
 '<circle class="lng" cx="92" cy="46" r="7"/><circle class="lng" cx="108" cy="46" r="7"/>'+
 '<circle class="fe" cx="100" cy="72" r="9"/><path class="ln" d="M100 81l-22 66h44z"/>'+
@@ -554,13 +554,14 @@ var ART=[
 '<path class="ln2" d="M158 198v-46"/><g class="fg"><circle cx="152" cy="160" r="3"/><circle cx="164" cy="168" r="3"/><circle cx="158" cy="150" r="3"/></g>'+
 '<path class="ln2" d="M22 214h156"/>',
 /* 7 전차 */
-'<path class="ln" d="M62 60h76v28H62z"/><g class="fg"><circle cx="78" cy="72" r="2.6"/><circle cx="100" cy="70" r="2.6"/><circle cx="122" cy="72" r="2.6"/></g>'+
-'<path class="ln" d="M62 126h76v36H62z"/><path class="ln2" d="M62 144h76"/>'+
-'<circle class="lng" cx="58" cy="184" r="14"/><circle class="lng" cx="142" cy="184" r="14"/>'+
-'<path class="ln2" d="M58 170v28M44 184h28M142 170v28M128 184h28"/>'+
-'<path class="ln2" d="M72 214l-12-16h24z"/><circle class="fe" cx="72" cy="194" r="5"/>'+
-'<path class="ln2" d="M128 214l12-16h-24z"/><circle class="fe" cx="128" cy="194" r="5"/>'+
-'<path class="ln2" d="M36 126h26M138 126h26M26 220h148"/>',
+'<path class="ln" d="M62 58h76v26H62z"/><g class="fg"><circle cx="78" cy="70" r="2.6"/><circle cx="100" cy="68" r="2.6"/><circle cx="122" cy="70" r="2.6"/></g>'+
+'<path class="ln" d="M70 120h60v40H70z"/><path class="ln2" d="M70 138h60"/>'+
+'<circle class="lng" cx="52" cy="178" r="13"/><circle class="lng" cx="148" cy="178" r="13"/>'+
+'<path class="ln2" d="M52 165v26M39 178h26M148 165v26M135 178h26"/>'+
+'<path class="ln2" d="M72 128l-14 12M128 128l14 12"/>'+
+'<path class="ln2" d="M78 210l10-16 10 16z"/><circle class="fe" cx="80" cy="192" r="4.5"/>'+
+'<path class="ln2" d="M102 210l10-16 10 16z"/><circle class="fe" cx="120" cy="192" r="4.5"/>'+
+'<path class="ln2" d="M24 218h152"/>',
 /* 8 힘 */
 '<circle class="lng" cx="92" cy="44" r="7"/><circle class="lng" cx="108" cy="44" r="7"/>'+
 '<circle class="fe" cx="100" cy="76" r="9"/><path class="ln" d="M100 85l-15 46h30z"/>'+
@@ -576,12 +577,11 @@ var ART=[
 '<path class="ln" d="M92 103l-22 86h44z"/><path class="lng" d="M122 130v72"/>'+
 '<path class="ln2" d="M20 226l26-30 18 20 18-14 22 24 18-18 42 18"/>',
 /* 10 운명의 수레바퀴 */
-'<circle class="lng" cx="100" cy="134" r="56"/><circle class="ln2" cx="100" cy="134" r="33"/>'+
-'<path class="ln2" d="M100 78v112M44 134h112M60 94l80 80M140 94l-80 80"/>'+
-'<circle class="fg" cx="100" cy="134" r="8"/>'+
-'<path class="ln2" d="M34 50c8-9 19-9 25 0M141 50c8-9 19-9 25 0"/>'+
-'<circle class="lng" cx="46" cy="68" r="6"/><circle class="lng" cx="154" cy="68" r="6"/>'+
-'<path class="lng" d="M100 40v12"/><path class="ln2" d="M58 214c14-8 28-8 42 0 16 8 28 8 42 0"/>',
+'<circle class="lng" cx="100" cy="132" r="50"/><circle class="ln2" cx="100" cy="132" r="30"/>'+
+'<path class="ln2" d="M100 82v100M50 132h100M65 97l70 70M135 97l-70 70"/>'+
+'<circle class="fg" cx="100" cy="132" r="7"/>'+
+'<g class="ln2"><path d="M24 46a7 7 0 0 1 12-3 7 7 0 0 1 12 3"/><path d="M150 46a7 7 0 0 1 12-3 7 7 0 0 1 12 3"/><path d="M24 206a7 7 0 0 1 12-3 7 7 0 0 1 12 3"/><path d="M150 206a7 7 0 0 1 12-3 7 7 0 0 1 12 3"/></g>'+
+'<path class="lng" d="M100 36v10"/><path class="ln2" d="M56 226c16-8 32-8 48 0 16 8 30 8 46 0"/>',
 /* 11 정의 */
 '<path class="lng" d="M50 94h100"/><path class="ln2" d="M100 94v16"/>'+
 '<path class="lng" d="M50 94v22M150 94v22"/>'+
@@ -597,12 +597,12 @@ var ART=[
 '<path class="ln2" d="M100 116l-17 14M100 116l17 14"/>'+
 '<path class="ln2" d="M30 226h140"/>',
 /* 13 죽음 */
-'<path class="fe" d="M124 60h46v56h-46z"/><circle class="fp" cx="147" cy="80" r="8"/>'+
-'<g class="fp"><circle cx="147" cy="69" r="3.4"/><circle cx="158" cy="80" r="3.4"/><circle cx="147" cy="91" r="3.4"/><circle cx="136" cy="80" r="3.4"/></g>'+
-'<path class="ln" d="M44 202L118 70"/><path class="lng" d="M116 68c19-14 37-10 47 2"/>'+
-'<path class="ln2" d="M28 150h22v58H28zM150 150h22v58h-22z"/>'+
-'<path class="lng" d="M74 176a24 24 0 0 1 48 0"/><path class="lng" d="M98 146v-9M74 156l-6-6M122 156l6-6"/>'+
-'<path class="ln2" d="M22 208h156"/>',
+'<path class="fe" d="M126 58h44v52h-44z"/><circle class="fp" cx="148" cy="78" r="8"/>'+
+'<g class="fp"><circle cx="148" cy="68" r="3.2"/><circle cx="158" cy="78" r="3.2"/><circle cx="148" cy="88" r="3.2"/><circle cx="138" cy="78" r="3.2"/></g>'+
+'<path class="ln" d="M28 208L76 90"/><path class="lng" d="M74 88c16-12 34-10 44 2-14-2-26 2-32 8"/>'+
+'<path class="ln2" d="M22 152h18v54H22zM160 152h18v54h-18z"/>'+
+'<path class="lng" d="M62 184a25 25 0 0 1 50 0"/><path class="lng" d="M87 151v-9M63 162l-6-6M111 162l6-6"/>'+
+'<path class="ln2" d="M18 208h164"/>',
 /* 14 절제 */
 '<circle class="lng" cx="100" cy="52" r="10"/>'+
 '<path class="ln2" d="M87 58c-15-9-25-2-29 8M113 58c15-9 25-2 29 8"/>'+
@@ -622,12 +622,13 @@ var ART=[
 '<circle class="lng" cx="64" cy="192" r="4"/><circle class="lng" cx="106" cy="192" r="4"/>'+
 '<path class="ln2" d="M62 214h76"/><path class="ln2" d="M30 226h140"/>',
 /* 16 탑 */
-'<path class="ln" d="M74 98h52v112H74z"/>'+
-'<path class="ln2" d="M74 126h52M74 154h52M74 182h52M100 98v28M86 126v28M114 126v28M100 154v28"/>'+
-'<path class="lng" d="M100 36l-16 36 13 2-11 28"/><path class="lng" d="M112 92l10-6 6 10"/>'+
-'<path class="fg" d="M128 58l-9 14 12-3 4 12 6-16z"/>'+
-'<path class="fr" d="M86 170c-5-9 4-13 4-20 5 7 11 11 7 20z"/>'+
-'<circle class="fe" cx="56" cy="146" r="5"/><circle class="fe" cx="148" cy="174" r="5"/>'+
+'<path class="ln" d="M74 96h52v114H74z"/>'+
+'<path class="ln2" d="M74 124h52M74 152h52M74 180h52M100 96v28M86 124v28M114 124v28M100 152v28"/>'+
+'<path class="lng" d="M100 34l-17 38 13 2-12 30"/>'+
+'<path class="fg" d="M126 62h26v7h-26z"/><path class="fg" d="M126 62l5-11 5 8 5-11 5 11 6-8v11z"/>'+
+'<path class="fr" d="M86 168c-5-9 4-13 4-20 5 7 11 11 7 20z"/>'+
+'<circle class="fe" cx="52" cy="142" r="5"/><path class="ln2" d="M52 147l-5 11M52 147l6 9"/>'+
+'<circle class="fe" cx="150" cy="176" r="5"/><path class="ln2" d="M150 181l6 11M150 181l-6 9"/>'+
 '<path class="ln2" d="M26 212h148"/>',
 /* 17 별 */
 '<path class="fg" d="M100 40l6 26 22-14-14 22 26 6-26 6 14 22-22-14-6 26-6-26-22 14 14-22-26-6 26-6-14-22 22 14z"/>'+
@@ -637,12 +638,13 @@ var ART=[
 '<path class="lng" d="M136 152l9 15h-18z"/><path class="ln2" d="M136 167c4 14-5 22-5 33"/>'+
 '<path class="lng" d="M38 212c16-8 30-8 44 0 16 8 32 8 44 0"/>',
 /* 18 달 */
-'<path class="lng" d="M100 40a27 27 0 1 0 23 35 21 21 0 0 1-23-35z"/>'+
-'<g class="fg"><circle cx="86" cy="88" r="2.6"/><circle cx="112" cy="96" r="2.6"/><circle cx="100" cy="110" r="2.4"/></g>'+
-'<path class="ln2" d="M38 130h24v68H38zM138 130h24v68h-24z"/>'+
-'<path class="ln2" d="M104 200l-8 22h16z"/>'+
-'<path class="ln2" d="M56 186l9-15 7 7 7-9 7 11M130 192l9-15 7 7 7-9 7 11"/>'+
-'<path class="lng" d="M28 214c16-7 30-7 44 0 16 7 34 7 52 0 14-6 28-6 42 0"/>',
+'<path class="lng" d="M100 38a27 27 0 1 0 23 35 21 21 0 0 1-23-35z"/>'+
+'<g class="fg"><circle cx="88" cy="86" r="2.6"/><circle cx="112" cy="96" r="2.6"/><circle cx="100" cy="112" r="2.4"/></g>'+
+'<path class="ln2" d="M32 142h18v62H32zM150 142h18v62h-18z"/>'+
+'<path class="ln2" d="M68 200l7-14 6 6 6-8 6 10"/>'+
+'<path class="ln2" d="M132 200l-7-14-6 6-6-8-6 10"/>'+
+'<path class="ln2" d="M100 196l-8 18h16z"/>'+
+'<path class="lng" d="M24 214c16-7 30-7 44 0 16 7 34 7 52 0 14-6 28-6 42 0"/>',
 /* 19 태양 */
 '<circle class="lng" cx="100" cy="86" r="33"/>'+
 '<path class="lng" d="M100 46v-9M100 126v9M60 86h-9M140 86h9M72 58l-6-6M128 114l6 6M128 58l6-6M72 114l-6 6"/>'+
@@ -655,16 +657,16 @@ var ART=[
 '<path class="ln2" d="M100 163l-14-9M100 163l14-9M100 185l-8 14M100 185l8 14"/>'+
 '<path class="ln2" d="M32 206h34M134 206h34M24 216h152"/>',
 /* 20 심판 */
-'<circle class="lng" cx="100" cy="50" r="10"/>'+
-'<path class="ln2" d="M87 56c-16-12-29-6-31 6M113 56c16-12 29-6 31 6"/>'+
-'<path class="lng" d="M108 64l26 12"/><path class="lng" d="M134 76l11-9v26l-11-9z"/>'+
-'<path class="ln2" d="M126 88v15h16"/>'+
-'<path class="ln2" d="M50 78c8-10 21-10 27 0M118 44c8-8 19-8 25 0"/>'+
-'<path class="ln2" d="M42 210h34v-18H42zM124 210h34v-18h-34z"/>'+
-'<circle class="fe" cx="59" cy="176" r="6"/><path class="ln2" d="M59 182v8M52 186h14"/>'+
-'<circle class="fe" cx="141" cy="176" r="6"/><path class="ln2" d="M141 182v8M134 186h14"/>'+
-'<circle class="fe" cx="100" cy="146" r="7"/><path class="ln" d="M100 153l-13 34h26z"/>'+
-'<path class="ln2" d="M100 158l-14-12M100 158l14-12"/>'+
+'<circle class="lng" cx="96" cy="48" r="10"/>'+
+'<path class="ln2" d="M84 54c-16-12-29-6-31 6M108 54c16-12 29-6 31 6"/>'+
+'<path class="lng" d="M104 62l24 14"/><path class="lng" d="M126 74l16 4-6 14-14-8z"/>'+
+'<path class="ln2" d="M136 90v13h12"/>'+
+'<path class="ln2" d="M46 76c8-10 20-10 26 0M112 40c8-8 18-8 24 0"/>'+
+'<path class="ln2" d="M40 212h36v-16H40zM124 212h36v-16h-36z"/>'+
+'<circle class="fe" cx="58" cy="180" r="6"/><path class="ln2" d="M58 186l-6 12M58 186l6 12M58 190l-8-8M58 190l8-8"/>'+
+'<circle class="fe" cx="142" cy="180" r="6"/><path class="ln2" d="M142 186l-6 12M142 186l6 12M142 190l-8-8M142 190l8-8"/>'+
+'<circle class="fe" cx="100" cy="142" r="7"/><path class="ln" d="M100 149l-13 32h26z"/>'+
+'<path class="ln2" d="M100 154l-16-14M100 154l16-14"/>'+
 '<path class="ln2" d="M26 218h148"/>',
 /* 21 세계 */
 '<ellipse class="lng" cx="100" cy="150" rx="45" ry="66"/>'+
