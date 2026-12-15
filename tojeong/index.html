@@ -159,6 +159,17 @@ select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(
 @media (prefers-color-scheme: dark){ .btn.ghost{color:var(--gold)} }
 
 /* ── 개인 정보 줄 ─────────────────────────────────── */
+.howto{margin:0;padding:0 0 0 4px;list-style:none;counter-reset:h}
+.howto li{counter-increment:h;position:relative;padding:0 0 12px 34px;border-bottom:1px dashed var(--line-soft);margin-bottom:12px}
+.howto li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.howto li::before{content:counter(h);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
+  color:var(--em);background:var(--gold-soft);border:1px solid var(--line-gold);font-family:var(--font-serif)}
+@media (prefers-color-scheme: dark){ .howto li::before{color:var(--gold)} }
+.howto b{display:block;font-size:13.5px;color:var(--ink);letter-spacing:-.01em}
+.howto span{display:block;margin-top:3px;font-size:12.5px;line-height:1.72;color:var(--ink2)}
+.howto em{font-style:normal;font-weight:700;color:var(--em)}
+@media (prefers-color-scheme: dark){ .howto em{color:var(--gold)} }
 .who{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 0}
 .pill{
   font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink2);
@@ -356,7 +367,22 @@ footer a{color:var(--gold2);text-decoration:none}
     </div>
 
     <button class="btn" id="goBtn" type="button">내 괘 뽑기　卦</button>
-    <p class="hint">생년월일은 이 화면 안에서만 계산되며 어디에도 저장·전송되지 않습니다. 음력은 한국천문연구원 음양력 기준(1900~2049년)으로 바꿉니다.</p>
+    <p class="hint">생년월일은 이 화면 안에서만 계산되며 어디에도 저장·전송되지 않습니다. 음력은 한국천문연구원 음양력 기준(1901~2049년)으로 바꿉니다.</p>
+  </section>
+
+
+  <!-- 보는 법 -->
+  <section class="card" id="howto">
+    <div class="sec-head">
+      <span class="num">法</span>
+      <h2>이렇게 봅니다</h2>
+      <span class="sub">토정 이지함의 작괘법</span>
+    </div>
+    <ol class="howto">
+      <li><b>생년월일을 음력으로</b><span>태어난 시각은 쓰지 않습니다. 양력만 알면 음력으로 바꿔 드립니다.</span></li>
+      <li><b>세 수를 뽑습니다</b><span>세는 나이와 태세수로 <em>상괘</em>, 그해 그 달의 날수와 월건수로 <em>중괘</em>, 음력 생일과 일진수로 <em>하괘</em>를 냅니다. 나머지가 0이면 8·6·3으로 봅니다.</span></li>
+      <li><b>144괘를 주역으로 풉니다</b><span>상·중·하괘를 이어 144괘를 얻고, 그 괘를 8괘·64괘와 겹쳐 다섯 가지 운과 열두 달 흐름을 풀어 드립니다.</span></li>
+    </ol>
   </section>
 
   <div id="result" aria-live="polite">
@@ -1195,6 +1221,7 @@ function render(result){
   });
   $("months").innerHTML=mh;
 
+  var how=$("howto"); if(how) how.hidden=true;
   var res=$("result");
   res.classList.remove("show");
   void res.offsetWidth;
