@@ -110,11 +110,30 @@
   .chip.active{background:var(--navy-900);color:#fff}
   .chip.type-chip.active{background:var(--rose-600);color:#fff}
 
+  /* ⚡ 인기 태그 원터치 — 검색창 바로 아래, 타이핑 없이 한 번에 */
+  .quick-tags{
+    flex-wrap:wrap;gap:6px;margin:0 0 9px;padding:1px 0 2px;
+    min-width:0;
+  }
+  .qt-hint{
+    flex:0 0 auto;display:inline-flex;align-items:center;
+    font-size:10.5px;font-weight:900;color:var(--gold-500);letter-spacing:.02em;
+    padding-right:2px;white-space:nowrap;
+  }
+  .chip.qt{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:6px 11px;border:1px solid #E7DCC6;background:#FFFDF7}
+  .chip.qt b{font-weight:900;color:#B03A2E}
+  .chip.qt.qt-hot{background:linear-gradient(135deg,#FFEDE2,#FBD5C4);border-color:#E8A98C;color:#8A3B22}
+  .chip.qt.qt-umilynn{background:linear-gradient(135deg,#0D3B34,#155A4C);color:#F0DC9A;border-color:rgba(212,175,55,.6)}
+  .chip.qt.active{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+  .chip.qt.active b{color:#FFE28A}
+  /* 앵커로 이동했을 때 상단바에 가리지 않게 */
+  #bargainSec,#listingSec,#featured,#sajuPanel{scroll-margin-top:64px}
+
   /* 🔮 사주·오행 맞춤 매물 패널 */
   .saju-panel{
     background:linear-gradient(165deg,#fff 0%,#FDF8EC 100%);
     border:1px solid var(--line);border-left:4px solid var(--gold-400);border-radius:16px;
-    padding:13px 14px 12px;margin:-14px 0 10px;
+    padding:13px 14px 12px;margin:0;
     box-shadow:0 10px 26px rgba(8,41,35,.09);position:relative;z-index:11;
   }
   .sp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:9px}
@@ -146,26 +165,35 @@
   .sp-chip.active b{color:#FFE28A}
   .sp-chip.active i{color:#D6E3DA}
   .sp-birth-lbl{display:block;font-size:11px;font-weight:800;color:#6B6A60;margin:0 0 4px 2px;letter-spacing:-.1px}
-  .sp-birth{display:flex;gap:6px}
+  .sp-birth{display:flex;gap:6px;position:relative}
   .sp-birth input{
     flex:1;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
     font-family:inherit;font-size:13px;font-weight:700;color:var(--navy-950);background:#fff;outline:none;
   }
   .sp-birth input:focus{border-color:var(--navy-800)}
-  /* 📅 생년월일 — 다크(자동 어둡게 포함)에서도 글자·테두리가 또렷하게 */
-  .sp-birth input[type="date"]{color-scheme:light}
+  /* 📅 생년월일 — 라이트·다크·자동 어둡게 어디서나 글자가 또렷하게 보이도록
+     (빈칸일 때는 별도 안내 글자를 얹고, 네이티브 날짜 안내글은 감춥니다) */
+  .sp-birth input[type="date"]{
+    color-scheme:light;background:#FFFDF7;color:var(--navy-950);
+    -webkit-text-fill-color:var(--navy-950);min-height:41px;font-variant-numeric:tabular-nums;
+  }
+  .sp-birth .sp-ph{
+    position:absolute;left:11px;top:50%;transform:translateY(-50%);
+    font-size:13px;font-weight:800;color:#7A7565;letter-spacing:-.2px;
+    padding:0 3px;border-radius:4px;pointer-events:none;white-space:nowrap;
+    background:#FFFDF7;
+  }
+  .sp-birth input[type="date"]:not(.has-val)::-webkit-datetime-edit{opacity:0}
+  .sp-birth input:focus ~ .sp-ph,
+  .sp-birth input.has-val ~ .sp-ph{display:none}
   @media (prefers-color-scheme:dark){
     .sp-birth-lbl{color:#C6D6CB}
     .sp-birth input[type="date"]{
-      color-scheme:dark;background:#0A2B25;color:#fff;border-color:rgba(212,175,55,.6);
+      color-scheme:light;background:#F6F1E3;color:#0D3B34;-webkit-text-fill-color:#0D3B34;
+      border-color:rgba(212,175,55,.85);
     }
-    .sp-birth input[type="date"]::-webkit-datetime-edit,
-    .sp-birth input[type="date"]::-webkit-datetime-edit-fields-wrapper,
-    .sp-birth input[type="date"]::-webkit-datetime-edit-text,
-    .sp-birth input[type="date"]::-webkit-datetime-edit-month-field,
-    .sp-birth input[type="date"]::-webkit-datetime-edit-day-field,
-    .sp-birth input[type="date"]::-webkit-datetime-edit-year-field{color:#fff}
-    .sp-birth input[type="date"]::-webkit-calendar-picker-indicator{opacity:.95}
+    .sp-birth .sp-ph{background:#F6F1E3;color:#5A5443}
+    .sp-birth input[type="date"]::-webkit-calendar-picker-indicator{opacity:1}
   }
   .sp-birth button{
     flex:0 0 auto;padding:9px 12px;border:0;border-radius:10px;cursor:pointer;white-space:nowrap;
@@ -279,6 +307,25 @@
   .featured .desc{margin:0;font-size:13.5px;color:#4F5A52}
   .featured-btns{display:flex;flex-wrap:wrap;gap:7px}
   .featured-btns .btn{padding:9px 13px;font-size:13px}
+
+  /* ⓪ 맨 위 우미린 분양 배너 — 첫 화면에서 바로 보이고, 카드 전체가 분양 사이트 링크 */
+  .feat-top{padding:12px 0 0}
+  .featured.feat-top-card{
+    position:relative;padding:13px 14px 12px;gap:11px;margin-bottom:10px;border-radius:14px;
+    box-shadow:0 10px 26px -18px rgba(8,41,35,.55);
+  }
+  .featured.feat-top-card .tag{font-size:10.5px;padding:2px 8px;margin-bottom:5px}
+  .featured.feat-top-card h3{font-size:15.5px;line-height:1.34;letter-spacing:-.3px}
+  .featured.feat-top-card .desc{font-size:12.3px;line-height:1.5}
+  .feat-go{
+    display:inline-flex;align-items:center;gap:4px;margin-top:7px;
+    font-size:11.5px;font-weight:900;color:var(--navy-900);
+    background:#FFF6DC;border:1px solid var(--gold-light);border-radius:999px;padding:3px 10px;
+  }
+  .feat-hit{position:absolute;inset:0;z-index:2;border-radius:14px}
+  .feat-hit:active{background:rgba(13,59,52,.05)}
+  .featured.feat-top-card .featured-btns{position:relative;z-index:3}
+  .featured.feat-top-card .featured-btns .btn{padding:8px 11px;font-size:12.5px}
 
   /* Listing Grid */
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -911,39 +958,37 @@
 </section>
 
 <div class="wrap">
-  <!-- SAJU:PANEL:START 🔮 사주·오행 맞춤 매물 추천 -->
-  <section class="saju-panel" id="sajuPanel" aria-labelledby="sajuTitle">
-    <div class="sp-head">
+  <!-- ⓪ 맨 위: 소제지구 우미린 분양·전매 — 카드 전체를 누르면 분양 사이트로 이동 -->
+  <section class="section feat-top" id="featured">
+    <div class="featured feat-top-card">
+      <a class="feat-hit" href="https://etf21-debug.github.io/-/" aria-label="여수 소제지구 중흥S-클래스 우미린 분양·전매 안내 사이트로 이동"></a>
       <div>
-        <span class="sp-kicker">🔮 사주·오행 맞춤 매물</span>
-        <h2 id="sajuTitle">내 기운에 맞는 여수 매물부터</h2>
+        <span class="tag">🔥 대표 집중 매칭 · 분양권·전매</span>
+        <h3>여수 소제지구 중흥S-클래스 우미린 (84㎡ · 109㎡ · 135㎡)</h3>
+        <p class="desc">분양가상한제 · 계약금 1,000만 원 입주 시까지 · 중도금 무이자 · 2027.5. 전매 제한 해제 후 매도·매수 매칭 예약 접수 중</p>
+        <span class="feat-go">🏠 분양 사이트 바로가기 →</span>
       </div>
-      <button class="sp-more" type="button" data-iching-open aria-label="주역 오늘의 괘 · 이사 길일 보기">🧭 오늘의 괘<br>이사 길일</button>
-    </div>
-    <div class="sp-chips" id="sajuChips" role="group" aria-label="원하는 오행(기운) 선택">
-      <button class="sp-chip" type="button" data-elem="수" aria-pressed="false"><b>🌊 수</b><i>바다·수변</i></button>
-      <button class="sp-chip" type="button" data-elem="목" aria-pressed="false"><b>🌳 목</b><i>숲·학군</i></button>
-      <button class="sp-chip" type="button" data-elem="화" aria-pressed="false"><b>🔥 화</b><i>중심·활기</i></button>
-      <button class="sp-chip" type="button" data-elem="토" aria-pressed="false"><b>⛰️ 토</b><i>안정·신축</i></button>
-      <button class="sp-chip" type="button" data-elem="금" aria-pressed="false"><b>💎 금</b><i>가치·급매</i></button>
-    </div>
-    <label class="sp-birth-lbl" for="sajuBirth">📅 생년월일</label>
-    <div class="sp-birth">
-      <input id="sajuBirth" type="date" min="1930-01-01" aria-label="생년월일 (사주 오행 계산)">
-      <button id="sajuRun" type="button">내 사주로 찾기</button>
-    </div>
-    <p class="sp-err" id="sajuErr"></p>
-    <div class="sp-note" id="sajuNote" hidden></div>
-    <div class="sp-links">
-      <button type="button" data-iching-open>🔢 사주 숫자·색상</button>
-      <button type="button" data-iching-open>📆 손없는 날·길일</button>
+      <div class="featured-btns">
+        <button class="btn btn-gold" type="button" onclick="inquireItem('[소제지구] 중흥S-클래스 우미린 분양·전매 상담')">📋 상담 접수</button>
+        <a class="btn" style="background:var(--navy-900);color:#fff" href="tel:01046052925">📞 바로 통화</a>
+        <a class="btn" style="background:#fff;color:var(--navy-900);border:1.5px solid var(--gold-400)" href="https://etf21-debug.github.io/-/">🏠 방문예약</a>
+      </div>
     </div>
   </section>
-  <!-- SAJU:PANEL:END -->
 
+  <!-- ① 검색 & 지역 필터 -->
   <div class="filter-box">
     <div class="search-row">
       <input id="qInput" class="search-input" type="search" placeholder="단지명, 동네, 평형, 가격 검색 (예: 포레나, 84, 죽림)">
+    </div>
+    <div class="chips quick-tags" id="quickTags" role="group" aria-label="인기 태그 · 한 번 눌러 바로 보기">
+      <span class="qt-hint">⚡ 원터치</span>
+      <button class="chip qt qt-hot" type="button" data-qt="hot" aria-pressed="false">🔥 급매 <b id="qtHot">4</b>건</button>
+      <button class="chip qt" type="button" data-qt="under3" aria-pressed="false">💎 3억 이하</button>
+      <button class="chip qt" type="button" data-qt="view" aria-pressed="false">🌊 오션뷰</button>
+      <button class="chip qt" type="button" data-qt="nopi" aria-pressed="false">🏷️ 무피</button>
+      <button class="chip qt" type="button" data-qt="saju" aria-pressed="false">🔮 사주 맞춤</button>
+      <button class="chip qt qt-umilynn" type="button" data-qt="umilynn" aria-pressed="false">🏠 우미린 분양</button>
     </div>
     <div class="chips" id="areaChips">
       <button class="chip active" data-area="전체">전체 지역</button>
@@ -990,17 +1035,70 @@
     <!-- JMC:TOOLBAR:END -->
   </div>
 
-  <!-- JMC:BANNER:START -->
-  <button class="jmc-banner" type="button" id="jmcAlertBanner" aria-label="찾는 매물 급매 알림 신청">
-    <span class="ico">🔔</span>
-    <span class="jmc-banner-txt">
-      <b>찾는 매물 급매 나오면 먼저 연락받기</b>
-      <i>동네·평형·예산만 남기면, 조건에 맞는 매물이 나올 때 유옥 대표가 먼저 연락드립니다.</i>
-    </span>
-    <span class="go">신청</span>
-  </button>
-  <!-- JMC:BANNER:END -->
+  <!-- ② 1-1. 오늘의 급매 · AI 시세 비교 -->
+  <section class="section" id="bargainSec">
+    <div class="bargain-sec" aria-label="오늘의 급매">
+      <div class="bargain-head">
+        <h2 class="bargain-title">🔥 오늘의 급매 <span class="sep">·</span> AI 시세 비교</h2>
+        <span class="rose-badge">🌹 장미부동산 추천</span>
+      </div>
+      <p class="bargain-sub" id="bargainSub">오늘 확인 매물 전수 비교 · <b>동일 단지·동일 평형 최저가</b> 순</p>
+      <div class="bargain-grid" id="bargainGrid"></div>
+      <p class="bargain-note">※ 오늘 확인된 매물 중 같은 단지·같은 전용면적 매물과 비교해 상대적으로 낮은 가격만 골랐습니다. 표시 금액은 확인일 기준이며, 계약 전 최신 조건을 전화로 확인해 드립니다.</p>
+    </div>
+  </section>
 
+  <!-- ③ 1-2. 여수 추천 확인 매물 -->
+  <section class="section" id="listingSec">
+    <div class="sec-head">
+      <h2>📌 여수 추천 확인 매물</h2>
+      <span class="sec-count" id="countLabel">총 112건</span>
+    </div>
+    <div class="iching-match" id="ichingMatchNote" hidden></div>
+    <div class="grid" id="listingGrid"></div>
+
+    <p class="rt-src">📊 국토교통부 실거래가 공개시스템 기준 (확인일: 2026.12.13) · 동일 평형이라도 층·향·수리 상태에 따라 차이가 있을 수 있습니다. 카드의 실거래 중앙값은 최근 6개월 계약 신고 기준(3건 미만이면 최근 1년)이고, 신고 취소(해제) 건은 뺐습니다.</p>
+  </section>
+
+  <!-- ④ 매물 아래: 사주·오행 맞춤 + AI 주역 -->
+  <!-- SAJU:PANEL:START 🔮 사주·오행 맞춤 매물 추천 -->
+  <section class="saju-panel" id="sajuPanel" aria-labelledby="sajuTitle">
+    <div class="sp-head">
+      <div>
+        <span class="sp-kicker">🔮 사주·오행 맞춤 매물</span>
+        <h2 id="sajuTitle">내 기운에 맞는 여수 매물부터</h2>
+      </div>
+      <button class="sp-more" type="button" data-iching-open aria-label="주역 오늘의 괘 · 이사 길일 보기">🧭 오늘의 괘<br>이사 길일</button>
+    </div>
+    <div class="sp-chips" id="sajuChips" role="group" aria-label="원하는 오행(기운) 선택">
+      <button class="sp-chip" type="button" data-elem="수" aria-pressed="false"><b>🌊 수</b><i>바다·수변</i></button>
+      <button class="sp-chip" type="button" data-elem="목" aria-pressed="false"><b>🌳 목</b><i>숲·학군</i></button>
+      <button class="sp-chip" type="button" data-elem="화" aria-pressed="false"><b>🔥 화</b><i>중심·활기</i></button>
+      <button class="sp-chip" type="button" data-elem="토" aria-pressed="false"><b>⛰️ 토</b><i>안정·신축</i></button>
+      <button class="sp-chip" type="button" data-elem="금" aria-pressed="false"><b>💎 금</b><i>가치·급매</i></button>
+    </div>
+    <label class="sp-birth-lbl" for="sajuBirth">📅 생년월일</label>
+    <div class="sp-birth">
+      <input id="sajuBirth" type="date" min="1930-01-01" aria-label="생년월일 (사주 오행 계산)">
+      <span class="sp-ph" aria-hidden="true">생년월일 선택</span>
+      <button id="sajuRun" type="button">내 사주로 찾기</button>
+    </div>
+    <p class="sp-err" id="sajuErr"></p>
+    <div class="sp-note" id="sajuNote" hidden></div>
+    <div class="sp-links">
+      <button type="button" data-iching-open>🔢 사주 숫자·색상</button>
+      <button type="button" data-iching-open>📆 손없는 날·길일</button>
+    </div>
+  </section>
+  <!-- SAJU:PANEL:END -->
+
+  <div class="iching-slot">
+    <button type="button" class="iching-banner" data-iching-open aria-label="AI 주역 오늘의 매물 · 이사 궁합 보기">
+      <img src="ai_iching_fortune_banner.png" alt="AI가 풀어주는 주역 오늘의 매물 · 내 사주·이사궁합·나에게 맞는 매물 실시간 찾아드려요">
+    </button>
+  </div>
+
+  <!-- ⑤ 유옥 대표 영상 -->
   <section id="video-intro" class="section" style="padding:14px 0 2px">
     <button class="vid-banner" type="button" id="vidOpen" aria-label="유옥 대표 매물 안내 영상 보기">
       <span class="vb-play">▶</span>
@@ -1012,46 +1110,16 @@
     </button>
   </section>
 
-  <section class="section">
-    <div class="featured">
-      <div>
-        <span class="tag">🔥 대표 집중 매칭 · 분양권·전매</span>
-        <h3>여수 소제지구 중흥S-클래스 우미린 (84㎡ · 109㎡ · 135㎡)</h3>
-        <p class="desc">분양가상한제 · 계약금 1,000만 원 입주 시까지 · 중도금 무이자 · 2027.5. 전매 제한 해제 후 매도·매수 매칭 예약 접수 중</p>
-      </div>
-      <div class="featured-btns">
-        <button class="btn btn-gold" onclick="inquireItem('[소제지구] 중흥S-클래스 우미린 분양·전매 상담')">📋 상담 접수</button>
-        <a class="btn" style="background:var(--navy-900);color:#fff" href="tel:01046052925">📞 바로 통화</a>
-        <a class="btn" style="background:#fff;color:var(--navy-900);border:1.5px solid var(--gold-400)" href="https://etf21-debug.github.io/-/">🏠 방문예약</a>
-      </div>
-    </div>
-
-    <div class="bargain-sec" aria-label="오늘의 급매">
-      <div class="bargain-head">
-        <h2 class="bargain-title">🔥 오늘의 급매 <span class="sep">·</span> AI 시세 비교</h2>
-        <span class="rose-badge">🌹 장미부동산 추천</span>
-      </div>
-      <p class="bargain-sub" id="bargainSub">오늘 확인 매물 전수 비교 · <b>동일 단지·동일 평형 최저가</b> 순</p>
-      <div class="bargain-grid" id="bargainGrid"></div>
-      <p class="bargain-note">※ 오늘 확인된 매물 중 같은 단지·같은 전용면적 매물과 비교해 상대적으로 낮은 가격만 골랐습니다. 표시 금액은 확인일 기준이며, 계약 전 최신 조건을 전화로 확인해 드립니다.</p>
-    </div>
-
-    <div class="iching-slot">
-      <button type="button" class="iching-banner" data-iching-open aria-label="AI 주역 오늘의 매물 · 이사 궁합 보기">
-        <img src="ai_iching_fortune_banner.png" alt="AI가 풀어주는 주역 오늘의 매물 · 내 사주·이사궁합·나에게 맞는 매물 실시간 찾아드려요">
-      </button>
-    </div>
-
-    <div class="sec-head">
-      <h2>📌 여수 추천 확인 매물</h2>
-      <span class="sec-count" id="countLabel">총 112건</span>
-    </div>
-
-    <div class="iching-match" id="ichingMatchNote" hidden></div>
-
-    <div class="grid" id="listingGrid"></div>
-    <p class="rt-src">📊 국토교통부 실거래가 공개시스템 기준 (확인일: 2026.12.13) · 동일 평형이라도 층·향·수리 상태에 따라 차이가 있을 수 있습니다. 카드의 실거래 중앙값은 최근 6개월 계약 신고 기준(3건 미만이면 최근 1년)이고, 신고 취소(해제) 건은 뺐습니다.</p>
-  </section>
+  <!-- JMC:BANNER:START -->
+  <button class="jmc-banner" type="button" id="jmcAlertBanner" aria-label="찾는 매물 급매 알림 신청">
+    <span class="ico">🔔</span>
+    <span class="jmc-banner-txt">
+      <b>찾는 매물 급매 나오면 먼저 연락받기</b>
+      <i>동네·평형·예산만 남기면, 조건에 맞는 매물이 나올 때 유옥 대표가 먼저 연락드립니다.</i>
+    </span>
+    <span class="go">신청</span>
+  </button>
+  <!-- JMC:BANNER:END -->
 
   <section id="consult" class="form-wrap">
     <h2>📋 매물 문의 · 집 내놓기 / 구하기 접수</h2>
@@ -1864,6 +1932,7 @@ function rtCloseCompare(){
 function rtGoTitle(title){
   rtCloseCompare();
   onlyTrade = false;
+  if (typeof under3 !== "undefined") under3 = false;
   rtSyncChip();
   var q = document.getElementById('qInput');
   if (q) q.value = title;
@@ -1922,6 +1991,7 @@ function rtSyncChip(){
 let selArea = "전체";
 let selType = "전체";
 let qText = "";
+let under3 = false;   /* ⚡ 인기 태그 '💎 3억 이하' */
 let selSort = "기본";
 let selFeat = { bargain: false, new: false, view: false };
 
@@ -1989,7 +2059,7 @@ function sajuNoteHtml(){
   return '<button class="sp-x" type="button" id="sajuClear" aria-label="사주 필터 해제">✕</button>'
     + m.ico + ' <b>' + SAJU.elem + "(" + m.han + ") · " + m.theme + '</b><br>'
     + lead + m.why + ". " + m.scope + " 매물 <b>" + sajuCount() + "건</b>을 먼저 모았습니다."
-    + '<span class="sp-go">기운에 가까운 순으로 아래 목록에 보여 드립니다. ✕를 누르면 전체 매물로 돌아갑니다.</span>';
+    + '<span class="sp-go">기운에 가까운 순으로 매물 목록에 먼저 보여 드립니다. ✕를 누르면 전체 매물로 돌아갑니다.</span>';
 }
 function sajuPaintNote(){
   var note = document.getElementById("sajuNote");
@@ -1998,7 +2068,7 @@ function sajuPaintNote(){
   note.innerHTML = sajuNoteHtml();
   note.hidden = false;
   var x = document.getElementById("sajuClear");
-  if (x) x.addEventListener("click", function(){ SAJU.elem = ""; SAJU.fromBirth = ""; sajuSyncChips(); sajuSave(); sajuPaintNote(); render(); });
+  if (x) x.addEventListener("click", function(){ SAJU.elem = ""; SAJU.fromBirth = ""; sajuSyncChips(); sajuSave(); sajuPaintNote(); render(); if (typeof qtSync === "function") qtSync(); });
 }
 function sajuClearAll(){ SAJU.elem = ""; SAJU.fromBirth = ""; sajuSyncChips(); sajuSave(); sajuPaintNote(); }
 function sajuSetElem(elem, opt){
@@ -2008,8 +2078,11 @@ function sajuSetElem(elem, opt){
   else SAJU.elem = (SAJU.elem === elem) ? "" : elem;
   SAJU.fromBirth = (opt.fromBirth && SAJU.elem) ? opt.fromBirth : "";
   sajuSyncChips(); sajuSave(); sajuPaintNote(); render();
-  var note = document.getElementById("sajuNote");
-  if (SAJU.elem && note && note.scrollIntoView && opt.scroll) note.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  if (typeof qtSync === "function") qtSync();
+  if (SAJU.elem && opt.scroll) {
+    var tgt = document.getElementById("listingSec") || document.getElementById("sajuNote");
+    if (tgt && tgt.scrollIntoView) tgt.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 function sajuSave(){
   try {
@@ -2037,7 +2110,7 @@ function sajuFromBirth(){
 (function sajuInit(){
   var chips = document.querySelectorAll("#sajuChips .sp-chip");
   for (var i = 0; i < chips.length; i++) {
-    chips[i].addEventListener("click", function(){ sajuSetElem(this.getAttribute("data-elem")); });
+    chips[i].addEventListener("click", function(){ sajuSetElem(this.getAttribute("data-elem"), { scroll: true }); });
   }
   var run = document.getElementById("sajuRun");
   if (run) run.addEventListener("click", sajuFromBirth);
@@ -2093,6 +2166,10 @@ function passesBase(item, q){
   if(selArea !== "전체" && item.area !== selArea) return false;
   if(selType !== "전체" && item.type !== selType) return false;
   if(onlyTrade && !rtNearSale(item)) return false;
+  if(under3){
+    const up = (typeof jmcItemPrice === "function") ? jmcItemPrice(item) : null;
+    if(up == null || up > 300000000) return false;
+  }
   if(!jmcFeatMatch(item)) return false;
   if(q){
     const hay = `${item.area} ${item.type} ${item.title} ${item.dong} ${item.price} ${item.spec}`.toLowerCase();
@@ -2110,6 +2187,7 @@ function render(){
   const cntEl = document.getElementById("countLabel");
   if(cntEl){
     let head = (onlyTrade ? `실거래 근접 ${filtered.length}건` : `총 ${filtered.length}건`);
+    if(under3) head = `💎 3억 이하 ${filtered.length}건`;
     if(SAJU.elem) head = `${SAJU_MAP[SAJU.elem].ico} ${SAJU.elem} 맞춤 ${filtered.length}건`;
     cntEl.textContent = head + jmcSortLabel();
   }
@@ -2886,8 +2964,10 @@ function ichingResetFilters(){
   selArea = "전체";
   selType = "전체";
   qText = "";
+  under3 = false;
   if (typeof onlyFav !== "undefined") { onlyFav = false; }
   if (typeof render === "function") render();
+  if (typeof qtSync === "function") qtSync();
 }
 
 function ichingShowMatch(r){
@@ -2913,7 +2993,7 @@ function ichingGoList(){
     if (r.saju && typeof sajuSetElem === "function") sajuSetElem(r.saju.yong, { force: true });
   }
   var grid = document.getElementById("listingGrid");
-  var target = document.getElementById("sajuPanel") || document.getElementById("ichingMatchNote") || grid;
+  var target = document.getElementById("listingSec") || document.getElementById("sajuPanel") || document.getElementById("ichingMatchNote") || grid;
   if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -3274,6 +3354,66 @@ function jmcAlertToForm(){
   if (c && c.scrollIntoView) c.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+/* ===== ⚡ 인기 태그 원터치 (검색창 바로 아래) ===== */
+function qtScrollTo(el){
+  if (!el) return;
+  var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 60;
+  window.scrollTo({ top: y < 0 ? 0 : y, behavior: "smooth" });
+}
+function qtSync(){
+  var tags = document.querySelectorAll("#quickTags .qt");
+  for (var i = 0; i < tags.length; i++) {
+    var k = tags[i].getAttribute("data-qt");
+    var on = k === "under3" ? !!under3
+      : k === "view" ? !!selFeat.view
+      : k === "nopi" ? !!selFeat.bargain
+      : k === "saju" ? !!SAJU.elem
+      : false;
+    tags[i].classList.toggle("active", on);
+    tags[i].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+function qtSyncFeat(k){
+  var fb = document.querySelector('#jmcFeatChips [data-feat="' + k + '"]');
+  if (fb) {
+    fb.classList.toggle("active", !!selFeat[k]);
+    fb.setAttribute("aria-pressed", selFeat[k] ? "true" : "false");
+  }
+}
+(function quickTagsInit(){
+  var wrap = document.getElementById("quickTags");
+  var hot = document.getElementById("qtHot");
+  if (hot && typeof TODAY_BARGAINS !== "undefined") hot.textContent = TODAY_BARGAINS.length;
+  if (!wrap) return;
+  wrap.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-qt]") : null;
+    if (!b) return;
+    var k = b.getAttribute("data-qt");
+    if (k === "hot") { qtScrollTo(document.getElementById("bargainSec")); return; }
+    if (k === "saju") { qtScrollTo(document.getElementById("sajuPanel")); return; }
+    if (k === "umilynn") { qtScrollTo(document.getElementById("featured")); return; }
+    if (k === "under3") { under3 = !under3; render(); qtSync(); qtScrollTo(document.getElementById("listingSec")); return; }
+    if (k === "view" || k === "nopi") {
+      var f = k === "view" ? "view" : "bargain";
+      selFeat[f] = !selFeat[f];
+      qtSyncFeat(f); render(); qtSync(); qtScrollTo(document.getElementById("listingSec"));
+    }
+  });
+  qtSync();
+})();
+
+/* ===== 📅 생년월일 빈칸 안내 (다크·자동 어둡게에서도 보이게) ===== */
+(function birthPlaceholderInit(){
+  var b = document.getElementById("sajuBirth");
+  if (!b) return;
+  function sync(){ b.classList.toggle("has-val", !!b.value); }
+  b.addEventListener("input", sync);
+  b.addEventListener("change", sync);
+  b.addEventListener("focus", sync);
+  b.addEventListener("blur", sync);
+  sync();
+})();
+
 (function jmcInit(){
   var sortEl = document.getElementById("jmcSort");
   if (sortEl) sortEl.addEventListener("change", function(){ selSort = this.value; render(); });
@@ -3287,6 +3427,7 @@ function jmcAlertToForm(){
     b.classList.toggle("active", !!selFeat[k]);
     b.setAttribute("aria-pressed", selFeat[k] ? "true" : "false");
     render();
+    if (typeof qtSync === "function") qtSync();
   });
 
   document.addEventListener("click", function(e){
