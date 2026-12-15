@@ -220,6 +220,251 @@
     font-size:11.5px;font-weight:800;color:var(--navy-800);text-decoration:underline;text-underline-offset:2px;
   }
 
+  /* ===== ✨ 취향·성향 5종 맞춤 패널 (사주·타로·별자리·MBTI·혈액형) ===== */
+  .sp-sub{margin:4px 0 0;font-size:11.5px;font-weight:700;color:#6B6A60;line-height:1.55;letter-spacing:-.15px}
+  .sp-modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid #EADFC8}
+  .sp-mode{
+    display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 1px 6px;
+    border:1.5px solid #E7DCC6;background:#fff;border-radius:11px;cursor:pointer;font-family:inherit;
+    font-size:10.5px;font-weight:900;color:#5C5A50;line-height:1.15;min-width:0;letter-spacing:-.3px;
+  }
+  .sp-mode em{font-style:normal;font-size:15px;line-height:1}
+  .sp-mode.on{background:linear-gradient(150deg,#0D3B34,#155A4C);border-color:#D4AF37;color:#FFE28A}
+  .sp-mode.has:not(.on){border-color:#D9BE6A;background:#FFF9E6;color:#7A5C15}
+  .sp-pane[hidden]{display:none!important}
+  .pane-hint{margin:0 0 7px;font-size:11.5px;font-weight:700;color:#6B6A60;line-height:1.55}
+  .pane-hint b{color:#0D3B34}
+  /* 🃏 타로 카드 5장 — 한 장만 눌러 뽑는다 */
+  .taro-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .taro-card{
+    position:relative;aspect-ratio:2/3.05;padding:0;border:1.5px solid #D9C79A;border-radius:9px;
+    cursor:pointer;font-family:inherit;overflow:hidden;
+    background:linear-gradient(160deg,#0D3B34,#123F36 55%,#0A2B26);
+    transition:transform .14s,box-shadow .14s,border-color .14s;
+  }
+  .taro-card .tc-back{
+    position:absolute;inset:0;display:grid;place-items:center;font-size:16px;color:#E8C86A;
+    background-image:repeating-linear-gradient(45deg,rgba(212,175,55,.16) 0 2px,transparent 2px 7px);
+    transition:opacity .18s;
+  }
+  .taro-card .tc-face{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2px;font-size:19px;color:#FFF3C9;opacity:0;transition:opacity .18s;line-height:1.15;
+  }
+  .taro-card .tc-face b{font-size:9.5px;font-weight:900;color:#FFE28A;letter-spacing:-.2px}
+  .taro-card.open .tc-back{opacity:0}
+  .taro-card.open .tc-face{opacity:1}
+  .taro-card.on{border-color:#FFE28A;box-shadow:0 0 0 2px rgba(212,175,55,.55),0 8px 18px -12px rgba(13,59,52,.9);transform:translateY(-2px)}
+  /* ⭐ 별자리 · 🧠 MBTI · 🩸 혈액형 */
+  .sp-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .sp-pick{
+    display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 1px 6px;
+    border:1.5px solid #E7DCC6;background:#fff;border-radius:10px;cursor:pointer;font-family:inherit;
+    min-width:0;line-height:1.15;transition:transform .12s,border-color .12s;
+  }
+  .sp-pick b{font-size:12px;font-weight:900;color:#0D3B34;white-space:nowrap;letter-spacing:-.3px}
+  .sp-pick i{font-style:normal;font-size:9px;font-weight:700;color:#7A7565;white-space:nowrap;letter-spacing:-.3px}
+  .sp-pick:hover{border-color:#D4AF37}
+  .sp-pick.on{background:linear-gradient(150deg,#0D3B34,#155A4C);border-color:#D4AF37;transform:translateY(-1px)}
+  .sp-pick.on b{color:#FFE28A}
+  .sp-pick.on i{color:#D6E3DA}
+  .sp-note .sp-stars{color:#FFE28A;font-size:13px;letter-spacing:1px}
+  .sp-note .sp-fine{display:block;margin-top:4px;font-size:10.5px;color:#A9C3B5;font-weight:600;line-height:1.5}
+
+  /* ===== ⚖️ 매물 비교함 · 📄 매물 보고서 ===== */
+  .ltools{display:flex;gap:5px;margin-top:7px}
+  .ltool{
+    flex:1;min-width:0;padding:7px 4px;border:1.5px solid #E3C46E;border-radius:9px;background:#FFFDF3;
+    color:#7A5C15;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;
+  }
+  .ltool:active{transform:translateY(1px)}
+  .ltool[aria-pressed="true"]{background:linear-gradient(135deg,#0D3B34,#155A4C);border-color:#D4AF37;color:#FFE28A}
+  .bcard .ltools{margin-top:6px}
+  .cmp-tray{
+    position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:49;
+    display:flex;justify-content:center;padding:0 10px;pointer-events:none;
+  }
+  .cmp-tray[hidden]{display:none!important}
+  .cmp-tray-in{
+    pointer-events:auto;width:100%;max-width:640px;display:flex;align-items:center;gap:8px;
+    background:linear-gradient(135deg,#0A2E29,#145045);border:1px solid rgba(212,175,55,.7);border-radius:13px;
+    padding:8px 10px;box-shadow:0 16px 32px -18px rgba(0,0,0,.8);color:#EAF2ED;
+  }
+  .cmp-ico{font-size:15px;flex:0 0 auto}
+  .cmp-txt{flex:1;min-width:0;font-size:11.5px;font-weight:800;line-height:1.35;color:#EAF2ED}
+  .cmp-txt b{color:#FFE28A;font-weight:900}
+  .cmp-txt i{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:#BFD3C7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cmp-go{
+    flex:0 0 auto;padding:8px 11px;border:0;border-radius:9px;cursor:pointer;font-family:inherit;
+    font-size:11.5px;font-weight:900;background:linear-gradient(135deg,#EBCB6B,#C9A235);color:#0D3B34;white-space:nowrap;
+  }
+  .cmp-x{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1;
+  }
+  .cmpsheet-ov{position:fixed;inset:0;z-index:125;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,22,19,.74);padding:0}
+  .cmpsheet-ov[hidden]{display:none!important}
+  @media(min-width:700px){.cmpsheet-ov{align-items:center;padding:24px}}
+  .cmpsheet{
+    width:100%;max-width:760px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:linear-gradient(168deg,#FFFDF7,#FDF6E8);border:1px solid #E3C46E;border-radius:20px 20px 0 0;
+    padding:16px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.45);
+  }
+  @media(min-width:700px){.cmpsheet{border-radius:20px;padding-bottom:18px}}
+  .cmpsheet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .cmpsheet-kicker{display:inline-block;background:rgba(13,59,52,.08);border:1px solid rgba(212,175,55,.55);color:#0D3B34;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;margin-bottom:5px}
+  .cmpsheet-top h2{margin:0;font-size:17px;font-weight:900;color:#0A2E29;letter-spacing:-.4px;line-height:1.3}
+  .cmpsheet-sub{margin:4px 0 0;font-size:11.5px;font-weight:700;color:#6B6A60}
+  .cmpsheet-x{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid #DDD0AE;background:#fff;color:#0D3B34;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1}
+  .cmp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #EADFC8;border-radius:12px;background:#fff}
+  .cmp-table{border-collapse:collapse;width:100%;min-width:100%;font-size:11.5px}
+  .cmp-table th,.cmp-table td{padding:7px 8px;text-align:left;vertical-align:top;border-bottom:1px solid #F0E7D3;line-height:1.45}
+  .cmp-table th{position:sticky;left:0;background:#FBF5E6;color:#5C5A50;font-size:10.5px;font-weight:900;white-space:nowrap;z-index:1;width:64px;min-width:64px}
+  .cmp-table tr:last-child th,.cmp-table tr:last-child td{border-bottom:0}
+  .cmp-table td{color:#1B241F;font-weight:700;min-width:96px;border-left:1px solid #F0E7D3}
+  .cmp-table td b{color:#0D3B34;font-weight:900}
+  .cmp-table .cmp-price{font-size:13px;font-weight:900;color:#A8433C}
+  .cmp-table .cmp-under{color:#0F6B4F;font-weight:900}
+  .cmp-table .cmp-over{color:#B03A2E;font-weight:900}
+  .cmp-table .cmp-best{display:inline-block;background:#FFF3C9;border:1px solid #E3C46E;color:#7A5C15;font-size:9.5px;font-weight:900;padding:1px 5px;border-radius:5px;margin-left:3px}
+  .cmp-dbtn{display:flex;flex-direction:column;gap:4px;margin-top:2px}
+  .cmp-dbtn button,.cmp-dbtn a{
+    display:block;text-align:center;text-decoration:none;padding:6px 4px;border-radius:8px;font-size:10.5px;
+    font-weight:900;font-family:inherit;cursor:pointer;border:1px solid #DDD0AE;background:#FFFDF7;color:#0D3B34;
+  }
+  .cmp-dbtn .cmp-go2{background:linear-gradient(135deg,#0D3B34,#155A4C);border-color:#D4AF37;color:#FFE28A}
+  .cmp-note{margin:9px 0 0;font-size:10.5px;font-weight:600;color:#7A7565;line-height:1.55}
+
+
+  /* ===== 🧰 분석 도구 (상가·원룸 수익률 / 토지·임야 / 공장 / 태양광) ===== */
+  .tools-sec{padding:10px 0 4px}
+  .tool-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tool-card{
+    display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 12px;
+    border:1.5px solid #E3C46E;border-radius:13px;background:linear-gradient(135deg,#FFFDF7,#FDF6E8);
+    font-family:inherit;text-decoration:none;cursor:pointer;text-align:left;
+    box-shadow:0 8px 18px -18px rgba(13,59,52,.85);
+  }
+  .tool-card em{font-style:normal;font-size:19px;line-height:1;margin-bottom:2px}
+  .tool-card b{font-size:13px;font-weight:900;color:#0D3B34;letter-spacing:-.3px;line-height:1.25}
+  .tool-card i{font-style:normal;font-size:10.5px;font-weight:700;color:#7A7565;line-height:1.4;letter-spacing:-.2px}
+  .tool-card:active{transform:translateY(1px)}
+  .tool-card.tool-solar{background:linear-gradient(135deg,#FFF8E1,#FDEBC0);border-color:#E0B84C}
+  .tool-ov{
+    position:fixed;inset:0;z-index:132;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(5,22,19,.76);overflow-y:auto;padding:0;
+  }
+  .tool-ov[hidden]{display:none!important}
+  @media(min-width:700px){.tool-ov{align-items:center;padding:20px}}
+  .tool-sheet{
+    width:100%;max-width:620px;max-height:94vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:linear-gradient(168deg,#FFFDF7,#FBF3E2);border:1px solid #E3C46E;border-radius:20px 20px 0 0;
+    padding:15px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.45);
+  }
+  @media(min-width:700px){.tool-sheet{border-radius:20px;padding-bottom:18px}}
+  .tool-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .tool-kicker{display:inline-block;background:rgba(13,59,52,.08);border:1px solid rgba(212,175,55,.55);color:#0D3B34;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;margin-bottom:5px}
+  .tool-top h2{margin:0;font-size:17.5px;font-weight:900;color:#0A2E29;letter-spacing:-.45px;line-height:1.3}
+  .tool-sub{margin:4px 0 0;font-size:11.5px;font-weight:700;color:#6B6A60;line-height:1.5}
+  .tool-x{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid #DDD0AE;background:#fff;color:#0D3B34;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1}
+  .tool-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 11px;padding-bottom:9px;border-bottom:1px solid #EADFC8}
+  .tool-tabs button,.tool-tabs a{
+    display:flex;align-items:center;justify-content:center;gap:2px;padding:8px 2px;border:1.5px solid #E7DCC6;
+    background:#fff;border-radius:10px;cursor:pointer;font-family:inherit;font-size:10.5px;font-weight:900;
+    color:#5C5A50;text-decoration:none;white-space:nowrap;letter-spacing:-.3px;min-width:0;
+  }
+  .tool-tabs button.on{background:linear-gradient(150deg,#0D3B34,#155A4C);border-color:#D4AF37;color:#FFE28A}
+  .tool-tabs a{background:linear-gradient(135deg,#FFF4CE,#FBE7AE);border-color:#E0B84C;color:#7A5C15}
+  .tool-pane[hidden]{display:none!important}
+  .tool-form{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px}
+  .tool-form label{display:flex;flex-direction:column;gap:3px;font-size:10.5px;font-weight:900;color:#6B6A60;letter-spacing:-.2px;min-width:0}
+  .tool-form input,.tool-form select{
+    width:100%;padding:9px 9px;border:1px solid #E2D6BC;border-radius:9px;background:#fff;
+    font-family:inherit;font-size:14px;font-weight:800;color:#0A2E29;outline:none;min-width:0;
+  }
+  .tool-form input:focus,.tool-form select:focus{border-color:#0D3B34;background:#FFFDF7}
+  .tool-res{border:1px solid #EADFC8;border-radius:12px;background:#fff;overflow:hidden;margin-bottom:8px}
+  .tool-res .tr-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 11px;border-bottom:1px solid #F3EBD8}
+  .tool-res .tr-row:last-child{border-bottom:0}
+  .tool-res .tr-row span{font-size:11.5px;font-weight:800;color:#6B6A60;line-height:1.4}
+  .tool-res .tr-row b{font-size:13px;font-weight:900;color:#0D3B34;text-align:right;letter-spacing:-.3px}
+  .tool-res .tr-big{padding:11px;background:linear-gradient(135deg,#0D3B34,#145045);color:#fff}
+  .tool-res .tr-big span{color:#CFE0D4;font-size:11px}
+  .tool-res .tr-big b{display:block;font-size:22px;font-weight:900;color:#FFE28A;letter-spacing:-.6px;line-height:1.15;margin-top:2px}
+  .tool-res .tr-warn b{color:#B03A2E}
+  .tool-res .tr-good b{color:#0F6B4F}
+  .tool-note{margin:0;padding:8px 11px;font-size:10.5px;font-weight:700;color:#7A7565;line-height:1.55;background:#FBF6E9}
+  .tool-fine{margin:0 0 9px;font-size:10.5px;font-weight:600;color:#7A7565;line-height:1.6}
+  .tool-cta{display:flex;gap:6px;flex-wrap:wrap}
+  .tool-ask,.tool-copy{
+    flex:1;min-width:0;padding:11px 8px;border:0;border-radius:10px;cursor:pointer;font-family:inherit;
+    font-size:12.5px;font-weight:900;background:linear-gradient(135deg,#0D3B34,#155A4C);color:#FFE28A;white-space:nowrap;
+  }
+  .tool-copy{background:#FFFDF3;color:#7A5C15;border:1.5px solid #E3C46E}
+
+  /* 📄 매물 보고서 — 화면에서는 종이 한 장처럼, 인쇄하면 A4 한 장 */
+  .rpt-ov{position:fixed;inset:0;z-index:135;background:rgba(5,22,19,.78);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:14px 10px 22px}
+  .rpt-ov[hidden]{display:none!important}
+  .rpt-sheet{width:100%;max-width:720px;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
+  .rpt-act{display:flex;gap:6px;flex-wrap:wrap;padding:9px 10px;background:linear-gradient(135deg,#0A2E29,#145045);position:sticky;top:0;z-index:2}
+  .rpt-act button{
+    flex:1;min-width:0;padding:9px 6px;border:1px solid rgba(212,175,55,.6);border-radius:9px;cursor:pointer;
+    font-family:inherit;font-size:11.5px;font-weight:900;background:rgba(255,255,255,.1);color:#FFE28A;white-space:nowrap;
+  }
+  .rpt-act #rptClose{flex:0 0 auto;padding:9px 11px;background:rgba(255,255,255,.06);color:#EAF2ED;border-color:rgba(255,255,255,.3)}
+  .rpt-doc{padding:20px 18px 22px;color:#1B241F;background:#fff}
+  .rpt-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:2px solid #0D3B34;padding-bottom:10px;margin-bottom:12px}
+  .rpt-brand{font-size:13px;font-weight:900;color:#0D3B34;letter-spacing:-.3px}
+  .rpt-brand i{display:block;font-style:normal;font-size:10px;font-weight:700;color:#7A7565;margin-top:2px;letter-spacing:0}
+  .rpt-doc h1{margin:0 0 2px;font-size:19px;font-weight:900;color:#0A2E29;letter-spacing:-.5px;line-height:1.28}
+  .rpt-doc .rpt-kick{font-size:10.5px;font-weight:900;color:#A8433C;letter-spacing:.06em;margin:0 0 3px}
+  .rpt-chips{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 11px}
+  .rpt-chips span{font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:6px;background:#F4EEDC;color:#5C4A16;border:1px solid #E3D5AE}
+  .rpt-price{font-size:24px;font-weight:900;color:#A8433C;letter-spacing:-.8px;line-height:1.1;margin:0 0 3px}
+  .rpt-pricesub{font-size:11px;font-weight:700;color:#6B6A60;margin:0 0 12px}
+  .rpt-sec{margin:0 0 13px;break-inside:avoid;page-break-inside:avoid}
+  .rpt-sec h2{margin:0 0 6px;font-size:12.5px;font-weight:900;color:#0D3B34;letter-spacing:-.2px;border-left:3px solid #D4AF37;padding-left:7px;line-height:1.3}
+  .rpt-tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+  .rpt-tbl th,.rpt-tbl td{padding:5px 7px;border-bottom:1px solid #EFE8D6;text-align:left;vertical-align:top;line-height:1.5}
+  .rpt-tbl th{width:34%;color:#5C5A50;font-weight:800;background:#FBF7EC}
+  .rpt-tbl td{color:#1B241F;font-weight:700}
+  .rpt-tbl td b{color:#0D3B34;font-weight:900}
+  .rpt-tbl .rpt-under{color:#0F6B4F;font-weight:900}
+  .rpt-tbl .rpt-over{color:#B03A2E;font-weight:900}
+  .rpt-feat{margin:0;padding:0 0 0 15px;font-size:11.5px;font-weight:700;color:#1B241F;line-height:1.65}
+  .rpt-feat li{margin-bottom:2px}
+  .rpt-ct{margin:13px 0 0;border:1.5px solid #E3C46E;border-radius:10px;background:#FFFDF3;padding:10px 12px;break-inside:avoid;page-break-inside:avoid}
+  .rpt-ct b{display:block;font-size:12.5px;font-weight:900;color:#0D3B34;margin-bottom:3px}
+  .rpt-ct span{display:block;font-size:11.5px;font-weight:800;color:#1B241F;line-height:1.6}
+  .rpt-ct span a{color:#A8433C;text-decoration:none;font-weight:900}
+  .rpt-fine{margin:10px 0 0;font-size:9.5px;font-weight:600;color:#7A7565;line-height:1.6;border-top:1px solid #EFE8D6;padding-top:8px}
+  @media print{
+    @page{size:A4;margin:11mm}
+    html,body{background:#fff!important}
+    body.rpt-print > *{display:none!important}
+    body.rpt-print > #rptOv{
+      display:block!important;position:static!important;inset:auto!important;overflow:visible!important;
+      padding:0!important;background:#fff!important;z-index:auto!important;
+    }
+    body.rpt-print #rptSheet{max-width:none!important;width:auto!important;box-shadow:none!important;border-radius:0!important;background:#fff!important}
+    body.rpt-print .rpt-act{display:none!important}
+    body.rpt-print .rpt-doc{padding:0!important}
+    body.rpt-print .rpt-doc h1{font-size:15pt;margin-bottom:1px}
+    body.rpt-print .rpt-price{font-size:15pt;margin-bottom:2px}
+    body.rpt-print .rpt-pricesub{margin-bottom:7px}
+    body.rpt-print .rpt-hd{padding-bottom:6px;margin-bottom:7px}
+    body.rpt-print .rpt-chips{margin:4px 0 6px}
+    body.rpt-print .rpt-sec{margin-bottom:6px}
+    body.rpt-print .rpt-sec h2{font-size:9.5pt;margin-bottom:3px}
+    body.rpt-print .rpt-tbl,body.rpt-print .rpt-feat,body.rpt-print .rpt-fine{font-size:8.5pt}
+    body.rpt-print .rpt-tbl th,body.rpt-print .rpt-tbl td{padding:2.5px 6px;line-height:1.4}
+    body.rpt-print .rpt-feat{line-height:1.45}
+    body.rpt-print .rpt-ct{padding:7px 10px;margin-top:7px}
+    body.rpt-print .rpt-ct span{line-height:1.45}
+    body.rpt-print .rpt-fine{font-size:7.5pt;margin-top:6px;padding-top:5px;line-height:1.45}
+    body.rpt-print .rpt-doc,body.rpt-print .rpt-doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+
   /* 🎬 슬림 영상 배너 (중간 대형 영상 대체) */
   .vid-banner{
     display:flex;align-items:center;gap:11px;width:100%;text-align:left;
@@ -948,7 +1193,7 @@
   <div class="wrap">
     <span class="hero-badge">🌹 여수시 학동 장미부동산</span>
     <h1>여수 아파트 매물, 실시간으로 한눈에</h1>
-    <p>웅천 · 소호 · 학동 · 죽림 · 여서동 확인 매물 <b id="heroCount">112건</b>을 <b>내 사주 오행에 맞춰</b> 먼저 걸러 드립니다. 소제지구 우미린 전매 매칭까지.</p>
+    <p>웅천 · 소호 · 학동 · 죽림 · 여서동 확인 매물 <b id="heroCount">112건</b>을 <b>내 취향·성향에 맞춰</b> 먼저 걸러 드립니다. 소제지구 우미린 전매 매칭까지.</p>
     <div class="hero-actions">
       <a class="btn btn-gold" href="tel:01046052925">📞 유옥 대표 010-4605-2925</a>
       <a class="btn btn-ghost" href="#consult">📋 매물 문의·접수</a>
@@ -987,7 +1232,7 @@
       <button class="chip qt" type="button" data-qt="under3" aria-pressed="false">💎 3억 이하</button>
       <button class="chip qt" type="button" data-qt="view" aria-pressed="false">🌊 오션뷰</button>
       <button class="chip qt" type="button" data-qt="nopi" aria-pressed="false">🏷️ 무피</button>
-      <button class="chip qt" type="button" data-qt="saju" aria-pressed="false">🔮 사주 맞춤</button>
+      <button class="chip qt" type="button" data-qt="saju" aria-pressed="false">✨ 취향 맞춤</button>
       <button class="chip qt qt-umilynn" type="button" data-qt="umilynn" aria-pressed="false">🏠 우미린 분양</button>
     </div>
     <div class="chips" id="areaChips">
@@ -1061,29 +1306,61 @@
   </section>
 
   <!-- ④ 매물 아래: 사주·오행 맞춤 + AI 주역 -->
-  <!-- SAJU:PANEL:START 🔮 사주·오행 맞춤 매물 추천 -->
-  <section class="saju-panel" id="sajuPanel" aria-labelledby="sajuTitle">
+  <!-- SAJU:PANEL:START ✨ 취향·성향 맞춤 매물 추천 (사주·타로·별자리·MBTI·혈액형) -->
+  <section class="saju-panel taste-panel" id="sajuPanel" aria-labelledby="sajuTitle">
     <div class="sp-head">
       <div>
-        <span class="sp-kicker">🔮 사주·오행 맞춤 매물</span>
-        <h2 id="sajuTitle">내 기운에 맞는 여수 매물부터</h2>
+        <span class="sp-kicker">✨ 취향·성향 맞춤 매물</span>
+        <h2 id="sajuTitle">나에게 딱 맞는 여수 매물 찾기</h2>
+        <p class="sp-sub">믿는 것도 보는 것도 저마다 다르니까 — 사주·타로·별자리·MBTI·혈액형 중 편한 것 하나만 골라 보세요.</p>
       </div>
       <button class="sp-more" type="button" data-iching-open aria-label="주역 오늘의 괘 · 이사 길일 보기">🧭 오늘의 괘<br>이사 길일</button>
     </div>
-    <div class="sp-chips" id="sajuChips" role="group" aria-label="원하는 오행(기운) 선택">
-      <button class="sp-chip" type="button" data-elem="수" aria-pressed="false"><b>🌊 수</b><i>바다·수변</i></button>
-      <button class="sp-chip" type="button" data-elem="목" aria-pressed="false"><b>🌳 목</b><i>숲·학군</i></button>
-      <button class="sp-chip" type="button" data-elem="화" aria-pressed="false"><b>🔥 화</b><i>중심·활기</i></button>
-      <button class="sp-chip" type="button" data-elem="토" aria-pressed="false"><b>⛰️ 토</b><i>안정·신축</i></button>
-      <button class="sp-chip" type="button" data-elem="금" aria-pressed="false"><b>💎 금</b><i>가치·급매</i></button>
+    <div class="sp-modes" id="tasteModes" role="tablist" aria-label="취향·성향을 고르는 방법">
+      <button class="sp-mode" type="button" role="tab" data-mode="saju" aria-selected="true" aria-controls="pane-saju"><em>🔮</em>사주·오행</button>
+      <button class="sp-mode" type="button" role="tab" data-mode="tarot" aria-selected="false" aria-controls="pane-tarot"><em>🃏</em>타로점</button>
+      <button class="sp-mode" type="button" role="tab" data-mode="star" aria-selected="false" aria-controls="pane-star"><em>⭐</em>별자리</button>
+      <button class="sp-mode" type="button" role="tab" data-mode="mbti" aria-selected="false" aria-controls="pane-mbti"><em>🧠</em>MBTI</button>
+      <button class="sp-mode" type="button" role="tab" data-mode="blood" aria-selected="false" aria-controls="pane-blood"><em>🩸</em>혈액형</button>
     </div>
-    <label class="sp-birth-lbl" for="sajuBirth">📅 생년월일</label>
-    <div class="sp-birth">
-      <input id="sajuBirth" type="date" min="1930-01-01" aria-label="생년월일 (사주 오행 계산)">
-      <span class="sp-ph" aria-hidden="true">생년월일 선택</span>
-      <button id="sajuRun" type="button">내 사주로 찾기</button>
+
+    <div class="sp-pane" id="pane-saju" data-pane="saju" role="tabpanel" aria-labelledby="sajuTitle">
+      <div class="sp-chips" id="sajuChips" role="group" aria-label="원하는 오행(기운) 선택">
+        <button class="sp-chip" type="button" data-elem="수" aria-pressed="false"><b>🌊 수</b><i>바다·수변</i></button>
+        <button class="sp-chip" type="button" data-elem="목" aria-pressed="false"><b>🌳 목</b><i>숲·학군</i></button>
+        <button class="sp-chip" type="button" data-elem="화" aria-pressed="false"><b>🔥 화</b><i>중심·활기</i></button>
+        <button class="sp-chip" type="button" data-elem="토" aria-pressed="false"><b>⛰️ 토</b><i>안정·신축</i></button>
+        <button class="sp-chip" type="button" data-elem="금" aria-pressed="false"><b>💎 금</b><i>가치·급매</i></button>
+      </div>
+      <label class="sp-birth-lbl" for="sajuBirth">📅 생년월일</label>
+      <div class="sp-birth">
+        <input id="sajuBirth" type="date" min="1930-01-01" aria-label="생년월일 (사주 오행 계산)">
+        <span class="sp-ph" aria-hidden="true">생년월일 선택</span>
+        <button id="sajuRun" type="button">내 사주로 찾기</button>
+      </div>
+      <p class="sp-err" id="sajuErr"></p>
     </div>
-    <p class="sp-err" id="sajuErr"></p>
+
+    <div class="sp-pane" id="pane-tarot" data-pane="tarot" role="tabpanel" hidden>
+      <p class="pane-hint">🃏 카드 다섯 장 중 <b>마음에 끌리는 한 장</b>만 눌러 보세요. 카드의 뜻과 어울리는 여수 매물을 보여 드립니다.</p>
+      <div class="taro-row" id="taroRow"></div>
+    </div>
+
+    <div class="sp-pane" id="pane-star" data-pane="star" role="tabpanel" hidden>
+      <p class="pane-hint">⭐ 태어난 달의 별자리를 고르면 <b>오늘의 주거 운</b>과 어울리는 매물을 보여 드립니다.</p>
+      <div class="sp-grid4" id="starGrid"></div>
+    </div>
+
+    <div class="sp-pane" id="pane-mbti" data-pane="mbti" role="tabpanel" hidden>
+      <p class="pane-hint">🧠 내 성향 유형을 고르면 <b>주거 스타일 분석</b>과 맞는 매물을 보여 드립니다.</p>
+      <div class="sp-grid4" id="mbtiGrid"></div>
+    </div>
+
+    <div class="sp-pane" id="pane-blood" data-pane="blood" role="tabpanel" hidden>
+      <p class="pane-hint">🩸 혈액형별 <b>집 고르는 법</b>으로 보여 드립니다. 재미로 보는 참고용입니다.</p>
+      <div class="sp-grid4" id="bloodGrid"></div>
+    </div>
+
     <div class="sp-note" id="sajuNote" hidden></div>
     <div class="sp-links">
       <button type="button" data-iching-open>🔢 사주 숫자·색상</button>
@@ -1097,6 +1374,20 @@
       <img src="ai_iching_fortune_banner.png" alt="AI가 풀어주는 주역 오늘의 매물 · 내 사주·이사궁합·나에게 맞는 매물 실시간 찾아드려요">
     </button>
   </div>
+
+  <!-- ⑥ 🧰 분석 도구 — 상가·원룸 수익률 / 토지·임야 / 공장 / 태양광 -->
+  <section class="section tools-sec" id="tools">
+    <div class="sec-head">
+      <h2>🧰 장미부동산 분석 도구</h2>
+      <span class="sec-count">눌러서 바로 계산</span>
+    </div>
+    <div class="tool-cards">
+      <button class="tool-card" type="button" data-tool="rent"><em>🏬</em><b>상가·원룸 수익률</b><i>보증금·월세로 표면·실질 수익률</i></button>
+      <button class="tool-card" type="button" data-tool="land"><em>🌳</em><b>토지·임야 평단가</b><i>㎡·평 단가와 용도지역 건폐·용적률</i></button>
+      <button class="tool-card" type="button" data-tool="factory"><em>🏭</em><b>공장 스펙 분석</b><i>건폐·용적률·전력밀도·단가 보고서</i></button>
+      <a class="tool-card tool-solar" href="https://etf21-debug.github.io/-/solar/"><em>☀️</em><b>태양광 토지분석</b><i>발전량·수익성 검토 바로가기</i></a>
+    </div>
+  </section>
 
   <!-- ⑤ 유옥 대표 영상 -->
   <section id="video-intro" class="section" style="padding:14px 0 2px">
@@ -1538,6 +1829,111 @@
   </div>
 </div>
 <!-- JSX:DETAIL:END -->
+<!-- CMP:START ⚖️ 매물 비교함 -->
+<div class="cmp-tray" id="cmpTray" hidden>
+  <div class="cmp-tray-in">
+    <span class="cmp-ico">⚖️</span>
+    <span class="cmp-txt"><b id="cmpNum">0</b>건 비교함 <i id="cmpNames"></i></span>
+    <button class="cmp-go" type="button" id="cmpOpen">나란히 비교</button>
+    <button class="cmp-x" type="button" id="cmpClear" aria-label="비교함 비우기">✕</button>
+  </div>
+</div>
+<div class="cmpsheet-ov" id="cmpOv" hidden>
+  <div class="cmpsheet" role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
+    <div class="cmpsheet-top">
+      <div>
+        <span class="cmpsheet-kicker">⚖️ 매물 비교함</span>
+        <h2 id="cmpTitle">고른 매물 나란히 보기</h2>
+        <p class="cmpsheet-sub" id="cmpSub"></p>
+      </div>
+      <button class="cmpsheet-x" type="button" id="cmpClose" aria-label="비교함 닫기">✕</button>
+    </div>
+    <div class="cmp-scroll" id="cmpBody"></div>
+    <p class="cmp-note">※ 확인일 기준 호가와 국토교통부 실거래 중앙값을 견준 참고 자료입니다. 층·향·수리 상태에 따라 값이 달라지니 최종 조건과 입주 가능일은 전화로 확인해 드립니다.</p>
+  </div>
+</div>
+<!-- CMP:END -->
+<!-- RPT:START 📄 매물 보고서 -->
+<div class="rpt-ov" id="rptOv" hidden>
+  <div class="rpt-sheet" id="rptSheet" role="dialog" aria-modal="true" aria-labelledby="rptDocTitle">
+    <div class="rpt-act">
+      <button type="button" id="rptPrint">🖨️ 인쇄 / PDF 저장</button>
+      <button type="button" id="rptCopy">📋 카톡 전송용 요약 복사</button>
+      <button type="button" id="rptClose">✕ 닫기</button>
+    </div>
+    <div class="rpt-doc" id="rptDoc"></div>
+  </div>
+</div>
+<!-- RPT:END -->
+<!-- TOOL:START 🧰 분석 도구 — 상가·원룸 수익률 / 토지·임야 평단가 / 공장 스펙 -->
+<div class="tool-ov" id="toolOv" hidden>
+  <div class="tool-sheet" role="dialog" aria-modal="true" aria-labelledby="toolTitle">
+    <div class="tool-top">
+      <div>
+        <span class="tool-kicker">🧰 장미부동산 분석 도구</span>
+        <h2 id="toolTitle">상가·원룸 수익률 계산기</h2>
+        <p class="tool-sub" id="toolSub">보증금·월세·매매가를 넣으면 표면 수익률과 내 돈 기준 실질 수익률을 계산합니다.</p>
+      </div>
+      <button class="tool-x" type="button" id="toolClose" aria-label="분석 도구 닫기">✕</button>
+    </div>
+    <div class="tool-tabs" id="toolTabs">
+      <button type="button" data-tool="rent" class="on">🏬 수익률</button>
+      <button type="button" data-tool="land">🌳 토지·임야</button>
+      <button type="button" data-tool="factory">🏭 공장</button>
+      <a href="https://etf21-debug.github.io/-/solar/">☀️ 태양광</a>
+    </div>
+
+    <div class="tool-pane" data-tpane="rent">
+      <div class="tool-form">
+        <label>보증금 (만원)<input id="rtDep" type="number" inputmode="numeric" value="3000"></label>
+        <label>월세 (만원)<input id="rtMon" type="number" inputmode="numeric" value="150"></label>
+        <label>매매가 (만원)<input id="rtPrice" type="number" inputmode="numeric" value="45000"></label>
+        <label>대출 비율 (%)<input id="rtLtv" type="number" inputmode="numeric" value="60"></label>
+        <label>금리 (연 %)<input id="rtRate" type="number" step="0.1" inputmode="decimal" value="4.5"></label>
+        <label>공실률 (%)<input id="rtVac" type="number" inputmode="numeric" value="5"></label>
+        <label>취득세율 (%)<input id="rtTax" type="number" step="0.1" inputmode="decimal" value="4.6"></label>
+        <label>연 수선·관리비 (만원)<input id="rtCost" type="number" inputmode="numeric" value="60"></label>
+      </div>
+      <div class="tool-res" id="rtRes"></div>
+      <p class="tool-fine">※ 상가 취득세 4.6%(주택 외 건축물 기준), 중개보수 0.9%(상가 매매 상한요율)를 가정했습니다. 실제 세율·대출 한도·관리비 부담은 개인 조건과 지자체 조례, 임대차 계약에 따라 다릅니다.</p>
+      <div class="tool-cta"><button type="button" class="tool-ask" data-tool-ask="rent">📋 이 조건으로 상담 접수</button></div>
+    </div>
+
+    <div class="tool-pane" data-tpane="land" hidden>
+      <div class="tool-form">
+        <label>토지 면적 (㎡)<input id="ldArea" type="number" step="0.1" inputmode="decimal" value="1000"></label>
+        <label>매매가 총액 (만원)<input id="ldPrice" type="number" inputmode="numeric" value="50000"></label>
+        <label>지목<select id="ldKind">
+          <option>대</option><option>임야</option><option>전</option><option>답</option><option>과수원</option><option>잡종지</option><option>공장용지</option><option>창고용지</option>
+        </select></label>
+        <label>용도지역<select id="ldZone" data-zone></select></label>
+      </div>
+      <div class="tool-res" id="ldRes"></div>
+      <p class="tool-fine">※ 건폐율·용적률은 「국토의 계획 및 이용에 관한 법률 시행령」의 법정 상한이고, 지자체 도시계획조례로 더 낮게 정해질 수 있습니다. 실제 건축 가능 여부는 도로 접면·지형·개발행위허가·산지전용(임야)·농지취득자격증명(농지) 확인이 필요합니다.</p>
+      <div class="tool-cta"><button type="button" class="tool-ask" data-tool-ask="land">📋 이 땅 상담 접수</button></div>
+    </div>
+
+    <div class="tool-pane" data-tpane="factory" hidden>
+      <div class="tool-form">
+        <label>대지면적 (㎡)<input id="fcSite" type="number" step="0.1" inputmode="decimal" value="3300"></label>
+        <label>건축면적 (㎡)<input id="fcBuild" type="number" step="0.1" inputmode="decimal" value="1500"></label>
+        <label>연면적 (㎡)<input id="fcFar" type="number" step="0.1" inputmode="decimal" value="2400"></label>
+        <label>용도지역<select id="fcZone" data-zone></select></label>
+        <label>계약전력 (kW)<input id="fcPower" type="number" inputmode="numeric" value="1000"></label>
+        <label>층수<input id="fcFloor" type="number" inputmode="numeric" value="2"></label>
+        <label>매매가 (만원)<input id="fcPrice" type="number" inputmode="numeric" value="300000"></label>
+        <label>보증금·월세 (만원)<input id="fcRent" type="text" value="" placeholder="예: 20000 / 500"></label>
+      </div>
+      <div class="tool-res" id="fcRes"></div>
+      <p class="tool-fine">※ 건폐율·용적률은 법정 상한과 비교한 값이며, 공장은 「산업집적활성화 및 공장설립에 관한 법률」에 따른 공장설립 승인·용도지역 제한을 함께 확인해야 합니다. 전력·용수·폐수는 계약 전에 한전·상수도·하수도 협의가 필요합니다.</p>
+      <div class="tool-cta">
+        <button type="button" class="tool-ask" data-tool-ask="factory">📋 이 공장 상담 접수</button>
+        <button type="button" class="tool-copy" id="fcCopy">📋 공장 분석 요약 복사</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- TOOL:END -->
 
 
 <div class="dock">
@@ -2003,8 +2399,29 @@ let selFeat = { bargain: false, new: false, view: false };
    · 토(土) 나를 받쳐 주는 자리 — 신축·대단지의 소제지구·웅천동·둔덕동
    · 금(金) 값을 가려내는 자리 — 분양권·급매(동네가 아니라 매물 특성으로 고른다)
    사주 해석은 참고용이며, 실제 시세·권리는 상담으로 확인한다. */
-var SAJU_KEY = "jangmi_saju_pick";
-var SAJU = { elem: "", birth: "", fromBirth: "" };
+/* ===== ✨ 취향·성향 맞춤 매물 — 사주·타로·별자리·MBTI·혈액형 (SAJU:PANEL:START)
+   고르는 방식은 다섯 가지지만 결과는 하나로 모은다.
+   · 🔮 사주(水木火土金) : 생년월일로 용신을 구해 오행별 동네·매물 특성에 견준다.
+   · 🃏 타로 : 카드 한 장의 정방향 의미를 여수 동네·매물 특성으로 옮긴다.
+   · ⭐ 별자리 : 별자리의 원소(불·흙·공기·물)에 맞춰 동네를 고르고, 오늘의 주거 운을 함께 보여 준다.
+   · 🧠 MBTI : 네 글자 성향(E/I·S/N·T/F·J/P)을 주거 스타일로 옮긴다.
+   · 🩸 혈액형 : 혈액형별 집 고르는 법을 성향으로 옮긴다(재미로 보는 참고용).
+   어떤 방식을 골라도 📌 여수 추천 확인 매물 목록이 그 성향에 맞는 순서로 다시 정렬된다.
+   해석은 참고용이며, 실제 시세·권리·계약 조건은 상담으로 확인한다. */
+var PICK_KEY = "jangmi_taste_pick";
+var PICK_LEGACY_KEY = "jangmi_saju_pick";
+var PICK = { mode: "", sel: "", fromBirth: "" };
+var TASTE_TAB = "saju";
+
+function tasteLS(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+function tasteSet(k, v){ try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function tasteDel(k){ try { localStorage.removeItem(k); } catch (e) {} }
+function tasteEsc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/* 🔮 사주·오행 — 오행마다 여수 동네와 매물 특성을 이어 둔다 */
 var SAJU_MAP = {
   수: { ico:"🌊", han:"水", theme:"바다·수변", dongs:["소호동","덕충동","광무동"],
        kw:["오션","바다","테라스","조망","해안"], scope:"소호동·덕충동·광무동 바다 동네와 오션뷰·테라스",
@@ -2020,76 +2437,334 @@ var SAJU_MAP = {
        why:"집이 나를 받쳐 주는 자리 — 오래 머물 대단지·신축" },
   금: { ico:"💎", han:"金", theme:"가치·급매", dongs:[],
        kw:["급매","최저","무피","마이너스","조율","초급매"], scope:"분양권과 실거래 이하·급매",
-       why:"값을 가려내는 자리 — 실거래를 견줘 싸게 잡는 매물" }
+       why:"값을 가려내는 자리 — 실거래를 견줘 싸게 잡는 매물", sale:true }
 };
 var SAJU_ELEMS = ["수","목","화","토","금"];
 
-function sajuScore(it){
-  var m = SAJU_MAP[SAJU.elem];
-  if (!m) return 0;
+/* 🃏 타로 5장 — 정방향 의미를 여수 동네·매물 특성으로 옮긴다 */
+var TASTE_TAROT = {
+  sun: { n:"태양", ico:"🌞", dir:"정방향", theme:"환한 전망·수변", tag:"🌞 태양",
+    read:"해가 높이 뜬 카드 — 답답함이 걷히고 집이 밝아지는 때입니다. 물과 바람이 통하고 전망이 막히지 않는 자리가 잘 맞습니다.",
+    dongs:["소호동","덕충동","광무동"], kw:["오션","바다","조망","테라스","해안"] },
+  star: { n:"별", ico:"⭐", dir:"정방향", theme:"조용한 숲·학군", tag:"⭐ 별",
+    read:"별이 뜬 밤의 카드 — 서두르지 말고 천천히 키울 집입니다. 조용하고 공기가 좋은 동네, 아이와 오래 머물 자리가 맞습니다.",
+    dongs:["죽림","여서동"], kw:["조경","공원","숲","학군","조용","산뷰"] },
+  tower: { n:"탑", ico:"🗼", dir:"정방향", theme:"새로 짓는 신축", tag:"🗼 탑",
+    read:"탑은 허물고 다시 세우는 카드 — 낡은 조건을 정리하고 새 집으로 옮길 때입니다. 신축·입주 물량이 있는 자리가 맞습니다.",
+    dongs:["소제지구","웅천동","둔덕동"], kw:["신축","입주","분양","중흥","대단지","무피"] },
+  justice: { n:"정의", ico:"⚖️", dir:"정방향", theme:"값을 견주는 급매", tag:"⚖️ 정의",
+    read:"저울의 카드 — 감정보다 숫자로 견줄 때 이깁니다. 실거래와 호가를 맞대어 싸게 잡히는 매물이 맞습니다.",
+    dongs:[], kw:["급매","최저","무피","마이너스","조율","초급매"], sale:true },
+  emperor: { n:"황제", ico:"🏛️", dir:"정방향", theme:"중심·기반", tag:"🏛️ 황제",
+    read:"왕좌의 카드 — 자리를 잡고 오래 누릴 집입니다. 사람과 장사가 도는 중심, 생활이 확실한 자리가 맞습니다.",
+    dongs:["학동","신기동","문수동"], kw:["역세권","중심","상권","편의","즉시","로얄"] }
+};
+var TAROT_ORDER = ["sun","star","tower","justice","emperor"];
+
+/* ⭐ 별자리 12 — 원소별로 동네를 잇는다 */
+var STAR_ELEM = {
+  fire:  { label:"불", ico:"🔥", theme:"중심·활기", dongs:["학동","신기동","문수동"], kw:["역세권","중심","상권","편의","로얄"],
+           why:"불의 사람은 사람과 소식이 도는 중심에서 힘을 냅니다 — 학동·신기동·문수동 중심 생활권" },
+  earth: { label:"흙", ico:"⛰️", theme:"안정·신축", dongs:["소제지구","웅천동","둔덕동"], kw:["신축","입주","분양","대단지","무피"],
+           why:"흙의 사람은 기반이 확실한 집에서 마음이 놓입니다 — 소제지구·웅천동·둔덕동 신축·대단지" },
+  air:   { label:"공기", ico:"🌬️", theme:"숲·학군", dongs:["죽림","여서동"], kw:["조경","공원","학군","숲","확장"],
+           why:"공기의 사람은 바람이 통하는 동네에서 머리가 맑아집니다 — 죽림·여서동 숲·공원·학군" },
+  water: { label:"물", ico:"🌊", theme:"바다·수변", dongs:["소호동","덕충동","광무동"], kw:["오션","바다","조망","테라스"],
+           why:"물의 사람은 물을 보는 자리에서 마음이 가라앉습니다 — 소호동·덕충동·광무동 수변·오션뷰" }
+};
+var STAR_ORDER = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
+var STAR_SIGN = {
+  aries:       { n:"양",      sym:"♈", el:"fire",  memo:"먼저 발을 들이는 추진력" },
+  taurus:      { n:"황소",    sym:"♉", el:"earth", memo:"한번 정하면 오래 가는 사람" },
+  gemini:      { n:"쌍둥이",  sym:"♊", el:"air",   memo:"두 동네를 오가도 즐거운 사람" },
+  cancer:      { n:"게",      sym:"♋", el:"water", memo:"집이 곧 마음의 껍데기" },
+  leo:         { n:"사자",    sym:"♌", el:"fire",  memo:"사람이 모이는 자리가 집" },
+  virgo:       { n:"처녀",    sym:"♍", el:"earth", memo:"체크리스트를 들고 보는 사람" },
+  libra:       { n:"천칭",    sym:"♎", el:"air",   memo:"균형과 미관을 함께 보는 사람" },
+  scorpio:     { n:"전갈",    sym:"♏", el:"water", memo:"한 곳을 깊이 보는 사람" },
+  sagittarius: { n:"사수",    sym:"♐", el:"fire",  memo:"넓게 보고 멀리 가는 사람" },
+  capricorn:   { n:"염소",    sym:"♑", el:"earth", memo:"기반을 한 칸씩 쌓는 사람" },
+  aquarius:    { n:"물병",    sym:"♒", el:"air",   memo:"다른 각도로 보는 사람" },
+  pisces:      { n:"물고기",  sym:"♓", el:"water", memo:"분위기에 민감한 사람" }
+};
+var STAR_FORTUNE = [
+  "집 보러 가기 좋은 날 — 마음에 드는 곳이 눈에 들어옵니다.",
+  "서류와 조건을 확인하기 좋은 날 — 계약서는 천천히 읽어 보세요.",
+  "가격 흥정에 힘이 실리는 날 — 실거래 자료를 들고 가면 좋습니다.",
+  "이사·입주 준비를 시작하기 좋은 날 — 짐을 미리 줄여 두세요.",
+  "조용히 비교하기 좋은 날 — 오늘은 결정보다 관찰이 낫습니다.",
+  "사람을 만나 상담하기 좋은 날 — 부동산에 들러 이야기해 보세요.",
+  "평형·층을 바꿔 볼 만한 날 — 조건을 넓히면 새 매물이 보입니다.",
+  "집안 정리와 수리 견적에 좋은 날 — 작은 수리가 값을 지킵니다."
+];
+
+/* 🧠 MBTI 16 — 네 글자를 주거 스타일로 옮긴다 */
+var MBTI_ORDER = ["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"];
+var MBTI_TYPE = {
+  ISTJ:{nick:"청렴결백한 논리주의자", short:"논리", read:"확인된 사실과 문서로 움직이는 성향 — 실거래로 검증되는 집, 조건이 분명한 매물이 맞습니다."},
+  ISFJ:{nick:"용감한 수호자", short:"수호", read:"조용히 오래 지키는 성향 — 학군·조경이 갖춰진 안정된 단지가 맞습니다."},
+  INFJ:{nick:"선의의 옹호자", short:"옹호", read:"사람과 의미를 함께 보는 성향 — 공기가 좋고 이웃이 따뜻한 동네가 맞습니다."},
+  INTJ:{nick:"용의주도한 전략가", short:"전략", read:"멀리 보고 계산하는 성향 — 앞으로 값이 서는 자리, 신축·분양 쪽이 맞습니다."},
+  ISTP:{nick:"만능 재주꾼", short:"재주", read:"직접 만지고 고치는 성향 — 수리·구조가 튼튼한 실용적인 매물이 맞습니다."},
+  ISFP:{nick:"호기심 많은 예술가", short:"예술", read:"감각으로 고르는 성향 — 빛과 조망, 조경이 살아 있는 집이 맞습니다."},
+  INFP:{nick:"열정적인 중재자", short:"중재", read:"마음이 편한 집을 오래 찾는 성향 — 조용한 숲·공원 곁이 맞습니다."},
+  INTP:{nick:"논리적인 사색가", short:"사색", read:"왜 그 값인지 따지는 성향 — 실거래와 호가 차이를 견줄 수 있는 매물이 맞습니다."},
+  ESTP:{nick:"모험을 즐기는 사업가", short:"모험", read:"빠르게 움직이는 성향 — 지금 바로 들어갈 수 있는 중심 생활권이 맞습니다."},
+  ESFP:{nick:"자유로운 영혼의 연예인", short:"연예", read:"사람과 어울리는 성향 — 상권·편의시설이 가까운 활기 있는 동네가 맞습니다."},
+  ENFP:{nick:"재기발랄한 활동가", short:"활동", read:"새로움을 좇는 성향 — 신축·분양, 테라스·오션뷰 같은 새 매물이 맞습니다."},
+  ENTP:{nick:"뜨거운 논쟁을 즐기는 변론가", short:"변론", read:"비교하며 파고드는 성향 — 값이 싸게 잡힌 매물을 골라 협상하는 쪽이 맞습니다."},
+  ESTJ:{nick:"엄격한 관리자", short:"관리", read:"규칙과 확실함을 보는 성향 — 입주 시기와 조건이 확정된 매물이 맞습니다."},
+  ESFJ:{nick:"사교적인 외교관", short:"외교", read:"이웃과 관계를 중시하는 성향 — 단지 규모가 크고 생활이 편한 곳이 맞습니다."},
+  ENFJ:{nick:"정의로운 사회운동가", short:"운동", read:"사람을 챙기는 성향 — 학군·공원·커뮤니티가 갖춰진 동네가 맞습니다."},
+  ENTJ:{nick:"대담한 통솔자", short:"통솔", read:"크게 잡고 밀어붙이는 성향 — 앞으로 값이 오를 자리, 대단지·신축이 맞습니다."}
+};
+var MBTI_LETTER = {
+  E:{ dongs:["학동","신기동","문수동"], kw:["중심","상권","편의","역세권"] },
+  I:{ dongs:["죽림","여서동"], kw:["조경","공원","조용","학군"] },
+  S:{ kw:["실거래","무피","급매"], sale:true },
+  N:{ kw:["오션","조망","신축","테라스","확장"] },
+  T:{ kw:["급매","최저","마이너스","조율"], sale:true },
+  F:{ kw:["조경","테라스","오션","산뷰"] },
+  J:{ kw:["입주","신축","대단지","분양"] },
+  P:{ kw:["즉시","급매","조율"] }
+};
+
+/* 🩸 혈액형 4 — 집 고르는 법으로 옮긴다(참고용) */
+var BLOOD_ORDER = ["A","B","O","AB"];
+var TASTE_BLOOD = {
+  A: { n:"A형", ico:"🩸", theme:"꼼꼼·안정", tag:"🩸 A형",
+    read:"미리 따져 보고 움직이는 성향 — 실거래로 값이 확인되고 학군·조경이 갖춰진 조용한 단지가 마음에 놓입니다.",
+    dongs:["죽림","여서동"], kw:["조경","학군","조용","무피"], sale:true },
+  B: { n:"B형", ico:"🩸", theme:"자유·넓게", tag:"🩸 B형",
+    read:"틀에 박히기보다 자기 방식대로 사는 성향 — 바다를 보고 테라스·조망이 살아 있는 집에서 숨이 트입니다.",
+    dongs:["소호동","덕충동","광무동"], kw:["테라스","오션","조망","확장"] },
+  O: { n:"O형", ico:"🩸", theme:"추진·중심", tag:"🩸 O형",
+    read:"정하면 바로 움직이는 성향 — 생활이 확실한 중심·역세권에서 일도 사람도 잘 풀립니다.",
+    dongs:["학동","신기동","문수동"], kw:["즉시","중심","역세권","상권"] },
+  AB: { n:"AB형", ico:"🩸", theme:"분석·개성", tag:"🩸 AB형",
+    read:"남들이 보지 않는 것을 보는 성향 — 새로 짓는 단지와 분양권을 값과 구조로 견주는 쪽이 맞습니다.",
+    dongs:["소제지구","웅천동","둔덕동"], kw:["신축","분양","중흥","대단지"] }
+};
+
+var PICK_MODES = {
+  saju:  { label:"사주",   ico:"🔮", tab:"사주·오행" },
+  tarot: { label:"타로",   ico:"🃏", tab:"타로점" },
+  star:  { label:"별자리", ico:"⭐", tab:"별자리" },
+  mbti:  { label:"MBTI",  ico:"🧠", tab:"MBTI" },
+  blood: { label:"혈액형", ico:"🩸", tab:"혈액형" }
+};
+
+/* ---------- 성향 → 매물 점수 ---------- */
+function tasteAreaHit(dongs, area){
+  if (!dongs || !dongs.length) return false;
+  var a = String(area == null ? "" : area).replace(/동$/, "");
+  for (var i = 0; i < dongs.length; i++) {
+    if (String(dongs[i]).replace(/동$/, "") === a) return true;
+  }
+  return false;
+}
+function pickProfile(){
+  if (!PICK.mode || !PICK.sel) return null;
+  if (PICK.mode === "saju") {
+    var m = SAJU_MAP[PICK.sel];
+    if (!m) return null;
+    return { ico:m.ico, name:PICK.sel + "(" + m.han + ")", theme:m.theme, dongs:m.dongs, kw:m.kw, sale:!!m.sale, why:m.why };
+  }
+  if (PICK.mode === "tarot") return TASTE_TAROT[PICK.sel] || null;
+  if (PICK.mode === "star") {
+    var s = STAR_SIGN[PICK.sel];
+    if (!s) return null;
+    var el = STAR_ELEM[s.el];
+    return { ico:s.sym, name:s.n + "자리", theme:el.label + " — " + el.theme,
+      dongs:el.dongs, kw:el.kw, why:el.why, memo:s.memo, elLabel:el.label, elIco:el.ico };
+  }
+  if (PICK.mode === "blood") return TASTE_BLOOD[PICK.sel] || null;
+  if (PICK.mode === "mbti") {
+    var t = MBTI_TYPE[PICK.sel];
+    if (!t) return null;
+    var dongs = [], kw = [], sale = false, i, L;
+    for (i = 0; i < PICK.sel.length; i++) {
+      L = MBTI_LETTER[PICK.sel.charAt(i)];
+      if (!L) continue;
+      if (L.dongs) dongs = dongs.concat(L.dongs);
+      if (L.kw) kw = kw.concat(L.kw);
+      if (L.sale) sale = true;
+    }
+    return { ico:"🧠", name:PICK.sel + " · " + t.nick, theme:t.nick, dongs:dongs, kw:kw, sale:sale, read:t.read, mbti:t };
+  }
+  return null;
+}
+function pickScore(it){
+  var p = pickProfile();
+  if (!p) return 0;
   var s = 0, i;
-  if (m.dongs && m.dongs.indexOf(it.area) >= 0) s += 3;
-  if (SAJU.elem === "금") {
-    if (it.type === "분양권") s += 3;
+  if (tasteAreaHit(p.dongs, it.area)) s += 3;
+  if (p.sale) {
+    if (it.type === "분양권") s += 2;
     if (typeof rtNearSale === "function" && rtNearSale(it)) s += 3;
   }
-  var hay = String(it.title || "") + " " + String(it.spec || "");
-  for (i = 0; i < m.kw.length; i++) { if (hay.indexOf(m.kw[i]) >= 0) { s += 2; break; } }
+  var hay = String(it.title || "") + " " + String(it.spec || "") + " " + String(it.dong || "");
+  if (p.kw) {
+    for (i = 0; i < p.kw.length; i++) {
+      if (hay.indexOf(p.kw[i]) >= 0) { s += 2; break; }
+    }
+  }
   return s;
 }
-function sajuPass(it){ return !SAJU.elem || sajuScore(it) > 0; }
-function sajuCount(){
-  if (!SAJU.elem) return 0;
+function pickPass(it){ return !PICK.mode || pickScore(it) > 0; }
+function pickCount(){
+  if (!PICK.mode) return 0;
   var n = 0, i;
-  for (i = 0; i < LISTINGS.length; i++) if (sajuScore(LISTINGS[i]) > 0) n++;
+  for (i = 0; i < LISTINGS.length; i++) { if (pickScore(LISTINGS[i]) > 0) n++; }
   return n;
 }
-function sajuSyncChips(){
+function pickBadge(){
+  var p = pickProfile();
+  if (!p) return "";
+  if (PICK.mode === "tarot") return p.tag;
+  if (PICK.mode === "star") return p.ico + " " + p.name;
+  if (PICK.mode === "mbti") return "🧠 " + PICK.sel;
+  if (PICK.mode === "blood") return p.tag;
+  return p.ico + " " + PICK.sel + " " + p.theme;
+}
+function pickHead(n){
+  var m = PICK_MODES[PICK.mode];
+  return m ? (m.ico + " " + m.label + " 맞춤 " + n + "건") : ("총 " + n + "건");
+}
+function pickModeName(){
+  var m = PICK_MODES[PICK.mode];
+  return m ? m.tab : "맞춤";
+}
+
+/* 별자리 오늘의 주거 운 — 날짜와 별자리로만 정해져 하루 동안 바뀌지 않는다 */
+function starFortune(id){
+  var idx = STAR_ORDER.indexOf(id) < 0 ? 0 : STAR_ORDER.indexOf(id);
+  var t = new Date();
+  var y = t.getFullYear(), m = t.getMonth() + 1, d = t.getDate();
+  var doy = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
+  var k = idx * 7 + doy + m * 3;
+  var line = STAR_FORTUNE[((k % STAR_FORTUNE.length) + STAR_FORTUNE.length) % STAR_FORTUNE.length];
+  var star = 3 + (k % 3);
+  var s = "";
+  for (var i = 0; i < 5; i++) s += (i < star ? "★" : "☆");
+  return { line: line, star: star, stars: s };
+}
+
+/* ---------- 선택 표시 ---------- */
+function pickSave(){
+  if (PICK.mode && PICK.sel) {
+    tasteSet(PICK_KEY, JSON.stringify({ mode:PICK.mode, sel:PICK.sel, fromBirth:PICK.fromBirth || "" }));
+  } else {
+    tasteDel(PICK_KEY);
+  }
+  tasteDel(PICK_LEGACY_KEY);
+}
+function pickSyncUI(){
+  var tabs = document.querySelectorAll("#tasteModes .sp-mode");
+  for (var i = 0; i < tabs.length; i++) {
+    var mode = tabs[i].getAttribute("data-mode");
+    var onTab = (TASTE_TAB === mode);
+    tabs[i].classList.toggle("on", onTab);
+    tabs[i].setAttribute("aria-selected", onTab ? "true" : "false");
+    tabs[i].classList.toggle("has", PICK.mode === mode && !!PICK.sel);
+  }
+  var panes = document.querySelectorAll("#sajuPanel .sp-pane");
+  for (var j = 0; j < panes.length; j++) {
+    panes[j].hidden = (panes[j].getAttribute("data-pane") !== TASTE_TAB);
+  }
   var chips = document.querySelectorAll("#sajuChips .sp-chip");
-  for (var i = 0; i < chips.length; i++) {
-    var on = chips[i].getAttribute("data-elem") === SAJU.elem;
-    chips[i].classList.toggle("active", on);
-    chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+  for (var c = 0; c < chips.length; c++) {
+    var on = (PICK.mode === "saju" && chips[c].getAttribute("data-elem") === PICK.sel);
+    chips[c].classList.toggle("active", on);
+    chips[c].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  var taro = document.querySelectorAll("#taroRow .taro-card");
+  for (var a = 0; a < taro.length; a++) {
+    var id = taro[a].getAttribute("data-taro");
+    var sel = (PICK.mode === "tarot" && PICK.sel === id);
+    taro[a].classList.toggle("on", sel);
+    taro[a].classList.toggle("open", sel);
+    taro[a].setAttribute("aria-pressed", sel ? "true" : "false");
+  }
+  var picks = document.querySelectorAll("#starGrid .sp-pick,#mbtiGrid .sp-pick,#bloodGrid .sp-pick");
+  for (var b = 0; b < picks.length; b++) {
+    var pm = picks[b].getAttribute("data-pmode"), pv = picks[b].getAttribute("data-pval");
+    var pOn = (PICK.mode === pm && PICK.sel === pv);
+    picks[b].classList.toggle("on", pOn);
+    picks[b].setAttribute("aria-pressed", pOn ? "true" : "false");
   }
 }
-function sajuNoteHtml(){
-  var m = SAJU_MAP[SAJU.elem];
-  if (!m) return "";
-  var lead = SAJU.fromBirth ? SAJU.fromBirth + ".<br>" : "";
-  return '<button class="sp-x" type="button" id="sajuClear" aria-label="사주 필터 해제">✕</button>'
-    + m.ico + ' <b>' + SAJU.elem + "(" + m.han + ") · " + m.theme + '</b><br>'
-    + lead + m.why + ". " + m.scope + " 매물 <b>" + sajuCount() + "건</b>을 먼저 모았습니다."
-    + '<span class="sp-go">기운에 가까운 순으로 매물 목록에 먼저 보여 드립니다. ✕를 누르면 전체 매물로 돌아갑니다.</span>';
+
+/* ---------- 안내 문구(선택 결과) ---------- */
+function pickNoteHtml(){
+  var p = pickProfile();
+  if (!p) return "";
+  var ico = PICK_MODES[PICK.mode] ? PICK_MODES[PICK.mode].ico : "✨";
+  var head = '<button class="sp-x" type="button" id="sajuClear" aria-label="맞춤 선택 해제">✕</button>';
+  var cnt = '<b>' + pickCount() + '건</b>';
+  var foot = '<span class="sp-go">' + p.theme + '에 가까운 순서로 📌 여수 추천 확인 매물 목록에 먼저 보여 드립니다. ✕를 누르면 전체 매물로 돌아갑니다.</span>';
+  var out = "";
+
+  if (PICK.mode === "saju") {
+    var lead = PICK.fromBirth ? PICK.fromBirth + ".<br>" : "";
+    out = head + p.ico + ' <b>' + PICK.sel + "(" + SAJU_MAP[PICK.sel].han + ") · " + p.theme + '</b><br>'
+      + lead + p.why + ". " + (SAJU_MAP[PICK.sel].scope || "") + " 매물 " + cnt + "을 먼저 모았습니다." + foot;
+  } else if (PICK.mode === "tarot") {
+    out = head + p.ico + ' <b>' + p.n + " · " + p.dir + " · " + p.theme + '</b><br>'
+      + p.read + " 매물 " + cnt + "을 먼저 모았습니다." + foot;
+  } else if (PICK.mode === "star") {
+    var f = starFortune(PICK.sel);
+    out = head + p.ico + ' <b>' + p.name + " · " + p.elLabel + " — " + p.elIco + " " + p.theme.split(" — ")[1] + '</b><br>'
+      + '오늘의 주거 운 <span class="sp-stars">' + f.stars + "</span> " + f.line + "<br>"
+      + p.memo + " — " + p.why.replace(/^.*?— /, "") + ". 매물 " + cnt + "을 먼저 모았습니다."
+      + foot + '<span class="sp-fine">⭐ 별자리 운세는 재미로 보는 참고 콘텐츠이며, 매물 추천은 여수 동네·매물 특성에 맞춘 기준입니다.</span>';
+  } else if (PICK.mode === "mbti") {
+    out = head + "🧠 <b>" + PICK.sel + " · " + p.theme + "</b><br>"
+      + p.read + " 매물 " + cnt + "을 먼저 모았습니다." + foot
+      + '<span class="sp-fine">🧠 MBTI 해석은 재미로 보는 참고 콘텐츠이며, 매물 추천은 성향별 동네·매물 특성에 맞춘 기준입니다.</span>';
+  } else if (PICK.mode === "blood") {
+    out = head + p.ico + ' <b>' + p.n + " · " + p.theme + '</b><br>'
+      + p.read + " 매물 " + cnt + "을 먼저 모았습니다." + foot
+      + '<span class="sp-fine">🩸 혈액형 성향은 재미로 보는 참고 콘텐츠이며, 매물 추천은 성향별 동네·매물 특성에 맞춘 기준입니다.</span>';
+  }
+  return out;
 }
-function sajuPaintNote(){
+function pickPaintNote(){
   var note = document.getElementById("sajuNote");
   if (!note) return;
-  if (!SAJU.elem) { note.hidden = true; note.innerHTML = ""; return; }
-  note.innerHTML = sajuNoteHtml();
+  if (!PICK.mode || !PICK.sel) { note.hidden = true; note.innerHTML = ""; return; }
+  note.innerHTML = pickNoteHtml();
   note.hidden = false;
   var x = document.getElementById("sajuClear");
-  if (x) x.addEventListener("click", function(){ SAJU.elem = ""; SAJU.fromBirth = ""; sajuSyncChips(); sajuSave(); sajuPaintNote(); render(); if (typeof qtSync === "function") qtSync(); });
+  if (x) x.addEventListener("click", function(){ pickClear(); });
 }
-function sajuClearAll(){ SAJU.elem = ""; SAJU.fromBirth = ""; sajuSyncChips(); sajuSave(); sajuPaintNote(); }
-function sajuSetElem(elem, opt){
-  opt = opt || {};
-  if (!SAJU_MAP[elem]) elem = "";
-  if (opt.force) SAJU.elem = elem;
-  else SAJU.elem = (SAJU.elem === elem) ? "" : elem;
-  SAJU.fromBirth = (opt.fromBirth && SAJU.elem) ? opt.fromBirth : "";
-  sajuSyncChips(); sajuSave(); sajuPaintNote(); render();
+function pickClear(){
+  PICK.mode = ""; PICK.sel = ""; PICK.fromBirth = "";
+  pickSave(); pickSyncUI(); pickPaintNote(); render();
   if (typeof qtSync === "function") qtSync();
-  if (SAJU.elem && opt.scroll) {
+  if (typeof cmpSyncUI === "function") cmpSyncUI();
+}
+function pickSet(mode, sel, opt){
+  opt = opt || {};
+  if (PICK.mode === mode && PICK.sel === sel && !opt.force) { pickClear(); return; }
+  PICK.mode = mode; PICK.sel = sel;
+  PICK.fromBirth = opt.fromBirth || "";
+  TASTE_TAB = mode;
+  pickSave(); pickSyncUI(); pickPaintNote(); render();
+  if (typeof qtSync === "function") qtSync();
+  if (typeof cmpSyncUI === "function") cmpSyncUI();
+  if (opt.scroll) {
     var tgt = document.getElementById("listingSec") || document.getElementById("sajuNote");
-    if (tgt && tgt.scrollIntoView) tgt.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (tgt && tgt.scrollIntoView) tgt.scrollIntoView({ behavior:"smooth", block:"start" });
   }
 }
-function sajuSave(){
-  try {
-    if (SAJU.elem) localStorage.setItem(SAJU_KEY, JSON.stringify({ elem: SAJU.elem, birth: SAJU.birth, fromBirth: SAJU.fromBirth }));
-    else localStorage.removeItem(SAJU_KEY);
-  } catch (e) {}
+function tasteTab(mode){
+  if (!PICK_MODES[mode]) return;
+  TASTE_TAB = mode;
+  pickSyncUI();
 }
+
+/* ---------- 사주 생년월일 ---------- */
 function sajuFromBirth(){
   var el = document.getElementById("sajuBirth");
   var err = document.getElementById("sajuErr");
@@ -2101,36 +2776,855 @@ function sajuFromBirth(){
   if (y < 1930 || y > 2026) { if (err) err.textContent = "1930년 이후 생년월일로 다시 골라 주세요."; return; }
   if (typeof ichingSaju !== "function") { if (err) err.textContent = "사주 계산을 불러오지 못했습니다."; return; }
   var s = ichingSaju({ y: y, m: mo, d: da });
-  SAJU.birth = v;
   var label = "일간 " + ICH_ELEM_H[s.elem] + "(" + s.elem + ") · " + s.strengthLabel + " → 용신 " + s.yong + "(" + ICH_ELEM_H[s.yong] + ")";
-  sajuSetElem(s.yong, { fromBirth: label, force: true, scroll: true });
+  pickSet("saju", s.yong, { fromBirth: label, force: true, scroll: true });
   var icb = document.getElementById("ic-birth");
   if (icb && !icb.value) icb.value = v;
 }
-(function sajuInit(){
-  var chips = document.querySelectorAll("#sajuChips .sp-chip");
-  for (var i = 0; i < chips.length; i++) {
-    chips[i].addEventListener("click", function(){ sajuSetElem(this.getAttribute("data-elem"), { scroll: true }); });
+
+/* ---------- 타로·별자리·MBTI·혈액형 그리기 ---------- */
+function tasteBuildGrids(){
+  if (typeof LISTINGS === "undefined") return;
+  var row = document.getElementById("taroRow");
+  if (row && !row.children.length) {
+    var order = TAROT_ORDER.slice(), i, j, tmp, html = "";
+    for (i = order.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+    for (i = 0; i < order.length; i++) {
+      var id = order[i], c = TASTE_TAROT[id];
+      html += '<button class="taro-card" type="button" data-taro="' + id + '" aria-pressed="false" aria-label="타로 카드 ' + (i + 1) + '번 뽑기">'
+        + '<span class="tc-back">🌹</span><span class="tc-face">' + c.ico + '<b>' + c.n + '</b></span></button>';
+    }
+    row.innerHTML = html;
   }
+  var sg = document.getElementById("starGrid");
+  if (sg && !sg.children.length) {
+    var sh = "";
+    for (var a = 0; a < STAR_ORDER.length; a++) {
+      var sid = STAR_ORDER[a], s = STAR_SIGN[sid], el = STAR_ELEM[s.el];
+      sh += '<button class="sp-pick" type="button" data-pmode="star" data-pval="' + sid + '" aria-pressed="false">'
+        + '<b>' + s.sym + ' ' + s.n + '</b><i>' + el.ico + ' ' + el.label + '</i></button>';
+    }
+    sg.innerHTML = sh;
+  }
+  var mg = document.getElementById("mbtiGrid");
+  if (mg && !mg.children.length) {
+    var mh = "";
+    for (var b = 0; b < MBTI_ORDER.length; b++) {
+      var mt = MBTI_ORDER[b], md = MBTI_TYPE[mt];
+      mh += '<button class="sp-pick" type="button" data-pmode="mbti" data-pval="' + mt + '" aria-pressed="false" aria-label="' + mt + ' ' + md.nick + '">'
+        + '<b>' + mt + '</b><i>' + md.short + '</i></button>';
+    }
+    mg.innerHTML = mh;
+  }
+  var bg = document.getElementById("bloodGrid");
+  if (bg && !bg.children.length) {
+    var bh = "";
+    for (var d = 0; d < BLOOD_ORDER.length; d++) {
+      var bt = BLOOD_ORDER[d], bd = TASTE_BLOOD[bt];
+      bh += '<button class="sp-pick" type="button" data-pmode="blood" data-pval="' + bt + '" aria-pressed="false">'
+        + '<b>' + bd.n + '</b><i>' + bd.theme + '</i></button>';
+    }
+    bg.innerHTML = bh;
+  }
+}
+
+/* ---------- 처음 상태(저장값 복원) ---------- */
+function pickLoad(){
+  var raw = tasteLS(PICK_KEY);
+  if (raw) {
+    try {
+      var p = JSON.parse(raw);
+      if (p && PICK_MODES[p.mode] && p.sel) {
+        PICK.mode = p.mode; PICK.sel = p.sel; PICK.fromBirth = p.fromBirth || "";
+        if (!pickProfile()) { PICK.mode = ""; PICK.sel = ""; }
+      }
+    } catch (e) {}
+  }
+  if (!PICK.mode) {
+    var old = tasteLS(PICK_LEGACY_KEY);
+    if (old) {
+      try {
+        var q = JSON.parse(old);
+        if (q && SAJU_MAP[q.elem]) {
+          PICK.mode = "saju"; PICK.sel = q.elem; PICK.fromBirth = q.fromBirth || "";
+          var b0 = document.getElementById("sajuBirth");
+          if (b0 && q.birth) b0.value = q.birth;
+        }
+      } catch (e) {}
+    }
+  }
+  if (PICK.mode) TASTE_TAB = PICK.mode;
+  pickSyncUI(); pickPaintNote();
+}
+(function tasteInit(){
+  tasteBuildGrids();
+  var panel = document.getElementById("sajuPanel");
+  if (!panel) return;
+  panel.addEventListener("click", function(e){
+    var t = e.target;
+    var tab = t.closest ? t.closest("[data-mode]") : null;
+    if (tab) { tasteTab(tab.getAttribute("data-mode")); return; }
+    var el = t.closest ? t.closest("[data-elem]") : null;
+    if (el) { pickSet("saju", el.getAttribute("data-elem"), { scroll:true }); return; }
+    var tc = t.closest ? t.closest("[data-taro]") : null;
+    if (tc) { pickSet("tarot", tc.getAttribute("data-taro"), { scroll:true }); return; }
+    var pk = t.closest ? t.closest("[data-pmode]") : null;
+    if (pk) { pickSet(pk.getAttribute("data-pmode"), pk.getAttribute("data-pval"), { scroll:true }); }
+  });
   var run = document.getElementById("sajuRun");
   if (run) run.addEventListener("click", sajuFromBirth);
   var b = document.getElementById("sajuBirth");
   if (b) {
-    var t = new Date(), mm = t.getMonth() + 1, dd = t.getDate();
-    b.max = t.getFullYear() + "-" + (mm < 10 ? "0" : "") + mm + "-" + (dd < 10 ? "0" : "") + dd;
+    var t2 = new Date(), mm = t2.getMonth() + 1, dd = t2.getDate();
+    b.max = t2.getFullYear() + "-" + (mm < 10 ? "0" : "") + mm + "-" + (dd < 10 ? "0" : "") + dd;
   }
+  try { pickLoad(); } catch (e) {}
+})();
+
+/* ===== ⚖️ 매물 비교함 (최대 3건) ===== */
+var CMP_KEY = "jangmi_cmp_";
+var CMP_MAX = 3;
+
+function cmpIdOf(it){ return String(it.title || "") + "|" + String(it.dong || "") + "|" + String(it.price || ""); }
+function cmpPool(){
+  var a = [];
+  if (typeof LISTINGS !== "undefined") a = a.concat(LISTINGS);
+  if (typeof TODAY_BARGAINS !== "undefined") a = a.concat(TODAY_BARGAINS);
+  return a;
+}
+function cmpFind(key){
+  var a = cmpPool();
+  for (var i = 0; i < a.length; i++) { if (cmpIdOf(a[i]) === key) return a[i]; }
+  return null;
+}
+function cmpHas(key){ return tasteLS(CMP_KEY + key) !== null; }
+function cmpIds(){
+  var out = [], i, k, v;
   try {
-    var raw = localStorage.getItem(SAJU_KEY);
-    if (raw) {
-      var p = JSON.parse(raw);
-      if (p && SAJU_MAP[p.elem]) {
-        SAJU.elem = p.elem; SAJU.birth = p.birth || ""; SAJU.fromBirth = p.fromBirth || "";
-        if (b && p.birth) b.value = p.birth;
-        sajuSyncChips(); sajuPaintNote();
-      }
+    for (i = 0; i < localStorage.length; i++) {
+      k = localStorage.key(i);
+      if (!k || k.indexOf(CMP_KEY) !== 0) continue;
+      v = parseInt(localStorage.getItem(k), 10) || 0;
+      out.push({ id: k.slice(CMP_KEY.length), t: v });
     }
   } catch (e) {}
+  out.sort(function(a, b){ return a.t - b.t; });
+  var ids = [];
+  for (i = 0; i < out.length; i++) ids.push(out[i].id);
+  return ids;
+}
+function cmpItems(){
+  var ids = cmpIds(), out = [], i, it;
+  for (i = 0; i < ids.length; i++) { it = cmpFind(ids[i]); if (it) out.push(it); }
+  return out;
+}
+function cmpBtn(item){
+  var k = cmpIdOf(item), on = cmpHas(k);
+  return '<button class="ltool" type="button" data-cmp="' + tasteEsc(k) + '" aria-pressed="' + (on ? "true" : "false") + '">'
+    + (on ? "⚖️ 담김" : "⚖️ 비교") + '</button>';
+}
+function rptBtn(item){
+  return '<button class="ltool" type="button" data-rpt="' + tasteEsc(cmpIdOf(item)) + '">📄 매물 보고서</button>';
+}
+function ltoolsHtml(item, onlyRpt){
+  return '<div class="ltools">' + (onlyRpt ? "" : cmpBtn(item)) + rptBtn(item) + '</div>';
+}
+function cmpToggle(key){
+  if (!key) return;
+  if (cmpHas(key)) {
+    tasteDel(CMP_KEY + key);
+  } else {
+    if (cmpIds().length >= CMP_MAX) {
+      cmpToast("비교는 " + CMP_MAX + "건까지 담을 수 있어요. 하나를 빼고 담아 주세요.");
+      return;
+    }
+    tasteSet(CMP_KEY + key, String(Date.now()));
+  }
+  cmpSyncUI();
+  var ov = document.getElementById("cmpOv");
+  if (ov && !ov.hidden) cmpRender();
+}
+function cmpSyncUI(){
+  var ids = cmpIds(), n = ids.length;
+  var tray = document.getElementById("cmpTray");
+  var num = document.getElementById("cmpNum");
+  var names = document.getElementById("cmpNames");
+  if (num) num.textContent = String(n);
+  if (names) {
+    var parts = [], items = cmpItems(), i;
+    for (i = 0; i < items.length; i++) parts.push(items[i].title + " " + items[i].dong);
+    names.textContent = parts.join(" · ");
+  }
+  if (tray) tray.hidden = (n === 0);
+  var btns = document.querySelectorAll("[data-cmp]");
+  for (var b = 0; b < btns.length; b++) {
+    var on = cmpHas(btns[b].getAttribute("data-cmp"));
+    btns[b].setAttribute("aria-pressed", on ? "true" : "false");
+    btns[b].textContent = on ? "⚖️ 담김" : "⚖️ 비교";
+  }
+}
+function cmpToast(msg){
+  var el = document.getElementById("cmpToast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "cmpToast";
+    el.style.cssText = "position:fixed;left:50%;bottom:130px;transform:translateX(-50%);z-index:150;background:rgba(8,41,35,.96);color:#FFE28A;font-size:12px;font-weight:800;padding:9px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.6);max-width:88vw;text-align:center;line-height:1.45;font-family:inherit";
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(el._t);
+  el._t = setTimeout(function(){ el.hidden = true; }, 2400);
+}
+function cmpMetric(it){
+  var price = (typeof rtPrice === "function") ? rtPrice(it) : null;   /* 만원 */
+  var area = (typeof rtArea === "function") ? rtArea(it) : null;      /* ㎡ */
+  var ref = (typeof rtSaleRef === "function") ? rtSaleRef(it) : null;
+  var med = ref && ref.b ? ref.b.med : null;
+  var diff = (price != null && med) ? (price / med - 1) * 100 : null;
+  var perM = (price != null && area) ? Math.round(price * 10000 / area / 10000) : null;  /* 만원/㎡ */
+  return { price:price, area:area, ref:ref, med:med, diff:diff, perM:perM };
+}
+function cmpDiffHtml(m){
+  if (m.diff == null) return "-";
+  var s = (m.diff > 0 ? "+" : "") + m.diff.toFixed(1) + "%";
+  if (m.diff <= -2) return '<span class="cmp-under">' + s + " (이하)</span>";
+  if (m.diff >= 3) return '<span class="cmp-over">' + s + " (프리미엄)</span>";
+  return '<span class="cmp-under">' + s + " (근접)</span>";
+}
+function cmpRender(){
+  var body = document.getElementById("cmpBody");
+  var sub = document.getElementById("cmpSub");
+  if (!body) return;
+  var items = cmpItems();
+  if (sub) sub.textContent = items.length ? items.length + "건을 같은 기준으로 견줍니다 · 가격·면적·실거래 대비·특징" : "";
+  if (!items.length) {
+    body.innerHTML = '<div style="padding:26px 14px;text-align:center;font-size:12.5px;font-weight:800;color:#6B6A60;line-height:1.6">비교함이 비어 있습니다.<br>매물 카드의 <b>⚖️ 비교</b>를 눌러 2~3건을 담아 보세요.</div>';
+    return;
+  }
+  var metrics = [], minPrice = null, i;
+  for (i = 0; i < items.length; i++) {
+    metrics.push(cmpMetric(items[i]));
+    if (metrics[i].price != null && (minPrice == null || metrics[i].price < minPrice)) minPrice = metrics[i].price;
+  }
+  function row(label, fn){
+    var tds = "";
+    for (var k = 0; k < items.length; k++) tds += "<td>" + fn(items[k], metrics[k], k) + "</td>";
+    return "<tr><th>" + label + "</th>" + tds + "</tr>";
+  }
+  var html = '<table class="cmp-table"><tbody>';
+  html += row("매물", function(it, m){
+    return "<b>" + tasteEsc(it.title) + "</b><br><span style=\"font-weight:700;color:#5C5A50\">" + tasteEsc(it.dong) + " · " + tasteEsc(it.type) + "</span>";
+  });
+  html += row("매물가", function(it, m){
+    var best = (m.price != null && m.price === minPrice && items.length > 1) ? '<span class="cmp-best">최저</span>' : "";
+    return '<span class="cmp-price">' + tasteEsc(it.price) + "</span>" + best;
+  });
+  html += row("면적·층·향", function(it, m){
+    var p = String(it.spec || "").split("·");
+    return tasteEsc((p[0] || "-").trim()) + "<br>" + tasteEsc((p.slice(1, 3).join("·") || "-").trim());
+  });
+  html += row("㎡당", function(it, m){
+    return m.perM != null ? m.perM.toLocaleString("ko-KR") + "만" : "-";
+  });
+  html += row("실거래 중앙", function(it, m){
+    if (m.med == null) return "실거래 없음";
+    return (typeof rtWon === "function" ? rtWon(m.med) : m.med) + "<br><span style=\"font-weight:700;color:#5C5A50\">" + (m.ref.b.nb || 0) + "건 · " + m.ref.b.w + "개월</span>";
+  });
+  html += row("실거래 대비", function(it, m){ return cmpDiffHtml(m); });
+  html += row("확인일", function(it){ return tasteEsc(it.date || "-"); });
+  html += row("특징", function(it){
+    var p = String(it.spec || "").split("·");
+    var tail = (p.slice(3).join("·") || it.reason || "-").trim();
+    return tasteEsc(tail);
+  });
+  html += row("상담", function(it){
+    var k = tasteEsc(cmpIdOf(it));
+    var label = "[" + it.area + "] " + it.title + " " + it.dong + " (" + it.type + " " + it.price + ")";
+    return '<div class="cmp-dbtn">'
+      + '<button type="button" class="cmp-go2" data-rpt="' + k + '">📄 보고서</button>'
+      + '<button type="button" data-cmp-inq="' + tasteEsc(label) + '">📋 문의</button>'
+      + '<button type="button" data-cmp-del="' + k + '">✕ 빼기</button>'
+      + "</div>";
+  });
+  html += "</tbody></table>";
+  body.innerHTML = html;
+}
+function cmpOpen(){
+  var ov = document.getElementById("cmpOv");
+  if (!ov) return;
+  cmpRender();
+  ov.hidden = false;
+  if (document.body) document.body.style.overflow = "hidden";
+}
+function cmpClose(){
+  var ov = document.getElementById("cmpOv");
+  if (ov) ov.hidden = true;
+  if (document.body) document.body.style.overflow = "";
+}
+(function cmpInit(){
+  var open = document.getElementById("cmpOpen");
+  if (open) open.addEventListener("click", cmpOpen);
+  var close = document.getElementById("cmpClose");
+  if (close) close.addEventListener("click", cmpClose);
+  var clr = document.getElementById("cmpClear");
+  if (clr) clr.addEventListener("click", function(){
+    var ids = cmpIds();
+    for (var i = 0; i < ids.length; i++) tasteDel(CMP_KEY + ids[i]);
+    cmpSyncUI();
+    var ov = document.getElementById("cmpOv");
+    if (ov && !ov.hidden) cmpRender();
+  });
+  var ov = document.getElementById("cmpOv");
+  if (ov) ov.addEventListener("click", function(e){
+    if (e.target === ov) { cmpClose(); return; }
+    var del = e.target.closest ? e.target.closest("[data-cmp-del]") : null;
+    if (del) { cmpToggle(del.getAttribute("data-cmp-del")); return; }
+    var inq = e.target.closest ? e.target.closest("[data-cmp-inq]") : null;
+    if (inq) {
+      var text = inq.getAttribute("data-cmp-inq");
+      cmpClose();
+      if (typeof inquireItem === "function") { inquireItem(text); return; }
+      var c = document.getElementById("consult");
+      if (c && c.scrollIntoView) c.scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+  });
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var c = t.closest("[data-cmp]");
+    if (c) { e.preventDefault(); cmpToggle(c.getAttribute("data-cmp")); return; }
+    var r = t.closest("[data-rpt]");
+    if (r) { e.preventDefault(); rptOpen(r.getAttribute("data-rpt")); }
+  }, true);
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    var ov = document.getElementById("cmpOv");
+    if (ov && !ov.hidden) cmpClose();
+    var rv = document.getElementById("rptOv");
+    if (rv && !rv.hidden) rptClose();
+  });
+  cmpSyncUI();
 })();
+
+/* ===== 📄 매물 보고서 (1장 요약 · 인쇄/PDF · 카톡 복사) ===== */
+var RPT_CUR = null, RPT_TEXT = "";
+
+function rptMoney(won){
+  if (won == null || isNaN(won)) return "-";
+  if (typeof jmcWonFull === "function") return jmcWonFull(won);
+  return Math.round(won / 10000).toLocaleString("ko-KR") + "만 원";
+}
+function rptCash(it){
+  var price = (typeof jmcItemPrice === "function") ? jmcItemPrice(it) : null;
+  if (price == null) return null;
+  if (it.type !== "매매" && it.type !== "분양권") return null;
+  var ltv = 70, rate = 4.5, term = 30;
+  var loan = Math.floor(price * ltv / 100 / 10000) * 10000;
+  var own = price - loan;
+  var area = (typeof rtArea === "function") ? rtArea(it) : null;
+  var taxRate = (typeof jmcAcqRate === "function") ? jmcAcqRate(price) : 0.01;
+  var tax = price * taxRate, edu = tax * 0.1;
+  var farm = (area != null && area > 85) ? price * 0.002 : 0;
+  var taxTotal = Math.round(tax + edu + farm);
+  var fee = (typeof jmcFeeCalc === "function") ? jmcFeeCalc(price) : { fee:0, vat:0, rate:0 };
+  var feeTotal = fee.fee + fee.vat;
+  var month = (typeof jmcMonthly === "function") ? jmcMonthly(loan, rate, term) : 0;
+  return { price:price, loan:loan, own:own, tax:taxTotal, taxRate:taxRate, taxFarm:!!farm,
+    fee:feeTotal, feeRate:fee.rate, cash:own + taxTotal + feeTotal, month:month,
+    ltv:ltv, rate:rate, term:term };
+}
+function rptToday(){
+  var t = new Date();
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  return t.getFullYear() + "-" + p(t.getMonth() + 1) + "-" + p(t.getDate());
+}
+function rptHtml(it){
+  var m = cmpMetric(it);
+  var cash = rptCash(it);
+  var parts = String(it.spec || "").split("·");
+  for (var i = 0; i < parts.length; i++) parts[i] = parts[i].trim();
+  var feats = [];
+  for (var j = 3; j < parts.length; j++) { if (parts[j]) feats.push(parts[j]); }
+  if (it.reason) feats.push(it.reason);
+  if (m.med != null && m.diff != null) {
+    feats.push("동일 단지·평형 실거래 중앙 " + (typeof rtWon === "function" ? rtWon(m.med) : m.med) + " 대비 "
+      + (m.diff > 0 ? "+" : "") + m.diff.toFixed(1) + "% (" + (m.diff <= -2 ? "실거래 이하" : (m.diff >= 3 ? "프리미엄" : "근접")) + ")");
+  }
+  if (!feats.length) feats.push("확인일 기준 조건으로 정리한 매물입니다.");
+
+  var h = '<div class="rpt-hd">'
+    + '<div><div class="rpt-brand">🌹 장미공인중개사사무소<i>여수시 학동 · 개설등록번호 46130-2022-00047</i></div></div>'
+    + '<div style="text-align:right"><div style="font-size:10.5px;font-weight:900;color:#A8433C;letter-spacing:.06em">매물 요약 보고서</div>'
+    + '<div style="font-size:10px;font-weight:700;color:#7A7565;margin-top:2px">작성일 ' + rptToday() + '</div></div>'
+    + '</div>';
+
+  h += '<p class="rpt-kick">' + tasteEsc(it.type) + ' · ' + tasteEsc(it.area) + '</p>';
+  h += '<h1 id="rptDocTitle">' + tasteEsc(it.title) + ' ' + tasteEsc(it.dong) + '</h1>';
+  h += '<div class="rpt-chips"><span>' + tasteEsc(it.area) + '</span><span>' + tasteEsc(it.type) + '</span>'
+    + '<span>확인일 ' + tasteEsc(it.date || "-") + '</span>' + (it.src ? '<span>출처 ' + tasteEsc(it.src) + '</span>' : "") + '</div>';
+  h += '<p class="rpt-price">' + tasteEsc(it.price) + '</p>';
+  h += '<p class="rpt-pricesub">' + (m.perM != null ? "㎡당 약 " + m.perM.toLocaleString("ko-KR") + "만 원 · " : "")
+    + "전용 " + (parts[0] || "-") + " 기준</p>";
+
+  /* 1. 매물 정보 */
+  h += '<div class="rpt-sec"><h2>① 매물 정보</h2><table class="rpt-tbl">'
+    + '<tr><th>단지</th><td><b>' + tasteEsc(it.title) + '</b></td></tr>'
+    + '<tr><th>동·호</th><td>' + tasteEsc(it.dong || "-") + '</td></tr>'
+    + '<tr><th>전용면적</th><td>' + tasteEsc(parts[0] || "-") + '</td></tr>'
+    + '<tr><th>층·향</th><td>' + tasteEsc((parts.slice(1, 3).join(" · ") || "-")) + '</td></tr>'
+    + '<tr><th>거래 종류</th><td>' + tasteEsc(it.type) + ' · ' + tasteEsc(it.area) + '</td></tr>'
+    + '<tr><th>매물가</th><td><b>' + tasteEsc(it.price) + '</b></td></tr>'
+    + '</table></div>';
+
+  /* 2. 시세 비교 */
+  h += '<div class="rpt-sec"><h2>② 동일 단지·평형 시세와 실거래 비교</h2><table class="rpt-tbl">';
+  if (m.med != null) {
+    var tone = m.diff <= -2 ? "rpt-under" : (m.diff >= 3 ? "rpt-over" : "rpt-under");
+    var diffTxt = (m.diff > 0 ? "+" : "") + m.diff.toFixed(1) + "%";
+    var maxDiff = m.ref.b.maxP ? Math.round((m.price / m.ref.b.maxP - 1) * 100) : null;
+    h += '<tr><th>실거래 중앙값</th><td><b>' + (typeof rtWon === "function" ? rtWon(m.med) : m.med) + ' 원</b>'
+      + (m.ref.exact === false ? ' <span style="font-weight:700;color:#7A7565">(동일 평형 신고 없어 근접 평형 기준)</span>' : '') + '</td></tr>'
+      + '<tr><th>매물가 대비</th><td class="' + tone + '">' + diffTxt + ' <span style="font-weight:700;color:#5C5A50">(' + (m.diff > 0 ? "높음" : (m.diff < 0 ? "낮음" : "같음")) + ')</span></td></tr>'
+      + '<tr><th>표본</th><td>' + m.ref.b.w + '개월 · ' + m.ref.b.nb + '건 · 전용 ' + m.ref.b.a + '㎡</td></tr>';
+    if (maxDiff != null) h += '<tr><th>최고가 대비</th><td>' + (maxDiff > 0 ? "+" : "") + maxDiff + '% (' + (typeof rtWonShort === "function" ? rtWonShort(m.ref.b.maxP) : m.ref.b.maxP) + ')</td></tr>';
+    if (m.ref.b.last) h += '<tr><th>최근 거래</th><td>' + m.ref.b.last + ' · ' + m.ref.b.lastF + '층 · ' + (typeof rtWonShort === "function" ? rtWonShort(m.ref.b.lastP) : m.ref.b.lastP) + '</td></tr>';
+  } else {
+    h += '<tr><th>실거래</th><td>이 평형은 최근 1년 국토교통부 실거래 신고가 없어 호가로만 비교했습니다.</td></tr>';
+  }
+  h += '</table></div>';
+
+  /* 3. 예상 실입주금 */
+  h += '<div class="rpt-sec"><h2>③ 예상 실입주금 · 월 원리금</h2>';
+  if (cash) {
+    h += '<table class="rpt-tbl">'
+      + '<tr><th>예상 실입주금</th><td><b>' + rptMoney(cash.cash) + '</b> <span style="font-weight:700;color:#7A7565">(자기자금 ' + rptMoney(cash.own) + ' + 취득세·중개보수)</span></td></tr>'
+      + '<tr><th>대출 (LTV ' + cash.ltv + '%)</th><td>' + rptMoney(cash.loan) + '</td></tr>'
+      + '<tr><th>취득세 등</th><td>' + rptMoney(cash.tax) + ' <span style="font-weight:700;color:#7A7565">(취득세율 ' + (cash.taxRate * 100).toFixed(1) + '%' + (cash.taxFarm ? " + 농특세" : "") + ')</span></td></tr>'
+      + '<tr><th>중개보수</th><td>' + rptMoney(cash.fee) + ' <span style="font-weight:700;color:#7A7565">(상한요율 ' + (cash.feeRate * 100).toFixed(1) + '% · VAT 포함)</span></td></tr>'
+      + '<tr><th>예상 월 원리금</th><td><b>' + rptMoney(cash.month) + '</b> <span style="font-weight:700;color:#7A7565">(원리금균등 ' + cash.term + '년 · 연 ' + cash.rate.toFixed(1) + '%)</span></td></tr>'
+      + '</table>'
+      + '<p style="margin:5px 0 0;font-size:10px;font-weight:600;color:#7A7565;line-height:1.55">※ LTV ' + cash.ltv + '% · 연 ' + cash.rate.toFixed(1) + '% · ' + cash.term + '년 원리금균등을 가정한 참고 금액입니다. 실제 한도·금리·취득세 감면은 개인 조건과 금융기관 심사에 따라 달라집니다.</p>';
+  } else {
+    h += '<p style="margin:0;font-size:11.5px;font-weight:700;color:#5C5A50">전세·월세 매물은 실입주금 대신 보증금·월세 조건으로 상담해 드립니다.</p>';
+  }
+  h += '</div>';
+
+  /* 4. 핵심 특징 */
+  h += '<div class="rpt-sec"><h2>④ 핵심 특징</h2><ul class="rpt-feat">';
+  for (var f = 0; f < feats.length; f++) h += "<li>" + tasteEsc(feats[f]) + "</li>";
+  h += '</ul></div>';
+
+  /* 5. 연락처 */
+  h += '<div class="rpt-ct"><b>문의 · 방문 상담</b>'
+    + '<span>장미공인중개사사무소 · 대표 유옥</span>'
+    + '<span><a href="tel:01046052925">010-4605-2925</a> · <a href="tel:0616842220">061-684-2220</a></span>'
+    + '<span>전남 여수시 학동 · 매물 확인 후 방문 예약 가능</span></div>';
+
+  h += '<p class="rpt-fine">※ 이 보고서는 ' + rptToday() + ' 기준으로 정리한 참고 자료입니다. 매물가·실거래 수치는 확인일 기준이며'
+    + ' 층·향·수리 상태·권리관계에 따라 실제 조건이 달라질 수 있습니다. 시세 자료는 국토교통부 실거래가 공개시스템 공개 자료를 단지·면적별 중앙값으로 정리한 것입니다.'
+    + ' 장미공인중개사사무소 개설등록번호 46130-2022-00047 · 대표 유옥.</p>';
+
+  return h;
+}
+function rptCopyText(it){
+  var m = cmpMetric(it);
+  var cash = rptCash(it);
+  var lines = [];
+  lines.push("🌹 장미부동산 매물 요약");
+  lines.push("· " + it.title + " " + it.dong + " (" + it.type + ")");
+  lines.push("· " + it.price + " · " + it.spec);
+  if (m.med != null && m.diff != null) {
+    lines.push("· 동일 단지·평형 실거래 중앙 " + (typeof rtWon === "function" ? rtWon(m.med) : m.med) + " 대비 " + (m.diff > 0 ? "+" : "") + m.diff.toFixed(1) + "%");
+  }
+  if (cash) {
+    lines.push("· 예상 실입주금 " + rptMoney(cash.cash) + " / 월 원리금 " + rptMoney(cash.month) + " (LTV " + cash.ltv + "%·연 " + cash.rate.toFixed(1) + "%·" + cash.term + "년 가정)");
+  }
+  lines.push("· 확인일 " + (it.date || "-") + " · " + it.area);
+  lines.push("· 문의 장미공인중개사사무소 대표 유옥 010-4605-2925 / 061-684-2220");
+  lines.push("https://etf21-debug.github.io/-/jangmi/");
+  return lines.join("\n");
+}
+function rptOpen(key){
+  var it = cmpFind(key);
+  var ov = document.getElementById("rptOv");
+  var doc = document.getElementById("rptDoc");
+  if (!it || !ov || !doc) return;
+  RPT_CUR = it;
+  RPT_TEXT = rptCopyText(it);
+  doc.innerHTML = rptHtml(it);
+  var cp = document.getElementById("rptCopy");
+  if (cp) cp.textContent = "📋 카톡 전송용 요약 복사";
+  ov.hidden = false;
+  ov.scrollTop = 0;
+  if (document.body) document.body.style.overflow = "hidden";
+}
+function rptClose(){
+  var ov = document.getElementById("rptOv");
+  if (ov) ov.hidden = true;
+  if (document.body) document.body.style.overflow = "";
+}
+function rptPrint(){
+  var ov = document.getElementById("rptOv");
+  if (!ov) return;
+  if (ov.parentNode !== document.body) document.body.appendChild(ov);
+  document.body.classList.add("rpt-print");
+  var done = function(){
+    document.body.classList.remove("rpt-print");
+    window.removeEventListener("afterprint", done);
+  };
+  window.addEventListener("afterprint", done);
+  try { window.print(); } catch (e) {}
+  setTimeout(done, 4000);
+}
+function rptCopyDone(msg){
+  var cp = document.getElementById("rptCopy");
+  if (!cp) return;
+  cp.textContent = msg;
+  clearTimeout(cp._t);
+  cp._t = setTimeout(function(){ cp.textContent = "📋 카톡 전송용 요약 복사"; }, 2600);
+}
+function rptCopy(){
+  var text = RPT_TEXT || "";
+  if (!text) return;
+  function fallback(){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "readonly");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) { rptCopyDone("✅ 복사됨"); return; }
+    } catch (e) {}
+    rptCopyDone("복사가 막혔어요 · 길게 눌러 복사");
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ rptCopyDone("✅ 복사됨"); }, fallback);
+      return;
+    }
+  } catch (e) {}
+  fallback();
+}
+(function rptInit(){
+  var close = document.getElementById("rptClose");
+  if (close) close.addEventListener("click", rptClose);
+  var pr = document.getElementById("rptPrint");
+  if (pr) pr.addEventListener("click", rptPrint);
+  var cp = document.getElementById("rptCopy");
+  if (cp) cp.addEventListener("click", rptCopy);
+  var ov = document.getElementById("rptOv");
+  if (ov) ov.addEventListener("click", function(e){ if (e.target === ov) rptClose(); });
+})();
+
+/* ===== 🧰 분석 도구 — 상가·원룸 수익률 / 토지·임야 평단가 / 공장 스펙 (TOOL:START)
+   · 수익률 : 보증금·월세·매매가로 표면 수익률과 내 돈 기준 실질 수익률을 계산한다.
+   · 토지·임야: ㎡·평 단가와 용도지역 법정 건폐율·용적률로 건축 가능 규모를 가늠한다.
+   · 공장 : 건폐율·용적률·전력밀도·단가를 뽑아 요약 보고서로 복사한다.
+   법정 수치는 「국토의 계획 및 이용에 관한 법률 시행령」의 상한을 옮겨 적은 참고값이다. */
+var ZONE = {
+  "제1종전용주거": { b:50, f:[50,100] },
+  "제2종전용주거": { b:50, f:[100,150] },
+  "제1종일반주거": { b:60, f:[100,200] },
+  "제2종일반주거": { b:60, f:[100,250] },
+  "제3종일반주거": { b:50, f:[200,300] },
+  "준주거":       { b:70, f:[200,500] },
+  "중심상업":     { b:90, f:[400,1500] },
+  "일반상업":     { b:80, f:[300,1300] },
+  "근린상업":     { b:70, f:[200,900] },
+  "유통상업":     { b:80, f:[200,1100] },
+  "전용공업":     { b:70, f:[150,300] },
+  "일반공업":     { b:70, f:[200,350] },
+  "준공업":       { b:70, f:[200,400] },
+  "보전녹지":     { b:20, f:[50,80] },
+  "생산녹지":     { b:20, f:[50,100] },
+  "자연녹지":     { b:20, f:[50,100] },
+  "보전관리":     { b:20, f:[50,80] },
+  "생산관리":     { b:20, f:[50,100] },
+  "계획관리":     { b:40, f:[50,100] },
+  "농림지역":     { b:20, f:[50,100] },
+  "자연환경보전": { b:20, f:[50,80] }
+};
+var TOOL_INFO = {
+  rent:    { title:"상가·원룸 수익률 계산기", sub:"보증금·월세·매매가를 넣으면 표면 수익률과 내 돈 기준 실질 수익률을 계산합니다." },
+  land:    { title:"토지·임야 평단가 · 용도지역 분석", sub:"면적과 총액으로 ㎡·평 단가를 뽑고, 용도지역 법정 상한으로 건축 가능 규모를 가늠합니다." },
+  factory: { title:"공장 스펙 · 분석 보고서", sub:"대지·건축·연면적과 전력으로 건폐율·용적률·전력밀도·단가를 뽑아 요약합니다." }
+};
+var TOOL_CUR = "rent", TOOL_TEXT = {};
+
+function toolNum(id){
+  var el = document.getElementById(id);
+  if (!el) return 0;
+  var v = parseFloat(String(el.value).replace(/,/g, ""));
+  return isNaN(v) ? 0 : v;
+}
+function toolVal(id){
+  var el = document.getElementById(id);
+  return el ? el.value : "";
+}
+function toolMan(n){   /* 만원 단위 → "4억 5,000만" */
+  if (typeof rtWon === "function") return rtWon(n);
+  n = Math.round(n || 0);
+  return n.toLocaleString("ko-KR") + "만";
+}
+function toolMoney(n){ /* 만원 단위 → "4억 5,000만 원" */
+  return toolMan(n) + " 원";
+}
+function toolPct(n, d){
+  if (!isFinite(n)) return "-";
+  return n.toFixed(d == null ? 2 : d) + "%";
+}
+function toolRow(label, value, cls){
+  return '<div class="tr-row' + (cls ? " " + cls : "") + '"><span>' + label + "</span><b>" + value + "</b></div>";
+}
+function toolBig(label, value){
+  return '<div class="tr-big"><span>' + label + '</span><b>' + value + "</b></div>";
+}
+
+/* ---------- ① 상가·원룸 수익률 ---------- */
+function toolRent(){
+  var box = document.getElementById("rtRes");
+  if (!box) return;
+  var dep = toolNum("rtDep"), mon = toolNum("rtMon"), price = toolNum("rtPrice"),
+      ltv = toolNum("rtLtv"), rate = toolNum("rtRate"), vac = toolNum("rtVac"),
+      taxR = toolNum("rtTax"), cost = toolNum("rtCost");
+  if (price <= 0) { box.innerHTML = toolRow("매매가", "매매가를 넣어 주세요"); return; }
+  var grossYear = mon * 12 * (1 - vac / 100);
+  var tax = price * taxR / 100;
+  var fee = price * 0.009;
+  var total = price + tax + fee;
+  var loan = price * ltv / 100;
+  var interest = loan * rate / 100;
+  var own = total - loan;
+  var netYear = grossYear - interest - cost;
+  var surface = grossYear / price * 100;
+  var real = own > 0 ? netYear / own * 100 : 0;
+  var payback = netYear > 0 ? own / netYear : 0;
+  var monthNet = netYear / 12;
+
+  box.innerHTML = toolBig("내 돈 기준 실질 수익률", toolPct(real))
+    + toolRow("표면 수익률 (매매가 대비)", toolPct(surface))
+    + toolRow("연 임대수익", toolMoney(grossYear) + " <span style='font-weight:700;color:#7A7565'>공실 " + vac + "% 반영</span>")
+    + toolRow("대출 이자 (연)", toolMoney(interest))
+    + toolRow("월 순수익", toolMoney(monthNet), monthNet >= 0 ? "tr-good" : "tr-warn")
+    + toolRow("총투자금", toolMoney(total))
+    + toolRow("취득세 · 중개보수", toolMoney(tax) + " · " + toolMoney(fee))
+    + toolRow("자기자금 (총투자금 − 대출)", toolMoney(own))
+    + toolRow("원금 회수기간", payback > 0 ? payback.toFixed(1) + "년" : "회수 어려움")
+    + '<p class="tool-note">※ 보증금 ' + toolMoney(dep) + "은 임차인에게 돌려줄 돈이라 수익률에서 뺐습니다. "
+    + "월세 " + toolMoney(mon) + " × 12 × (1 − 공실률) − 대출이자 − 연 수선·관리비 = 연 순수익입니다.</p>";
+  TOOL_TEXT.rent = "[상가·원룸 수익률] 매매가 " + toolMoney(price) + " · 보증금 " + toolMoney(dep) + " · 월세 " + toolMoney(mon)
+    + " → 표면 " + toolPct(surface) + " · 실질(자기자금) " + toolPct(real) + " · 월 순수익 " + toolMoney(monthNet);
+}
+
+/* ---------- ② 토지·임야 평단가 ---------- */
+var LAND_KIND = {
+  "대": "바로 건축할 수 있는 대지입니다. 도로 접면(4m 이상), 상·하수도, 건폐율·용적률을 먼저 확인하세요.",
+  "임야": "산지전용허가(또는 산지일시사용신고)와 개발행위허가가 필요합니다. 진입로와 경사도, 입목 상태를 먼저 보세요.",
+  "전": "농지취득자격증명이 필요하고, 농지전용 허가 전에는 건축할 수 없습니다. 영농 여부·진입로를 확인하세요.",
+  "답": "농지취득자격증명이 필요하고, 농지전용 허가 전에는 건축할 수 없습니다. 용수와 배수를 함께 보세요.",
+  "과수원": "농지취득자격증명이 필요하고, 전용 허가 없이는 건축할 수 없습니다. 수목 상태와 진입로를 확인하세요.",
+  "잡종지": "용도 제한이 비교적 자유롭지만, 지자체 조례와 개발행위허가 대상 여부를 확인해야 합니다.",
+  "공장용지": "공장으로 쓰던 땅은 진입로 폭, 전력·용수·폐수 설비, 공장설립 승인 여부를 함께 확인하세요.",
+  "창고용지": "창고로 쓰던 땅은 진입로 폭과 바닥 하중, 전력 설비를 함께 확인하세요."
+};
+function toolLand(){
+  var box = document.getElementById("ldRes");
+  if (!box) return;
+  var area = toolNum("ldArea"), price = toolNum("ldPrice");
+  var kind = toolVal("ldKind"), zone = toolVal("ldZone");
+  var z = ZONE[zone] || ZONE["계획관리"];
+  if (area <= 0) { box.innerHTML = toolRow("면적", "면적을 넣어 주세요"); return; }
+  var pyeong = area / 3.3058;
+  var perM = price / area;
+  var perP = price / pyeong;
+  var maxBuild = area * z.b / 100;
+  var farMin = area * z.f[0] / 100;
+  var farMax = area * z.f[1] / 100;
+
+  box.innerHTML = toolBig("평당 단가", toolMan(perP) + " 원")
+    + toolRow("㎡당 단가", toolMan(perM) + " 원")
+    + toolRow("면적 환산", area.toLocaleString("ko-KR") + "㎡ = " + pyeong.toFixed(1) + "평")
+    + toolRow("총 매매가", toolMoney(price))
+    + toolRow("용도지역", zone + " (건폐율 " + z.b + "% · 용적률 " + z.f[0] + "~" + z.f[1] + "%)")
+    + toolRow("최대 건축면적", maxBuild.toFixed(0) + "㎡ (" + (maxBuild / 3.3058).toFixed(0) + "평)")
+    + toolRow("최대 연면적", farMax.toFixed(0) + "㎡ (" + (farMax / 3.3058).toFixed(0) + "평)")
+    + '<p class="tool-note">※ 지목 ' + kind + " — " + (LAND_KIND[kind] || "지목별 확인 사항은 상담으로 안내해 드립니다.") + "</p>";
+  TOOL_TEXT.land = "[토지·임야] " + area.toLocaleString("ko-KR") + "㎡(" + pyeong.toFixed(1) + "평) · " + kind + " · " + zone
+    + " · 매매가 " + toolMoney(price) + " → ㎡당 " + toolMan(perM) + " 원 · 평당 " + toolMan(perP) + " 원"
+    + " · 최대 건축면적 " + maxBuild.toFixed(0) + "㎡ · 최대 연면적 " + farMax.toFixed(0) + "㎡";
+}
+
+/* ---------- ③ 공장 스펙 ---------- */
+function toolFactory(){
+  var box = document.getElementById("fcRes");
+  if (!box) return;
+  var site = toolNum("fcSite"), build = toolNum("fcBuild"), far = toolNum("fcFar");
+  var zone = toolVal("fcZone"), power = toolNum("fcPower"), floor = toolNum("fcFloor");
+  var price = toolNum("fcPrice"), rent = toolVal("fcRent");
+  var z = ZONE[zone] || ZONE["계획관리"];
+  if (site <= 0) { box.innerHTML = toolRow("대지면적", "대지면적을 넣어 주세요"); return; }
+  var bc = build / site * 100;
+  var fr = far / site * 100;
+  var perM = price > 0 ? price / site : 0;
+  var perP = price > 0 ? price / (site / 3.3058) : 0;
+  var dens = power / site;
+  var overB = bc > z.b + 0.05;
+  var overF = fr > z.f[1] + 0.05;
+
+  box.innerHTML = toolBig("공장 스펙 요약", (build > 0 ? bc.toFixed(1) + "% 건폐" : "-") + " · " + (far > 0 ? fr.toFixed(1) + "% 용적" : "-"))
+    + toolRow("대지 · 건축 · 연면적", site.toLocaleString("ko-KR") + " / " + build.toLocaleString("ko-KR") + " / " + far.toLocaleString("ko-KR") + "㎡")
+    + toolRow("건폐율 (법정 상한 " + z.b + "%)", toolPct(bc, 1), overB ? "tr-warn" : "tr-good")
+    + toolRow("용적률 (법정 " + z.f[0] + "~" + z.f[1] + "%)", toolPct(fr, 1), overF ? "tr-warn" : "tr-good")
+    + toolRow("㎡당 · 평당 단가", (price > 0 ? toolMan(perM) + " · " + toolMan(perP) + " 원" : "-"))
+    + toolRow("계약전력 밀도", dens.toFixed(2) + " kW/㎡ (" + floor + "층)")
+    + toolRow("보증금 · 월세", rent ? rent : "매매 물건")
+    + '<p class="tool-note">' + (overB || overF
+        ? "⚠ 법정 상한을 넘는 값입니다. 기존 건축물(적법하게 허가된 것)인지, 조례 완화 대상인지 확인이 필요합니다."
+        : "법정 상한 이내입니다. 공장설립 승인과 용도지역 제한, 전력·용수·폐수 협의를 함께 확인하세요.")
+    + " 전력밀도 " + dens.toFixed(2) + " kW/㎡는 기계 가동 여력을 가늠하는 참고 지표입니다.</p>";
+  TOOL_TEXT.factory = "[공장 스펙] " + zone + " · 대지 " + site.toLocaleString("ko-KR") + "㎡ · 건축 " + build.toLocaleString("ko-KR")
+    + "㎡ · 연면적 " + far.toLocaleString("ko-KR") + "㎡ · 계약전력 " + power + "kW(" + dens.toFixed(2) + "kW/㎡) · " + floor + "층"
+    + (price > 0 ? " · 매매가 " + toolMoney(price) + " (㎡당 " + toolMan(perM) + " 원 · 평당 " + toolMan(perM * 3.3058) + " 원)" : "")
+    + " → 건폐율 " + toolPct(bc, 1) + " / 용적률 " + toolPct(fr, 1) + " (법정 상한 " + z.b + "% · " + z.f[1] + "%)";
+}
+
+function toolCalcAll(){
+  try { toolRent(); } catch (e) {}
+  try { toolLand(); } catch (e) {}
+  try { toolFactory(); } catch (e) {}
+}
+function toolFillZones(){
+  var sels = document.querySelectorAll("select[data-zone]");
+  for (var i = 0; i < sels.length; i++) {
+    if (sels[i].options.length) continue;
+    var html = "";
+    for (var k in ZONE) {
+      if (!Object.prototype.hasOwnProperty.call(ZONE, k)) continue;
+      html += '<option value="' + k + '">' + k + '</option>';
+    }
+    sels[i].innerHTML = html;
+    sels[i].value = "계획관리";
+  }
+}
+function toolTab(id){
+  if (!TOOL_INFO[id]) id = "rent";
+  TOOL_CUR = id;
+  var t = TOOL_INFO[id];
+  var h = document.getElementById("toolTitle"), s = document.getElementById("toolSub");
+  if (h) h.textContent = t.title;
+  if (s) s.textContent = t.sub;
+  var tabs = document.querySelectorAll("#toolTabs [data-tool]");
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].classList.toggle("on", tabs[i].getAttribute("data-tool") === id);
+  }
+  var panes = document.querySelectorAll("#toolOv .tool-pane");
+  for (var j = 0; j < panes.length; j++) {
+    panes[j].hidden = (panes[j].getAttribute("data-tpane") !== id);
+  }
+  toolCalcAll();
+}
+function toolOpen(id){
+  var ov = document.getElementById("toolOv");
+  if (!ov) return;
+  toolFillZones();
+  ov.hidden = false;
+  toolTab(id || "rent");
+  if (ov.scrollTop) ov.scrollTop = 0;
+  if (document.body) document.body.style.overflow = "hidden";
+}
+function toolClose(){
+  var ov = document.getElementById("toolOv");
+  if (ov) ov.hidden = true;
+  if (document.body) document.body.style.overflow = "";
+}
+function toolAsk(id){
+  var text = TOOL_TEXT[id] || "";
+  if (!text) text = "[" + (TOOL_INFO[id] ? TOOL_INFO[id].title : "분석 도구") + "] 조건 상담 요청";
+  toolClose();
+  var fi = document.getElementById("f-item");
+  if (fi) fi.value = text;
+  if (typeof inquireItem === "function" && !fi) { inquireItem(text); return; }
+  var c = document.getElementById("consult");
+  if (c && c.scrollIntoView) c.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function toolCopyMsg(btn, msg){
+  if (!btn) return;
+  var old = btn.getAttribute("data-label") || btn.textContent;
+  btn.setAttribute("data-label", old);
+  btn.textContent = msg;
+  clearTimeout(btn._t);
+  btn._t = setTimeout(function(){ btn.textContent = old; }, 2600);
+}
+function toolCopy(text, btn){
+  if (!text) return;
+  function fb(){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "readonly");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(ta);
+      toolCopyMsg(btn, ok ? "✅ 복사됨" : "길게 눌러 복사해 주세요");
+      return;
+    } catch (e) {}
+    toolCopyMsg(btn, "길게 눌러 복사해 주세요");
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toolCopyMsg(btn, "✅ 복사됨"); }, fb);
+      return;
+    }
+  } catch (e) {}
+  fb();
+}
+(function toolInit(){
+  toolFillZones();
+  var ov = document.getElementById("toolOv");
+  if (ov) {
+    ov.addEventListener("click", function(e){ if (e.target === ov) toolClose(); });
+    ov.addEventListener("input", function(e){
+      var pane = e.target.closest ? e.target.closest(".tool-pane") : null;
+      if (!pane) return;
+      var id = pane.getAttribute("data-tpane");
+      if (id === "rent") toolRent();
+      else if (id === "land") toolLand();
+      else if (id === "factory") toolFactory();
+    });
+    ov.addEventListener("change", function(e){
+      var pane = e.target.closest ? e.target.closest(".tool-pane") : null;
+      if (!pane) return;
+      var id = pane.getAttribute("data-tpane");
+      if (id === "rent") toolRent();
+      else if (id === "land") toolLand();
+      else if (id === "factory") toolFactory();
+    });
+  }
+  var close = document.getElementById("toolClose");
+  if (close) close.addEventListener("click", toolClose);
+  var cp = document.getElementById("fcCopy");
+  if (cp) cp.addEventListener("click", function(){ toolCopy(TOOL_TEXT.factory, cp); });
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var card = t.closest(".tool-card[data-tool], #toolTabs [data-tool]");
+    if (card && card.tagName === "BUTTON") { e.preventDefault(); toolOpen(card.getAttribute("data-tool")); return; }
+    var ask = t.closest("[data-tool-ask]");
+    if (ask) { e.preventDefault(); toolAsk(ask.getAttribute("data-tool-ask")); }
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    var ov = document.getElementById("toolOv");
+    if (ov && !ov.hidden) toolClose();
+  });
+  toolCalcAll();
+})();
+
 /* ===== 🎬 슬림 배너 → 영상 모달 ===== */
 (function vidInit(){
   var open = document.getElementById("vidOpen");
@@ -2181,30 +3675,30 @@ function passesBase(item, q){
 function render(){
   const grid = document.getElementById("listingGrid");
   const q = qText.trim().toLowerCase();
-  let pool = LISTINGS.filter(item => passesBase(item, q) && sajuPass(item));
-  if(SAJU.elem) pool = pool.slice().sort((a, b) => sajuScore(b) - sajuScore(a));
+  let pool = LISTINGS.filter(item => passesBase(item, q) && pickPass(item));
+  if(PICK.mode) pool = pool.slice().sort((a, b) => pickScore(b) - pickScore(a));
   const filtered = jmcSortList(pool);
   const cntEl = document.getElementById("countLabel");
   if(cntEl){
     let head = (onlyTrade ? `실거래 근접 ${filtered.length}건` : `총 ${filtered.length}건`);
     if(under3) head = `💎 3억 이하 ${filtered.length}건`;
-    if(SAJU.elem) head = `${SAJU_MAP[SAJU.elem].ico} ${SAJU.elem} 맞춤 ${filtered.length}건`;
+    if(PICK.mode) head = pickHead(filtered.length);
     cntEl.textContent = head + jmcSortLabel();
   }
   const heroCnt = document.getElementById("heroCount");
   if(heroCnt) heroCnt.textContent = LISTINGS.length + "건";
   if(!filtered.length){
     let msg = `<div class="empty">조건에 맞는 매물이 없습니다. '전체'를 누르시거나 아래 폼으로 희망 조건을 남겨주세요!</div>`;
-    if(SAJU.elem){
+    if(PICK.mode){
       const alt = LISTINGS.filter(item => passesBase(item, q)).length;
-      msg = `<div class="empty">‘${SAJU.elem}’ 사주 필터에 맞는 매물이 지금 없습니다.<br>${alt ? `사주 필터만 빼면 같은 조건에서 <b>${alt}건</b>이 있습니다. ` : ""}사주 패널의 ✕를 누르거나 아래 폼으로 희망 조건을 남겨주세요.</div>`;
+      msg = `<div class="empty">‘${pickModeName()}’ 맞춤에 맞는 매물이 지금 없습니다.<br>${alt ? `맞춤만 빼면 같은 조건에서 <b>${alt}건</b>이 있습니다. ` : ""}맞춤 패널의 ✕를 누르거나 아래 폼으로 희망 조건을 남겨주세요.</div>`;
     }
     grid.innerHTML = msg;
     return;
   }
   grid.innerHTML = filtered.map(item => {
     const label = `[${item.area}] ${item.title} ${item.dong} (${item.type} ${item.price})`;
-    const sajuTag = SAJU.elem ? `<span class="b-saju">${SAJU_MAP[SAJU.elem].ico} ${SAJU.elem} ${SAJU_MAP[SAJU.elem].theme}</span>` : "";
+    const pickTag = PICK.mode ? `<span class="b-saju">${pickBadge()}</span>` : "";
     return `
       <article class="lcard"${(typeof jsxAttr === "function" ? ` data-jsx-card="${jsxAttr(jsxKey(item))}"` : "")}>
         <div>
@@ -2212,7 +3706,7 @@ function render(){
             <div class="badges">
               <span class="b-type ${typeClass(item.type)}">${item.type}</span>
               <span class="b-area">${item.area}</span>
-              ${sajuTag}
+              ${pickTag}
             </div>
             <span class="b-date">${item.date} 확인</span>
           </div>
@@ -2221,6 +3715,7 @@ function render(){
           <div class="lspec">${item.spec}</div>
           ${jmcCalcBtn(item)}
           ${rtTradeHtml(item)}
+          ${ltoolsHtml(item)}
           ${(typeof jsxPickBtn === "function" ? jsxPickBtn(item) : "")}
         </div>
         <div class="lactions">
@@ -2250,6 +3745,7 @@ function renderBargains(){
           <div class="breason">${b.reason}</div>
           ${rtMiniBadge(b)}
           ${jmcCalcBtn(b)}
+          ${ltoolsHtml(b, true)}
         </div>
         <div class="lactions">
           <button class="lbtn jsx-sbtn" type="button" data-jsx-item="${i}">🎬 이 급매물 쇼츠</button>
@@ -3367,7 +4863,7 @@ function qtSync(){
     var on = k === "under3" ? !!under3
       : k === "view" ? !!selFeat.view
       : k === "nopi" ? !!selFeat.bargain
-      : k === "saju" ? !!SAJU.elem
+      : k === "saju" ? !!PICK.mode
       : false;
     tags[i].classList.toggle("active", on);
     tags[i].setAttribute("aria-pressed", on ? "true" : "false");
