@@ -1279,7 +1279,7 @@
   }
 
 
-/* ===== 📞 전화 목록 일괄 입력 · 피클 순차 연락 요청 ===== */
+/* ===== 📞 전화 목록 일괄 입력 · AI비서 순차 연락 요청 ===== */
 .cl-sec{padding:18px 0 6px}
 .cl-card{
   --cl-ink:#0A2E29; --cl-mut:#7A7565; --cl-line:#E7DCC6; --cl-gold:#A9822C;
@@ -1815,13 +1815,13 @@
   </section>
 
 
-  <!-- 📞 전화 목록 일괄 입력 · 피클 순차 연락 요청 -->
+  <!-- 📞 전화 목록 일괄 입력 · AI비서 순차 연락 요청 -->
   <section class="cl-sec" id="calllist">
     <div class="cl-card">
       <div class="cl-head">
         <span class="cl-kicker">📞 순차 연락 요청</span>
-        <h2>전화할 명단을 <b>한 번에 정리</b>해 피클에 맡기기</h2>
-        <p class="cl-sub">명단을 담고 요청서를 복사해 피클 채팅에 보내면, 영업시간 중 순서대로 전화해 결과를 표로 보고합니다.</p>
+        <h2>전화할 명단을 <b>한 번에 정리</b>해 AI비서에 맡기기</h2>
+        <p class="cl-sub">명단을 담고 요청서를 복사해 AI비서 채팅에 보내면, 영업시간 중 순서대로 전화해 결과를 표로 보고합니다.</p>
       </div>
 
       <div class="cl-body">
@@ -1874,11 +1874,11 @@
         <p class="cl-empty" id="clEmpty">아직 명단이 비어 있습니다. 위에서 한 건씩 담거나, 여러 줄을 붙여넣어 주세요.</p>
 
         <div class="cl-actions">
-          <button class="cl-btn cl-copy" type="button" id="clCopy">📋 피클에 보낼 요청서 복사</button>
+          <button class="cl-btn cl-copy" type="button" id="clCopy">📋 AI비서에 보낼 요청서 복사</button>
           <button class="cl-btn cl-csv" type="button" id="clCsv">📥 명단 CSV 내려받기</button>
         </div>
 
-        <p class="cl-honest">정적 화면에서 자동 발신되지 않으며, 복사한 요청서를 피클 채팅에 붙여 넣으면 피클 AI 비서가 영업시간에 순차 통화 후 결과를 보고합니다.</p>
+        <p class="cl-honest">정적 화면에서 자동 발신되지 않으며, 복사한 요청서를 AI비서 채팅에 붙여 넣으면 AI비서가 영업시간에 순차 통화 후 결과를 보고합니다.</p>
         <p class="cl-save">명단은 이 화면(내 기기)에만 저장되고 저절로 밖으로 나가지 않습니다. 지우면 바로 사라집니다.</p>
       </div>
     </div>
@@ -1887,10 +1887,10 @@
   <div class="cl-ov" id="clOv" hidden>
     <div class="cl-sheet" role="dialog" aria-modal="true" aria-labelledby="clSheetTitle">
       <div class="cl-sheet-top">
-        <h2 id="clSheetTitle">📋 피클에 보낼 요청서</h2>
+        <h2 id="clSheetTitle">📋 AI비서에 보낼 요청서</h2>
         <button class="cl-x" type="button" id="clSheetClose" aria-label="닫기">✕</button>
       </div>
-      <p class="cl-sheet-note">아래 글을 길게 눌러 전체를 선택해 복사한 뒤, 피클 채팅에 붙여넣어 보내 주세요.</p>
+      <p class="cl-sheet-note">아래 글을 길게 눌러 전체를 선택해 복사한 뒤, AI비서 채팅에 붙여넣어 보내 주세요.</p>
       <textarea class="cl-sheet-ta" id="clSheetTa" readonly></textarea>
       <div class="cl-sheet-btns">
         <button class="cb" type="button" id="clSheetCopy">📋 다시 복사</button>
@@ -6463,7 +6463,7 @@ function jsxFinish(blob, ext, withVoice) {
   if (ext === "mp4") {
     jsxSetStatus("🎉 " + Math.round(jsxState.dur) + "초 MP4 완성 (" + mb + "MB · " + sound + ") — 아래 [⬇ 영상 파일 저장]을 눌러 갤러리에 저장하세요.");
   } else {
-    jsxSetStatus("🎉 " + Math.round(jsxState.dur) + "초 WebM 완성 (" + mb + "MB · " + sound + ") — 이 브라우저는 WebM으로 저장돼요. 유튜브에서 길이가 짧게 보이면 크롬에서 다시 저장하거나 피클에 MP4를 요청해 주세요.");
+    jsxSetStatus("🎉 " + Math.round(jsxState.dur) + "초 WebM 완성 (" + mb + "MB · " + sound + ") — 이 브라우저는 WebM으로 저장돼요. 유튜브에서 길이가 짧게 보이면 크롬에서 다시 저장하거나 AI비서에 MP4를 요청해 주세요.");
   }
   try { if (a) a.click(); } catch (e) {}
 }
@@ -6865,9 +6865,9 @@ document.addEventListener("keydown", function (e) {
 <!-- 매물 쇼츠 한국어 목소리 목차(자동 생성: voice-map.js) -->
 <script src="voice-map.js"></script>
 <script>
-/* ===== 📞 전화 목록 일괄 입력 · 피클 순차 연락 요청 (CALL:LIST:START)
-   명단을 이 화면에서 정리해 ① 피클에 붙여 넣을 요청서 ② CSV로 넘긴다.
-   · 이 화면은 전화를 걸지 않는다. 요청서를 피클 채팅에 보내면 피클이 순차 통화한다.
+/* ===== 📞 전화 목록 일괄 입력 · AI비서 순차 연락 요청 (CALL:LIST:START)
+   명단을 이 화면에서 정리해 ① AI비서에 붙여 넣을 요청서 ② CSV로 넘긴다.
+   · 이 화면은 전화를 걸지 않는다. 요청서를 AI비서 채팅에 보내면 AI비서가 순차 통화한다.
    · 명단은 이 화면(localStorage)에만 남고 서버로 보내지 않는다. 최대 30건. */
 (function(){
   var MAX = 30;
@@ -7121,7 +7121,7 @@ document.addEventListener("keydown", function (e) {
     err("");
     return true;
   }
-  var LABEL_COPY = "📋 피클에 보낼 요청서 복사";
+  var LABEL_COPY = "📋 AI비서에 보낼 요청서 복사";
   function flash(btn, msg, back){
     if (!btn) return;
     btn.textContent = msg;
@@ -7135,14 +7135,14 @@ document.addEventListener("keydown", function (e) {
     function fallback(){ openSheet(txt); flash(btn, "아래 글을 길게 눌러 복사", LABEL_COPY); }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function(){ flash(btn, "✅ 복사됨 · 피클에 붙여넣기", LABEL_COPY); }, function(){
-          if (legacyCopy(txt)) flash(btn, "✅ 복사됨 · 피클에 붙여넣기", LABEL_COPY);
+        navigator.clipboard.writeText(txt).then(function(){ flash(btn, "✅ 복사됨 · AI비서에 붙여넣기", LABEL_COPY); }, function(){
+          if (legacyCopy(txt)) flash(btn, "✅ 복사됨 · AI비서에 붙여넣기", LABEL_COPY);
           else fallback();
         });
         return;
       }
     } catch (e) {}
-    /* 클립보드 API가 없는 화면(피클 미니앱 등)은 글상자를 바로 띄워 길게 눌러 복사하게 한다 */
+    /* 클립보드 API가 없는 화면(AI비서 미니앱 등)은 글상자를 바로 띄워 길게 눌러 복사하게 한다 */
     fallback();
   }
 
