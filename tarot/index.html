@@ -948,7 +948,7 @@ function resetTable(){
   var tc=el('tableCard'), res=el('result');
   if(tc) tc.hidden=true;
   if(res) res.innerHTML='';
-  var fan=el('fanBox'); if(fan){ fan.innerHTML=''; fan.onclick=null; }
+  var fan=el('fanBox'); if(fan){ fan.innerHTML=''; fan.onclick=null; fan.hidden=false; }
   var slots=el('slots'); if(slots){ slots.hidden=true; slots.innerHTML=''; }
   var ra=el('revealAllBtn'); if(ra) ra.hidden=true;
   var again=el('againBtn'); if(again) again.hidden=true;
@@ -964,6 +964,7 @@ function beginShuffle(){
   el('againBtn').hidden=true;
   var sub=el('fanSub'); if(sub) sub.textContent='';
   var title=el('tableTitle'), tsub=el('tableSub');
+  fan.hidden=false;
   fan.innerHTML='<div class="shuf-stack"><i></i><i></i><i></i><i></i></div>';
   if(title) title.textContent='카드를 섞고 있습니다';
   if(tsub) tsub.textContent='잠시만 기다려 주십시오';
@@ -984,6 +985,7 @@ function beginShuffle(){
 
 function dealFan(){
   var fan=el('fanBox');
+  fan.hidden=false;
   var title=el('tableTitle'), tsub=el('tableSub'), sub=el('fanSub');
   title.textContent='한 장을 고르십시오';
   tsub.textContent='마음이 가는 카드를 그대로 누르십시오';
@@ -1016,10 +1018,11 @@ function pickOne(k, node){
   var fan=el('fanBox');
   setTimeout(function(){
     fan.innerHTML='';
+    fan.hidden=true;
     var title=el('tableTitle'), tsub=el('tableSub'), sub=el('fanSub');
-    title.textContent='카드가 나왔습니다';
-    tsub.textContent=esc(c.ko)+' · '+(d.rev?'역위치':'정위치');
-    sub.textContent='결과를 아래에 펼쳤습니다';
+    if(title) title.textContent='카드가 나왔습니다';
+    if(tsub) tsub.textContent=esc(c.ko)+' · '+(d.rev?'역위치':'정위치');
+    if(sub) sub.textContent='결과를 아래에 펼쳤습니다';
     renderResult({ domain:STATE.domain, spread:1, cards:[{n:d.n,rev:d.rev,pos:0}], ts:new Date() });
     saveLast({ domain:STATE.domain, spread:1, cards:[{n:d.n,rev:d.rev}], ts:new Date().toISOString() });
   },240);
@@ -1032,6 +1035,7 @@ function dealSlots(){
   tsub.textContent='과거 · 현재 · 조언';
   sub.textContent='카드를 하나씩 눌러도 되고, 아래 버튼으로 한 번에 펼쳐도 됩니다';
   fan.innerHTML='';
+  fan.hidden=true;
   slots.hidden=false;
   STATE.flipped=0;
   var html='';
