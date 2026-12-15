@@ -817,41 +817,64 @@
     #samsungGuideModal a[style*="color:#0F5248"] { color: #6FD8C4 !important; }
     #samsungGuideModal [style*="color:var(--muted)"] { color: #9DB8B1 !important; }
   }
-  /* 좁은 폭: 분양 바는 2줄까지, 비교표는 MDD 열까지 한 화면에 */  @media (max-width: 520px) {
-    .top-ad-slim .tas-txt { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; }
+  /* 좁은 폭: 비교표는 MDD 열까지 한 화면에 */
+  @media (max-width: 520px) {
     .table-wrap table { font-size: 11px; }
     .table-wrap th, .table-wrap td { padding: 7px 4px; }
     .table-wrap th:first-child, .table-wrap td:first-child { white-space: normal; word-break: keep-all; max-width: 92px; }
   }
   .brand-purpose { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.6; word-break: keep-all; }
-  /* 초슬림 분양 1줄 바 */
-  .top-ad-slim {
-    display: flex; align-items: center; gap: 7px; min-width: 0;
-    background: linear-gradient(135deg, #0A302B 0%, #0E423B 62%, #0F5248 100%);
-    color: #fff; border: 1px solid rgba(255, 205, 188, 0.22); border-radius: 10px;
-    padding: 6px 9px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(10, 48, 43, 0.16);
-    font-size: 11.5px; font-weight: 700; line-height: 1.25;
+  /* ===== 🔥 2026-12-15: 1번 최우선 분양 히어로(확대) · 2번 안내는 마이크로 배지로 축소 ===== */
+  /* 1번 · 여수 소제지구 중흥S-클래스 우미린 — 카드 전체를 누르면 분양 사이트로 이동 */
+  .umi-hero {
+    position: relative; display: block; overflow: hidden; isolation: isolate;
+    margin: 0 0 12px; padding: 14px 15px 15px; border-radius: 17px;
+    background:
+      radial-gradient(125% 95% at 100% 0%, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0) 58%),
+      linear-gradient(142deg, #06302A 0%, #0A3C35 46%, #0F5548 100%);
+    border: 1.5px solid #D4AF37;
+    box-shadow: 0 12px 28px rgba(6, 34, 30, 0.34), inset 0 1px 0 rgba(255, 226, 138, 0.20);
+    color: #F2FBF7; color-scheme: only dark; text-decoration: none;
   }
-  .tas-tag { flex: 0 0 auto; font-size: 9px; font-weight: 900; letter-spacing: 0.04em; color: #FBBF24; border: 1px solid rgba(251, 191, 36, 0.5); border-radius: 4px; padding: 1px 4px; }
-  .tas-txt { flex: 1 1 auto; min-width: 0; color: #EAF6F2; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tas-txt b { font-weight: 900; color: #fff; }
-  /* color-scheme: only dark → 브라우저의 자동 어둡게(auto dark)가 금색 버튼을 덮어쓰지 않게 한다 */
-  .tas-call { color-scheme: only dark; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 999px; background-color: #F5D576; background-image: linear-gradient(135deg, #FCD34D 0%, #FBBF24 100%); color: #0B241E; text-decoration: none; font-weight: 900; font-size: 11.5px; white-space: nowrap; }
-  /* 다크모드·자동 어둡게 처리에서도 전화 버튼은 금색 바탕 + 짙은 글자로 또렷하게 */
+  .umi-hero::after {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, #D4AF37 0%, #FFCDBC 50%, #D4AF37 100%);
+  }
+  .uh-hit { position: absolute; inset: 0; z-index: 1; border-radius: 17px; background: transparent; }
+  .uh-hit:active { background: rgba(255, 255, 255, 0.07); }
+  .uh-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 2px 0 10px; }
+  .uh-ad { flex: 0 0 auto; font-size: 9px; font-weight: 900; letter-spacing: 0.06em; color: #0B241E; -webkit-text-fill-color: #0B241E; background: #D4AF37; border-radius: 4px; padding: 1.5px 4.5px; }
+  .uh-badge { font-size: 10.8px; font-weight: 900; letter-spacing: -0.01em; color: #FFE9A8; -webkit-text-fill-color: #FFE9A8; background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.62); border-radius: 999px; padding: 2.5px 9px; }
+  .uh-kicker { display: block; font-size: 12.8px; font-weight: 800; letter-spacing: 0.02em; color: #FFCDBC; -webkit-text-fill-color: #FFCDBC; margin: 0 0 1px; }
+  .uh-title { margin: 0; font-size: 22.5px; font-weight: 900; line-height: 1.2; letter-spacing: -0.035em; color: #FFFFFF; -webkit-text-fill-color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22); word-break: keep-all; }
+  .uh-spec { display: block; margin: 5px 0 0; font-size: 10.8px; font-weight: 700; letter-spacing: -0.005em; color: #B9DCCF; -webkit-text-fill-color: #B9DCCF; }
+  .uh-price-row { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; margin: 11px 0 9px; padding: 9px 11px 10px; border-radius: 12px; background: rgba(0, 0, 0, 0.30); border: 1px solid rgba(212, 175, 55, 0.38); }
+  .uh-price-label { font-size: 10.5px; font-weight: 900; letter-spacing: 0.05em; color: #8FD3BE; -webkit-text-fill-color: #8FD3BE; }
+  .uh-price { font-size: 23px; font-weight: 900; line-height: 1.1; letter-spacing: -0.04em; color: #FFE28A; -webkit-text-fill-color: #FFE28A; font-variant-numeric: tabular-nums; }
+  .uh-price-suf { font-size: 12px; font-weight: 800; color: #FFCDBC; -webkit-text-fill-color: #FFCDBC; }
+  .uh-list { list-style: none; margin: 0 0 9px; padding: 0; display: grid; gap: 5px; }
+  .uh-list li { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; line-height: 1.32; color: #EAF6F2; -webkit-text-fill-color: #EAF6F2; word-break: keep-all; }
+  .uh-list li i { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; font-style: normal; font-size: 9px; font-weight: 900; color: #FFE28A; -webkit-text-fill-color: #FFE28A; background: rgba(212, 175, 55, 0.22); border: 1px solid rgba(212, 175, 55, 0.62); }
+  .uh-list li b { font-weight: 900; color: #FFFFFF; -webkit-text-fill-color: #FFFFFF; }
+  .uh-list li em { font-style: normal; font-size: 11px; font-weight: 800; color: #9FD9C6; -webkit-text-fill-color: #9FD9C6; }
+  .uh-hook { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 12px; padding: 8px 10px; border-radius: 10px; background: linear-gradient(135deg, rgba(212, 175, 55, 0.20), rgba(255, 205, 188, 0.09)); border: 1px solid rgba(212, 175, 55, 0.48); font-size: 11.6px; font-weight: 800; line-height: 1.5; color: #FFE9A8; -webkit-text-fill-color: #FFE9A8; word-break: keep-all; }
+  .uh-actions { position: relative; z-index: 3; display: grid; gap: 7px; }
+  .uh-btn { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 11px 10px; border-radius: 11px; text-align: center; text-decoration: none; font-size: 13.4px; font-weight: 900; letter-spacing: -0.02em; }
+  .uh-btn.main { color-scheme: only dark; color: #0B241E; -webkit-text-fill-color: #0B241E; background-color: #F5D576; background-image: linear-gradient(135deg, #FFE9A8 0%, #F7CD4E 52%, #D4AF37 100%); border: 1px solid #FFE9A8; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.55); forced-color-adjust: none; }
+  .uh-btn.main:active { transform: scale(0.99); filter: brightness(0.97); }
+  .uh-btn.call { color-scheme: only dark; color: #FFE9A8; -webkit-text-fill-color: #FFE9A8; background: rgba(255, 255, 255, 0.07); border: 1.5px solid rgba(212, 175, 55, 0.68); font-size: 13px; forced-color-adjust: none; }
+  @media (min-width: 560px) {
+    .uh-title { font-size: 25px; }
+    .uh-price { font-size: 26px; }
+    .uh-list { grid-template-columns: 1fr 1fr; }
+    .uh-actions { grid-template-columns: 1.25fr 1fr; }
+  }
   @media (prefers-color-scheme: dark) {
-    .top-ad-slim .tas-call {
-      background: #F5D576 !important;
-      background-image: linear-gradient(135deg, #F5D576 0%, #D4AF37 100%) !important;
-      color: #0B241E !important;
-      -webkit-text-fill-color: #0B241E !important;
-      border: 1px solid #FFE9A8 !important;
-      box-shadow: 0 1px 0 rgba(11, 36, 30, 0.45) !important;
-      forced-color-adjust: none;
-      filter: none !important;
-      opacity: 1 !important;
-    }
+    /* 다크·자동 어둡게에서도 딥 에메랄드 + 샴페인 골드 대비를 그대로 */
+    .umi-hero { border-color: #E7C766; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 226, 138, 0.22); }
   }
-  .top-ad-slim .tas-call { forced-color-adjust: none; -webkit-text-fill-color: #0B241E; }
+  /* 2번 · 교육용 안내는 한 줄 마이크로 텍스트(11px, 패딩 최소)로 */
+  .badge.micro { font-size: 11px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text-muted); }
   /* 🔮 상단 AI 주역 주식운세 배너 (좌 썸네일 + 우 링크) */
   .ai-fortune-banner {
     display: flex; align-items: center; gap: 10px; min-width: 0;
@@ -995,11 +1018,30 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="top-ad-slim" role="region" aria-label="여수 소제지구 중흥S-클래스 우미린 분양 안내">
-    <span class="tas-tag">AD</span>
-    <a class="tas-txt" href="https://etf21-debug.github.io/-/" target="_blank" rel="noopener">🏢 여수 소제지구 <b>중흥S-클래스 우미린</b> · 유옥 대표</a>
-    <a class="tas-call" href="tel:010-4605-2925">📞 010-4605-2925</a>
-  </div>
+  <!-- 🔥 1번 · 언제나 최우선 업무: 여수 소제지구 중흥S-클래스 우미린 분양 (카드 전체 클릭 → 분양 사이트) -->
+  <section class="umi-hero" role="region" aria-label="여수 소제지구 중흥S-클래스 우미린 분양 — 3억 9,250만 원부터 · 계약금 1,000만 원 입주 시까지 · 중도금 60% 무이자">
+    <a class="uh-hit" href="https://etf21-debug.github.io/-/" target="_blank" rel="noopener" aria-label="여수 소제지구 중흥S-클래스 우미린 분양 혜택·동호수 바로 보기 (새 창)"></a>
+    <div class="uh-top">
+      <span class="uh-ad">AD</span>
+      <span class="uh-badge">🔥 여수 최우선 분양 · 분양가상한제</span>
+    </div>
+    <span class="uh-kicker">여수 소제지구</span>
+    <h2 class="uh-title">중흥S-클래스 우미린</h2>
+    <span class="uh-spec">84 · 109 · 135㎡ · A3 1,095세대 · A4 584세대</span>
+    <div class="uh-price-row">
+      <span class="uh-price-label">분양가</span>
+      <span class="uh-price">3억 9,250만 원</span><span class="uh-price-suf">부터</span>
+    </div>
+    <ul class="uh-list">
+      <li><i>✓</i><span><b>계약금 1,000만 원</b> <em>입주 시까지</em></span></li>
+      <li><i>✓</i><span><b>중도금 60% 무이자</b></span></li>
+    </ul>
+    <p class="uh-hook">💡 2024 죽림보다 평당가 낮게 나온 소제 유일 대단지 · 로열동 상담</p>
+    <div class="uh-actions">
+      <a class="uh-btn main" href="https://etf21-debug.github.io/-/" target="_blank" rel="noopener">🏠 분양 혜택·동호수 바로 보기 →</a>
+      <a class="uh-btn call" href="tel:010-4605-2925">📞 유옥 대표 010-4605-2925</a>
+    </div>
+  </section>
 
   <header>
     <div class="brand-text" style="width:100%;">
@@ -1027,7 +1069,7 @@
         </div>
       </div>
       <div class="badge-row" style="margin:8px 0 0;">
-        <span class="badge">📚 교육·강의용 시뮬레이터 (투자 권유 아님)</span>
+        <span class="badge micro">📚 교육·강의용 시뮬레이터 · 투자 권유 아님</span>
       </div>
     </div>
   </header>
