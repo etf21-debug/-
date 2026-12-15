@@ -893,6 +893,12 @@ function josa(word){ /* 받치임 여부로 이/가 판별 */
   if(!(c>=0xAC00 && c<=0xD7A3)) return '이';
   return ((c-0xAC00)%28>0) ? '이' : '가';
 }
+function josaRo(word){ /* 로/으로 판별 (ㄹ 받치임은 로) */
+  var s=String(word||''), c=s.charCodeAt(s.length-1);
+  if(!(c>=0xAC00 && c<=0xD7A3)) return '로';
+  var jong=(c-0xAC00)%28;
+  return (jong===0 || jong===8) ? '로' : '으로';
+}
 function rnd(n){ return Math.floor(Math.random()*n); }
 function shuffle(a){
   for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; }
@@ -1155,7 +1161,7 @@ function renderResult(data){
     });
     html+='</div>';
     var a=CARDS[data.cards[0].n], b=CARDS[data.cards[1].n], cc=CARDS[data.cards[2].n];
-    html+='<div class="quote"><div class="k">세 장의 종합</div><p>과거의 「'+esc(a.ko)+'」'+josa(a.ko)+' 남긴 씨앗이 현재의 「'+esc(b.ko)+'」로 이어지고, 조언의 「'+esc(cc.ko)+'」'+josa(cc.ko)+' 다음 한 수를 가리킵니다. '+esc(CLOSE[domain]||CLOSE.all)+'</p></div>';
+    html+='<div class="quote"><div class="k">세 장의 종합</div><p>과거의 「'+esc(a.ko)+'」'+josa(a.ko)+' 남긴 씨앗이 현재의 「'+esc(b.ko)+'」'+josaRo(b.ko)+' 이어지고, 조언의 「'+esc(cc.ko)+'」'+josa(cc.ko)+' 다음 한 수를 가리킵니다. '+esc(CLOSE[domain]||CLOSE.all)+'</p></div>';
     var adv=data.cards[2], advC=CARDS[adv.n], advS=adv.rev?advC.rev:advC.up;
     html+='<div class="advice"><div class="k">오늘 할 한 가지 · 조언 카드가 이끄는 대로</div><p>'+esc(advS.today)+'</p></div>';
     html+='<div class="block"><h3><span class="dot"></span>지금 카드가 하는 말</h3><p>'+esc((data.cards[1].rev?CARDS[data.cards[1].n].rev:CARDS[data.cards[1].n].up).core)+'</p></div>';
