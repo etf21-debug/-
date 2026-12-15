@@ -182,7 +182,7 @@ html[data-theme="dark"] .rtotal .val,html:not([data-theme="light"]) .rtotal .val
 .rows{margin-top:6px}
 .rrow{display:flex;align-items:baseline;gap:8px;padding:5px 0;font-size:13px;border-bottom:1px dotted var(--line2)}
 .rrow:last-child{border-bottom:0}
-.rrow .n{font-weight:700;color:var(--ink2);flex:0 0 auto}
+.rrow .n{font-weight:700;color:var(--ink2);flex:0 1 auto;min-width:0}
 .rrow .n small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:0}
 .rrow .dots{flex:1 1 auto;border-bottom:1px dotted var(--line);transform:translateY(-3px);min-width:8px}
 .rrow .v{font-family:var(--mono);font-weight:800;font-size:13.5px;flex:0 0 auto;letter-spacing:-.03em}
@@ -829,13 +829,14 @@ function acqRates(price, kind, houses, adj, over85){
       if(price <= 6*EOK) r = 0.01;
       else if(price <= 9*EOK) r = ((price/EOK) * 2/3 - 3)/100;
       else r = 0.03;
-      return { acq:r, edu:r*0.1, farm: over85 ? 0.002 : 0, label:'일반세율 '+(r*100).toFixed(2)+'%' };
+      const seg = price <= 6*EOK ? '6억 이하' : (price <= 9*EOK ? '6~9억 구간' : '9억 초과');
+      return { acq:r, edu:r*0.1, farm: over85 ? 0.002 : 0, label:seg + (houses === 1 ? ' · 1주택' : ' · 비조정 2주택') };
     }
-    if(houses === 2 && adj) return { acq:0.08, edu:0.004, farm: over85?0.006:0, label:'중과 8% (조정 2주택)' };
-    if(houses === 3 && !adj) return { acq:0.08, edu:0.004, farm: over85?0.006:0, label:'중과 8% (비조정 3주택)' };
-    return { acq:0.12, edu:0.004, farm: over85?0.01:0, label:'중과 12%' };
+    if(houses === 2 && adj) return { acq:0.08, edu:0.004, farm: over85?0.006:0, label:'중과 · 조정 2주택' };
+    if(houses === 3 && !adj) return { acq:0.08, edu:0.004, farm: over85?0.006:0, label:'중과 · 비조정 3주택' };
+    return { acq:0.12, edu:0.004, farm: over85?0.01:0, label:'중과 · 3주택 이상' };
   }
-  return { acq:0.04, edu:0.004, farm:0.002, label:'주택 외 매매 4%' };
+  return { acq:0.04, edu:0.004, farm:0.002, label:'주택 외 매매' };
 }
 
 function bondRate(std, kind){
@@ -947,7 +948,7 @@ function render(){
 
   h += row('국민주택채권 매입액', '시가표준액 ' + fmt(x.std/MAN) + '만원 기준 · 즉시매도 후 정산', won(x.bond), 'mute', x.bRate ? (x.bRate*100).toFixed(1)+'%' : '면제');
   h += row('채권 실부담', '할인율 ' + x.disc + '% 적용', won(x.burden), '', '');
-  h += row('법무사 보수', '기본 ' + won(x.fee) + ' + 부가세 ' + won(x.vat) + ' · 80% 협의 시 ' + won(x.fee*0.8 + Math.floor(x.fee*0.8*0.1)), won(x.lawyer), '', '');
+  h += row('법무사 보수', '보수표 상한(부가세 포함) · 80% 협의 ' + fmt(x.fee*0.8 + Math.floor(x.fee*0.8*0.1)), won(x.lawyer), '', '');
 
   $('#rows').innerHTML = h;
   $('#receipt').dataset.total = x.total;
