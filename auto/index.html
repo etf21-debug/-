@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>🚗 왕교수 오토 영업앱 샘플</title>
+<meta name="description" content="중고차 딜러·신차 영업사원용 홍보 시연 앱 — 성향 맞춤 차종·색 추천, 매물·신차 특가 필터, 할부·리스·현금 월 납입금 계산기, 30초 쇼츠 대본 생성, 1분 상담 접수까지 한 화면에.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="shortcut icon" href="./favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="canonical" href="https://etf21-debug.github.io/-/auto/">
+<meta name="theme-color" content="#0D3B34">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오토 영업앱">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🚗 왕교수 오토 영업앱 샘플">
+<meta property="og:description" content="성향 맞춤 차 추천 · 매물 필터 · 할부/리스 계산기 · 30초 쇼츠 대본 · 1분 상담. 중고차·신차 영업사원용 홍보 시연 앱.">
+<meta property="og:url" content="https://etf21-debug.github.io/-/auto/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --paper:#FAF7F2; --paper2:#F1EBE0; --card:#FFFDF9;
+  --ink:#14211E; --ink2:#3A4B46; --muted:#6B7A72;
+  --em:#0D3B34; --em2:#145147; --em3:#1C6B5D; --em-soft:#E7EFEC;
+  --gold:#D4AF37; --gold2:#A9852A; --gold-soft:#F7ECCB;
+  --rose:#C85A53; --rose-soft:#F8E4E1;
+  --good:#1B7A5C; --warn:#A9761A; --bad:#B03A2E;
+  --line:rgba(13,59,52,.14); --line2:rgba(13,59,52,.08);
+  --dash:#08201C;
+  --shadow:0 8px 24px rgba(13,59,52,.08); --shadow-lg:0 18px 44px rgba(13,59,52,.16);
+  --r:18px; --r2:13px; --safe:env(safe-area-inset-bottom,0px); --hh:52px;
+  color-scheme:light dark;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --disp:"Do Hyeon","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;
+  --num:"JetBrains Mono","Pretendard",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#051714; --paper2:#0A241F; --card:#0B2A25;
+    --ink:#F6F1E4; --ink2:#D8E2DC; --muted:#9CB0A8;
+    --em:#0D3B34; --em2:#1A6155; --em3:#2C8A79; --em-soft:#123A33;
+    --gold:#E2C061; --gold2:#D4AF37; --gold-soft:#2B2517;
+    --rose:#E68C82; --rose-soft:#33201E;
+    --good:#4ADE9B; --warn:#F2C94C; --bad:#F08A7A;
+    --line:rgba(226,192,97,.24); --line2:rgba(226,192,97,.13);
+    --dash:#03120F;
+    --shadow:0 8px 24px rgba(0,0,0,.36); --shadow-lg:0 18px 44px rgba(0,0,0,.52);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:15px; line-height:1.5;
+  -webkit-text-size-adjust:100%;
+  background-image:radial-gradient(120% 55% at 50% -8%, rgba(212,175,55,.16), transparent 68%);
+  background-repeat:no-repeat;
+}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+p{margin:0}
+a{color:var(--em3);text-underline-offset:2px}
+@media (prefers-color-scheme:dark){a{color:var(--gold)}}
+button{font-family:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px}
+.app{padding-bottom:calc(22px + var(--safe))}
+
+/* ===== header ===== */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.top-in{max-width:860px;margin:0 auto;height:var(--hh);padding:0 14px;display:flex;align-items:center;gap:9px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand .mk{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:linear-gradient(150deg,var(--em2),var(--em));display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(212,175,55,.5)}
+.brand .mk svg{width:18px;height:18px}
+.brand .t{font-family:var(--disp);font-size:16px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .t small{display:block;font-family:var(--sans);font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.btn-top{margin-left:auto;flex:0 0 auto;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold),var(--gold2));color:#221A00;font-weight:800;font-size:12px;padding:8px 11px;border-radius:11px;box-shadow:0 3px 10px rgba(212,175,55,.3);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn-top:active{transform:translateY(1px)}
+
+/* ===== demo banner ===== */
+.demo{background:linear-gradient(100deg,var(--gold),#E8C766 45%,var(--gold2));color:#231A00}
+.demo .in{max-width:860px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.demo .txt{font-size:12.2px;font-weight:800;line-height:1.35}
+.demo .txt b{font-weight:900}
+.demo .txt .u{display:block;font-weight:600;font-size:11px;opacity:.78}
+.demo a.go{margin-left:auto;background:#231A00;color:#F6E7B8;text-decoration:none;font-size:11.5px;font-weight:800;padding:7px 11px;border-radius:9px;white-space:nowrap}
+.demo a.go::after{content:" →"}
+
+/* ===== tabs ===== */
+.tabs{position:sticky;top:var(--hh);z-index:35;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+.tabs .in{max-width:860px;margin:0 auto;padding:7px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs .in::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:11.8px;font-weight:800;padding:8px 9px;border-radius:11px;cursor:pointer;white-space:nowrap;min-width:0}
+.tab[aria-selected="true"]{background:var(--em);border-color:var(--em);color:#FDF8EC;box-shadow:var(--shadow)}
+.tab[aria-selected="true"] .em{filter:none}
+
+/* ===== panes ===== */
+.pane{display:none;animation:in .2s ease both}
+.pane.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:14px;margin-top:11px;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:baseline;gap:8px}
+.card-h .idx{font-family:var(--num);font-size:11px;font-weight:800;color:var(--gold2);letter-spacing:.04em}
+.card-h h2{font-family:var(--disp);font-size:19px;font-weight:400;letter-spacing:0}
+.card-sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.sec-t{font-size:11px;font-weight:800;color:var(--gold2);letter-spacing:.1em;margin:14px 0 6px;text-transform:uppercase}
+
+/* ===== hero ===== */
+.hero{margin-top:11px;border-radius:20px;padding:16px;color:#F7F1E3;position:relative;overflow:hidden;
+  background:radial-gradient(120% 130% at 92% -10%, rgba(212,175,55,.30), transparent 56%),linear-gradient(160deg,#0B2E28,var(--em) 62%,#114a40);
+  box-shadow:var(--shadow-lg)}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(226,192,97,.45);background:rgba(212,175,55,.1);color:#F0D68A;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:999px}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:26px;letter-spacing:-.01em;margin:11px 0 6px;color:#FFFDF4}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{font-size:12.8px;color:#CFE0D6;line-height:1.55}
+.hero .gwrap{display:flex;align-items:center;justify-content:center;margin:6px 0 2px}
+.gauge{width:100%;max-width:250px;height:auto;display:block}
+.gauge .g-track{fill:none;stroke:rgba(247,241,227,.16);stroke-width:11;stroke-linecap:round}
+.gauge .g-fill{fill:none;stroke:url(#gd);stroke-width:11;stroke-linecap:round;transition:stroke-dasharray .5s ease}
+.gauge .tick{stroke:rgba(247,241,227,.28);stroke-width:2}
+.gauge .tick.maj{stroke:rgba(226,192,97,.6);stroke-width:2.4}
+.gauge .needle{stroke:var(--gold);stroke-width:3;stroke-linecap:round;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.gauge .hub{fill:#F0D68A}
+.gauge .cap{fill:rgba(247,241,227,.55);font-size:9px;font-weight:800;font-family:var(--sans)}
+.hero .glabel{text-align:center;margin-top:-4px}
+.hero .glabel .k{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:rgba(247,241,227,.6)}
+.hero .glabel .v{font-family:var(--num);font-size:30px;font-weight:800;letter-spacing:-.04em;color:var(--gold);line-height:1.15}
+.hero .glabel .v small{font-size:13px;font-weight:700;letter-spacing:0;color:rgba(247,241,227,.75);margin-left:2px}
+.hero .glabel .s{font-size:10.8px;color:rgba(247,241,227,.7);font-weight:700}
+.hero .cta{display:flex;gap:7px;margin-top:13px}
+.hero .cta button{flex:1 1 0;min-width:0;font-size:12.8px;font-weight:800;padding:11px 8px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.hero .cta .p1{background:linear-gradient(180deg,#E8C766,var(--gold));color:#231A00}
+.hero .cta .p2{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#F7F1E3}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(226,192,97,.22);border-radius:12px;padding:7px 8px;min-width:0}
+.stat .k{font-size:9.8px;font-weight:800;color:rgba(247,241,227,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v{font-family:var(--num);font-size:15px;font-weight:800;color:#FFFDF4;display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v em{font-style:normal;font-size:10px;color:rgba(247,241,227,.7);font-weight:700;margin-left:1px}
+
+/* ===== chips / fields ===== */
+.f{margin-top:10px}
+.f > label,.f > .lab{display:block;font-size:12.2px;font-weight:800;color:var(--ink2);margin-bottom:5px}
+.f .hint{font-weight:600;color:var(--muted);font-size:11px;margin-left:4px}
+input[type=text],input[type=tel],input[type=number],input[type=date],select,textarea{
+  width:100%;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);
+  font-family:inherit;font-size:15px;font-weight:700;padding:0 12px;height:44px;appearance:none;
+}
+textarea{height:auto;min-height:76px;padding:10px 12px;font-size:14px;line-height:1.5;resize:vertical}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--em3);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{position:relative;display:inline-flex}
+.chips input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;justify-content:center;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--paper);font-size:12.5px;font-weight:800;color:var(--ink2);cursor:pointer;transition:.14s;white-space:nowrap}
+.chips input:checked + span{background:var(--em);border-color:var(--em);color:#FBF6E9;box-shadow:0 2px 8px rgba(13,59,52,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:12px;font-weight:800;font-size:14px;padding:12px 16px;cursor:pointer;text-decoration:none;min-height:44px}
+.btn.gold{background:linear-gradient(180deg,#E8C766,var(--gold));color:#231A00;box-shadow:0 3px 10px rgba(212,175,55,.28)}
+.btn.em{background:var(--em);color:#FBF6E9;border-color:var(--em)}
+.btn.ghost{background:var(--card);color:var(--ink2);border-color:var(--line)}
+.btn.sm{font-size:12px;padding:8px 11px;min-height:34px;border-radius:10px}
+.btn.block{width:100%;margin-top:11px}
+.btn:active{transform:translateY(1px)}
+
+/* ===== taste ===== */
+.taste-out{margin-top:11px;border-top:1px dashed var(--line);padding-top:11px}
+.taste-hero{display:flex;gap:11px;align-items:center;background:var(--em);border-radius:14px;padding:12px;color:#F7F1E3}
+.taste-hero .ico{flex:0 0 44px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(212,175,55,.16);border:1px solid rgba(226,192,97,.4)}
+.taste-hero .b{min-width:0}
+.taste-hero .k{font-size:10px;font-weight:800;letter-spacing:.1em;color:rgba(247,241,227,.6)}
+.taste-hero .v{font-family:var(--disp);font-size:19px;font-weight:400;color:#FFFDF4;line-height:1.25}
+.taste-hero .v em{font-style:normal;color:var(--gold)}
+.swatch-row{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.sw{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:5px 9px 5px 6px;background:var(--paper);font-size:11.8px;font-weight:800;color:var(--ink2)}
+.sw i{width:15px;height:15px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.28)}
+.why{margin-top:9px;display:grid;gap:5px}
+.why div{display:flex;gap:7px;font-size:12.2px;color:var(--ink2);line-height:1.45}
+.why .n{flex:0 0 auto;font-family:var(--num);font-size:10.5px;font-weight:800;color:var(--gold2);padding-top:1px}
+.match{margin-top:10px;display:grid;gap:6px}
+.match .row{display:flex;align-items:center;gap:9px;border:1px solid var(--line2);border-radius:12px;padding:8px 10px;background:var(--paper)}
+.match .row .nm{min-width:0;flex:1 1 auto;font-size:12.6px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.match .row .nm small{display:block;font-weight:600;font-size:10.6px;color:var(--muted)}
+.match .row .pr{font-family:var(--num);font-size:12.5px;font-weight:800;color:var(--em3);white-space:nowrap}
+@media (prefers-color-scheme:dark){.match .row .pr{color:var(--gold)}}
+.disc{font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px}
+
+/* ===== inventory ===== */
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0;margin-top:10px}
+.fchip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:11.8px;font-weight:800;padding:9px 10px;border-radius:11px;cursor:pointer;white-space:nowrap}
+.fchip[aria-pressed="true"]{background:var(--em);border-color:var(--em);color:#FDF8EC}
+.fchip .c{font-family:var(--num);font-size:10.5px;opacity:.72;margin-left:3px}
+.grid{margin-top:10px;display:grid;gap:9px}
+@media (min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.car{background:var(--card);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.car .shot{position:relative;padding:9px 10px 0;background:linear-gradient(165deg,var(--paper2),var(--card));border-bottom:1px solid var(--line2)}
+.car .shot svg{width:100%;height:auto;display:block}
+.car .shot .fl{position:absolute;top:8px;left:9px;display:flex;gap:4px;flex-wrap:wrap}
+.badge{font-size:9.6px;font-weight:900;padding:3px 7px;border-radius:7px;background:var(--em-soft);color:var(--em3);border:1px solid var(--line);white-space:nowrap;letter-spacing:.01em}
+.badge.kind{background:var(--gold-soft);color:var(--gold2);border-color:rgba(212,175,55,.4)}
+.badge.sale{background:var(--rose-soft);color:var(--bad);border-color:rgba(200,90,83,.35)}
+.badge.new{background:var(--em);color:var(--gold);border-color:var(--em)}
+.car .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:7px;flex:1}
+.car .title{font-size:14.2px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.car .meta{font-size:11.6px;color:var(--muted);font-weight:700}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:7px 8px}
+.spec .s{min-width:0}
+.spec .s .k{font-size:9.4px;font-weight:800;color:var(--muted);letter-spacing:.04em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spec .s .v{font-family:var(--num);font-size:11.4px;font-weight:800;color:var(--ink2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spec .s .v.ok{color:var(--good)}
+.spec .s .v.warn{color:var(--warn)}
+.car .foot{display:flex;align-items:flex-end;gap:8px;margin-top:auto}
+.car .price{font-family:var(--num);font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.car .price small{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:0;margin-left:1px}
+.car .price .was{display:block;font-size:10.5px;font-weight:700;color:var(--muted);text-decoration:line-through;letter-spacing:0}
+.car .acts{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px;background:var(--card);border:1px dashed var(--line);border-radius:14px;margin-top:10px}
+
+/* ===== calculator ===== */
+.odo{border-radius:14px;padding:12px 14px;background:linear-gradient(170deg,#0A241F,var(--dash) 70%);border:1px solid rgba(212,175,55,.32);box-shadow:inset 0 2px 12px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.odo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);pointer-events:none}
+.odo .k{font-size:10px;font-weight:800;letter-spacing:.12em;color:rgba(240,214,138,.62)}
+.odo .v{font-family:var(--num);font-size:34px;font-weight:800;letter-spacing:-.045em;color:#F2D881;line-height:1.18;text-shadow:0 0 18px rgba(226,192,97,.28)}
+.odo .v small{font-size:14px;letter-spacing:0;color:rgba(240,214,138,.72);margin-left:3px}
+.odo .s{font-size:11px;font-weight:700;color:rgba(247,241,227,.62);margin-top:1px}
+.cmp{margin-top:9px;display:grid;gap:6px}
+.cmp .r{display:flex;align-items:center;gap:9px;border:1px solid var(--line2);border-radius:12px;padding:9px 11px;background:var(--paper)}
+.cmp .r .n{flex:0 0 auto;font-size:11.6px;font-weight:800;color:var(--ink2);width:64px}
+.cmp .r .m{font-family:var(--num);font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap}
+.cmp .r .m small{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:0;margin-left:1px}
+.cmp .r .t{margin-left:auto;font-size:10.8px;font-weight:700;color:var(--muted);text-align:right;line-height:1.35}
+.cmp .r.on{border-color:rgba(212,175,55,.55);background:var(--gold-soft)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.kv .b{background:var(--paper);border:1px solid var(--line2);border-radius:12px;padding:8px 10px;min-width:0}
+.kv .b .k{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv .b .v{font-family:var(--num);font-size:14.5px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv .b .v small{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:0;margin-left:1px}
+.note{font-size:11.2px;color:var(--ink2);background:var(--gold-soft);border:1px solid rgba(212,175,55,.36);border-radius:11px;padding:8px 10px;line-height:1.5;margin-top:10px}
+
+/* ===== shorts ===== */
+.out{margin-top:9px;border:1px solid var(--line2);border-radius:13px;background:var(--paper);overflow:hidden}
+.out .h{display:flex;align-items:center;gap:7px;padding:8px 11px;background:var(--em-soft);border-bottom:1px solid var(--line2)}
+.out .h .t{font-size:11.6px;font-weight:900;color:var(--em3)}
+@media (prefers-color-scheme:dark){.out .h .t{color:var(--gold)}}
+.out .h .cp{margin-left:auto}
+.out pre{margin:0;padding:10px 11px;font-family:var(--sans);font-size:12.4px;line-height:1.62;color:var(--ink2);white-space:pre-wrap;word-break:keep-all}
+.out pre.tags{font-family:var(--num);font-size:11.8px;line-height:1.7;color:var(--em3)}
+@media (prefers-color-scheme:dark){.out pre.tags{color:var(--gold)}}
+.copybtn{border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:11px;font-weight:800;border-radius:8px;padding:5px 9px;cursor:pointer}
+
+/* ===== contact ===== */
+.who{display:flex;gap:11px;align-items:center;border:1px solid rgba(212,175,55,.4);border-radius:14px;padding:11px 12px;background:linear-gradient(160deg,var(--em),#0A2A24);color:#F7F1E3}
+.who .av{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(212,175,55,.18);border:1px solid rgba(226,192,97,.5);font-size:20px}
+.who .b{min-width:0;flex:1 1 auto}
+.who .nm{font-family:var(--disp);font-size:16px;font-weight:400;color:#FFFDF4}
+.who .tg{font-size:11px;color:rgba(247,241,227,.7);font-weight:700}
+.who a{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-family:var(--num);font-size:12.6px;font-weight:800;color:#F2D881;text-decoration:none}
+.steps3{display:grid;gap:6px;margin-top:10px}
+.steps3 .s{display:flex;gap:8px;font-size:12.2px;color:var(--ink2);line-height:1.45}
+.steps3 .s .n{flex:0 0 20px;height:20px;border-radius:50%;background:var(--em);color:var(--gold);font-family:var(--num);font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.result{margin-top:10px}
+.result pre{margin:0;padding:11px 12px;font-family:var(--num);font-size:11.8px;line-height:1.65;color:var(--ink2);white-space:pre-wrap;word-break:keep-all;background:var(--paper);border:1px solid var(--line2);border-radius:11px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.foot{border-top:1px solid var(--line2);margin-top:16px;padding:14px 0 6px;font-size:11.4px;color:var(--muted);line-height:1.7}
+.foot b{color:var(--ink2)}
+.foot .brandline{font-family:var(--disp);font-size:14px;color:var(--ink);letter-spacing:0}
+.foot .promo{display:flex;align-items:center;gap:8px;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--card);font-size:11.6px;font-weight:700;color:var(--ink2);text-decoration:none}
+.foot .promo b{color:var(--em3)}
+@media (prefers-color-scheme:dark){.foot .promo b{color:var(--gold)}}
+.foot .promo .ar{margin-left:auto;color:var(--gold2);font-weight:900}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(22px + var(--safe));transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  background:var(--em);color:#F7F1E3;font-size:12.5px;font-weight:800;padding:9px 15px;border-radius:999px;border:1px solid rgba(226,192,97,.5);
+  box-shadow:var(--shadow-lg);z-index:80;transition:.22s;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="mk" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v-3l2-1 1.6-3.2A2 2 0 0 1 8.4 6.5h7.2a2 2 0 0 1 1.8 1.3L19 11l2 1v3"/><circle cx="7" cy="16.5" r="1.9"/><circle cx="17" cy="16.5" r="1.9"/><path d="M9 16.5h6"/></svg>
+      </span>
+      <span class="t">OO모터스<small>중고차 · 신차 영업앱</small></span>
+    </div>
+    <a class="btn-top" href="../promo/">내 명의로 제작 신청</a>
+  </div>
+</header>
+
+<div class="demo">
+  <div class="in">
+    <div class="txt">🚗 <b>샘플 OO모터스</b> · 신차/중고차 영업앱 <span class="u">(홍보 시연용 · 차량·가격·연락처는 모두 예시입니다)</span></div>
+    <a class="go" href="../promo/">내 명의로 이 앱 제작 신청하기</a>
+  </div>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="화면 이동">
+  <div class="in">
+    <button class="tab" role="tab" aria-selected="true" data-tab="home">🏠 홈</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="cars">🚙 매물</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="calc">🧮 할부</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="shorts">🎬 대본</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="contact">📝 상담</button>
+  </div>
+</nav>
+
+<main class="wrap app">
+
+  <!-- ============ HOME ============ -->
+  <section class="pane on" id="pane-home" role="tabpanel" aria-label="홈">
+    <div class="hero">
+      <span class="kicker">홍보 시연용 샘플 · 영업사원 1인 앱</span>
+      <h1>차 한 대를<br>3분 만에 <em>견적·문의</em>까지</h1>
+      <p class="lead">성향으로 차를 골라 주고, 할부금을 바로 계산하고, 30초 쇼츠 대본까지 뽑아 주는 손안의 전시장.</p>
+      <div class="gwrap">
+        <svg class="gauge" viewBox="0 0 220 140" role="img" aria-label="월 예상 납입금 계기판">
+          <defs>
+            <linearGradient id="gd" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#1C6B5D"/><stop offset=".55" stop-color="#D4AF37"/><stop offset="1" stop-color="#F0D68A"/>
+            </linearGradient>
+          </defs>
+          <g id="gTicks"></g>
+          <path class="g-track" d="M30 118 A80 80 0 0 1 190 118"/>
+          <path class="g-fill" id="gFill" d="M30 118 A80 80 0 0 1 190 118" stroke-dasharray="0 999"/>
+          <line class="needle" id="gNeedle" x1="110" y1="118" x2="110" y2="58" transform="rotate(-26 110 118)"/>
+          <circle class="hub" cx="110" cy="118" r="5.5"/>
+          <text class="cap" x="26" y="134">최소</text>
+          <text class="cap" x="176" y="134">최고</text>
+        </svg>
+      </div>
+      <div class="glabel">
+        <div class="k">이번 주 기본 조건 월 납입 예상</div>
+        <div class="v" id="heroPay">280,000<small>원</small></div>
+        <div class="s" id="heroSub">아반떼 CN7 · 선납 10% · 60개월 · 연 6.5%</div>
+      </div>
+      <div class="cta">
+        <button class="p1" type="button" data-jump="cars">🚙 매물·특가 보기</button>
+        <button class="p2" type="button" data-jump="calc">🧮 내 조건 계산</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="k">보유 매물</span><span class="v" id="stCount">10<em>대</em></span></div>
+        <div class="stat"><span class="k">무사고</span><span class="v" id="stClean">7<em>대</em></span></div>
+        <div class="stat"><span class="k">급매·특가</span><span class="v" id="stSale">4<em>대</em></span></div>
+      </div>
+    </div>
+
+    <!-- 성향 추천 -->
+    <div class="card">
+      <div class="card-h"><span class="idx">01</span><h2>성향으로 고르는 내 차</h2></div>
+      <p class="card-sub">생년월일·MBTI·혈액형으로 행운의 차 색과 어울리는 차종을 골라 드립니다. 재미로 보는 참고용이지만, 상담 첫 대화는 늘 여기서 시작됩니다.</p>
+      <div class="f">
+        <label for="birth">생년월일 <span class="hint">사주 오행 · 띠</span></label>
+        <input type="date" id="birth" value="1990-05-15" min="1930-01-01" max="2012-12-31">
+      </div>
+      <div class="row2" style="margin-top:8px">
+        <div class="f" style="margin-top:0">
+          <label for="mbti">MBTI</label>
+          <select id="mbti">
+            <option value="">선택 안 함</option>
+            <option>ISTJ</option><option>ISFJ</option><option>INFJ</option><option>INTJ</option>
+            <option>ISTP</option><option>ISFP</option><option>INFP</option><option>INTP</option>
+            <option>ESTP</option><option>ESFP</option><option>ENFP</option><option>ENTP</option>
+            <option>ESTJ</option><option>ESFJ</option><option>ENFJ</option><option>ENTJ</option>
+          </select>
+        </div>
+        <div class="f" style="margin-top:0">
+          <span class="lab">혈액형</span>
+          <div class="chips" id="bloodChips">
+            <label><input type="radio" name="blood" value="A"><span>A</span></label>
+            <label><input type="radio" name="blood" value="B"><span>B</span></label>
+            <label><input type="radio" name="blood" value="O" checked><span>O</span></label>
+            <label><input type="radio" name="blood" value="AB"><span>AB</span></label>
+          </div>
+        </div>
+      </div>
+      <button class="btn em block" type="button" id="tasteGo">✨ 내 성향으로 추천받기</button>
+      <div class="taste-out" id="tasteOut" hidden></div>
+      <p class="disc">사주·MBTI·혈액형은 차량 성능과 무관한 재미 요소입니다. 실제 구매 결정은 시승과 성능·상태점검기록부, 보험이력 확인으로 하세요.</p>
+    </div>
+
+    <!-- 특가 strip -->
+    <div class="card">
+      <div class="card-h"><span class="idx">02</span><h2>이번 주 급매·특가</h2></div>
+      <p class="card-sub">조건이 바뀌면 바로 내려가는 자리입니다. 눌러서 할부금과 쇼츠 대본까지 확인하세요.</p>
+      <div class="grid" id="saleGrid" style="margin-top:9px"></div>
+    </div>
+
+    <!-- 앱 구성 -->
+    <div class="card">
+      <div class="card-h"><span class="idx">03</span><h2>이 앱에 담은 것</h2></div>
+      <div class="steps3">
+        <div class="s"><span class="n">1</span><span><b>성향 추천</b> — 첫 상담의 빙긋 웃음. 생년월일·MBTI·혈액형으로 색과 차종 제안</span></div>
+        <div class="s"><span class="n">2</span><span><b>매물·특가 필터</b> — 급매 / 패밀리 SUV / 하이브리드·전기 / 2천만 원 이하 원터치</span></div>
+        <div class="s"><span class="n">3</span><span><b>할부·리스·현금 계산</b> — 선납·기간·금리 넣으면 월 납입금과 총 이자 즉시</span></div>
+        <div class="s"><span class="n">4</span><span><b>30초 쇼츠 대본</b> — 차만 고르면 내레이션·제목·해시태그가 채널별로 나옴</span></div>
+        <div class="s"><span class="n">5</span><span><b>성능·보험 요약</b> — 점검일·전손·침수·사고 건수를 카드에 그대로 노출</span></div>
+        <div class="s"><span class="n">6</span><span><b>1분 상담 접수</b> — 이름·번호·희망차종만 넣으면 문자로 바로 보낼 양식 완성</span></div>
+      </div>
+      <button class="btn gold block" type="button" data-jump="contact">📝 1분 상담 접수하기</button>
+    </div>
+  </section>
+
+  <!-- ============ CARS ============ -->
+  <section class="pane" id="pane-cars" role="tabpanel" aria-label="매물·특가">
+    <div class="card">
+      <div class="card-h"><span class="idx">재고</span><h2 id="carsTitle">보유 매물 · 신차 특가</h2></div>
+      <p class="card-sub">모두 예시 차량입니다. 카드의 성능점검·보험이력은 실제 성능·상태점검기록부와 보험개발원 조회로 다시 확인하세요.</p>
+      <div class="filters" id="filters">
+        <button class="fchip" type="button" data-f="all" aria-pressed="true">전체 <span class="c" id="cAll"></span></button>
+        <button class="fchip" type="button" data-f="sale" aria-pressed="false">🔥 급매·특가 <span class="c" id="cSale"></span></button>
+        <button class="fchip" type="button" data-f="family" aria-pressed="false">🚙 패밀리 SUV <span class="c" id="cFamily"></span></button>
+        <button class="fchip" type="button" data-f="eco" aria-pressed="false">⚡ 하이브리드·전기 <span class="c" id="cEco"></span></button>
+        <button class="fchip" type="button" data-f="under20" aria-pressed="false">💎 2천만 원 이하 <span class="c" id="cUnder"></span></button>
+      </div>
+      <div class="grid" id="invGrid"></div>
+      <p class="disc">표시가는 보험·취득세·등록비 별도 기준이며, 실제 견적은 금융사 심사와 옵션에 따라 달라집니다. 신차 특가는 출고 시점·재고에 따라 바뀝니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ CALC ============ -->
+  <section class="pane" id="pane-calc" role="tabpanel" aria-label="할부 계산">
+    <div class="card">
+      <div class="card-h"><span class="idx">04</span><h2>할부 · 리스 · 현금 계산기</h2></div>
+      <p class="card-sub">고객 앞에서 3초. 차량가·선납·기간·금리만 넣으면 월 납입금과 총 이자가 바로 나옵니다.</p>
+
+      <div class="f">
+        <label for="calcCar">차량 선택 <span class="hint">고르면 차량가가 채워집니다</span></label>
+        <select id="calcCar"></select>
+      </div>
+      <div class="row2" style="margin-top:8px">
+        <div class="f" style="margin-top:0">
+          <label for="price">차량가 <span class="hint">만원</span></label>
+          <input type="number" id="price" value="1590" min="100" max="30000" step="10" inputmode="numeric">
+        </div>
+        <div class="f" style="margin-top:0">
+          <label for="down">선납금 <span class="hint">%</span></label>
+          <input type="number" id="down" value="10" min="0" max="80" step="5" inputmode="numeric">
+        </div>
+      </div>
+      <div class="f">
+        <span class="lab">할부 기간</span>
+        <div class="chips" id="termChips">
+          <label><input type="radio" name="term" value="12"><span>12개월</span></label>
+          <label><input type="radio" name="term" value="24"><span>24개월</span></label>
+          <label><input type="radio" name="term" value="36"><span>36개월</span></label>
+          <label><input type="radio" name="term" value="48"><span>48개월</span></label>
+          <label><input type="radio" name="term" value="60" checked><span>60개월</span></label>
+        </div>
+      </div>
+      <div class="f">
+        <label for="rate">연 이자율 <span class="hint">% · 금융사 심사 결과에 따름</span></label>
+        <input type="number" id="rate" value="6.5" min="0" max="25" step="0.1" inputmode="decimal">
+      </div>
+
+      <div class="odo" style="margin-top:12px">
+        <div class="k">MONTHLY PAYMENT · 월 예상 납입금</div>
+        <div class="v" id="calcPay">280,000<small>원</small></div>
+        <div class="s" id="calcSub">선납 159만 원 · 60개월 · 원리금균등</div>
+      </div>
+
+      <div class="cmp" id="cmp">
+        <div class="r on" data-row="inst"><span class="n">할부</span><span class="m" id="rInst">—</span><span class="t" id="tInst">총 이자 —</span></div>
+        <div class="r" data-row="lease"><span class="n">리스</span><span class="m" id="rLease">—</span><span class="t" id="tLease">잔존가치 —</span></div>
+        <div class="r" data-row="cash"><span class="n">현금</span><span class="m" id="rCash">—</span><span class="t" id="tCash">취득세 포함</span></div>
+      </div>
+
+      <div class="kv">
+        <div class="b"><span class="k">총 납입액 (할부)</span><span class="v" id="kTotal">—</span></div>
+        <div class="b"><span class="k">총 이자 (할부)</span><span class="v" id="kInterest">—</span></div>
+      </div>
+
+      <div class="note">계산은 참고용 추정입니다. 할부는 원리금균등 가정, 리스는 잔존가치(기간별 65·58·48·42·36%)와 보증금 0원 가정, 현금은 취득세 7%와 등록·번호판 등 약 35만 원을 더했습니다. 실제 조건은 금융사 심사·캐시백·프로모션에 따라 달라집니다.</div>
+      <button class="btn gold block" type="button" data-jump="contact">이 조건으로 상담 접수</button>
+    </div>
+  </section>
+
+  <!-- ============ SHORTS ============ -->
+  <section class="pane" id="pane-shorts" role="tabpanel" aria-label="쇼츠 대본">
+    <div class="card">
+      <div class="card-h"><span class="idx">05</span><h2>차량 30초 홍보 대본</h2></div>
+      <p class="card-sub">차만 고르면 30초 내레이션과 채널별 제목·해시태그가 나옵니다. 복사해서 쇼츠·틱톡·릴스·당근에 그대로 붙이세요.</p>
+      <div class="f">
+        <label for="shortCar">차량 선택</label>
+        <select id="shortCar"></select>
+      </div>
+      <button class="btn em block" type="button" id="shortGo">🎬 대본 만들기</button>
+      <div id="shortOut" style="margin-top:11px"></div>
+      <p class="disc">쇼츠는 문의 1건이 목적입니다. 첫 3초에 가격·연식·주행을 먼저 보여 주고, 설명란 첫 줄에 연락처를 넣으세요. '최저가'·'무사고 보증' 같은 단정 문구는 쓰지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="pane" id="pane-contact" role="tabpanel" aria-label="1분 상담">
+    <div class="card">
+      <div class="card-h"><span class="idx">06</span><h2>1분 시승·견적·내차팔기 상담</h2></div>
+      <p class="card-sub">이름과 번호만 남기면 담당자가 바로 연락드립니다. 샘플 앱이라 실제 접수는 저장되지 않고, 아래 문자가 완성됩니다.</p>
+
+      <div class="chips" id="modeChips" style="margin-top:9px">
+        <label><input type="radio" name="mode" value="buy" checked><span>🚗 차 구매·견적</span></label>
+        <label><input type="radio" name="mode" value="test"><span>🔑 시승 예약</span></label>
+        <label><input type="radio" name="mode" value="sell"><span>💰 내차팔기</span></label>
+      </div>
+
+      <div class="row2" style="margin-top:9px">
+        <div class="f" style="margin-top:0">
+          <label for="cName">고객명</label>
+          <input type="text" id="cName" placeholder="예: 김여수" autocomplete="name">
+        </div>
+        <div class="f" style="margin-top:0">
+          <label for="cPhone">연락처</label>
+          <input type="tel" id="cPhone" placeholder="010-1234-5678" inputmode="tel" autocomplete="tel">
+        </div>
+      </div>
+      <div class="f">
+        <label for="cWant" id="cWantLab">희망 차종</label>
+        <input type="text" id="cWant" placeholder="예: 쏘렌토 · 3천만 원대 SUV">
+      </div>
+      <div class="f">
+        <label for="cMemo">문의 내용 <span class="hint">선택</span></label>
+        <textarea id="cMemo" placeholder="예: 주말에 시승 가능한가요? 선납 20%로 견적 부탁드립니다."></textarea>
+      </div>
+      <button class="btn em block" type="button" id="contactGo">✍️ 접수 문장 만들기</button>
+      <div id="contactOut" class="result"></div>
+
+      <div class="sec-t">이렇게 진행됩니다</div>
+      <div class="steps3">
+        <div class="s"><span class="n">1</span><span>접수 → 담당자가 30분 안에 전화 (영업시간 09:00~20:00)</span></div>
+        <div class="s"><span class="n">2</span><span>성능·상태점검기록부와 보험이력 먼저 보내 드립니다</span></div>
+        <div class="s"><span class="n">3</span><span>시승 → 조건 확정 → 계약. 취득세·등록비까지 한 번에 안내</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="who">
+        <span class="av">👨‍💼</span>
+        <div class="b">
+          <div class="nm">홍길동 과장</div>
+          <div class="tg">OO모터스 · 중고차·신차 상담 (샘플)</div>
+          <a href="tel:010-0000-0000">📞 010-0000-0000</a>
+        </div>
+      </div>
+      <div class="acts2">
+        <a class="btn ghost" href="tel:010-0000-0000">📞 바로 전화</a>
+        <a class="btn ghost" href="sms:010-0000-0000">💬 문자 보내기</a>
+      </div>
+      <p class="disc">이 앱은 <b>홍보 시연용 샘플</b>입니다. 실제 영업에 쓰려면 사업자·상호·연락처·매물을 대표님 것으로 바꿔 제작합니다.</p>
+    </div>
+
+    <footer class="foot">
+      <div class="brandline">샘플 OO모터스</div>
+      <b>홍길동 과장</b> · 010-0000-0000 · 여수 (샘플 표기)<br>
+      차량·가격·성능점검·보험이력은 모두 예시 값이며 실제 매물 정보가 아닙니다. 거래 조건과 표시·광고의 최종 확인 책임은 판매자(사업자)에게 있습니다.<br>
+      © 2026 왕교수 홍보제작소 · 샘플 앱
+      <a class="promo" href="../promo/"><span>이 앱을 <b>내 이름·내 매물</b>로 바꾸고 싶다면</span><span class="ar">제작 신청 →</span></a>
+    </footer>
+  </section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- data ---------- */
+  var STORE_KEY = "auto_v1";
+  var CARS = [
+    {id:"avante", kind:"중고", name:"아반떼 CN7 1.6 가솔린 스마트", year:2022, km:38200, price:1590, body:"세단", fuel:"가솔린", color:"화이트", hex:"#EDEDE7",
+     badges:["무사고","1인신조"], insp:{d:"2026.11.18", v:"정상", ok:true}, ins:{all:0, water:0, acc:0, owner:1},
+     tags:{sale:false,family:false,eco:false,under20:true}, line:"연비 15.4km/L · 스마트크루즈 · 후방카메라"},
+    {id:"sorento", kind:"중고", name:"쏘렌토 MQ4 2.2 디젤 시그니처", year:2021, km:71400, price:3290, body:"SUV", fuel:"디젤", color:"블랙", hex:"#1C1F22",
+     badges:["무사고"], insp:{d:"2026.11.05", v:"정상", ok:true}, ins:{all:0, water:0, acc:1, owner:2},
+     tags:{sale:true,family:true,eco:false,under20:false}, line:"6인승 · 파노라마선루프 · 통풍시트"},
+    {id:"tucson", kind:"중고", name:"투싼 NX4 1.6 터보 프레스티지", year:2022, km:45100, price:2480, body:"SUV", fuel:"가솔린", color:"실버", hex:"#C9CDD1",
+     badges:["무사고"], insp:{d:"2026.12.02", v:"정상", ok:true}, ins:{all:0, water:0, acc:0, owner:1},
+     tags:{sale:false,family:true,eco:false,under20:false}, line:"하이패스 · 스마트폰 무선충전 · 18인치 휠"},
+    {id:"grandeur", kind:"중고", name:"그랜저 IG 2.5 프리미엄", year:2020, km:92300, price:1890, body:"세단", fuel:"가솔린", color:"네이비", hex:"#23334F",
+     badges:["1인신조"], insp:{d:"2026.10.28", v:"양호", ok:false}, ins:{all:0, water:0, acc:1, owner:1},
+     tags:{sale:false,family:false,eco:false,under20:true}, line:"타이어 60% (교체 권장) · 앞범퍼 도색 이력"},
+    {id:"ioniq5", kind:"중고", name:"아이오닉5 롱레인지 프레스티지", year:2022, km:54600, price:3450, body:"SUV", fuel:"전기", color:"그린", hex:"#2F6B5A",
+     badges:["무사고"], insp:{d:"2026.11.25", v:"배터리 SOH 96%", ok:true}, ins:{all:0, water:0, acc:0, owner:1},
+     tags:{sale:false,family:false,eco:true,under20:false}, line:"1회 충전 429km · V2L · 급속충전 어댑터 포함"},
+    {id:"k5", kind:"중고", name:"K5 DL3 2.0 LPG 프레스티지", year:2021, km:60800, price:1750, body:"세단", fuel:"LPG", color:"화이트", hex:"#EDEDE7",
+     badges:["급매"], insp:{d:"2026.11.12", v:"정상", ok:true}, ins:{all:0, water:0, acc:1, owner:2},
+     tags:{sale:true,family:false,eco:false,under20:true}, line:"LPG 연료비 절감 · 앞좌석 열선 · 후방 감지"},
+    {id:"bmw320i", kind:"중고", name:"BMW 320i M 스포츠 (수입)", year:2021, km:42700, price:3890, body:"세단", fuel:"가솔린", color:"블랙", hex:"#1C1F22",
+     badges:["무사고","1인신조"], insp:{d:"2026.11.20", v:"정상", ok:true}, ins:{all:0, water:0, acc:0, owner:1},
+     tags:{sale:false,family:false,eco:false,under20:false}, line:"M 스포츠 패키지 · 서비스 이력 전체 · 19인치"},
+    {id:"carnival", kind:"중고", name:"카니발 KA4 1.6 하이브리드 시그니처", year:2023, km:38900, price:3740, body:"SUV", fuel:"하이브리드", color:"화이트", hex:"#EDEDE7",
+     badges:["무사고"], insp:{d:"2026.12.05", v:"정상", ok:true}, ins:{all:0, water:0, acc:0, owner:1},
+     tags:{sale:false,family:true,eco:true,under20:false}, line:"9인승 · 전동 슬라이딩도어 · 후석 모니터"},
+    {id:"gn7", kind:"신차특가", name:"그랜저 GN7 2.5 프리미엄 (즉시출고)", year:2026, km:0, price:3590, was:3890, body:"세단", fuel:"가솔린", color:"샴페인골드", hex:"#C8B586",
+     badges:["신차","즉시출고"], insp:{d:"출고 전 점검", v:"신차 PDI", ok:true}, ins:{all:0, water:0, acc:0, owner:0},
+     tags:{sale:true,family:false,eco:false,under20:false}, line:"이달 출고 조건 · 캐시백 별도 문의 · 색상 3종"},
+    {id:"ev6", kind:"신차특가", name:"EV6 롱레인지 에어 (즉시출고)", year:2026, km:0, price:5190, was:5490, body:"SUV", fuel:"전기", color:"실버", hex:"#C9CDD1",
+     badges:["신차","즉시출고"], insp:{d:"출고 전 점검", v:"신차 PDI", ok:true}, ins:{all:0, water:0, acc:0, owner:0},
+     tags:{sale:true,family:false,eco:true,under20:false}, line:"1회 충전 475km · 800V 초급속 · 보조금 상담"}
+  ];
+
+  var COLORS = {
+    "화이트":"#EDEDE7", "실버":"#C9CDD1", "블랙":"#1C1F22", "네이비":"#23334F",
+    "그린":"#2F6B5A", "샴페인골드":"#C8B586", "레드로즈":"#9E3B36"
+  };
+  var ELEM = {
+    "목":{colors:["그린","실버"], body:"SUV", ico:"🌳", line:"나무처럼 뻗는 기운 · 넓은 트렁크와 확장성"},
+    "화":{colors:["레드로즈","샴페인골드"], body:"세단", ico:"🔥", line:"불의 기운 · 존재감과 화려한 색이 도화를 살립니다"},
+    "토":{colors:["샴페인골드","화이트"], body:"SUV", ico:"⛰️", line:"흙의 기운 · 묵직한 차체와 안정감"},
+    "금":{colors:["화이트","실버"], body:"세단", ico:"⚔️", line:"쇠의 기운 · 결단과 깔끔한 무채색"},
+    "수":{colors:["블랙","네이비"], body:"하이브리드", ico:"💧", line:"물의 기운 · 유연하고 조용한 주행"}
+  };
+  var BODY_LABEL = {"세단":"세단","SUV":"SUV","하이브리드":"하이브리드","전기":"전기차"};
+  var MBTI = {
+    E:{body:"SUV", colors:["레드로즈","샴페인골드"], why:"사람 앞에 서는 기운 — 눈에 띄는 색이 유리"},
+    I:{body:"세단", colors:["화이트","실버"], why:"혼자만의 정숙한 공간 — 무채색이 편안"},
+    N:{body:"전기", colors:["그린","네이비"], why:"새것을 먼저 보는 눈 — 전기차가 어울림"},
+    S:{body:"하이브리드", colors:["화이트","실버"], why:"검증된 실용 — 연비와 유지비를 먼저"},
+    T:{body:"세단", colors:["블랙","실버"], why:"숫자로 따지는 주행·효율 — 단단한 세단"},
+    F:{body:"SUV", colors:["화이트","샴페인골드"], why:"가족과 사람이 먼저 — 넓은 실내"},
+    J:{body:"세단", colors:["네이비","블랙"], why:"계획과 정돈 — 흔들림 없는 색"},
+    P:{body:"SUV", colors:["그린","실버"], why:"주말에 떠나는 자유 — 레저에 맞는 SUV"}
+  };
+  var BLOOD = {
+    A:{body:"세단", colors:["화이트","실버"], why:"꼼꼼함 — 신뢰감 있는 무채색"},
+    B:{body:"SUV", colors:["그린","레드로즈"], why:"개성 — 남들과 다른 색을 골라도 소화"},
+    O:{body:"SUV", colors:["네이비","블랙"], why:"추진력 — 묵직한 색이 리더십과 맞음"},
+    AB:{body:"전기", colors:["샴페인골드","화이트"], why:"남다른 취향 — 희소한 색이 잘 어울림"}
+  };
+  var ZODIAC = ["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+  var HEAVEN = ["갑","을","병","정","무","기","경","신","임","계"];
+  var HEAVEN_ELEM = ["목","목","화","화","토","토","금","금","수","수"];
+  var RV = {12:65, 24:58, 36:48, 48:42, 60:36};
+
+  /* ---------- helpers ---------- */
+  function $(s,r){ return (r||document).querySelector(s); }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function won(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function man(p){ return p.toLocaleString("ko-KR"); }
+  function kmText(k){ return k > 0 ? (k/10000).toFixed(1) + "만km" : "신차"; }
+  function carById(id){ for(var i=0;i<CARS.length;i++){ if(CARS[i].id===id) return CARS[i]; } return null; }
+
+  var toastT = null;
+  function toast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    if(toastT) clearTimeout(toastT);
+    toastT = setTimeout(function(){ t.classList.remove("on"); }, 1800);
+  }
+  function copyText(text, okMsg){
+    var done = function(){ toast(okMsg || "복사했어요. 붙여넣기 하세요."); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ legacy(); });
+    } else { legacy(); }
+    function legacy(){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly","");
+        ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand("copy");
+        ta.parentNode.removeChild(ta);
+        toast(ok ? (okMsg || "복사했어요. 붙여넣기 하세요.") : "복사가 막혔어요. 길게 눌러 선택해 주세요.");
+      }catch(e){
+        toast("복사가 막혔어요. 길게 눌러 선택해 주세요.");
+      }
+    }
+  }
+
+  /* storage (mini-app keeps localStorage; on plain web it still works) */
+  var mem = {};
+  function save(k,v){ try{ localStorage.setItem(STORE_KEY+"_"+k, v); }catch(e){ mem[k]=v; } }
+  function load(k){ try{ var v = localStorage.getItem(STORE_KEY+"_"+k); return v===null ? (mem[k]||null) : v; }catch(e){ return mem[k]||null; } }
+
+  /* ---------- finance ---------- */
+  function inst(priceMan, downPct, months, ratePct){
+    var A = priceMan * 10000 * (1 - downPct/100);
+    var r = ratePct/100/12;
+    var m = r > 0 ? A*r/(1-Math.pow(1+r,-months)) : A/months;
+    var total = m*months;
+    return {princ:A, m:m, total:total, interest:total-A};
+  }
+  function lease(priceMan, downPct, months, ratePct){
+    var A = priceMan * 10000 * (1 - downPct/100);
+    var rvPct = RV[months] || 42;
+    var RVv = priceMan * 10000 * rvPct/100;
+    var r = ratePct/100/12;
+    var m = (A - RVv)/months + (A + RVv)/2 * r;
+    return {rvPct:rvPct, rv:RVv, m:m, total:m*months};
+  }
+  function cash(priceMan){
+    var car = priceMan * 10000;
+    var tax = Math.round(car * 0.07);
+    var reg = 350000;
+    return {car:car, tax:tax, reg:reg, total:car+tax+reg};
+  }
+
+  /* ---------- gauge ---------- */
+  function buildTicks(){
+    var g = $("#gTicks");
+    if(!g) return;
+    var out = "";
+    for(var i=0;i<=20;i++){
+      var a = Math.PI - (i/20)*Math.PI;
+      var maj = i%5===0;
+      var r1 = maj ? 62 : 66, r2 = 72;
+      var x1 = 110 + r1*Math.cos(a), y1 = 118 - r1*Math.sin(a);
+      var x2 = 110 + r2*Math.cos(a), y2 = 118 - r2*Math.sin(a);
+      out += '<line class="tick'+(maj?' maj':'')+'" x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"/>';
+    }
+    g.innerHTML = out;
+  }
+  function setGauge(pay){
+    var lo = 150000, hi = 1200000;
+    var p = Math.max(0, Math.min(1, (pay - lo)/(hi - lo)));
+    var fill = $("#gFill");
+    if(fill){
+      var len = Math.PI*80;
+      fill.setAttribute("stroke-dasharray", (len*p).toFixed(1)+" 999");
+    }
+    var nd = $("#gNeedle");
+    if(nd) nd.setAttribute("transform","rotate("+(-90 + 180*p).toFixed(1)+" 110 118)");
+  }
+
+  /* ---------- hero ---------- */
+  function heroDefault(){
+    var c = carById("avante");
+    var f = inst(c.price, 10, 60, 6.5);
+    $("#heroPay").innerHTML = won(Math.round(f.m/1000)*1000) + "<small>원</small>";
+    $("#heroSub").textContent = "아반떼 CN7 · 선납 10% · 60개월 · 연 6.5%";
+    setGauge(f.m);
+  }
+
+  /* ---------- stats ---------- */
+  function stats(){
+    var clean = 0, sale = 0;
+    CARS.forEach(function(c){ if(c.ins.all===0 && c.ins.water===0 && c.ins.acc===0) clean++; if(c.tags.sale) sale++; });
+    $("#stCount").innerHTML = CARS.length + "<em>대</em>";
+    $("#stClean").innerHTML = clean + "<em>대</em>";
+    $("#stSale").innerHTML = sale + "<em>대</em>";
+    $("#cAll").textContent = CARS.length;
+    var nSale=0,nFam=0,nEco=0,nUnder=0;
+    CARS.forEach(function(c){ if(c.tags.sale)nSale++; if(c.tags.family)nFam++; if(c.tags.eco)nEco++; if(c.tags.under20)nUnder++; });
+    $("#cSale").textContent = nSale; $("#cFamily").textContent = nFam; $("#cEco").textContent = nEco; $("#cUnder").textContent = nUnder;
+  }
+
+  /* ---------- car art ---------- */
+  function carSVG(){
+    return '<svg viewBox="0 0 260 92" aria-hidden="true">'
+      + '<line x1="12" y1="80" x2="248" y2="80" stroke="rgba(13,59,52,.22)" stroke-width="1.4" stroke-dasharray="4 5"/>'
+      + '<path d="M24 76v-9c0-6 4-10 11-11l14-3 15-13c3-2.6 6.5-4 11-4h56c6 0 11 2 15 6l17 15 26 4c8 1.4 12 5 12 11v4z" fill="rgba(28,107,93,.16)" stroke="#0D3B34" stroke-width="2.1" stroke-linejoin="round"/>'
+      + '<path d="M68 52 L78 40 H128 L140 52 Z" fill="rgba(212,175,55,.32)" stroke="#0D3B34" stroke-width="1.4" stroke-linejoin="round"/>'
+      + '<path d="M93 40 V52 M116 40 V52" stroke="#0D3B34" stroke-width="1.5" opacity=".75"/>'
+      + '<circle cx="78" cy="76" r="10.5" fill="#0B2A25" stroke="#D4AF37" stroke-width="2.4"/><circle cx="78" cy="76" r="4" fill="#D4AF37"/>'
+      + '<circle cx="190" cy="76" r="10.5" fill="#0B2A25" stroke="#D4AF37" stroke-width="2.4"/><circle cx="190" cy="76" r="4" fill="#D4AF37"/>'
+      + '<path d="M150 70h28" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round"/>'
+      + '</svg>';
+  }
+
+  /* ---------- inventory ---------- */
+  function badgeHTML(c){
+    var out = "";
+    if(c.kind === "신차특가") out += '<span class="badge new">신차특가</span>';
+    c.badges.forEach(function(b){
+      var cls = "badge";
+      if(b === "급매") cls += " sale";
+      out += '<span class="'+cls+'">'+b+'</span>';
+    });
+    return out;
+  }
+  function specHTML(c){
+    var insAcc = c.ins.acc === 0 ? "사고 0건" : "사고 " + c.ins.acc + "건";
+    var accCls = c.ins.acc === 0 ? "ok" : "warn";
+    var inspCls = c.insp.ok ? "ok" : "warn";
+    return '<div class="spec">'
+      + '<div class="s"><span class="k">성능·상태점검</span><span class="v '+inspCls+'">'+c.insp.d+' · '+c.insp.v+'</span></div>'
+      + '<div class="s"><span class="k">보험이력</span><span class="v '+accCls+'">전손0 · 침수0 · '+insAcc+'</span></div>'
+      + '</div>';
+  }
+  function carCard(c, withActions){
+    var priceHTML = (c.was ? '<span class="was">정가 ' + man(c.was) + '만원</span>' : '') + man(c.price) + '<small>만원</small>';
+    var meta = (c.kind === "신차특가" ? "신차 · 즉시출고" : c.year + "년 · " + kmText(c.km)) + " · " + c.fuel + " · " + c.body;
+    var acts = withActions === false ? '' :
+      '<div class="acts">'
+      + '<button class="btn ghost sm" type="button" data-act="calc" data-id="'+c.id+'">할부</button>'
+      + '<button class="btn ghost sm" type="button" data-act="shorts" data-id="'+c.id+'">대본</button>'
+      + '<button class="btn em sm" type="button" data-act="ask" data-id="'+c.id+'">문의</button>'
+      + '</div>';
+    return '<article class="car" data-id="'+c.id+'">'
+      + '<div class="shot"><div class="fl">'+badgeHTML(c)+'</div>'+carSVG()+'</div>'
+      + '<div class="body">'
+      + '<div class="title">'+c.name+'</div>'
+      + '<div class="meta">'+meta+' · '+c.color+'</div>'
+      + specHTML(c)
+      + '<div class="meta" style="font-size:11.2px">'+c.line+'</div>'
+      + '<div class="foot"><div class="price">'+priceHTML+'</div>'+acts+'</div>'
+      + '</div></article>';
+  }
+  var filter = "all";
+  function matchFilter(c){
+    if(filter === "all") return true;
+    return !!c.tags[filter];
+  }
+  function renderInv(){
+    var list = CARS.filter(matchFilter);
+    var g = $("#invGrid");
+    if(!list.length){ g.innerHTML = '<div class="empty">조건에 맞는 차가 없습니다. 다른 필터를 눌러 보세요.</div>'; return; }
+    g.innerHTML = list.map(function(c){ return carCard(c); }).join("");
+  }
+  function renderSale(){
+    var list = CARS.filter(function(c){ return c.tags.sale; });
+    $("#saleGrid").innerHTML = list.map(function(c){ return carCard(c); }).join("");
+  }
+
+  /* ---------- taste ---------- */
+  function calcTaste(){
+    var birth = $("#birth").value;
+    var mbti = $("#mbti").value;
+    var bloodEl = document.querySelector('input[name="blood"]:checked');
+    var blood = bloodEl ? bloodEl.value : "O";
+
+    var score = {"세단":0,"SUV":0,"하이브리드":0,"전기":0};
+    var cscore = {};
+    Object.keys(COLORS).forEach(function(k){ cscore[k]=0; });
+    var why = [];
+    var elem = null, zodiac = null, heaven = null;
+
+    if(birth && birth.length >= 4){
+      var y = parseInt(birth.slice(0,4), 10);
+      if(!isNaN(y)){
+        var hi = ((y - 4) % 10 + 10) % 10;
+        heaven = HEAVEN[hi];
+        elem = HEAVEN_ELEM[hi];
+        var zi = ((y - 4) % 12 + 12) % 12;
+        zodiac = ZODIAC[zi];
+        score[ELEM[elem].body] += 3;
+        ELEM[elem].colors.forEach(function(c,i){ cscore[c] += (i===0?2:1); });
+        why.push({n:"사주", t:(heaven + elem + "년 · " + zodiac + "띠") + " → " + elem + " 기운. " + ELEM[elem].line});
+      }
+    }
+    if(mbti && mbti.length === 4){
+      for(var i=0;i<4;i++){
+        var d = MBTI[mbti.charAt(i)];
+        if(!d) continue;
+        score[d.body] += 1;
+        d.colors.forEach(function(c,k){ cscore[c] += (k===0?1:0.5); });
+        why.push({n:"MBTI", t:mbti.charAt(i) + " — " + d.why});
+      }
+    }
+    if(blood && BLOOD[blood]){
+      var b = BLOOD[blood];
+      score[b.body] += 1.5;
+      b.colors.forEach(function(c,k){ cscore[c] += (k===0?1:0.5); });
+      why.push({n:"혈액형", t:blood + "형 — " + b.why});
+    }
+
+    var bodies = Object.keys(score).sort(function(a,b){ return score[b]-score[a]; });
+    var main = bodies[0];
+    var second = (score[bodies[1]] >= score[main] - 0.5 && score[bodies[1]] > 0) ? bodies[1] : null;
+    var cols = Object.keys(cscore).sort(function(a,b){ return cscore[b]-cscore[a]; }).filter(function(k){ return cscore[k] > 0; });
+    if(!cols.length) cols = ["화이트","블랙"];
+    var mainCols = cols.slice(0,2);
+
+    /* matching cars */
+    var scored = CARS.map(function(c){
+      var s = 0;
+      if(c.body === main) s += 3;
+      else if(c.body === "SUV" && main === "SUV") s += 3;
+      if((main === "하이브리드" && (c.fuel === "하이브리드")) || (main === "전기" && c.fuel === "전기")) s += 3;
+      else if(main === "세단" && c.body === "세단") s += 2;
+      if(mainCols.indexOf(c.color) >= 0) s += 2;
+      if(second && c.body === second) s += 1;
+      if(c.tags.sale) s += 0.3;
+      return {c:c, s:s};
+    }).sort(function(a,b){ return b.s-a.s; }).slice(0,3);
+
+    var res = {
+      main:main, second:second, colors:mainCols, why:why, elem:elem, heaven:heaven, zodiac:zodiac,
+      blood:blood, mbti:mbti, birth:birth, cars:scored.map(function(x){ return x.c.id; })
+    };
+    return res;
+  }
+  function bodyColorHint(body){
+    return BODY_LABEL[body] || body;
+  }
+  function renderTaste(res){
+    var out = $("#tasteOut");
+    var cico = {"세단":"🚘","SUV":"🚙","하이브리드":"🔋","전기":"⚡"};
+    var sw = res.colors.map(function(c){
+      return '<span class="sw"><i style="background:'+(COLORS[c]||"#ccc")+'"></i>'+c+'</span>';
+    }).join("");
+    var why = res.why.map(function(w,i){
+      return '<div><span class="n">'+(i+1)+'</span><span><b>'+w.n+'</b> · '+w.t+'</span></div>';
+    }).join("");
+    var cars = res.cars.map(function(id){
+      var c = carById(id);
+      return '<div class="row"><div class="nm">'+c.name+'<small>'+c.year+'년 · '+kmText(c.km)+' · '+c.fuel+' · '+c.color+'</small></div>'
+        + '<div class="pr">'+man(c.price)+'만</div>'
+        + '<button class="btn ghost sm" type="button" data-act="calc" data-id="'+c.id+'">할부</button></div>';
+    }).join("");
+
+    out.hidden = false;
+    out.innerHTML =
+      '<div class="taste-hero"><div class="ico">'+cico[res.main]+'</div><div class="b">'
+      + '<div class="k">오늘의 추천 차종</div>'
+      + '<div class="v">'+bodyColorHint(res.main)+(res.second ? ' <em>·</em> '+bodyColorHint(res.second) : '')+'</div></div></div>'
+      + '<div class="swatch-row">'+sw+'</div>'
+      + '<div class="why">'+why+'</div>'
+      + '<div class="sec-t">이 성향에 맞는 매물</div>'
+      + '<div class="match">'+cars+'</div>'
+      + '<div class="acts2"><button class="btn ghost" type="button" id="tasteCopy">📋 추천 결과 복사</button>'
+      + '<button class="btn gold" type="button" data-jump="contact" data-want="'+res.main+'">이 차로 상담</button></div>';
+
+    var text = "[OO모터스 성향 추천]\n"
+      + (res.birth ? "생년월일 " + res.birth + " (" + (res.heaven||"") + (res.elem||"") + "년·" + (res.zodiac||"") + "띠)\n" : "")
+      + (res.mbti ? "MBTI " + res.mbti + " · " : "") + "혈액형 " + res.blood + "형\n"
+      + "→ 추천 차종: " + bodyColorHint(res.main) + (res.second ? " / " + bodyColorHint(res.second) : "") + "\n"
+      + "→ 어울리는 색: " + res.colors.join(", ") + "\n"
+      + "→ 추천 매물: " + res.cars.map(function(id){ var c = carById(id); return c.name + " " + man(c.price) + "만원"; }).join(" / ") + "\n"
+      + "재미로 보는 참고용입니다. 시승 상담 010-0000-0000 (샘플)";
+    bind(out);
+    var cp = $("#tasteCopy");
+    if(cp) cp.addEventListener("click", function(){ copyText(text, "추천 결과를 복사했어요."); });
+  }
+
+  /* ---------- calc ---------- */
+  function fillCarSelects(){
+    var opts = CARS.map(function(c){
+      return '<option value="'+c.id+'">'+c.name+' · ' + man(c.price) + '만원</option>';
+    }).join("");
+    $("#calcCar").innerHTML = '<option value="">직접 입력</option>' + opts;
+    $("#shortCar").innerHTML = opts;
+    $("#calcCar").value = "avante";
+    $("#shortCar").value = "avante";
+  }
+  function curTerm(){
+    var el = document.querySelector('input[name="term"]:checked');
+    return el ? parseInt(el.value, 10) : 60;
+  }
+  function readNum(id, def){
+    var v = parseFloat(($("#"+id).value || "").replace(/[, ]/g,""));
+    return isNaN(v) ? def : v;
+  }
+  function updateCalc(){
+    var price = Math.max(100, Math.min(30000, readNum("price", 1590)));
+    var down = Math.max(0, Math.min(80, readNum("down", 10)));
+    var rate = Math.max(0, Math.min(25, readNum("rate", 6.5)));
+    var months = curTerm();
+
+    var f = inst(price, down, months, rate);
+    var L = lease(price, down, months, rate);
+    var C = cash(price);
+
+    $("#calcPay").innerHTML = won(f.m) + '<small>원</small>';
+    $("#calcSub").textContent = "선납 " + man(Math.round(f.princ ? (price*10000 - f.princ)/10000 : 0)) + "만 원 · " + months + "개월 · 원리금균등";
+
+    $("#rInst").innerHTML = won(f.m) + '<small>원/월</small>';
+    $("#tInst").textContent = "총 이자 " + won(f.interest) + "원";
+    $("#rLease").innerHTML = won(L.m) + '<small>원/월</small>';
+    $("#tLease").textContent = "잔존 " + L.rvPct + "% · " + man(Math.round(L.rv/10000)) + "만원";
+    $("#rCash").innerHTML = man(Math.round(C.total/10000)) + '<small>만원</small>';
+    $("#tCash").textContent = "취득세 " + man(Math.round(C.tax/10000)) + "만 + 등록 35만";
+
+    $("#kTotal").innerHTML = won(f.total) + '<small>원</small>';
+    $("#kInterest").innerHTML = won(f.interest) + '<small>원</small>';
+
+    $$("#cmp .r").forEach(function(r){
+      r.classList.toggle("on", r.getAttribute("data-row") === "inst");
+    });
+    save("calc", JSON.stringify({car:$("#calcCar").value, price:price, down:down, rate:rate, months:months}));
+  }
+
+  /* ---------- shorts ---------- */
+  function shortsText(c){
+    var f = inst(c.price, 10, 60, 6.5);
+    var monthly = Math.round(f.m/10000);
+    var accTxt = c.ins.acc === 0 ? "사고 이력 없음" : "사고 " + c.ins.acc + "건(경미)";
+    var t1 = c.kind === "신차특가"
+      ? c.name.split(" (")[0] + ", 이번 달 출고 조건 " + man(c.price) + "만 원입니다."
+      : c.year + "년식 " + c.name + ", " + man(c.price) + "만 원입니다.";
+    var t2 = c.kind === "신차특가"
+      ? "정가 " + man(c.was || c.price) + "만 원에서 특가로 내려왔고, 색상 3종 바로 출고됩니다."
+      : "주행 " + kmText(c.km) + ", " + c.fuel + " " + c.body + "입니다. " + c.line + ".";
+    var t3 = "성능·상태점검 " + c.insp.d + " " + c.insp.v + ", 보험 " + accTxt + ", 전손·침수 0건. 기록부 먼저 보내 드립니다.";
+    var t4 = "선납 10%, 60개월 기준이면 월 " + man(monthly) + "만 원대. 본인 조건으로 다시 계산해 드립니다.";
+    var t5 = "여수 OO모터스 홍길동 과장, 010-0000-0000. 시승 예약 받습니다.";
+
+    var body = "[0~3초] " + t1 + "\n"
+      + "[3~10초] " + t2 + "\n"
+      + "[10~20초] " + t3 + "\n"
+      + "[20~26초] " + t4 + "\n"
+      + "[26~30초] " + t5;
+    return body;
+  }
+  function hashtags(c, ch){
+    var short = c.name.split(" ")[0];
+    var base = ["여수중고차","OO모터스","중고차","자동차"];
+    var yt = ["#" + short, "#여수신차", "#중고차추천", "#할부중고차", "#여수자동차", "#시승예약", "#왕교수오토"];
+    var tt = ["#카스타그램", "#틱톡자동차", "#중고차스타그램", "#" + short + "추천", "#여수", "#차스타그램"];
+    var ig = ["#자동차스타그램", "#" + short, "#중고차매매", "#여수중고차", "#신차", "#카리그램", "#오늘의차", "#차구매"];
+    var dg = ["여수 중고차", "여수 " + short, "여수 시승", "여수 자동차 매매"];
+    if(ch === "yt") return (base.concat(yt).map(function(t){ return t.charAt(0)==="#" ? t : "#"+t; })).join(" ");
+    if(ch === "tt") return tt.concat(base.map(function(t){ return "#"+t; })).join(" ");
+    if(ch === "ig") return ig.concat(base.map(function(t){ return "#"+t; })).join(" ");
+    return dg.join(" · ");
+  }
+  function renderShorts(c){
+    var f = inst(c.price, 10, 60, 6.5);
+    var title = "🔥 " + c.name + " " + man(c.price) + "만원 · " + c.color + " " + c.fuel;
+    var out = $("#shortOut");
+    out.innerHTML =
+      '<div class="out"><div class="h"><span class="t">🎙️ 30초 내레이션 대본</span><button class="copybtn cp" type="button" data-copy="script">복사</button></div>'
+      + '<pre>' + shortsText(c) + '</pre></div>'
+      + '<div class="out"><div class="h"><span class="t">▶️ 유튜브 쇼츠</span><button class="copybtn cp" type="button" data-copy="yt">복사</button></div>'
+      + '<pre>' + title + '\n' + hashtags(c,"yt") + '</pre></div>'
+      + '<div class="out"><div class="h"><span class="t">🎵 틱톡</span><button class="copybtn cp" type="button" data-copy="tt">복사</button></div>'
+      + '<pre>' + title.replace("🔥 ","") + '\n' + hashtags(c,"tt") + '</pre></div>'
+      + '<div class="out"><div class="h"><span class="t">📸 인스타 릴스</span><button class="copybtn cp" type="button" data-copy="ig">복사</button></div>'
+      + '<pre>' + title.replace("🔥 ","") + ' · 시승 문의 DM\n' + hashtags(c,"ig") + '</pre></div>'
+      + '<div class="out"><div class="h"><span class="t">🥕 당근 (해시태그 대신 동네·차종 키워드)</span><button class="copybtn cp" type="button" data-copy="dg">복사</button></div>'
+      + '<pre>' + c.name + ' ' + man(c.price) + '만원 · ' + kmText(c.km) + ' · ' + c.color + '\n' + hashtags(c,"dg") + '\n성능점검·보험이력 확인 후 연락 주세요. 010-0000-0000</pre></div>'
+      + '<p class="disc">월 ' + man(Math.round(f.m/10000)) + '만 원은 선납 10%·60개월·연 6.5% 가정값입니다. 영상 설명란에도 "조건은 금융사 심사에 따라 달라집니다"를 넣어 주세요.</p>';
+    $$("#shortOut .cp").forEach(function(b){
+      b.addEventListener("click", function(){
+        var k = b.getAttribute("data-copy");
+        var txt = k === "script" ? shortsText(c)
+          : k === "dg" ? (c.name + ' ' + man(c.price) + '만원 · ' + kmText(c.km) + ' · ' + c.color + '\n' + hashtags(c,"dg") + '\n성능점검·보험이력 확인 후 연락 주세요. 010-0000-0000')
+          : (k === "yt" ? title + '\n' : title.replace("🔥 ","") + (k==="ig" ? ' · 시승 문의 DM\n' : '\n')) + hashtags(c,k);
+        copyText(txt, "복사했어요. 그대로 붙여넣으세요.");
+      });
+    });
+  }
+
+  /* ---------- contact ---------- */
+  function contactText(){
+    var modeEl = document.querySelector('input[name="mode"]:checked');
+    var mode = modeEl ? modeEl.value : "buy";
+    var mLabel = mode === "sell" ? "내차팔기" : mode === "test" ? "시승 예약" : "차 구매·견적";
+    var name = ($("#cName").value || "").trim() || "(이름)";
+    var phone = ($("#cPhone").value || "").trim() || "(연락처)";
+    var want = ($("#cWant").value || "").trim() || "(미정)";
+    var memo = ($("#cMemo").value || "").trim();
+    var carSel = $("#calcCar").value ? carById($("#calcCar").value) : null;
+    var lines = [
+      "[OO모터스 " + mLabel + " 접수]",
+      "· 고객명: " + name,
+      "· 연락처: " + phone,
+      "· " + (mode === "sell" ? "내 차량(번호판)" : "희망 차종") + ": " + want
+    ];
+    if(carSel && want === "(미정)") lines.push("· 관심 매물: " + carSel.name + " (" + man(carSel.price) + "만원)");
+    if(memo) lines.push("· 문의: " + memo);
+    lines.push("· 접수: " + new Date().toLocaleDateString("ko-KR"));
+    lines.push("→ 담당 홍길동 과장 010-0000-0000 (샘플)");
+    return {text:lines.join("\n"), mode:mode, name:name, phone:phone, want:want, memo:memo};
+  }
+  function renderContact(){
+    var r = contactText();
+    if(r.name === "(이름)" || r.phone === "(연락처)"){
+      toast("고객명과 연락처를 먼저 넣어 주세요.");
+      $("#contactOut").innerHTML = "";
+      return;
+    }
+    var msg = encodeURIComponent("OO모터스 " + (r.mode === "sell" ? "내차팔기" : r.mode === "test" ? "시승예약" : "견적") + " 문의드립니다.\n" + r.text);
+    $("#contactOut").innerHTML =
+      '<pre>' + r.text + '</pre>'
+      + '<div class="acts2">'
+      + '<button class="btn ghost" type="button" id="copyContact">📋 복사</button>'
+      + '<a class="btn gold" href="sms:010-0000-0000?body=' + msg + '">💬 문자로 보내기</a>'
+      + '</div>';
+    $("#copyContact").addEventListener("click", function(){ copyText(r.text, "접수 내용을 복사했어요."); });
+    save("contact", JSON.stringify({name:r.name === "(이름)" ? "" : r.name, phone:r.phone === "(연락처)" ? "" : r.phone, want:r.want === "(미정)" ? "" : r.want, memo:r.memo, mode:r.mode}));
+  }
+
+  /* ---------- tabs & jumps ---------- */
+  function showTab(name){
+    $$(".tab").forEach(function(t){
+      t.setAttribute("aria-selected", t.getAttribute("data-tab") === name ? "true" : "false");
+    });
+    $$(".pane").forEach(function(p){
+      p.classList.toggle("on", p.id === "pane-" + name);
+    });
+    save("tab", name);
+    window.scrollTo({top:0, behavior:"auto"});
+  }
+  function jump(name, want){
+    showTab(name);
+    if(name === "contact" && want){
+      $("#cWant").value = want + " 상담 희망";
+    }
+  }
+
+  function bind(root){
+    $$("[data-act]", root).forEach(function(b){
+      if(b.getAttribute("data-bound")) return;
+      b.setAttribute("data-bound","1");
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-id");
+        var act = b.getAttribute("data-act");
+        var c = carById(id);
+        if(!c) return;
+        if(act === "calc"){
+          $("#calcCar").value = c.id;
+          $("#price").value = c.price;
+          updateCalc();
+          jump("calc");
+          toast(c.name.split(" ")[0] + " 조건으로 계산했어요.");
+        } else if(act === "shorts"){
+          $("#shortCar").value = c.id;
+          renderShorts(c);
+          jump("shorts");
+        } else if(act === "ask"){
+          $("#cWant").value = c.name + " (" + man(c.price) + "만원)";
+          jump("contact");
+        }
+      });
+    });
+    $$("[data-jump]", root).forEach(function(b){
+      if(b.getAttribute("data-bound")) return;
+      b.setAttribute("data-bound","1");
+      b.addEventListener("click", function(){
+        jump(b.getAttribute("data-jump"), b.getAttribute("data-want"));
+      });
+    });
+  }
+
+  /* ---------- init ---------- */
+  function init(){
+    buildTicks();
+    stats();
+    heroDefault();
+    fillCarSelects();
+    renderInv();
+    renderSale();
+    bind(document);
+
+    $$(".tab").forEach(function(t){
+      t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab")); });
+    });
+    $$("#filters .fchip").forEach(function(b){
+      b.addEventListener("click", function(){
+        filter = b.getAttribute("data-f");
+        $$("#filters .fchip").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderInv();
+        save("filter", filter);
+      });
+    });
+
+    $("#tasteGo").addEventListener("click", function(){
+      var res = calcTaste();
+      renderTaste(res);
+      try{ localStorage.setItem(STORE_KEY + "_taste", JSON.stringify({birth:$("#birth").value, mbti:$("#mbti").value, blood:res.blood})); }catch(e){}
+      toast("추천을 만들었어요. 마음에 들면 상담으로 이어가세요.");
+    });
+
+    $("#calcCar").addEventListener("change", function(){
+      var c = carById($("#calcCar").value);
+      if(c){ $("#price").value = c.price; }
+      updateCalc();
+    });
+    ["price","down","rate"].forEach(function(id){
+      $("#"+id).addEventListener("input", updateCalc);
+      $("#"+id).addEventListener("change", updateCalc);
+    });
+    $$('input[name="term"]').forEach(function(r){ r.addEventListener("change", updateCalc); });
+    updateCalc();
+
+    $("#shortGo").addEventListener("click", function(){
+      var c = carById($("#shortCar").value) || CARS[0];
+      renderShorts(c);
+      toast("대본을 만들었어요. 복사해서 바로 올리세요.");
+    });
+    renderShorts(CARS[0]);
+
+    $$('input[name="mode"]').forEach(function(r){
+      r.addEventListener("change", function(){
+        var sell = r.value === "sell" && r.checked;
+        $("#cWantLab").textContent = sell ? "내 차량 (번호판 포함)" : (r.value === "test" && r.checked ? "시승 희망 차종" : "희망 차종");
+        $("#cWant").placeholder = sell ? "예: 2019년 쏘렌토 · 12가3456 · 8만km" : (r.value === "test" ? "예: 카니발 하이브리드 · 토요일 오전" : "예: 쏘렌토 · 3천만 원대 SUV");
+      });
+    });
+    $("#contactGo").addEventListener("click", renderContact);
+
+    /* restore */
+    try{
+      var t = load("taste");
+      if(t){
+        var o = JSON.parse(t);
+        if(o.birth) $("#birth").value = o.birth;
+        if(o.mbti) $("#mbti").value = o.mbti;
+        if(o.blood){
+          var bEl = document.querySelector('input[name="blood"][value="'+o.blood+'"]');
+          if(bEl) bEl.checked = true;
+        }
+      }
+      var cc = load("calc");
+      if(cc){
+        var c2 = JSON.parse(cc);
+        if(c2.car && carById(c2.car)) $("#calcCar").value = c2.car;
+        if(typeof c2.price === "number") $("#price").value = c2.price;
+        if(typeof c2.down === "number") $("#down").value = c2.down;
+        if(typeof c2.rate === "number") $("#rate").value = c2.rate;
+        if(c2.months){
+          var tr = document.querySelector('input[name="term"][value="'+c2.months+'"]');
+          if(tr) tr.checked = true;
+        }
+        updateCalc();
+      }
+      var ct = load("contact");
+      if(ct){
+        var c3 = JSON.parse(ct);
+        if(c3.name) $("#cName").value = c3.name;
+        if(c3.phone) $("#cPhone").value = c3.phone;
+        if(c3.want) $("#cWant").value = c3.want;
+        if(c3.memo) $("#cMemo").value = c3.memo;
+        if(c3.mode){
+          var mr = document.querySelector('input[name="mode"][value="'+c3.mode+'"]');
+          if(mr) mr.checked = true;
+        }
+      }
+      var ft = load("filter");
+      if(ft){
+        filter = ft;
+        $$("#filters .fchip").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-f") === ft ? "true" : "false"); });
+        renderInv();
+      }
+    }catch(e){ /* ignore bad saved values */ }
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
