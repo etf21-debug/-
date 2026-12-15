@@ -7,11 +7,12 @@ iframe{position:absolute;top:0;width:390px;height:844px;border:0;background:#fff
 var q=new URLSearchParams(location.search), base=parseInt(q.get('base')||'0',10);
 var offs=[base, base+620, base+1240, base+1860];
 offs.forEach(function(y,i){
-  var f=document.createElement('iframe');
-  f.style.left=(i*400)+'px';
-  f.src='./index.html?py='+y;
-  f.addEventListener('load',function(){ setTimeout(function(){ try{ f.contentWindow.scrollTo(0,y); }catch(e){} }, 700); });
-  document.body.appendChild(f);
+  setTimeout(function(){
+    var f=document.createElement('iframe');
+    f.style.left=(i*400)+'px'; f.src='./index.html?py='+y;
+    f.addEventListener('load',function(){ setTimeout(function(){ try{ f.contentWindow.scrollTo(0,y); }catch(e){} }, 800); });
+    document.body.appendChild(f);
+  }, i*6000);
 });
 </script>
 </body></html>
