@@ -901,7 +901,6 @@ footer .re .ar{flex:0 0 auto;color:var(--gold2)}
     </div>
     <div class="qty" style="margin-top:9px">
       <button type="button" id="rfGen">코드 자동 만들기</button>
-      <button type="button" id="rfOpen">링크 미리보기</button>
     </div>
     <div id="rfMsgs"></div>
     <div class="btns">
@@ -1890,9 +1889,6 @@ $('#rfGen').addEventListener('click', () => {
   const name = ($('#rfName').value || '').trim();
   $('#rfId').value = slugify(name) || 'TAX';
   renderRef(); toast('추천 코드를 만들었습니다 — ' + $('#rfId').value);
-});
-$('#rfOpen').addEventListener('click', () => {
-  try{ window.open(refUrl(), '_blank'); }catch(e){ copy(refUrl(), '추천 링크'); }
 });
 $('#rfMsgs').addEventListener('click', e => {
   const b = e.target.closest('button[data-mi]'); if(!b) return;
