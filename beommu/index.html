@@ -112,13 +112,16 @@ button{font-family:inherit}
 .hc-2{background:rgba(255,255,255,.06);color:#FFFCF4;border-color:rgba(248,243,230,.28)!important}
 
 /* ── 탭 ── */
-.tabbar{position:sticky;top:54px;z-index:35;background:color-mix(in srgb,var(--paper) 94%,transparent);
+.tabbar{position:sticky;top:54px;overflow:hidden;z-index:35;background:color-mix(in srgb,var(--paper) 94%,transparent);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
 .tabbar .nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:9px 16px;max-width:940px;margin:0 auto}
 .tabbar .nav::-webkit-scrollbar{display:none}
 .tabbar a{flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:800;color:var(--ink2);
   padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
 .tabbar a.on{background:var(--sel);color:#FFFCF4;border-color:var(--sel-line)}
+
+@media(max-width:759px){.tabbar::after{content:"";position:absolute;right:0;top:0;bottom:0;width:24px;
+  background:linear-gradient(90deg,transparent,var(--paper));pointer-events:none}}
 
 /* ── 섹션 ── */
 .sec{padding:24px 0 4px;scroll-margin-top:104px}
@@ -1039,6 +1042,12 @@ const CASES = [
         {t:'상속재산분할협의서 (협의분할 시)', m:'필수'},
         {t:'상속포기·한정승인 심판문 (해당 시)', m:''},
         {t:'감정평가서 (상속세 신고용)', m:''}
+      ]},
+      { who:'유언 · 유증', items:[
+        {t:'유언서 원본 (검인 신청용)', m:'필수'},
+        {t:'유언검인 신청서 (가정법원)', m:'사무소 작성', office:true},
+        {t:'유언 증인 · 필자 확인 자료', m:''},
+        {t:'유증 승인·포기 기간(3개월) 확인', m:''}
       ]},
       { who:'한정승인 신고(법원)', items:[
         {t:'한정승인 신고서 (상속인 전원)', m:'사무소 작성', office:true},
