@@ -296,6 +296,32 @@ table.t td.l{text-align:left}
 .ck .tag.tax{background:var(--em-soft);color:var(--em3);border-color:var(--line)}
 .ck .tag.must{background:var(--rose-soft);color:var(--rose);border-color:color-mix(in srgb,var(--rose) 30%,transparent)}
 
+/* ── 소개 리퍼럴 ── */
+.refbanner{display:flex;align-items:center;gap:12px;background:linear-gradient(100deg,var(--gold),#E8C766 45%,var(--gold2));
+  color:#231A00;border-radius:16px;padding:14px;box-shadow:0 8px 22px rgba(212,175,55,.26);position:relative;overflow:hidden}
+.refbanner::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;
+  background:rgba(255,255,255,.22)}
+.refbanner .ic{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:#231A00;color:#F6E7B8;
+  display:grid;place-items:center;font-size:22px;position:relative;z-index:1}
+.refbanner .tx{position:relative;z-index:1;min-width:0}
+.refbanner .tx b{display:block;font-family:var(--serif);font-size:15.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.refbanner .tx span{display:block;font-size:11.5px;font-weight:700;opacity:.82;margin-top:2px}
+.refbanner .go{position:relative;z-index:1;flex:0 0 auto;text-decoration:none;background:#231A00;color:#F6E7B8;
+  font-size:11.5px;font-weight:800;padding:9px 11px;border-radius:10px;white-space:nowrap}
+@media(max-width:420px){.refbanner{flex-wrap:wrap}.refbanner .go{margin-left:auto}}
+.refstrip{display:flex;align-items:flex-start;gap:9px;margin:14px 0 -4px;background:var(--em-soft);border:1px solid var(--line);
+  border-radius:13px;padding:11px 12px;font-size:12px;line-height:1.55;color:var(--ink2);font-weight:700}
+.refstrip b{color:var(--em3)}
+.reflink{display:flex;gap:8px;align-items:center;background:var(--card2);border:1px dashed var(--gold-line);border-radius:11px;
+  padding:10px 12px;margin-top:8px}
+.reflink code{flex:1 1 auto;min-width:0;font-family:var(--mono);font-size:11.5px;color:var(--em3);word-break:break-all;
+  -webkit-user-select:text;user-select:text}
+.refmsg{margin-top:9px;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:10px 11px}
+.refmsg .h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:var(--gold2)}
+.refmsg .h button{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:8px;
+  padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer}
+.refmsg p{margin:6px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink2);-webkit-user-select:text;user-select:text}
+
 /* ── 성향 ── */
 .pcard{margin-top:12px;border-radius:14px;padding:14px;border:1px solid var(--gold-line);
   background:linear-gradient(160deg,var(--card2),var(--gold-soft))}
@@ -417,6 +443,7 @@ footer .re .ar{flex:0 0 auto;color:var(--gold2)}
       <span class="chip">② 증여세</span>
       <span class="chip">③ 종합소득세</span>
       <span class="chip">업종별 증빙 체크</span>
+      <a class="chip" href="#referral" style="text-decoration:none">🤝 지인 소개 혜택</a>
     </div>
     <div class="hero-cta">
       <a class="hc-1" href="#calc">세금 계산하기</a>
@@ -436,9 +463,12 @@ footer .re .ar{flex:0 0 auto;color:var(--gold2)}
   <a href="#tip">③ 재물 스타일</a>
   <a href="#script">④ 원고 생성</a>
   <a href="#apply">⑤ 상담 접수</a>
+  <a href="#referral">⑥ 소개 혜택</a>
 </div></nav>
 
 <main class="wrap">
+
+<div class="refstrip" id="refStrip" hidden><span>🤝</span><span><b id="refWho">—</b>님의 소개로 방문하셨습니다. 상담 접수에 소개인으로 자동 반영됩니다.</span></div>
 
 <!-- ══════════ ① 시뮬레이터 ══════════ -->
 <section class="sec" id="calc">
@@ -837,7 +867,60 @@ footer .re .ar{flex:0 0 auto;color:var(--gold2)}
   </div>
 </section>
 
+<!-- ══════════ ⑥ 소개 혜택(리퍼럴) ══════════ -->
+<section class="sec" id="referral">
+  <div class="sechead">
+    <span class="caseno">06</span>
+    <div>
+      <h2>지인 소개 혜택</h2>
+      <div class="sub">고객이 고객을 소개하면, 약정한 기준으로 혜택을 드립니다</div>
+    </div>
+  </div>
+
+  <div class="refbanner">
+    <div class="ic">🤝</div>
+    <div class="tx"><b>🤝 지인 소개하고 소개 혜택 받기</b><span>고객 → 고객 추천 리퍼럴 · 내 링크로 들어온 상담은 소개인으로 기록됩니다</span></div>
+    <a class="go" href="#refCard">내 링크 만들기</a>
+  </div>
+
+  <div class="card" id="refCard" style="margin-top:12px">
+    <h3><span class="dot"></span>내 추천 링크 · 카톡 문구 3초 생성</h3>
+    <div class="two">
+      <div class="field">
+        <div class="flabel">내 이름·상호</div>
+        <input type="text" id="rfName" placeholder="예) 왕교수 / ○○세무회계" aria-label="내 이름 또는 상호">
+      </div>
+      <div class="field">
+        <div class="flabel">추천 코드 <span class="hint">영문·숫자</span></div>
+        <div class="inrow"><input type="text" id="rfId" placeholder="자동 생성" aria-label="추천 코드"><span class="unit">code</span></div>
+      </div>
+    </div>
+    <div class="reflink">
+      <code id="rfUrl">https://etf21-debug.github.io/-/tax/?ref=...</code>
+      <button class="btn sm primary" id="rfCopyUrl" type="button" style="flex:0 0 auto">📋 복사</button>
+    </div>
+    <div class="qty" style="margin-top:9px">
+      <button type="button" id="rfGen">코드 자동 만들기</button>
+      <button type="button" id="rfOpen">링크 미리보기</button>
+    </div>
+    <div id="rfMsgs"></div>
+    <div class="btns">
+      <button class="btn gold" id="rfCopyAll" type="button">📋 카톡 문구 3종 한 번에 복사</button>
+    </div>
+    <div class="note legal"><span class="ic">⚖️</span><span><b>소개 혜택은 이렇게만 운영합니다.</b> ① 상담·계약이 실제 성사된 경우 ② 시작 전에 문자·서면으로 약정한 기준과 금액 ③ 관계 법령과 세무사 광고 규정이 허용하는 범위. 소개비는 사업소득 원천장수(3.3%) 대상이 될 수 있고, 무자격자 알선·과장 광고는 금지됩니다. 구체적 지급 기준은 사무소 내부 규정으로 정합니다.</span></div>
+    <div class="note gray"><span class="ic">💡</span><span>고객이 내 링크로 들어오면 화면 위에 “○○님의 소개로 방문하셨습니다”가 뜨고, 상담 접수 내용에 소개인이 자동으로 적힙니다.</span></div>
+  </div>
+</section>
+
 </main>
+
+<div class="wrap" style="margin-bottom:8px">
+  <div class="refbanner" style="padding:12px 14px">
+    <div class="ic" style="width:40px;height:40px;font-size:19px;border-radius:12px">🤝</div>
+    <div class="tx"><b style="font-size:14px">지인 소개하고 소개 혜택 받기</b><span>내 추천 링크와 카톡 문구를 3초에 만들어 보세요</span></div>
+    <a class="go" href="#referral">소개 혜택 →</a>
+  </div>
+</div>
 
 <footer>
   <div class="f-in">
@@ -1586,6 +1669,40 @@ function renderScript(){
   $('#blogLen').textContent = '약 ' + b.replace(/\s/g,'').length + '자';
 }
 
+/* ══════════════ 소개 혜택(리퍼럴) ══════════════ */
+const REF_BASE = 'https://etf21-debug.github.io/-/tax/';
+let incomingRef = '';
+function slugify(s){
+  const t = (s||'').trim();
+  if(!t) return '';
+  let h = 0;
+  for(const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return 'R' + h.toString(36).toUpperCase().slice(0, 5);
+}
+function currentCode(){
+  let v = ($('#rfId').value || '').trim().replace(/[^A-Za-z0-9_-]/g, '');
+  if(!v){ v = slugify($('#rfName').value) || 'TAX'; $('#rfId').value = v; }
+  return v;
+}
+function refUrl(){ return REF_BASE + '?ref=' + encodeURIComponent(currentCode()); }
+function refWhoName(){ return ($('#rfName').value || '').trim() || 'OO세무회계'; }
+function refMessages(){
+  const u = refUrl(), who = refWhoName();
+  return [
+    { h:'① 짧게 (친구·이웃)', t:'세금 계산 필요할 때 이거 써봐. ' + who + ' 앱인데 양도세·증여세 3초면 나와. 내 소개로 들어가면 상담 때 소개 혜택 있어 👉 ' + u },
+    { h:'② 정중하게 (지인·직장)', t:'안녕하세요. 제가 상담받고 있는 ' + who + '의 세금 계산 앱을 공유드립니다. 양도세·증여세를 바로 계산해 보실 수 있고, 아래 링크로 들어오시면 제 소개로 기록됩니다. 필요하실 때 편하게 보세요. ' + u },
+    { h:'③ 혜택 강조', t:'집 팔 때·자녀 증여할 때 세금 얼마인지 3초면 확인됩니다. 제 추천 링크로 들어가 상담 접수하시면 소개 혜택 대상이 됩니다 👉 ' + u }
+  ];
+}
+function renderRef(){
+  $('#rfUrl').textContent = refUrl();
+  const ms = refMessages();
+  $('#rfMsgs').innerHTML = ms.map((m, i) =>
+    '<div class="refmsg"><div class="h"><span>' + esc(m.h) + '</span>' +
+    '<button type="button" data-mi="' + i + '">📋 복사</button></div><p>' + esc(m.t) + '</p></div>').join('');
+  store.set('tax_ref_me', JSON.stringify({ name: $('#rfName').value, id: $('#rfId').value }));
+}
+
 /* ══════════════ 상담 접수 ══════════════ */
 function applyText(){
   const g = id => ($('#'+id).value || '').trim();
@@ -1598,6 +1715,7 @@ function applyText(){
   L.push('· 연 매출: ' + g('apSize'));
   L.push('· 희망 시간: ' + (g('apWhen') || '(협의)'));
   if(g('apMemo')) L.push('· 문의: ' + g('apMemo'));
+  if(incomingRef) L.push('· 소개인(추천 코드): ' + incomingRef);
   if(trResult) L.push('· 참고(양도세 계산): 총 ' + won(trResult.total));
   L.push('');
   L.push('OO세무회계사무소 · 010-0000-0000');
@@ -1764,6 +1882,27 @@ $('#tipMbti').addEventListener('change', renderTip);
   $('#'+id).addEventListener('change', persistApply);
 });
 
+// 소개 혜택(리퍼럴)
+$('#rfName').addEventListener('input', renderRef);
+$('#rfId').addEventListener('input', renderRef);
+$('#rfCopyUrl').addEventListener('click', () => copy(refUrl(), '추천 링크'));
+$('#rfGen').addEventListener('click', () => {
+  const name = ($('#rfName').value || '').trim();
+  $('#rfId').value = slugify(name) || 'TAX';
+  renderRef(); toast('추천 코드를 만들었습니다 — ' + $('#rfId').value);
+});
+$('#rfOpen').addEventListener('click', () => {
+  try{ window.open(refUrl(), '_blank'); }catch(e){ copy(refUrl(), '추천 링크'); }
+});
+$('#rfMsgs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-mi]'); if(!b) return;
+  const m = refMessages()[Number(b.dataset.mi)];
+  if(m) copy(m.t, m.h.replace(/^[①-③]\s*/, '') + ' 문구');
+});
+$('#rfCopyAll').addEventListener('click', () => {
+  copy(refMessages().map(m => m.h + '\n' + m.t).join('\n\n'), '카톡 문구 3종');
+});
+
 // 시트 닫기
 $('#sheetClose').addEventListener('click', closeSheet);
 $('#sheet').addEventListener('click', e => { if(e.target === $('#sheet')) closeSheet(); });
@@ -1817,6 +1956,11 @@ function restoreAll(){
   const kind = store.get('tax_ckind',''); if(kind && CHK[kind]) chkInd = kind;
   const panel = store.get('tax_panel',''); if(panel){ const b = $('#simtabs button[data-p="'+panel+'"]'); if(b) b.click(); }
   restoreApply();
+  try{
+    const r = JSON.parse(store.get('tax_ref_me','{}'));
+    if(r.name) $('#rfName').value = r.name;
+    if(r.id) $('#rfId').value = r.id;
+  }catch(e){}
 }
 
 renderChkTabs();
@@ -1827,6 +1971,14 @@ renderGf();
 renderInc();
 renderTip();
 renderScript();
+// 유입 추천 코드(?ref=...) 확인
+(function initRef(){
+  try{
+    const p = new URLSearchParams(location.search).get('ref');
+    if(p){ incomingRef = p; $('#refStrip').hidden = false; $('#refWho').textContent = p; }
+  }catch(e){}
+})();
+renderRef();
 onScroll();
 })();
 </script>
