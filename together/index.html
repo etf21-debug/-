@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🤝 서로 돕고 살아요 — 전 업종 상생 플랫폼</title>
-<meta name="description" content="지역 사장님·전문가 상생 네트워크. 여수 분양·부동산·태양광·중고차·법무사·세무·인테리어·보험 8개 업종 앱을 한곳에. 내 고객에게 믿을 만한 다른 업종 전문가를 소개하고, 사전 약정한 소개 수수료·리워드를 정당하게 정산합니다. 010-9059-2925">
+<meta name="description" content="지역 사장님·전문가 상생 네트워크. 여수 분양·부동산·태양광·중고차·법무사·세무·인테리어·보험 8개 업종 앱을 한곳에. 내 고객에게 믿을 만한 다른 업종 전문가를 소개하고, 사전 약정한 소개 수수료·리워드를 정당하게 정산합니다. 편집 없는 실제 영상 공동 아카이브 '오늘의 날것 기록관'과 수익 나눔. 010-9059-2925">
 <meta name="theme-color" content="#0D3B34">
 <meta name="robots" content="index,follow">
 <link rel="manifest" href="./manifest.json">
@@ -215,10 +215,10 @@ html[data-theme="dark"] .tabs button[aria-selected="true"]{color:var(--ink)}
 .flabel{display:flex;align-items:center;justify-content:space-between;gap:8px;
   font-size:11.5px;font-weight:800;color:var(--ink2);margin-bottom:4px}
 .flabel .hint{font-weight:600;color:var(--muted);font-size:10.5px}
-input[type=text],select,textarea{width:100%;font-family:inherit;font-size:14px;color:var(--ink);
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;font-family:inherit;font-size:14px;color:var(--ink);
   background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:10px 11px;
   -webkit-appearance:none;appearance:none}
-input[type=text]:focus,select:focus,textarea:focus{outline:2px solid var(--gold-line);outline-offset:1px;border-color:var(--gold)}
+input[type=text]:focus,input[type=number]:focus,input[type=date]:focus,select:focus,textarea:focus{outline:2px solid var(--gold-line);outline-offset:1px;border-color:var(--gold)}
 textarea{min-height:74px;resize:vertical;line-height:1.55}
 .two{display:grid;gap:9px;grid-template-columns:1fr 1fr}
 .two .field{margin:0}
@@ -412,7 +412,7 @@ html[data-senior="on"] .biz .benefit{font-size:16px;padding:10px 12px}
 html[data-senior="on"] .btn{font-size:17px;padding:15px 16px;min-height:56px;border-radius:14px}
 html[data-senior="on"] .biz .acts .btn{font-size:16px;min-height:54px}
 html[data-senior="on"] .fact{font-size:15px;padding:8px 13px}
-html[data-senior="on"] input[type=text],html[data-senior="on"] select,html[data-senior="on"] textarea{font-size:19px;padding:14px 13px}
+html[data-senior="on"] input[type=text],html[data-senior="on"] input[type=number],html[data-senior="on"] input[type=date],html[data-senior="on"] select,html[data-senior="on"] textarea{font-size:19px;padding:14px 13px}
 html[data-senior="on"] .flabel{font-size:15px}
 html[data-senior="on"] .flabel .hint{font-size:13px}
 html[data-senior="on"] .tabs button{font-size:16px;padding:13px 8px}
@@ -483,6 +483,81 @@ html[data-senior="on"] .famcard .r{font-size:15px}
 html[data-senior="on"] .famcard .pf{font-size:13px}
 html[data-senior="on"] .famcard .e{font-size:30px}
 html[data-senior="on"] .famadd summary{font-size:16px}
+
+/* ══════════ 📹 오늘의 날것 기록관 ══════════ */
+.hero .cta .btn.rawcta{flex:1 1 100%;justify-content:space-between;background:linear-gradient(100deg,#0E2A24,#1E3A32);color:#FFF6D6;border-color:rgba(212,175,55,.45)}
+.hero .cta .btn.rawcta span:last-child{color:#F0CF77;font-size:12.5px;font-weight:800}
+.ref-strip.alt a{background:linear-gradient(100deg,#0B241F,#1E3A32 58%,#3E3A1F);border-color:rgba(212,175,55,.52)}
+.ref-strip.alt .go{color:#F0CF77}
+.rawhero{position:relative;overflow:hidden;border-radius:18px;padding:22px 16px 18px;
+  background:linear-gradient(140deg,#0A2320,#10423A 58%,#1C4B3E);color:#FFF6D6;
+  border:1px solid rgba(212,175,55,.45);box-shadow:var(--shadow-lg)}
+.rawhero::before,.rawhero::after{content:"";position:absolute;left:0;right:0;height:9px;
+  background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(240,207,119,.62) 5px 13px,transparent 13px 20px)}
+.rawhero::before{top:0}
+.rawhero::after{bottom:0}
+.rawhero .tag{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.04em;
+  color:#F0CF77;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:4px 10px;background:rgba(0,0,0,.16)}
+.rawhero .q{margin:13px 0 0;font-family:var(--serif);font-weight:800;font-size:clamp(15.5px,4.4vw,19px);
+  line-height:1.66;letter-spacing:-.03em;color:#FFF9E6}
+.rawhero .q b{color:#F7E7AE}
+.rawhero .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.rawhero .chips i{font-style:normal;font-size:10.5px;font-weight:800;color:rgba(255,246,214,.88);
+  border:1px solid rgba(255,246,214,.28);border-radius:999px;padding:3px 9px}
+.rawtool{margin-top:12px}
+.rawreceipt .code{font-size:20px;letter-spacing:.05em}
+.rawreceipt .code.empty{color:var(--muted);font-size:15px;letter-spacing:.02em}
+.rawreceipt .rv{font-size:11.5px;font-weight:700;color:var(--ink2);text-align:right;max-width:64%;word-break:break-all}
+.rawreceipt .rl{padding:5px 0}
+.chk{display:flex;align-items:flex-start;gap:9px;background:var(--paper2);border:1px solid var(--line);
+  border-radius:11px;padding:10px 11px;margin-bottom:7px;font-size:11.8px;font-weight:700;color:var(--ink2);
+  line-height:1.55;cursor:pointer}
+.chk input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:#0D3B34;cursor:pointer}
+.chk b{color:var(--ink)}
+.chk.on{background:var(--em-soft);border-color:var(--gold-line)}
+html[data-theme="dark"] .chk input{accent-color:#E5C669}
+.msg .h b.mono{font-size:11px;letter-spacing:.02em;color:var(--gold2)}
+.msg .h .ract{display:flex;gap:5px;margin-left:auto}
+.calc .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chipbtn{font-family:inherit;font-size:11.5px;font-weight:800;color:var(--gold2);background:var(--gold-soft);
+  border:1px solid var(--gold-line);border-radius:999px;padding:5px 11px;cursor:pointer}
+.chipbtn:active{transform:translateY(1px)}
+input[type=range]{width:100%;height:30px;margin:4px 0 0;accent-color:#B08C24;background:transparent}
+html[data-theme="dark"] input[type=range]{accent-color:#E5C669}
+.rbar{display:flex;height:26px;border-radius:9px;overflow:hidden;border:1px solid var(--line);
+  margin:13px 0 8px;background:var(--paper2)}
+.rbar .seg{height:100%;transition:width .18s ease}
+.rbar .seg.c{background:linear-gradient(180deg,#EBD37F,#C9A22C)}
+.rbar .seg.p{background:linear-gradient(180deg,#1B6156,#0D3B34)}
+.rlegend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.rlegend span{display:inline-flex;align-items:center;gap:5px}
+.rlegend b{font-family:var(--mono);color:var(--ink);font-size:12px}
+.rlegend .dot{width:9px;height:9px;border-radius:3px;display:inline-block;flex:0 0 9px}
+.rlegend .dot.c{background:#C9A22C}
+.rlegend .dot.p{background:#14514A}
+html[data-theme="dark"] .rlegend .dot.p{background:#67C9B2}
+.rstats{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:11px}
+.rstats .rs{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+.rstats .rs span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+.rstats .rs span b{display:inline;font-family:inherit;font-size:12px;color:var(--ink2);letter-spacing:0;margin:0}
+.rstats .rs > b{display:block;font-family:var(--mono);font-size:16.5px;letter-spacing:-.02em;margin-top:3px;color:var(--ink)}
+.rstats .rs em{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.rstats .rs.mine{grid-column:1 / -1;background:var(--gold-soft);border-color:var(--gold-line)}
+.rstats .rs.mine > b{font-size:23px;color:var(--gold2)}
+html[data-theme="dark"] .rstats .rs.mine > b{color:var(--gold)}
+.rawguide{margin-top:10px}
+html[data-senior="on"] .rawhero .q{font-size:20px;line-height:1.72}
+html[data-senior="on"] .rawhero .tag,html[data-senior="on"] .rawhero .chips i{font-size:13.5px}
+html[data-senior="on"] .chk{font-size:15.5px;padding:13px;min-height:56px}
+html[data-senior="on"] .chk input{width:26px;height:26px;flex-basis:26px;margin-top:0}
+html[data-senior="on"] .rawreceipt .rl{flex-direction:column;align-items:flex-start;gap:2px}
+html[data-senior="on"] .rawreceipt .rv{font-size:15px;max-width:100%;text-align:left}
+html[data-senior="on"] .rstats{grid-template-columns:1fr}
+html[data-senior="on"] .rstats .rs span,html[data-senior="on"] .rstats .rs em,html[data-senior="on"] .rlegend{font-size:14px}
+html[data-senior="on"] .rstats .rs > b{font-size:20px}
+html[data-senior="on"] .rstats .rs span b{font-size:15px}
+html[data-senior="on"] .rstats .rs.mine > b{font-size:26px}
+html[data-senior="on"] .chipbtn{font-size:15px;min-height:48px;padding:9px 13px}
 </style>
 </head>
 <body>
@@ -517,6 +592,7 @@ html[data-senior="on"] .famadd summary{font-size:16px}
     <div class="cta">
       <a class="btn primary" href="#ref">🔗 내 소개 코드 3초 만들기</a>
       <a class="btn ghost" href="#biz">🏪 8개 업종 둘러보기</a>
+      <a class="btn rawcta" href="#raw"><span>📹 오늘의 날것 기록관</span><span>원본 코드 발급 →</span></a>
     </div>
 
     <div class="hero-facts">
@@ -524,6 +600,7 @@ html[data-senior="on"] .famadd summary{font-size:16px}
       <span class="fact">소개 방식 <b>1단계 직접 소개</b></span>
       <span class="fact">정산 <b>사전 약정</b></span>
       <span class="fact">법령 <b>업종별 준수</b></span>
+      <span class="fact">날것 기록 <b>공동 아카이브</b></span>
     </div>
 
     <div class="relay" aria-label="업종 릴레이 구조 그림">
@@ -564,6 +641,14 @@ html[data-senior="on"] .famadd summary{font-size:16px}
     <span class="ic">🤝</span>
     <span class="tx">지인 소개하고 혜택 받기 — <b>성함 + 전화 뒤 4자리</b>로 내 소개 링크 3초 생성</span>
     <span class="go">바로 만들기 →</span>
+  </a>
+</div>
+
+<div class="ref-strip alt">
+  <a href="#raw">
+    <span class="ic">📹</span>
+    <span class="tx">오늘의 날것 기록관 — <b>편집 없는 실제 영상</b>이 내일의 골동품이 됩니다 · 원본 코드 발급</span>
+    <span class="go">기록 보러 가기 →</span>
   </a>
 </div>
 
@@ -1012,6 +1097,180 @@ html[data-senior="on"] .famadd summary{font-size:16px}
   <div class="note" style="margin-top:10px"><span>⚖️</span><span>이 페이지는 <b>운영 기준 안내</b>이며 법률 자문이 아닙니다. 실제 운영에 들어가기 전에 소속 협회(대한법무사협회·한국세무사회·보험대리점 협회 등)와 관할 기관의 광고·모집 규정을 확인해 주세요.</span></div>
 </section>
 
+<!-- ⑦ 오늘의 날것 기록관 -->
+<section class="sec" id="raw">
+  <div class="sechead">
+    <span class="no">07</span>
+    <div><h2>📹 오늘의 날것 기록관</h2><div class="sub">무편집 실제 기록 공동 아카이브 · 모아서 나누는 수익</div></div>
+  </div>
+
+  <div class="rawhero">
+    <span class="tag">📹 오늘의 날것은 내일의 골동품</span>
+    <p class="q">“<b>AI 영상이 넘칠수록 편집 없는 실제 기록이 고문서·골동품이 됩니다</b> — 혼자선 수익이 없지만 모이면 모두의 연금이 됩니다.”</p>
+    <div class="chips"><i>무편집 원본</i><i>원본 식별코드</i><i>공동 수익 나눔</i><i>초상권·저작권 확인</i></div>
+  </div>
+
+  <div class="steps3" style="margin-top:11px">
+    <div class="st">
+      <div class="k">STEP 1</div>
+      <h3>오늘, 그 자리에서 찍습니다</h3>
+      <p>장터·마을회관·바닷가·가게 — 꾸미지 않고 그대로 찍은 짧은 영상 한 편이면 됩니다.</p>
+      <div class="mini"><i>무편집</i><i>현장</i><i>한 편부터</i></div>
+    </div>
+    <div class="st">
+      <div class="k">STEP 2</div>
+      <h3>원본 식별코드를 받습니다</h3>
+      <p>촬영자·날짜·지역·사연을 넣으면 <span class="mono">RAW-YYMMDD-XXXX</span> 코드와 전달 문구가 바로 나옵니다.</p>
+      <div class="mini"><i>3초</i><i>카톡·문자</i><i>기록</i></div>
+    </div>
+    <div class="st">
+      <div class="k">STEP 3</div>
+      <h3>모이면 수익을 나눕니다</h3>
+      <p>공동 채널에 모인 수익은 게시 전에 정한 비율대로 촬영자에게 나누고, 플랫폼 몫은 보관·정산에 씁니다.</p>
+      <div class="mini"><i>사전 약정</i><i>투명 계산</i><i>월 정산</i></div>
+    </div>
+  </div>
+
+  <div class="tool rawtool">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabRaw" aria-selected="true" aria-controls="paneRaw" type="button">① 원본 제보 · 코드</button>
+      <button role="tab" id="tabShare" aria-selected="false" aria-controls="paneShare" type="button">② 수익 배분 계산</button>
+    </div>
+
+    <!-- ① 원본 제보 · 코드 발급 -->
+    <div class="pane" id="paneRaw" role="tabpanel" aria-labelledby="tabRaw">
+      <div class="two">
+        <div class="field">
+          <label class="flabel" for="rawWho">촬영자 이름·호칭</label>
+          <input type="text" id="rawWho" placeholder="예: 김말순" autocomplete="off" maxlength="12">
+        </div>
+        <div class="field">
+          <label class="flabel" for="rawTel">연락처 뒤 4자리</label>
+          <input type="text" id="rawTel" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="rawDate">촬영한 날 <span class="hint">원본이 찍힌 날</span></label>
+        <input type="date" id="rawDate">
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="rawWhere">촬영 지역 <span class="hint">동·면·마을·장소</span></label>
+        <input type="text" id="rawWhere" placeholder="예: 여수 돌산 · 읍포 마을회관 · 장터" autocomplete="off" maxlength="40">
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="rawStory">한 줄 사연 <span class="hint" id="rawCount">0 / 120자</span></label>
+        <textarea id="rawStory" rows="2" maxlength="120" placeholder="예: 새벽 장터에서 직접 잡은 문어를 자루에 담던 손"></textarea>
+      </div>
+
+      <label class="chk" for="rawConsent"><input type="checkbox" id="rawConsent"><span><b>초상권 확인</b> — 영상에 나오는 분(본인 포함)에게 <b>촬영·게시 동의</b>를 받았습니다.</span></label>
+      <label class="chk" for="rawOriginal"><input type="checkbox" id="rawOriginal"><span><b>무편집 확인</b> — 자르기·자막·합성 없이 <b>찍은 그대로의 원본</b>입니다.</span></label>
+
+      <div class="btns" style="margin-top:9px">
+        <button class="btn primary sm" type="button" id="rawIssue">🏷️ 원본 코드 발급</button>
+        <button class="btn ghost sm" type="button" id="rawCopy">📋 제보 문구 복사</button>
+      </div>
+
+      <div class="receipt rawreceipt" id="rawReceipt">
+        <div class="rl"><span>원본 식별코드</span><span class="code empty" id="rawCode">RAW-YYMMDD-XXXX</span></div>
+        <div class="rl"><span>촬영</span><span class="rv" id="rawWhen">—</span></div>
+        <div class="rl"><span>지역·사연</span><span class="rv" id="rawWhat">—</span></div>
+        <div class="rl"><span>발급 시각</span><span class="rv" id="rawIssued">입력을 마치면 저절로 만들어집니다</span></div>
+      </div>
+
+      <textarea class="out" id="rawOut" readonly rows="9">촬영자·날짜·지역·사연을 넣고 확인 두 가지에 체크한 뒤 [원본 코드 발급]을 누르면, 카톡·문자로 그대로 보낼 제보 문구가 여기에 나옵니다.</textarea>
+
+      <div class="btns" style="margin-top:8px">
+        <a class="btn gold sm" id="rawSms" href="sms:">📱 문자로 제보</a>
+        <a class="btn ghost sm" href="prompt:서로 돕고 살아요의 '오늘의 날것 기록관'에서 원본 제보 코드를 발급받았어. 제보 접수와 원본 영상 전달 방법을 안내해 줘.">💬 왕교수에게 보내기</a>
+        <a class="btn ghost sm" href="tel:01090592925">📞 010-9059-2925</a>
+      </div>
+
+      <div class="rawlist" id="rawList"></div>
+
+      <details class="rawguide">
+        <summary>📤 원본 영상 보내는 방법 3가지</summary>
+        <div class="dbody">
+          <ul>
+            <li><b>카카오톡</b> — 영상을 ‘나와의 채팅’에 보낸 뒤 파일을 길게 눌러 <b>공유 → 링크 복사</b>.</li>
+            <li><b>구글 드라이브·네이버 MYBOX</b> — 영상을 올리고 <b>링크가 있는 사람 보기</b>로 바꾼 뒤 링크 복사. (가장 안전)</li>
+            <li><b>문자(MMS)</b> — 30초 안팎의 짧은 영상이면 그대로 첨부.</li>
+          </ul>
+          <p style="margin-top:6px">위 <b>제보 문구</b>와 링크를 010-9059-2925로 보내 주시면, 접수 후 원본 보관과 게시 동의 절차를 안내드립니다.</p>
+        </div>
+      </details>
+
+      <div class="note"><span>🔒</span><span>촬영자 이름·뒤 4자리·사연은 <b>이 기기(브라우저)에만</b> 저장되고 서버로 보내지 않습니다. 원본 영상은 <b>본인이 직접</b> 보내 주세요.</span></div>
+    </div>
+
+    <!-- ② 수익 배분 계산 -->
+    <div class="pane calc" id="paneShare" role="tabpanel" aria-labelledby="tabShare" hidden>
+      <div class="field">
+        <label class="flabel" for="rawRev">공동 채널 수익 (원) <span class="hint" id="rawRevWon">1,000,000원</span></label>
+        <input type="number" id="rawRev" inputmode="numeric" min="0" step="10000" value="1000000">
+        <input type="range" id="rawRevRange" min="0" max="5000000" step="10000" value="1000000" aria-label="공동 채널 수익 슬라이더">
+        <div class="chips">
+          <button class="chipbtn" type="button" data-rev="100000">10만</button>
+          <button class="chipbtn" type="button" data-rev="500000">50만</button>
+          <button class="chipbtn" type="button" data-rev="1000000">100만</button>
+          <button class="chipbtn" type="button" data-rev="3000000">300만</button>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label class="flabel" for="rawVids">참여 영상 수</label>
+          <input type="number" id="rawVids" inputmode="numeric" min="1" max="9999" step="1" value="20">
+        </div>
+        <div class="field">
+          <label class="flabel" for="rawMine">내 기여 편수</label>
+          <input type="number" id="rawMine" inputmode="numeric" min="0" max="20" step="1" value="3">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="rawRate">사전 약정 배분 비율 <span class="hint">촬영자 : 플랫폼</span></label>
+        <div class="selwrap"><select id="rawRate">
+          <option value="70">70 : 30 — 표준 약정 (예시)</option>
+          <option value="80">80 : 20 — 촬영자 우대 (예시)</option>
+          <option value="60">60 : 40 — 채널 운영형 (예시)</option>
+        </select></div>
+      </div>
+
+      <div class="rbar"><span class="seg c" id="barC" style="width:70%"></span><span class="seg p" id="barP" style="width:30%"></span></div>
+      <div class="rlegend">
+        <span><i class="dot c"></i>촬영자 배분 <b id="rCreator">700,000원</b></span>
+        <span><i class="dot p"></i>플랫폼 보관·정산 <b id="rPlatform">300,000원</b></span>
+      </div>
+
+      <div class="rstats">
+        <div class="rs mine"><span>내 몫 — 기여 <b id="rMineVids">3</b> / <b id="rAllVids">20</b> 편</span><b id="rMine">105,000원</b><em id="rMineNote">전체 수익의 10.5%</em></div>
+        <div class="rs"><span>편당 배분</span><b id="rPer">35,000원</b></div>
+        <div class="rs"><span>내 기여 비중</span><b id="rShare">15%</b></div>
+      </div>
+
+      <div class="note"><span>💰</span><span><b>플랫폼 몫의 쓰임</b> — 원본 보관·백업, 공동 채널 운영, 정산 수수료, 세무 처리. 촬영자 몫은 기여 편수 비율대로 나누고, 정산은 월 1회·세금은 원천징수(3.3%) 또는 세금계산서로 처리합니다.</span></div>
+      <div class="note"><span>⚠️</span><span><b>확정 수익이 아닙니다.</b> 위 금액은 사전 약정 <b>예시 비율</b>로 계산한 참고값이며, 실제 수익은 조회·광고·아카이브 판매 결과에 따라 달라집니다. 게시 전에 비율·정산 시점·세금 처리를 <b>서면 약정</b>으로 확정합니다.</span></div>
+    </div>
+  </div>
+
+  <details class="rawguide">
+    <summary>🔒 원본 보관 · 게시 · 수익화 원칙</summary>
+    <div class="dbody">
+      <ul>
+        <li><b>원본은 그대로</b> — 자르지 않은 원본 파일을 따로 보관하고, 게시본은 원본에서 나왔음을 코드로 표시합니다.</li>
+        <li><b>코드는 확인용</b> — 촬영자·날짜·지역·사연을 묶은 식별코드입니다. 같은 내용이면 같은 코드가 나오고, 발급 기록은 기기에 남습니다.</li>
+        <li><b>초상권 먼저</b> — 얼굴이 나오는 분의 동의를 받고, 아이·환자 등은 보호자 동의가 필요합니다. 동의가 없으면 가리거나 빼고 보냅니다.</li>
+        <li><b>저작권은 촬영자에게</b> — 공동 채널 게시·2차 편집·수익화는 촬영자의 서면 동의 범위 안에서만 합니다.</li>
+        <li><b>수익은 약속대로</b> — 게시 전에 정한 비율로 나누고, 확정 수익은 보장하지 않습니다.</li>
+      </ul>
+    </div>
+  </details>
+  <div class="note"><span>⚖️</span><span>이 화면은 <b>운영 기준 안내</b>이며 법률 자문이 아닙니다. 초상권·저작권이 걱정되는 영상은 <b>보내기 전에</b> 010-9059-2925로 먼저 물어봐 주세요.</span></div>
+</section>
+
 <!-- ④ 입점 -->
 <section class="sec" id="enter">
   <div class="enter">
@@ -1346,6 +1605,294 @@ html[data-senior="on"] .famadd summary{font-size:16px}
     }
   }
 
+  /* ── 📹 오늘의 날것 기록관 ───────────────────── */
+  var RAW_MAX = 5;
+  var R36 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+
+  function rawEsc(s){
+    return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function rawPad2(n){ return (n<10?"0":"")+n; }
+  function rawVal(id){ var el=$("#"+id); return el ? String(el.value||"") : ""; }
+  function rawToday(){
+    var d=new Date();
+    return d.getFullYear()+"-"+rawPad2(d.getMonth()+1)+"-"+rawPad2(d.getDate());
+  }
+  function rawStamp(){
+    var d=new Date();
+    return rawToday()+" "+rawPad2(d.getHours())+":"+rawPad2(d.getMinutes());
+  }
+  function rawDateInfo(){
+    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(rawVal("rawDate"));
+    return m ? { iso:m[0], y:+m[1], mo:+m[2], d:+m[3] } : null;
+  }
+  function rawInput(){
+    return {
+      who: rawVal("rawWho").trim().slice(0,12),
+      tel4: rawVal("rawTel").replace(/\D/g,"").slice(0,4),
+      date: rawDateInfo(),
+      where: rawVal("rawWhere").trim().slice(0,40),
+      story: rawVal("rawStory").trim().slice(0,120)
+    };
+  }
+  function rawReady(v){
+    return !!(v.who && v.tel4.length===4 && v.date && v.where && v.story);
+  }
+  function rawCodeOf(v){
+    if(!rawReady(v)) return "";
+    var s=v.who+"|"+v.tel4+"|"+v.date.iso+"|"+v.where+"|"+v.story;
+    var h=5381, i;
+    for(i=0;i<s.length;i++){ h=(((h*33)>>>0)^s.charCodeAt(i))>>>0; }
+    h=((h^(h>>>13))*1274126177)>>>0; h=(h^(h>>>16))>>>0;
+    var out="";
+    for(i=0;i<4;i++){ out=R36.charAt(h%32)+out; h=Math.floor(h/32); }
+    return "RAW-"+String(v.date.y).slice(2)+rawPad2(v.date.mo)+rawPad2(v.date.d)+"-"+out;
+  }
+  function rawChecks(){
+    return { consent: !!(($("#rawConsent")||{}).checked), orig: !!(($("#rawOriginal")||{}).checked) };
+  }
+
+  function rawIds(){
+    try{
+      var v=JSON.parse(store.get("tg_raw_ids","[]"));
+      if(!Array.isArray(v)) return [];
+      var o=[];
+      v.forEach(function(x){ if(x && o.indexOf(x)===-1) o.push(x); });
+      return o;
+    }catch(e){ return []; }
+  }
+  function rawGet(id){ try{ return JSON.parse(store.get("tg_raw_"+id,"null")); }catch(e){ return null; } }
+  function rawPut(id,obj){ store.set("tg_raw_"+id, JSON.stringify(obj)); }
+
+  function rawMsg(v,code){
+    var c=rawChecks(), L=[];
+    L.push("[오늘의 날것 기록관 · 원본 제보]");
+    L.push("· 원본 식별코드 : "+code);
+    L.push("· 촬영자 : "+v.who+" (끝 4자리 "+v.tel4+")");
+    L.push("· 촬영한 날 : "+v.date.iso);
+    L.push("· 촬영 지역 : "+v.where);
+    L.push("· 한 줄 사연 : "+v.story);
+    L.push("· 확인 : 초상권 동의 "+(c.consent?"확인":"미확인")+" · 무편집 원본 "+(c.orig?"확인":"미확인"));
+    L.push("");
+    L.push("원본 영상은 카톡 링크·드라이브 링크·문자(MMS) 중 편한 방법으로 함께 보내겠습니다.");
+    L.push("→ 010-9059-2925 로 보내주시면, 접수 후 원본 보관·게시 동의 절차를 안내받겠습니다.");
+    L.push("(서로 돕고 살아요 · /together/ 오늘의 날것 기록관)");
+    return L.join("\n");
+  }
+
+  function refreshRaw(){
+    var v=rawInput(), code=rawCodeOf(v);
+    var cEl=$("#rawCode"), wEl=$("#rawWhen"), sEl=$("#rawWhat"), cnt=$("#rawCount");
+    if(cEl){ cEl.textContent = code || "RAW-YYMMDD-XXXX"; cEl.classList.toggle("empty", !code); }
+    if(wEl) wEl.textContent = v.date ? (v.date.iso + (v.who ? " · "+v.who : "")) : "—";
+    if(sEl) sEl.textContent = (v.where || v.story) ? ((v.where||"지역 미기재")+(v.story ? " · "+v.story : "")) : "—";
+    if(cnt) cnt.textContent = rawVal("rawStory").trim().length + " / 120자";
+    var iss=$("#rawIssued");
+    if(iss && !iss.getAttribute("data-done")){
+      iss.textContent = code ? "확인 두 가지에 체크하고 [원본 코드 발급]을 누르세요" : "입력을 마치면 저절로 만들어집니다";
+    }
+    return { v:v, code:code };
+  }
+
+  function saveRaw(v,code,msg){
+    var before=rawIds(), id="";
+    before.forEach(function(x){ var it=rawGet(x); if(it && it.code===code) id=x; });
+    if(!id) id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    rawPut(id, { code:code, who:v.who, tel4:v.tel4, iso:v.date.iso, where:v.where, story:v.story, msg:msg, ts:rawStamp() });
+    var ids=before.filter(function(x){ return x!==id; });
+    ids.unshift(id);
+    var keep=ids.slice(0,RAW_MAX);
+    before.forEach(function(x){ if(keep.indexOf(x)===-1){ try{ localStorage.removeItem("tg_raw_"+x); }catch(e){} } });
+    store.set("tg_raw_ids", JSON.stringify(keep));
+  }
+
+  function renderRawList(){
+    var box=$("#rawList"); if(!box) return;
+    var ids=rawIds();
+    if(!ids.length){
+      box.innerHTML='<div class="msg"><p>아직 발급한 원본 코드가 없습니다. 위 칸을 채우면 3초 만에 만들어집니다. (이 기기에 최대 '+RAW_MAX+'건 보관)</p></div>';
+      return;
+    }
+    box.innerHTML=ids.map(function(id){
+      var it=rawGet(id); if(!it) return "";
+      return '<div class="msg ok"><div class="h"><b class="mono">'+rawEsc(it.code)+'</b>'
+        + '<span class="ract"><button type="button" data-rcopy="'+id+'">문구 복사</button>'
+        + '<button type="button" data-rdel="'+id+'" aria-label="이 기록 지우기">✕</button></span></div>'
+        + '<p>'+rawEsc(it.iso)+' · '+rawEsc(it.where)+' · '+rawEsc(it.who)+'\n사연 · '+rawEsc(it.story)+'</p></div>';
+    }).join("");
+    $$("[data-rcopy]",box).forEach(function(b){
+      b.addEventListener("click", function(){
+        var it=rawGet(b.getAttribute("data-rcopy"));
+        if(!it) return;
+        var row=b.closest(".msg");
+        copy(it.msg, "제보 문구", row ? row.querySelector("p") : null);
+      });
+    });
+    $$("[data-rdel]",box).forEach(function(b){
+      b.addEventListener("click", function(){
+        var id=b.getAttribute("data-rdel");
+        try{ localStorage.removeItem("tg_raw_"+id); }catch(e){}
+        store.set("tg_raw_ids", JSON.stringify(rawIds().filter(function(x){ return x!==id; })));
+        renderRawList(); toast("발급 기록을 지웠습니다");
+      });
+    });
+  }
+
+  function prepareRaw(){
+    var r=refreshRaw(), v=r.v, code=r.code;
+    if(!code){
+      if(!v.who){ toast("촬영자 이름이나 호칭을 넣어 주세요"); return ""; }
+      if(v.tel4.length!==4){ toast("연락처 뒤 4자리를 넣어 주세요"); return ""; }
+      if(!v.date){ toast("촬영한 날을 골라 주세요"); return ""; }
+      if(!v.where){ toast("촬영 지역을 넣어 주세요"); return ""; }
+      toast("한 줄 사연을 넣어 주세요"); return "";
+    }
+    if(v.date.iso > rawToday()){ toast("촬영한 날은 오늘보다 뒤일 수 없습니다"); return ""; }
+    var c=rawChecks();
+    if(!c.consent || !c.orig){ toast("초상권·무편집 확인 두 가지에 체크해 주세요"); return ""; }
+    var msg=rawMsg(v,code);
+    var out=$("#rawOut"); if(out) out.value=msg;
+    var sms=$("#rawSms"); if(sms) sms.setAttribute("href","sms:01090592925?body="+encodeURIComponent(msg));
+    return msg;
+  }
+  function markRawIssued(){
+    var iss=$("#rawIssued");
+    if(iss){ iss.textContent=rawStamp(); iss.setAttribute("data-done","1"); }
+  }
+  function issueRaw(){
+    var msg=prepareRaw(); if(!msg) return "";
+    var r=refreshRaw();
+    markRawIssued();
+    saveRaw(r.v, r.code, msg); renderRawList();
+    toast("원본 코드 "+r.code+" 발급 완료");
+    if(SENIOR) speak("원본 코드를 만들었습니다. 제보 문구를 복사해서 보내 주세요.");
+    return msg;
+  }
+  function copyRaw(){
+    var msg=prepareRaw(); if(!msg) return;
+    var r=refreshRaw();
+    markRawIssued();
+    saveRaw(r.v, r.code, msg); renderRawList();
+    copy(msg, "제보 문구", $("#rawOut"));
+  }
+
+  function rawWon(n){ return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function rawNum(v){ var n=parseFloat(String(v).replace(/[^\d.]/g,"")); return isFinite(n) ? n : 0; }
+
+  function calcRaw(){
+    var rev=Math.max(0, Math.floor(rawNum(rawVal("rawRev"))));
+    var vids=Math.max(1, Math.floor(rawNum(rawVal("rawVids"))||1));
+    var mine=Math.min(vids, Math.max(0, Math.floor(rawNum(rawVal("rawMine"))||0)));
+    var rate=parseInt(rawVal("rawRate"),10); if(!(rate>0 && rate<100)) rate=70;
+    var creator=Math.round(rev*rate/100);
+    var platform=rev-creator;
+    var per=Math.round(creator/vids);
+    var my=Math.round(creator*mine/vids);
+    var share=Math.round(mine/vids*1000)/10;
+    var minePct=rev>0 ? Math.round(my/rev*1000)/10 : 0;
+
+    var bc=$("#barC"), bp=$("#barP");
+    if(bc) bc.style.width=rate+"%";
+    if(bp) bp.style.width=(100-rate)+"%";
+    var set=function(id,txt){ var el=$("#"+id); if(el) el.textContent=txt; };
+    set("rCreator", rawWon(creator));
+    set("rawRevWon", rawWon(rev));
+    set("rPlatform", rawWon(platform));
+    set("rMine", rawWon(my));
+    set("rPer", rawWon(per));
+    set("rShare", share+"%");
+    set("rMineVids", String(mine));
+    set("rAllVids", String(vids));
+    set("rMineNote", rev>0 ? ("전체 수익의 "+minePct+"%") : "공동 수익을 넣으면 계산됩니다");
+
+    var range=$("#rawRevRange");
+    if(range){
+      var max=Math.max(5000000, Math.ceil(rev/100000)*100000);
+      range.max=String(max);
+      range.value=String(Math.min(rev,max));
+    }
+    var mv=$("#rawMine"); if(mv) mv.max=String(vids);
+    return { rev:rev, vids:vids, mine:mine, rate:rate, creator:creator, platform:platform, my:my };
+  }
+  function normalizeCalc(){
+    var vids=Math.max(1, Math.floor(rawNum(rawVal("rawVids"))||1));
+    var mine=Math.min(vids, Math.max(0, Math.floor(rawNum(rawVal("rawMine"))||0)));
+    var vv=$("#rawVids"); if(vv) vv.value=String(vids);
+    var mv=$("#rawMine"); if(mv){ mv.max=String(vids); mv.value=String(mine); }
+    calcRaw();
+  }
+
+  function switchRawTab(which){
+    var isA=which==="A";
+    var ta=$("#tabRaw"), tb=$("#tabShare"), pa=$("#paneRaw"), pb=$("#paneShare");
+    if(!ta||!tb||!pa||!pb) return;
+    ta.setAttribute("aria-selected", isA?"true":"false");
+    tb.setAttribute("aria-selected", isA?"false":"true");
+    pa.hidden=!isA; pb.hidden=isA;
+    if(!isA) calcRaw();
+  }
+
+  function initRaw(){
+    var ds=$("#rawDate");
+    if(ds){ ds.max=rawToday(); ds.value=rawToday(); }
+    if($("#rawWho")) $("#rawWho").value = store.get("tg_raw_who","");
+    if($("#rawTel")) $("#rawTel").value = store.get("tg_raw_tel4","");
+
+    ["rawWho","rawTel","rawDate","rawWhere","rawStory"].forEach(function(id){
+      var el=$("#"+id); if(!el) return;
+      var onEdit=function(){
+        var iss=$("#rawIssued"); if(iss) iss.removeAttribute("data-done");
+        if(id==="rawTel"){
+          var d=el.value.replace(/\D/g,"").slice(0,4);
+          if(el.value!==d) el.value=d;
+          store.set("tg_raw_tel4", d);
+        }
+        if(id==="rawWho") store.set("tg_raw_who", el.value.trim().slice(0,12));
+        refreshRaw();
+      };
+      el.addEventListener("input", onEdit);
+      el.addEventListener("change", onEdit);
+    });
+
+    ["rawConsent","rawOriginal"].forEach(function(id){
+      var el=$("#"+id); if(!el) return;
+      el.addEventListener("change", function(){
+        var box=el.closest(".chk"); if(box) box.classList.toggle("on", el.checked);
+        var code=rawCodeOf(rawInput()), out=$("#rawOut"), c=rawChecks();
+        if(code && out && out.value && out.value.indexOf("[오늘의 날것 기록관")===0 && c.consent && c.orig){
+          out.value = rawMsg(rawInput(), code);
+          var sms=$("#rawSms"); if(sms) sms.setAttribute("href","sms:01090592925?body="+encodeURIComponent(out.value));
+        }
+      });
+    });
+
+    if($("#rawIssue")) $("#rawIssue").addEventListener("click", function(){ issueRaw(); });
+    if($("#rawCopy")) $("#rawCopy").addEventListener("click", copyRaw);
+
+    ["rawRev","rawVids","rawMine","rawRate"].forEach(function(id){
+      var el=$("#"+id); if(!el) return;
+      el.addEventListener("input", calcRaw);
+      el.addEventListener("change", function(){
+        if(id==="rawRev" || id==="rawVids" || id==="rawMine") normalizeCalc(); else calcRaw();
+      });
+    });
+    if($("#rawRevRange")) $("#rawRevRange").addEventListener("input", function(){
+      if($("#rawRev")) $("#rawRev").value=this.value;
+      calcRaw();
+    });
+    $$("[data-rev]").forEach(function(b){
+      b.addEventListener("click", function(){
+        if($("#rawRev")) $("#rawRev").value=b.getAttribute("data-rev");
+        calcRaw();
+      });
+    });
+
+    if($("#tabRaw")) $("#tabRaw").addEventListener("click", function(){ switchRawTab("A"); });
+    if($("#tabShare")) $("#tabShare").addEventListener("click", function(){ switchRawTab("B"); });
+
+    refreshRaw(); renderRawList(); calcRaw();
+  }
+
   /* ── 어르신 큰글씨 모드 ─────────────────────────── */
   var SENIOR = store.get("tg_senior","") === "1";
 
@@ -1392,6 +1939,7 @@ html[data-senior="on"] .famadd summary{font-size:16px}
       + "토정비결, 숨은 보험금, 내 땅 태양광, 상속과 등기는 아래 큰 버튼을 누르면 됩니다. "
       + "보고 싶은 자녀, 형제, 옛 친구의 소식은 큰 버튼 한 번으로 조용히 볼 수 있고, 마음이 준비되면 안부 문구를 복사해 보낼 수 있습니다. "
       + "자녀에게 대신 물어보시려면, 문구를 복사해서 카톡으로 보내시면 됩니다. "
+      + "편집 없는 실제 영상은 날것 기록관에서 원본 코드를 받아 보내면 되고, 모인 수익은 기여한 편수대로 나뉩니다. "
       + "글씨가 작으면 위의 큰글씨 모드 버튼을 눌러 주세요.";
   }
 
@@ -1636,6 +2184,9 @@ html[data-senior="on"] .famadd summary{font-size:16px}
       store.set("tg_fam_time", t); toast("매일 " + t + " 로 저장했습니다");
     });
 
+
+    /* 📹 오늘의 날것 기록관 */
+    initRaw();
 
     /* 테마 */
     var tb=$("#themeBtn");
