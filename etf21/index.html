@@ -4289,6 +4289,21 @@ function closeEbookPreview() {
   if (m) m.classList.add("hidden");
 }
 
+/* 바로가기 주소: #samsung → 5단계 안내, #ebook1~3 → 각 책 미리보기 (블로그·문자 공유용) */
+function openFromHash() {
+  var h = (location.hash || "").toLowerCase();
+  if (h === "#samsung" || h === "#samsung5") { openSamsungGuideModal(); }
+  else if (h === "#ebook1") { openEbookPreview("1"); }
+  else if (h === "#ebook2") { openEbookPreview("2"); }
+  else if (h === "#ebook3") { openEbookPreview("3"); }
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", function () { setTimeout(openFromHash, 80); });
+} else {
+  setTimeout(openFromHash, 80);
+}
+window.addEventListener("hashchange", openFromHash);
+
 function openWangEmailModal() {
   var el = document.getElementById("wangEmailModal");
   if (el) el.classList.remove("hidden");
