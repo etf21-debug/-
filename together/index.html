@@ -86,6 +86,15 @@ button{font-family:inherit}
 .tbtn.icon{padding:6px 9px;font-size:14px}
 
 /* ── 히어로 ── */
+/* 다크(시스템) 모드에서도 같은 덮어쓰기 */
+@media (prefers-color-scheme:dark){
+  html:not([data-theme="light"]) .hero h1{color:var(--ink)}
+  html:not([data-theme="light"]) .hero h1 em{color:var(--gold)}
+  html:not([data-theme="light"]) .btn.ghost{color:var(--ink)}
+  html:not([data-theme="light"]) .biz .benefit{color:#F0DFA8}
+  html:not([data-theme="light"]) .tabs button[aria-selected="true"]{color:var(--ink)}
+  html:not([data-theme="light"]) .receipt .code{color:var(--gold)}
+}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line2);
   background:
     radial-gradient(120% 80% at 82% 0%, rgba(212,175,55,.20), transparent 62%),
@@ -135,9 +144,11 @@ html[data-theme="dark"] .btn.ghost{color:var(--ink)}
 .ref-strip .tx{min-width:0;font-size:12.5px;font-weight:700;line-height:1.35}
 .ref-strip .tx b{color:#F7E7AE}
 .ref-strip .go{margin-left:auto;font-size:12px;font-weight:800;color:#F7E7AE;white-space:nowrap}
+@media(max-width:440px){.ref-strip .go{display:none}.ref-strip .tx{font-size:12px}}
 
 /* ── 섹션 ── */
-.sec{max-width:940px;margin:0 auto;padding:26px 16px 0}
+.sec{max-width:940px;margin:0 auto;padding:26px 16px 0;scroll-margin-top:62px}
+#top{scroll-margin-top:70px}
 .sechead{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
 .sechead .no{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
   background:var(--em);color:#F7E7AE;font-family:var(--mono);font-size:12px;font-weight:700}
@@ -230,7 +241,7 @@ textarea{min-height:74px;resize:vertical;line-height:1.55}
 .receipt .code{font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:.02em;color:var(--em);
   word-break:break-all;line-height:1.2}
 html[data-theme="dark"] .receipt .code{color:var(--gold)}
-.receipt .link{font-family:var(--mono);font-size:11px;color:var(--ink2);word-break:break-all;text-align:right}
+.receipt .link{font-family:var(--mono);font-size:10.5px;color:var(--ink2);word-break:break-all;text-align:left;display:block;margin-top:2px}
 .receipt .empty{font-size:12px;color:var(--muted);font-weight:700}
 .btns{display:flex;flex-wrap:wrap;gap:7px}
 .btns .btn{flex:1 1 auto}
@@ -930,7 +941,7 @@ footer b{color:var(--ink2)}
   function refCode(){ return (REF.name && REF.tel4) ? (REF.name + REF.tel4) : ""; }
   function refUrl(){
     var c=refCode(); if(!c) return "";
-    return pathTo(bizById(REF.biz).path) + "?ref=" + encodeURIComponent(c);
+    return pathTo(bizById(REF.biz).path) + "?ref=" + c;
   }
 
   function renderRef(){
@@ -1060,14 +1071,16 @@ footer b{color:var(--ink2)}
 
     /* 입력 이벤트 */
     if($("#refName")) $("#refName").addEventListener("input", function(e){
-      REF.name=e.target.value.trim().slice(0,12); store.set("tg_ref_name",REF.name); renderRef();
+      REF.name=e.target.value.replace(/\s+/g,"").trim().slice(0,12); store.set("tg_ref_name",REF.name); renderRef();
     });
     if($("#refTel")) $("#refTel").addEventListener("input", function(e){
       var v=e.target.value.replace(/\D/g,"").slice(0,4); e.target.value=v;
       REF.tel4=v; store.set("tg_ref_tel4",v); renderRef();
     });
     if($("#refBiz")) $("#refBiz").addEventListener("change", function(e){
-      REF.biz=e.target.value; store.set("tg_ref_biz",REF.biz); renderRef();
+      REF.biz=e.target.value; store.set("tg_ref_biz",REF.biz);
+      if($("#ldBiz")) $("#ldBiz").value=REF.biz;
+      renderRef();
     });
 
     /* 복사 버튼 */
