@@ -2158,8 +2158,8 @@ try{
         return;
       }
     } catch (e) {}
-    if (legacyCopy(txt)) flash(btn, "✅ 복사됨 · 피클에 붙여넣기", LABEL_COPY);
-    else fallback();
+    /* 클립보드 API가 없는 화면(피클 미니앱 등)은 글상자를 바로 띄워 길게 눌러 복사하게 한다 */
+    fallback();
   }
 
   /* ---------- CSV ---------- */
