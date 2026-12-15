@@ -1923,17 +1923,18 @@ window.addEventListener('load',function(){
     var txt = buildSheet();
     var btn = $("clCopy");
     function fallback(){ openSheet(txt); flash(btn, "아래 글을 길게 눌러 복사", LABEL_COPY); }
+    var clip = null;
+    try { clip = navigator.clipboard; } catch (e) { clip = null; }
+    // 복사 API가 없는 화면(피클 미니앱·구형 브라우저)은 바로 선택 가능한 글상자를 연다.
+    if (!clip || !clip.writeText) { fallback(); return; }
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function(){ flash(btn, "✅ 복사됨 · 피클에 붙여넣기", LABEL_COPY); }, function(){
-          if (legacyCopy(txt)) flash(btn, "✅ 복사됨 · 피클에 붙여넣기", LABEL_COPY);
-          else fallback();
-        });
-        return;
-      }
+      clip.writeText(txt).then(function(){ flash(btn, "✅ 복사됨 · 피클에 붙여넣기", LABEL_COPY); }, function(){
+        if (legacyCopy(txt)) flash(btn, "✅ 복사됨 · 피클에 붙여넣기", LABEL_COPY);
+        else fallback();
+      });
+      return;
     } catch (e) {}
-    if (legacyCopy(txt)) flash(btn, "✅ 복사됨 · 피클에 붙여넣기", LABEL_COPY);
-    else fallback();
+    fallback();
   }
 
   /* ---------- CSV ---------- */
