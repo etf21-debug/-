@@ -1168,6 +1168,7 @@ function renderResult(data){
   }
 
   html+='<div class="btn-row"><button class="btn gold" type="button" id="copyBtn">결과 공유 문구 복사　📋</button></div>';
+  html+='<div class="btn-row"><button class="btn ghost" type="button" id="sheetBtn">글상자에서 직접 복사</button></div>';
   html+='<div class="btn-row">'+
     '<button class="btn ghost" type="button" id="againBtn2">다시 뽑기</button>'+
     '<button class="btn ghost" type="button" id="toDeckBtn">22장 도감</button>'+
@@ -1177,6 +1178,8 @@ function renderResult(data){
 
   box.innerHTML=html;
   el('copyBtn').addEventListener('click',function(){ doCopy(shareText(data)); });
+  var sbtn=el('sheetBtn');
+  if(sbtn) sbtn.addEventListener('click',function(){ openSheet(shareText(data)); });
   el('againBtn2').addEventListener('click',function(){
     box.innerHTML='';
     beginShuffle();
