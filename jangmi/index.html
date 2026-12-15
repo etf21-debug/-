@@ -4247,7 +4247,7 @@ function render(){
     const label = `[${item.area}] ${item.title} ${item.dong} (${item.type} ${item.price})`;
     const pickTag = PICK.mode ? `<span class="b-saju">${pickBadge()}</span>` : "";
     return `
-      <article class="lcard"${(typeof jsxAttr === "function" ? ` data-jsx-card="${jsxAttr(jsxKey(item))}"` : "")}>
+      <article class="lcard" data-jm-idx="${LISTINGS.indexOf(item)}"${(typeof jsxAttr === "function" ? ` data-jsx-card="${jsxAttr(jsxKey(item))}"` : "")}>
         <div>
           <div class="ltop">
             <div class="badges">
@@ -4280,7 +4280,7 @@ function renderBargains(){
   grid.innerHTML = TODAY_BARGAINS.map((b, i) => {
     const label = `[오늘의 급매] [${b.area}] ${b.title} ${b.dong} (${b.type} ${b.price})`;
     return `
-      <article class="bcard">
+      <article class="bcard" data-jm-idx="${i}">
         <div>
           <div class="btop">
             <span class="brank">🔥 급매 ${i + 1}</span>
@@ -7297,5 +7297,243 @@ document.addEventListener("keydown", function (e) {
 </script>
 <!-- 매물 쇼츠 한국어 목소리 목차(자동 생성: voice-map.js) -->
 <script src="voice-map.js"></script>
+<!-- 🔐 관리자 전용 · 매물 출처·중개업자 확인 (일반 고객 화면에는 아무것도 표시되지 않습니다) -->
+<style>
+  .jmad-badge{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:150;
+    display:flex;align-items:center;gap:6px;background:#0D3B34;color:#E8CE86;border:1px solid rgba(212,175,55,.55);
+    border-radius:999px;padding:7px 14px;font-size:11.5px;font-weight:800;letter-spacing:-.2px;
+    box-shadow:0 8px 22px rgba(4,17,15,.35);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+  .jmad-ov{position:fixed;inset:0;z-index:160;background:rgba(4,17,15,.74);display:flex;align-items:center;justify-content:center;padding:16px}
+  .jmad-ov[hidden]{display:none}
+  .jmad-box{width:100%;max-width:360px;max-height:86vh;display:flex;flex-direction:column;background:#fff;
+    border-radius:16px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(4,17,15,.5);overflow:hidden}
+  .jmad-head{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0D3B34;color:#EAF2ED;
+    padding:12px 14px;font-size:13.5px;font-weight:900;border-bottom:2px solid var(--gold-400)}
+  .jmad-x{border:0;background:rgba(255,255,255,.12);color:#E8CE86;width:26px;height:26px;border-radius:8px;
+    font-size:14px;font-weight:900;line-height:1;cursor:pointer}
+  .jmad-body{padding:14px;overflow:auto;-webkit-overflow-scrolling:touch}
+  .jmad-row{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #EDE7DC;font-size:12.5px;line-height:1.5}
+  .jmad-row:last-child{border-bottom:0}
+  .jmad-k{flex:0 0 92px;color:var(--muted);font-weight:800}
+  .jmad-v{flex:1;color:var(--ink);font-weight:700;word-break:break-all;min-width:0}
+  .jmad-v.miss{color:var(--coral-deep);font-weight:800}
+  .jmad-legend{margin-top:10px;padding:9px 10px;border-radius:10px;background:#FAF7F2;border:1px dashed var(--line);
+    font-size:11px;line-height:1.6;color:var(--muted);font-weight:600}
+  .jmad-pin{width:100%;text-align:center;letter-spacing:.5em;font-size:22px;font-weight:900;padding:11px 8px 11px 14px;
+    border:2px solid var(--line);border-radius:12px;color:var(--navy-900);background:#fff}
+  .jmad-pin:focus{outline:none;border-color:var(--gold-400)}
+  .jmad-err{min-height:16px;margin:8px 0 0;font-size:11.5px;font-weight:800;color:var(--coral-deep);text-align:center}
+  .jmad-btns{display:flex;gap:8px;margin-top:12px}
+  .jmad-btns button{flex:1;border:0;border-radius:11px;padding:12px 8px;font-size:13px;font-weight:900;cursor:pointer}
+  .jmad-ok{background:var(--navy-900);color:#F0DC9A}
+  .jmad-no{background:#F1EDE5;color:#5B564C}
+</style>
+<script>
+/* ===== 🔐 관리자 전용 · 매물 출처·중개업자 확인 (JMAD:START) =====
+   · 일반 고객 화면: 아무 버튼·문구도 보이지 않는다(요소는 관리자 인증 뒤에만 만든다).
+   · 푸터 상호(장미공인중개사사무소)를 5번 연속 누르면 PIN 창이 열린다. PIN 2925 → 관리자 모드.
+   · 관리자 모드에서 매물 카드를 누르면 그 매물 데이터에 담긴 출처 암호·수집 채널만 보여 주고,
+     데이터에 없는 항목은 지어내지 않고 '미기재'로 적는다. */
+(function(){
+  "use strict";
+  var SKEY = "JANGMI_ADMIN_MODE";
+  var PIN_CODE = [50, 57, 50, 53];            /* 2 9 2 5 */
+  var TAP_NEED = 5, TAP_MS = 2500;
+  var LEGEND = { "①": "네이버부동산", "②": "당근부동산", "③": "까치정보", "④": "교차로" };
+  var taps = [], pinBox = null, detailBox = null, badge = null, on = false;
+
+  function store(){ try { return window.sessionStorage; } catch(e){ return null; } }
+  function readFlag(){ var s = store(); if(!s) return false; try { return s.getItem(SKEY) === "1"; } catch(e){ return false; } }
+  function writeFlag(v){ var s = store(); if(!s) return; try { if(v) s.setItem(SKEY, "1"); else s.removeItem(SKEY); } catch(e){} }
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(txt != null) n.textContent = txt;
+    return n;
+  }
+  function has(v){ return v != null && String(v).replace(/\s/g, "") !== ""; }
+  function pick(obj, keys){ for(var i=0;i<keys.length;i++){ if(obj && has(obj[keys[i]])) return obj[keys[i]]; } return ""; }
+  function pinOk(v){
+    v = String(v || "").replace(/\D/g, "");
+    if(v.length !== 4) return false;
+    for(var i=0;i<4;i++){ if(v.charCodeAt(i) !== PIN_CODE[i]) return false; }
+    return true;
+  }
+  function makeBadge(){
+    if(badge) return badge;
+    badge = el("button", "jmad-badge", "🔓 관리자 모드 (잠금)");
+    badge.type = "button";
+    badge.setAttribute("aria-label", "관리자 모드 잠금");
+    badge.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); lock(); });
+    document.body.appendChild(badge);
+    return badge;
+  }
+  function lock(){
+    on = false;
+    writeFlag(false);
+    document.body.classList.remove("jm-admin");
+    if(badge && badge.parentNode) badge.parentNode.removeChild(badge);
+    badge = null;
+    closeDetail();
+  }
+  function unlock(){
+    on = true;
+    writeFlag(true);
+    document.body.classList.add("jm-admin");
+    makeBadge();
+    closePin();
+  }
+  function closePin(){ if(pinBox && pinBox.parentNode){ pinBox.parentNode.removeChild(pinBox); } pinBox = null; }
+  function closeDetail(){ if(detailBox && detailBox.parentNode){ detailBox.parentNode.removeChild(detailBox); } detailBox = null; }
+
+  function openPin(){
+    if(pinBox) return;
+    pinBox = el("div", "jmad-ov");
+    pinBox.setAttribute("role", "dialog");
+    pinBox.setAttribute("aria-modal", "true");
+    pinBox.setAttribute("aria-label", "관리자 확인");
+    var box = el("div", "jmad-box");
+    var head = el("div", "jmad-head");
+    head.appendChild(el("span", null, "🔐 관리자 확인"));
+    var x = el("button", "jmad-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "닫기");
+    x.addEventListener("click", closePin); head.appendChild(x);
+    var body = el("div", "jmad-body");
+    var lab = el("p", null, "관리자 PIN 4자리를 입력해 주세요.");
+    lab.style.cssText = "margin:0 0 10px;font-size:12.5px;font-weight:800;color:#6B6A60";
+    var inp = el("input", "jmad-pin");
+    inp.type = "password"; inp.inputMode = "numeric"; inp.maxLength = 4; inp.autocomplete = "off";
+    inp.setAttribute("aria-label", "관리자 PIN");
+    var err = el("p", "jmad-err", "");
+    var btns = el("div", "jmad-btns");
+    var ok = el("button", "jmad-ok", "확인"); ok.type = "button";
+    var no = el("button", "jmad-no", "닫기"); no.type = "button";
+    no.addEventListener("click", closePin);
+    btns.appendChild(ok); btns.appendChild(no);
+    body.appendChild(lab); body.appendChild(inp); body.appendChild(err); body.appendChild(btns);
+    box.appendChild(head); box.appendChild(body);
+    pinBox.appendChild(box);
+    pinBox.addEventListener("click", function(e){ if(e.target === pinBox) closePin(); });
+    function submit(){
+      if(pinOk(inp.value)) unlock();
+      else { err.textContent = "PIN이 맞지 않습니다. 다시 입력해 주세요."; inp.value = ""; try { inp.focus(); } catch(e){} }
+    }
+    ok.addEventListener("click", submit);
+    inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); submit(); } });
+    document.body.appendChild(pinBox);
+    setTimeout(function(){ try { inp.focus(); } catch(e){} }, 80);
+  }
+
+  function findListing(b){
+    if(!b) return null;
+    for(var i=0;i<LISTINGS.length;i++){
+      var it = LISTINGS[i];
+      if(it.title === b.title && it.dong === b.dong && it.price === b.price) return it;
+    }
+    return null;
+  }
+
+  function row(box, k, v){
+    var r = el("div", "jmad-row");
+    r.appendChild(el("span", "jmad-k", k));
+    var val = el("span", "jmad-v", has(v) ? String(v) : "미기재");
+    if(!has(v)) val.className = "jmad-v miss";
+    r.appendChild(val);
+    box.appendChild(r);
+  }
+
+  function openDetail(item, extra){
+    if(!item) return;
+    closeDetail();
+    detailBox = el("div", "jmad-ov");
+    detailBox.setAttribute("role", "dialog");
+    detailBox.setAttribute("aria-modal", "true");
+    detailBox.setAttribute("aria-label", "관리자 전용 매물 출처");
+    var box = el("div", "jmad-box");
+    var head = el("div", "jmad-head");
+    head.appendChild(el("span", null, "🔐 관리자 전용 · 매물 출처"));
+    var x = el("button", "jmad-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "닫기");
+    x.addEventListener("click", closeDetail); head.appendChild(x);
+    var body = el("div", "jmad-body");
+
+    row(body, "매물", item.title);
+    row(body, "동 · 호", item.dong);
+    row(body, "유형 · 지역", [item.type, item.area].filter(has).join(" · "));
+    row(body, "가격", item.price);
+    row(body, "조건", item.spec);
+    if(extra) row(body, "급매 사유", extra);
+    row(body, "확인일", item.date ? item.date + " 확인" : "");
+    row(body, "출처 암호", item.src);
+    row(body, "수집 채널", LEGEND[String(item.src || "").trim()] || "");
+    row(body, "원 중개업소", pick(item, ["office", "agency", "broker", "realtor", "origin"]));
+    row(body, "작성자", pick(item, ["author", "writer", "agent", "poster"]));
+    row(body, "연락처", pick(item, ["tel", "phone", "contact", "mobile"]));
+    row(body, "원본 링크", pick(item, ["url", "link", "href", "sourceUrl"]));
+    row(body, "메모", pick(item, ["note", "memo", "remark"]));
+
+    var lg = el("div", "jmad-legend");
+    lg.innerHTML = "출처 암호 해설 — ① 네이버부동산 · ② 당근부동산 · ③ 까치정보 · ④ 교차로 · 무표시는 자체 등록<br>" +
+      "※ 이 창은 매물 데이터에 담긴 값만 보여 줍니다. 원 중개업소·작성자·연락처처럼 담겨 있지 않은 항목은 지어내지 않고 <b>미기재</b>로 적습니다.";
+    body.appendChild(lg);
+    box.appendChild(head); box.appendChild(body);
+    detailBox.appendChild(box);
+    detailBox.addEventListener("click", function(e){ if(e.target === detailBox) closeDetail(); });
+    document.body.appendChild(detailBox);
+  }
+
+  /* 푸터 상호 5회 연속 누르기 */
+  function bindTaps(){
+    var brand = document.querySelector("footer .fbrand");
+    if(!brand) return;
+    brand.addEventListener("click", function(){
+      if(on){ return; }
+      var now = Date.now();
+      taps = taps.filter(function(t){ return now - t < TAP_MS; });
+      taps.push(now);
+      if(taps.length >= TAP_NEED){ taps = []; openPin(); }
+    });
+  }
+
+  /* 관리자 모드에서만: 매물 카드를 누르면 출처 창 */
+  function bindCards(){
+    document.addEventListener("click", function(e){
+      if(!on) return;
+      if(pinBox || detailBox) return;
+      var t = e.target;
+      if(!t || !t.closest) return;
+      if(t.closest(".jmad-badge")) return;
+      var card = t.closest(".lcard, .bcard");
+      if(!card) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var idx = parseInt(card.getAttribute("data-jm-idx"), 10);
+      if(isNaN(idx)) return;
+      var item, extra = "";
+      if(card.classList.contains("bcard")){
+        var b = (typeof TODAY_BARGAINS !== "undefined" ? TODAY_BARGAINS[idx] : null);
+        item = findListing(b) || b;
+        extra = b ? b.reason : "";
+      } else {
+        item = LISTINGS[idx];
+      }
+      if(item) openDetail(item, extra);
+    }, true);
+  }
+
+  document.addEventListener("keydown", function(e){
+    if(e.key !== "Escape") return;
+    if(detailBox){ closeDetail(); return; }
+    if(pinBox) closePin();
+  });
+
+  function init(){
+    bindTaps();
+    bindCards();
+    if(readFlag()){ on = true; document.body.classList.add("jm-admin"); makeBadge(); }
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+/* ===== JMAD:END ===== */
+</script>
 </body>
 </html>
