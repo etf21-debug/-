@@ -39,9 +39,9 @@ old_flines = [
     '<span class="fline">매물 보기 : <a href="./jangmi/" style="color:#F0DC9A;text-decoration:underline">여수 아파트 매매·전세·분양권 매물 112건 (웅천·소호·학동·죽림·여서)</a></span>',
 ]
 new_flines = (
-    f'<span class="fline">상호 : {CORP} · 대표 공인중개사 : {NAME} · 등록번호 : {REG} · Tel : {PHONE_T} · Mobile : {PHONE_H} · 소재지 : {ADDR}</span>\n'
+    f'<span class="fline">상호 : {CORP} · 대표 공인중개사 : {NAME} · 등록번호 : <span class="nw">{REG}</span> · Tel : <span class="nw">{PHONE_T}</span> · Mobile : <span class="nw">{PHONE_H}</span> · 소재지 : {ADDR}</span>\n'
     f'    <span class="fline">전문분야 : {SPEC}</span>\n'
-    f'    <span class="fline">분양 상담 : {NAME} 대표 <a href="{TEL_H}">{PHONE_H}</a> · 사무실 <a href="{TEL_T}">{PHONE_T}</a></span>'
+    f'    <span class="fline">분양 상담 : {NAME} 대표 <a class="nw" href="{TEL_H}">{PHONE_H}</a> · 사무실 <a class="nw" href="{TEL_T}">{PHONE_T}</a></span>'
 )
 for ln in old_flines:
     assert ln in html, ln[:60]
@@ -149,6 +149,12 @@ icon_fixes = [
 for a, b in icon_fixes:
     assert a in html, a
     html = html.replace(a, b)
+
+# ── 11) 푸터 번호가 줄 중간에서 끊기지 않도록 ───────────────────────────────
+html = html.replace(
+    "footer .fline{display:block}",
+    "footer .fline{display:block;word-break:keep-all}\n  footer .nw{white-space:nowrap}",
+)
 
 os.makedirs(DST_DIR, exist_ok=True)
 open(DST, "w", encoding="utf-8").write(html)
