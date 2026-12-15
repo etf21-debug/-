@@ -34,6 +34,34 @@
     --coral-deep:#A8433C;
   }
   *{box-sizing:border-box}
+
+  /* 🔄 실시간 시트 매물 */
+  .shsec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;box-shadow:0 6px 18px rgba(8,41,35,.05)}
+  .shhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .shhead h2{margin:0;font-size:17px;font-weight:900;letter-spacing:-.4px;color:var(--navy-900);display:flex;align-items:center;gap:6px}
+  .shlive{font-size:9.5px;font-weight:900;letter-spacing:.6px;color:#fff;background:var(--rose-600);border-radius:5px;padding:2px 5px;vertical-align:2px}
+  .shchip{font-size:11px;font-weight:800;color:var(--navy-900);background:var(--green-bg);border:1px solid #BFE3D3;border-radius:999px;padding:4px 9px}
+  .shchip.warn{color:var(--coral-deep);background:var(--rose-100);border-color:#F1CFC9}
+  .shsub{margin:8px 0 10px;font-size:11.8px;line-height:1.6;color:#5F6B62;font-weight:600;word-break:keep-all}
+  .shgrid{display:grid;gap:9px}
+  .shgrid[hidden]{display:none}
+  .shcard{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:linear-gradient(180deg,#FFFDF8,#FFFFFF)}
+  .shcard-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .shtype{font-size:11px;font-weight:900;color:#fff;background:var(--navy-900);border-radius:6px;padding:3px 7px}
+  .shtype.t-전세{background:#145045}
+  .shtype.t-월세{background:#2C6E63}
+  .shtype.t-분양권{background:#A9822C}
+  .shlive2{font-size:10.5px;font-weight:900;color:#0E6B4F;background:#DFF3EA;border:1px solid #BFE3D3;border-radius:999px;padding:2px 7px}
+  .shname{font-size:14.5px;font-weight:900;color:var(--navy-900);margin:7px 0 0;letter-spacing:-.3px}
+  .shmeta{font-size:11.8px;font-weight:700;color:#6B6A60;margin:3px 0 0}
+  .shprice{font-size:18px;font-weight:900;color:var(--rose-600);margin:6px 0 0;letter-spacing:-.4px}
+  .shfeat{font-size:11.8px;font-weight:600;color:#4F5A52;margin:4px 0 0;line-height:1.55}
+  .shask{margin-top:9px;width:100%;border:1px solid rgba(212,175,55,.55);background:#FFF8E4;color:var(--navy-900);border-radius:10px;padding:9px;font-size:12.5px;font-weight:900;cursor:pointer}
+  .shempty,.shfail{margin:8px 0 0;font-size:11.8px;font-weight:700;line-height:1.6;color:#6B6A60;background:#FAF7F2;border:1px dashed var(--line);border-radius:10px;padding:9px 11px}
+  .shfail{color:var(--coral-deep);background:var(--rose-100);border-color:#F1CFC9}
+  .shadmin{margin-top:10px;padding:10px 11px;border-radius:11px;background:#F4F8F5;border:1px solid #DDE9E2;font-size:11.5px;line-height:1.65;color:#4F5A52;font-weight:600;word-break:keep-all}
+  .shadmin b{color:var(--navy-900);font-weight:900;margin-right:4px}
+  .shadmin a{color:#0E6B4F;font-weight:900;text-decoration:underline}
   html{scroll-behavior:smooth}
   body{
     margin:0;
@@ -1577,6 +1605,24 @@
       <p class="bargain-sub" id="bargainSub">오늘 확인 매물 전수 비교 · <b>동일 단지·동일 평형 최저가</b> 순</p>
       <div class="bargain-grid" id="bargainGrid"></div>
       <p class="bargain-note">※ 오늘 확인된 매물 중 같은 단지·같은 전용면적 매물과 비교해 상대적으로 낮은 가격만 골랐습니다. 표시 금액은 확인일 기준이며, 계약 전 최신 조건을 전화로 확인해 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- ②-2. 🔄 실시간 구글 시트 매물 (시트의 '상태=판매중' 줄만) -->
+  <section class="section" id="sheetSec">
+    <div class="shsec">
+      <div class="shhead">
+        <h2>🔄 실시간 시트 매물 <span class="shlive">LIVE</span></h2>
+        <span class="shchip" id="sheetChip">시트 불러오는 중…</span>
+      </div>
+      <p class="shsub">구글 시트 <b>[샘플] 중개사 매물 실시간 관리 시트</b>에서 <b>상태 = 판매중</b>인 줄만 그대로 보여 줍니다. 시트에서 <b>계약완료</b>로 바꾸면 다음 새로고침부터 화면에서 빠집니다.</p>
+      <div class="shgrid" id="sheetGrid"></div>
+      <p class="shempty" id="sheetEmpty" hidden>시트에서 ‘판매중’ 매물을 찾지 못했습니다. 아래 내장 매물을 보시거나, 시트에서 상태 칸을 확인해 주세요.</p>
+      <p class="shfail" id="sheetFail" hidden>시트를 불러오지 못해 <b>내장 매물</b>로 표시하고 있습니다. 잠시 뒤 새로고침해 주세요.</p>
+      <div class="shadmin">
+        <b>🔐 관리자 안내</b>
+        <span>이 목록은 시트에서 직접 고칩니다. <a href="https://docs.google.com/spreadsheets/d/1OsXEAjaFilLaj4V-JdIunahKB_tmTlz6XjIxoeH019k/edit" target="_blank" rel="noopener">📄 시트 바로 열기</a> → 한 줄을 고치고 이 화면을 새로고침하면 바로 바뀝니다. 상태 칸은 <b>판매중</b> / <b>계약완료</b> 중 하나로 적어 주세요.</span>
+      </div>
     </div>
   </section>
 
@@ -7354,6 +7400,134 @@ document.addEventListener("keydown", function (e) {
 })();
 /* ===== CALL:LIST:END ===== */
 
+</script>
+<script>
+/* ===== 🔄 실시간 구글 시트 매물 (SHEET:LIVE:START) =====
+   구글 시트([샘플] 중개사 매물 실시간 관리 시트)를 CSV로 읽어
+   '상태'가 '판매중'인 줄만 화면에 보여 준다. '계약완료' 줄은 숨긴다.
+   시트를 읽지 못하면 내장 매물(LISTINGS)을 그대로 두고 안내만 띄운다. */
+(function(){
+  var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1OsXEAjaFilLaj4V-JdIunahKB_tmTlz6XjIxoeH019k/export?format=csv&gid=0";
+  var LIVE_STATUS = "판매중";
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  /* 따옴표·줄바꿈·쉼표를 지키는 CSV 파서 */
+  function parseCsv(text){
+    var rows = [], row = [], cell = "", q = false, i = 0, ch;
+    text = String(text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    for (i = 0; i < text.length; i++){
+      ch = text.charAt(i);
+      if (q){
+        if (ch === '"'){
+          if (text.charAt(i + 1) === '"') { cell += '"'; i++; }
+          else q = false;
+        } else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else cell += ch;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function pick(obj, names){
+    for (var i = 0; i < names.length; i++){
+      var k = names[i];
+      if (obj && obj[k] != null && String(obj[k]).trim() !== "") return String(obj[k]).trim();
+    }
+    return "";
+  }
+  function typeClass(t){
+    if (t === "전세") return " t-전세";
+    if (t === "월세") return " t-월세";
+    if (t.indexOf("분양") >= 0) return " t-분양권";
+    return "";
+  }
+  function renderRows(list, chip){
+    var grid = document.getElementById("sheetGrid");
+    var empty = document.getElementById("sheetEmpty");
+    var fail = document.getElementById("sheetFail");
+    var chipEl = document.getElementById("sheetChip");
+    if (chipEl) { chipEl.textContent = chip; chipEl.className = "shchip"; }
+    if (fail) fail.hidden = true;
+    if (!grid) return;
+    if (!list.length){
+      grid.innerHTML = "";
+      grid.hidden = true;
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    grid.hidden = false;
+    grid.innerHTML = list.map(function(r){
+      var label = "[시트] " + (r.type ? r.type + " " : "") + r.name + " " + r.dong + (r.price ? " (" + r.price + ")" : "");
+      return '<article class="shcard">'
+        + '<div class="shcard-top">'
+        +   (r.type ? '<span class="shtype' + typeClass(r.type) + '">' + esc(r.type) + '</span>' : "")
+        +   '<span class="shlive2">● ' + esc(LIVE_STATUS) + '</span>'
+        + '</div>'
+        + '<h3 class="shname">' + esc(r.name || "단지명 미기재") + '</h3>'
+        + '<p class="shmeta">' + esc([r.dong, r.area].filter(Boolean).join(" · ") || "동·면적 미기재") + '</p>'
+        + (r.price ? '<p class="shprice">' + esc(r.price) + '</p>' : "")
+        + (r.feat ? '<p class="shfeat">' + esc(r.feat) + '</p>' : "")
+        + '<button class="shask" type="button" data-sh-ask="' + esc(label) + '">📋 이 매물 문의</button>'
+        + '</article>';
+    }).join("");
+  }
+  function fail(msg){
+    var chipEl = document.getElementById("sheetChip");
+    var grid = document.getElementById("sheetGrid");
+    var failEl = document.getElementById("sheetFail");
+    if (chipEl) { chipEl.textContent = msg; chipEl.className = "shchip warn"; }
+    if (grid) { grid.innerHTML = ""; grid.hidden = true; }
+    if (failEl) failEl.hidden = false;
+  }
+  function load(){
+    var grid = document.getElementById("sheetGrid");
+    if (!grid || !window.fetch) { fail("시트 연결 미지원 · 내장 매물 표시"); return; }
+    fetch(SHEET_CSV_URL, { cache: "no-store" }).then(function(res){
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    }).then(function(text){
+      var rows = parseCsv(text);
+      if (!rows.length) throw new Error("empty");
+      var head = rows[0].map(function(h){ return String(h).replace(/^\uFEFF/, "").trim(); });
+      var items = [];
+      for (var i = 1; i < rows.length; i++){
+        var cells = rows[i], o = {};
+        if (!cells || !cells.join("").trim()) continue;
+        for (var j = 0; j < head.length; j++) o[head[j]] = cells[j];
+        var status = pick(o, ["상태", "status"]);
+        if (status !== LIVE_STATUS) continue;
+        items.push({
+          type: pick(o, ["구분"]), name: pick(o, ["단지명", "매물명"]), dong: pick(o, ["동/층", "동층"]),
+          area: pick(o, ["면적"]), price: pick(o, ["가격"]), feat: pick(o, ["특징"])
+        });
+      }
+      var t = new Date();
+      var hh = ("0" + t.getHours()).slice(-2), mm = ("0" + t.getMinutes()).slice(-2);
+      renderRows(items, "시트 연동 · 판매중 " + items.length + "건 · " + hh + ":" + mm + " 기준");
+    }).catch(function(e){
+      fail("시트 연결 실패 · 내장 매물 표시");
+    });
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest("[data-sh-ask]");
+    if (!b) return;
+    var text = b.getAttribute("data-sh-ask");
+    var fi = document.getElementById("f-item");
+    if (fi) fi.value = text;
+    var c = document.getElementById("consult");
+    if (c && c.scrollIntoView) c.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load);
+  else load();
+})();
+/* ===== SHEET:LIVE:END ===== */
 </script>
 </body>
 </html>
