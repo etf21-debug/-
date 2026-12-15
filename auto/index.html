@@ -287,6 +287,102 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
   box-shadow:var(--shadow-lg);z-index:80;transition:.22s;max-width:86vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
+<!-- ═══════════ 지인 소개(리퍼럴) — 배너 + 모달 ═══════════ -->
+<style>
+/* 지인 소개 띠·모달 (도화 팔레트 고정값 · 페이지 변수와 독립) */
+.rf-strip{display:flex;align-items:center;gap:9px;width:100%;
+  padding:10px 12px;border-radius:13px;cursor:pointer;text-align:left;
+  background:linear-gradient(100deg,#0D3B34,#14514A 58%,#1E6B5F);
+  margin:0;
+  border:1px solid rgba(212,175,55,.45);box-shadow:0 8px 20px rgba(13,59,52,.18);
+  color:#FFF6D6;font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.35;
+  box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.rf-strip .ic{font-size:17px;line-height:1;flex:0 0 auto}
+.rf-strip .tx{min-width:0}
+.rf-strip .tx b{color:#F7E7AE}
+.rf-strip .go{margin-left:auto;font-size:11.5px;font-weight:800;color:#F7E7AE;white-space:nowrap;flex:0 0 auto}
+.rf-strip:hover{filter:brightness(1.06)}
+.rf-wrap{max-width:972px;margin:0 auto;padding:8px 16px 0;box-sizing:border-box}
+.rf-inbar{display:none;align-items:center;gap:8px;flex-wrap:wrap;width:100%;max-width:940px;margin:8px auto 0;
+  padding:8px 12px;border-radius:11px;background:#FBF3D9;border:1px dashed rgba(176,140,36,.5);
+  color:#3B4B46;font-size:12px;box-sizing:border-box}
+.rf-inbar.on{display:flex}
+.rf-inbar b{font-family:'JetBrains Mono',ui-monospace,monospace;color:#B08C24;font-size:12.5px}
+.rf-inbar button{margin-left:auto;border:1px solid rgba(176,140,36,.45);background:#fff;color:#3B4B46;
+  border-radius:8px;padding:3px 9px;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.rf-modal{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(6,25,23,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:0}
+.rf-modal.on{display:flex}
+.rf-modal .sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:#FAF7F2;color:#16211E;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));
+  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;font-size:14px;line-height:1.6;
+  box-shadow:0 -12px 40px rgba(0,0,0,.28);text-align:left;box-sizing:border-box}
+@media(min-width:600px){.rf-modal{align-items:center}.rf-modal .sheet{border-radius:18px;margin:16px}}
+.rf-modal .hd{display:flex;align-items:flex-start;gap:9px;margin-bottom:4px}
+.rf-modal .hd .ic2{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;
+  background:#0D3B34;color:#F7E7AE;font-size:17px}
+.rf-modal h3{margin:0;font-family:'Hahmlet',serif;font-size:17px;letter-spacing:-.03em;line-height:1.3}
+.rf-modal .sub{font-size:11.5px;color:#6C7B75;margin-top:3px;display:block;font-weight:600}
+.rf-modal .x{margin-left:auto;border:0;background:#EFE8DB;color:#3B4B46;width:30px;height:30px;border-radius:50%;
+  font-size:15px;font-weight:800;cursor:pointer;flex:0 0 auto;line-height:1;font-family:inherit}
+.rf-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rf-f{margin-top:9px}
+.rf-f label{display:block;font-size:11.5px;font-weight:800;color:#3B4B46;margin-bottom:4px}
+.rf-f input{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;color:#16211E;background:#FDFBF7;
+  border:1px solid rgba(13,59,52,.14);border-radius:10px;padding:9px 10px;-webkit-appearance:none;appearance:none}
+.rf-f input:focus{outline:2px solid rgba(176,140,36,.34);outline-offset:1px;border-color:#D4AF37}
+.rf-code{margin:11px 0 9px;background:#FDFBF7;border:1px solid rgba(13,59,52,.14);border-radius:4px;padding:10px 12px}
+.rf-code .rw{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px dashed rgba(13,59,52,.08)}
+.rf-code .rw:last-child{border-bottom:0}
+.rf-code .k{font-size:10.5px;font-weight:800;color:#6C7B75;letter-spacing:.04em;flex:0 0 auto}
+.rf-code .v{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;font-weight:700;color:#0D3B34;word-break:break-all;text-align:right}
+.rf-code .v.big{font-size:19px;letter-spacing:.02em}
+.rf-btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.rf-btns button{flex:1 1 auto;border:0;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:800;
+  cursor:pointer;font-family:inherit;letter-spacing:-.02em}
+.rf-btns .p{background:#0D3B34;color:#FFF6D6}
+.rf-btns .g{background:#FBF3D9;color:#8A6A12;border:1px solid rgba(176,140,36,.45)}
+.rf-msgs{display:grid;gap:7px;margin-top:10px}
+.rf-msg{background:#F3EDE2;border:1px solid rgba(13,59,52,.08);border-radius:10px;padding:8px 10px}
+.rf-msg .h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.rf-msg .h b{font-size:11px;color:#14514A}
+.rf-msg .h button{border:1px solid rgba(13,59,52,.14);background:#fff;color:#16211E;border-radius:7px;
+  padding:2px 8px;font-size:10px;font-weight:800;cursor:pointer;font-family:inherit}
+.rf-msg p{margin:0;font-size:11.5px;color:#3B4B46;white-space:pre-wrap;line-height:1.55}
+.rf-note{margin-top:10px;background:#F3EDE2;border-radius:10px;padding:9px 10px;font-size:11px;color:#6C7B75;line-height:1.55}
+.rf-note b{color:#3B4B46}
+.rf-legal{margin-top:8px;border:1px solid rgba(192,101,92,.55);background:#FBEDEA;border-radius:10px;
+  padding:9px 10px;font-size:10.8px;color:#3B4B46;line-height:1.55}
+.rf-legal b{color:#B3453E}
+.rf-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);
+  background:rgba(13,59,52,.95);color:#FFF6D6;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.2s;z-index:140;max-width:88vw;text-align:center;
+  font-family:'Pretendard',system-ui,sans-serif}
+.rf-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-color-scheme:dark){
+  .rf-modal .sheet{background:#08211D;color:#F6F1E4}
+  .rf-modal h3{color:#F6F1E4}
+  .rf-modal .sub,.rf-note,.rf-code .k{color:#9FB2AB}
+  .rf-modal .x{background:#123029;color:#D9E3DE}
+  .rf-f label{color:#D9E3DE}
+  .rf-f input{background:#0E322B;color:#F6F1E4;border-color:rgba(229,198,105,.24)}
+  .rf-code{background:#0E322B;border-color:rgba(229,198,105,.24)}
+  .rf-code .v{color:#E5C669}
+  .rf-btns .g{background:#2B2516;color:#E5C669;border-color:rgba(229,198,105,.34)}
+  .rf-msg{background:#10362F;border-color:rgba(229,198,105,.16)}
+  .rf-msg .h b{color:#67C9B2}
+  .rf-msg .h button{background:#0E322B;color:#F6F1E4;border-color:rgba(229,198,105,.24)}
+  .rf-msg p{color:#D9E3DE}
+  .rf-note{background:#10362F}
+  .rf-note b{color:#F6F1E4}
+  .rf-legal{background:#341E1C;border-color:rgba(232,144,134,.5);color:#D9E3DE}
+  .rf-legal b{color:#F0908A}
+  .rf-inbar{background:#2B2516;color:#D9E3DE;border-color:rgba(229,198,105,.34)}
+  .rf-inbar b{color:#E5C669}
+  .rf-inbar button{background:#0E322B;color:#D9E3DE;border-color:rgba(229,198,105,.3)}
+}
+</style>
+
 </head>
 <body>
 <header class="top">
@@ -300,6 +396,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
     <a class="btn-top" href="https://etf21-debug.github.io/-/promo/">내 명의로 제작 신청</a>
   </div>
 </header>
+<div class="rf-wrap">
+<button class="rf-strip" type="button" id="rfOpen" aria-haspopup="dialog">
+  <span class="ic">🤝</span>
+  <span class="tx">지인 소개하고 혜택 받기 — <b>성함 + 전화 뒤 4자리</b>로 내 소개 링크 3초 생성</span>
+  <span class="go">만들기 →</span>
+</button>
+
+<div class="rf-inbar" id="rfInbar">
+  <span>🤝 소개받고 오셨네요 · 소개 코드</span><b id="rfInCode">—</b>
+  <button type="button" id="rfInClear">지우기</button>
+</div>
+</div>
+
+
 
 <div class="demo">
   <div class="in">
@@ -1267,5 +1377,183 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
   }
 })();
 </script>
+<div class="rf-modal" id="rfModal" role="dialog" aria-modal="true" aria-labelledby="rfTitle">
+  <div class="sheet">
+    <div class="hd">
+      <span class="ic2">🤝</span>
+      <span>
+        <h3 id="rfTitle">지인 소개하고 혜택 받기</h3>
+        <span class="sub">고객이 고객을 소개하는 프로그램입니다. 성함과 전화 뒤 4자리만 넣으면 내 소개 링크와 카톡 문구 3종이 바로 만들어집니다.</span>
+      </span>
+      <button class="x" type="button" id="rfClose" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="rf-two">
+      <div class="rf-f" style="margin-top:10px">
+        <label for="rfName">성함</label>
+        <input type="text" id="rfName" placeholder="홍길동" autocomplete="off" maxlength="12">
+      </div>
+      <div class="rf-f" style="margin-top:10px">
+        <label for="rfTel">전화 뒤 4자리</label>
+        <input type="text" id="rfTel" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="rf-code">
+      <div class="rw"><span class="k">내 추천 코드</span><span class="v big" id="rfCode">— — — —</span></div>
+      <div class="rw"><span class="k">내 소개 링크</span><span class="v" id="rfLink">성함과 뒤 4자리를 넣으면 생성됩니다</span></div>
+    </div>
+
+    <div class="rf-btns">
+      <button type="button" class="p" id="rfCopyLink">🔗 링크 복사</button>
+      <button type="button" class="g" id="rfCopyAll">📋 카톡 문구 3종</button>
+    </div>
+
+    <div class="rf-msgs" id="rfMsgs"></div>
+
+    <div class="rf-note"><b>🔒 저장 안내</b> · 성함과 전화 뒤 4자리는 <b>이 기기(브라우저)에만</b> 저장되고 서버로 전송되지 않습니다. 이 링크로 들어온 분이 상담을 접수하면 소개 코드가 함께 표시됩니다.</div>
+
+    <div class="rf-legal"><b>⚠️ 운영 기준</b> · 소개 보상은 업종별 법령이 허용하는 <b>사전 약정 범위 안에서만</b> 운영합니다. 지인이 지인에게 알려 주는 <b>1단계 직접 소개</b>만 하고(다단계 금지), 계약·수익을 보장하는 표현은 쓰지 않으며, 소개받는 분의 동의 없이 연락처를 전달하지 않습니다.</div>
+  </div>
+</div>
+
+<div class="rf-toast" id="rfToast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var SITE = window.location.origin + window.location.pathname.replace(/index\.html$/, "");
+  var $ = function(s){ return document.querySelector(s); };
+  var toastEl = $("#rfToast"), tT;
+  function toast(msg){
+    if(!toastEl){ return; }
+    toastEl.textContent = msg; toastEl.classList.add("on");
+    clearTimeout(tT); tT = setTimeout(function(){ toastEl.classList.remove("on"); }, 1900);
+  }
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+
+  var SITE_NAME = (document.title || "이 앱").replace(/^[^\w가-힣]+/,"").split("·")[0].trim() || "이 앱";
+
+  var R = { name: store("tg_ref_name") || "", tel4: (store("tg_ref_tel4")||"").replace(/\D/g,"").slice(0,4), incoming: "" };
+
+  function code(){ return (R.name && R.tel4) ? (R.name + R.tel4) : ""; }
+  function link(){ var c = code(); return c ? SITE + "?ref=" + encodeURIComponent(c) : ""; }
+
+  function msgs(){
+    var c = code(); if(!c) return [];
+    var u = link(), nm = R.name;
+    return [
+      {h:"① 친근하게", t:"안녕하세요! " + nm + "입니다.\n" + SITE_NAME + " 안내 링크 보내드려요. 궁금한 점 한 화면에서 확인되고, 아래 링크로 들어가 상담하면 제 소개로 이어집니다 :)\n" + u + "\n(소개 코드 " + c + ")"},
+      {h:"② 짧게", t:SITE_NAME + " 상담 링크입니다.\n" + u + "\n소개 코드: " + c + " (" + nm + " 소개)"},
+      {h:"③ 정보형", t:SITE_NAME + "에서 필요한 내용을 한 화면에서 확인하고 상담까지 바로 이어집니다.\n상담 접수 시 제 소개 코드가 함께 전달됩니다.\n" + u + "\n소개 코드: " + c + " · 소개 " + nm}
+    ];
+  }
+
+  function render(){
+    var c = code(), u = link();
+    $("#rfCode").textContent = c || "— — — —";
+    $("#rfLink").textContent = u || "성함과 뒤 4자리를 넣으면 생성됩니다";
+    var box = $("#rfMsgs"), ms = msgs();
+    if(!ms.length){ box.innerHTML = '<div class="rf-msg"><p>성함과 뒤 4자리를 넣으면 카톡·문자로 보낼 문구 3종이 여기에 나옵니다.</p></div>'; return; }
+    box.innerHTML = ms.map(function(m,i){
+      return '<div class="rf-msg"><div class="h"><b>'+m.h+'</b><button type="button" data-m="'+i+'">복사</button></div>'
+        + '<p>'+m.t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</p></div>';
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-m]"), function(b){
+      b.addEventListener("click", function(){ copy(msgs()[+b.getAttribute("data-m")].t, "문구"); });
+    });
+  }
+
+  function copy(text, label){
+    if(!text){ toast("먼저 성함과 뒤 4자리를 넣어 주세요"); return; }
+    var done = function(){ toast((label||"복사") + " 완료 — 붙여넣기 하세요"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fb(text, done); });
+    } else { fb(text, done); }
+  }
+  function fb(text, done){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly","");
+      ta.style.cssText = "position:fixed;top:-1000px;left:-1000px;opacity:0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length);
+      document.execCommand("copy"); document.body.removeChild(ta); done();
+    }catch(e){ toast("길게 눌러 직접 복사해 주세요"); }
+  }
+
+  function openModal(){
+    $("#rfModal").classList.add("on");
+    document.documentElement.style.overflow = "hidden";
+    setTimeout(function(){ try{ $("#rfName").focus({preventScroll:true}); }catch(e){} }, 220);
+  }
+  function closeModal(){
+    $("#rfModal").classList.remove("on");
+    document.documentElement.style.overflow = "";
+  }
+
+  function renderInbar(){
+    var bar = $("#rfInbar");
+    if(!R.incoming){ bar.classList.remove("on"); return; }
+    bar.classList.add("on");
+    $("#rfInCode").textContent = R.incoming;
+  }
+
+  /* 시작 */
+  function init(){
+    $("#rfName").value = R.name;
+    $("#rfTel").value = R.tel4;
+
+    try{
+      var q = new URLSearchParams(location.search).get("ref");
+      R.incoming = q ? decodeURIComponent(q).slice(0,24) : (store("tg_ref_in") || "");
+    }catch(e){ R.incoming = store("tg_ref_in") || ""; }
+    if(R.incoming){ store("tg_ref_in", R.incoming); }
+    renderInbar();
+
+    $("#rfOpen").addEventListener("click", openModal);
+    $("#rfClose").addEventListener("click", closeModal);
+    $("#rfModal").addEventListener("click", function(e){ if(e.target === $("#rfModal")) closeModal(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && $("#rfModal").classList.contains("on")) closeModal(); });
+
+    $("#rfName").addEventListener("input", function(e){ R.name = e.target.value.trim().slice(0,12); store("tg_ref_name", R.name); render(); });
+    $("#rfTel").addEventListener("input", function(e){
+      var v = e.target.value.replace(/\D/g,"").slice(0,4); e.target.value = v;
+      R.tel4 = v; store("tg_ref_tel4", v); render();
+    });
+    $("#rfCopyLink").addEventListener("click", function(){ copy(link(), "소개 링크"); });
+    $("#rfCopyAll").addEventListener("click", function(){
+      var ms = msgs();
+      if(!ms.length){ toast("먼저 성함과 뒤 4자리를 넣어 주세요"); return; }
+      copy(ms.map(function(m){ return m.h + "\n" + m.t; }).join("\n\n---\n\n"), "문구 3종");
+    });
+    $("#rfInClear").addEventListener("click", function(){
+      R.incoming = ""; store("tg_ref_in", ""); renderInbar(); toast("소개 코드를 지웠습니다");
+    });
+
+    /* 소개받고 온 방문: 접수 메모 입력칸이 있으면 코드를 넣어 준다 */
+    var memoTa = document.querySelector("#cMemo") || document.querySelector("#memo") || document.querySelector("textarea[name='memo']");
+    if(R.incoming && memoTa){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "🤝 접수 메모에 소개 코드 넣기";
+      btn.style.cssText = "margin:2px 0 8px;border:1px solid rgba(176,140,36,.45);background:#FBF3D9;color:#8A6A12;border-radius:9px;padding:7px 11px;font-size:11.5px;font-weight:800;font-family:inherit;cursor:pointer";
+      btn.addEventListener("click", function(){
+        var tag = "소개: " + R.incoming;
+        if(memoTa.value.indexOf(tag) === -1){
+          memoTa.value = (memoTa.value ? memoTa.value.replace(/\s+$/,"") + " / " : "") + tag;
+          memoTa.dispatchEvent(new Event("input", {bubbles:true}));
+          toast("접수 메모에 소개 코드를 넣었습니다");
+        }
+      });
+      memoTa.parentNode.insertBefore(btn, memoTa);
+    }
+
+    render();
+  }
+
+  if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", init); } else { init(); }
+})();
+</script>
+
 </body>
 </html>
