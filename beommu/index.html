@@ -208,6 +208,7 @@ html[data-theme="dark"] .rtotal .val,html:not([data-theme="light"]) .rtotal .val
   background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:12px;padding:10px 11px}
 .note .ic{flex:0 0 auto;font-size:13px;line-height:1.3}
 .note.gray{background:var(--card2);border-color:var(--line);color:var(--muted)}
+.note[hidden]{display:none}
 .note em{font-style:normal;font-weight:800;color:var(--rose)}
 
 details.more{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card2);overflow:hidden}
@@ -312,8 +313,9 @@ html[data-theme="dark"] .refcode b{color:var(--gold)}
 .apply-grid{display:grid;gap:10px}
 .faq{border-top:1px solid var(--line2);margin-top:14px;padding-top:6px}
 
-/* ── ☯️ AI 주역 운세 배너 (푸터 바로 위) ── */
-.fcta{margin:22px 0 0;border-radius:16px;overflow:hidden;position:relative;
+/* ── ☯️ AI 주역 운세 · 📺 유튜브 쇼츠 배너 (푸터 바로 위) ── */
+.footcta{display:grid;gap:10px;margin:22px 0 0}
+.fcta{margin:0;border-radius:16px;overflow:hidden;position:relative;
   background:linear-gradient(135deg,#0A302A 0%,#0D3B34 54%,#14514A 100%);
   border:1px solid var(--gold-line);box-shadow:0 10px 26px rgba(6,25,23,.24)}
 .fcta::before{content:"";position:absolute;inset:0;pointer-events:none;
@@ -339,6 +341,23 @@ html[data-theme="dark"] .refcode b{color:var(--gold)}
 .fcta-sub .d{font-weight:600;color:#C9E0D6}
 .fcta-main:hover .fcta-go,.fcta-main:focus-visible .fcta-go{filter:brightness(1.06)}
 .fcta-main:focus-visible,.fcta-sub:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+/* 📺 유튜브 쇼츠 바로가기 카드 */
+.scta{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;text-decoration:none;
+  background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--gold-line);
+  box-shadow:var(--shadow)}
+.scta-ic{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#C85A53,#8F3B36);color:#FFFCF4;font-size:14px;font-weight:900;
+  line-height:1;box-shadow:0 3px 10px rgba(200,90,83,.26)}
+.scta-tx{flex:1 1 auto;min-width:0}
+.scta-tx b{display:block;font-size:13.5px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+.scta-tx .d{display:block;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45;margin-top:2px}
+.scta-go{flex:0 0 auto;font-size:18px;font-weight:900;color:var(--gold2);line-height:1}
+.scta:active{transform:translateY(1px)}
+.scta:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ▸ 음성 읽기 중인 버튼 */
+.btn.on{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold-line),0 6px 18px rgba(212,175,55,.22)}
 @media(max-width:359px){.fcta-tx b{font-size:14.5px}.fcta-ic{flex:0 0 40px;width:40px;height:40px;font-size:19px}}
 
 /* ── 푸터 ── */
@@ -712,6 +731,11 @@ footer .copy{font-size:10px;color:var(--muted);margin-top:8px;letter-spacing:.01
         <div class="oh"><span>📝 블로그·밴드 안내문</span><button class="btn sm ghost" data-copy="blog" type="button">복사</button></div>
         <pre id="blogText"></pre>
       </div>
+      <div class="btns">
+        <button class="btn primary" id="ttsShort" type="button">🔊 대본 30초 음성으로 미리 듣기</button>
+        <a class="btn gold" href="https://www.youtube.com/@etf21TV/shorts" target="_blank" rel="noopener">📺 유튜브 쇼츠 채널 바로 보기</a>
+      </div>
+      <div class="note gray" id="ttsNote" hidden><span class="ic">🎧</span><span id="ttsNoteText"></span></div>
       <div class="note gray"><span class="ic">✍️</span><span>광고 문구에 세율·금액을 쓸 때는 시점을 함께 적으세요. “2026년 12월 기준”처럼 표시하면 나중에 바뀌어도 신뢰가 유지됩니다.</span></div>
     </div>
   </section>
@@ -871,18 +895,28 @@ footer .copy{font-size:10px;color:var(--muted);margin-top:8px;letter-spacing:.01
     </div>
   </section>
 
-  <!-- ═══════════ ☯️ AI 주역 운세 배너 (푸터 바로 위) ═══════════ -->
-  <div class="fcta" role="group" aria-label="AI 주역 운세 보기">
-    <a class="fcta-main" href="https://etf21-debug.github.io/-/juyeok/" target="_blank" rel="noopener" aria-label="☯️ AI 정통 주역 운세 · 오늘의 괘 보기 — 정통 주역 운세 64괘 열기">
-      <span class="fcta-ic" aria-hidden="true">易</span>
-      <span class="fcta-tx">
-        <b><span>☯️ AI 정통 주역 운세</span><em>· 오늘의 괘 보기</em></b>
-        <span class="d">동전점 3전법 · 변효·지괘 · 64괘 도감</span>
+  <!-- ═══════════ ☯️ AI 주역 운세 · 📺 유튜브 쇼츠 배너 (푸터 바로 위) ═══════════ -->
+  <div class="footcta">
+    <div class="fcta" role="group" aria-label="AI 주역 운세 보기">
+      <a class="fcta-main" href="https://etf21-debug.github.io/-/juyeok/" target="_blank" rel="noopener" aria-label="☯️ AI 정통 주역 운세 · 오늘의 괘 보기 — 정통 주역 운세 64괘 열기">
+        <span class="fcta-ic" aria-hidden="true">易</span>
+        <span class="fcta-tx">
+          <b><span>☯️ AI 정통 주역 운세</span><em>· 오늘의 괘 보기</em></b>
+          <span class="d">동전점 3전법 · 변효·지괘 · 64괘 도감</span>
+        </span>
+        <span class="fcta-go" aria-hidden="true">›</span>
+      </a>
+      <a class="fcta-sub" href="https://etf21-debug.github.io/-/tojeong/" target="_blank" rel="noopener">
+        📜 토정비결 144괘 <span class="d">— 한 해 신수도 함께 보기</span> <span aria-hidden="true">›</span>
+      </a>
+    </div>
+    <a class="scta" href="https://www.youtube.com/@etf21TV/shorts" target="_blank" rel="noopener">
+      <span class="scta-ic" aria-hidden="true">▶</span>
+      <span class="scta-tx">
+        <b>📺 법무·재테크 유튜브 쇼츠 보기</b>
+        <span class="d">등기·상속·절세 30초 쇼츠 · 왕교수재테크TV</span>
       </span>
-      <span class="fcta-go" aria-hidden="true">›</span>
-    </a>
-    <a class="fcta-sub" href="https://etf21-debug.github.io/-/tojeong/" target="_blank" rel="noopener">
-      📜 토정비결 144괘 <span class="d">— 한 해 신수도 함께 보기</span> <span aria-hidden="true">›</span>
+      <span class="scta-go" aria-hidden="true">›</span>
     </a>
   </div>
 
@@ -1677,6 +1711,7 @@ $('#copyTip').onclick = () => copy(tipText(), '성향별 팁');
 segGroup('#segPTopic', null, v => { PG.topic = v; renderPromo(); store.set('bm_ptopic', v); });
 segGroup('#segTone', null, v => { PG.tone = v; renderPromo(); store.set('bm_tone', v); });
 function renderPromo(){
+  if(ttsOn) ttsStop();
   $('#shortText').textContent = shortScript();
   $('#blogText').textContent = blogScript();
 }
@@ -1684,6 +1719,59 @@ $$('[data-copy]').forEach(b => b.onclick = () => {
   const kind = b.dataset.copy;
   copy(kind === 'short' ? shortScript() : blogScript(), kind === 'short' ? '30초 쇼츠 대본' : '블로그 안내문');
 });
+
+/* 🔊 쇼츠 대본 음성 미리 듣기 (Web Speech · 한국어) */
+const ttsBtn = $('#ttsShort');
+const ttsNote = $('#ttsNote');
+let ttsOn = false;
+const TTS_IDLE = '🔊 대본 30초 음성으로 미리 듣기';
+function ttsNoteShow(msg){
+  if(!ttsNote) return;
+  const t = $('#ttsNoteText'); if(t) t.textContent = msg;
+  ttsNote.hidden = false;
+}
+function ttsStop(){
+  try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+  ttsOn = false;
+  if(ttsBtn){ ttsBtn.classList.remove('on'); ttsBtn.textContent = TTS_IDLE; ttsBtn.setAttribute('aria-pressed','false'); }
+}
+function ttsBody(){
+  return ($('#shortText').textContent || '')
+    .replace(/[#>*_`]/g, '').replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
+}
+if(ttsBtn){
+  ttsBtn.setAttribute('aria-pressed','false');
+  ttsBtn.addEventListener('click', () => {
+    if(ttsOn){ ttsStop(); return; }
+    const text = ttsBody();
+    if(!text){ toast('대본이 비어 있습니다'); return; }
+    const synth = window.speechSynthesis;
+    if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
+      ttsNoteShow('이 화면은 음성 읽기를 지원하지 않습니다. 위 「복사」로 대본을 복사해 휴대폰 음성 녹음으로 읽어 주세요.');
+      toast('이 화면은 음성 읽기를 지원하지 않습니다');
+      return;
+    }
+    try{
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = 1.02; u.pitch = 1; u.volume = 1;
+      const voices = (typeof synth.getVoices === 'function' ? synth.getVoices() : []) || [];
+      const ko = voices.find(v => /^ko([-_]|$)/i.test(v.lang || ''));
+      if(ko) u.voice = ko;
+      else ttsNoteShow('이 기기에 한국어 음성이 설치되어 있지 않으면 발음이 어색할 수 있습니다. 그때는 대본을 복사해 직접 녹음하세요.');
+      u.onend = ttsStop;
+      u.onerror = () => { ttsStop(); toast('음성을 재생하지 못했습니다. 대본을 복사해 녹음해 주세요'); };
+      ttsOn = true;
+      ttsBtn.classList.add('on'); ttsBtn.textContent = '⏸ 음성 멈추기'; ttsBtn.setAttribute('aria-pressed','true');
+      synth.speak(u);
+    }catch(e){
+      ttsStop();
+      toast('음성을 재생하지 못했습니다. 대본을 복사해 녹음해 주세요');
+    }
+  });
+  document.addEventListener('visibilitychange', () => { if(document.hidden) ttsStop(); });
+  window.addEventListener('pagehide', ttsStop);
+}
 
 /* 접수 */
 $('#copyApply').onclick = () => {
