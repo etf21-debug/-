@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<script>window.__ERR=[];addEventListener("error",function(e){__ERR.push(e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno)});addEventListener("unhandledrejection",function(e){__ERR.push("rejection: "+e.reason)});<\/script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>☀️ 왕교수 태양광 토지분석</title>
+<meta name="description" content="태양광 부지 입지·확장성 분석부터 영농형태양광법(2026.12.17 시행) 인허가, 한전 계통연계 여유용량, 정책융자·수익 시뮬레이션까지 5단계로 진단하고 A4 1장 보고서로 정리합니다.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="shortcut icon" href="./favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="canonical" href="https://etf21-debug.github.io/-/solar/">
+<meta name="theme-color" content="#0D3B34">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="태양광 토지분석">
+<meta property="og:type" content="website">
+<meta property="og:title" content="☀️ 왕교수 태양광 토지분석">
+<meta property="og:description" content="입지·확장성 → 인허가 → 한전 계통연계 → 정책융자·수익 → A4 1장 진단서. 여수·순천·광양·전남 태양광 부지 5단계 진단.">
+<meta property="og:url" content="https://etf21-debug.github.io/-/solar/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --paper:#FAF7F2; --paper2:#F1EBE0; --card:#FFFDF9;
+  --ink:#14211E; --ink2:#3A4B46; --muted:#6B7A72;
+  --em:#0D3B34; --em2:#145147; --em3:#1C6B5D; --em-soft:#E7EFEC;
+  --gold:#D4AF37; --gold2:#A9852A; --gold-soft:#F7ECCB;
+  --rose:#C85A53; --rose-soft:#F8E4E1;
+  --good:#1B7A5C; --warn:#A9761A; --bad:#B03A2E;
+  --line:rgba(13,59,52,.14); --line2:rgba(13,59,52,.08);
+  --shadow:0 8px 24px rgba(13,59,52,.08); --shadow-lg:0 18px 44px rgba(13,59,52,.16);
+  --r:18px; --r2:13px; --safe:env(safe-area-inset-bottom,0px);
+  color-scheme:light dark;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --num:"Pretendard","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#051714; --paper2:#0A241F; --card:#0B2A25;
+    --ink:#F6F1E4; --ink2:#D8E2DC; --muted:#9CB0A8;
+    --em:#0D3B34; --em2:#1A6155; --em3:#2C8A79; --em-soft:#123A33;
+    --gold:#E2C061; --gold2:#D4AF37; --gold-soft:#2B2517;
+    --rose:#E68C82; --rose-soft:#33201E;
+    --good:#4ADE9B; --warn:#F2C94C; --bad:#F08A7A;
+    --line:rgba(226,192,97,.22); --line2:rgba(226,192,97,.12);
+    --shadow:0 8px 24px rgba(0,0,0,.34); --shadow-lg:0 18px 44px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:15px; line-height:1.5;
+  -webkit-text-size-adjust:100%;
+  background-image:radial-gradient(120% 60% at 50% -10%, rgba(212,175,55,.16), transparent 70%);
+  background-repeat:no-repeat;
+}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+p{margin:0}
+b,strong{font-weight:800}
+a{color:var(--em3); text-underline-offset:2px}
+@media (prefers-color-scheme:dark){ a{color:var(--gold)} }
+
+/* ===== header ===== */
+.app{max-width:760px;margin:0 auto;padding:0 14px calc(96px + var(--safe))}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.top-in{max-width:760px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand .sun{width:26px;height:26px;flex:0 0 26px}
+.brand .t{font-weight:900;font-size:15.5px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .t small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.btn-top{margin-left:auto;flex:0 0 auto;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold),var(--gold2));color:#221A00;font-weight:800;font-size:12.5px;padding:8px 12px;border-radius:11px;box-shadow:0 3px 10px rgba(212,175,55,.3);cursor:pointer;font-family:inherit}
+.btn-top:active{transform:translateY(1px)}
+
+/* ===== notice ===== */
+.notice{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--line);color:var(--ink2);font-size:11.8px;line-height:1.45;display:flex;gap:8px}
+.notice .n-ico{flex:0 0 auto;font-size:13px;line-height:1.3}
+.notice b{color:var(--ink)}
+
+/* ===== stepper ===== */
+.steps{display:flex;gap:6px;margin:10px 0 0;min-width:0}
+.step-chip{flex:1 1 0;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 4px 6px;text-align:center;cursor:pointer;font-family:inherit;color:var(--muted);transition:.16s}
+.step-chip .n{display:block;font-family:var(--num);font-size:13px;font-weight:800;letter-spacing:.02em}
+.step-chip .l{display:block;font-size:9.5px;font-weight:700;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step-chip[aria-current="true"]{background:var(--em);border-color:var(--em);color:#FDF8EC;box-shadow:var(--shadow)}
+.step-chip[aria-current="true"] .n{color:var(--gold)}
+.step-chip.done{color:var(--em3);border-color:var(--line)}
+
+/* ===== summary strip ===== */
+.summary{margin:10px 0 0;display:grid;grid-template-columns:1.15fr 1.15fr .9fr;gap:6px;background:var(--em);border-radius:14px;padding:9px 11px;color:#F7F1E3;box-shadow:var(--shadow)}
+.summary .s{min-width:0}
+.summary .k{font-size:9.5px;font-weight:700;color:rgba(247,241,227,.62);letter-spacing:.02em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.summary .v{font-family:var(--num);font-size:15px;font-weight:800;letter-spacing:-.02em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.summary .v.gold{color:var(--gold)}
+.summary .verdict{text-align:right}
+.summary .verdict .v{font-size:13px;font-family:var(--sans)}
+.summary .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px;background:currentColor}
+.v.good{color:#7EE0B0}.v.warn{color:#F6D06A}.v.bad{color:#F4A093}
+
+/* ===== panels ===== */
+.step{display:none;animation:in .22s ease both}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:14px;margin-top:11px;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.card-h .idx{font-family:var(--num);font-size:11px;font-weight:800;color:var(--gold2);letter-spacing:.06em}
+.card-h h2{font-size:16.5px}
+.card-sub{font-size:11.8px;color:var(--muted);margin-top:3px;line-height:1.45}
+.sec{margin-top:13px}
+.sec-t{font-size:11px;font-weight:800;color:var(--gold2);letter-spacing:.08em;margin-bottom:6px;text-transform:uppercase}
+
+/* fields */
+.f{margin-top:10px}
+.f > label,.f > .lab{display:block;font-size:12.3px;font-weight:800;color:var(--ink2);margin-bottom:5px}
+.f .hint{font-weight:600;color:var(--muted);font-size:11px;margin-left:4px}
+input[type=text],input[type=number],select{
+  width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--paper);
+  color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;padding:0 12px;appearance:none;
+}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+input:focus-visible,select:focus-visible,.chips input:focus-visible + span{outline:2px solid var(--em3);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.unit-wrap{display:flex;gap:6px}
+.unit-wrap input{flex:1 1 auto;min-width:0}
+.unit-wrap .seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:0 0 auto}
+.unit-wrap .seg button{border:0;background:var(--paper);color:var(--muted);font-family:inherit;font-weight:800;font-size:12.5px;padding:0 11px;height:44px;cursor:pointer}
+.unit-wrap .seg button[aria-pressed="true"]{background:var(--em);color:var(--gold)}
+
+/* chips (radio) */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chips label{position:relative;display:inline-flex}
+.chips input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;justify-content:center;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--paper);font-size:12.5px;font-weight:800;color:var(--ink2);cursor:pointer;transition:.14s;white-space:nowrap}
+.chips input:checked + span{background:var(--em);border-color:var(--em);color:#FBF6E9;box-shadow:0 2px 8px rgba(13,59,52,.18)}
+.chips.wide{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chips.wide label,.chips.wide span{width:100%}
+
+/* sky drawing */
+.sky-box{margin-top:11px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--em-soft),transparent 78%);padding:6px 6px 0;overflow:hidden}
+.sky{width:100%;height:auto;display:block}
+.sky .lbl{font-size:8.5px;font-weight:800;fill:var(--muted);font-family:var(--sans)}
+.sky .hl{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.sky .arc{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:2 5;opacity:.75}
+.sky .ground{stroke:var(--ink2);stroke-width:1.6;opacity:.5}
+.sky .panel{fill:var(--em2);stroke:var(--gold);stroke-width:1.4}
+.sky .panel-g{transition:transform .35s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:center}
+.sky .sun-g{transition:transform .4s ease}
+.sky-note{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);padding:2px 6px 7px;font-weight:700}
+
+/* kpi */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.kpi{background:var(--paper);border:1px solid var(--line2);border-radius:13px;padding:9px 11px;min-width:0}
+.kpi .k{font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-family:var(--num);font-size:19px;font-weight:800;letter-spacing:-.03em;display:block;line-height:1.25}
+.kpi .v small{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:2px}
+.kpi.hero{grid-column:1 / -1;background:var(--em);border-color:var(--em);color:#FBF6E9}
+.kpi.hero .k{color:rgba(251,246,233,.66)}
+.kpi.hero .v{font-size:30px;color:var(--gold)}
+.kpi.hero .v small{color:rgba(251,246,233,.72)}
+.kpi.hero .sub{font-size:11px;color:rgba(251,246,233,.8);font-weight:700;margin-top:2px}
+
+/* capacity bar */
+.bar{margin-top:12px}
+.bar-track{position:relative;height:12px;border-radius:7px;background:var(--paper2);overflow:hidden;border:1px solid var(--line2)}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,var(--em3),var(--gold));transition:width .35s}
+.bar-mark{position:absolute;top:-3px;width:2px;height:18px;background:var(--ink2);opacity:.45}
+.bar-scale{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:var(--muted);margin-top:4px;font-family:var(--num)}
+.bar-note{font-size:11.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
+
+/* alerts */
+.alerts{margin-top:11px;display:grid;gap:6px}
+.alert{display:flex;gap:8px;padding:9px 11px;border-radius:12px;font-size:12.3px;line-height:1.5;border:1px solid;background:var(--paper)}
+.alert .i{flex:0 0 auto;font-weight:900}
+.alert.bad{background:var(--rose-soft);border-color:rgba(200,90,83,.35);color:var(--bad)}
+.alert.warn{background:var(--gold-soft);border-color:rgba(212,175,55,.4);color:var(--ink)}
+.alert.good{background:var(--em-soft);border-color:rgba(27,122,92,.3);color:var(--good)}
+.alert b{font-weight:800}
+
+/* checklist */
+.checks{margin-top:6px;display:grid;gap:2px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px dashed var(--line2)}
+.check:last-child{border-bottom:0}
+.check input{appearance:none;width:21px;height:21px;flex:0 0 21px;margin:0;border:1.5px solid var(--line);border-radius:7px;background:var(--paper);cursor:pointer;position:relative}
+.check input:checked{background:var(--em);border-color:var(--em)}
+.check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:2px solid var(--gold);border-top:0;border-left:0;transform:rotate(40deg)}
+.check .ct{min-width:0}
+.check .ct b{display:block;font-size:13px;line-height:1.4}
+.check .ct span{display:block;font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:1px}
+.check input:checked ~ .ct b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+
+/* link list */
+.links{display:grid;gap:6px;margin-top:8px}
+.lnk{display:flex;align-items:center;gap:8px;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none;color:var(--ink);font-weight:800;font-size:12.8px}
+.lnk .em{font-size:14px}
+.lnk .ar{margin-left:auto;color:var(--muted);font-weight:900}
+.lnk small{display:block;font-weight:600;font-size:10.8px;color:var(--muted);margin-top:1px}
+
+/* slider */
+.slider-f{margin-top:12px}
+.slider-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12.3px;font-weight:800;color:var(--ink2)}
+.slider-head output{font-family:var(--num);font-size:16px;color:var(--em3);font-weight:800}
+@media (prefers-color-scheme:dark){.slider-head output{color:var(--gold)}}
+input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--gold);height:28px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:var(--paper2)}
+input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--gold);border:2px solid var(--em);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.range-scale{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);font-weight:800;margin-top:-2px;font-family:var(--num)}
+
+/* table-ish rows */
+.rows{margin-top:10px;border-top:1px solid var(--line2)}
+.rw{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2);font-size:12.8px}
+.rw .a{color:var(--muted);font-weight:700;flex:0 0 auto}
+.rw .b{font-family:var(--num);font-weight:800;text-align:right;letter-spacing:-.01em}
+.rw.hi .b{color:var(--em3);font-size:14px}
+@media (prefers-color-scheme:dark){.rw.hi .b{color:var(--gold)}}
+.rw .b small{font-size:10.5px;color:var(--muted);font-weight:700;margin-left:3px}
+
+/* bottom bar */
+.bar-bottom{position:fixed;left:0;right:0;bottom:0;z-index:32;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line2);padding:9px 14px calc(9px + var(--safe))}
+.bar-in{max-width:760px;margin:0 auto;display:flex;gap:8px}
+.btn{flex:1 1 0;height:46px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn.primary{background:linear-gradient(180deg,var(--em2),var(--em));color:#FBF6E9;border-color:var(--em);flex:1.6 1 0;box-shadow:0 4px 14px rgba(13,59,52,.24)}
+.btn.primary:active{transform:translateY(1px)}
+.btn.ghost{flex:0 0 92px;color:var(--ink2)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.gold{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#241C00;border-color:var(--gold)}
+
+/* disclaimer */
+.disc{margin-top:12px;padding:11px 12px;border-radius:12px;border:1px dashed var(--line);background:var(--paper);font-size:10.8px;line-height:1.6;color:var(--muted)}
+.disc b{color:var(--ink2)}
+
+/* contact */
+.contact{margin-top:12px;background:var(--em);border-radius:16px;padding:13px 14px;color:#FBF6E9}
+.contact h3{font-size:14px;color:var(--gold);letter-spacing:-.01em}
+.contact .who{display:grid;gap:7px;margin-top:9px}
+.contact a.cx{display:flex;align-items:center;gap:9px;text-decoration:none;color:#FBF6E9;background:rgba(255,255,255,.07);border:1px solid rgba(226,192,97,.3);border-radius:12px;padding:9px 11px}
+.contact .cx .nm{font-weight:800;font-size:13px}
+.contact .cx .nm small{display:block;font-weight:600;font-size:10.5px;color:rgba(251,246,233,.7)}
+.contact .cx .tel{margin-left:auto;font-family:var(--num);font-weight:800;font-size:13.5px;color:var(--gold);white-space:nowrap}
+
+/* ===== modal / report ===== */
+.modal{position:fixed;inset:0;z-index:60;display:none;background:rgba(9,26,23,.62);backdrop-filter:blur(3px)}
+.modal.on{display:block}
+.modal-scroll{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 10px calc(14px + var(--safe))}
+.sheet{max-width:720px;margin:0 auto;background:#FFFFFF;color:#14211E;border-radius:14px;box-shadow:var(--shadow-lg);overflow:hidden}
+.sheet .tools{position:sticky;top:0;z-index:2;display:flex;gap:6px;padding:9px 10px;background:#0D3B34}
+.sheet .tools button{flex:1 1 0;height:38px;border-radius:10px;border:1px solid rgba(226,192,97,.5);background:rgba(255,255,255,.08);color:#FBF6E9;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+.sheet .tools button.gold{background:linear-gradient(180deg,#E8C766,#D4AF37);color:#241C00;border-color:#D4AF37}
+.sheet .tools button.close{flex:0 0 42px;font-size:16px}
+#reportBody{padding:16px 16px 18px}
+.rp{font-size:11.2px;line-height:1.5;color:#233}
+.rp-head{display:flex;align-items:flex-start;gap:10px;border-bottom:2.5px solid #0D3B34;padding-bottom:9px}
+.rp-head .rp-t{flex:1 1 auto;min-width:0}
+.rp-head h1{font-size:17.5px;color:#0D3B34;letter-spacing:-.03em}
+.rp-head .rp-sub{font-size:10px;color:#5A6B64;margin-top:2px;font-weight:700}
+.rp-badge{flex:0 0 auto;text-align:center;border:1.5px solid;border-radius:10px;padding:6px 9px;min-width:74px}
+.rp-badge .bl{font-size:8.5px;font-weight:800;letter-spacing:.06em;opacity:.8}
+.rp-badge .bv{font-size:13px;font-weight:900;letter-spacing:-.02em;line-height:1.2;margin-top:1px}
+.rp-badge.good{border-color:#1B7A5C;color:#136B50;background:#EAF5F0}
+.rp-badge.warn{border-color:#A9761A;color:#8A6112;background:#FBF2DC}
+.rp-badge.bad{border-color:#B03A2E;color:#8E2B22;background:#FBEAE7}
+.rp-sec{margin-top:9px;border:1px solid #E2DED4;border-radius:9px;overflow:hidden;break-inside:avoid}
+.rp-sec > h2{font-size:10px;letter-spacing:.05em;font-weight:900;color:#FFFFFF;background:#0D3B34;padding:4px 8px;display:flex;justify-content:space-between;gap:8px}
+.rp-sec > h2 em{font-style:normal;color:#E8C766;font-weight:800;letter-spacing:0}
+.rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.rp-cell{padding:4.5px 8px;border-bottom:1px solid #EFEBE2;border-right:1px solid #F3EFE7;min-width:0}
+.rp-cell:nth-child(2n){border-right:0}
+.rp-cell .k{font-size:8.6px;font-weight:800;color:#7A8A82;letter-spacing:.01em}
+.rp-cell .v{font-size:11.4px;font-weight:800;color:#16241F;letter-spacing:-.01em;word-break:keep-all}
+.rp-cell .v small{font-size:9px;color:#7A8A82;font-weight:700;margin-left:2px}
+.rp-cell.full{grid-column:1 / -1;border-right:0}
+.rp-list{padding:5px 9px 7px}
+.rp-list li{font-size:10.3px;line-height:1.5;margin:0 0 2px;padding-left:10px;position:relative;color:#26332F}
+.rp-list li::before{content:"·";position:absolute;left:2px;font-weight:900;color:#A9852A}
+.rp-list{margin:0;list-style:none}
+.rp-ok{color:#136B50;font-weight:800}
+.rp-no{color:#8E2B22;font-weight:800}
+.rp-wa{color:#8A6112;font-weight:800}
+.rp-foot{margin-top:9px;display:flex;gap:10px;align-items:flex-end;border-top:1px solid #E2DED4;padding-top:7px}
+.rp-foot .c{flex:1 1 auto;font-size:9.6px;line-height:1.5;color:#3A4B46}
+.rp-foot .c b{color:#0D3B34;font-size:10.2px}
+.rp-disc{margin-top:6px;font-size:8.4px;line-height:1.5;color:#7A8A82;border-top:1px dashed #E2DED4;padding-top:5px}
+@media print{
+  body{background:#fff;background-image:none}
+  .app,.top,.bar-bottom,.modal .tools{display:none !important}
+  .modal{position:static;display:block !important;background:#fff;backdrop-filter:none}
+  .modal-scroll{position:static;inset:auto;overflow:visible;padding:0}
+  .sheet{box-shadow:none;border-radius:0;max-width:none;margin:0}
+  #reportBody{padding:0}
+  .rp{font-size:9.6px}
+  .rp-head h1{font-size:15px}
+  .rp-sec{margin-top:6px}
+  .rp-cell .v{font-size:10px}
+  .rp-list li{font-size:9px}
+  @page{size:A4;margin:10mm}
+}
+/* wide */
+@media (min-width:620px){
+  .card{padding:18px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .kpi.hero{grid-column:1 / -1}
+  .chips span{font-size:13px}
+}
+@media (min-width:820px){
+  .app,.top-in,.bar-in{max-width:820px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg class="sun" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="8.4" fill="#D4AF37"/>
+        <g stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round">
+          <path d="M20 3.2v4.2M20 32.6v4.2M3.2 20h4.2M32.6 20h4.2M8.4 8.4l3 3M28.6 28.6l3 3M31.6 8.4l-3 3M11.4 28.6l-3 3"/>
+        </g>
+      </svg>
+      <div class="t">왕교수 태양광 토지분석<small>입지·인허가·계통·수익 5단계</small></div>
+    </div>
+    <button class="btn-top" id="openReportTop">1장 진단서</button>
+  </div>
+</header>
+
+<div class="app" id="app">
+
+  <div class="notice">
+    <span class="n-ico">⚖️</span>
+    <span><b>2026.12.17 영농형태양광사업법 시행</b> · 시행령 12.15 국무회의 의결(최초 5년 + 연장 최대 18년 = <b>23년</b>) · 2026.9.18 이격거리 200m 상한 시행</span>
+  </div>
+
+  <nav class="steps" id="steps" aria-label="진행 단계">
+    <button class="step-chip" data-go="1" aria-current="true"><span class="n">①</span><span class="l">입지·확장</span></button>
+    <button class="step-chip" data-go="2"><span class="n">②</span><span class="l">인허가</span></button>
+    <button class="step-chip" data-go="3"><span class="n">③</span><span class="l">한전계통</span></button>
+    <button class="step-chip" data-go="4"><span class="n">④</span><span class="l">수익·융자</span></button>
+    <button class="step-chip" data-go="5"><span class="n">⑤</span><span class="l">진단서</span></button>
+  </nav>
+
+  <div class="summary" id="summary" aria-live="polite">
+    <div class="s"><span class="k">설치 가능 용량</span><span class="v gold" id="sumKw">—</span></div>
+    <div class="s"><span class="k">확장 구간</span><span class="v" id="sumBucket">—</span></div>
+    <div class="s verdict"><span class="k">종합 판정</span><span class="v" id="sumVerdict">—</span></div>
+  </div>
+
+  <!-- ============ STEP 1 ============ -->
+  <section class="step on" id="step1" aria-labelledby="h1">
+    <div class="card">
+      <div class="card-h"><span class="idx">STEP 1</span><h2 id="h1">입지 및 확장성 분석</h2></div>
+      <p class="card-sub">부지 조건을 넣으면 방위별 일조 손실, 설치 가능 용량, 인접 필지 합산 시 확장 구간을 바로 진단합니다.</p>
+
+      <div class="f">
+        <label for="region">소재지</label>
+        <select id="region" data-k="region">
+          <option>여수</option><option>순천</option><option>광양</option><option>전남 기타</option><option>기타 지역</option>
+        </select>
+      </div>
+
+      <div class="f">
+        <span class="lab">지목</span>
+        <div class="chips" id="jibok">
+          <label><input type="radio" name="jibok" value="전" data-k="jibok"><span>전</span></label>
+          <label><input type="radio" name="jibok" value="답" data-k="jibok"><span>답</span></label>
+          <label><input type="radio" name="jibok" value="과수원" data-k="jibok"><span>과수원</span></label>
+          <label><input type="radio" name="jibok" value="임야" data-k="jibok"><span>임야</span></label>
+          <label><input type="radio" name="jibok" value="대지·잡종지" data-k="jibok"><span>대지·잡종지</span></label>
+        </div>
+      </div>
+
+      <div class="f">
+        <span class="lab">농업진흥지역 <span class="hint">토지이음에서 확인</span></span>
+        <div class="chips" id="jinheung">
+          <label><input type="radio" name="jinheung" value="밖" data-k="jinheung"><span>진흥지역 밖</span></label>
+          <label><input type="radio" name="jinheung" value="안" data-k="jinheung"><span>진흥지역 안</span></label>
+          <label><input type="radio" name="jinheung" value="모름" data-k="jinheung"><span>아직 모름</span></label>
+        </div>
+      </div>
+
+      <div class="f">
+        <label for="area">면적 <span class="hint">예: 2,000</span></label>
+        <div class="unit-wrap">
+          <input type="number" id="area" data-k="area" inputmode="decimal" min="0" step="1" placeholder="2000" value="2000">
+          <div class="seg" role="group" aria-label="면적 단위">
+            <button type="button" data-unit="㎡" aria-pressed="true">㎡</button>
+            <button type="button" data-unit="평" aria-pressed="false">평</button>
+          </div>
+        </div>
+        <div class="bar-note" id="areaConv" style="font-size:11px;color:var(--muted);margin-top:5px"></div>
+      </div>
+
+      <div class="f">
+        <span class="lab">경사·방위</span>
+        <div class="chips" id="aspect">
+          <label><input type="radio" name="aspect" value="남향" data-k="aspect"><span>남향</span></label>
+          <label><input type="radio" name="aspect" value="남동·남서" data-k="aspect"><span>남동·남서</span></label>
+          <label><input type="radio" name="aspect" value="동·서" data-k="aspect"><span>동·서</span></label>
+          <label><input type="radio" name="aspect" value="완전평지" data-k="aspect"><span>완전평지</span></label>
+          <label><input type="radio" name="aspect" value="북사면" data-k="aspect"><span>북사면</span></label>
+        </div>
+
+        <div class="sky-box">
+          <svg class="sky" viewBox="0 0 320 124" role="img" aria-label="선택한 방위에 따른 태양 궤적과 패널 그림">
+            <line class="hl" x1="20" y1="110" x2="300" y2="110"/>
+            <path class="arc" d="M20,110 A140,95 0 0 1 300,110"/>
+            <line class="ground" x1="24" y1="110" x2="296" y2="110"/>
+            <text class="lbl" x="20" y="122">동</text>
+            <text class="lbl" x="154" y="76">남</text>
+            <text class="lbl" x="292" y="122">서</text>
+            <g class="panel-g" id="panelG">
+              <polygon class="panel" id="panelShape" points="128,98 196,98 190,84 122,84"/>
+              <line x1="132" y1="98" x2="132" y2="110" stroke="#D4AF37" stroke-width="1.6"/>
+              <line x1="190" y1="98" x2="190" y2="110" stroke="#D4AF37" stroke-width="1.6"/>
+            </g>
+            <g class="sun-g" id="sunG">
+              <circle cx="160" cy="34" r="7" fill="#D4AF37"/>
+              <g stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round">
+                <path d="M160 20v-4M160 52v4M146 34h-4M174 34h4M150 24l-3-3M173 47l3 3M170 24l3-3M147 47l-3 3"/>
+              </g>
+            </g>
+          </svg>
+          <div class="sky-note"><span id="skyL">남향 · 최적 경사 30°</span><span id="skyR">일사 100%</span></div>
+        </div>
+      </div>
+
+      <div class="f">
+        <label for="slope">평균 경사 <span class="hint">% (평지 0~5)</span></label>
+        <input type="number" id="slope" data-k="slope" inputmode="decimal" min="0" max="60" step="1" value="5">
+      </div>
+
+      <div class="f">
+        <span class="lab">인접 필지 확장 가능성</span>
+        <div class="chips wide" id="expand">
+          <label><input type="radio" name="expand" value="단독" data-k="expand"><span>단독 필지</span></label>
+          <label><input type="radio" name="expand" value="추가 매입" data-k="expand"><span>인접 추가 매입 가능</span></label>
+          <label><input type="radio" name="expand" value="공동참여" data-k="expand"><span>공동참여(협동조합)</span></label>
+          <label><input type="radio" name="expand" value="모름" data-k="expand"><span>아직 미확인</span></label>
+        </div>
+      </div>
+
+      <div class="f" id="nearWrap" hidden>
+        <label for="near">인접 필지 합산 면적 <span class="hint">같은 지목 가정</span></label>
+        <input type="number" id="near" data-k="near" inputmode="decimal" min="0" step="1" placeholder="예: 3000" value="">
+      </div>
+
+      <div class="kpis">
+        <div class="kpi hero">
+          <span class="k">설치 가능 용량 (본 필지)</span>
+          <span class="v"><span id="kwMain">—</span><small>kW</small></span>
+          <div class="sub" id="kwSub">—</div>
+        </div>
+        <div class="kpi"><span class="k">연 발전량</span><span class="v"><span id="genY">—</span><small>MWh</small></span></div>
+        <div class="kpi"><span class="k">방위 계수</span><span class="v"><span id="aspC">—</span><small>×</small></span></div>
+        <div class="kpi"><span class="k">확장 합산</span><span class="v"><span id="kwTotal">—</span><small>kW</small></span></div>
+        <div class="kpi"><span class="k">일평균 발전시간</span><span class="v"><span id="hrs">—</span><small>h</small></span></div>
+      </div>
+
+      <div class="bar">
+        <div class="bar-track">
+          <div class="bar-fill" id="barFill" style="width:2%"></div>
+          <div class="bar-mark" style="left:38.5%"></div>
+          <div class="bar-mark" style="left:70.4%"></div>
+          <div class="bar-mark" style="left:85.2%"></div>
+        </div>
+        <div class="bar-scale"><span>0</span><span>100kW</span><span>500kW</span><span>1MW</span><span>2MW+</span></div>
+        <div class="bar-note" id="bucketNote">—</div>
+      </div>
+
+      <div class="alerts" id="alerts1"></div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2 ============ -->
+  <section class="step" id="step2" aria-labelledby="h2t">
+    <div class="card">
+      <div class="card-h"><span class="idx">STEP 2</span><h2 id="h2t">인허가·규제 체크리스트</h2></div>
+      <p class="card-sub">2026.12.17 시행 「영농형 태양광 발전사업의 활성화 및 지원에 관한 법률」과 2026.9.18 시행 이격거리 기준으로 자동 진단합니다.</p>
+
+      <div class="f">
+        <label for="owner">사업 주체 <span class="hint">영농형은 자격 제한</span></label>
+        <select id="owner" data-k="owner">
+          <option>농업인(3년 거주·3년 영농)</option>
+          <option>청년농업인</option>
+          <option>주민참여협동조합(10명+)</option>
+          <option>농업법인</option>
+          <option>일반 사업자(비농업인)</option>
+        </select>
+      </div>
+
+      <div class="alerts" id="alerts2"></div>
+
+      <div class="sec">
+        <div class="sec-t">자격·부지 요건</div>
+        <div class="rows" id="qualRows"></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-t">확인 체크리스트 <span style="font-weight:700;color:var(--muted);text-transform:none;letter-spacing:0">— 확인한 항목을 눌러 체크</span></div>
+        <div class="checks" id="checks2"></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-t">바로 확인하기</div>
+        <div class="links">
+          <a class="lnk" href="https://www.eum.go.kr/web/am/amMain.jsp" target="_blank" rel="noopener">
+            <span class="em">🗺️</span><span>토지이음 — 토지이용계획확인서<small>농업진흥지역·용도지역·자연취락지구 확인</small></span><span class="ar">↗</span>
+          </a>
+          <a class="lnk" href="https://www.law.go.kr/법령/영농형태양광발전사업의활성화및지원에관한법률" target="_blank" rel="noopener">
+            <span class="em">⚖️</span><span>영농형태양광사업법 (법률 제21804호)<small>2026.6.16 공포 · 2026.12.17 시행</small></span><span class="ar">↗</span>
+          </a>
+          <a class="lnk" href="https://www.mafra.go.kr" target="_blank" rel="noopener">
+            <span class="em">🌾</span><span>농림축산식품부<small>시행령·시행규칙 공포본과 지자체 안내</small></span><span class="ar">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3 ============ -->
+  <section class="step" id="step3" aria-labelledby="h3t">
+    <div class="card">
+      <div class="card-h"><span class="idx">STEP 3</span><h2 id="h3t">한전 계통연계 (선로 여유용량)</h2></div>
+      <p class="card-sub">변전소 · 주변압기 · 배전선로(DL) <b>세 곳 모두</b> 여유가 있어야 접속됩니다. 땅 계약 전에 먼저 확인하는 항목입니다.</p>
+
+      <div class="f">
+        <label for="grid">여유용량 조회 결과</label>
+        <select id="grid" data-k="grid">
+          <option>아직 조회 안 함</option>
+          <option>세 곳 모두 여유 있음</option>
+          <option>배전선로(DL) 여유 부족</option>
+          <option>변전소·주변압기 부족</option>
+          <option>보강공사 진행 중</option>
+          <option>조회했으나 판단 어려움</option>
+        </select>
+      </div>
+
+      <div class="f">
+        <label for="freeKw">확인한 여유용량 <span class="hint">조회값 중 가장 작은 값 (kW)</span></label>
+        <input type="number" id="freeKw" data-k="freeKw" inputmode="numeric" min="0" step="10" placeholder="예: 150">
+      </div>
+
+      <div class="alerts" id="alerts3"></div>
+
+      <div class="kpis">
+        <div class="kpi"><span class="k">계획 용량</span><span class="v"><span id="gKw">—</span><small>kW</small></span></div>
+        <div class="kpi"><span class="k">접속 구분</span><span class="v" style="font-size:14px" id="gType">—</span></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-t">접속 절차·기준</div>
+        <div class="rows">
+          <div class="rw"><span class="a">1MW 이하 (배전 22.9kV)</span><span class="b" style="font-family:var(--sans);font-size:12px">배전용전기설비 이용신청 → 접속제의서(행정 3개월)</span></div>
+          <div class="rw"><span class="a">1MW 초과</span><span class="b" style="font-family:var(--sans);font-size:12px">송전 접속 검토 · 변전소 신설 시 12개월+</span></div>
+          <div class="rw"><span class="a">보강 대기 (변전소)</span><span class="b" style="font-family:var(--sans);font-size:12px">3~6년</span></div>
+          <div class="rw"><span class="a">보강 대기 (변압기·선로)</span><span class="b" style="font-family:var(--sans);font-size:12px">1~2년</span></div>
+          <div class="rw"><span class="a">우선접속 (1MW 이하 주민참여형)</span><span class="b" style="font-family:var(--sans);font-size:12px">2026.12.16 시행 · 행안부 추천</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-t">공식 조회·신청</div>
+        <div class="links">
+          <a class="lnk" href="https://cyber.kepco.co.kr/ckepco/" target="_blank" rel="noopener">
+            <span class="em">⚡</span><span>한전 사이버지점 — 접속가능 용량조회<small>전력계통 통합정보 → 계통여유정보 공개 → 배전선로(DL) 여유용량</small></span><span class="ar">↗</span>
+          </a>
+          <a class="lnk" href="https://recloud.energy.or.kr/m/process/sub03.do" target="_blank" rel="noopener">
+            <span class="em">🔎</span><span>재생에너지 클라우드플랫폼 — 절차 안내<small>계통연계 용량확인 · 배전설비 이용신청 서식</small></span><span class="ar">↗</span>
+          </a>
+        </div>
+        <div class="disc"><b>주의</b> 조회값은 22.9kV 기준 참고자료이고 접속을 확정하지 않습니다. 조회 후 다른 사업자가 먼저 신청하면 용량이 바뀌므로, 접수 전 관할 한전 지사 전력공급부에 최종 확인하세요(대표 123).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4 ============ -->
+  <section class="step" id="step4" aria-labelledby="h4t">
+    <div class="card">
+      <div class="card-h"><span class="idx">STEP 4</span><h2 id="h4t">금융·정부지원 · 수익 시뮬레이션</h2></div>
+      <p class="card-sub">정책융자 비율과 금리·상환기간을 바꿔 보며 자부담 회수기간을 확인합니다. 모든 값은 <b>참고용 추정</b>입니다.</p>
+
+      <div class="slider-f">
+        <div class="slider-head"><span>정책융자 비율 (자부담 조절)</span><output id="loanOut">70%</output></div>
+        <input type="range" id="loan" data-k="loan" min="0" max="80" step="5" value="70">
+        <div class="range-scale"><span>자부담 100%</span><span>융자 80%</span></div>
+      </div>
+
+      <div class="row2">
+        <div class="f"><label for="rate">금리 <span class="hint">% 연</span></label><input type="number" id="rate" data-k="rate" inputmode="decimal" step="0.05" value="2.50"></div>
+        <div class="f"><label for="capex">설치 단가 <span class="hint">원/kW</span></label><input type="number" id="capex" data-k="capex" inputmode="numeric" step="10000" value="1600000"></div>
+        <div class="f"><label for="grace">거치기간 <span class="hint">년</span></label><input type="number" id="grace" data-k="grace" inputmode="numeric" min="0" max="10" step="1" value="5"></div>
+        <div class="f"><label for="term">상환기간 <span class="hint">년 (분할)</span></label><input type="number" id="term" data-k="term" inputmode="numeric" min="1" max="20" step="1" value="10"></div>
+        <div class="f"><label for="smp">SMP <span class="hint">원/kWh</span></label><input type="number" id="smp" data-k="smp" inputmode="decimal" step="1" value="150"></div>
+        <div class="f"><label for="rec">REC <span class="hint">원/REC</span></label><input type="number" id="rec" data-k="rec" inputmode="numeric" step="100" value="69449"></div>
+        <div class="f"><label for="recW">REC 가중치</label>
+          <select id="recW" data-k="recW">
+            <option value="1">1.0 일반부지</option>
+            <option value="1.5">1.5 건축물·지붕</option>
+            <option value="1.2">1.2 기타(고시 확인)</option>
+          </select>
+        </div>
+        <div class="f"><label for="opex">연 운영비 <span class="hint">% of 사업비</span></label><input type="number" id="opex" data-k="opex" inputmode="decimal" step="0.1" value="2.0"></div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi hero"><span class="k">연 순수익 (원리금 상환 전)</span><span class="v"><span id="netY">—</span><small>만원</small></span><div class="sub" id="netSub">—</div></div>
+        <div class="kpi"><span class="k">총사업비</span><span class="v"><span id="capexOut">—</span><small>만원</small></span></div>
+        <div class="kpi"><span class="k">자부담</span><span class="v"><span id="eqOut">—</span><small>만원</small></span></div>
+        <div class="kpi"><span class="k">연 매출</span><span class="v"><span id="revOut">—</span><small>만원</small></span></div>
+        <div class="kpi"><span class="k">자부담 회수</span><span class="v"><span id="pbOut">—</span><small>년</small></span></div>
+      </div>
+
+      <div class="rows" id="finRows"></div>
+
+      <div class="alerts" id="alerts4"></div>
+
+      <div class="sec">
+        <div class="sec-t">정책자금 · 지원 안내</div>
+        <div class="rows">
+          <div class="rw"><span class="a">재생에너지 금융지원사업</span><span class="b" style="font-family:var(--sans);font-size:12px;text-align:right">시설자금 · 중소기업(개인·협동조합) 최대 80% · 5년 거치 10년 분할</span></div>
+          <div class="rw"><span class="a">2026년 3분기 공고금리</span><span class="b" style="font-family:var(--sans);font-size:12px">2.50% (분기 변동)</span></div>
+          <div class="rw"><span class="a">접수</span><span class="b" style="font-family:var(--sans);font-size:12px">재생에너지센터 전자민원 (차수별 접수)</span></div>
+        </div>
+        <div class="links">
+          <a class="lnk" href="https://www.knrec.or.kr/biz/pds/businoti/view.do?no=6364" target="_blank" rel="noopener">
+            <span class="em">🏦</span><span>2026년도 재생에너지 금융지원사업 공고<small>지원비율·한도·접수 일정 · 문의 1855-3020</small></span><span class="ar">↗</span>
+          </a>
+          <a class="lnk" href="https://www.knrec.or.kr" target="_blank" rel="noopener">
+            <span class="em">🔗</span><span>한국에너지공단 재생에너지센터<small>분기별 금리 공지 · 전자민원 접수</small></span><span class="ar">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="disc">
+        <b>필수 고지</b> 이 시뮬레이션은 입력값에 따른 산술 추정이며 수익을 보장하지 않습니다. 실제 정산은 SMP·REC 시세, REC 가중치 고시, 일사량·모듈 효율·인버터 손실, 계통연계 공사비, 고장·보험·감가, 정책 변경에 따라 달라집니다. 영농형 전용 REC 가중치·보급 우대는 아직 확정되지 않았습니다(검토 중). <b>투자 권유가 아닙니다.</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 5 ============ -->
+  <section class="step" id="step5" aria-labelledby="h5t">
+    <div class="card">
+      <div class="card-h"><span class="idx">STEP 5</span><h2 id="h5t">1장 진단서 &amp; 상담 연결</h2></div>
+      <p class="card-sub">1~4단계 결과를 A4 1장으로 정리했습니다. 인쇄·PDF 저장하거나 요약을 복사해 상담에 바로 쓰세요.</p>
+
+      <div class="kpis" style="margin-top:12px">
+        <div class="kpi hero"><span class="k">종합 판정</span><span class="v" id="fVerdict" style="font-size:22px">—</span><div class="sub" id="fVerdictSub">—</div></div>
+        <div class="kpi"><span class="k">설치 가능</span><span class="v"><span id="fKw">—</span><small>kW</small></span></div>
+        <div class="kpi"><span class="k">자부담 회수</span><span class="v"><span id="fPb">—</span><small>년</small></span></div>
+      </div>
+
+      <div class="alerts" id="alerts5"></div>
+
+      <div style="display:flex;gap:8px;margin-top:13px">
+        <button class="btn primary" id="openReport" style="height:48px">📄 1장 진단서 열기</button>
+      </div>
+
+      <div class="contact">
+        <h3>☀️ 이 진단서로 바로 상담</h3>
+        <div class="who">
+          <a class="cx" href="tel:010-4605-2925"><span class="nm">장미공인중개사사무소 유옥 대표<small>부지 매입·임대차·계약</small></span><span class="tel">010-4605-2925</span></a>
+          <a class="cx" href="tel:061-684-2220"><span class="nm">장미공인중개사사무소<small>사무실</small></span><span class="tel">061-684-2220</span></a>
+          <a class="cx" href="tel:010-9059-2925"><span class="nm">왕교수 안왕섭<small>입지·확장성·사업성 진단</small></span><span class="tel">010-9059-2925</span></a>
+        </div>
+        <a class="cx" href="prompt:저장한 태양광 토지분석 진단서로 상담 받고 싶어요. 진단 내용 확인하고 연락 주세요." style="margin-top:8px;justify-content:center">
+          <span class="nm" style="text-align:center">📩 왕교수에게 이 진단서로 상담 요청</span>
+        </a>
+      </div>
+
+      <div class="disc">
+        <b>자료 기준일 2026-12-15</b> · 영농형태양광사업법 시행령은 2026.12.15 국무회의 의결(공포 전)이라 세부 숫자가 바뀔 수 있습니다. 이격거리(재생에너지법 제27조의3)·SMP·REC·금리·지원비율은 시점에 따라 변동하며, 최종 판단은 관할 지자체·한전 지사·한국에너지공단 확인을 따릅니다.
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="bar-bottom">
+  <div class="bar-in">
+    <button class="btn ghost" id="prevBtn">← 이전</button>
+    <button class="btn primary" id="nextBtn">다음 단계 →</button>
+  </div>
+</div>
+
+<!-- ===== report modal ===== -->
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-label="1장 태양광 토지분석 진단서">
+  <div class="modal-scroll" id="modalScroll">
+    <div class="sheet">
+      <div class="tools">
+        <button id="printBtn">🖨️ 인쇄 / PDF 저장</button>
+        <button id="copyBtn" class="gold">📋 요약 복사</button>
+        <button id="closeReport" class="close" aria-label="닫기">✕</button>
+      </div>
+      <div id="reportBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- 데이터 ---------- */
+var REGION = {
+  "여수":{h:3.45}, "순천":{h:3.50}, "광양":{h:3.52}, "전남 기타":{h:3.50}, "기타 지역":{h:3.40}
+};
+var JIBOK = {
+  "전":{d:13.0, use:0.70, track:"농지", capex:1600000},
+  "답":{d:13.0, use:0.70, track:"농지", capex:1600000},
+  "과수원":{d:12.5, use:0.70, track:"농지", capex:1620000},
+  "임야":{d:11.0, use:0.60, track:"산지", capex:1350000},
+  "대지·잡종지":{d:9.0, use:0.75, track:"비농지", capex:1250000}
+};
+var ASPECT = {
+  "남향":{c:1.00, t:0.50, above:true, tilt:30, name:"남향", note:"최적 경사 30°"},
+  "남동·남서":{c:0.97, t:0.36, above:true, tilt:30, name:"남동·남서향", note:"경사 25~30°"},
+  "동·서":{c:0.88, t:0.11, above:true, tilt:18, name:"동·서향", note:"오전·오후 일사만"},
+  "완전평지":{c:0.99, t:0.50, above:true, tilt:0, name:"완전평지", note:"가변형 경사 30° 권장"},
+  "북사면":{c:0.62, t:0.50, above:false, tilt:-28, name:"북사면", note:"일사 부족"}
+};
+
+var DEFAULTS = {
+  region:"여수", jibok:"전", jinheung:"밖", area:"2000", unit:"㎡", aspect:"남향",
+  slope:"5", expand:"단독", near:"", owner:"농업인(3년 거주·3년 영농)",
+  grid:"아직 조회 안 함", freeKw:"",
+  loan:"70", rate:"2.50", capex:"1600000", grace:"5", term:"10",
+  smp:"150", rec:"69449", recW:"1", opex:"2.0", years:"20"
+};
+var S = {};
+Object.keys(DEFAULTS).forEach(function(k){ S[k]=DEFAULTS[k]; });
+var CHECKS = {}; // cb 상태
+
+/* ---------- 저장/복원 ---------- */
+function key(n){ return "solar.f."+n; }
+function loadAll(){
+  try{
+    Object.keys(DEFAULTS).forEach(function(k){
+      var v = localStorage.getItem(key(k));
+      if(v!==null && v!=="") S[k]=v;
+    });
+    CHECK_ITEMS2.forEach(function(it){
+      var v = localStorage.getItem("solar.c."+it.id);
+      if(v==="1") CHECKS[it.id]=true;
+    });
+  }catch(e){}
+}
+function save(n,v){ try{ localStorage.setItem(key(n), String(v)); }catch(e){} }
+function saveC(n,v){ try{ if(v) localStorage.setItem("solar.c."+n,"1"); else localStorage.removeItem("solar.c."+n); }catch(e){} }
+
+/* ---------- 유틸 ---------- */
+function num(v){ var n=parseFloat(String(v==null?"":v).replace(/,/g,"")); return isFinite(n)?n:0; }
+function fmt(n,d){ if(!isFinite(n)) return "—"; d = d==null?0:d; return n.toLocaleString("ko-KR",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function man(n){ return n/10000; } // 원 → 만원
+function round1(n){ return Math.round(n*10)/10; }
+function round(n){ return Math.round(n); }
+
+function areaM2(){
+  var a = num(S.area);
+  return S.unit==="평" ? a*3.3058 : a;
+}
+function capacity(m2){
+  var j = JIBOK[S.jibok] || JIBOK["전"];
+  return Math.max(0, m2 * j.use / j.d);
+}
+function slopeFactor(){
+  var s = num(S.slope);
+  if(s>20) return 0.95;
+  if(s>15) return 0.97;
+  if(s>8) return 0.99;
+  return 1;
+}
+
+/* ---------- 계산 ---------- */
+function compute(){
+  var j = JIBOK[S.jibok] || JIBOK["전"];
+  var a = ASPECT[S.aspect] || ASPECT["남향"];
+  var m2 = areaM2();
+  var kw = capacity(m2);
+  var kwNear = 0;
+  if(S.expand!=="단독" && S.expand!=="모름") kwNear = capacity(num(S.near));
+  var kwTotal = kw + kwNear;
+  var hours = (REGION[S.region]||REGION["여수"]).h;
+  var kwhPerKw = hours * 365 * a.c * slopeFactor();
+  var genY = kwTotal * kwhPerKw;                  // kWh/년
+  var capexPerKw = num(S.capex);
+  var capex = kwTotal * capexPerKw;               // 원
+  var loanPct = num(S.loan);
+  var loan = capex * loanPct/100;
+  var equity = capex - loan;
+  var rate = num(S.rate)/100;
+  var grace = Math.max(0, round(num(S.grace)));
+  var term = Math.max(1, round(num(S.term)));
+  var opex = capex * num(S.opex)/100;
+  var unit = num(S.smp) + num(S.rec)/1000 * num(S.recW);   // 원/kWh
+  var revenue = genY * unit;
+  var net = revenue - opex;
+
+  // 상환 스케줄
+  var bal = loan, cum = -equity, payback = null, cumY = 0, y1debt = 0;
+  var yearsMax = 20;
+  for(var y=1; y<=yearsMax; y++){
+    var interest = bal * rate;
+    var principal = (y>grace && y<=grace+term) ? loan/term : 0;
+    var cash = revenue - opex - interest - principal;
+    if(y===1) y1debt = interest + principal;
+    bal = Math.max(0, bal - principal);
+    cum += cash;
+    if(payback===null && cum>=0) payback = y;
+    cumY = cum;
+  }
+  var annualDebt = (grace>0 ? loan*rate : (loan/term + loan*rate));
+
+  return {
+    j:j, a:a, m2:m2, kw:kw, kwNear:kwNear, kwTotal:kwTotal,
+    hours:hours, kwhPerKw:kwhPerKw, genY:genY, capexPerKw:capexPerKw,
+    capex:capex, loanPct:loanPct, loan:loan, equity:equity, rate:rate,
+    grace:grace, term:term, opex:opex, unit:unit, revenue:revenue,
+    net:net, payback:payback, cum20:cumY, annualDebt:annualDebt, balEnd:bal
+  };
+}
+
+function bucket(kw){
+  if(kw<=0) return {i:0, label:"—", cls:"", tip:"면적을 입력하면 확장 구간을 진단합니다."};
+  if(kw<100) return {i:1, label:"100kW 미만", tip:"소규모 구간 — 계통 여유 확보가 상대적으로 쉽고 영농형 개별 농업인 상한(200kW) 이내입니다. 정책융자 우선 검토."};
+  if(kw<200) return {i:2, label:"100~500kW", tip:"영농형 개별 농업인 상한(200kW, 고시 제정안) 이내이나 이미 중규모 — 배전용변압기·선로 여유를 먼저 확인하세요."};
+  if(kw<500) return {i:2, label:"100~500kW", tip:"개별 농업인 상한(200kW)을 넘습니다 — 주민참여협동조합·농업법인 또는 용량 분할을 검토해야 합니다."};
+  if(kw<=1000) return {i:3, label:"500kW~1MW", tip:"1MW 이하 구간 — 주민참여형 요건을 갖추면 우선접속(햇빛소득마을, 2026.12.16 시행) 대상이 될 수 있습니다. 변전소 여유 필수."};
+  return {i:4, label:"1MW 초과", tip:"1MW 초과 — 송전(154kV) 접속 검토, 발전사업허가 3MW 초과는 산업통상자원부. 접속 대기 장기화 위험이 큽니다."};
+}
+
+/* ---------- 판정 ---------- */
+function verdict(c){
+  var bad=[], warn=[], good=[];
+  var track = c.j.track;
+  var owner = S.owner;
+
+  if(track==="농지"){
+    if(S.jinheung==="안"){
+      if(owner==="주민참여협동조합(10명+)"){
+        warn.push("농업진흥지역 <b>안</b> — 주민참여협동조합만 농식품부 협의를 거쳐 예외 가능(재생에너지지구 지정 의제).");
+      }else if(owner==="농업법인"){
+        bad.push("농업진흥지역 <b>안</b> — 농업법인은 <b>재생에너지지구로 지정된 농지</b>에서만 사업 가능.");
+      }else{
+        bad.push("농업진흥지역 <b>안</b> — 개인 농업인은 영농형 태양광 불가. 진흥지역 <b>밖</b> 농지나 재생에너지지구여야 합니다.");
+      }
+    }else if(S.jinheung==="모름"){
+      warn.push("농업진흥지역 여부 <b>미확인</b> — 토지이용계획확인서(토지이음)로 먼저 확인해야 판정이 확정됩니다.");
+    }else{
+      good.push("농업진흥지역 <b>밖</b> — 영농형 태양광 부지의 기본 요건을 충족합니다.");
+    }
+    if(owner==="일반 사업자(비농업인)"){
+      bad.push("영농형은 실제 영농 농업인·주민참여협동조합·농업법인만 가능 — 일반 사업자는 <b>농지전용(일반 태양광)</b> 트랙으로 따로 검토해야 합니다.");
+    }
+    if(owner==="농업인(3년 거주·3년 영농)"){
+      good.push("사업자 자격: 해당·연접 읍면동 3년 이상 거주 + 3년 농업경영 증명(농업경영체 등록확인서 등).");
+    }
+  }else if(track==="산지"){
+    warn.push("임야 — <b>산지전용허가(산지관리법)</b> 별도. 표고·평균경사도(25도 이하)·입목축적 기준과 대체산림자원조성비를 확인하세요.");
+  }else{
+    good.push("대지·잡종지 — 농지법·영농형법 적용 대상이 아닙니다. <b>개발행위허가·건축 인허가</b> 중심으로 검토.");
+  }
+
+  if(S.aspect==="북사면") warn.push("북사면 — 남향 대비 발전량 약 <b>38% 손실</b>. 사업성 재검토 또는 인접 남향 필지 확보가 필요합니다.");
+  if(S.aspect==="동·서") warn.push("동·서향 — 남향 대비 약 12% 손실. 경사 조정·이격 배치로 일부 보완 가능.");
+  if(num(S.slope)>15) warn.push("평균 경사 "+fmt(num(S.slope))+"% — 토목비·개발행위허가(경사도) 부담. 절·성토 계획과 배수 처리 확인.");
+  if(owner==="농업인(3년 거주·3년 영농)" && c.kwTotal>200){
+    warn.push("개별 농업인 발전용량 상한 <b>200kW</b>(고시 제정안) 초과 — 협동조합·법인 전환 또는 필지 분할 검토.");
+  }
+  if(c.kwTotal>=1000) warn.push("1MW 이상 — 계통연계 공사비와 접속 대기가 사업성의 최대 변수입니다.");
+
+  var level = bad.length ? "bad" : (warn.length ? "warn" : "good");
+  var label = bad.length ? "재검토 필요" : (warn.length ? "조건부 검토" : "추진 가능");
+  return {level:level, label:label, bad:bad, warn:warn, good:good};
+}
+
+/* ---------- 알림 렌더 ---------- */
+function alertsHTML(v, max){
+  var out = [];
+  var pre = {bad:'⛔', warn:'⚠️', good:'✅'};
+  v.bad.slice(0, max?2:99).forEach(function(t){ out.push('<div class="alert bad"><span class="i">'+pre.bad+'</span><span>'+t+'</span></div>'); });
+  v.warn.slice(0, max?2:99).forEach(function(t){ out.push('<div class="alert warn"><span class="i">'+pre.warn+'</span><span>'+t+'</span></div>'); });
+  if(!max) v.good.slice(0,2).forEach(function(t){ out.push('<div class="alert good"><span class="i">'+pre.good+'</span><span>'+t+'</span></div>'); });
+  return out.join("");
+}
+
+/* ---------- 체크리스트 정의 ---------- */
+var CHECK_ITEMS2 = [
+  {id:"t1", t:"토지이용계획확인서 확인", d:"농업진흥지역·용도지역·자연취락지구·보전지역 (토지이음)"},
+  {id:"t2", t:"등기부등본 · 토지대장", d:"소유자·지목·면적·지분, 임차농 여부"},
+  {id:"t3", t:"반경 200m 주택 호수 · 지자체 조례", d:"2026.9.18 이후 신청분은 조례도 200m 상한·최소 5호 기준"},
+  {id:"t4", t:"문화재·상수원·군사시설·도로 제한", d:"개발행위허가 불허 사유가 되는 입지규제"},
+  {id:"t5", t:"사업자 자격 증빙", d:"3년 거주·3년 영농 / 협동조합 10명·1년 거주 / 법인 요건"},
+  {id:"t6", t:"임차농이면 토지주 동의서", d:"임대차 갱신 거절 제한·임대료 인상 5% 이내"},
+  {id:"t7", t:"개발행위허가 사전협의", d:"경사도·표고·배수·진입도로 (국토계획법 제56조)"},
+  {id:"t8", t:"농지 타용도 일시사용허가 / 산지전용", d:"농지법 제36조 · 산지관리법"},
+  {id:"t9", t:"영농계획서", d:"부지 80% 이상 경작 · 차광률 30% 미만 · 높이 2.5m · 기둥 간격 4m"},
+  {id:"t10", t:"주민 의견수렴", d:"사업 내용 14일 이상 공고, 300kW·1만㎡ 이상 또는 20명 요구 시 설명회"},
+  {id:"t11", t:"발전사업허가 (전기사업법 제7조)", d:"3MW 이하 시·도지사 / 3MW 초과 산업통상자원부"}
+];
+
+function renderChecks(){
+  var box = document.getElementById("checks2");
+  box.innerHTML = CHECK_ITEMS2.map(function(it){
+    var on = CHECKS[it.id] ? " checked" : "";
+    return '<label class="check"><input type="checkbox" data-c="'+it.id+'"'+on+'><span class="ct"><b>'+it.t+'</b><span>'+it.d+'</span></span></label>';
+  }).join("");
+  box.querySelectorAll("input[data-c]").forEach(function(el){
+    el.addEventListener("change", function(){
+      CHECKS[el.dataset.c] = el.checked;
+      saveC(el.dataset.c, el.checked);
+      render();
+    });
+  });
+}
+
+/* ---------- 화면 반영 ---------- */
+function render(){
+  var c = compute();
+  var v = verdict(c);
+  var b = bucket(c.kwTotal);
+
+  // 요약 스트립
+  document.getElementById("sumKw").textContent = c.kwTotal>0 ? fmt(round(c.kwTotal))+" kW" : "—";
+  document.getElementById("sumBucket").textContent = b.label;
+  var sv = document.getElementById("sumVerdict");
+  sv.textContent = v.label;
+  sv.className = "v " + v.level;
+
+  // 면적 환산
+  var conv = document.getElementById("areaConv");
+  if(c.m2>0){
+    conv.textContent = S.unit==="평"
+      ? "≈ "+fmt(round(c.m2))+"㎡ · 실사용률 "+(c.j.use*100)+"% 적용"
+      : "≈ "+fmt(round(c.m2/3.3058))+"평 · 실사용률 "+(c.j.use*100)+"% 적용";
+  }else{ conv.textContent = ""; }
+
+  // 스카이
+  var sG = document.getElementById("sunG");
+  var pG = document.getElementById("panelG");
+  var a = c.a;
+  var t = a.t, cx=160, cy=110, rx=140, ry=95;
+  var x, y;
+  if(a.above){
+    x = cx - rx*Math.cos(Math.PI*t);
+    y = cy - ry*Math.sin(Math.PI*t);
+  }else{
+    x = cx; y = cy + 26;
+  }
+  sG.setAttribute("transform", "translate("+(x-160)+","+(y-34)+")");
+  sG.style.opacity = a.above ? "1" : ".45";
+  pG.style.transform = "rotate("+(a.tilt>0? -a.tilt*0.18 : 0)+"deg)";
+  document.getElementById("skyL").textContent = a.name + " · " + a.note;
+  document.getElementById("skyR").textContent = "일사 " + Math.round(a.c*100) + "%";
+
+  // KPI
+  document.getElementById("kwMain").textContent = fmt(round(c.kw));
+  document.getElementById("kwSub").textContent = c.kw>0
+    ? (fmt(round(c.m2))+"㎡ · "+c.j.d+"㎡/kW · 확장 시 "+fmt(round(c.kwTotal))+"kW")
+    : "면적을 입력해 주세요";
+  document.getElementById("genY").textContent = fmt(round(c.genY/1000));
+  document.getElementById("aspC").textContent = c.a.c.toFixed(2);
+  document.getElementById("kwTotal").textContent = fmt(round(c.kwTotal));
+  document.getElementById("hrs").textContent = c.hours.toFixed(2).replace(/0$/,"").replace(/\.$/,"");
+
+  // 바 (로그 스케일 0~2000kW)
+  var maxKw = 2000;
+  var pos = Math.max(0, Math.min(1, Math.log10(Math.max(c.kwTotal,1)+1)/Math.log10(maxKw+1)));
+  document.getElementById("barFill").style.width = (c.kwTotal<=0?1.5:(2+pos*96))+"%";
+  document.getElementById("bucketNote").innerHTML = "<b>"+b.label+"</b> · "+(c.kwTotal>0?fmt(round(c.kwTotal))+"kW":"—")+" — "+b.tip;
+
+  document.getElementById("alerts1").innerHTML = alertsHTML(v, false);
+  document.getElementById("alerts2").innerHTML = alertsHTML(v, false);
+
+  // 자격 표
+  var q = [
+    ["사업 주체", S.owner, S.owner==="일반 사업자(비농업인)" ? "no" : "ok"],
+    ["지목·트랙", S.jibok + " · " + (c.j.track==="농지"?"영농형/농지전용":c.j.track==="산지"?"산지전용":"개발행위"), "wa"],
+    ["농업진흥지역", S.jinheung, S.jinheung==="밖"?"ok":S.jinheung==="안"?"no":"wa"],
+    ["영농 의무", "부지 80% 이상 경작 (미이행 시 과징금)", "ok"],
+    ["구조 기준", "차광률 30% 미만 · 높이 2.5m · 기둥 4m", "ok"],
+    ["사업기간", "최초 5년 + 연장 최대 18년 = 23년", "ok"],
+    ["이격거리", "반경 200m 조례 상한 · 최소 5호 기준", "wa"]
+  ];
+  document.getElementById("qualRows").innerHTML = q.map(function(r){
+    return '<div class="rw"><span class="a">'+r[0]+'</span><span class="b" style="font-family:var(--sans);font-size:12px;text-align:right"><span class="rp-'+(r[2]==="ok"?"ok":r[2]==="no"?"no":"wa")+'">'+(r[2]==="ok"?"○":r[2]==="no"?"×":"△")+'</span> '+r[1]+'</span></div>';
+  }).join("");
+
+  // STEP 3
+  document.getElementById("gKw").textContent = fmt(round(c.kwTotal));
+  document.getElementById("gType").textContent = c.kwTotal>1000 ? "송전 검토" : (c.kwTotal>0?"배전 22.9kV":"—");
+  var ga = [];
+  var free = num(S.freeKw);
+  if(S.grid==="세 곳 모두 여유 있음"){
+    ga.push('<div class="alert good"><span class="i">✅</span><span>조회 시점 기준 세 곳 모두 여유 — 접수 전 재확인 필요(다른 사업자 선접수 시 변동).</span></div>');
+  }else if(S.grid==="배전선로(DL) 여유 부족"){
+    ga.push('<div class="alert warn"><span class="i">⚠️</span><span>배전선로 여유 부족 — 보강공사 대기 <b>1~2년</b>. 인근 다른 선로(다른 DL) 접속 가능성과 공사비를 한전 지사와 상의하세요.</span></div>');
+  }else if(S.grid==="변전소·주변압기 부족"){
+    ga.push('<div class="alert bad"><span class="i">⛔</span><span>변전소·주변압기 부족 — 보강 대기 <b>3~6년</b>. 사실상 사업 일정 확정이 어렵습니다. 부지 대체를 검토하세요.</span></div>');
+  }else if(S.grid==="보강공사 진행 중"){
+    ga.push('<div class="alert warn"><span class="i">🛠</span><span>보강공사 진행 중 — 완공 시점과 보강 후 배정 용량을 한전에 확인하고, 완공 전 계약은 피하세요.</span></div>');
+  }else if(S.grid==="조회했으나 판단 어려움"){
+    ga.push('<div class="alert warn"><span class="i">❓</span><span>변전소·주변압기·배전선로 <b>세 곳 중 가장 작은 값</b>이 실제 한도입니다. 세 값과 담당 지사 의견을 함께 확인하세요.</span></div>');
+  }else{
+    ga.push('<div class="alert warn"><span class="i">①</span><span>땅 계약 전에 한전 접속가능 용량조회부터 — <b>변전소·주변압기·배전선로</b> 세 곳 모두 여유가 있어야 접속됩니다.</span></div>');
+  }
+  if(free>0 && c.kwTotal>0){
+    var gap = free - c.kwTotal;
+    if(gap>=0) ga.push('<div class="alert good"><span class="i">✅</span><span>확인한 여유용량 <b>'+fmt(free)+'kW</b> ≥ 계획 '+fmt(round(c.kwTotal))+'kW — 여유 '+fmt(round(gap))+'kW (조회 시점 기준)</span></div>');
+    else ga.push('<div class="alert bad"><span class="i">⛔</span><span>여유용량 <b>'+fmt(free)+'kW</b> &lt; 계획 '+fmt(round(c.kwTotal))+'kW — <b>'+fmt(round(-gap))+'kW 부족</b>. 용량 축소·분할 또는 보강 대기를 검토하세요.</span></div>');
+  }
+  if(c.kwTotal>0 && c.kwTotal<=1000) ga.push('<div class="alert warn"><span class="i">💡</span><span>1MW 이하 — 주민참여형 요건을 갖추면 <b>우선접속</b>(햇빛소득마을, 2026.12.16 시행) 대상이 될 수 있습니다(행안부 추천·기후부 선정).</span></div>');
+  document.getElementById("alerts3").innerHTML = ga.join("");
+
+  // STEP 4
+  document.getElementById("loanOut").textContent = c.loanPct + "%";
+  document.getElementById("netY").textContent = fmt(round(man(c.net)));
+  document.getElementById("netSub").textContent = "연 매출 "+fmt(round(man(c.revenue)))+"만원 − 운영비 "+fmt(round(man(c.opex)))+"만원 · 단가 "+fmt(round(c.unit))+"원/kWh";
+  document.getElementById("capexOut").textContent = fmt(round(man(c.capex)));
+  document.getElementById("eqOut").textContent = fmt(round(man(c.equity)));
+  document.getElementById("revOut").textContent = fmt(round(man(c.revenue)));
+  document.getElementById("pbOut").textContent = c.payback ? c.payback : "20+";
+
+  var fr = [
+    ["연 발전량", fmt(round(c.genY/1000))+" MWh", ""],
+    ["연 매출", fmt(round(man(c.revenue)))+" 만원", ""],
+    ["연 운영비(유지관리·보험)", fmt(round(man(c.opex)))+" 만원", ""],
+    ["연 원리금 (1년차)", fmt(round(man(c.annualDebt)))+" 만원", ""],
+    ["20년 누적 순현금 (자부담 차감 후)", fmt(round(man(c.cum20)))+" 만원", "hi"],
+    ["20년 후 잔여 부채", fmt(round(man(c.balEnd)))+" 만원", ""]
+  ];
+  document.getElementById("finRows").innerHTML = fr.map(function(r){
+    return '<div class="rw '+(r[2]||"")+'"><span class="a">'+r[0]+'</span><span class="b">'+r[1]+'</span></div>';
+  }).join("");
+
+  var a4 = [];
+  if(c.kwTotal<=0) a4.push('<div class="alert warn"><span class="i">⚠️</span><span>면적이 0입니다 — STEP 1에서 면적을 입력하면 사업성이 계산됩니다.</span></div>');
+  if(c.payback===null && c.kwTotal>0) a4.push('<div class="alert bad"><span class="i">⛔</span><span>20년 내 자부담 회수가 어렵습니다 — 단가·용량·계통 공사비를 다시 점검하세요.</span></div>');
+  if(c.payback && c.payback<=10) a4.push('<div class="alert good"><span class="i">✅</span><span>자부담 '+c.payback+'년 회수 — 정책융자 조건에서 무난한 구간입니다(추정).</span></div>');
+  if(num(S.recW)>1) a4.push('<div class="alert warn"><span class="i">ℹ️</span><span>REC 가중치는 설치 유형·규모별 고시 기준을 따라야 합니다. 영농형 전용 가중치·우대는 아직 확정되지 않았습니다.</span></div>');
+  a4.push('<div class="alert warn"><span class="i">🔁</span><span>매출은 20년 고정가정(명목)입니다. 실제로는 SMP·REC 변동과 REC 가중치 변경이 있습니다.</span></div>');
+  document.getElementById("alerts4").innerHTML = a4.join("");
+
+  // STEP 5
+  document.getElementById("fVerdict").textContent = v.label;
+  document.getElementById("fVerdict").style.color = v.level==="good"?"#7EE0B0":v.level==="warn"?"#F6D06A":"#F4A093";
+  document.getElementById("fVerdictSub").textContent = "부적합 "+v.bad.length+" · 주의 "+v.warn.length+" 항목";
+  document.getElementById("fKw").textContent = fmt(round(c.kwTotal));
+  document.getElementById("fPb").textContent = c.payback ? c.payback : "20+";
+  document.getElementById("alerts5").innerHTML = [
+    v.bad.length ? '<div class="alert bad"><span class="i">⛔</span><span>'+v.bad[0]+'</span></div>' : '',
+    '<div class="alert '+(v.level==="good"?"good":"warn")+'"><span class="i">'+(v.level==="good"?"✅":"⚠️")+'</span><span>'+
+      (v.warn[0] || (v.level==="good" ? "주요 요건에서 걸리는 항목이 없습니다. 남은 것은 서류 확인입니다." : ""))+'</span></div>'
+  ].join("");
+
+  return {c:c, v:v, b:b};
+}
+
+/* ---------- 보고서 ---------- */
+var CTX = null;
+function reportHTML(r){
+  var c = r.c, v = r.v, b = r.b;
+  var okMark = function(cond){ return cond ? '<span class="rp-ok">○</span>' : '<span class="rp-no">×</span>'; };
+  var d = new Date();
+  var dateStr = d.getFullYear()+"-"+(d.getMonth()+1<10?"0":"")+(d.getMonth()+1)+"-"+(d.getDate()<10?"0":"")+d.getDate();
+
+  var next = [];
+  if(S.jinheung==="모름") next.push("토지이용계획확인서(토지이음)로 농업진흥지역·용도지역을 먼저 확정");
+  if(S.jibok==="임야") next.push("산지전용허가 기준(표고·평균경사도·입목축적) 사전 확인");
+  if(S.grid==="아직 조회 안 함" || !num(S.freeKw)) next.push("한전 접속가능 용량조회로 변전소·주변압기·배전선로 여유 확인");
+  if(S.aspect==="북사면" || num(S.slope)>15) next.push("경사·방위 보완 설계 또는 인접 남향 필지 중개로 확장성 확보");
+  if(S.expand==="단독" || S.expand==="모름") next.push("인접 필지 매입·공동참여 가능성 확인 — 100kW 미만은 계통·상한에서 불리");
+  if(next.length<3) next.push("농업경영체 등록확인서·주민등록초본으로 3년 거주·3 영농 증빙 준비");
+  if(next.length<3) next.push("영농계획서(80% 경작·차광률 30% 미만·높이 2.5m·기둥 4m) 작성 후 시·군 접수");
+  next = next.slice(0,3);
+
+  var chkDone = CHECK_ITEMS2.filter(function(it){ return CHECKS[it.id]; }).length;
+
+  return ''+
+  '<div class="rp">'+
+    '<div class="rp-head">'+
+      '<div class="rp-t"><h1>태양광 토지분석 진단서</h1>'+
+        '<div class="rp-sub">입지·확장성 → 인허가 → 계통연계 → 사업성 | 작성일 '+dateStr+' | 자료기준 2026-12-15</div></div>'+
+      '<div class="rp-badge '+v.level+'"><div class="bl">종합 판정</div><div class="bv">'+v.label+'</div></div>'+
+    '</div>'+
+
+    '<div class="rp-sec"><h2>1. 부지 개요 <em>'+(S.region)+' · '+S.jibok+'</em></h2><div class="rp-grid">'+
+      cell("소재지", S.region)+
+      cell("지목 / 트랙", S.jibok+" / "+(c.j.track==="농지"?"영농형·농지전용":c.j.track==="산지"?"산지전용":"개발행위"))+
+      cell("면적", fmt(round(c.m2))+"㎡ ("+fmt(round(c.m2/3.3058))+"평)")+
+      cell("농업진흥지역", S.jinheung)+
+      cell("경사·방위", S.aspect+" · "+fmt(num(S.slope))+"%")+
+      cell("확장 가능성", S.expand+(c.kwNear>0?" (인접 "+fmt(round(c.kwNear))+"kW)":""))+
+      cell("사업 주체", S.owner, true)+
+    '</div></div>'+
+
+    '<div class="rp-sec"><h2>2. 입지·확장성 진단 <em>'+b.label+'</em></h2><div class="rp-grid">'+
+      cell("설치 가능 용량", "<b>"+fmt(round(c.kw))+" kW</b> (확장 시 "+fmt(round(c.kwTotal))+" kW)")+
+      cell("방위 계수 / 일평균", c.a.c.toFixed(2)+" × / "+c.hours.toFixed(2)+"h")+
+      cell("연 발전량", fmt(round(c.genY/1000))+" MWh")+
+      cell("kW당 연 발전량", fmt(round(c.kwhPerKw))+" kWh")+
+      '<div class="rp-cell full"><div class="k">확장성 진단</div><div class="v" style="font-weight:700">'+b.tip+'</div></div>'+
+    '</div></div>'+
+
+    '<div class="rp-sec"><h2>3. 인허가·규제 체크 <em>확인 '+chkDone+'/'+CHECK_ITEMS2.length+'</em></h2><div class="rp-grid">'+
+      cell("사업자 자격", okMark(S.owner!=="일반 사업자(비농업인)")+" "+S.owner)+
+      cell("부지(진흥지역)", okMark(S.jinheung==="밖")+" "+S.jinheung)+
+      cell("이격거리 200m", '<span class="rp-wa">△</span> 조례·주택 호수 확인')+
+      cell("영농 의무", '<span class="rp-ok">○</span> 80% 경작·차광 30% 미만')+
+      cell("사업기간", "최초 5년 + 연장 18년 = 23년")+
+      cell("개발행위허가", S.jibok==="임야"?'<span class="rp-wa">△</span> 산지전용 병행':'<span class="rp-wa">△</span> 별도 확인')+
+    '</div></div>'+
+
+    '<div class="rp-sec"><h2>4. 한전 계통연계</h2><div class="rp-grid">'+
+      cell("조회 상태", S.grid)+
+      cell("확인 여유용량", num(S.freeKw)>0?fmt(num(S.freeKw))+" kW":"미확인")+
+      cell("접속 구분", c.kwTotal>1000?"송전 검토":"배전 22.9kV")+
+      cell("계획 용량", fmt(round(c.kwTotal))+" kW")+
+    '</div></div>'+
+
+    '<div class="rp-sec"><h2>5. 사업성 (참고 추정)</h2><div class="rp-grid">'+
+      cell("총사업비", fmt(round(man(c.capex)))+"만원")+
+      cell("자부담 / 융자", fmt(round(man(c.equity)))+" / "+fmt(round(man(c.loan)))+"만원")+
+      cell("연 매출", fmt(round(man(c.revenue)))+"만원 ("+fmt(round(c.unit))+"원/kWh)")+
+      cell("연 순수익", fmt(round(man(c.net)))+"만원")+
+      cell("자부담 회수", (c.payback?c.payback+"년":"20년 초과"))+
+      cell("20년 누적", fmt(round(man(c.cum20)))+"만원")+
+      '<div class="rp-cell full"><div class="k">금융 조건</div><div class="v" style="font-weight:700">융자 '+c.loanPct+'% · 금리 '+(c.rate*100).toFixed(2)+'% · '+c.grace+'년 거치 '+c.term+'년 분할 (재생에너지 금융지원사업 기준 참고)</div></div>'+
+    '</div></div>'+
+
+    '<div class="rp-sec"><h2>6. 다음 단계 3가지</h2><ul class="rp-list">'+
+      next.map(function(t){ return '<li>'+t+'</li>'; }).join("")+
+    '</ul></div>'+
+
+    '<div class="rp-foot">'+
+      '<div class="c"><b>상담</b> 장미공인중개사사무소 대표 유옥 061-684-2220 · 010-4605-2925 / 왕교수 안왕섭 010-9059-2925</div>'+
+    '</div>'+
+    '<div class="rp-disc">본 진단서는 입력값에 따른 산술 추정으로 수익을 보장하지 않으며 투자 권유가 아닙니다. 영농형태양광사업법(2026.12.17 시행) 시행령은 2026.12.15 국무회의 의결 단계로 세부 수치가 변경될 수 있고, 이격거리·SMP·REC·금리·지원비율은 시점에 따라 변동합니다. 최종 판단은 관할 지자체·한전 지사·한국에너지공단 확인에 따릅니다.</div>'+
+  '</div>';
+
+  function cell(k, val, full){
+    return '<div class="rp-cell'+(full?' full':'')+'"><div class="k">'+k+'</div><div class="v">'+val+'</div></div>';
+  }
+}
+
+function summaryText(r){
+  var c=r.c, v=r.v, b=r.b;
+  var L = [];
+  L.push("[태양광 토지분석 진단서] "+S.region+" · "+S.jibok+" · "+fmt(round(c.m2))+"㎡("+fmt(round(c.m2/3.3058))+"평)");
+  L.push("종합 판정: "+v.label+" (부적합 "+v.bad.length+" / 주의 "+v.warn.length+")");
+  L.push("");
+  L.push("■ 입지·확장성");
+  L.push("- 설치 가능: "+fmt(round(c.kw))+"kW / 확장 시 "+fmt(round(c.kwTotal))+"kW ("+b.label+")");
+  L.push("- 방위: "+S.aspect+" ("+c.a.c.toFixed(2)+"×) · 경사 "+fmt(num(S.slope))+"% · 연 발전량 "+fmt(round(c.genY/1000))+"MWh");
+  L.push("- 확장성: "+b.tip);
+  L.push("");
+  L.push("■ 인허가");
+  L.push("- 사업 주체: "+S.owner);
+  L.push("- 농업진흥지역: "+S.jinheung+" / 지목 트랙: "+(c.j.track));
+  L.push("- 영농형법: 부지 80% 경작·차광 30% 미만·높이 2.5m·기둥 4m / 기간 최초 5년+연장 18년=23년");
+  L.push("- 이격거리: 반경 200m 조례 상한·최소 5호 기준(2026.9.18 시행)");
+  v.bad.forEach(function(t){ L.push("- ⛔ "+strip(t)); });
+  v.warn.forEach(function(t){ L.push("- ⚠️ "+strip(t)); });
+  L.push("");
+  L.push("■ 계통연계");
+  L.push("- 조회 상태: "+S.grid+(num(S.freeKw)>0?" / 여유 "+fmt(num(S.freeKw))+"kW":""));
+  L.push("- 접속 구분: "+(c.kwTotal>1000?"송전 검토":"배전 22.9kV")+" · 계획 "+fmt(round(c.kwTotal))+"kW");
+  L.push("");
+  L.push("■ 사업성(참고)");
+  L.push("- 총사업비 "+fmt(round(man(c.capex)))+"만원 / 자부담 "+fmt(round(man(c.equity)))+"만원 (융자 "+c.loanPct+"%)");
+  L.push("- 연 매출 "+fmt(round(man(c.revenue)))+"만원 / 연 순수익 "+fmt(round(man(c.net)))+"만원");
+  L.push("- 자부담 회수 "+(c.payback?c.payback+"년":"20년 초과")+" / 20년 누적 "+fmt(round(man(c.cum20)))+"만원");
+  L.push("");
+  L.push("상담: 장미공인중개사사무소 유옥 061-684-2220·010-4605-2925 / 왕교수 안왕섭 010-9059-2925");
+  L.push("※ 산술 추정이며 수익 보장·투자 권유 아님. 자료기준 2026-12-15.");
+  return L.join("\n");
+
+  function strip(s){ return String(s).replace(/<[^>]+>/g,""); }
+}
+
+/* ---------- 모달 ---------- */
+var modal = document.getElementById("reportModal");
+function openReport(){
+  CTX = render();
+  document.getElementById("reportBody").innerHTML = reportHTML(CTX);
+  modal.classList.add("on");
+  document.body.style.overflow = "hidden";
+  document.getElementById("modalScroll").scrollTop = 0;
+}
+function closeReport(){
+  modal.classList.remove("on");
+  document.body.style.overflow = "";
+}
+
+/* ---------- 이벤트 ---------- */
+function bindFields(){
+  document.querySelectorAll("[data-k]").forEach(function(el){
+    var k = el.dataset.k;
+    if(el.type==="radio"){
+      if(String(S[k])===el.value) el.checked = true;
+      el.addEventListener("change", function(){
+        if(!el.checked) return;
+        S[k] = el.value;
+        save(k, el.value);
+        onFieldChange(k);
+      });
+    }else if(el.tagName==="SELECT" || el.type==="range" || el.type==="number" || el.type==="text"){
+      if(S[k]!==undefined && S[k]!==null) el.value = S[k];
+      var ev = el.type==="range" ? "input" : "change";
+      el.addEventListener(ev, function(){
+        S[k] = el.value;
+        save(k, el.value);
+        if(el.type==="range") render();
+        else onFieldChange(k);
+      });
+      if(el.type==="number") el.addEventListener("input", function(){
+        S[k]=el.value; save(k, el.value); render();
+      });
+    }
+  });
+
+  // 단위 토글
+  document.querySelectorAll("[data-unit]").forEach(function(btn){
+    btn.setAttribute("aria-pressed", String(btn.dataset.unit === S.unit));
+    btn.addEventListener("click", function(){
+      var u = btn.dataset.unit;
+      if(u === S.unit) return;
+      // 값 환산
+      var v = num(S.area);
+      if(u==="평" && S.unit==="㎡") v = v/3.3058;
+      if(u==="㎡" && S.unit==="평") v = v*3.3058;
+      S.unit = u; save("unit", u);
+      S.area = String(Math.round(v)); save("area", S.area);
+      document.getElementById("area").value = S.area;
+      document.querySelectorAll("[data-unit]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.unit===u)); });
+      render();
+    });
+  });
+}
+
+function onFieldChange(k){
+  if(k==="jibok"){
+    // 설치 단가 기본값 동기화 (사용자가 고친 적 없을 때만)
+    var prevDefaults = Object.keys(JIBOK).map(function(x){ return String(JIBOK[x].capex); });
+    if(prevDefaults.indexOf(String(S.capex))>-1){
+      S.capex = String(JIBOK[S.jibok].capex);
+      save("capex", S.capex);
+      document.getElementById("capex").value = S.capex;
+    }
+  }
+  if(k==="expand"){
+    document.getElementById("nearWrap").hidden = (S.expand==="단독");
+  }
+  render();
+}
+
+/* ---------- 단계 이동 ---------- */
+var cur = 1;
+function goStep(n){
+  cur = Math.max(1, Math.min(5, n));
+  [1,2,3,4,5].forEach(function(i){
+    document.getElementById("step"+i).classList.toggle("on", i===cur);
+  });
+  document.querySelectorAll(".step-chip").forEach(function(b){
+    var i = +b.dataset.go;
+    b.setAttribute("aria-current", String(i===cur));
+    b.classList.toggle("done", i<cur);
+  });
+  document.getElementById("prevBtn").style.visibility = cur===1 ? "hidden" : "visible";
+  var nb = document.getElementById("nextBtn");
+  if(cur===5){
+    nb.textContent = "📄 1장 진단서 보기";
+    nb.classList.add("gold");
+  }else{
+    nb.textContent = "다음 단계 →";
+    nb.classList.remove("gold");
+  }
+  render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- 복사 ---------- */
+function doCopy(){
+  var txt = summaryText(CTX || render());
+  function done(ok){
+    var btn = document.getElementById("copyBtn");
+    btn.textContent = ok ? "✅ 복사됨" : "⚠️ 길게 눌러 복사";
+    setTimeout(function(){ btn.textContent = "📋 요약 복사"; }, 1800);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ fallback(); });
+  }else{ fallback(); }
+  function fallback(){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.setAttribute("readonly","");
+      ta.style.cssText = "position:fixed;top:10%;left:5%;width:90%;height:60%;z-index:90;font-size:12px;padding:8px;border-radius:10px;border:1px solid #999";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+      var ok = document.execCommand && document.execCommand("copy");
+      done(!!ok);
+      setTimeout(function(){ ta.remove(); }, 6000);
+    }catch(e){ done(false); }
+  }
+}
+
+/* ---------- 시작 ---------- */
+loadAll();
+bindFields();
+renderChecks();
+document.getElementById("nearWrap").hidden = (S.expand==="단독");
+
+document.getElementById("openReportTop").addEventListener("click", openReport);
+document.getElementById("openReport").addEventListener("click", openReport);
+document.getElementById("closeReport").addEventListener("click", closeReport);
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+document.getElementById("copyBtn").addEventListener("click", doCopy);
+modal.addEventListener("click", function(e){ if(e.target===modal) closeReport(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && modal.classList.contains("on")) closeReport(); });
+
+document.querySelectorAll(".step-chip").forEach(function(b){
+  b.addEventListener("click", function(){ goStep(+b.dataset.go); });
+});
+document.getElementById("prevBtn").addEventListener("click", function(){ goStep(cur-1); });
+document.getElementById("nextBtn").addEventListener("click", function(){
+  if(cur===5) openReport(); else goStep(cur+1);
+});
+
+// URL 파라미터
+try{
+  var p = new URLSearchParams(location.search);
+  if(p.get("step")) goStep(+p.get("step"));
+  if(p.get("report")) setTimeout(openReport, 150);
+}catch(e){}
+
+goStep(1);
+})();
+</script>
+</body>
+</html>
