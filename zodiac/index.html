@@ -173,7 +173,8 @@ body::before{
 }
 .zcard:active{transform:scale(.97)}
 .zcard.on{border-color:var(--gold); box-shadow:0 0 0 2px rgba(212,175,55,.22), var(--shadow); background:linear-gradient(180deg, var(--goldsoft), var(--card))}
-.zcard svg{width:100%; height:34px; display:block; margin-bottom:1px}
+.zcard .zg{display:block; font-size:25px; line-height:1.1; margin-bottom:3px; color:var(--gold2); text-shadow:0 0 12px rgba(212,175,55,.45); font-weight:400}
+.zcard.on .zg{color:var(--em2); text-shadow:0 0 12px rgba(212,175,55,.55)}
 .zcard .zk{font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
 .zcard .zd{font-size:10px; color:var(--muted); font-weight:600; letter-spacing:-.01em; white-space:nowrap}
 
@@ -182,14 +183,14 @@ body::before{
 .result + .result{margin-top:12px}
 @keyframes rise{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:none}}
 .night{
-  position:relative; overflow:hidden; border-radius:18px; padding:16px 15px;
+  position:relative; overflow:hidden; border-radius:18px; padding:15px 14px 9px;
   background:radial-gradient(130% 110% at 15% 0%, var(--night1) 0%, var(--night2) 48%, var(--night3) 100%);
   color:#F7F2E3; border:1px solid rgba(228,196,105,.26);
-  display:flex; align-items:center; gap:12px;
 }
+.nhead{display:flex; align-items:center; gap:12px}
+.night .strip{width:100%; height:auto; display:block; margin-top:6px; opacity:.9}
 .night .stars{position:absolute; inset:0; pointer-events:none}
 .night .stars i{position:absolute; width:2px; height:2px; border-radius:50%; background:#FFF6DC; opacity:.7; animation:tw 4s ease-in-out infinite}
-.night .con{position:absolute; right:2px; top:2px; width:118px; height:118px; opacity:.62; pointer-events:none}
 .night .who{position:relative; min-width:0; flex:1}
 .night .who .gl{font-size:27px; line-height:1; color:var(--gold); filter:drop-shadow(0 0 10px rgba(228,196,105,.5))}
 .night .who .nm{font-family:var(--serif); font-size:26px; font-weight:700; letter-spacing:-.03em; color:#FFF9E9; margin-top:3px; line-height:1.25}
@@ -307,7 +308,7 @@ footer a{color:var(--em2); text-decoration:none; border-bottom:1px solid var(--l
     <h1>별자리 운세<small>12 SIGNS · TODAY</small></h1>
     <p class="lede">생일만 넣으면 내 별자리를 찾아 드립니다. 오늘의 총운부터 재물·부동산·인연·건강까지 다섯 갈래로 풀어 봅니다.</p>
     <div class="todayrow">
-      <span class="today"><span aria-hidden="true">☾</span> <b id="hToday">오늘</b></span>
+      <span class="today"><span aria-hidden="true">★</span> <b id="hToday">오늘</b></span>
       <span class="hq">양력 생일 기준 · 12궁</span>
     </div>
   </header>
@@ -341,7 +342,7 @@ footer a{color:var(--em2); text-decoration:none; border-bottom:1px solid var(--l
   <section class="card result" id="resTop" hidden>
     <div class="night">
       <div class="stars" id="resStars" aria-hidden="true"></div>
-      <svg class="con" id="resCon" viewBox="0 0 100 100" aria-hidden="true"></svg>
+      <div class="nhead">
       <div class="who">
         <div class="gl" id="rGlyph">♑</div>
         <div class="nm" id="rName">염소자리</div>
@@ -360,6 +361,8 @@ footer a{color:var(--em2); text-decoration:none; border-bottom:1px solid var(--l
         </svg>
         <div class="ct"><b id="rTotal">0</b><span>총운</span></div>
       </div>
+      </div>
+      <svg class="strip" id="resCon" viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div>
 
     <div class="verdict"><p id="rVerdict">—</p></div>
@@ -943,29 +946,35 @@ function signFromBirth(m, d){
   if (v >= 219 && v <= 320) return byKey('pisces');
   return byKey('capricorn');
 }
-function constellation(sign, small){
-  const pts = sign.stars, lk = sign.links;
-  let out = '<g fill="none" stroke="' + (small ? 'rgba(169,133,42,.72)' : 'rgba(228,196,105,.75)') + '" stroke-width="' + (small ? '1.6' : '1.1') + '" stroke-linecap="round">';
-  lk.forEach(function(p){
-    const a = pts[p[0]], b = pts[p[1]];
-    if (a && b) out += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>';
+function glyph(s){ return s.gl + '\uFE0E'; }
+
+/* 별자리 선을 폭에 맞춰 늘어놓은 띠 모양 별지도 */
+function stripCon(sign){
+  const xs = sign.stars.map(function(p){ return p[0]; });
+  const ys = sign.stars.map(function(p){ return p[1]; });
+  const mnX = Math.min.apply(null, xs), mxX = Math.max.apply(null, xs);
+  const mnY = Math.min.apply(null, ys), mxY = Math.max.apply(null, ys);
+  const dx = (mxX - mnX) || 1, dy = (mxY - mnY) || 1;
+  const pts = sign.stars.map(function(p){
+    return [5 + ((p[0] - mnX) / dx) * 90, 4 + ((p[1] - mnY) / dy) * 10];
   });
-  out += '</g>';
-  out += '<g fill="' + (small ? '#A9852A' : '#FFF6DC') + '">';
+  let out = '<g fill="none" stroke="rgba(243,223,166,.72)" stroke-width=".32" stroke-linecap="round">';
+  sign.links.forEach(function(l){
+    const a = pts[l[0]], b = pts[l[1]];
+    if (a && b) out += '<line x1="' + a[0].toFixed(2) + '" y1="' + a[1].toFixed(2) + '" x2="' + b[0].toFixed(2) + '" y2="' + b[1].toFixed(2) + '"/>';
+  });
+  out += '</g><g fill="#FFF6DC">';
   pts.forEach(function(p, i){
-    const r = small ? (i === 0 ? 2.6 : 1.9) : (i === 0 ? 2.5 : 1.7);
-    out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '"/>';
+    out += '<circle cx="' + p[0].toFixed(2) + '" cy="' + p[1].toFixed(2) + '" r="' + (i === 0 ? '.9' : '.62') + '"/>';
+  });
+  out += '</g><g fill="#FFF6DC" opacity=".5">';
+  [[2,6],[16,15],[33,3],[48,16],[62,4],[77,15],[93,6],[88,16],[24,4],[70,12]].forEach(function(p){
+    out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r=".32"/>';
   });
   out += '</g>';
-  if (!small){
-    out += '<g fill="#FFF6DC" opacity=".55">';
-    [[10,18],[92,72],[18,88],[80,10],[8,50],[96,44]].forEach(function(p){
-      out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r=".9"/>';
-    });
-    out += '</g>';
-  }
   return out;
 }
+
 function starField(el, n){
   let h = '';
   for (let i = 0; i < n; i++){
@@ -999,7 +1008,7 @@ function updateDetect(){
   const m = +$('#selMonth').value, d = +$('#selDay').value;
   const sign = signFromBirth(m, d);
   const el = EL[sign.el];
-  $('#detectGlyph').textContent = sign.gl;
+  $('#detectGlyph').textContent = glyph(sign);
   $('#detectText').innerHTML = m + '월 ' + d + '일생은 <b>' + sign.ko + '</b> · ' + el.ko + '의 별';
   $('#detectDate').textContent = sign.range;
 }
@@ -1008,7 +1017,7 @@ function buildGrid(){
   const g = $('#grid');
   g.innerHTML = SIGNS.map(function(s){
     return '<button class="zcard" type="button" data-k="' + s.k + '" aria-label="' + s.ko + ' 운세 보기">' +
-      '<svg viewBox="0 0 100 100" aria-hidden="true">' + constellation(s, true) + '</svg>' +
+      '<span class="zg" aria-hidden="true">' + glyph(s) + '</span>' +
       '<span class="zk">' + s.ko + '</span>' +
       '<span class="zd">' + s.range + '</span>' +
       '</button>';
@@ -1044,11 +1053,11 @@ function show(k, scroll){
     health: pick(s.lines.health, s.k + 'health' + t + 'L')
   };
   /* 상단 */
-  $('#rGlyph').textContent = s.gl;
+  $('#rGlyph').textContent = glyph(s);
   $('#rName').textContent = s.ko;
   $('#rEn').textContent = s.en;
   $('#rRange').textContent = s.range;
-  $('#resCon').innerHTML = constellation(s, false);
+  $('#resCon').innerHTML = stripCon(s);
   $('#rTotal').textContent = '0';
   const ring = $('#ringFill');
   ring.style.strokeDashoffset = '326.7';
@@ -1083,7 +1092,7 @@ function show(k, scroll){
   /* 궁합 · 행운 */
   $('#rMatch').innerHTML = s.match.map(function(mk){
     const m = byKey(mk);
-    return '<span class="match"><span class="mg">' + m.gl + '</span>' + m.ko + '</span>';
+    return '<span class="match"><span class="mg">' + glyph(m) + '</span>' + m.ko + '</span>';
   }).join('');
   $('#rLuck').innerHTML =
     '<div class="lk"><div class="ll">행운의 숫자</div><div class="lv"><b>' + s.lucky.n + '</b></div></div>' +
@@ -1141,7 +1150,7 @@ function toast(msg){
   t.textContent = msg;
   t.classList.add('on');
   clearTimeout(toast._t);
-  toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2000);
+  toast._t = setTimeout(function(){ t.classList.remove('on'); t.textContent = ''; }, 2000);
 }
 function openSheet(text){
   $('#shareText').value = text;
