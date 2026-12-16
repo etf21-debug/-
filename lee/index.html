@@ -869,12 +869,12 @@
     border:2px solid rgba(212,175,55,.62);background:#082923;
     box-shadow:0 26px 52px -26px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.07);
   }
-  .hero-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:top center;aspect-ratio:1 / 1}
+  .hero-photo img{width:100%;height:auto;display:block;object-fit:cover;object-position:top center;aspect-ratio:1 / 1}
   @media(min-width:860px){.hero-photo img{aspect-ratio:4 / 5}}
   .hero-photo figcaption{
-    position:absolute;left:0;right:0;bottom:0;padding:16px 14px 12px;
-    background:linear-gradient(180deg,rgba(8,41,35,0) 0%,rgba(8,41,35,.72) 42%,rgba(8,41,35,.95) 100%);
-    color:#fff;
+    position:relative;padding:12px 14px 13px;color:#fff;
+    background:linear-gradient(180deg,#0C3A32 0%,#082923 100%);
+    border-top:2px solid rgba(212,175,55,.55);
   }
   .hero-photo .hp-tag{
     display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.02em;color:#2A2306;
@@ -950,17 +950,21 @@
   }
 
   /* 이영재 부장 1:1 전담 상담 약속 카드 */
-  .promise-card{
-    display:grid;grid-template-columns:1fr;gap:0;margin:14px 0 0;border-radius:18px;overflow:hidden;
+  .promise-card{margin:14px 0 0;border-radius:18px;overflow:hidden}
+  .promise-head{
+    display:flex;align-items:center;gap:13px;padding:14px 16px 0;
+    background:linear-gradient(135deg,#FFFDF7,#FBF3E2);
   }
-  @media(min-width:700px){.promise-card{grid-template-columns:170px minmax(0,1fr)}}
   .promise-photo{
-    width:100%;height:100%;display:block;object-fit:cover;object-position:top center;background:#0D3B34;
-    aspect-ratio:16 / 10;
+    flex:0 0 auto;width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:top center;
+    border:2.5px solid #D4AF37;background:#0D3B34;box-shadow:0 10px 20px -12px rgba(8,41,35,.7);
   }
-  @media(min-width:700px){.promise-photo{aspect-ratio:auto;min-height:100%}}
-  .promise-body{padding:15px 16px 16px}
-  @media(min-width:700px){.promise-body{padding:18px 20px}}
+  .promise-who{min-width:0}
+  .promise-name{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em;color:#143A31;line-height:1.2}
+  .promise-name em{font-style:normal;color:#C85A53}
+  .promise-org{display:block;margin-top:2px;font-size:11.2px;font-weight:700;color:#7A6B45;line-height:1.4;word-break:keep-all}
+  .promise-body{padding:12px 16px 16px}
+  @media(min-width:700px){.promise-head{padding:18px 20px 0}.promise-body{padding:12px 20px 20px}}
   .promise-tag{
     display:inline-block;font-size:10.6px;font-weight:900;letter-spacing:.02em;color:#2A2306;
     background:linear-gradient(145deg,#F4E1A9,#D9B94A);border-radius:999px;padding:3px 9px;margin-bottom:8px;
@@ -1009,6 +1013,8 @@
     display:block;width:100%;margin-top:9px;padding:9px;border:0;background:none;cursor:pointer;
     font-family:inherit;font-size:12.6px;font-weight:800;color:#8A8375;
   }
+  footer .fline{word-break:keep-all}
+  footer a{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1022,7 +1028,7 @@
 <div class="namebar" role="note">
   <div class="wrap">
     <span class="tag">방문 안내</span>
-    <span>방문 시 입구에서 꼭 <b>“이영재 부장”</b>을 찾아주세요~ · 직통 보조 <b>010-7987-7300</b></span>
+    <span>방문 시 입구에서 꼭 <b>“이영재 부장”</b>을 찾아주세요~</span>
   </div>
 </div>
 
@@ -1030,7 +1036,7 @@
   <div class="wrap">
     <div class="hero-grid">
       <figure class="hero-photo reveal">
-        <img src="lee-portrait.jpg" alt="여수 소제지구 중흥S-클래스 우미린 분양상담사 이영재 부장" width="1151" height="1366" fetchpriority="high">
+        <img src="lee-portrait.jpg" alt="여수 소제지구 중흥S-클래스 우미린 분양상담사 이영재 부장" width="460" height="575" fetchpriority="high">
         <figcaption>
           <span class="hp-tag">여수 소제지구 중흥S-클래스 우미린</span>
           <b>이영재 <em>부장</em></b>
@@ -1053,7 +1059,7 @@
           <a class="fb" href="#reserve">🎁 30초 방문예약<span class="s">다이소 1만 원 증정</span></a>
         </div>
 
-        <p class="hero-name-note">방문 시 입구에서 꼭 <b>“이영재 부장”</b>을 찾아주세요~ · 직통 보조 <b>010-7987-7300</b></p>
+        <p class="hero-name-note">방문 시 입구에서 꼭 <b>“이영재 부장”</b>을 찾아주세요~ · 직통 보조 <b style="white-space:nowrap">010-7987-7300</b></p>
       </div>
     </div>
 
@@ -1093,9 +1099,15 @@
       </div>
 
       <div class="promise-card vid-light reveal">
-        <img class="promise-photo" src="lee-portrait.jpg" alt="중흥S-클래스 우미린 분양상담사 이영재 부장" width="1151" height="1366" loading="lazy">
+        <div class="promise-head">
+          <img class="promise-photo" src="lee-avatar.jpg" alt="중흥S-클래스 우미린 분양상담사 이영재 부장" width="240" height="240" loading="lazy">
+          <div class="promise-who">
+            <span class="promise-tag">1:1 전담 상담 약속</span>
+            <b class="promise-name">이영재 <em>부장</em></b>
+            <span class="promise-org">여수 소제지구 중흥S-클래스 우미린 분양사무소</span>
+          </div>
+        </div>
         <div class="promise-body">
-          <span class="promise-tag">이영재 부장 · 1:1 전담 상담 약속</span>
           <b class="promise-t">상담부터 계약·입주까지 <em>이영재 부장</em>이 직접 챙깁니다</b>
           <ul class="promise-list">
             <li><span class="pi">🏅</span><div><b>분양·상담 전문</b><p>여수 소제지구 1,679세대 · 16개 타입을 직접 안내합니다. 84·109·135㎡ 잔여 동·호를 그 자리에서 확인해 드립니다.</p></div></li>
@@ -1349,7 +1361,7 @@
       <div class="sec-head reveal">
         <span class="kicker">RESERVATION</span>
         <h2>모델하우스 방문예약 · 30초</h2>
-        <p>성함·연락처·방문일만 넣으면 끝. 이영재 부장가 확인 후 바로 전화드립니다.</p>
+        <p>성함·연락처·방문일만 넣으면 끝. 이영재 부장이 확인 후 바로 전화드립니다.</p>
       </div>
 
       <div class="urgency-strip reveal">
@@ -1361,7 +1373,7 @@
       <div class="faq reveal">
         <details>
           <summary>청약통장이 없어도 되나요?</summary>
-          <p class="fa-a">선착순 동·호 지정 방식으로 상담·계약을 진행합니다. 청약통장·가점 순위와 관계없이 방문예약부터 하실 수 있고, <b>개인 자격 조건은 이영재 부장가 전화로 확인</b>해 드립니다.</p>
+          <p class="fa-a">선착순 동·호 지정 방식으로 상담·계약을 진행합니다. 청약통장·가점 순위와 관계없이 방문예약부터 하실 수 있고, <b>개인 자격 조건은 이영재 부장이 전화로 확인</b>해 드립니다.</p>
         </details>
         <details>
           <summary>계약금 1,000만 원 외에 입주 전 드는 돈은?</summary>
@@ -1480,7 +1492,7 @@
             <span class="ic">🕒</span>
             <span><span class="k">운영 시간</span><span class="v">방문 전 전화로 확인해 주세요</span></span>
           </div>
-          <p class="tip">※ 원하시는 날짜가 선택지에 없으면 ‘다른 날짜·시간(전화로 조정)’을 고르시고 문의사항에 적어 주세요. 이영재 부장가 맞춰 드립니다.</p>
+          <p class="tip">※ 원하시는 날짜가 선택지에 없으면 ‘다른 날짜·시간(전화로 조정)’을 고르시고 문의사항에 적어 주세요. 이영재 부장이 맞춰 드립니다.</p>
         </aside>
       </div>
 
@@ -1495,7 +1507,7 @@
     <span class="fline">소속 : 여수 소제지구 중흥우미린 분양사무소 · 방문 시 입구에서 “이영재 부장”을 찾아주세요</span>
     <span class="fline">견본주택 : 전라남도 여수시 웅천동 1807-3</span>
     <span class="fline">이 페이지 : <a href="https://wangpro.kr/lee/" style="color:#F0DC9A;text-decoration:underline">https://wangpro.kr/lee/</a></span>
-     : <a href="https://wangpro.kr/etf21/" style="color:#F0DC9A;text-decoration:underline">복리 연구소</a> · <a href="https://forms.gle/tSDnLa1L9hhQfvbJA" target="_blank" rel="noopener" style="color:#F0DC9A;text-decoration:underline">계좌개설·특강 상담</a> · <a href="https://www.youtube.com/@etf21TV" target="_blank" rel="noopener" style="color:#F0DC9A;text-decoration:underline">유튜브 @etf21TV</a></span>
+    <span class="fline">wangpro 재테크 : <a href="https://wangpro.kr/etf21/" style="color:#F0DC9A;text-decoration:underline">복리 연구소</a> · <a href="https://forms.gle/tSDnLa1L9hhQfvbJA" target="_blank" rel="noopener" style="color:#F0DC9A;text-decoration:underline">계좌개설·특강 상담</a> · <a href="https://www.youtube.com/@etf21TV" target="_blank" rel="noopener" style="color:#F0DC9A;text-decoration:underline">유튜브 @etf21TV</a></span>
     <div class="disc">
       ※ 본 페이지의 조건·혜택·일정은 현장 상황 및 분양 일정에 따라 변경될 수 있으며, 계약 조건은 반드시 현장 상담과 계약서를 통해 확인하시기 바랍니다.<br>
       ※ 오션뷰는 일부 세대에 한하며, 조경면적·산책로·학교 등은 사업 계획에 따라 조정될 수 있습니다. 분양가·잔여 동·호는 2026.4.24 입주자모집공고와 계약 현황에 따릅니다.
@@ -1702,7 +1714,7 @@ window.setTime = function (v) {
   }
 
   form.addEventListener('submit', function (e) {
-
+    e.preventDefault();   // 이영재 부장 전용 : 페이지 이동 없이 확인 모달만 띄운다
     buildDateOptions();
     var problems = [];
     var digits = (phone.value || '').replace(/\D/g, '');
