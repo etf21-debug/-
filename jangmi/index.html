@@ -8023,7 +8023,8 @@ document.addEventListener("keydown", function (e) {
 
     var note = el("div", "jmv-note");
     note.innerHTML = "오늘·누적·7일 숫자는 <b>모든 방문자</b>를 합친 서버 집계입니다(2026.12.16 집계 시작 · 같은 브라우저는 하루 1세션 1회만 증가).<br>" +
-      "다른 방문자의 접속 시각·기기는 개인정보 보호를 위해 수집하지 않습니다 — ‘이 브라우저’ 줄만 이 기기 기록입니다.";
+      "다른 방문자의 접속 시각·기기는 개인정보 보호를 위해 수집하지 않습니다 — ‘이 브라우저’ 줄만 이 기기 기록입니다.<br>" +
+      "‘기타’는 기기 구분이 기록되지 않은 세션입니다(합계와 기기 합이 다를 때만 표시).";
     body.appendChild(note);
 
     var foot = el("div", "jmv-foot");
@@ -8052,7 +8053,12 @@ document.addEventListener("keydown", function (e) {
     var rows = visBox.querySelectorAll(".jmad-row .jmad-v");
     if (rows[0]){
       if (s.mob == null && s.pc == null) rows[0].textContent = "—";
-      else rows[0].textContent = "📱 모바일 " + comma(s.mob || 0) + " · 💻 PC " + comma(s.pc || 0);
+      else {
+        var txt = "📱 모바일 " + comma(s.mob || 0) + " · 💻 PC " + comma(s.pc || 0);
+        var rest = (s.today == null) ? 0 : s.today - (s.mob || 0) - (s.pc || 0);
+        if (rest > 0) txt += " · 기타 " + comma(rest);
+        rows[0].textContent = txt;
+      }
     }
     if (rows[1]) rows[1].textContent = s.at ? hm(s.at) + (s.online ? "" : " (마지막 성공)") : "—";
     if (rows[2]) rows[2].textContent = browserLine();
