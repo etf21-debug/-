@@ -7615,15 +7615,19 @@ document.addEventListener("keydown", function (e) {
   /* 최근 7일 일별 값 — 조회만, 하루씩 차례로(서버에 부담 주지 않게) */
   function week(){
     var res = [], base = new Date();
+    var startKey = String(START).replace(/-/g, "");
     for (var i = 6; i >= 0; i--){
       var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() - i);
-      res.push({ d: d, ymd: ymd(d), value: null, ok: false });
+      var key = ymd(d);
+      var pre = key < startKey;                 /* 집계 시작 전 날짜는 조회하지 않음 */
+      res.push({ d: d, ymd: key, value: null, ok: pre, pre: pre });
     }
     return new Promise(function(resolve){
       var i = 0;
       (function step(){
         if (i >= res.length){ resolve(res); return; }
         var cur = res[i++];
+        if (cur.pre){ step(); return; }
         req("get", "day-" + cur.ymd).then(function(v){ cur.value = v; cur.ok = true; step(); },
           function(){ cur.value = null; cur.ok = false; step(); });
       })();
@@ -7732,6 +7736,7 @@ document.addEventListener("keydown", function (e) {
   .jmv-day .n{flex:0 0 40px;text-align:right;font-weight:900;color:var(--navy-900);font-variant-numeric:tabular-nums}
   .jmv-day.today .d{color:var(--navy-900);font-weight:900}
   .jmv-day.today .bar i{background:linear-gradient(90deg,#E06D5A,#A8433C)}
+  .jmv-day.pre{opacity:.55;font-weight:700}
   .jmv-note{margin:9px 0 0;font-size:10.5px;font-weight:600;color:#7A7568;line-height:1.55}
   .jmv-note b{color:#0D3B34}
   .jmv-msg{min-height:14px;margin:8px 0 0;font-size:10.5px;font-weight:800;color:var(--coral-deep);text-align:center}
@@ -7955,6 +7960,12 @@ document.addEventListener("keydown", function (e) {
     if (isNaN(d.getTime())) return "";
     return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
   }
+  function shortHm(ts){
+    if (!ts) return "";
+    var d = new Date(Number(ts));
+    if (isNaN(d.getTime())) return "";
+    return pad2(d.getMonth() + 1) + "." + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
   function vTile(label){
     var t = el("div", "jmv-tile");
     t.appendChild(el("div", "k", label));
@@ -8011,7 +8022,7 @@ document.addEventListener("keydown", function (e) {
     body.appendChild(visMsgEl);
 
     var note = el("div", "jmv-note");
-    note.innerHTML = "오늘·누적·7일 숫자는 <b>모든 방문자</b>를 합친 서버 집계입니다(같은 브라우저는 하루 1세션 1회만 증가).<br>" +
+    note.innerHTML = "오늘·누적·7일 숫자는 <b>모든 방문자</b>를 합친 서버 집계입니다(2026.12.16 집계 시작 · 같은 브라우저는 하루 1세션 1회만 증가).<br>" +
       "다른 방문자의 접속 시각·기기는 개인정보 보호를 위해 수집하지 않습니다 — ‘이 브라우저’ 줄만 이 기기 기록입니다.";
     body.appendChild(note);
 
@@ -8059,7 +8070,7 @@ document.addEventListener("keydown", function (e) {
       sum += Number(map[window.JMVISIT.ymd(d)] || 0);
     }
     if (!last) return "기록 없음";
-    return (last.d === "m" ? "📱 모바일" : "💻 PC") + " · 최근 7일 " + sum + "회 · 마지막 " + hm(last.t);
+    return (last.d === "m" ? "📱 모바일" : "💻 PC") + " · 7일 " + sum + "회 · 최근 " + shortHm(last.t);
   }
 
   function renderWeek(list){
@@ -8070,7 +8081,7 @@ document.addEventListener("keydown", function (e) {
     for (var i = 0; i < list.length; i++){ if (list[i].value != null && list[i].value > max) max = list[i].value; }
     for (var j = 0; j < list.length; j++){
       var it = list[j], d = it.d;
-      var row = el("div", "jmv-day" + (it.ymd === todayKey ? " today" : ""));
+      var row = el("div", "jmv-day" + (it.ymd === todayKey ? " today" : "") + (it.pre ? " pre" : ""));
       row.appendChild(el("span", "d", pad2(d.getMonth() + 1) + "." + pad2(d.getDate()) + " (" + WDAY[d.getDay()] + ")"));
       var bar = el("span", "bar");
       var fill = el("i");
@@ -8078,7 +8089,7 @@ document.addEventListener("keydown", function (e) {
       fill.style.width = pct + "%";
       bar.appendChild(fill);
       row.appendChild(bar);
-      row.appendChild(el("span", "n", it.ok ? comma(it.value) : "–"));
+      row.appendChild(el("span", "n", (it.pre || !it.ok) ? "–" : comma(it.value)));
       visWeekEl.appendChild(row);
     }
   }
