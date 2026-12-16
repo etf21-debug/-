@@ -62,8 +62,14 @@
     background:linear-gradient(145deg,var(--gold-400),var(--gold-500));
     display:grid;place-items:center;font-size:17px;
   }
+  .brand>span{min-width:0;display:block}
   .brand .title{font-weight:900;font-size:15px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .brand .sub{display:block;font-size:11px;color:#D6E3DA;font-weight:600}
+  .brand .sub{display:block;font-size:11px;color:#D6E3DA;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:430px){
+    .brand .title{font-size:12.8px}
+    .brand .sub{font-size:10.5px}
+    .top-call{font-size:12px;padding:7px 10px}
+  }
   .top-call{
     background:linear-gradient(135deg,var(--gold-400),var(--gold-500));
     color:var(--navy-950);font-weight:900;font-size:13px;
@@ -880,7 +886,7 @@
   .cbtn-sms{background:linear-gradient(135deg,var(--coral-light),var(--coral) 58%,var(--coral-deep));color:#fff;box-shadow:0 8px 18px -10px rgba(200,90,83,.85)}
   .cbtn-mail{background:#FEF6DC;color:var(--navy-900);border:1.5px solid var(--gold-light)}
   .consult-tel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-  .consult-tel a{display:block;text-align:center;padding:11px 6px;border-radius:11px;background:var(--navy-900);color:#fff;font-size:12.5px;font-weight:900;white-space:nowrap}
+  .consult-tel a{display:block;min-width:0;text-align:center;padding:11px 4px;border-radius:11px;background:var(--navy-900);color:#fff;font-size:11.8px;font-weight:900;letter-spacing:-.4px;white-space:nowrap}
   .consult-tel a:last-child{background:#fff;color:var(--navy-900);border:1.5px solid var(--navy-900)}
   .consult-note{margin:11px 0 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.6}
   .ok-banner{
@@ -1428,8 +1434,9 @@
   .office-name{font-size:17px;font-weight:900;color:var(--navy-900);letter-spacing:-.3px}
   .office-name b{color:var(--coral-deep)}
   .office-slogan{font-size:12.5px;font-weight:700;color:var(--muted);margin:1px 0 9px}
-  .office-line{font-size:12.3px;font-weight:700;color:#3A463F;line-height:1.65;margin-bottom:3px;word-break:keep-all}
-  .office-line span{display:inline-block;min-width:52px;font-size:10.5px;font-weight:900;color:var(--gold-500);letter-spacing:.02em}
+  .office-line{display:flex;gap:8px;align-items:flex-start;font-size:12.3px;font-weight:700;color:#3A463F;line-height:1.6;margin-bottom:4px}
+  .office-line>span{flex:0 0 62px;font-size:10.5px;font-weight:900;color:var(--gold-500);letter-spacing:.02em;line-height:1.85}
+  .office-line>div{flex:1;min-width:0}
   .office-line i{font-style:normal;color:var(--muted);font-weight:600}
   .office-line a{color:var(--navy-900);font-weight:900;text-decoration:underline;text-underline-offset:2px}
   .office-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
@@ -1491,13 +1498,14 @@
         <img src="../card.jpg" alt="여수카카오공인중개사사무소 육미진 대표 명함 — 010-3066-8574 · 061-685-0010 · savie2014@naver.com" width="1660" height="948" loading="lazy">
       </a>
       <div class="office-info">
-        <div class="office-kicker">🍀 여수카카오공인중개사사무소 · 사무소 안내</div>
+        <div class="office-kicker">🍀 여수카카오 · 사무소 안내</div>
         <div class="office-name">대표 · 공인중개사 <b>육미진</b></div>
         <div class="office-slogan">행복한 내 집 마련의 시작</div>
-        <div class="office-line"><span>주소</span> 전남 여수시 쌍봉로 32(학동)<br><i>(신동아파밀리에@ 후문 상가내 2동 107호)</i></div>
-        <div class="office-line"><span>대표 직통</span> <a href="tel:01030668574">010-3066-8574</a> · <span>사무실</span> <a href="tel:0616850010">061-685-0010</a></div>
-        <div class="office-line"><span>이메일</span> <a href="mailto:savie2014@naver.com">savie2014@naver.com</a> · <span>팩스</span> 061-685-4001</div>
-        <div class="office-line"><span>등록</span> 46130-2023-00006 · <span>사업자</span> 839-14-02136</div>
+        <div class="office-line"><span>주소</span><div>전남 여수시 쌍봉로 32(학동)<br><i>(신동아파밀리에@ 후문 상가내 2동 107호)</i></div></div>
+        <div class="office-line"><span>대표 직통</span><div><a href="tel:01030668574">010-3066-8574</a></div></div>
+        <div class="office-line"><span>사무실</span><div><a href="tel:0616850010">061-685-0010</a> · 팩스 061-685-4001</div></div>
+        <div class="office-line"><span>이메일</span><div><a href="mailto:savie2014@naver.com">savie2014@naver.com</a></div></div>
+        <div class="office-line"><span>등록·사업자</span><div>46130-2023-00006 · 839-14-02136</div></div>
         <div class="office-btns">
           <a class="ob ob-call" href="tel:01030668574">📞 전화 상담</a>
           <a class="ob ob-sms" href="sms:01030668574">💬 문자 상담</a>
@@ -1868,12 +1876,13 @@
 <footer>
   <div class="wrap">
     <div class="fbrand">🍀 여수카카오공인중개사사무소</div>
-    <div><b>대표 : 육미진</b> · 사무실 : <a href="tel:0616850010" style="color:#F0DC9A;text-decoration:underline">061-685-0010</a> · 직통 : <a href="tel:01030668574" style="color:#F0DC9A;text-decoration:underline">010-3066-8574</a> · 팩스 : 061-685-4001</div>
-    <div>이메일 : <a href="mailto:savie2014@naver.com" style="color:#F0DC9A;text-decoration:underline">savie2014@naver.com</a></div>
+    <div><b>대표 : 육미진</b> · 공인중개사 · 사업자등록번호 : 839-14-02136</div>
+    <div>사무실 : <a href="tel:0616850010" style="color:#F0DC9A;text-decoration:underline">061-685-0010</a> · 직통 : <a href="tel:01030668574" style="color:#F0DC9A;text-decoration:underline">010-3066-8574</a></div>
+    <div>팩스 : 061-685-4001 · 이메일 : <a href="mailto:savie2014@naver.com" style="color:#F0DC9A;text-decoration:underline">savie2014@naver.com</a></div>
+    <div>개설등록번호 : 46130-2023-00006</div>
+    <div>소재지 : 전남 여수시 쌍봉로 32(학동) (신동아파밀리에@ 후문 상가내 2동 107호)</div>
     <div>wangpro 재테크 : <a href="https://wangpro.kr/etf21/" style="color:#F0DC9A;text-decoration:underline">복리 연구소</a> · <a href="https://wangpro.kr/etf21/#consultSection" target="_blank" rel="noopener" style="color:#F0DC9A;text-decoration:underline">계좌개설·절세 1:1 상담</a></div>
     <div>wangpro 운세 : <a href="https://wangpro.kr/tojeong/" style="color:#F0DC9A;text-decoration:underline">토정비결(144괘)</a> · <a href="https://wangpro.kr/juyeok/" style="color:#F0DC9A;text-decoration:underline">정통 주역 운세(64괘)</a></div>
-    <div>중개사무소 등록번호 : 46130-2023-00006 · 사업자등록번호 : 839-14-02136</div>
-    <div>주소 : 전남 여수시 쌍봉로 32(학동) (신동아파밀리에@ 후문 상가내 2동 107호)</div>
     <div style="margin-top:6px;color:#A0A99E">※ 표시된 매물은 확인일 기준 정보이며, 거래 완료 여부 및 세부 조건은 전화 상담 시 최신 상태로 안내해 드립니다.</div>
   </div>
 </footer>
