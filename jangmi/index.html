@@ -1410,6 +1410,24 @@
   @media(max-width:520px){
     .lbtn.jsx-sbtn{font-size:12px}
   }
+
+  /* 👀 방문자 카운팅 배너 (VIS:START) */
+  .vis-wrap{padding-top:11px}
+  .vis-bar{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:12px;
+    background:linear-gradient(120deg,#0D3B34 0%,#155A4C 60%,#0D3B34 100%);
+    border:1px solid rgba(212,175,55,.45);color:#EAF2ED;font-size:11.5px;font-weight:800;
+    letter-spacing:-.2px;box-shadow:0 6px 16px -12px rgba(8,41,35,.9);overflow:hidden}
+  .vis-bar b{color:#FFE28A;font-weight:900;font-variant-numeric:tabular-nums}
+  .vis-eye{font-size:13px;line-height:1;flex:0 0 auto}
+  .vis-main{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vis-live{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;
+    color:#0D3B34;background:#E8CE86;border-radius:999px;padding:2px 8px;letter-spacing:0;white-space:nowrap}
+  .vis-live i{width:5px;height:5px;border-radius:50%;background:#0D3B34;animation:visPulse 1.6s ease-in-out infinite}
+  .vis-live.warn{background:#F3EFE4;color:#A8433C}
+  .vis-live.warn i{background:#A8433C;animation:none}
+  @keyframes visPulse{0%,100%{opacity:.35}50%{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.vis-live i{animation:none}}
+  @media(max-width:370px){.vis-bar{font-size:10.5px;padding:7px 10px;gap:6px}.vis-live{font-size:9.5px;padding:2px 7px}}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -1436,6 +1454,16 @@
     <a class="top-call" href="tel:0616842220">📞 061-684-2220</a>
   </div>
 </header>
+
+<!-- 👀 방문자 카운팅 배너 (VIS:START) — 실제 방문 집계(무료 JSON 카운터 API), 세션당 1회 증가 -->
+<div class="wrap vis-wrap">
+  <div class="vis-bar" id="visBar" role="status" aria-live="polite">
+    <span class="vis-eye" aria-hidden="true">👀</span>
+    <span class="vis-main">오늘 방문 <b id="visToday">–</b>명 · 누적 방문 <b id="visTotal">–</b>명</span>
+    <span class="vis-live" id="visLive"><i></i>집계 중</span>
+  </div>
+</div>
+<!-- 👀 방문자 카운팅 배너 (VIS:END) -->
 
 <h1 class="sr-only">여수 아파트 매물 실시간 확인 · 웅천·소호·학동·죽림 매매·전세·분양권 — 장미공인중개사무소</h1>
 
@@ -7451,6 +7479,205 @@ document.addEventListener("keydown", function (e) {
 </script>
 <!-- 매물 쇼츠 한국어 목소리 목차(자동 생성: voice-map.js) -->
 <script src="voice-map.js"></script>
+<!-- 👀 방문자 집계 스크립트 (VIS:START)
+     · GitHub Pages는 정적 호스팅이라 교차 기기(다른 사람·다른 폰) 방문까지 합산하려면 외부 경량 JSON 카운터 API가 필요합니다.
+       쓰는 API: abacus.jasoncameron.dev (무료·HTTPS·CORS 허용 — 브라우저에서 실제 호출 검증 완료)
+         GET /hit/{namespace}/{key}  → 1 증가 후 {"value":N}
+         GET /get/{namespace}/{key}  → 현재 값 {"value":N} (키가 없으면 404 → 0으로 처리)
+     · 같은 브라우저는 sessionStorage로 '하루 1세션 1회'만 증가(hit)하고, 그 뒤에는 조회(get)만 합니다.
+     · API가 늦거나 막혀도 화면은 멈추지 않습니다. localStorage에 마지막 값을 두고 그대로 보여 줍니다. -->
+<script>
+/* ===== 👀 방문자 집계 (VIS:START) ===== */
+(function(){
+  "use strict";
+  var NS = "wangpro-jangmi";
+  var API = "https://abacus.jasoncameron.dev";
+  var LSK = "JANGMI_VISIT_V1";
+  var SSK = "JANGMI_VISIT_SESSION";
+  var START = "2026-12-16";
+  var TIMEOUT = 7000;
+
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function ymd(d){ d = d || new Date(); return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  function isMobile(){
+    try { if (window.matchMedia){ if (!window.matchMedia("(pointer:fine)").matches) return true; } } catch(e){}
+    if (window.innerWidth && window.innerWidth > 820) return false;
+    return /Android|iPhone|iPad|iPod|Mobile|SamsungBrowser|Opera Mini/i.test(navigator.userAgent || "");
+  }
+  function readCache(){
+    try { var o = JSON.parse(localStorage.getItem(LSK) || "null"); return (o && typeof o === "object") ? o : {}; } catch(e){ return {}; }
+  }
+  function writeCache(o){ try { localStorage.setItem(LSK, JSON.stringify(o)); } catch(e){} }
+  function ssGet(k){ try { return sessionStorage.getItem(SSK + k); } catch(e){ return null; } }
+  function ssSet(k, v){ try { if (v == null) sessionStorage.removeItem(SSK + k); else sessionStorage.setItem(SSK + k, v); } catch(e){} }
+
+  /* 한 번 호출 = 요청 1건. 404(아직 기록 없는 날짜 키)는 0으로 봅니다. */
+  function req(kind, key){
+    var opt = { method: "GET", cache: "no-store", credentials: "omit", mode: "cors" };
+    var ctl = null, tid = 0;
+    if (typeof AbortController === "function"){
+      ctl = new AbortController(); opt.signal = ctl.signal;
+      tid = setTimeout(function(){ try { ctl.abort(); } catch(e){} }, TIMEOUT);
+    }
+    return fetch(API + "/" + kind + "/" + NS + "/" + key, opt).then(function(r){
+      if (tid) clearTimeout(tid);
+      if (r.status === 404) return 0;
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json().then(function(j){
+        var v = (j && j.value != null) ? Number(j.value) : NaN;
+        if (!isFinite(v)) throw new Error("bad response");
+        return v;
+      });
+    }).then(function(v){ return v; }, function(e){ if (tid) clearTimeout(tid); throw e; });
+  }
+
+  var st = { total: null, today: null, mob: null, pc: null, at: 0, online: false, busy: false, err: "" };
+  var cache = readCache();
+
+  function fmt(n){ return (n == null) ? "–" : Number(n).toLocaleString("ko-KR"); }
+  function paint(){
+    var t = document.getElementById("visToday");
+    var m = document.getElementById("visTotal");
+    var l = document.getElementById("visLive");
+    if (t) t.textContent = fmt(st.today);
+    if (m) m.textContent = fmt(st.total);
+    if (l){
+      if (st.busy){ l.className = "vis-live"; l.innerHTML = "<i></i>집계 중"; }
+      else if (st.online){ l.className = "vis-live"; l.innerHTML = "<i></i>실시간"; }
+      else { l.className = "vis-live warn"; l.innerHTML = "최근 집계"; }
+    }
+  }
+  function paintCached(){
+    if (cache && cache.at){
+      if (typeof cache.total === "number") st.total = cache.total;
+      if (cache.day === ymd() && typeof cache.today === "number") st.today = cache.today;
+      if (typeof cache.mob === "number") st.mob = cache.mob;
+      if (typeof cache.pc === "number") st.pc = cache.pc;
+      st.at = Number(cache.at) || 0;
+    }
+    paint();
+  }
+  function saveCache(){
+    var c = readCache();
+    if (st.total != null) c.total = st.total;
+    if (st.today != null){ c.today = st.today; c.day = ymd(); }
+    if (st.mob != null) c.mob = st.mob;
+    if (st.pc != null) c.pc = st.pc;
+    c.at = Date.now();
+    c.start = START;
+    writeCache(c);
+    cache = c;
+  }
+  /* 이 브라우저 자체 기록(API가 막혔을 때 보조) — 개인정보 없이 시각·기기 종류만 */
+  function recordLocal(){
+    var c = readCache();
+    var hist = Array.isArray(c.hist) ? c.hist : [];
+    hist.push({ t: Date.now(), d: isMobile() ? "m" : "p" });
+    if (hist.length > 12) hist = hist.slice(-12);
+    var map = (c.local && typeof c.local === "object") ? c.local : {};
+    var k = ymd();
+    map[k] = (Number(map[k]) || 0) + 1;
+    var keys = Object.keys(map).sort();
+    while (keys.length > 10){ delete map[keys.shift()]; }
+    c.hist = hist; c.local = map;
+    writeCache(c);
+    cache = c;
+  }
+
+  function refresh(){                       /* 조회만 — 다른 방문자 증가분까지 최신값 */
+    st.busy = true; paint();
+    return Promise.all([req("get", "total"), req("get", "day-" + ymd())]).then(function(a){
+      st.total = a[0]; st.today = a[1]; st.at = Date.now(); st.online = true; st.busy = false; st.err = "";
+      saveCache(); paint();
+      return st;
+    }, function(e){
+      st.busy = false; st.online = false; st.err = (e && (e.message || e.name)) || "error";
+      paint();
+      return st;
+    });
+  }
+
+  function boot(){
+    paintCached();
+    var done = ssGet(":" + ymd()) === "1";
+    if (done){ refresh(); return; }
+    ssSet(":" + ymd(), "1");                /* 세션당 1회 — 중복 증가 방지 */
+    st.busy = true; paint();
+    Promise.all([req("hit", "total"), req("hit", "day-" + ymd())]).then(function(a){
+      st.total = a[0]; st.today = a[1]; st.at = Date.now(); st.online = true; st.busy = false; st.err = "";
+      saveCache(); recordLocal(); paint();
+    }, function(e){
+      st.busy = false; st.online = false; st.err = (e && (e.message || e.name)) || "error";
+      paint();
+    });
+  }
+
+  /* 최근 7일 일별 값 — 조회만, 하루씩 차례로(서버에 부담 주지 않게) */
+  function week(){
+    var res = [], base = new Date();
+    for (var i = 6; i >= 0; i--){
+      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() - i);
+      res.push({ d: d, ymd: ymd(d), value: null, ok: false });
+    }
+    return new Promise(function(resolve){
+      var i = 0;
+      (function step(){
+        if (i >= res.length){ resolve(res); return; }
+        var cur = res[i++];
+        req("get", "day-" + cur.ymd).then(function(v){ cur.value = v; cur.ok = true; step(); },
+          function(){ cur.value = null; cur.ok = false; step(); });
+      })();
+    });
+  }
+  /* 오늘 기기 구분(모바일/PC) — 각 기기에서 세션당 1회 증가시킨 카운터 */
+  function devices(){
+    var k = ymd();
+    function soft(key){ return req("get", key).then(function(v){ return v; }, function(){ return null; }); }
+    return Promise.all([soft("m-" + k), soft("p-" + k)]).then(function(a){
+      if (a[0] != null) st.mob = a[0];
+      if (a[1] != null) st.pc = a[1];
+      saveCache();
+      return { mob: a[0], pc: a[1] };
+    });
+  }
+
+  /* 이 브라우저의 오늘 기기 카운터도 세션당 1회 증가 */
+  function bootDevice(){
+    var k = ymd();
+    if (ssGet(":dev:" + k) === "1") return;
+    ssSet(":dev:" + k, "1");
+    req("hit", (isMobile() ? "m-" : "p-") + k).then(function(v){
+      if (isMobile()) st.mob = v; else st.pc = v;
+      saveCache();
+    }, function(){});
+  }
+
+  window.JMVISIT = {
+    start: START,
+    state: function(){ return st; },
+    cache: function(){ return readCache(); },
+    refresh: refresh,
+    week: week,
+    devices: devices,
+    isMobile: isMobile,
+    ymd: ymd
+  };
+
+  var lastRef = 0;
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState !== "visible") return;
+    var now = Date.now();
+    if (now - lastRef < 60000) return;
+    lastRef = now;
+    refresh();
+  });
+
+  function init(){ boot(); bootDevice(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+/* ===== 👀 방문자 집계 (VIS:END) ===== */
+</script>
 <!-- 🔐 관리자 전용 · 매물 출처·중개업자 확인 (일반 고객 화면에는 아무것도 표시되지 않습니다) -->
 <style>
   .jmad-badge{position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:155;
@@ -7486,6 +7713,32 @@ document.addEventListener("keydown", function (e) {
   .jmad-btns button{flex:1;border:0;border-radius:11px;padding:12px 8px;font-size:13px;font-weight:900;cursor:pointer}
   .jmad-ok{background:var(--navy-900);color:#F0DC9A}
   .jmad-no{background:#F1EDE5;color:#5B564C}
+  /* ===== 👀 관리자 방문자 현황 패널 ===== */
+  .jmv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+  .jmv-tile{background:linear-gradient(150deg,#0D3B34,#155A4C);border:1px solid rgba(212,175,55,.5);
+    border-radius:12px;padding:9px 11px;color:#EAF2ED;min-width:0}
+  .jmv-tile .k{font-size:10.5px;font-weight:800;color:#B9CCC4;letter-spacing:.02em}
+  .jmv-tile .v{font-size:22px;font-weight:900;color:#FFE28A;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jmv-tile .v small{font-size:10.5px;font-weight:800;color:#B9CCC4;margin-left:2px}
+  .jmv-sec{margin-top:12px}
+  .jmv-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:0 0 6px;
+    font-size:11.5px;font-weight:900;color:var(--navy-900)}
+  .jmv-h em{font-style:normal;font-size:10px;font-weight:700;color:var(--muted)}
+  .jmv-days{display:flex;flex-direction:column;gap:5px}
+  .jmv-day{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--ink)}
+  .jmv-day .d{flex:0 0 64px;color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums}
+  .jmv-day .bar{flex:1 1 auto;min-width:0;height:9px;border-radius:99px;background:#EFE9DD;overflow:hidden}
+  .jmv-day .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#D4AF37,#A9822C)}
+  .jmv-day .n{flex:0 0 40px;text-align:right;font-weight:900;color:var(--navy-900);font-variant-numeric:tabular-nums}
+  .jmv-day.today .d{color:var(--navy-900);font-weight:900}
+  .jmv-day.today .bar i{background:linear-gradient(90deg,#E06D5A,#A8433C)}
+  .jmv-note{margin:9px 0 0;font-size:10.5px;font-weight:600;color:#7A7568;line-height:1.55}
+  .jmv-note b{color:#0D3B34}
+  .jmv-msg{min-height:14px;margin:8px 0 0;font-size:10.5px;font-weight:800;color:var(--coral-deep);text-align:center}
+  .jmv-foot{display:flex;gap:7px;margin-top:11px}
+  .jmv-foot button{flex:1;border:0;border-radius:11px;padding:11px 8px;font-size:12.5px;font-weight:900;cursor:pointer}
+  .jmv-refresh{background:#F3EFE4;color:#0D3B34;border:1px solid var(--gold-400)!important}
+  .jmv-lock{background:var(--navy-900);color:#F0DC9A}
 </style>
 <script>
 /* ===== 🔐 관리자 전용 · 매물 출처·중개업자 확인 (JMAD:START) =====
@@ -7520,10 +7773,10 @@ document.addEventListener("keydown", function (e) {
   }
   function makeBadge(){
     if(badge) return badge;
-    badge = el("button", "jmad-badge", "🔓 관리자 모드 (잠금)");
+    badge = el("button", "jmad-badge", "🔓 관리자 · 방문자 현황");
     badge.type = "button";
-    badge.setAttribute("aria-label", "관리자 모드 잠금");
-    badge.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); lock(); });
+    badge.setAttribute("aria-label", "관리자 방문자 현황 열기");
+    badge.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); openVisitors(); });
     document.body.appendChild(badge);
     return badge;
   }
@@ -7534,6 +7787,7 @@ document.addEventListener("keydown", function (e) {
     if(badge && badge.parentNode) badge.parentNode.removeChild(badge);
     badge = null;
     closeDetail();
+    closeVisitors();
   }
   function unlock(){
     on = true;
@@ -7541,6 +7795,7 @@ document.addEventListener("keydown", function (e) {
     document.body.classList.add("jm-admin");
     makeBadge();
     closePin();
+    openVisitors();          /* 관리자 모드 진입 → 방문자 현황을 최신 수치로 다시 조회 */
   }
   function closePin(){ if(pinBox && pinBox.parentNode){ pinBox.parentNode.removeChild(pinBox); } pinBox = null; }
   function closeDetail(){ if(detailBox && detailBox.parentNode){ detailBox.parentNode.removeChild(detailBox); } detailBox = null; }
@@ -7684,6 +7939,168 @@ document.addEventListener("keydown", function (e) {
     document.body.appendChild(detailBox);
   }
 
+  /* ===== 👀 관리자 방문자 현황 ===== */
+  var visBox = null, visWeekEl = null, visMsgEl = null;
+  var WDAY = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function closeVisitors(){
+    if (visBox && visBox.parentNode) visBox.parentNode.removeChild(visBox);
+    visBox = null; visWeekEl = null; visMsgEl = null;
+  }
+  function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+  function comma(n){ return (n == null) ? "–" : Number(n).toLocaleString("ko-KR"); }
+  function hm(ts){
+    if (!ts) return "";
+    var d = new Date(Number(ts));
+    if (isNaN(d.getTime())) return "";
+    return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function vTile(label){
+    var t = el("div", "jmv-tile");
+    t.appendChild(el("div", "k", label));
+    var v = el("div", "v", "–");
+    t.appendChild(v);
+    return { box: t, val: v };
+  }
+  function vRow(box, label){
+    var r = el("div", "jmad-row");
+    r.appendChild(el("span", "jmad-k", label));
+    var v = el("span", "jmad-v", "–");
+    r.appendChild(v);
+    box.appendChild(r);
+    return v;
+  }
+  function setMsg(txt){ if (visMsgEl) visMsgEl.textContent = txt || ""; }
+
+  function openVisitors(){
+    if (visBox) return;
+    visBox = el("div", "jmad-ov");
+    visBox.setAttribute("role", "dialog");
+    visBox.setAttribute("aria-modal", "true");
+    visBox.setAttribute("aria-label", "방문자 현황");
+    var box = el("div", "jmad-box");
+    var head = el("div", "jmad-head");
+    head.appendChild(el("span", null, "👀 방문자 현황"));
+    var x = el("button", "jmad-x", "✕"); x.type = "button"; x.setAttribute("aria-label", "닫기");
+    x.addEventListener("click", closeVisitors); head.appendChild(x);
+    var body = el("div", "jmad-body");
+
+    var grid = el("div", "jmv-grid");
+    var tToday = vTile("👀 오늘 방문");
+    var tTotal = vTile("누적 방문");
+    grid.appendChild(tToday.box); grid.appendChild(tTotal.box);
+    body.appendChild(grid);
+
+    var lineBox = el("div");
+    var vDev = vRow(lineBox, "오늘 기기");
+    var vAt = vRow(lineBox, "최근 집계");
+    var vMe = vRow(lineBox, "이 브라우저");
+    body.appendChild(lineBox);
+
+    var sec = el("div", "jmv-sec");
+    var h = el("div", "jmv-h");
+    h.appendChild(el("span", null, "최근 7일 방문"));
+    var hSub = el("em", null, "일별 합계 · 조회");
+    h.appendChild(hSub);
+    sec.appendChild(h);
+    visWeekEl = el("div", "jmv-days");
+    sec.appendChild(visWeekEl);
+    body.appendChild(sec);
+
+    visMsgEl = el("p", "jmv-msg", "");
+    body.appendChild(visMsgEl);
+
+    var note = el("div", "jmv-note");
+    note.innerHTML = "오늘·누적·7일 숫자는 <b>모든 방문자</b>를 합친 서버 집계입니다(같은 브라우저는 하루 1세션 1회만 증가).<br>" +
+      "다른 방문자의 접속 시각·기기는 개인정보 보호를 위해 수집하지 않습니다 — ‘이 브라우저’ 줄만 이 기기 기록입니다.";
+    body.appendChild(note);
+
+    var foot = el("div", "jmv-foot");
+    var rf = el("button", "jmv-refresh", "🔄 새로고침"); rf.type = "button";
+    rf.addEventListener("click", loadVisitors);
+    var lk = el("button", "jmv-lock", "🔒 관리자 잠금"); lk.type = "button";
+    lk.addEventListener("click", function(){ lock(); });
+    foot.appendChild(rf); foot.appendChild(lk);
+    body.appendChild(foot);
+
+    box.appendChild(head); box.appendChild(body);
+    visBox.appendChild(box);
+    visBox.addEventListener("click", function(e){ if (e.target === visBox) closeVisitors(); });
+    document.body.appendChild(visBox);
+
+    renderVisitors();
+    loadVisitors();
+  }
+
+  function renderVisitors(){
+    if (!visBox || !window.JMVISIT) return;
+    var s = window.JMVISIT.state() || {};
+    var grid = visBox.querySelectorAll(".jmv-tile .v");
+    if (grid[0]) grid[0].innerHTML = comma(s.today) + '<small>명</small>';
+    if (grid[1]) grid[1].innerHTML = comma(s.total) + '<small>명</small>';
+    var rows = visBox.querySelectorAll(".jmad-row .jmad-v");
+    if (rows[0]){
+      if (s.mob == null && s.pc == null) rows[0].textContent = "—";
+      else rows[0].textContent = "📱 모바일 " + comma(s.mob || 0) + " · 💻 PC " + comma(s.pc || 0);
+    }
+    if (rows[1]) rows[1].textContent = s.at ? hm(s.at) + (s.online ? "" : " (마지막 성공)") : "—";
+    if (rows[2]) rows[2].textContent = browserLine();
+  }
+
+  function browserLine(){
+    if (!window.JMVISIT) return "—";
+    var c = window.JMVISIT.cache() || {};
+    var hist = Array.isArray(c.hist) ? c.hist : [];
+    var last = hist.length ? hist[hist.length - 1] : null;
+    var map = (c.local && typeof c.local === "object") ? c.local : {};
+    var sum = 0, base = new Date();
+    for (var i = 0; i < 7; i++){
+      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() - i);
+      sum += Number(map[window.JMVISIT.ymd(d)] || 0);
+    }
+    if (!last) return "기록 없음";
+    return (last.d === "m" ? "📱 모바일" : "💻 PC") + " · 최근 7일 " + sum + "회 · 마지막 " + hm(last.t);
+  }
+
+  function renderWeek(list){
+    if (!visWeekEl || !list) return;
+    while (visWeekEl.firstChild) visWeekEl.removeChild(visWeekEl.firstChild);
+    var todayKey = window.JMVISIT ? window.JMVISIT.ymd() : "";
+    var max = 1;
+    for (var i = 0; i < list.length; i++){ if (list[i].value != null && list[i].value > max) max = list[i].value; }
+    for (var j = 0; j < list.length; j++){
+      var it = list[j], d = it.d;
+      var row = el("div", "jmv-day" + (it.ymd === todayKey ? " today" : ""));
+      row.appendChild(el("span", "d", pad2(d.getMonth() + 1) + "." + pad2(d.getDate()) + " (" + WDAY[d.getDay()] + ")"));
+      var bar = el("span", "bar");
+      var fill = el("i");
+      var pct = (it.value == null) ? 0 : Math.max(it.value > 0 ? 6 : 0, Math.round(it.value / max * 100));
+      fill.style.width = pct + "%";
+      bar.appendChild(fill);
+      row.appendChild(bar);
+      row.appendChild(el("span", "n", it.ok ? comma(it.value) : "–"));
+      visWeekEl.appendChild(row);
+    }
+  }
+
+  function loadVisitors(){
+    if (!visBox) return;
+    if (!window.JMVISIT){ setMsg("방문자 집계 스크립트를 불러오지 못했습니다."); return; }
+    setMsg("불러오는 중…");
+    renderVisitors();
+    window.JMVISIT.refresh().then(function(s){
+      renderVisitors();
+      setMsg(s.online ? "" : "지금은 서버 집계에 연결하지 못해 마지막으로 받은 값을 보여 줍니다.");
+    });
+    window.JMVISIT.devices().then(function(){ renderVisitors(); });
+    window.JMVISIT.week().then(function(list){
+      renderWeek(list);
+      var anyFail = false;
+      for (var i = 0; i < list.length; i++){ if (!list[i].ok) anyFail = true; }
+      if (anyFail && visMsgEl && !visMsgEl.textContent) setMsg("일부 날짜는 서버 집계에 연결하지 못했습니다(–).");
+    });
+  }
+
   /* 푸터 상호 5회 연속 누르기 */
   function bindTaps(){
     var brand = document.querySelector("footer .fbrand");
@@ -7701,7 +8118,7 @@ document.addEventListener("keydown", function (e) {
   function bindCards(){
     document.addEventListener("click", function(e){
       if(!on) return;
-      if(pinBox || detailBox) return;
+      if(pinBox || detailBox || visBox) return;
       var t = e.target;
       if(!t || !t.closest) return;
       if(t.closest(".jmad-badge")) return;
@@ -7726,6 +8143,7 @@ document.addEventListener("keydown", function (e) {
   document.addEventListener("keydown", function(e){
     if(e.key !== "Escape") return;
     if(detailBox){ closeDetail(); return; }
+    if(visBox){ closeVisitors(); return; }
     if(pinBox) closePin();
   });
 
