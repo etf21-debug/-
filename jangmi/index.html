@@ -16078,8 +16078,8 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
         var chip = t.closest("[data-vip-chip]");
         if (chip){
           syncFields();
-          var g = chip.getAttribute("data-g"), v = chip.getAttribute("data-v");
-          if (g === "needs" || g === "ins"){
+          var g = chip.getAttribute("data-g"), v = chip.getAttribute("data-v"), multi = (g === "needs" || g === "ins");
+          if (multi){
             var arr = S[g] || [];
             var i = arr.indexOf(v);
             if (i >= 0) arr.splice(i, 1);
@@ -16094,10 +16094,23 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
             var fi = $(g === "price" ? "vipPrice" : "vipExcl");
             if (fi) fi.value = S[g];
           } else {
-            S[g] = v;
+            S[g] = v;                                  /* 단일 선택은 누른 값으로 고정(같은 것을 다시 눌러도 유지) */
           }
+          /* 화면을 통째로 다시 그리지 않고 누른 칩만 바로 바꿉니다(깜박임·스크롤 튐 방지) */
+          try {
+            var wrap = chip.parentNode;
+            if (wrap){
+              Array.prototype.forEach.call(wrap.querySelectorAll("[data-vip-chip]"), function(b){
+                var on;
+                if (multi){ on = (S[g] || []).indexOf(b.getAttribute("data-v")) >= 0; }
+                else { on = String(b.getAttribute("data-v")) === String(S[g]); }
+                b.classList.toggle("on", on);
+                b.setAttribute("aria-pressed", on ? "true" : "false");
+              });
+            }
+          } catch(e) { render(); }
           err("");
-          render();
+          paintMeter();
           return;
         }
         if (t.closest("#vipSend")) { submit(); return; }
@@ -16110,7 +16123,12 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
       body.addEventListener("input", function(e){
         var t = e.target;
         if (!t || !t.id) return;
-        if (t.id === "vipPrice" || t.id === "vipExcl" || t.id === "vipJeonse"){
+        if (t.id === "vipName") S.name = t.value;
+        else if (t.id === "vipPhone") S.phone = t.value;
+        else if (t.id === "vipBirth") S.birth = t.value;
+        else if (t.id === "vipTitle") S.title = t.value;
+        else if (t.id === "vipRegion") S.region = t.value;
+        else if (t.id === "vipPrice" || t.id === "vipExcl" || t.id === "vipJeonse"){
           var g = t.id === "vipPrice" ? "price" : (t.id === "vipExcl" ? "excl" : "jeonse");
           S[g] = String(t.value).replace(g === "excl" ? /[^0-9.]/g : /[^0-9]/g, "");
         }
