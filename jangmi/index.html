@@ -15309,6 +15309,17 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
     var it = pickedItem();
     return it ? String(it.spec || "") : "";
   }
+  /* 전용면적 — 매물 spec 이 "공급 83.87㎡ / 전용 59.99㎡" 처럼 공급을 먼저 쓸 때가 있어 전용을 먼저 찾는다 */
+  function exclOf(it){
+    try {
+      var s = String(it && it.spec || "");
+      var m = s.match(/전용\s*([0-9]+(?:\.[0-9]+)?)\s*㎡/);
+      if (m) return m[1];
+      m = s.match(/([0-9]+(?:\.[0-9]+)?)\s*㎡/);
+      if (m) return m[1];
+    } catch(e){}
+    try { var a = window.rtArea ? window.rtArea(it) : null; return a != null ? String(a) : ""; } catch(e){ return ""; }
+  }
 
   /* ── 1단계 ── */
   function step1(){
@@ -15592,8 +15603,11 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
       var sj = S.birth ? sajuOf(S.birth, S.cal) : null;
       var yong = sj ? sj.yong : "";
       pool.forEach(function(it){
+        var ty = String(it.type || "");
+        if (ty !== "매매" && ty !== "전세" && ty !== "분양권") return;   /* 월세·보증금 매물은 추천에서 뺀다 */
         var pm = null;
         try { pm = (typeof window.rtPrice === "function") ? window.rtPrice(it) : null; } catch(e){}
+        if (pm != null && pm < 3000) return;                              /* 3,000만 미만 = 보증금성 금액 제외 */
         var sc = 50;
         if (pm && budget > 0){
           if (pm <= budget) sc += 18;
@@ -15647,7 +15661,7 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
     if (sj){
       h += '<dl class="vip-kv">' +
         '<dt>사주(년·월·일)</dt><dd>' + esc((sj.pillars || []).map(function(p){ return p.h; }).join(" ")) + '</dd>' +
-        '<dt>일간·기운</dt><dd>' + esc(sj.stemHan || "") + ' · <b>' + esc(sj.elem) + ' ' + esc(ELEM_H()[sj.elem] || "") + '</b> · ' + esc(sj.strengthLabel || "") + '</dd>' +
+        '<dt>일간·기운</dt><dd>' + esc((sj.pillars && sj.pillars[2] ? String(sj.pillars[2].h).charAt(0) : "") ) + ' · <b>' + esc(sj.elem) + ' ' + esc(ELEM_H()[sj.elem] || "") + '</b> · ' + esc(sj.strengthLabel || "") + '</dd>' +
         '<dt>용신 / 희신</dt><dd class="hi">' + esc(sj.yong) + " / " + esc(sj.hee) + '</dd>' +
         '<dt>추천 방향</dt><dd><b>' + esc(r.sajuDir || "-") + '</b></dd>' +
         '<dt>추천 층수</dt><dd><b>' + esc(r.sajuFloor || "-") + '</b></dd>' +
@@ -16157,7 +16171,7 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
             S.title = it0.title || "";
             S.region = it0.area || "";
             S.price = (function(){ try { var v = window.rtPrice ? window.rtPrice(it0) : null; return v ? String(v) : ""; } catch(e){ return ""; } })();
-            S.excl = (function(){ try { var a = window.rtArea ? window.rtArea(it0) : null; return a ? String(a) : ""; } catch(e){ return ""; } })();
+            S.excl = exclOf(it0);
           }
           render();
         }
