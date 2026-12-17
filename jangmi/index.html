@@ -2025,6 +2025,8 @@ var JM_SEC = (function(){
     background:linear-gradient(120deg,#0f3d2e,#1a5c4c);color:#F4EFE1;border:1px solid #c9a653;border-radius:13px;
     padding:10px 15px;box-shadow:0 14px 30px -16px rgba(3,20,15,.9);font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif}
   .rp-toast.on{opacity:1;transform:translate(-50%,0)}
+  .rp-toast.top{top:calc(10px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-14px)}
+  .rp-toast.top.on{transform:translate(-50%,0)}
   .rp-toast b{display:block;color:#F0D68A;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.35}
   .rp-toast span{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#D6E3DA;line-height:1.4}
   /* 모달 */
@@ -11794,6 +11796,7 @@ window.JMADM = (function(){
     tEl = tEl || $("rpToast");
     if (!tEl) return;
     tEl.innerHTML = "<b>" + esc(main) + "</b>" + (sub ? "<span>" + esc(sub) + "</span>" : "");
+    if (!ovHidden()) tEl.classList.add("top"); else tEl.classList.remove("top");
     tEl.classList.add("on");
     clearTimeout(tT);
     tT = setTimeout(function () { tEl.classList.remove("on"); }, 2800);
