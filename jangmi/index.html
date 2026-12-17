@@ -9634,6 +9634,27 @@ var PRESALE_BANNERS = [
   .jmcmp-hold{ border:1px solid #DED5C1 !important; background:#F3EFE4; color:#0D3B34; }
   .jmcmp-x{ border:0; background:rgba(255,255,255,.12); color:#fff; width:30px; height:30px; border-radius:9px;
     font-size:14px; font-weight:900; cursor:pointer; flex:0 0 auto; margin-left:6px; }
+  /* ── 🤝 공동중개사무소 명단 ── */
+  .jmco-sum{ display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
+  .jmco-sum span{ border-radius:999px; padding:4px 9px; font-size:10.5px; font-weight:900; background:#F1EDE0; color:#0D3B34; border:1px solid #DED5C1; }
+  .jmco-sum span.ok{ background:#E7F3EA; border-color:#BFDDC8; color:#14532D; }
+  .jmco-sum span.wait{ background:#FBF3E2; border-color:#EBD9AE; color:#8A5A12; }
+  .jmco-item{ border:1px solid #E2DBC9; border-radius:12px; background:#FFFDF7; padding:10px 11px; margin:0 0 8px; }
+  .jmco-item.editing{ border-color:#C9A94E; box-shadow:0 0 0 2px rgba(212,175,55,.22); }
+  .jmco-top{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px; }
+  .jmco-top b{ font-size:12.5px; font-weight:900; color:#0B2A24; line-height:1.35; word-break:break-all; }
+  .jmco-badge{ margin-left:auto; border-radius:999px; padding:2px 8px; font-size:9.5px; font-weight:900; white-space:nowrap; }
+  .jmco-badge.ok{ background:#14513F; color:#F5E7AE; }
+  .jmco-badge.wait{ background:#F3E3B8; color:#7A5310; }
+  .jmco-meta{ font-size:10.5px; font-weight:700; color:#5A6156; line-height:1.55; word-break:break-all; }
+  .jmco-memo{ font-size:10.5px; font-weight:700; color:#7A7568; background:#F7F4EB; border:1px dashed #E0D8C6;
+    border-radius:8px; padding:5px 7px; margin-top:4px; line-height:1.5; }
+  .jmco-acts{ display:flex; gap:6px; margin-top:7px; flex-wrap:wrap; }
+  .jmco-acts button{ flex:1 1 90px; min-height:36px; border-radius:9px; border:1px solid #DED5C1; background:#F3EFE4;
+    color:#0D3B34; font-size:11px; font-weight:900; cursor:pointer; }
+  .jmco-acts button.pri{ border:0; background:linear-gradient(180deg,#14513F,#0B302A); color:#F5E7AE; }
+  .jmco-acts button.del{ border-color:#EFC7BF; background:#FDF1EE; color:#A32B1B; }
+  .jmco-empty{ font-size:11px; font-weight:800; color:#7A7568; text-align:center; padding:14px 8px; }
 </style>
 <script>
 /* ===== 📝 JMADM: 공인중개사 직접 매물등록·관리 =====
@@ -9850,6 +9871,9 @@ window.JMADM = (function(){
       room: val("admRoomN") ? ("방 " + val("admRoomN") + " / 욕실 " + (val("admBathN") || "–")) : "",
       move: val("admMove"),
       co: co ? "Y" : "",
+      coOfficeId: val("admCoPick"),
+      coOffice: (function(){ var o = coFind(val("admCoPick")); return o ? o.name : ""; })(),
+      coStatus: (function(){ var o = coFind(val("admCoPick")); return o ? (o.status === "done" ? "동의 완료" : "확인 대기") : ""; })(),
       elem: val("admElem"),
       reason: val("admFeature"),
       src: "",
@@ -9957,6 +9981,7 @@ window.JMADM = (function(){
     return '<div class="jmadm-tabs">' +
       '<button type="button" class="jmadm-tab on" data-tab="form">📝 매물 등록</button>' +
       '<button type="button" class="jmadm-tab" data-tab="list">📋 매물 관리 <em id="jmadmCnt">0</em></button>' +
+      '<button type="button" class="jmadm-tab" data-tab="co">🤝 공동중개 <em id="jmadmCoCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="sync">📤 반영·영업자료</button>' +
       '</div>';
   }
@@ -10015,6 +10040,10 @@ window.JMADM = (function(){
       '<h4>③ 의뢰·출처</h4>' +
       '<label class="jmadm-chk"><input type="checkbox" id="admCo"> <b>중개 의뢰 확인</b> — 매도인(임대인) 의뢰 또는 공동중개 동의를 확인했습니다.<br>(체크하면 공개, 미체크면 비공개로 저장)</label>' +
       '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="admCoPick">🤝 공동중개사무소 (저장된 명단)</label><select id="admCoPick"></select></div>' +
+      '</div>' +
+      '<p class="jmadm-hint" style="margin:-2px 0 8px">명단에서 고르면 <b>출처 중개사무소</b>가 채워지고, <b>동의 완료</b> 사무소는 공동중개 동의·동의일까지 자동 입력됩니다. 명단은 [🤝 공동중개] 탭에서 관리합니다.</p>' +
+      '<div class="jmadm-row">' +
         '<div class="jmadm-f"><label for="admOffice">출처 중개사무소</label><input id="admOffice" value="장미공인중개사사무소"></div>' +
         '<div class="jmadm-f"><label for="admDate">확인일</label><input id="admDate" type="date"></div>' +
       '</div>' +
@@ -10068,6 +10097,241 @@ window.JMADM = (function(){
     '</div>';
   }
 
+  /* ── 🤝 공동중개사무소 명단 (localStorage jangmi_co_offices_v1) ── */
+  var CO_KEY = "jangmi_co_offices_v1";
+  var CO_SEED = [
+    { name: "24부동산중개법인(주)", ceo: "박성아", regNo: "46130-2019-00030",
+      tel: "061-682-3456 · 010-5681-0459", addr: "전남광주통합특별시 여수시 웅남2길 6 (웅천동 1681-6)",
+      status: "wait", consentDate: "",
+      memo: "매물 문의 061-682-3457 · 네이버부동산 게시 매물 미확인(2026-12-17) · 당근부동산 132건 공개" },
+    { name: "골드리치공인중개사사무소", ceo: "김태경", regNo: "가4110-593",
+      tel: "061-691-1111 · 010-2767-3525", addr: "전남광주통합특별시 여수시 소라면 죽림중앙로 10 1층",
+      status: "wait", consentDate: "", memo: "죽림지구 · 사업자 417-02-20722" },
+    { name: "명품여운공인중개사사무소", ceo: "염창열", regNo: "46130-2018-00037",
+      tel: "061-662-9977 · 010-6460-1523", addr: "전남 여수시 신기북3길 50 (신기동 37-8)",
+      status: "wait", consentDate: "", memo: "신기동" },
+    { name: "신기이편한공인중개사사무소", ceo: "박일순", regNo: "46130-2024-00007",
+      tel: "061-683-5051 · 010-4651-4893", addr: "전라남도 여수시 신기북3길 45-17",
+      status: "wait", consentDate: "", memo: "박일순 실장" },
+    { name: "여수카카오공인중개사사무소", ceo: "육미진", regNo: "46130-2023-00006",
+      tel: "061-685-0010 · 010-3066-8574", addr: "전라남도 여수시 쌍봉로 32 (학동)",
+      status: "wait", consentDate: "", memo: "사업자 839-14-02136" },
+    { name: "송현공인중개사사무소", ceo: "오채미", regNo: "46130-2020-00030",
+      tel: "061-691-8588 · 010-2697-8588", addr: "전남 여수시 웅천로 348",
+      status: "wait", consentDate: "", memo: "웅천동 · 사업자 456-63-00417" }
+  ];
+  var CO = { items: [], edit: null, confirm: null };
+
+  function coNorm(it){
+    it = it || {};
+    return {
+      id: it.id || ("co-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6)),
+      name: String(it.name || "").trim(),
+      ceo: String(it.ceo || "").trim(),
+      regNo: String(it.regNo || "").trim(),
+      tel: String(it.tel || "").trim(),
+      addr: String(it.addr || "").trim(),
+      status: (String(it.status || "wait") === "done") ? "done" : "wait",
+      consentDate: String(it.consentDate || "").trim(),
+      memo: String(it.memo || "").trim()
+    };
+  }
+  function coLoad(){
+    var raw = null;
+    try { raw = localStorage.getItem(CO_KEY); } catch (e){ raw = null; }
+    var obj = null;
+    if (raw){ try { obj = JSON.parse(raw); } catch (e){ obj = null; } }
+    var list = (obj && obj.items instanceof Array) ? obj.items : null;
+    if (!list || !list.length){                 /* 최초 실행 — 기본 명단 6곳(확인 대기) */
+      CO.items = CO_SEED.map(coNorm);
+      coPersist();
+      return;
+    }
+    CO.items = list.filter(function(x){ return x && String(x.name || "").trim(); }).map(coNorm);
+  }
+  function coPersist(){
+    var data = JSON.stringify({ v: 1, app: "jangmi-co-offices", updated: Date.now(), items: CO.items });
+    try { localStorage.setItem(CO_KEY, data); return true; }
+    catch (e){ toast("⚠ 공동중개 명단을 이 브라우저에 저장하지 못했습니다(저장 공간·사생활 모드)"); return false; }
+  }
+  function coFind(id){
+    for (var i = 0; i < CO.items.length; i++) if (CO.items[i].id === id) return CO.items[i];
+    return null;
+  }
+  function coByStatus(s){ return CO.items.filter(function(x){ return x.status === s; }); }
+  function coCount(){ return CO.items.length; }
+
+  function coHtml(){
+    return '' +
+    '<div class="jmadm-sec">' +
+      '<h4>🤝 공동중개사무소 명단</h4>' +
+      '<p class="jmadm-hint">함께 매물을 중개하는 <b>다른 중개사무소</b>를 여기에 저장해 두고, 매물 등록·보완할 때 골라 쓰세요. ' +
+      '이 브라우저(localStorage)에만 저장되며 <b>서버로 보내지 않습니다</b>. 「동의 완료」는 공동중개·게시 동의를 받았다는 뜻입니다.</p>' +
+      '<div class="jmco-sum" id="admCoSum"></div>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="coName">상호 (사무소명) *</label><input id="coName" placeholder="예: 24부동산중개법인(주)" autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="coCeo">대표자명</label><input id="coCeo" placeholder="예: 박성아" autocomplete="off"></div>' +
+        '<div class="jmadm-f"><label for="coRegNo">개설등록번호</label><input id="coRegNo" placeholder="46130-2019-00030" autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="coTel">전화번호</label><input id="coTel" placeholder="061-682-3456 · 010-5681-0459" autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="coAddr">소재지 (주소)</label><input id="coAddr" placeholder="전남광주통합특별시 여수시 웅남2길 6" autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="coStatus">공동중개 동의</label><select id="coStatus">' +
+          '<option value="wait">확인 대기</option><option value="done">동의 완료</option></select></div>' +
+        '<div class="jmadm-f"><label for="coDate">동의일</label><input id="coDate" type="date"></div>' +
+      '</div>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="coMemo">비고 / 메모</label><input id="coMemo" placeholder="담당자·특이사항" autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="jmadm-btnrow"><button type="button" class="jmadm-save" id="admCoSave">➕ 명단에 추가</button>' +
+        '<button type="button" class="jmadm-ghost" id="admCoReset">입력 지우기</button></div>' +
+      '<p class="jmadm-msg" id="admCoMsg"></p>' +
+    '</div>' +
+    '<div class="jmadm-sec">' +
+      '<h4>저장된 공동중개사무소 <span id="admCoTotal">0</span></h4>' +
+      '<div id="admCoItems"></div>' +
+    '</div>';
+  }
+
+  function paintCo(){
+    var box = $("admCoItems");
+    if (!box) return;
+    var cnt = $("jmadmCoCnt"); if (cnt) cnt.textContent = coCount();
+    var tot = $("admCoTotal"); if (tot) tot.textContent = coCount();
+    var sum = $("admCoSum");
+    if (sum){
+      sum.innerHTML = '<span class="ok">동의 완료 ' + coByStatus("done").length + '</span>' +
+                      '<span class="wait">확인 대기 ' + coByStatus("wait").length + '</span>' +
+                      '<span>전체 ' + coCount() + '</span>';
+    }
+    if (!CO.items.length){
+      box.innerHTML = '<div class="jmco-empty">저장된 공동중개사무소가 없습니다.<br>위에서 상호를 넣고 [➕ 명단에 추가]를 눌러 주세요.</div>';
+      return;
+    }
+    var h = "";
+    CO.items.forEach(function(o){
+      var done = o.status === "done";
+      h += '<div class="jmco-item' + (CO.edit === o.id ? " editing" : "") + '" data-cid="' + escAttr(o.id) + '">' +
+        '<div class="jmco-top"><b>' + esc(o.name) + '</b>' +
+          '<span class="jmco-badge ' + (done ? "ok" : "wait") + '">' + (done ? "동의 완료" : "확인 대기") + '</span></div>' +
+        '<div class="jmco-meta">' + (o.ceo ? "대표 " + esc(o.ceo) : "대표 미기재") +
+          (o.regNo ? " · 등록번호 " + esc(o.regNo) : "") + '</div>' +
+        (o.tel ? '<div class="jmco-meta">☎ ' + esc(o.tel) + '</div>' : '') +
+        (o.addr ? '<div class="jmco-meta">📍 ' + esc(o.addr) + '</div>' : '') +
+        '<div class="jmco-meta">동의일 ' + (o.consentDate ? esc(o.consentDate) : "미기재") + '</div>' +
+        (o.memo ? '<div class="jmco-memo">' + esc(o.memo) + '</div>' : '') +
+        '<div class="jmco-acts">' +
+          '<button type="button" class="pri" data-cact="toggle" data-cid="' + escAttr(o.id) + '">' +
+            (done ? "↩ 확인 대기로" : "✅ 동의 완료로") + '</button>' +
+          '<button type="button" data-cact="edit" data-cid="' + escAttr(o.id) + '">✏️ 수정</button>' +
+          (CO.confirm === o.id
+            ? '<button type="button" class="del" data-cact="del-yes" data-cid="' + escAttr(o.id) + '">정말 삭제</button>' +
+              '<button type="button" data-cact="del-no" data-cid="' + escAttr(o.id) + '">취소</button>'
+            : '<button type="button" class="del" data-cact="del" data-cid="' + escAttr(o.id) + '">🗑 삭제</button>') +
+        '</div></div>';
+    });
+    box.innerHTML = h;
+  }
+
+  function coMsg(t, bad){
+    var m = $("admCoMsg"); if (!m) return;
+    m.textContent = t || "";
+    m.style.color = bad ? "#A32B1B" : "#14532D";
+  }
+  function coResetForm(){
+    ["coName", "coCeo", "coRegNo", "coTel", "coAddr", "coMemo"].forEach(function(id){ var e = $(id); if (e) e.value = ""; });
+    if ($("coStatus")) $("coStatus").value = "wait";
+    if ($("coDate")) $("coDate").value = "";
+    CO.edit = null;
+    var b = $("admCoSave"); if (b) b.textContent = "➕ 명단에 추가";
+    paintCo();
+  }
+  function coSave(){
+    var name = val("coName");
+    if (!name){ coMsg("상호(사무소명)는 필수입니다.", true); return; }
+    var dup = null;
+    CO.items.forEach(function(o){ if (o.id !== CO.edit && norm(o.name) === norm(name)) dup = o; });
+    if (dup){ coMsg("같은 상호가 이미 명단에 있습니다 — 수정으로 바꿔 주세요.", true); return; }
+    var status = val("coStatus") === "done" ? "done" : "wait";
+    var date = val("coDate");
+    if (status === "done" && !date) date = todayInput();
+    if (status !== "done") date = "";
+    if (CO.edit){
+      var o = coFind(CO.edit);
+      if (o){
+        o.name = name; o.ceo = val("coCeo"); o.regNo = val("coRegNo"); o.tel = val("coTel");
+        o.addr = val("coAddr"); o.status = status; o.consentDate = date; o.memo = val("coMemo");
+      }
+      coMsg("✏️ " + name + " 정보를 수정했습니다.");
+    } else {
+      CO.items.unshift(coNorm({ name: name, ceo: val("coCeo"), regNo: val("coRegNo"), tel: val("coTel"),
+        addr: val("coAddr"), status: status, consentDate: date, memo: val("coMemo") }));
+      coMsg("➕ " + name + " 을(를) 명단에 추가했습니다.");
+    }
+    coPersist();
+    coResetForm();
+    paintCoOptions();
+    if (A.tab !== "co") paintCo();
+  }
+  function coEdit(id){
+    var o = coFind(id); if (!o) return;
+    CO.edit = id;
+    $("coName").value = o.name; $("coCeo").value = o.ceo; $("coRegNo").value = o.regNo;
+    $("coTel").value = o.tel; $("coAddr").value = o.addr; $("coStatus").value = o.status;
+    $("coDate").value = o.consentDate; $("coMemo").value = o.memo;
+    var b = $("admCoSave"); if (b) b.textContent = "💾 수정 저장";
+    coMsg("✏️ " + o.name + " 수정 중 — 고친 뒤 [💾 수정 저장]을 누르세요.");
+    paintCo();
+    try { $("coName").scrollIntoView({ block: "center" }); $("coName").focus(); } catch (e){}
+  }
+  function coToggle(id){
+    var o = coFind(id); if (!o) return;
+    if (o.status === "done"){ o.status = "wait"; o.consentDate = ""; coMsg("↩ " + o.name + " → 확인 대기"); }
+    else { o.status = "done"; o.consentDate = o.consentDate || todayInput(); coMsg("✅ " + o.name + " → 동의 완료 (" + o.consentDate + ")"); }
+    coPersist(); paintCo(); paintCoOptions();
+  }
+  function coDel(id){
+    var o = coFind(id); if (!o) return;
+    CO.items = CO.items.filter(function(x){ return x.id !== id; });
+    CO.confirm = null;
+    if (CO.edit === id) coResetForm();
+    coPersist(); paintCo(); paintCoOptions();
+    coMsg("🗑 " + o.name + " 을(를) 명단에서 삭제했습니다.");
+  }
+
+  /* 매물 폼 ③ 의뢰·출처 드롭다운 채우기 */
+  function paintCoOptions(){
+    var sel = $("admCoPick");
+    if (!sel) return;
+    var cur = sel.value || "";
+    var h = '<option value="">직접 입력 (장미공인중개사사무소)</option>';
+    CO.items.forEach(function(o){
+      h += '<option value="' + escAttr(o.id) + '">' + esc(o.name) + ' · ' + (o.status === "done" ? "동의 완료" : "확인 대기") + '</option>';
+    });
+    sel.innerHTML = h;
+    if (cur && coFind(cur)) sel.value = cur;
+  }
+  function applyCoPick(){
+    var id = val("admCoPick");
+    var o = id ? coFind(id) : null;
+    if (!o) return;
+    $("admOffice").value = o.name;
+    if (o.status === "done"){
+      $("admCo").checked = true;
+      if (o.consentDate && /^\d{4}-\d{2}-\d{2}$/.test(o.consentDate)) $("admDate").value = o.consentDate;
+      toast("🤝 " + o.name + " · 공동중개 동의 완료로 채웠습니다");
+    } else {
+      toast("🤝 " + o.name + " · 동의 확인 대기 — 동의를 받은 뒤 체크하세요");
+    }
+    paintGuard();
+  }
+
   function build(){
     ov = document.createElement("div");
     ov.className = "jmadm-ov";
@@ -10079,6 +10343,7 @@ window.JMADM = (function(){
       '<div class="jmadm-view" id="jmadmViewForm">' + formHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewList" hidden>' + listHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewSync" hidden>' + syncHtml() + '</div>' +
+      '<div class="jmadm-view" id="jmadmViewCo" hidden>' + coHtml() + '</div>' +
       '</div>' +
       '<div class="jmadm-foot2">' +
         '<button type="button" id="jmAdmVis">👀 방문자 현황</button>' +
@@ -10087,6 +10352,19 @@ window.JMADM = (function(){
     document.body.appendChild(ov);
     ov.addEventListener("click", function(e){ if (e.target === ov) close(); });
     $("jmadmClose").addEventListener("click", close);
+
+    /* 🤝 공동중개 탭 */
+    $("admCoSave").addEventListener("click", coSave);
+    $("admCoReset").addEventListener("click", function(){ coResetForm(); coMsg(""); });
+    $("admCoItems").addEventListener("click", function(e){
+      var t = e.target.closest("[data-cact]"); if (!t) return;
+      var act = t.getAttribute("data-cact"), cid = t.getAttribute("data-cid");
+      if (act === "edit"){ coEdit(cid); return; }
+      if (act === "toggle"){ coToggle(cid); return; }
+      if (act === "del"){ CO.confirm = cid; paintCo(); return; }
+      if (act === "del-no"){ CO.confirm = null; paintCo(); return; }
+      if (act === "del-yes"){ coDel(cid); return; }
+    });
 
     Array.prototype.forEach.call(ov.querySelectorAll(".jmadm-tab"), function(b){
       b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); });
@@ -10099,6 +10377,7 @@ window.JMADM = (function(){
       var id = e.target && e.target.id;
       if (id === "admType") typeUi();
       if (id === "admArea") areaUi();
+      if (id === "admCoPick") applyCoPick();
       paintGuard();
     });
     $("admSave").addEventListener("click", onSave);
@@ -10192,8 +10471,10 @@ window.JMADM = (function(){
     $("jmadmViewForm").hidden = (A.tab !== "form");
     $("jmadmViewList").hidden = (A.tab !== "list");
     $("jmadmViewSync").hidden = (A.tab !== "sync");
+    $("jmadmViewCo").hidden = (A.tab !== "co");
     if (A.tab === "list") paintList();
     if (A.tab === "sync") paintJson();
+    if (A.tab === "co"){ paintCo(); paintCoOptions(); }
     if (A.tab === "form") paintGuard();
     try { ov.querySelector(".jmadm-card").scrollIntoView({ block: "start" }); } catch (e){}
   }
@@ -10418,6 +10699,7 @@ window.JMADM = (function(){
     $("admMove").value = it.move || "";
     $("admCo").checked = (String(it.co || "").toUpperCase() === "Y");
     $("admOffice").value = it.office || "장미공인중개사사무소";
+    $("admCoPick").value = (it.coOfficeId && coFind(it.coOfficeId)) ? it.coOfficeId : "";
     $("admDate").value = (function(s){
       var m = String(s || "").match(/^(\d{2})\.(\d{2})\.(\d{2})$/);
       return m ? ("20" + m[1] + "-" + m[2] + "-" + m[3]) : todayInput();
@@ -10441,6 +10723,7 @@ window.JMADM = (function(){
     $("admCo").checked = false;
     $("admDongHide").checked = false;
     $("admOffice").value = "장미공인중개사사무소";
+    var pick = $("admCoPick"); if (pick) pick.value = "";
     $("admDate").value = todayInput();
     typeUi(); areaUi();
   }
@@ -10507,7 +10790,8 @@ window.JMADM = (function(){
 
   /* ── JSON 반영·영업자료 ── */
   function exportJson(){
-    return JSON.stringify({ v: 1, app: "jangmi-admin", exported: new Date().toISOString(), items: A.items }, null, 1);
+    return JSON.stringify({ v: 1, app: "jangmi-admin", exported: new Date().toISOString(),
+      items: A.items, coOffices: CO.items }, null, 1);
   }
   function paintJson(){
     var ta = $("admJson");
@@ -10554,8 +10838,27 @@ window.JMADM = (function(){
     if (!raw){ msg.textContent = "가져올 JSON을 붙여넣어 주세요."; return; }
     var obj = null;
     try { obj = JSON.parse(raw); } catch (e){ obj = null; }
-    if (!obj || !(obj.items instanceof Array)){ msg.textContent = "형식이 맞지 않습니다(‘items’ 배열이 필요합니다)."; return; }
-    var added = 0, upd = 0;
+    var hasItems = !!(obj && obj.items instanceof Array);
+    var hasCo = !!(obj && obj.coOffices instanceof Array);
+    if (!hasItems && !hasCo){ msg.textContent = "형식이 맞지 않습니다(‘items’ 또는 ‘coOffices’ 배열이 필요합니다)."; return; }
+    var added = 0, upd = 0, coAdd = 0, coUpd = 0;
+    /* 🤝 공동중개사무소 명단 병합 (같은 상호는 갱신) */
+    if (hasCo){
+      obj.coOffices.forEach(function(src){
+        if (!src || !String(src.name || "").trim()) return;
+        var nm = norm(src.name), at = -1, i;
+        for (i = 0; i < CO.items.length; i++){ if (norm(CO.items[i].name) === nm){ at = i; break; } }
+        var o = coNorm(src);
+        if (at >= 0){ o.id = CO.items[at].id; CO.items[at] = o; coUpd++; }
+        else { CO.items.unshift(o); coAdd++; }
+      });
+      if (coAdd || coUpd){ coPersist(); paintCo(); paintCoOptions(); }
+    }
+    if (!hasItems){
+      msg.style.color = "#14532D";
+      msg.textContent = "✅ 공동중개사무소 명단만 가져왔습니다 — 새로 " + coAdd + "곳, 갱신 " + coUpd + "곳";
+      return;
+    }
     obj.items.forEach(function(src){
       if (!src || !src.title) return;
       var it = {}, k;
@@ -10575,7 +10878,8 @@ window.JMADM = (function(){
     });
     persist(); merge(); paintList(); paintJson();
     msg.style.color = "#14532D";
-    msg.textContent = "✅ 가져오기 완료 — 새로 " + added + "건, 갱신 " + upd + "건";
+    msg.textContent = "✅ 가져오기 완료 — 매물 새로 " + added + "건, 갱신 " + upd + "건" +
+      (hasCo ? (" / 공동중개 " + coAdd + "곳 추가, " + coUpd + "곳 갱신") : "");
   }
   function doneText(){
     var arr = A.items.filter(function(it){ return it.status === "done"; });
@@ -10855,7 +11159,9 @@ window.JMADM = (function(){
   /* ── 열기/닫기 ── */
   function open(){
     load();
+    coLoad();
     if (!ov) build();
+    paintCoOptions();
     merge();
     ov.hidden = false;
     document.documentElement.classList.add("jmadm-lock");
@@ -10871,6 +11177,7 @@ window.JMADM = (function(){
 
   function init(){
     load();
+    coLoad();
     merge();                       /* 고객 매물판에 등록 매물 합치기(거래완료·비공개 제외) */
     /* ⚙️ 관리자 버튼(게이트 카드 구석 · 푸터) → 관리자 PIN */
     ["jmgAdmBtn", "jmadmFootBtn"].forEach(function(id){
