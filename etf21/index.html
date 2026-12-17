@@ -1767,6 +1767,41 @@ body.adm-open{overflow:hidden}
 .btl-pf-empty{font-size:10px;font-weight:700;color:var(--text-muted);line-height:1.5}
 .btl-pf-msg{margin:5px 0 0;font-size:10.5px;font-weight:800;color:var(--primary);line-height:1.45;min-height:14px}
 @media (prefers-color-scheme:dark){.btl-pf-add{background:#3A341F;color:#F6E3AB;border-color:rgba(212,175,55,.5)}}
+/* ---------- 🔍 AI 실시간 특이종목 분석 TOP 5 (미국 · 한국) ---------- */
+.aia-card{margin:0 0 14px;padding:14px 14px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.aia-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.aia-title{font-size:15.5px;font-weight:900;color:var(--text);letter-spacing:-.4px;line-height:1.3}
+.aia-sub{margin-top:3px;font-size:10.5px;font-weight:700;color:var(--text-muted);line-height:1.45}
+.aia-refresh{flex:0 0 auto;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:9px;padding:7px 10px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.aia-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:3px}
+.aia-tab{border:0;background:transparent;border-radius:8px;padding:8px 6px;font-size:12.5px;font-weight:800;color:var(--text-muted);cursor:pointer;font-family:inherit}
+.aia-tab.on{background:linear-gradient(180deg,#0F5248,#0A302B);color:#F6E3AB;font-weight:900}
+.aia-asof{margin:9px 1px 6px;font-size:10.8px;font-weight:700;color:var(--text-muted);line-height:1.5}
+.aia-list{display:grid;gap:6px}
+.aia-item{border:1px solid var(--border);border-radius:12px;background:var(--surface-2);padding:9px 10px}
+.aia-top{display:flex;align-items:center;gap:8px}
+.aia-rank{flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;background:var(--primary-weak);color:var(--primary)}
+.aia-nm{flex:1 1 0;min-width:0}
+.aia-nm b{display:block;font-size:12.8px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aia-nm i{display:block;font-style:normal;font-size:10.3px;font-weight:700;color:var(--text-muted)}
+.aia-px{flex:0 0 auto;text-align:right}
+.aia-px b{display:block;font-size:12px;font-weight:800;color:var(--text);white-space:nowrap}
+.aia-px i{display:block;font-style:normal;font-size:12px;font-weight:900;white-space:nowrap}
+.aia-px i.up{color:var(--green)}.aia-px i.down{color:var(--red)}.aia-px i.flat{color:var(--text-muted)}
+.aia-note{margin-top:6px;font-size:11px;font-weight:700;color:var(--text);line-height:1.5}
+.aia-gauge{margin-top:6px;display:flex;align-items:center;gap:6px}
+.aia-gauge-bar{flex:1 1 auto;height:7px;border-radius:999px;background:var(--border);overflow:hidden}
+.aia-gauge-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6FD8C4,#E7C35C 60%,#F08A72)}
+.aia-gauge-lbl{flex:0 0 auto;font-size:9.5px;font-weight:900;color:var(--text-muted);min-width:96px;text-align:right}
+.aia-addrow{display:flex;align-items:center;gap:6px;margin-top:7px;flex-wrap:wrap}
+.aia-add{border:1px solid #c9a653;background:linear-gradient(180deg,#FFF3CC,#F0DC9A);color:#4B3B0C;border-radius:9px;padding:6px 9px;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
+.aia-add:active{transform:translateY(1px)}
+.aia-added{font-size:10px;font-weight:800;color:var(--text-muted)}
+.aia-msg{margin:6px 0 0;font-size:10.5px;font-weight:800;color:var(--primary);min-height:14px}
+.aia-empty{padding:14px 6px;text-align:center;font-size:11px;font-weight:700;color:var(--text-muted)}
+.aia-foot{margin:9px 0 0;font-size:10.3px;line-height:1.55;color:var(--text-muted);font-weight:600}
+@media (prefers-color-scheme:dark){.aia-add{background:#3A341F;color:#F6E3AB;border-color:rgba(212,175,55,.5)}}
+@media (min-width:560px){.aia-card{padding:16px 18px 14px}.aia-title{font-size:17px}}
 </style>
 </head>
 <body>
@@ -2081,6 +2116,25 @@ body.adm-open{overflow:hidden}
     </div>
   </div>
   <!-- ══════════ 🏆 모의 종목 대결 (BATTLE:END) ══════════ -->
+
+  <!-- 🔍 AI 실시간 특이종목 분석 TOP 5 (🇺🇸 미국 · 🇰🇷 한국) — 공개 시세 변동 기반 자동 요약(참고용 · 투자 권유 아님) -->
+  <section class="aia-card" id="aiAnalyzeCard" aria-labelledby="aiaTitle">
+    <div class="aia-head">
+      <div style="min-width:0;">
+        <div class="aia-title" id="aiaTitle">🔍 AI 실시간 특이종목 분석 TOP 5</div>
+        <div class="aia-sub">※ 공개 시세 변동 기반 자동 요약(참고용 · 투자 권유 아님)</div>
+      </div>
+      <button type="button" class="aia-refresh" id="aiaRefresh" onclick="aiaReload()">🔄 새로고침</button>
+    </div>
+    <div class="aia-tabs" role="tablist" aria-label="미국·한국 특이종목 분석 TOP 5">
+      <button type="button" class="aia-tab on" role="tab" aria-selected="true" data-aia-market="us">🇺🇸 미국 TOP 5</button>
+      <button type="button" class="aia-tab" role="tab" aria-selected="false" data-aia-market="kr">🇰🇷 한국 TOP 5</button>
+    </div>
+    <div class="aia-asof" id="aiaAsof">기준 시각을 불러오는 중…</div>
+    <div class="aia-list" id="aiaList"></div>
+    <p class="aia-msg" id="aiaMsg" role="status" aria-live="polite"></p>
+    <p class="aia-foot">※ 공개 시세 변동 기반 자동 요약(참고용 · 투자 권유 아님) · 매수·매도 추천이나 목표가·진입 지시가 아닙니다. · ➕ 대결 담기로 🏆 AI 지수 이겨라! 내 포트폴리오(국내·미국 각 최대 10종목)에 바로 담을 수 있습니다.</p>
+  </section>
 
   <!-- 🔥 오늘의 등락률 상위 종목 (미국 10 · 한국 10) — 참고용 시세 현황 · 투자 권유 아님 -->
   <section class="wpm-card" id="moversCard" aria-labelledby="wpmTitle">
@@ -8419,7 +8473,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (d) {
           clearTimeout(timer);
-          if (d && d.movers){ btlLive = d; btlBuildStockSelect(); btlRender(); }
+          if (d && d.movers){ btlLive = d; btlBuildStockSelect(); btlRender(); aiaRender(); }
         })
         .catch(function () { clearTimeout(timer); });
     } catch (e) { clearTimeout(timer); }
@@ -8617,6 +8671,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
     btlUpdateCodeUi();
     btlPfRender();
     btlRender();
+    aiaRender();
     btlFetchData();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", btlInit);
@@ -9256,6 +9311,116 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
     });
     return true;
   };
+
+  /* =====================================================
+     🔍 AI 실시간 특이종목 분석 TOP 5 (🇺🇸 미국 · 🇰🇷 한국)
+     · 공개 시세(market-data.json)의 최신 등락률·변동폭을 정렬해 자동 요약 — 참고용 · 투자 권유 아님
+     · ➕ 대결 담기 → 🏆 AI 지수 이겨라! 내 포트폴리오에 바로 추가 (국내·미국 각 최대 10종목)
+     ===================================================== */
+  var aiaMarket = "us";
+  function aiaGaugePct(chg){ var a = Math.abs(Number(chg) || 0); return Math.max(4, Math.min(100, Math.round(a / 20 * 100))); }
+  function aiaLevel(a){ return a >= 15 ? "변동성 매우 큼" : a >= 7 ? "변동성 큼" : a >= 3 ? "변동성 보통" : "변동성 작음"; }
+  function aiaNoteOf(it, i, n, mkLabel){
+    var chg = Number(it.changePct) || 0, a = Math.abs(chg);
+    var sign = chg >= 0 ? "+" : "";
+    if (i === 0) return "오늘 " + sign + chg.toFixed(2) + "% — " + mkLabel + " 상위 " + n + "종목 중 등락률 1위 (" + aiaLevel(a) + ")";
+    if (i === 1) return "오늘 " + sign + chg.toFixed(2) + "% — " + mkLabel + " 2위 변동폭 · " + aiaLevel(a) + (it.priceText ? " · 현재가 " + it.priceText : "");
+    return "오늘 " + sign + chg.toFixed(2) + "% — " + mkLabel + " " + (i + 1) + "위 변동폭 · " + aiaLevel(a);
+  }
+  function aiaFindItem(mk, sym){
+    var md = moversData(), g = md && md.movers ? md.movers[mk] : null;
+    var found = null;
+    (g && g.items ? g.items : []).forEach(function (x) { if (!found && (x.symbol === sym || x.code === sym)) found = x; });
+    return found;
+  }
+  function aiaInPf(mk, sym){
+    var seg = mk === "kr" ? "kr" : "us";
+    var arr = btlPf[seg] || [];
+    var it = aiaFindItem(mk, sym);
+    if (!it) return false;
+    var sk = simKeyOfMover(it);
+    return arr.some(function (x) {
+      if (sk && x.kind === "sim" && x.sym === sk) return true;
+      return (x.kind === "mover" && x.sym === ("mv:" + mk + ":" + sym)) || x.ticker === sym;
+    });
+  }
+  window.aiaAdd = function (mk, sym) {
+    var msg = $("aiaMsg");
+    var it = aiaFindItem(mk, sym);
+    if (!it) { if (msg) msg.textContent = "종목 정보를 찾지 못했어요. 🔄 새로고침 후 다시 시도해 주세요."; return; }
+    var seg = mk === "kr" ? "kr" : "us";
+    var arr = btlPf[seg] || (btlPf[seg] = []);
+    if (aiaInPf(mk, sym)) { if (msg) msg.textContent = "이미 🏆 AI 지수 이겨라! 포트폴리오에 담긴 종목이에요."; return; }
+    if (arr.length >= 10) { if (msg) msg.textContent = "⚠️ " + (seg === "kr" ? "국내" : "미국") + " 대결은 최대 10종목까지 담을 수 있어요 (10/10 꽉 찼어요)."; return; }
+    var sk = simKeyOfMover(it);
+    var item;
+    if (sk) item = { kind: "sim", sym: sk, name: btlDisplayName({ kind: "sim", sym: sk }), ticker: simTicker(sk), market: "sim" };
+    else item = { kind: "mover", sym: "mv:" + mk + ":" + sym, name: it.name, ticker: it.symbol || it.code || sym, market: mk, pctAt: Number(it.changePct) };
+    arr.push(item);
+    btlPfSave(btlPf);
+    if (btlSeg === seg) btlPfRender();
+    aiaRender();
+    if (msg) msg.textContent = "✅ " + it.name + " → 🏆 AI 지수 이겨라! " + (seg === "kr" ? "🇰🇷 국내" : "🇺🇸 미국") + " 포트폴리오에 담김 (" + arr.length + "/10) — 🏆 대결 카드에서 확인하세요.";
+  };
+  function aiaRender(){
+    var listEl = $("aiaList");
+    if (!listEl) return;
+    var tabs = document.querySelectorAll("[data-aia-market]");
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-aia-market") === aiaMarket;
+      tabs[i].classList.toggle("on", on);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    var md = moversData();
+    var g = md && md.movers ? md.movers[aiaMarket] : null;
+    var asofEl = $("aiaAsof");
+    if (asofEl) asofEl.textContent = "기준 시각: " + (md && md.updated_at_kst_text ? md.updated_at_kst_text : "–") + (g && g.label ? " · " + g.label : "") + " · 출처: 공개 시세";
+    var items = (g && g.items ? g.items.slice() : []);
+    items.sort(function (a, b) { return Math.abs(Number(b.changePct) || 0) - Math.abs(Number(a.changePct) || 0); });
+    var top = items.slice(0, 5);
+    if (!top.length) { listEl.innerHTML = '<div class="aia-empty">표시할 시세 데이터가 없습니다. 🔄 새로고침을 눌러 주세요.</div>'; return; }
+    var mkLabel = aiaMarket === "kr" ? "한국" : "미국";
+    var h = "";
+    top.forEach(function (it, idx) {
+      var chg = Number(it.changePct) || 0;
+      var cls = chg > 0 ? "up" : (chg < 0 ? "down" : "flat");
+      var gp = aiaGaugePct(chg);
+      var sym = it.symbol || it.code || "";
+      var added = aiaInPf(aiaMarket, sym);
+      h += '<div class="aia-item">' +
+        '<div class="aia-top">' +
+          '<span class="aia-rank">' + (idx + 1) + '</span>' +
+          '<span class="aia-nm"><b>' + esc(it.name || sym) + '</b><i>' + esc(sym) + '</i></span>' +
+          '<span class="aia-px"><b>' + esc(it.priceText || "–") + '</b><i class="' + cls + '">' + (chg >= 0 ? "+" : "") + chg.toFixed(2) + '%</i></span>' +
+        '</div>' +
+        '<div class="aia-note">🤖 ' + esc(aiaNoteOf(it, idx, items.length, mkLabel)) + '</div>' +
+        '<div class="aia-gauge"><span class="aia-gauge-bar"><span class="aia-gauge-fill" style="width:' + gp + '%"></span></span><span class="aia-gauge-lbl">' + aiaLevel(Math.abs(chg)) + ' ' + gp + '%</span></div>' +
+        '<div class="aia-addrow">' +
+          '<button type="button" class="aia-add" data-aia-add="' + esc(aiaMarket + ":" + sym) + '">' + (added ? "✅ 담김" : "➕ 대결 담기") + '</button>' +
+          '<span class="aia-added">' + (added ? ((aiaMarket === "kr" ? "🇰🇷 국내" : "🇺🇸 미국") + " 포트폴리오에 담겨 있음") : "🏆 AI 지수 이겨라! 내 포트폴리오로") + '</span>' +
+        '</div>' +
+      '</div>';
+    });
+    listEl.innerHTML = h;
+  }
+  window.aiaReload = function () {
+    var msg = $("aiaMsg");
+    if (msg) msg.textContent = "🔄 최신 시세를 다시 불러오는 중…";
+    btlFetchData();
+    setTimeout(function () { aiaRender(); if (msg && msg.textContent.indexOf("불러오는") >= 0) msg.textContent = "✅ 최신 시세 기준으로 다시 정리했어요."; }, 1800);
+  };
+  document.addEventListener("click", function (e) {
+    if (!e.target || !e.target.closest) return;
+    var tb = e.target.closest("[data-aia-market]");
+    if (tb) { aiaMarket = tb.getAttribute("data-aia-market") === "kr" ? "kr" : "us"; aiaRender(); return; }
+    var ab = e.target.closest("[data-aia-add]");
+    if (ab) {
+      var v = ab.getAttribute("data-aia-add") || "";
+      var k = v.indexOf(":");
+      if (k > 0) aiaAdd(v.slice(0, k), v.slice(k + 1));
+    }
+  });
+  aiaRender();
 
   /* =====================================================
      📝 계좌개설 안내·문의 접수 (규정 준수)
