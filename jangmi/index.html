@@ -13359,7 +13359,13 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
   }
   function copy(text){
     var msg = $("w3Msg");
-    function done(ok){ if (msg) msg.textContent = ok ? "📋 공유 문구를 복사했습니다 — 카톡·문자에 붙여넣으세요." : "복사가 막혔습니다. 문구를 길게 눌러 직접 복사해 주세요."; }
+    function done(ok){
+      if (!msg) return;
+      if (ok){ msg.textContent = "📋 공유 문구를 복사했습니다 — 카톡·문자에 붙여넣으세요."; return; }
+      /* 카카오톡·인앱 브라우저처럼 복사가 막히는 화면: 문구를 그대로 보여 주고 길게 눌러 복사하게 한다 */
+      msg.innerHTML = '<textarea readonly rows="4" aria-label="공유 문구" style="width:100%;box-sizing:border-box;font:700 11px/1.5 Pretendard,-apple-system,sans-serif;color:#1B241F;background:#FBF8F2;border:1px solid #E4DCC8;border-radius:8px;padding:7px;margin-bottom:4px;-webkit-user-select:text;user-select:text">' + esc(text) + '</textarea>' +
+        '<span>복사가 막히는 화면입니다 — 위 문구를 길게 눌러 직접 복사해 주세요.</span>';
+    }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
