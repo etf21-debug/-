@@ -8620,6 +8620,8 @@ window.jmSha256 = (function(){
     badge = null;
     closeDetail();
     closeVisitors();
+    /* 📊 방문통계 요약 버튼은 관리자 모드에서만 — 잠그면 함께 사라지게 한다 */
+    try { if (window.JMDB && typeof window.JMDB.adminGone === "function") window.JMDB.adminGone(); } catch(e){}
   }
   function unlock(code){
     on = true;
@@ -11600,6 +11602,16 @@ window.JMADM = (function(){
     }
   } catch(e){}
 
+  /* ①-2 관리자 잠금·입장 잠금 → '📊 방문통계' 버튼 표시도 함께 지운다 */
+  try {
+    if (window.JM_SEC && typeof window.JM_SEC.lock === "function" && !window.JM_SEC.lock.__jmdb){
+      var lock0 = window.JM_SEC.lock;
+      var lock1 = function(){ try { sessionStorage.removeItem(AKEY); } catch(e){} killFab(); return lock0.apply(this, arguments); };
+      lock1.__jmdb = 1;
+      window.JM_SEC.lock = lock1;
+    }
+  } catch(e){}
+
   /* ② 매물 조회 — 고객이 매물 카드를 눌렀을 때 */
   function cardName(card){
     var i = parseInt(card.getAttribute("data-jm-idx"), 10);
@@ -11738,13 +11750,16 @@ window.JMADM = (function(){
     b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); openBox(); });
     document.body.appendChild(b);
   }
+  function killFab(){ var b = document.getElementById("jmvFab"); if (b && b.parentNode) b.parentNode.removeChild(b); }
   function bootFab(){ try { makeFab(); } catch(e){} }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootFab);
   else bootFab();
 
   window.JMDB = { send: send, summary: summary, endpoint: EP, ref: function(){ return REF; },
                   /* 관리자 PIN 인증 직후 호출 — 같은 화면에서 바로 📊 버튼을 띄운다 */
-                  adminHere: function(){ try { sessionStorage.setItem(AKEY, "1"); } catch(e){} makeFab(); } };
+                  adminHere: function(){ try { sessionStorage.setItem(AKEY, "1"); } catch(e){} makeFab(); },
+                  /* 관리자 잠금 직후 호출 — 표시를 남기지 않는다 */
+                  adminGone: function(){ try { sessionStorage.removeItem(AKEY); } catch(e){} killFab(); } };
 })();
 </script>
 <!-- ══════════ 📊 익명 방문통계 (JMDB:END) ══════════ -->
