@@ -1957,6 +1957,33 @@ var JM_SEC = (function(){
 
 </head>
 <body>
+<!-- ══════════ 🏢 0. 사무소 표준 설정 · OFFICE_CONFIG (표준 구조 / 2026-12-17) ══════════
+     ▶ 장미부동산(jangmi)과 같은 표준입니다. 다른 부동산 앱도 이 블록만 바꾸면 동일하게 동작합니다.
+     ▶ 사무소 정보·연락처·테마·방문통계(구글시트 DB) 주소를 이곳에서만 관리합니다.
+     ▶ 방문통계 시트는 '본사'가 따로 관리합니다 — 시트 주소는 고객·타사 화면에 노출하지 않습니다(visitorSheetUrl 비움).
+     ▶ 이 파일의 기존 기능(매물·입장코드·문의·쇼츠·관리자 292500)은 그대로이며, 방문통계만 이 값을 읽습니다.
+     ═══════════════════════════════════════════════════════════════════════════════════════ -->
+<script id="office-config">
+window.OFFICE_CONFIG = {
+  officeName: "24부동산중개법인(주)",
+  shortName: "24부동산",
+  repName: "박성아",
+  regNo: "46130-2019-00030",
+  tel: "061-682-3456",
+  mobile: "010-5681-0459",
+  addr: "전남 여수시 웅남2길 6(웅천동)",
+  siteRoot: "https://wangpro.kr/24/jangmi/",
+  themePrimary: "#12312B",
+  themeAccent: "#D4AF37",
+  customerCode: "2925",
+  adminCode: "292500",
+  isHq: false,                 /* 본사(왕교수)가 아니라 개별 사무소 화면 — 시트 주소는 숨긴다 */
+  visitorEndpoint: "https://script.google.com/macros/s/AKfycbzqOGqbK0Rk9_n5j8WFgyKopDDVDyfPeCDz-YhR0eA-LPOdEYJy7JS4w8GYSmEs4B_5/exec",
+  visitorSheetUrl: "",         /* 본사 전용 — 고객·타사 관리자 화면에 노출하지 않음 */
+  visitorSheetName: "24부동산(박성아) 익명 방문통계 DB",
+  visitorSummary: true
+};
+</script>
 <!-- ① 🛡️ 1단계 : 열람 목적 동의 게이트 (동의 전에는 이 화면만 보입니다 · 코드 입력 없음) -->
 <div id="jmGate" role="dialog" aria-modal="true" aria-labelledby="jmGateTitle">
   <div class="jmg-card">
@@ -10085,6 +10112,7 @@ window.JMADM = (function(){
       '<button type="button" class="jmadm-tab" data-tab="list">📋 매물 관리 <em id="jmadmCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="co">🤝 공동중개 <em id="jmadmCoCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="sync">📤 반영·영업자료</button>' +
+      '<button type="button" class="jmadm-tab" data-tab="visit">📊 방문통계</button>' +
       '</div>';
   }
   function formHtml(){
@@ -10461,6 +10489,79 @@ window.JMADM = (function(){
     paintGuard();
   }
 
+  /* ══════════ 📊 방문통계 요약 (본사 구글시트 익명 통계 · 개인정보 0건) ══════════
+     · 관리자(292500) 패널 안에서만 보인다. 일반 고객 화면에는 아무 것도 없다.
+     · 통계는 본사 시트에 쌓인 익명 이벤트를 읽기 전용(?action=summary)으로 받아 표시한다.
+     · 시트 주소는 본사만 관리하므로 이 화면에는 링크를 두지 않는다. */
+  var VIS = { busy: false, at: null };
+  function visitHtml(){
+    return '<div class="jmadm-sec">' +
+      '<h4>📊 방문통계 요약 <span class="jmv-stamp" id="jmvStamp">불러오는 중…</span></h4>' +
+      '<div class="jmv-tiles">' +
+        '<div class="jmv-tile"><i>오늘 방문</i><b id="jmvT1">–</b></div>' +
+        '<div class="jmv-tile"><i>누적 방문</i><b id="jmvT2">–</b></div>' +
+        '<div class="jmv-tile"><i>오늘 매물조회</i><b id="jmvT3">–</b></div>' +
+        '<div class="jmv-tile"><i>오늘 문의클릭</i><b id="jmvT4">–</b></div>' +
+      '</div>' +
+      '<div class="jmv-sub">🔥 인기 매물 TOP 5 <em>조회 기준</em></div>' +
+      '<ol class="jmv-top" id="jmvTop"><li class="jmv-empty">아직 조회 기록이 없습니다</li></ol>' +
+      '<div class="jmv-sub">🕒 최근 익명 방문 기록 <em>최대 10건</em></div>' +
+      '<div class="jmv-log" id="jmvLog"><div class="jmv-empty">아직 기록이 없습니다</div></div>' +
+      '<div class="jmv-btnrow"><button type="button" id="jmvRefresh">🔄 새로고침</button></div>' +
+      '<p class="jmv-note">IP·이름·전화번호 없이 <b>시각·기기·유입경로·이벤트·매물명</b>만 집계합니다. 기록지(구글시트)는 본사에서만 관리합니다.</p>' +
+      '</div>';
+  }
+  function jmvEsc(v){
+    return String(v == null ? "" : v).replace(/[&<>"]/g, function(c){
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
+    });
+  }
+  function jmvPaint(d){
+    if (!d || d.ok === false){ var st0 = $("jmvStamp"); if (st0) st0.textContent = "불러오기 실패 — 잠시 뒤 새로고침"; return; }
+    if ($("jmvT1")) $("jmvT1").textContent = d.todayVisits != null ? d.todayVisits : "–";
+    if ($("jmvT2")) $("jmvT2").textContent = d.totalVisits != null ? d.totalVisits : "–";
+    if ($("jmvT3")) $("jmvT3").textContent = d.todayViews != null ? d.todayViews : "–";
+    if ($("jmvT4")) $("jmvT4").textContent = d.todayInquiries != null ? d.todayInquiries : "–";
+    var top = $("jmvTop");
+    if (top){
+      var arr = (d.topListings || []).slice(0, 5), h = "";
+      for (var i = 0; i < arr.length; i++){
+        h += '<li><span class="n">' + (i + 1) + '</span><span class="t">' + jmvEsc(arr[i].name) + '</span><span class="c">' + (arr[i].n || 0) + '회</span></li>';
+      }
+      top.innerHTML = h || '<li class="jmv-empty">아직 조회 기록이 없습니다</li>';
+    }
+    var log = $("jmvLog");
+    if (log){
+      var evs = (d.recentEvents || []).slice(0, 10), h2 = "";
+      for (var j = 0; j < evs.length; j++){
+        var e = evs[j];
+        h2 += '<div class="row"><span class="ts">' + jmvEsc(String(e.ts || "").slice(5, 16)) + '</span>' +
+              '<span class="ev">' + jmvEsc(e.event) + '</span>' +
+              '<span class="dv">' + jmvEsc(e.device) + '</span>' +
+              '<span class="rf">' + jmvEsc(e.ref || "직접") + '</span>' +
+              (e.prop ? '<span class="pp">' + jmvEsc(e.prop) + '</span>' : '') + '</div>';
+      }
+      log.innerHTML = h2 || '<div class="jmv-empty">아직 기록이 없습니다</div>';
+    }
+    var st = $("jmvStamp");
+    if (st){
+      var t = String(d.generatedAt || "");
+      st.textContent = "기준 " + (t ? t.slice(5, 16) : "-") + " · 누적 이벤트 " + (d.totalEvents || 0) + "건";
+    }
+    VIS.at = Date.now();
+  }
+  function paintVisit(){
+    if (VIS.busy) return;
+    var st = $("jmvStamp");
+    if (!window.JMDB || typeof window.JMDB.summary !== "function"){
+      if (st) st.textContent = "통계 연결 없음"; return;
+    }
+    VIS.busy = true;
+    if (st) st.textContent = "불러오는 중…";
+    window.JMDB.summary(function(d){ VIS.busy = false; jmvPaint(d); },
+                        function(){ VIS.busy = false; jmvPaint(null); });
+  }
+
   function build(){
     ov = document.createElement("div");
     ov.className = "jmadm-ov";
@@ -10473,6 +10574,7 @@ window.JMADM = (function(){
       '<div class="jmadm-view" id="jmadmViewList" hidden>' + listHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewSync" hidden>' + syncHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewCo" hidden>' + coHtml() + '</div>' +
+      '<div class="jmadm-view" id="jmadmViewVisit" hidden>' + visitHtml() + '</div>' +
       '</div>' +
       '<div class="jmadm-foot2">' +
         '<button type="button" id="jmAdmVis">👀 방문자 현황</button>' +
@@ -10480,6 +10582,7 @@ window.JMADM = (function(){
       '</div></div>';
     document.body.appendChild(ov);
     ov.addEventListener("click", function(e){ if (e.target === ov) close(); });
+    if ($("jmvRefresh")) $("jmvRefresh").addEventListener("click", function(){ paintVisit(); });
     $("jmadmClose").addEventListener("click", close);
 
     /* 🤝 공동중개 탭 */
@@ -10601,6 +10704,8 @@ window.JMADM = (function(){
     $("jmadmViewList").hidden = (A.tab !== "list");
     $("jmadmViewSync").hidden = (A.tab !== "sync");
     $("jmadmViewCo").hidden = (A.tab !== "co");
+    if ($("jmadmViewVisit")) $("jmadmViewVisit").hidden = (A.tab !== "visit");
+    if (A.tab === "visit") paintVisit();
     if (A.tab === "list") paintList();
     if (A.tab === "sync") paintJson();
     if (A.tab === "co"){ paintCo(); paintCoOptions(); }
@@ -11348,5 +11453,289 @@ window.JMADM = (function(){
 </script>
 <!-- JMADM:END -->
 
+<!-- ══════════ 📊 방문통계 카드 스타일 (관리자 292500 패널 전용) ══════════ -->
+<style>
+  .jmv-stamp{ float:right; font-size:9.5px; font-weight:800; color:#8A8272; letter-spacing:-.2px }
+  .jmv-tiles{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:2px 0 10px }
+  .jmv-tile{ border:1px solid #E8E1D2; border-radius:11px; background:#FBF8F1; padding:9px 10px }
+  .jmv-tile i{ display:block; font-style:normal; font-size:10.5px; font-weight:800; color:#7A7568 }
+  .jmv-tile b{ display:block; margin-top:2px; font-size:19px; font-weight:900; color:#12312B; letter-spacing:-.5px }
+  .jmv-sub{ font-size:11px; font-weight:900; color:#12312B; margin:11px 0 6px }
+  .jmv-sub em{ font-style:normal; font-weight:700; color:#8A8272; font-size:10px }
+  .jmv-top{ list-style:none; margin:0; padding:0 }
+  .jmv-top li{ display:flex; gap:7px; align-items:center; padding:6px 0; border-bottom:1px dashed #EFE7D6; font-size:11.5px }
+  .jmv-top li:last-child{ border-bottom:0 }
+  .jmv-top .n{ flex:0 0 18px; height:18px; line-height:18px; text-align:center; border-radius:9px; background:#12312B; color:#F0DC9A; font-size:10px; font-weight:900 }
+  .jmv-top .t{ flex:1 1 auto; min-width:0; font-weight:800; color:#2B332E; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .jmv-top .c{ flex:0 0 auto; font-weight:900; color:#A9822C; font-size:11px }
+  .jmv-log{ border:1px solid #E8E1D2; border-radius:11px; background:#fff; padding:5px 8px; max-height:240px; overflow:auto; -webkit-overflow-scrolling:touch }
+  .jmv-log .row{ display:flex; flex-wrap:wrap; gap:5px; align-items:center; padding:5px 0; border-bottom:1px dashed #F1EADA; font-size:10.5px }
+  .jmv-log .row:last-child{ border-bottom:0 }
+  .jmv-log .ts{ font-weight:900; color:#12312B }
+  .jmv-log .ev{ background:#EAF3EE; color:#14532D; border-radius:6px; padding:1px 5px; font-weight:900 }
+  .jmv-log .dv,.jmv-log .rf{ color:#7A7568; font-weight:800 }
+  .jmv-log .pp{ flex:1 1 100%; color:#4B5248; font-weight:700; line-height:1.4 }
+  .jmv-empty{ color:#9A9384; font-weight:800; font-size:11px; padding:7px 2px }
+  .jmv-btnrow{ display:flex; gap:7px; margin:10px 0 0 }
+  .jmv-btnrow button{ flex:1 1 0; border:1px solid #DED5C1; border-radius:11px; background:#FFFDF8; color:#12312B; font-size:12px; font-weight:900; padding:10px; min-height:40px; cursor:pointer }
+  .jmv-btnrow button:active{ background:#F3EFE4 }
+  .jmv-note{ margin:8px 0 2px; font-size:10.5px; color:#8A8272; font-weight:700; line-height:1.5 }
+  #jmvFab{ position:fixed; left:12px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:10990;
+    width:44px; height:44px; border-radius:50%; border:1px solid rgba(212,175,55,.8); background:#12312B; color:#F0DC9A;
+    font-size:18px; line-height:1; box-shadow:0 6px 18px rgba(4,17,15,.35); cursor:pointer }
+  .jmv-ov{ position:fixed; inset:0; z-index:11020; display:none; align-items:flex-end; justify-content:center;
+    background:rgba(4,17,15,.72); padding:0 }
+  .jmv-card{ width:100%; max-width:560px; max-height:86vh; display:flex; flex-direction:column;
+    background:#FFFDF8; border:1px solid rgba(212,175,55,.55); border-radius:16px 16px 0 0; overflow:hidden }
+  .jmv-head{ display:flex; align-items:center; gap:8px; padding:12px 13px; background:#12312B; color:#F3E3A9 }
+  .jmv-head b{ font-size:13.5px; font-weight:900 }
+  .jmv-head .jmv-stamp{ float:none; margin-left:auto; color:#E8D79F; opacity:.95 }
+  .jmv-x{ border:0; background:rgba(255,255,255,.14); color:#fff; width:30px; height:30px; border-radius:9px; font-size:14px; font-weight:900; cursor:pointer }
+  .jmv-body{ padding:12px 13px calc(16px + env(safe-area-inset-bottom)); overflow:auto; -webkit-overflow-scrolling:touch }
+  @media(min-width:560px){ .jmv-ov{ align-items:center; padding:20px } .jmv-card{ border-radius:16px } }
+</style>
+
+<!-- ══════════ 📊 익명 방문통계 → 구글시트 DB (JMDB:START · 24부동산 전용) ══════════
+     · 개인정보 없음: 시각(서버가 KST로 기록)·앱구분·기기·유입경로(호스트만)·이벤트·매물명만 전송합니다.
+       IP·이름·전화번호·쿠키 ID·검색어·주소 전체는 보내지 않습니다.
+     · 전송이 막히거나 늦어도 화면은 그대로입니다(sendBeacon → fetch keepalive, 응답은 무시).
+     · 기록지: 구글시트 '24부동산(박성아) 익명 방문통계 DB' (본사 전용 · 이 화면에는 주소를 노출하지 않음)
+     · 통계 요약: 웹앱 ?action=summary (JSONP) → 관리자(292500) 패널 '📊 방문통계' 탭
+     · 끝 -->
+<script>
+(function(){
+  "use strict";
+  var CFG = window.OFFICE_CONFIG || {};
+  var EP = CFG.visitorEndpoint || "";
+  var SSK = "JM24_DB_SESSION_V1";
+
+  function isMobile(){
+    try { if (window.matchMedia && !window.matchMedia("(pointer:fine)").matches) return true; } catch(e){}
+    if (window.innerWidth && window.innerWidth > 820) return false;
+    return /Android|iPhone|iPad|iPod|Mobile|SamsungBrowser|Opera Mini/i.test(navigator.userAgent || "");
+  }
+  /* 유입경로 — 호스트 이름만(utm_source/utm_medium 이 있으면 그것만). 주소 전체는 보내지 않음 */
+  function readRef(){
+    try {
+      var q = new URLSearchParams(location.search || "");
+      var u = (q.get("utm_source") || "").trim(), m = (q.get("utm_medium") || "").trim();
+      if (u || m) return ("utm:" + u + (m ? "/" + m : "")).slice(0, 80);
+    } catch(e){}
+    try {
+      if (document.referrer){
+        var h = new URL(document.referrer).hostname.replace(/^www\./, "");
+        var mine = location.hostname.replace(/^www\./, "");
+        if (h && h !== mine) return h.slice(0, 80);
+      }
+    } catch(e){}
+    return "직접";
+  }
+  var REF = readRef();
+
+  function send(ev, prop){
+    if (!EP) return;
+    var rec = {
+      event: ev, app: "웹",
+      device: isMobile() ? "모바일" : "PC",
+      ref: REF,
+      prop: String(prop || "").replace(/\s+/g, " ").trim().slice(0, 60)
+    };
+    try {
+      var body = JSON.stringify(rec);
+      if (navigator.sendBeacon){
+        try {
+          if (navigator.sendBeacon(EP, new Blob([body], { type: "text/plain;charset=utf-8" }))) return;
+        } catch(e){}
+      }
+      fetch(EP, { method: "POST", mode: "no-cors", keepalive: true,
+                  headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body })
+        .catch(function(){});
+    } catch(e){}
+  }
+
+  /* 방문 — 같은 브라우저·같은 세션에서 1회만 */
+  try {
+    if (sessionStorage.getItem(SSK) !== "1"){ sessionStorage.setItem(SSK, "1"); send("방문", ""); }
+  } catch(e){ send("방문", ""); }
+
+  function wrap(name, after){
+    var f = window[name];
+    if (typeof f !== "function" || f.__jmdb) return;
+    var w = function(){
+      var r = f.apply(this, arguments);
+      try { after.apply(this, arguments); } catch(e){}
+      return r;
+    };
+    w.__jmdb = 1;
+    try { window[name] = w; } catch(e){}
+  }
+
+  /* ① 입장코드 해제 — 고객 코드만 (관리자 코드 292500 제외)
+     + 관리자 코드(292500)로 열면 '📊 방문통계' 버튼을 띄울 표시를 남긴다(개인정보 없는 익명 통계만). */
+  var AKEY = "24jm_visit_admin";
+  function isAdminCode(){ try { return sessionStorage.getItem(AKEY) === "1"; } catch(e){ return false; } }
+  try {
+    if (window.JM_SEC && typeof window.JM_SEC.enter === "function" && !window.JM_SEC.enter.__jmdb){
+      var enter0 = window.JM_SEC.enter;
+      var enter1 = function(code){
+        var r = enter0.apply(this, arguments);
+        try {
+          var c = String(code).replace(/\D/g, "");
+          if (c === (CFG.adminCode || "292500")){ try { sessionStorage.setItem(AKEY, "1"); } catch(e){} }
+          if (r && r.ok && c !== (CFG.adminCode || "292500")) send("입장코드해제", "");
+        } catch(e){}
+        return r;
+      };
+      enter1.__jmdb = 1;
+      window.JM_SEC.enter = enter1;
+    }
+  } catch(e){}
+
+  /* ② 매물 조회 — 고객이 매물 카드를 눌렀을 때 */
+  function cardName(card){
+    var i = parseInt(card.getAttribute("data-jm-idx"), 10);
+    try {
+      var it = card.classList.contains("bcard")
+        ? ((typeof TODAY_BARGAINS !== "undefined" && TODAY_BARGAINS[i]) ? TODAY_BARGAINS[i] : null)
+        : ((typeof LISTINGS !== "undefined" && LISTINGS[i]) ? LISTINGS[i] : null);
+      if (it) return it.title + " · " + it.dong + " (" + it.type + " " + it.price + ")";
+    } catch(e){}
+    return "매물카드";
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (document.body.classList.contains("jm-admin")) return;
+    var card = t.closest(".lcard, .bcard");
+    if (!card) return;
+    if (t.closest("button, a")) return;
+    send("매물조회", cardName(card));
+  }, true);
+
+  /* ③ 매물 문의 클릭 */
+  wrap("inquireItem", function(text){ send("문의클릭", text || ""); });
+
+  /* ④ 쇼츠 제작 — 쇼츠 화면이 실제로 열렸을 때만 */
+  wrap("jsxOpen", function(mode, idx){
+    var m = document.getElementById("jsxModal");
+    if (!m || m.style.display !== "block") return;
+    var prop = "";
+    try {
+      if (mode === "one" && typeof LISTINGS !== "undefined" && LISTINGS[idx | 0]){
+        prop = LISTINGS[idx | 0].title + " · " + LISTINGS[idx | 0].dong;
+      }
+    } catch(e){}
+    send("쇼츠제작", prop);
+  });
+
+  /* ── 📊 통계 요약 읽기 (JSONP — Apps Script 응답 헤더를 바꿀 수 없어 script 태그 방식이 가장 확실) ── */
+  var seq = 0;
+  function summary(ok, fail){
+    if (!EP){ if (fail) fail(); return; }
+    var name = "jmvCb" + (++seq) + "_" + Math.floor(Math.random() * 1e6);
+    var s = document.createElement("script");
+    var done = false;
+    var tm = setTimeout(function(){ if (done) return; done = true; cleanup(); if (fail) fail(); }, 9000);
+    function cleanup(){
+      clearTimeout(tm);
+      try { delete window[name]; } catch(e){ window[name] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
+    window[name] = function(d){ if (done) return; done = true; cleanup(); if (ok) ok(d); };
+    s.onerror = function(){ if (done) return; done = true; cleanup(); if (fail) fail(); };
+    s.src = EP + (EP.indexOf("?") < 0 ? "?" : "&") + "action=summary&callback=" + name + "&_=" + Date.now();
+    (document.body || document.documentElement).appendChild(s);
+  }
+
+  /* ── 📊 관리자 코드(292500)로 연 화면에만 보이는 '방문통계 요약' 버튼 + 창 ── */
+  function esc(v){ return String(v == null ? "" : v).replace(/[&<>"]/g, function(c){ return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  function boxHtml(){
+    return '<div class="jmv-ov" role="dialog" aria-modal="true" aria-label="방문통계 요약">' +
+      '<div class="jmv-card">' +
+        '<div class="jmv-head"><b>📊 방문통계 요약</b><span class="jmv-stamp" id="jmvFStamp">불러오는 중…</span>' +
+          '<button type="button" class="jmv-x" id="jmvFX" aria-label="닫기">✕</button></div>' +
+        '<div class="jmv-body">' +
+          '<div class="jmv-tiles">' +
+            '<div class="jmv-tile"><i>오늘 방문</i><b id="jmvFT1">–</b></div>' +
+            '<div class="jmv-tile"><i>누적 방문</i><b id="jmvFT2">–</b></div>' +
+            '<div class="jmv-tile"><i>오늘 매물조회</i><b id="jmvFT3">–</b></div>' +
+            '<div class="jmv-tile"><i>오늘 문의클릭</i><b id="jmvFT4">–</b></div>' +
+          '</div>' +
+          '<div class="jmv-sub">🔥 인기 매물 TOP 5 <em>조회 기준</em></div>' +
+          '<ol class="jmv-top" id="jmvFTop"><li class="jmv-empty">아직 조회 기록이 없습니다</li></ol>' +
+          '<div class="jmv-sub">🕒 최근 익명 방문 기록 <em>최대 10건</em></div>' +
+          '<div class="jmv-log" id="jmvFLog"><div class="jmv-empty">아직 기록이 없습니다</div></div>' +
+          '<div class="jmv-btnrow"><button type="button" id="jmvFRefresh">🔄 새로고침</button></div>' +
+          '<p class="jmv-note">IP·이름·전화번호 없이 <b>시각·기기·유입경로·이벤트·매물명</b>만 집계합니다. 기록지(구글시트)는 본사에서만 관리합니다.</p>' +
+        '</div>' +
+      '</div></div>';
+  }
+  var fabBox = null, fabBusy = false;
+  function paintBox(d){
+    if (!d || d.ok === false){ if (document.getElementById("jmvFStamp")) document.getElementById("jmvFStamp").textContent = "불러오기 실패 — 새로고침"; return; }
+    function set(id, v){ var n = document.getElementById(id); if (n) n.textContent = (v == null ? "–" : v); }
+    set("jmvFT1", d.todayVisits); set("jmvFT2", d.totalVisits); set("jmvFT3", d.todayViews); set("jmvFT4", d.todayInquiries);
+    var top = document.getElementById("jmvFTop");
+    if (top){
+      var arr = (d.topListings || []).slice(0, 5), h = "";
+      for (var i = 0; i < arr.length; i++){
+        h += '<li><span class="n">' + (i + 1) + '</span><span class="t">' + esc(arr[i].name) + '</span><span class="c">' + (arr[i].n || 0) + '회</span></li>';
+      }
+      top.innerHTML = h || '<li class="jmv-empty">아직 조회 기록이 없습니다</li>';
+    }
+    var log = document.getElementById("jmvFLog");
+    if (log){
+      var evs = (d.recentEvents || []).slice(0, 10), h2 = "";
+      for (var j = 0; j < evs.length; j++){
+        var e = evs[j];
+        h2 += '<div class="row"><span class="ts">' + esc(String(e.ts || "").slice(5, 16)) + '</span>' +
+              '<span class="ev">' + esc(e.event) + '</span>' +
+              '<span class="dv">' + esc(e.device) + '</span>' +
+              '<span class="rf">' + esc(e.ref || "직접") + '</span>' +
+              (e.prop ? '<span class="pp">' + esc(e.prop) + '</span>' : '') + '</div>';
+      }
+      log.innerHTML = h2 || '<div class="jmv-empty">아직 기록이 없습니다</div>';
+    }
+    var st = document.getElementById("jmvFStamp");
+    if (st){ var t = String(d.generatedAt || ""); st.textContent = "기준 " + (t ? t.slice(5, 16) : "-") + " · 누적 " + (d.totalEvents || 0) + "건"; }
+  }
+  function loadBox(){
+    if (fabBusy) return;
+    var st = document.getElementById("jmvFStamp");
+    if (st) st.textContent = "불러오는 중…";
+    fabBusy = true;
+    summary(function(d){ fabBusy = false; paintBox(d); }, function(){ fabBusy = false; paintBox(null); });
+  }
+  function openBox(){
+    if (!fabBox){
+      fabBox = document.createElement("div");
+      fabBox.innerHTML = boxHtml();
+      fabBox = fabBox.firstChild;
+      document.body.appendChild(fabBox);
+      fabBox.addEventListener("click", function(e){ if (e.target === fabBox) closeBox(); });
+      document.getElementById("jmvFX").addEventListener("click", closeBox);
+      document.getElementById("jmvFRefresh").addEventListener("click", loadBox);
+    }
+    fabBox.style.display = "flex";
+    loadBox();
+  }
+  function closeBox(){ if (fabBox) fabBox.style.display = "none"; }
+  function makeFab(){
+    if (!isAdminCode() || document.getElementById("jmvFab")) return;
+    var b = document.createElement("button");
+    b.id = "jmvFab"; b.type = "button";
+    b.setAttribute("aria-label", "방문통계 요약 열기");
+    b.textContent = "📊";
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); openBox(); });
+    document.body.appendChild(b);
+  }
+  function bootFab(){ try { makeFab(); } catch(e){} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootFab);
+  else bootFab();
+
+  window.JMDB = { send: send, summary: summary, endpoint: EP, ref: function(){ return REF; } };
+})();
+</script>
+<!-- ══════════ 📊 익명 방문통계 (JMDB:END) ══════════ -->
 </body>
 </html>
