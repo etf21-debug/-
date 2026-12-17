@@ -2845,7 +2845,7 @@ var JM_SEC = (function(){
 
     <textarea id="jsxCopyBox" readonly rows="6" style="display:none;width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid rgba(212,175,55,.4);background:#061F1B;color:#EAF2ED;font-size:11.5px;line-height:1.55;font-family:inherit;resize:vertical;"></textarea>
 
-    <p style="font-size:11.5px;color:#93A9A1;margin:10px 0 0;line-height:1.6;">※ 9:16 세로 영상입니다. 휴대폰에 저장한 뒤 유튜브 쇼츠·틱톡·당근에 올리면 됩니다. 🔊 목소리를 켜면 매물 설명이 한국어 음성으로 나오고 저장한 영상에도 함께 들어갑니다. 하단에 장미공인중개사사무소 법정 표기(등록번호)와 연락처가 함께 들어갑니다.</p>
+    <p style="font-size:11.5px;color:#93A9A1;margin:10px 0 0;line-height:1.6;">※ 9:16 세로 영상입니다. 휴대폰에 저장한 뒤 유튜브 쇼츠·틱톡·당근에 올리면 됩니다. 🔊 목소리를 켜면 매물 설명이 한국어 음성으로 나오고 저장한 영상에도 함께 들어갑니다. 하단에 장미공인중개사사무소 법정 표기(등록번호)와 연락처, 그리고 <b>「제작일 기준 · 최신/거래완료 여부는 장미앱 확인 · 무단 재배포 시 책임 없음」</b> 안내가 작은 반투명 글씨로 함께 들어갑니다.</p>
   </div>
 </div>
 <!-- JSX:MODAL:END -->
@@ -6463,6 +6463,7 @@ var JSX_LEGAL1 = "장미공인중개사사무소 · 대표 유옥 · 등록번�
 var JSX_LEGAL2 = "061-684-2220 · 유옥 대표 010-4605-2925";
 var JSX_UMI = "소제지구 중흥S-클래스 우미린 분양·전매 상담 061-684-2220";
 var JSX_SITE = "wangpro.kr/jangmi/";
+var JSX_MARK = "※ 제작일 기준 · 최신/거래완료 여부는 장미앱(wangpro.kr/jangmi/) 확인 · 무단 재배포 시 책임 없음";
 
 function jsxToday() {
   var d = new Date();
@@ -7015,6 +7016,22 @@ function jsxChrome(ctx, t) {
   ctx.fillRect(56, 1222, 608, 4);
   ctx.fillStyle = "rgba(212,175,55,.9)";
   ctx.fillRect(56, 1222, 608 * pct, 4);
+
+  /* 하단 반투명 마크 — 매물 정보·법정 표기를 가리지 않게 맨 아래 한 줄로만 */
+  ctx.save();
+  var mfont = "600 11px Pretendard, sans-serif";
+  ctx.font = mfont;
+  var mw = ctx.measureText(JSX_MARK).width;
+  if (mw > 596){ mfont = "600 9.5px Pretendard, sans-serif"; ctx.font = mfont; mw = ctx.measureText(JSX_MARK).width; }
+  if (mw > 596){ mfont = "600 8.5px Pretendard, sans-serif"; ctx.font = mfont; mw = ctx.measureText(JSX_MARK).width; }
+  var bww = Math.min(620, Math.round(mw) + 24), bxx = 360 - bww / 2;
+  ctx.fillStyle = "rgba(4,20,17,.42)";
+  jsxRound(ctx, bxx, 1230, bww, 22, 11);
+  ctx.fill();
+  ctx.textBaseline = "middle";
+  jsxText(ctx, JSX_MARK, 360, 1241, mfont, "rgba(214,227,218,.66)", "center");
+  ctx.textBaseline = "alphabetic";
+  ctx.restore();
 }
 
 /* ---------- 장면: 인트로 ---------- */
