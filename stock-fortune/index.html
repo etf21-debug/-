@@ -625,6 +625,22 @@
     padding:12px 8px; border:2px solid #E4DCCB; border-radius:13px; background:#fff; color:#0D3B34; font-variant-numeric:tabular-nums; }
   .secg-code:focus{ outline:none; border-color:#D4AF37; box-shadow:0 0 0 4px rgba(212,175,55,.16); }
   .secg-code.bad{ border-color:#C85A53; box-shadow:0 0 0 4px rgba(200,90,83,.13); }
+
+  /* 🔑 입장 코드 안내 배지 + 자동 입력 (2026-12-18 · 코드 6386 통일) */
+  .secg-hint{ margin:2px 0 15px; padding:12px 12px 11px; border-radius:14px;
+    background:linear-gradient(160deg,#0F4438,#0B3229 60%,#082923); border:1px solid rgba(212,175,55,.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07); }
+  .secg-hinttop{ display:flex; align-items:center; justify-content:center; gap:7px; margin:0;
+    font-size:13px; font-weight:900; letter-spacing:-.3px; color:#FFF0BE; }
+  .secg-hinttop b{ display:inline-block; padding:3px 11px 4px; border-radius:9px; font-size:17px; font-weight:900;
+    letter-spacing:2px; text-indent:2px; color:#0B2A24; background:linear-gradient(180deg,#F3E3A6,#D4AF37);
+    box-shadow:0 3px 10px rgba(169,130,44,.34); font-variant-numeric:tabular-nums; }
+  .secg-hintsub{ margin:7px 0 0; font-size:11px; line-height:1.6; font-weight:700; text-align:center; color:#E7E0CE; }
+  .secg-hintsub b{ color:#FFE9A8; font-weight:900; }
+  .secg-fill{ display:block; width:100%; margin-top:9px; border:1px solid rgba(212,175,55,.65); border-radius:11px;
+    padding:10px 8px; cursor:pointer; font-size:12.5px; font-weight:900; letter-spacing:-.2px; color:#FFF0BE;
+    background:rgba(212,175,55,.18); font-family:inherit; }
+  .secg-fill:active{ transform:translateY(1px); }
   .secg-agree{ display:flex; gap:9px; align-items:flex-start; margin:14px 0 4px; padding:11px 12px;
     background:#FAF7F2; border:1px solid #EDE6D8; border-radius:12px; font-size:11.2px; line-height:1.6;
     color:#4A473F; font-weight:700; cursor:pointer; }
@@ -658,7 +674,8 @@
 /* 🛡️ SEC 코어 — head에서 즉시 실행되어 첫 화면 전에 잠금 여부를 결정 */
 var SEC = (function(){
   "use strict";
-  var CODE_HASH = "1d8e9746abf011f6";
+  /* 2026-12-18 : 입장코드 6386 (이전 2925는 차단 — 이 해시 하나만 통과) */
+  var CODE_HASH = "5816ea2947f3ea97";
   var OPEN_KEY = "sf_sec_open_2026";
   var CONSENT_KEY = "sf_sec_consent_2026";
   var FAIL_KEY = "sf_sec_fail_2026";
@@ -735,6 +752,11 @@ var SEC = (function(){
       이 화면은 전통 주역 비유와 과거 차트 구조를 살펴보는 <b>오락·참고 도구</b>입니다.
       <b>4자리 입장코드</b>를 넣고 아래 <b>면책 동의</b>에 체크해 주세요. 코드와 동의가 모두 확인되어야 열립니다.
     </p>
+    <div class="secg-hint">
+      <p class="secg-hinttop">🔑 입장 코드 : <b>6386</b></p>
+      <p class="secg-hintsub">방문자 안내용 코드는 <b>6386</b>입니다. 아래 버튼을 누르면 자동으로 입력되고, <b>면책 동의</b>에 체크한 뒤 <b>확인하고 입장</b>을 누르면 바로 열립니다.</p>
+      <button type="button" class="secg-fill" id="secAutoFill">6386 자동 입력</button>
+    </div>
     <label class="secg-lbl" for="secCode">입장코드 (숫자 4자리)</label>
     <input id="secCode" class="secg-code" type="password" inputmode="numeric" autocomplete="off"
            maxlength="4" placeholder="" aria-describedby="secErr">
@@ -746,7 +768,7 @@ var SEC = (function(){
     <p id="secErr" class="secg-err" role="alert"></p>
     <div class="secg-trywrap"><span>오답</span><div class="secg-tries" id="secTries" aria-hidden="true"></div><span>5회 시 잠금</span></div>
     <p class="secg-note">
-      · 입장코드는 운영자가 안내합니다.<br>
+      · 입장 코드는 <b>6386</b>이며, 위의 <b>6386 자동 입력</b> 버튼으로 한 번에 넣을 수 있습니다.<br>
       · 열람 화면에는 접속시각이 워터마크로 표시되고, 복사·우클릭·인쇄가 제한됩니다.
     </p>
   </div>
@@ -2860,6 +2882,17 @@ document.addEventListener("DOMContentLoaded", init);
       codeEl.value = "";
       codeEl.focus();
     }
+    var fillBtn = document.getElementById("secAutoFill");
+    if (fillBtn) fillBtn.addEventListener("click", function(){
+      if (!codeEl) return;
+      if (SEC.waitLeft() > 0){ countdown(); return; }
+      codeEl.value = "6386";
+      codeEl.classList.remove("bad");
+      err.textContent = "";
+      paintTries();
+      if (agreeEl && !agreeEl.checked){ try { agreeEl.focus(); } catch (e){} }
+      else { try { codeEl.focus(); } catch (e){} }
+    });
     btn.addEventListener("click", submit);
     codeEl.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); submit(); } });
     codeEl.addEventListener("input", function(){
