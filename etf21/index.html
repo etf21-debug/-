@@ -952,7 +952,7 @@
   /* 데이터 기간은 작은 1줄 배지로만 */
   .badge-row .updated { font-size: 10.8px; font-weight: 700; color: var(--text-muted); border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 2px 8px; }
   /* 활용법 퀵 바 */
-  .quick-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0 0 6px; }
+  .quick-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 6px; }
   .qb {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0;
     border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 12px;
@@ -963,7 +963,7 @@
   .qb:active { transform: scale(0.97); }
   .qb.accent { border-color: rgba(224, 109, 90, 0.5); background: linear-gradient(180deg, rgba(255, 205, 188, 0.34), var(--surface) 78%); color: var(--accent-deep); }
   @media (min-width: 560px) {
-    .quick-bar { grid-template-columns: repeat(5, max-content); justify-content: start; }
+    .quick-bar { grid-template-columns: repeat(3, max-content); justify-content: start; }
     .qb { flex-direction: row; gap: 6px; padding: 8px 13px; font-size: 12px; }
   }
   /* 단계 머리 */
@@ -1222,6 +1222,131 @@ var SEC = (function(){
 })();
 </script>
 
+<style id="wpb-css">
+/* ===== 📣 상단 고정 우미린 분양 배너 (wangpro · 2026-12-18) ===== */
+html{--wpb-h:0px}
+/* sticky 동작: html·body의 overflow-x:hidden이 본문을 스크롤 컨테이너로 만드는 것을 clip으로 대체 */
+html,body{overflow-x:clip}
+.wpb{display:block;position:sticky;top:0;z-index:900;box-sizing:border-box;margin:0;
+  text-decoration:none!important;color:#F2F1E8;background:linear-gradient(135deg,#05261F 0%,#0B3A31 40%,#10493D 70%,#0A332B 100%);
+  border-bottom:2px solid #D4AF37;border-top:1px solid rgba(246,227,171,.38);
+  box-shadow:inset 0 -1px 0 rgba(233,178,140,.28),0 10px 24px -14px rgba(2,18,15,.85);
+  overflow:hidden;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:rgba(212,175,55,.22);
+  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
+  font-size:13px;line-height:1.25;letter-spacing:-.2px;text-align:left;text-transform:none}
+.wpb *{box-sizing:border-box}
+.wpb-in{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;
+  max-width:920px;margin:0 auto;padding:9px 12px}
+.wpb-main{flex:1 1 0;min-width:0;display:block}
+.wpb-badge{display:inline-flex;align-items:center;gap:5px;max-width:100%;
+  background:linear-gradient(135deg,#F6E3AB 0%,#D4AF37 60%,#B58B2A 100%);color:#08231D;
+  font-size:10px;font-weight:900;letter-spacing:-.15px;padding:2px 8px 2px 6px;border-radius:999px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px -2px rgba(212,175,55,.7)}
+.wpb-dot{flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:#B3261E;animation:wpbPing 1.8s ease-out infinite}
+.wpb-title{display:block;margin-top:3px;font-size:14.5px;font-weight:900;line-height:1.2;letter-spacing:-.55px;color:#FFF8E4;word-break:keep-all}
+.wpb-q{color:#F3D585}
+.wpb-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap;
+  background:linear-gradient(135deg,#FCEFBE 0%,#E7C35C 48%,#C79A2E 100%);color:#08231D;
+  font-size:12px;font-weight:900;letter-spacing:-.35px;line-height:1.15;padding:9px 11px;border-radius:11px;
+  box-shadow:0 6px 14px -8px rgba(212,175,55,.9),inset 0 1px 0 rgba(255,255,255,.65);
+  animation:wpbPulse 2.4s ease-in-out infinite}
+.wpb-arr{font-style:normal;font-size:13px;font-weight:900;line-height:1;margin-left:1px}
+.wpb-bene{flex:1 0 100%;display:block;font-size:10.4px;font-weight:800;letter-spacing:-.25px;line-height:1.35;color:#DCEBE2;word-break:keep-all}
+.wpb-bene b{color:#FFF1C7;font-weight:900}
+.wpb-shine{position:absolute;top:0;left:0;width:38%;height:100%;z-index:1;pointer-events:none;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(246,227,171,.20) 45%,rgba(255,255,255,.10) 55%,rgba(255,255,255,0) 100%);
+  transform:translateX(-140%) skewX(-16deg);animation:wpbShine 3.6s ease-in-out infinite}
+@keyframes wpbShine{0%{transform:translateX(-140%) skewX(-16deg);opacity:.9}62%{opacity:.9}78%,100%{transform:translateX(320%) skewX(-16deg);opacity:0}}
+@keyframes wpbPulse{0%,100%{box-shadow:0 6px 14px -8px rgba(212,175,55,.9),0 0 0 0 rgba(243,213,133,.55),inset 0 1px 0 rgba(255,255,255,.65)}50%{box-shadow:0 6px 16px -6px rgba(212,175,55,1),0 0 0 6px rgba(243,213,133,0),inset 0 1px 0 rgba(255,255,255,.65)}}
+@keyframes wpbPing{0%{box-shadow:0 0 0 0 rgba(255,120,90,.85)}80%,100%{box-shadow:0 0 0 6px rgba(255,120,90,0)}}
+@media (min-width:720px){
+  .wpb-in{gap:6px 14px;padding:11px 22px}
+  .wpb-badge{font-size:11px;padding:3px 11px 3px 8px}
+  .wpb-title{font-size:19px;letter-spacing:-.65px;margin-top:4px}
+  .wpb-cta{font-size:14px;padding:12px 18px;border-radius:13px}
+  .wpb-arr{font-size:15px}
+  .wpb-bene{font-size:12px;letter-spacing:-.2px}
+}
+@media (prefers-reduced-motion:reduce){.wpb *,.wpb-dot{animation:none!important}}
+</style>
+<style id="wps-css">
+/* ===== 🎬 쇼츠 만들기 (2026-12-18) ===== */
+.wps-open-btn{border:0!important;background:linear-gradient(135deg,#FCEFBE 0%,#E7C35C 52%,#C79A2E 100%)!important;color:#08231D!important;font-weight:900!important;
+  box-shadow:0 5px 14px -7px rgba(212,175,55,.95),inset 0 1px 0 rgba(255,255,255,.65);letter-spacing:-.2px}
+.wps-open-btn:active{transform:translateY(1px)}
+#wpsModal{position:fixed;inset:0;z-index:10000;background:rgba(7,28,24,.86);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  display:flex;align-items:center;justify-content:center;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+#wpsModal.hidden{display:none!important}
+body.wps-open{overflow:hidden}
+.wps-sheet{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:100%;max-width:720px;max-height:92vh;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.wps-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;background:linear-gradient(135deg,#0A302B,#0F5248);color:#fff;flex:0 0 auto}
+.wps-head strong{display:block;font-size:15px;font-weight:900;line-height:1.3}
+.wps-head small{display:block;font-size:11px;color:rgba(255,255,255,.82);margin-top:2px}
+.wps-x{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:8px;padding:6px 10px;font-weight:700;font-size:12.5px;cursor:pointer;flex-shrink:0}
+.wps-body{padding:12px 14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+.wps-stage{display:flex;justify-content:center;background:#04211C;border:1px solid var(--border);border-radius:14px;padding:10px}
+#wpsCanvas{width:auto;height:min(46vh,430px);max-width:100%;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.35);display:block}
+.wps-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wps-lbl{font-size:12px;font-weight:800;color:var(--text-muted)}
+.wps-seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface-2)}
+.wps-segbtn{border:0;background:transparent;padding:7px 16px;font-size:12.5px;font-weight:800;color:var(--text-muted);cursor:pointer;font-family:inherit}
+.wps-segbtn.on{background:linear-gradient(180deg,#F0DC9A,#D4AF37);color:#08231D;font-weight:900}
+.wps-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wps-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  border-radius:11px;padding:10px 8px;font-size:12.5px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center;line-height:1.25;font-family:inherit}
+.wps-btn.gold{background:linear-gradient(135deg,#F6E3AB,#D4AF37 60%,#B58B2A);color:#08231D;border-color:rgba(212,175,55,.7);font-weight:900}
+.wps-btn:disabled{opacity:.55;cursor:default}
+.wps-status{margin:0;font-size:12px;font-weight:700;color:var(--text-muted);line-height:1.55;min-height:18px}
+.wps-dlrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wps-dlrow .wps-btn:only-child{grid-column:1 / -1}
+.wps-copyrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.wps-chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 6px;font-size:12px;font-weight:800;color:var(--text);cursor:pointer;font-family:inherit}
+.wps-share3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.wps-plat{display:inline-flex;align-items:center;justify-content:center;gap:3px;border-radius:11px;padding:11px 6px;font-size:12px;font-weight:900;text-decoration:none;text-align:center;line-height:1.25}
+.wps-plat.yt{background:#D93025;color:#fff}
+.wps-plat.tt{background:#111111;color:#fff}
+.wps-plat.ig{background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff}
+.wps-note{margin:4px 0 0;font-size:11px;line-height:1.6;color:var(--text-muted)}
+.wps-copybox{width:100%;min-height:96px;margin-top:4px;border:1px solid var(--border);border-radius:10px;padding:9px 10px;font-family:inherit;font-size:11.5px;line-height:1.6;color:var(--text);background:var(--surface-2);resize:vertical}
+@media (max-width:480px){
+  .wps-btns{grid-template-columns:1fr 1fr}
+  .wps-btns .wps-btn.gold{grid-column:1 / -1}
+  .wps-share3{grid-template-columns:1fr}
+  .wps-copyrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+<style id="wpf-css">
+/* ☯️ 주역 주식운세 배너 카드 (2026-12-18) */
+.wpf-card{position:relative;display:block;overflow:hidden;isolation:isolate;text-decoration:none!important;color:#F2F1E8;
+  margin:0 0 14px;padding:16px 16px 15px;border-radius:16px;
+  background:linear-gradient(135deg,#06261F 0%,#0B3A31 46%,#134A40 100%);
+  border:1.5px solid rgba(212,175,55,.62);
+  box-shadow:0 16px 34px -22px rgba(8,41,35,.85),inset 0 1px 0 rgba(255,255,255,.08);
+  font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.2px}
+.wpf-card:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 100% at 92% -20%,rgba(212,175,55,.22),transparent 60%),radial-gradient(90% 80% at 0% 120%,rgba(233,178,140,.18),transparent 60%)}
+.wpf-fx{position:absolute;right:-30px;top:-34px;width:170px;height:170px;border-radius:50%;z-index:0;pointer-events:none;
+  background:conic-gradient(from 30deg,#F6E3AB 0 50%,#0B3A31 50% 100%);opacity:.14;animation:wpfSpin 30s linear infinite}
+.wpf-fx:after{content:"";position:absolute;inset:26px;border-radius:50%;border:2px solid rgba(246,227,171,.55)}
+.wpf-card > span,.wpf-card > a,.wpf-card > div{position:relative;z-index:1}
+.wpf-main{display:block;text-decoration:none!important;color:inherit}
+.wpf-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#F6E3AB,#D4AF37 60%,#B58B2A);color:#08231D;
+  font-size:10.5px;font-weight:900;letter-spacing:-.15px;padding:3px 9px;border-radius:999px}
+.wpf-title{display:block;margin-top:7px;font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.6px;color:#FFF8E4;word-break:keep-all}
+.wpf-title b{color:#F3D585;font-weight:900}
+.wpf-sub{display:block;margin-top:4px;font-size:12px;font-weight:700;line-height:1.5;color:#CFE2D9;word-break:keep-all}
+.wpf-links{display:grid;grid-template-columns:1.28fr 1fr 1fr;gap:7px;margin-top:12px}
+.wpf-go,.wpf-chip{display:inline-flex;align-items:center;justify-content:center;gap:3px;text-decoration:none!important;white-space:nowrap;
+  padding:10px 6px;border-radius:11px;font-size:12.4px;font-weight:900;letter-spacing:-.35px;min-width:0}
+.wpf-go{background:linear-gradient(135deg,#FCEFBE,#E7C35C 50%,#C79A2E);color:#08231D;box-shadow:0 8px 18px -10px rgba(212,175,55,.9)}
+.wpf-chip{background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.45);color:#F6E4B4}
+.wpf-go:active,.wpf-chip:active{transform:translateY(1px)}
+.wpf-arr{font-style:normal;font-size:14px;line-height:1;font-weight:900;margin-left:1px;opacity:.85}
+@media(min-width:560px){.wpf-card{padding:18px 20px}.wpf-title{font-size:23px}.wpf-sub{font-size:12.8px}.wpf-go,.wpf-chip{font-size:13.4px;padding:11px 8px}}
+@keyframes wpfSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.wpf-fx{animation:none}}
+</style>
 </head>
 <body>
 <!-- ① 🛡️ 입장코드 + 면책 동의 게이트 (잠금 상태에서는 이 화면만 보입니다) -->
@@ -1259,6 +1384,10 @@ var SEC = (function(){
 </div>
 <!-- ② 워터마크 레이어 (잠금 해제 뒤 채워집니다) -->
 <div id="secWM" aria-hidden="true"></div>
+<!-- 📣 상단 고정 분양 배너 — 여수 소제 중흥S-클래스 우미린 (2026-12-18) -->
+<a class="wpb" id="wpbUmi" href="https://wangpro.kr/" target="_blank" rel="noopener" aria-label="여수 소제 중흥S-클래스 우미린 분양 — 30초 잔여세대 확인 (새 창 열림)"><span class="wpb-in"><span class="wpb-main"><span class="wpb-badge"><span class="wpb-dot" aria-hidden="true"></span>🔥 2026 최우선 핵심 · 여수 소제</span><span class="wpb-title">여수 소제 중흥S-클래스 우미린 <span class="wpb-q">— 왜 지금 문의가 몰릴까?</span></span></span><span class="wpb-cta">30초 잔여세대 확인<span class="wpb-arr" aria-hidden="true">›</span></span><span class="wpb-bene">분양가상한제 · 계약금 <b>1,000만 원</b>(입주 시까지) · 중도금 <b>전액 무이자</b></span></span><span class="wpb-shine" aria-hidden="true"></span></a>
+<script>(function(){var b=document.getElementById('wpbUmi');if(!b)return;function s(){document.documentElement.style.setProperty('--wpb-h',b.offsetHeight+'px');}s();window.addEventListener('resize',s);window.addEventListener('load',s);if(window.ResizeObserver){try{new ResizeObserver(s).observe(b);}catch(e){}}})();</script>
+
 
 <div class="wrap">
   <header>
@@ -1283,7 +1412,7 @@ var SEC = (function(){
         </svg>
         <div style="min-width:0;">
           <h1>wangpro 복리 연구소</h1>
-          <p class="brand-slogan">수익률·시간·납입의 수치 관계를 공부합니다</p>
+          <p class="brand-slogan">부자는 공부하고 적립하며 인내한다. — 왕교수</p>
         </div>
       </div>
       <div class="badge-row" style="margin:8px 0 0;">
@@ -1292,15 +1421,25 @@ var SEC = (function(){
     </div>
   </header>
 
-  <div class="edu-notice" role="note">
-    <b>📌 학습용 수치 시뮬레이션 안내</b>
-    본 페이지는 과거 데이터를 이용한 복리·적립의 <b>수치 계산 학습 도구</b>입니다. 투자 자문·권유·원금 보장이 아니며, 특정 금융투자상품의 매수를 권유하지 않습니다.
-    모든 수치는 입력한 가정에 기반한 과거 결과이며 <b>미래의 수익을 보장하지 않습니다.</b>
+  <!-- ☯️ 주역으로 풀어보는 나의 주식운세 + 🔮 타로 · 🧠 MBTI 바로가기 — 배너 카드 (2026-12-18) -->
+  <div class="wpf-card">
+    <span class="wpf-fx" aria-hidden="true"></span>
+    <span class="wpf-badge">☯️ 주역 64괘 · 사주 오행</span>
+    <a class="wpf-main" href="https://wangpro.kr/stock-fortune/" target="_blank" rel="noopener" aria-label="☯️ 주역으로 풀어보는 나의 주식운세 — 새 창에서 열기">
+      <span class="wpf-title">주역으로 풀어보는 <b>나의 주식운세</b></span>
+      <span class="wpf-sub">생년월일·사주 오행과 주역 64괘로 살펴보는 투자 성향 참고 — 오락·참고용</span>
+    </a>
+    <div class="wpf-links">
+      <a class="wpf-go" href="https://wangpro.kr/stock-fortune/" target="_blank" rel="noopener">☯️ 주역 주식운세<span class="wpf-arr" aria-hidden="true">›</span></a>
+      <a class="wpf-chip" href="https://wangpro.kr/tarot/" target="_blank" rel="noopener">🔮 타로<span class="wpf-arr" aria-hidden="true">›</span></a>
+      <a class="wpf-chip" href="https://wangpro.kr/mbti/" target="_blank" rel="noopener">🧠 MBTI<span class="wpf-arr" aria-hidden="true">›</span></a>
+    </div>
   </div>
 
   <nav class="quick-bar" aria-label="학습 바로가기">
     <button type="button" class="qb" onclick="scrollToId('simSection')"><span class="qb-ico">📊</span><span>수치 시뮬레이션</span></button>
     <button type="button" class="qb" onclick="openEtfMapModal('map')"><span class="qb-ico">🗺️</span><span>ETF 구조 맵</span></button>
+    <button type="button" class="qb" onclick="openSamsungGuideModal()" aria-haspopup="dialog" aria-controls="samsungGuideModal"><span class="qb-ico">🏦</span><span>삼성증권 계좌개설</span></button>
   </nav>
 
   <div class="step-head" id="simSection">
@@ -1567,6 +1706,7 @@ var SEC = (function(){
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a class="btn-dl" id="csvLink" download="wang_backtest.csv" href="#">📥 엑셀(CSV) 다운로드</a>
             <button class="btn-dl" id="shareResultBtn" onclick="shareResult()">🔗 계산 결과 복사·공유</button>
+            <button type="button" class="btn-dl wps-open-btn" id="shortsMakeBtn" onclick="wpsOpen()" aria-haspopup="dialog" aria-controls="wpsModal">🎬 쇼츠 만들기</button>
           </div>
           <div style="display:flex; align-items:center; gap:10px;">
             <div class="legend" id="chartLegend"></div>
@@ -4400,6 +4540,123 @@ document.addEventListener("keydown", function (e) {
 });
 </script>
 
+<!-- 🏦 삼성증권 mPOP 비대면 계좌개설 5단계 안내 모달 (절차 참고 정보 · 특정 상품 권유 아님) -->
+<div id="samsungGuideModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="samsungGuideTitle" onclick="if(event.target===this) closeSamsungGuideModal()" style="position:fixed; inset:0; z-index:9999; background:rgba(7,28,24,0.82); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:12px 12px calc(16px + env(safe-area-inset-bottom));">
+  <div style="background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:18px; width:100%; max-width:560px; max-height:88vh; display:flex; flex-direction:column; box-shadow:0 24px 60px rgba(0,0,0,0.45); overflow:hidden;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px 16px; background:linear-gradient(135deg,#0A302B,#0F5248); color:#fff;">
+      <div>
+        <strong id="samsungGuideTitle" style="font-size:15px; display:block;">🏦 삼성증권 mPOP 비대면 계좌개설 5단계 안내</strong>
+        <span style="font-size:11.5px; color:rgba(255,255,255,0.82);">2026년 12월 앱 화면 기준 · 담당 투자권유대행인 코드 TS 0406</span>
+      </div>
+      <button type="button" onclick="closeSamsungGuideModal()" style="border:0; background:rgba(255,255,255,0.16); color:#fff; border-radius:8px; padding:6px 10px; font-weight:700; font-size:12.5px; cursor:pointer; flex-shrink:0;">✕ 닫기</button>
+    </div>
+
+    <div style="padding:14px 16px; overflow-y:auto; font-size:13px; line-height:1.65; display:grid; gap:12px;">
+      <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:12.5px;">
+        스마트폰 하나로 <strong>계좌개설 → 투자권유대행인 등록 → 해외주식·통합증거금 신청 → ETP 교육 이수 → 잔고·이체·모으기</strong>까지 다섯 단계 절차를 안내합니다.<br>
+        모든 단계는 화면 아래 <strong>'줄 세 개(≡) 메뉴'</strong>에서 시작합니다.
+        <span style="display:block; margin-top:6px; color:var(--text-muted); font-size:11.5px;">※ 이 안내는 계좌개설 절차를 이해하기 위한 참고 정보이며, 특정 종목·상품의 매수·매도를 권유하거나 수익을 보장하지 않습니다. 투자 판단과 책임은 투자자 본인에게 있습니다.</span>
+      </div>
+
+      <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px;">
+        <div style="font-weight:800; color:#0F5248; margin-bottom:4px;">0. 다섯 단계 한눈에 보기</div>
+        <div style="font-size:12.5px;">
+          • <strong>1단계</strong> 계좌개설(주식거래+CMA, 투자성향 설문) — 10~15분<br>
+          • <strong>2단계</strong> 투자권유대행인 등록(코드 <strong>TS 0406</strong>) — 2~3분<br>
+          • <strong>3단계</strong> 해외주식거래 + 통합증거금 신청 — 3분<br>
+          • <strong>4단계</strong> 레버리지 ETF/ETP 교육 이수와 등록 — 40~60분<br>
+          • <strong>5단계</strong> 잔고·이체·모으기·공모주 메뉴 알아보기 — 손에 익을 때까지
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px;">
+        <div style="font-weight:800; color:#0F5248; margin-bottom:4px;">1단계. 계좌개설 — 주식거래(종합)+CMA</div>
+        <div style="font-size:12.5px;">
+          1. 플레이스토어/앱스토어에서 <strong>'삼성증권 mPOP'</strong> 설치·실행<br>
+          2. 하단 줄 세 개(≡) 메뉴 → 상단 <strong>'고객서비스'</strong> 클릭<br>
+          3. <strong>'계좌개설'</strong> → <strong>'주식거래(종합)+CMA'</strong> 선택<br>
+          4. 본인인증 후 신분증 촬영, 주소·직업·투자목적 입력<br>
+          5. 투자성향 설문은 <strong>본인의 실제 상황에 맞게</strong> 응답<br>
+          <span style="color:var(--text-muted); font-size:11.5px;">※ 설문 결과에 따라 거래할 수 있는 상품 범위가 달라집니다. 설문은 본인의 형편과 위험 감수 정도를 솔직하게 답해 주세요.</span>
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px;">
+        <div style="font-weight:800; color:#0F5248; margin-bottom:4px;">2단계. 투자권유대행인 등록 — 코드 TS 0406</div>
+        <div style="font-size:12.5px;">
+          1. mPOP 로그인 → 하단 메뉴(≡) → <strong>'고객서비스'</strong><br>
+          2. 좌측 <strong>'신청/변경'</strong> 클릭<br>
+          3. 우측 화면을 아래로 올려 <strong>'투자권유대행인/모집인'</strong> 클릭<br>
+          4. <strong>'투자권유대행인 등록'</strong> → 코드란에 <strong>TS 0406</strong>(안왕섭) 입력<br>
+          5. 등록 가능 계좌 선택 → 완료<br>
+          <span style="color:var(--text-muted); font-size:11.5px;">※ 영문 두 글자 + 띄어쓰기 + 숫자 네 자리, <strong>'TS 0406'</strong> 그대로 입력하세요. (TS0406은 미인식)<br>※ 계좌 목록이 비어 있으면 1단계 개설 완료 안내 후 다시 시도하세요.</span>
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px;">
+        <div style="font-weight:800; color:#0F5248; margin-bottom:4px;">3단계. 해외주식 거래 + 통합증거금 신청</div>
+        <div style="font-size:12.5px;">
+          1. 하단 메뉴(≡) → <strong>'고객서비스'</strong> → <strong>'고객서비스이용신청'</strong><br>
+          2. <strong>'해외주식거래이용신청'</strong> 클릭 → 약관 동의 후 완료<br>
+          3. 같은 화면에서 <strong>'통합증거금신청'</strong>까지 완료<br>
+          <span style="color:var(--text-muted); font-size:11.5px;">※ 통합증거금을 신청하면 원화 예수금으로 해외주식을 결제할 수 있습니다(환율 변동은 반영).</span>
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px;">
+        <div style="font-weight:800; color:#0F5248; margin-bottom:4px;">4단계. 레버리지 ETF·ETP — 교육 이수와 등록</div>
+        <div style="font-size:12.5px;">
+          <strong>(1) 교육 이수 — 금융투자교육원</strong><br>
+          1. <a href="https://www.kifin.or.kr" target="_blank" rel="noopener" style="color:#0F5248; font-weight:700;">kifin.or.kr</a> 접속 → 회원가입·로그인<br>
+          2. <strong>'레버리지 ETF/ETN'</strong> 과정 신청 및 수료 후 <strong>이수번호</strong> 메모<br><br>
+          <strong>(2) 앱 등록 — mPOP</strong><br>
+          1. 하단 메뉴(≡) → <strong>'고객서비스'</strong> → <strong>'고객서비스이용신청'</strong><br>
+          2. <strong>'파생ETF/ETP거래이용신청'</strong> → <strong>'ETP교육이수등록'</strong>에 번호 입력<br>
+          3. <strong>'해외ETP'</strong> 선택 후 거래 계좌 지정<br>
+          <span style="color:var(--text-muted); font-size:11.5px;">※ 해외 레버리지 ETF/ETP 거래에는 기본예탁금 1,000만 원 요건이 있습니다(금융투자협회 규정).</span>
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--border); border-radius:12px; padding:11px 13px;">
+        <div style="font-weight:800; color:#0F5248; margin-bottom:4px;">5단계. 잔고·이체·모으기·공모주 메뉴</div>
+        <div style="font-size:12.5px;">
+          • <strong>국내주식</strong>: 주식/파생 → 국내주식 → 현재가 화면<br>
+          • <strong>해외주식</strong>: 주식/파생 → 해외주식 → 해외주식 현재가 → 종목 검색<br>
+          • <strong>잔고·이체</strong>: 자산/대출 → 계좌잔고(통합잔고) / 이체·출금(즉시이체)<br>
+          • <strong>주식모으기(자동 적립)</strong>: 해외주식 → 주식모으기 → 종목·금액·주기 선택<br>
+          • <strong>공모주 청약</strong>: 주식/파생 → 좌측 '권리/청약' → 우측 '공모주 청약'
+        </div>
+      </div>
+
+      <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:12px;">
+        <strong>자주 막히는 곳</strong><br>
+        • 투자권유대행인 코드 오류 → 띄어쓰기 포함 <strong>TS 0406</strong> 확인<br>
+        • 레버리지 상품 미표시 → 4단계 교육 이수·ETP 등록 확인<br>
+        • 해외ETP 신청 막힘 → 기본예탁금 1,000만 원 요건 충족 확인<br><br>
+        <strong>참고 영상 · 블로그</strong><br>
+        • 영상: <a href="https://youtu.be/bMkTEtstS24" target="_blank" rel="noopener" style="color:#0F5248; font-weight:700;">삼성증권 계좌개설 유튜브 안내</a><br>
+        • 블로그: <a href="https://blog.naver.com/etf21/224287133985" target="_blank" rel="noopener" style="color:#0F5248; font-weight:700;">왕교수 블로그 글 안내</a>
+      </div>
+
+      <div style="border:1px dashed var(--border); border-radius:12px; padding:10px 12px; font-size:11.5px; color:var(--text-muted); line-height:1.6;">
+        ※ 본 안내는 계좌개설 절차에 대한 이해를 돕기 위한 학습·참고용 정보입니다. 특정 종목·상품의 매수·매도를 권유하거나 수익을 보장하지 않으며, 투자 판단과 그 결과에 따른 책임은 투자자 본인에게 있습니다.
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr; gap:8px; padding:12px 16px; border-top:1px solid var(--border); background:var(--surface);">
+      <a href="tel:061-684-2220" style="display:inline-flex; align-items:center; justify-content:center; padding:11px; border-radius:10px; background:linear-gradient(135deg,#0E423B,#0F5549); color:#fff; font-weight:800; font-size:12.5px; text-decoration:none;">📞 문의 061-684-2220</a>
+    </div>
+  </div>
+</div>
+<script>
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' || e.keyCode === 27) {
+    var m = document.getElementById('samsungGuideModal');
+    if (m && !m.classList.contains('hidden')) closeSamsungGuideModal();
+  }
+});
+</script>
+
 <!-- 🗺️ 한눈에 보는 미국 ETF 맵 & 한국인이 사랑하는 ETF 팝업 -->
 <div id="etfMapModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="etfMapHeadTitle" onclick="if(event.target===this) closeEtfMapModal()">
   <div class="emm-sheet">
@@ -5005,5 +5262,652 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-15T03:15:17+09:00
 })();
 </script>
 
+<!-- 🎬 복리 연구소 쇼츠 만들기 모달 (9:16 · 15초/30초 · MP4/WebM + PNG · 유튜브·틱톡·인스타 문구 복사) -->
+<div id="wpsModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="wpsTitle" onclick="if(event.target===this) wpsClose()">
+  <div class="wps-sheet">
+    <div class="wps-head">
+      <div>
+        <strong id="wpsTitle">🎬 복리 연구소 쇼츠 만들기</strong>
+        <small>9:16 세로 영상 · 15초 / 30초 · 학습용 면책 문구 포함</small>
+      </div>
+      <button type="button" class="wps-x" onclick="wpsClose()">✕ 닫기</button>
+    </div>
+    <div class="wps-body">
+      <div class="wps-stage">
+        <canvas id="wpsCanvas" width="1080" height="1920" aria-label="쇼츠 미리보기"></canvas>
+      </div>
+      <div class="wps-row">
+        <span class="wps-lbl">영상 길이</span>
+        <div class="wps-seg" role="group" aria-label="쇼츠 길이 선택">
+          <button type="button" class="wps-segbtn" data-wps-dur="15" onclick="wpsSetDur(15)">15초</button>
+          <button type="button" class="wps-segbtn on" data-wps-dur="30" onclick="wpsSetDur(30)">30초</button>
+        </div>
+      </div>
+      <div class="wps-btns">
+        <button type="button" class="wps-btn" id="wpsPreviewBtn" onclick="wpsPreview()">▶ 미리보기</button>
+        <button type="button" class="wps-btn gold" id="wpsMakeBtn" onclick="wpsMake()">🎬 영상 만들기 (저장)</button>
+        <button type="button" class="wps-btn" id="wpsImgBtn" onclick="wpsSaveImage()">🖼 이미지 저장 (PNG)</button>
+      </div>
+      <p class="wps-status" id="wpsStatus">미리보기로 확인한 뒤 ‘🎬 영상 만들기’를 눌러 주세요.</p>
+
+      <div id="wpsResult" class="hidden">
+        <div class="wps-dlrow">
+          <a class="wps-btn gold" id="wpsDlLink" download href="#">⬇️ 영상 파일 저장</a>
+          <button type="button" class="wps-btn hidden" id="wpsShareBtn" onclick="wpsShareFile()">📤 공유 시트로 보내기</button>
+        </div>
+        <div class="wps-copyrow">
+          <button type="button" class="wps-chip" onclick="wpsCopy('title')">📋 제목 복사</button>
+          <button type="button" class="wps-chip" onclick="wpsCopy('desc')">📋 설명 복사</button>
+          <button type="button" class="wps-chip" onclick="wpsCopy('tags')">📋 해시태그 복사</button>
+        </div>
+        <div class="wps-share3">
+          <a class="wps-plat yt" href="https://studio.youtube.com/" target="_blank" rel="noopener" onclick="return wpsOnPlat('yt')">📺 유튜브 쇼츠 보내기</a>
+          <a class="wps-plat tt" href="https://www.tiktok.com/creator-center/upload" target="_blank" rel="noopener" onclick="return wpsOnPlat('tt')">🎵 틱톡 보내기</a>
+          <a class="wps-plat ig" href="https://www.instagram.com/" target="_blank" rel="noopener" onclick="return wpsOnPlat('ig')">📸 인스타(릴스)</a>
+        </div>
+        <p class="wps-note">정적 웹페이지라 <b>계정에 자동 업로드되지는 않아요.</b> <b>영상 파일을 저장</b>하고, <b>설명을 붙여넣은 뒤</b> 열린 업로드 페이지에서 올려 주세요. (누르면 그 플랫폼용 제목·설명이 자동으로 복사됩니다)</p>
+        <textarea id="wpsCopyBox" class="wps-copybox" readonly aria-label="복사할 제목·설명·해시태그"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="wps-js">
+/* =========================================================
+   🎬 쇼츠 만들기 (2026-12-18) — 현재 시뮬레이션을 9:16 세로 영상으로
+   · 성장 곡선 카드의 '🎬 쇼츠 만들기' 버튼 → #wpsModal
+   · 15초/30초 · MP4(WebCodecs) 또는 WebM(MediaRecorder) · PNG 이미지 저장
+   · 유튜브 쇼츠 / 틱톡 / 인스타 릴스 업로드 페이지 + 제목·설명·해시태그 복사
+   ========================================================= */
+(function(){
+  "use strict";
+  var CW = 1080, CH = 1920;
+  var wpsDur = 30;
+  var wpsAnimId = 0;
+  var wpsBusy = false;
+  var wpsBlobUrl = "";
+  var wpsFile = null;
+  var wpsCache = null;
+  var wpsTextCache = null;
+
+  var PAL = {
+    bg0: "#031B17", bg1: "#0A332B", bg2: "#0F4A3E",
+    gold: "#E7C35C", goldL: "#F6E3AB", cream: "#FFF8E4",
+    sub: "#C3D8CF", dim: "#8FA9A0",
+    card: "rgba(255,255,255,.055)", cardLine: "rgba(231,195,92,.38)",
+    lev: { 1: "#6FD8C4", 2: "#E7C35C", 3: "#F08A72" },
+    princ: "#9BB1A8", rose: "#E9B28C"
+  };
+  var FONT = "'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+
+  function wpsClamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function wpsEase(t){ t = wpsClamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function wpsWon(v){ return fmtExactWon(v); }
+  function wpsShort(v){ return fmtShortWon(v); }
+  function wpsSignPct(v){ return (v >= 0 ? "+" : "") + fmtPct(v); }
+  function wpsPad2(n){ return (n < 10 ? "0" : "") + n; }
+
+  /* ---------- 현재 시뮬레이션 데이터 ---------- */
+  function wpsBuild(){
+    if (typeof DATA === "undefined" || !DATA || !window.__LAST_SIM__) return null;
+    var meta = IDX_META[state.idx];
+    if (!meta) return null;
+    var levs = [];
+    [1, 2, 3].forEach(function(l){
+      var r = simulate(state.idx, l, state.startDate, state.endDate);
+      if (r) levs.push({ lev: l, r: r, name: displayName(state.idx, l) });
+    });
+    if (!levs.length) return null;
+
+    function thin(series){
+      var n = series.length, step = Math.max(1, Math.ceil(n / 220));
+      var out = [];
+      for (var i = 0; i < n; i += step) out.push(series[i]);
+      if (out[out.length - 1] !== series[n - 1]) out.push(series[n - 1]);
+      return out;
+    }
+    levs.forEach(function(x){ x.pts = thin(x.r.series); });
+    var basePts = levs[levs.length - 1].pts;
+    var princ = basePts.map(function(s){ return s.principal; });
+
+    var yrs = (new Date(state.endDate + "T00:00:00") - new Date(state.startDate + "T00:00:00")) / 3.15576e10;
+    var yrsTxt = yrs >= 1 ? (Math.round(yrs * 10) / 10).toFixed(1).replace(/\.0$/, "") + "년" : Math.max(1, Math.round(yrs * 12)) + "개월";
+    var freqTxt = state.dcaFreq === "daily" ? "매일" : (state.dcaFreq === "yearly" ? "매년" : "매월");
+    var planTxt;
+    if (state.inv === "lump") planTxt = "일시 투자 " + wpsWon(state.initAmount);
+    else {
+      planTxt = freqTxt + " " + wpsWon(state.monthlyAmt) + " 적립";
+      if (state.dcaInit > 0) planTxt += " · 최초 " + wpsWon(state.dcaInit);
+    }
+    var sy = state.startDate.slice(0, 4);
+    var amtShort = wpsShort(state.inv === "lump" ? state.initAmount : state.monthlyAmt);
+    var unit = isUSD() ? "" : " 원";
+    var headline = state.inv === "lump"
+      ? sy + "년 " + amtShort + unit + ", " + meta.name + "에 넣었다면?"
+      : sy + "년부터 " + freqTxt + " " + amtShort + unit + ", " + meta.name + "에 적립했다면?";
+
+    return {
+      meta: meta, levs: levs, princ: princ, yrsTxt: yrsTxt, planTxt: planTxt, headline: headline,
+      start: state.startDate, end: state.endDate,
+      principalTotal: levs[levs.length - 1].r.principal
+    };
+  }
+
+  /* ---------- 캔버스 그리기 ---------- */
+  function wpsRR(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wpsWrap(ctx, text, x, y, maxW, lineH, maxLines){
+    var words = String(text).split(" ");
+    var line = "", lines = [];
+    for (var i = 0; i < words.length; i++){
+      var t = line ? line + " " + words[i] : words[i];
+      if (ctx.measureText(t).width > maxW && line){ lines.push(line); line = words[i]; }
+      else line = t;
+      if (lines.length >= maxLines) break;
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    for (var k = 0; k < lines.length; k++) ctx.fillText(lines[k], x, y + k * lineH);
+    return lines.length;
+  }
+
+  function wpsDraw(progress){
+    var D = wpsCache;
+    var canvas = document.getElementById("wpsCanvas");
+    if (!D || !canvas) return;
+    var ctx = canvas.getContext("2d");
+    var W = CW, H = CH;
+    var p = wpsClamp(progress, 0, 1);
+
+    /* 배경 */
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, PAL.bg1); g.addColorStop(.55, PAL.bg0); g.addColorStop(1, PAL.bg2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var rg = ctx.createRadialGradient(W * .86, H * .02, 20, W * .86, H * .02, W * .95);
+    rg.addColorStop(0, "rgba(231,195,92,.22)"); rg.addColorStop(1, "rgba(231,195,92,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+
+    /* 머리글 */
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = PAL.goldL; ctx.font = "900 40px " + FONT;
+    ctx.fillText("wangpro 복리 연구소", 60, 100);
+    ctx.font = "700 27px " + FONT; ctx.fillStyle = PAL.sub; ctx.textAlign = "right";
+    ctx.fillText("학습용 수치 시뮬레이션", W - 60, 98);
+    ctx.strokeStyle = "rgba(231,195,92,.45)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(60, 130); ctx.lineTo(W - 60, 130); ctx.stroke();
+
+    /* 배지 + 제목 */
+    ctx.globalAlpha = wpsEase(p / 0.08);
+    ctx.textAlign = "left";
+    var badge = "📈 과거 데이터 단순 계산 · 투자 권유 아님";
+    ctx.font = "800 28px " + FONT;
+    var bw = ctx.measureText(badge).width + 44;
+    wpsRR(ctx, 60, 160, bw, 54, 27);
+    ctx.fillStyle = "rgba(231,195,92,.16)"; ctx.fill();
+    ctx.strokeStyle = "rgba(231,195,92,.55)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = PAL.goldL; ctx.fillText(badge, 82, 197);
+
+    ctx.fillStyle = PAL.cream; ctx.font = "900 66px " + FONT;
+    var nLines = wpsWrap(ctx, D.headline, 60, 292, 960, 80, 2);
+
+    var yAfter = 292 + (nLines - 1) * 80;
+    ctx.font = "700 33px " + FONT; ctx.fillStyle = PAL.sub;
+    ctx.fillText(D.start.replace(/-/g, ".") + " ~ " + D.end.replace(/-/g, ".") + " · 약 " + D.yrsTxt, 60, yAfter + 66);
+    ctx.fillStyle = PAL.goldL;
+    ctx.fillText(D.planTxt + " · 총 투자 원금 " + wpsWon(D.principalTotal), 60, yAfter + 114);
+    ctx.globalAlpha = 1;
+
+    /* 차트 패널 */
+    var px = 56, py = 520, pw = 968, ph = 590;
+    wpsRR(ctx, px, py, pw, ph, 26);
+    ctx.fillStyle = "rgba(0,0,0,.28)"; ctx.fill();
+    ctx.strokeStyle = "rgba(231,195,92,.38)"; ctx.lineWidth = 2; ctx.stroke();
+
+    /* 범례 (패널 폭에 맞춰 글자 크기 자동 축소) */
+    var legendItems = D.levs.map(function(x){ return { c: PAL.lev[x.lev] || PAL.gold, t: x.lev + "배 " + x.name }; });
+    legendItems.push({ c: PAL.princ, t: "투자원금" });
+    var lgFont = 26, lgGap = 34, ly = py + 48, legendW = 0;
+    while (lgFont >= 16){
+      ctx.font = "800 " + lgFont + "px " + FONT;
+      legendW = 0;
+      legendItems.forEach(function(it){ legendW += 22 + ctx.measureText(it.t).width + lgGap; });
+      if (legendW <= pw - 52) break;
+      lgFont -= 2; lgGap = Math.max(14, lgGap - 3);
+    }
+    var lx = px + 28;
+    ctx.textBaseline = "middle";
+    legendItems.forEach(function(it, ii){
+      ctx.fillStyle = it.c;
+      ctx.beginPath(); ctx.arc(lx + 8, ly, Math.max(6, lgFont * 0.34), 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = (ii === legendItems.length - 1) ? PAL.sub : PAL.cream;
+      ctx.fillText(it.t, lx + 22, ly + 1);
+      lx += 22 + ctx.measureText(it.t).width + lgGap;
+    });
+    ctx.textBaseline = "alphabetic";
+
+    /* 플롯 영역 */
+    var ax0 = px + 122, ax1 = px + pw - 34, ay0 = py + 92, ay1 = py + ph - 58;
+    var aw = ax1 - ax0, ah = ay1 - ay0;
+    var maxV = 0;
+    D.levs.forEach(function(x){ x.pts.forEach(function(s){ if (s.val > maxV) maxV = s.val; }); });
+    D.princ.forEach(function(v){ if (v > maxV) maxV = v; });
+    if (maxV <= 0) maxV = 1;
+    maxV = maxV * 1.06;
+
+    ctx.font = "600 24px " + FONT; ctx.fillStyle = PAL.dim; ctx.textAlign = "right";
+    for (var k = 0; k <= 4; k++){
+      var gy = ay0 + (ah * k) / 4;
+      ctx.strokeStyle = "rgba(231,195,92,.16)"; ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 8]);
+      ctx.beginPath(); ctx.moveTo(ax0, gy); ctx.lineTo(ax1, gy); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillText(wpsShort(maxV * (1 - k / 4)), ax0 - 12, gy + 8);
+    }
+    ctx.textAlign = "center"; ctx.fillStyle = PAL.dim;
+    ctx.fillText(D.start.slice(0, 4), ax0 + 30, ay1 + 42);
+    ctx.fillText(D.end.slice(0, 4), ax1 - 36, ay1 + 42);
+
+    /* 선 그리기 (진행률) */
+    var kLine = wpsEase((p - 0.08) / 0.52);
+    function drawLine(vals, color, lw, dash){
+      var n = vals.length;
+      var upto = Math.max(1, Math.floor((n - 1) * kLine) + 1);
+      ctx.beginPath();
+      for (var i = 0; i < upto; i++){
+        var X = ax0 + (i / (n - 1)) * aw;
+        var Y = ay1 - (vals[i] / maxV) * ah;
+        if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
+      }
+      ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineJoin = "round"; ctx.lineCap = "round";
+      if (dash) ctx.setLineDash([10, 10]); else ctx.setLineDash([]);
+      ctx.stroke(); ctx.setLineDash([]);
+      if (kLine >= 0.999){
+        var ex = ax1, ey = ay1 - (vals[n - 1] / maxV) * ah;
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(ex, ey, lw + 3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(ex, ey, lw - 1.5, 0, Math.PI * 2); ctx.fillStyle = PAL.bg0; ctx.fill();
+        ctx.beginPath(); ctx.arc(ex, ey, lw - 1.5, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+      }
+    }
+    drawLine(D.princ, PAL.princ, 4, true);
+    D.levs.forEach(function(x){
+      drawLine(x.pts.map(function(s){ return s.val; }), PAL.lev[x.lev] || PAL.gold, 6, false);
+    });
+
+    /* 1·2·3배 비교 카드 */
+    var cy = 1140;
+    D.levs.forEach(function(x, i){
+      var a = wpsEase((p - (0.50 + i * 0.08)) / 0.24);
+      var ch = 152;
+      ctx.globalAlpha = 0.25 + 0.75 * a;
+      wpsRR(ctx, 56, cy, 968, ch, 24);
+      ctx.fillStyle = PAL.card; ctx.fill();
+      ctx.strokeStyle = "rgba(231,195,92,.32)"; ctx.lineWidth = 2; ctx.stroke();
+      /* 왼쪽 색막대 */
+      wpsRR(ctx, 56, cy, 16, ch, 8);
+      ctx.fillStyle = PAL.lev[x.lev] || PAL.gold; ctx.fill();
+
+      /* 배지 */
+      var bx = 96, by = cy + 34;
+      var badgeTxt = x.lev + "배";
+      ctx.font = "900 30px " + FONT;
+      var tw = ctx.measureText(badgeTxt).width + 34;
+      wpsRR(ctx, bx, by, tw, 46, 23);
+      ctx.fillStyle = PAL.lev[x.lev] || PAL.gold; ctx.fill();
+      ctx.fillStyle = "#08231D"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText(badgeTxt, bx + 17, by + 25);
+
+      /* 최종 자산 문자열 — 길면 글자 크기 축소 */
+      var vTxt = wpsWon(Math.round(x.r.finalVal * a));
+      var vFont = 48;
+      ctx.font = "900 " + vFont + "px " + FONT;
+      while (ctx.measureText(vTxt).width > 360 && vFont > 30){ vFont -= 4; ctx.font = "900 " + vFont + "px " + FONT; }
+      var vW = ctx.measureText(vTxt).width;
+      /* 이름 — 남는 폭에 맞춰 축소·말줄임 */
+      var nameX = bx + tw + 16;
+      var nameMax = (56 + 968 - 34 - vW - 20) - nameX;
+      var nFont = 34, nTxt = x.name;
+      ctx.font = "800 " + nFont + "px " + FONT;
+      while (nFont > 22 && ctx.measureText(nTxt).width > nameMax){ nFont -= 2; ctx.font = "800 " + nFont + "px " + FONT; }
+      if (ctx.measureText(nTxt).width > nameMax){
+        while (nTxt.length > 1 && ctx.measureText(nTxt + "…").width > nameMax) nTxt = nTxt.slice(0, -1);
+        nTxt += "…";
+      }
+      ctx.fillStyle = PAL.cream;
+      ctx.fillText(nTxt, nameX, by + 25);
+      /* 수익률 줄 */
+      ctx.font = "700 27px " + FONT; ctx.fillStyle = PAL.sub; ctx.textAlign = "left";
+      ctx.fillText("수익률 " + wpsSignPct(x.r.totalRet) + " · 연평균 " + wpsSignPct(x.r.cagr) + " · 최대낙폭 " + fmtPct(x.r.mdd),
+        bx, cy + 118);
+      /* 최종 자산 (카운트업) */
+      ctx.textAlign = "right"; ctx.font = "900 " + vFont + "px " + FONT;
+      ctx.fillStyle = PAL.lev[x.lev] || PAL.gold;
+      ctx.fillText(vTxt, 56 + 968 - 34, cy + 86);
+      ctx.textBaseline = "alphabetic";
+      ctx.textAlign = "left";
+      cy += ch + 16;
+    });
+    ctx.globalAlpha = 1;
+
+    /* 면책 문구 */
+    var dy = 1700;
+    wpsRR(ctx, 56, dy, 968, 138, 20);
+    ctx.fillStyle = "rgba(0,0,0,.32)"; ctx.fill();
+    ctx.strokeStyle = "rgba(233,178,140,.55)"; ctx.lineWidth = 2; ctx.setLineDash([10, 8]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = PAL.rose; ctx.font = "800 29px " + FONT; ctx.textAlign = "center";
+    ctx.fillText("※ 학습용 과거 데이터 수치 시뮬레이션입니다. 투자 자문·권유가 아닙니다.", 540, dy + 56);
+    ctx.fillStyle = PAL.sub;
+    ctx.fillText("과거 수치는 미래의 수익을 보장하지 않습니다.", 540, dy + 100);
+
+    /* 바닥 */
+    ctx.fillStyle = PAL.dim; ctx.font = "700 24px " + FONT;
+    ctx.fillText("wangpro 복리 연구소 · 과거 데이터 단순 계산", 540, 1886);
+    ctx.textAlign = "left";
+  }
+
+  /* ---------- 문구(제목·설명·해시태그) ---------- */
+  function wpsBuildTexts(D){
+    if (!D) return null;
+    var meta = D.meta;
+    var idxTag = "#" + String(meta.name).replace(/[\s·()]/g, "");
+    var rows = D.levs.map(function(x){
+      return "· " + x.lev + "배 " + x.name + ": " + wpsWon(x.r.finalVal) + " (" + wpsSignPct(x.r.totalRet) + ", 연평균 " + wpsSignPct(x.r.cagr) + ")";
+    }).join("\n");
+    var title = D.headline + " (1·2·3배 비교)";
+    var tags = "#복리 #적립식투자 #ETF #레버리지 #재테크 #주식공부 #왕교수 #wangpro " + idxTag;
+    var descLines = [
+      D.start + " ~ " + D.end + " (" + D.yrsTxt + ") · " + meta.name + " 적립 시뮬레이션",
+      "· 방법: " + D.planTxt,
+      "· 총 투자 원금: " + wpsWon(D.principalTotal),
+      rows,
+      "",
+      "※ 학습용 과거 데이터 수치 시뮬레이션입니다. 투자 자문·권유가 아니며, 과거 수치는 미래의 수익을 보장하지 않습니다."
+    ];
+    var desc = descLines.join("\n") + "\n\n" + tags;
+    var yt = title + "\n\n" + desc;
+    var tt = D.headline + "\n" + D.levs.map(function(x){ return x.lev + "배 " + wpsWon(x.r.finalVal); }).join(" · ") +
+      "\n※ 과거 데이터 단순 계산 · 투자 권유 아님\n" + tags;
+    var ig = D.headline + " 📈\n" +
+      "· 기간: " + D.start + " ~ " + D.end + " (" + D.yrsTxt + ")\n" +
+      "· " + D.planTxt + " · 총 원금 " + wpsWon(D.principalTotal) + "\n" +
+      D.levs.map(function(x){ return "· " + x.lev + "배 " + x.name + " " + wpsWon(x.r.finalVal) + " (" + wpsSignPct(x.r.totalRet) + ")"; }).join("\n") + "\n" +
+      "※ 학습용 과거 데이터 단순 계산 · 투자 권유·자문 아님 · 미래 수익 보장 아님\n" +
+      ".\n.\n" + tags + " #주식공부 #재테크공부 #ETF투자 #적립식";
+    return { title: title, desc: desc, tags: tags, yt: yt, tt: tt, ig: ig };
+  }
+
+  function wpsUpdateCopyBox(){
+    var box = document.getElementById("wpsCopyBox");
+    var T = wpsTextCache;
+    if (box && T) box.value = T.desc;
+  }
+
+  /* ---------- 클립보드 ---------- */
+  function wpsClip(text){
+    function legacy(){
+      var ta = document.getElementById("wpsCopyBox");
+      if (!ta) return false;
+      ta.value = text;
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); return !!(document.execCommand && document.execCommand("copy")); } catch (e) { return false; }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacy(); });
+      }
+    } catch (e) {}
+    return Promise.resolve(legacy());
+  }
+
+  /* ---------- 모달 열기/닫기 ---------- */
+  window.wpsOpen = function(){
+    var D = wpsBuild();
+    if (!D){
+      if (typeof showShareToast === "function") showShareToast("먼저 위에서 계산을 한 번 실행해 주세요.");
+      return;
+    }
+    wpsCache = D; wpsTextCache = wpsBuildTexts(D);
+    document.getElementById("wpsModal").classList.remove("hidden");
+    document.body.classList.add("wps-open");
+    document.getElementById("wpsResult").classList.add("hidden");
+    document.getElementById("wpsStatus").textContent = "미리보기로 확인한 뒤 ‘🎬 영상 만들기’를 눌러 주세요.";
+    wpsUpdateCopyBox();
+    wpsDraw(1);
+  };
+  window.wpsClose = function(){
+    wpsStopAnim();
+    document.getElementById("wpsModal").classList.add("hidden");
+    document.body.classList.remove("wps-open");
+  };
+  window.wpsSetDur = function(sec){
+    wpsDur = Number(sec) === 15 ? 15 : 30;
+    var btns = document.querySelectorAll("#wpsModal [data-wps-dur]");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", Number(btns[i].getAttribute("data-wps-dur")) === wpsDur);
+  };
+  function wpsStopAnim(){
+    if (wpsAnimId){ cancelAnimationFrame(wpsAnimId); wpsAnimId = 0; }
+  }
+
+  /* ---------- 미리보기 재생 ---------- */
+  window.wpsPreview = function(){
+    if (wpsBusy) return;
+    wpsStopAnim();
+    var status = document.getElementById("wpsStatus");
+    var start = performance.now();
+    var durMs = wpsDur * 1000;
+    status.textContent = "▶ 미리보기 재생 중... (" + wpsDur + "초)";
+    function step(now){
+      var p = Math.min(1, (now - start) / durMs);
+      wpsDraw(p);
+      if (p < 1) wpsAnimId = requestAnimationFrame(step);
+      else { wpsAnimId = 0; status.textContent = "✅ 미리보기 완료 · ‘🎬 영상 만들기’로 저장하세요."; }
+    }
+    wpsAnimId = requestAnimationFrame(step);
+  };
+
+  /* ---------- 영상 만들기 (MP4 우선, WebM 폴백) ---------- */
+  window.wpsMake = async function(){
+    if (wpsBusy) return;
+    wpsStopAnim();
+    var D = wpsBuild();
+    if (!D){ document.getElementById("wpsStatus").textContent = "계산 결과가 없어 쇼츠를 만들 수 없어요."; return; }
+    wpsCache = D; wpsTextCache = wpsBuildTexts(D);
+    wpsBusy = true;
+    var status = document.getElementById("wpsStatus");
+    var makeBtn = document.getElementById("wpsMakeBtn");
+    var prevBtn = document.getElementById("wpsPreviewBtn");
+    if (makeBtn) makeBtn.disabled = true;
+    if (prevBtn) prevBtn.disabled = true;
+    try { await wpsRecord(D, status); }
+    catch (e) { status.textContent = "영상 생성 중 문제가 생겼어요: " + (e && e.message ? e.message : e); }
+    wpsBusy = false;
+    if (makeBtn) makeBtn.disabled = false;
+    if (prevBtn) prevBtn.disabled = false;
+  };
+
+  async function wpsRecord(D, status){
+    var canvas = document.getElementById("wpsCanvas");
+    var durSec = wpsDur;
+    var fps = 15, EW = 540, EH = 960;
+    var durMs = durSec * 1000;
+
+    /* 1순위: WebCodecs → 정식 MP4 */
+    if (typeof VideoEncoder !== "undefined" && typeof VideoFrame !== "undefined" && window.MP4Muxer){
+      var codecs = ["avc1.42001f", "avc1.42e01f", "avc1.4d401f", "avc1.64001f"];
+      var picked = null;
+      for (var c = 0; c < codecs.length; c++){
+        try {
+          var cfg = { codec: codecs[c], width: EW, height: EH, bitrate: 2200000, framerate: fps, avc: { format: "avc" } };
+          var sup = await VideoEncoder.isConfigSupported(cfg);
+          if (sup && sup.supported){ picked = cfg; break; }
+        } catch (e) {}
+      }
+      if (picked){
+        var ec = document.createElement("canvas"); ec.width = EW; ec.height = EH;
+        var ectx = ec.getContext("2d");
+        var samples = [], avcCBytes = null, encError = null;
+        var encoder = new VideoEncoder({
+          output: function(chunk, meta){
+            if (!avcCBytes && meta && meta.decoderConfig && meta.decoderConfig.description){
+              avcCBytes = new Uint8Array(meta.decoderConfig.description);
+            }
+            var buf = new Uint8Array(chunk.byteLength);
+            chunk.copyTo(buf);
+            samples.push({ data: buf, isKey: chunk.type === "key" });
+          },
+          error: function(err){ encError = err; }
+        });
+        encoder.configure(picked);
+        var totalFrames = durSec * fps;
+        var frameDurUs = Math.round(1000000 / fps);
+        for (var i = 0; i < totalFrames; i++){
+          if (encError) break;
+          var p = i / Math.max(1, totalFrames - 1);
+          wpsDraw(p);
+          ectx.drawImage(canvas, 0, 0, EW, EH);
+          var vf = new VideoFrame(ec, { timestamp: i * frameDurUs, duration: frameDurUs });
+          encoder.encode(vf, { keyFrame: i % (fps * 2) === 0 });
+          vf.close();
+          while (encoder.encodeQueueSize > 8 && !encError) await new Promise(function(r){ setTimeout(r, 10); });
+          if (i % 10 === 0 || i === totalFrames - 1){
+            status.textContent = "🎥 MP4 인코딩 중... " + Math.round(((i + 1) / totalFrames) * 100) + "%";
+            await new Promise(function(r){ setTimeout(r, 0); });
+          }
+        }
+        if (!encError && avcCBytes && samples.length){
+          await encoder.flush();
+          encoder.close();
+          var mp4Blob = window.MP4Muxer.buildMp4(samples, avcCBytes, EW, EH, fps);
+          wpsFinish(mp4Blob, "mp4", durSec);
+          return;
+        }
+        try { encoder.close(); } catch (e) {}
+      }
+    }
+
+    /* 2순위: MediaRecorder (WebM) */
+    if (typeof MediaRecorder === "undefined" || !canvas.captureStream){
+      status.textContent = "이 브라우저는 영상 저장을 지원하지 않아요. ‘🖼 이미지 저장’을 이용해 주세요.";
+      return;
+    }
+    var cands = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+    var mime = "";
+    for (var m = 0; m < cands.length; m++){
+      if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(cands[m])){ mime = cands[m]; break; }
+    }
+    var ext = mime.indexOf("mp4") >= 0 ? "mp4" : "webm";
+    var stream = canvas.captureStream(30);
+    var rec;
+    try { rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3000000 }) : new MediaRecorder(stream); }
+    catch (e) { status.textContent = "녹화를 시작하지 못했어요. ‘🖼 이미지 저장’을 이용해 주세요."; return; }
+    var chunks = [];
+    rec.ondataavailable = function(e){ if (e.data && e.data.size > 0) chunks.push(e.data); };
+    var blob = await new Promise(function(resolve){
+      rec.onstop = function(){ resolve(new Blob(chunks, { type: mime || "video/webm" })); };
+      var t0 = performance.now();
+      rec.start(250);
+      (function step(now){
+        var p = Math.min(1, (now - t0) / durMs);
+        wpsDraw(p);
+        status.textContent = "🎥 영상 녹화 중... " + Math.round(p * 100) + "% (화면을 닫지 마세요)";
+        if (p < 1) requestAnimationFrame(step);
+        else setTimeout(function(){ if (rec.state === "recording") rec.stop(); }, 200);
+      })(performance.now());
+    });
+    wpsFinish(blob, ext, durSec);
+  }
+
+  function wpsFinish(blob, ext, durSec){
+    if (wpsBlobUrl) URL.revokeObjectURL(wpsBlobUrl);
+    wpsBlobUrl = URL.createObjectURL(blob);
+    var dt = new Date();
+    var stamp = dt.getFullYear() + wpsPad2(dt.getMonth() + 1) + wpsPad2(dt.getDate()) + "_" + wpsPad2(dt.getHours()) + wpsPad2(dt.getMinutes());
+    var fileName = "wangpro_shorts_" + durSec + "s_" + stamp + "." + ext;
+    var link = document.getElementById("wpsDlLink");
+    link.href = wpsBlobUrl; link.download = fileName;
+    try { wpsFile = new File([blob], fileName, { type: blob.type }); } catch (e) { wpsFile = null; }
+    var shareBtn = document.getElementById("wpsShareBtn");
+    try {
+      var canShare = !!(wpsFile && navigator.canShare && navigator.canShare({ files: [wpsFile] }));
+      if (shareBtn) shareBtn.classList.toggle("hidden", !canShare);
+    } catch (e) { if (shareBtn) shareBtn.classList.add("hidden"); }
+    document.getElementById("wpsResult").classList.remove("hidden");
+    var status = document.getElementById("wpsStatus");
+    status.textContent = "🎉 " + durSec + "초 " + ext.toUpperCase() + " 완성 (" + (blob.size / 1048576).toFixed(1) + "MB) — 아래 ‘⬇️ 영상 파일 저장’을 눌러 저장하세요.";
+    if (ext !== "mp4") status.textContent += " (이 브라우저는 WebM 저장 · 크롬에서는 MP4로 저장됩니다)";
+    wpsUpdateCopyBox();
+    try { document.getElementById("wpsResult").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+  }
+
+  window.wpsSaveImage = function(){
+    wpsStopAnim();
+    if (!wpsCache){
+      var D = wpsBuild();
+      if (!D){ return; }
+      wpsCache = D; wpsTextCache = wpsBuildTexts(D);
+    }
+    wpsDraw(1);
+    var canvas = document.getElementById("wpsCanvas");
+    canvas.toBlob(function(blob){
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = "wangpro_shorts_image.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+      document.getElementById("wpsStatus").textContent = "🖼 이미지(1080×1920 PNG)를 저장했어요.";
+    }, "image/png");
+  };
+
+  window.wpsShareFile = async function(){
+    if (!wpsFile || !navigator.share) return;
+    try { await navigator.share({ files: [wpsFile], title: (wpsTextCache && wpsTextCache.title) || "wangpro 복리 연구소 쇼츠" }); }
+    catch (e) {}
+  };
+
+  window.wpsCopy = function(kind){
+    var T = wpsTextCache || (wpsCache && wpsBuildTexts(wpsCache));
+    if (!T) return;
+    var map = { title: T.title, desc: T.desc, tags: T.tags, yt: T.yt, tt: T.tt, ig: T.ig };
+    var text = map[kind] || T.desc;
+    var box = document.getElementById("wpsCopyBox");
+    if (box) box.value = text;
+    wpsClip(text).then(function(ok){
+      var st = document.getElementById("wpsStatus");
+      if (st) st.textContent = ok ? "📋 복사됨 — 붙여넣기만 하면 돼요." : "복사가 막혔어요. 아래 글상자를 길게 눌러 전체 선택 후 복사해 주세요.";
+    });
+  };
+
+  window.wpsOnPlat = function(plat){
+    var T = wpsTextCache || (wpsCache && wpsBuildTexts(wpsCache));
+    if (!T) return true;
+    var text = plat === "yt" ? T.yt : (plat === "tt" ? T.tt : T.ig);
+    var box = document.getElementById("wpsCopyBox");
+    if (box) box.value = text;
+    wpsClip(text);
+    var st = document.getElementById("wpsStatus");
+    if (plat === "ig" && wpsFile && navigator.canShare && navigator.canShare({ files: [wpsFile] })){
+      try { navigator.share({ files: [wpsFile], text: text }).catch(function(){}); } catch (e) {}
+      if (st) st.textContent = "📸 인스타(릴스): 공유 시트를 열었어요. 영상과 캡션을 그대로 올리면 돼요.";
+      return false;
+    }
+    if (st) st.textContent = (plat === "yt" ? "📺 유튜브 쇼츠" : plat === "tt" ? "🎵 틱톡" : "📸 인스타(릴스)") + " 문구를 복사했어요. 열린 페이지에서 붙여넣고 업로드하세요.";
+    return true;
+  };
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" || e.keyCode === 27){
+      var m = document.getElementById("wpsModal");
+      if (m && !m.classList.contains("hidden")) wpsClose();
+    }
+  });
+})();
+</script>
 </body>
 </html>
