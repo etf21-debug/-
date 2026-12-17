@@ -2424,7 +2424,7 @@ body.adm-open{overflow:hidden}
         <div class="card-title">
           <span>⚖️ 같은 기간 · 같은 조건 비교</span>
           <div style="display:flex; gap:5px;">
-            <button class="mini-chip active" id="cmpLevBtn" onclick="setCmpMode('lev')">1·2·3배 배율 비교</button>
+            <button class="mini-chip active" id="cmpLevBtn" onclick="setCmpMode('lev')">배율 비교 (1·2·3배 · 인버스)</button>
             <button class="mini-chip" id="cmpIdxBtn" onclick="setCmpMode('idx')">전체 지수·종목 비교</button>
           </div>
         </div>
@@ -3660,7 +3660,9 @@ function renderCompare() {
   const rows = [];
   const levN = state.lev === "all" ? 3 : Number(state.lev);
   if (state.cmpMode === "lev") {
-    [1, 2, 3].forEach(l => {
+    // 📉 인버스를 고른 경우에는 -1·-2·-3배를 나란히 비교한다
+    const levs = isInvLev(state.lev) ? [-1, -2, -3] : [1, 2, 3];
+    levs.forEach(l => {
       rows.push({ label: levCompareLabel(state.idx, l), active: String(l) === state.lev, r: simulate(state.idx, l, state.startDate, state.endDate) });
     });
   } else {
