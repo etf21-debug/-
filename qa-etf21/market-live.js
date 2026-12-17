@@ -1,4 +1,4 @@
-/* wangpro 복리 연구소 — '오늘의 시장 온도' 실시간 갱신 (2026-12-15)
+/* wangpro 복리 연구소 — '오늘의 시장 온도' + 📉 인버스 ETF 시세 실시간 갱신 (2026-12-18)
  *
  * 1) 페이지를 열면 곧바로 market-data.json 을 받아 카드를 최신 값으로 바꾼다.
  * 2) 그다음 60초마다 조용히 다시 받아 온다(화면이 보일 때만).
@@ -10,7 +10,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "https://wangpro.kr/etf21/market-data.json";
+  var DATA_URL = "market-data.json";  /* 같은 폴더의 시세 파일 — etf21 · 미니앱 사본 · 검증 폴더 공통 */
   var REFRESH_MS = 60 * 1000;
   var lastOk = 0;
   var busy = false;
