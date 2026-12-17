@@ -1928,6 +1928,8 @@ var JM_SEC = (function(){
 <style>
 </style>
 <style>
+</style>
+<style>
 /* ══════════ 🎉 AI 비서 · 빵빠레 · 장미 노래방 (JM_FUN style) ══════════ */
 .jmf-fabwrap{position:fixed;left:10px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:10042;
   display:flex;flex-direction:column;gap:8px;align-items:flex-start;transition:transform .22s ease}
@@ -16865,6 +16867,8 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
 
 
 
+
+
 <!-- ══════════ 🎉 빵빠레 · AI 비서 · 장미 노래방 (JM_FUN:START) ══════════
      · 빵빠레 : 오늘 장미 + 협력 매물판 통합 접수 카운터(본사 비공개 웹앱 집계 · 실패 시 이 기기 카운트)
      · AI 비서 : 외부 유료 AI 키 없이 화면 안에서만 답하는 스마트 응답 엔진(공개 매물 추천·분양·대출·세금)
@@ -17014,6 +17018,15 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
     var s = String(it && it.spec || "");
     var m = s.match(/전용\s*([0-9]+(?:\.[0-9]+)?)\s*㎡/) || s.match(/([0-9]+(?:\.[0-9]+)?)\s*㎡/);
     return m ? +m[1] : null;
+  }
+  /* 매물 데이터의 type 은 건물 종류(아파트·단독/다가구…) — 거래 종류는 가격 문구에서 읽는다 */
+  function dealOf(it){
+    var p = String((it && it.price) || "");
+    if (/월세|월\s*[0-9]/.test(p)) return "월세";
+    if (/전세/.test(p)) return "전세";
+    if (/분양권|입주권|프리미엄/.test(p)) return "분양권";
+    if (/매매/.test(p)) return "매매";
+    return "";
   }
   function itemLabel(it){
     if (!it) return "";
@@ -17282,8 +17295,7 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
     for (var i = 0; i < list.length; i++){
       var it = list[i];
       var pm = itemPriceMan(it), am = itemArea(it);
-      var ty = String(it.type || "");
-      if (/월\s*[0-9]/.test(String(it.price || ""))) ty = "월세";
+      var ty = dealOf(it);
       var fRegion = !rk || String(it.area || "").indexOf(rk) >= 0;
       var fType   = !o.type || ty.indexOf(o.type) >= 0;
       var fBudget = !o.budget || !pm || pm <= o.budget * 1.15;
@@ -17459,10 +17471,10 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
         if (o.budget) tips.push("예산을 <b>조금 더</b> 올리면");
         if (o.area) tips.push("<b>다른 평형</b>도 함께 보면");
         aiSay("조건(" + condTx + ")에 <b>딱 맞는 매물은 지금 없습니다.</b><br>" +
-          "공개 매물 " + list.length + "건 중 <b>가장 가까운 후보 " + res.near.length + "곳</b>을 보여 드릴게요 — 아래 ⚠ 표시된 부분이 조건과 다릅니다." +
+          "공개 매물 " + list.length + "건 중 <b>가장 가까운 후보 " + res.near.length + "곳</b>을 보여 드릴게요 — ⚠ 표시된 부분이 조건과 다릅니다." +
           recCards(res.near, o, true) +
-          "<br>" + (tips.length ? "· " + tips.join(" · ") + " 더 찾아 드릴 수 있어요." : "") +
-          "<br>원하시는 조건을 문자로 남겨 주시면 <b>새 매물이 나오는 즉시</b> 연락드립니다." + CTA);
+          (tips.length ? "<br>· " + tips.join(" · ") + " 더 찾아 드릴 수 있어요." : "") +
+          "<br>· 원하시는 조건을 문자로 남겨 주시면 <b>새 매물이 나오는 즉시</b> 연락드립니다." + CTA);
         aiChips(["예산 3억 5천으로 다시", "지역 넓혀서 보여줘", "우미린 분양도 알려줘"]);
         return;
       }
