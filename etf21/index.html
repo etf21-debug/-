@@ -7430,15 +7430,16 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
       return null;
     }
     if (!p.sym) return null;
+    var levN = (p.lev && Number(p.lev) > 1) ? Number(p.lev) : 1;
     if (period === "1d") {
       var mv2 = moverForSim(p.sym);
-      if (mv2 && isFinite(mv2.changePct)) return { ret: mv2.changePct, src: "live" };
+      if (mv2 && isFinite(mv2.changePct)) return { ret: mv2.changePct * levN, src: "live" };
       var r1 = seriesRet(p.sym, 1);
-      return r1 ? { ret: r1.ret, src: "sim", asOf: r1.asOf } : null;
+      return r1 ? { ret: r1.ret * levN, src: "sim", asOf: r1.asOf } : null;
     }
     var steps = (BTL_PERIODS[period] || BTL_PERIODS["1d"]).steps;
     var r = seriesRet(p.sym, steps);
-    return r ? { ret: r.ret, src: "sim", asOf: r.asOf } : null;
+    return r ? { ret: r.ret * levN, src: "sim", asOf: r.asOf } : null;
   }
   function btlSegOfRecord(p){
     if (p.seg === "kr" || p.seg === "us") return p.seg;
@@ -7703,7 +7704,8 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
     if (!q) return null;
     if (p.kind === "sim") {
       var sp = stockPath(p.sym, per.steps);
-      if (sp && sp.length >= 2) return { pts: sp, ret: q.ret };
+      var levP = (p.lev && Number(p.lev) > 1) ? Number(p.lev) : 1;
+      if (sp && sp.length >= 2) return { pts: levP > 1 ? sp.map(function (v) { return v * levP; }) : sp, ret: q.ret };
     }
     return { pts: [0, q.ret], ret: q.ret };
   }
@@ -8175,6 +8177,17 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
         return { kind: "sim", sym: k, name: m.name || k, ticker: tk, market: "sim" };
       }
     }
+    /* 1b) 시뮬레이터 지수의 배수 ETF 코드 (예: TQQQ → 나스닥 3배, YINN → 중국 H지수 3배, GDXU → 금광주 3배) */
+    for (i = 0; i < keys.length; i++) {
+      k = keys[i]; m = meta[k] || {};
+      if (!m.etfs) continue;
+      for (var lv = 1; lv <= 3; lv++) {
+        var ev = m.etfs[lv] || m.etfs[String(lv)] || "";
+        if (ev && up === String(ev).toUpperCase()) {
+          return { kind: "sim", sym: k, name: (m.name || k) + " (" + ev + (lv > 1 ? " " + lv + "배 가정" : "") + ")", ticker: ev, market: "sim", lev: lv };
+        }
+      }
+    }
     var rawNs = raw.replace(/\s/g, "");
     for (i = 0; i < keys.length; i++) {
       k = keys[i]; m = meta[k] || {}; tk = simTicker(k);
@@ -8300,6 +8313,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
         nick: nick, period: period, seg: seg, kind: it.kind, sym: it.sym, name: it.name,
         ticker: it.ticker, market: it.market || "", at: Date.now()
       };
+      if (it.lev && Number(it.lev) > 1) rec.lev = Number(it.lev);
       if (it.kind === "mover") rec.pctAt = (it.pctAt != null ? it.pctAt : null);
       var q = btlReturn(rec);
       var unlinked = (!q && it.kind === "custom");
