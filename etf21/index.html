@@ -1578,6 +1578,121 @@ body.sp-open{overflow:hidden}
 .sp-empty{padding:14px 8px;text-align:center;font-size:11px;font-weight:700;color:var(--text-muted)}
 .sp-note{margin:12px 0 0;font-size:10.5px;line-height:1.55;color:var(--text-muted);font-weight:700}
 @media (prefers-color-scheme:dark){.sp-tag.fire{color:#FFCDBC}}
+/* ---------- 🏆 대결 세그먼트 탭 (🇰🇷 국내 KORU · 🇺🇸 미국 TQQQ) ---------- */
+.btl-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 0}
+.btl-segbtn{display:flex;align-items:center;gap:7px;text-align:left;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);border-radius:12px;padding:9px 10px;font-family:inherit;cursor:pointer;min-width:0}
+.btl-segbtn .bs-flag{font-size:18px;line-height:1;flex:0 0 auto}
+.btl-segbtn .bs-main{display:block;min-width:0;font-size:12.5px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btl-segbtn .bs-main small{display:block;font-size:9.5px;font-weight:800;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btl-segbtn.on{border-color:#c9a653;background:linear-gradient(135deg,#0E423B 0%,#0F5549 55%,#146B5E 100%);color:#F6E3AB;box-shadow:0 8px 18px -12px rgba(15,82,72,.95)}
+.btl-segbtn.on .bs-main small{color:#E8CE86}
+.btl-seghint{margin:0;font-size:10.8px;font-weight:800;color:var(--primary);line-height:1.5}
+.btl-seghint:empty{display:none}
+/* ---------- 📈 비교 라인 그래프 ---------- */
+.btl-chartbox{margin:2px 0 10px;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden}
+.btl-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:10px 11px 6px}
+.btl-chart-title{font-size:12.5px;font-weight:900;color:var(--text);letter-spacing:-.2px;line-height:1.35}
+.btl-chart-sub{margin-top:2px;font-size:10.3px;font-weight:700;color:var(--text-muted);line-height:1.4}
+.btl-replay{flex:0 0 auto;border:1px solid #c9a653;background:linear-gradient(135deg,#FFE9A8,#D4AF37);color:#0B241E;border-radius:9px;padding:7px 10px;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap;forced-color-adjust:none}
+.btl-replay:active{transform:translateY(1px)}
+.btl-canvas-wrap{padding:0 6px 4px}
+.btl-canvas-wrap canvas{display:block;width:100%;border-radius:10px}
+.btl-legend{display:grid;gap:4px;padding:6px 11px 11px}
+.btl-lg-row{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--text);line-height:1.35}
+.btl-lg-row.bench{border-top:1px dashed var(--border);margin-top:2px;padding-top:5px;color:var(--text-muted)}
+.btl-lg-dot{flex:0 0 auto;width:11px;height:11px;border-radius:50%}
+.btl-lg-dot.dashed{background:transparent!important;border:2px dashed #D4AF37}
+.btl-lg-rank{flex:0 0 auto;min-width:24px;font-weight:900}
+.btl-lg-nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-muted)}
+.btl-lg-nm b{color:var(--text);font-weight:900}
+.btl-lg-ret{flex:0 0 auto;font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.btl-lg-ret.up{color:var(--green)}
+.btl-lg-ret.down{color:var(--red)}
+.btl-lg-ret.flat{color:var(--text-muted)}
+.btl-tbl tr.btl-benchrow td{background:var(--surface-2);color:var(--text-muted);font-weight:800;border-top:1px dashed var(--border)}
+.btl-tbl tr.btl-benchrow .btl-stock b{color:var(--text-muted)}
+/* ---------- 🎬 대결 순위 쇼츠 ---------- */
+.btl-shorts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.btl-shorts-btn{flex:1 1 200px;border:1px solid #FFE9A8;border-radius:12px;padding:11px 12px;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.02em;color-scheme:only dark;color:#0B241E;-webkit-text-fill-color:#0B241E;background-color:#F5D576;background-image:linear-gradient(135deg,#FFE9A8 0%,#F7CD4E 52%,#D4AF37 100%);box-shadow:0 6px 16px rgba(10,48,43,.18);cursor:pointer;forced-color-adjust:none;text-align:center}
+.btl-shorts-btn:active{transform:scale(.99)}
+.btl-shorts-note{flex:1 1 100%;font-size:10px;font-weight:700;color:var(--text-muted);line-height:1.45}
+@media (min-width:520px){.btl-shorts-note{flex:0 1 auto}}
+#btsModal{position:fixed;inset:0;z-index:10000;background:rgba(7,28,24,.86);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+#btsModal.hidden{display:none!important}
+body.bts-open{overflow:hidden}
+#btsCanvas{width:auto;height:min(46vh,430px);max-width:100%;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.35);display:block}
+/* ---------- 📝 계좌개설 안내·문의 접수 폼 ---------- */
+.acq-card{border:1.5px solid #c9a653;border-radius:13px;padding:12px 13px;background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(15,82,72,.05))}
+.acq-h{font-weight:900;font-size:13.5px;color:var(--primary);margin:0 0 4px;display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline}
+.acq-h span{font-size:10.5px;font-weight:800;color:var(--text-muted)}
+.acq-desc{margin:0 0 9px;font-size:11.5px;line-height:1.55;color:var(--text-muted);font-weight:700}
+.acq-form{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.acq-f{display:block;min-width:0}
+.acq-f.full{grid-column:1 / -1}
+.acq-f>span{display:block;font-size:10.5px;font-weight:800;color:var(--text-muted);margin:0 1px 3px}
+.acq-f>span b{color:var(--accent-deep)}
+.acq-f input,.acq-f textarea{width:100%;box-sizing:border-box;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9px;padding:8px 9px;font-family:inherit;font-size:12.5px;font-weight:700;min-width:0}
+.acq-f textarea{resize:vertical;min-height:58px;line-height:1.5}
+.acq-agree{grid-column:1 / -1;display:flex;align-items:flex-start;gap:6px;font-size:10.8px;font-weight:700;color:var(--text-muted);line-height:1.5;cursor:pointer}
+.acq-agree input{margin-top:2px;flex:0 0 auto;width:15px;height:15px}
+.acq-go{grid-column:1 / -1;width:100%;border-radius:11px;padding:11px 10px;font-family:inherit;font-size:13px;font-weight:900;color-scheme:only dark;color:#0B241E;-webkit-text-fill-color:#0B241E;background-color:#F5D576;background-image:linear-gradient(135deg,#FFE9A8 0%,#F7CD4E 52%,#D4AF37 100%);border:1px solid #FFE9A8;cursor:pointer;forced-color-adjust:none}
+.acq-go:active{transform:scale(.99)}
+.acq-go[disabled]{opacity:.6}
+.acq-msg{grid-column:1 / -1;margin:0;font-size:11.5px;font-weight:800;color:var(--primary);line-height:1.5}
+.acq-msg:empty{display:none}
+.acq-fine{margin:8px 0 0;font-size:10px;line-height:1.55;color:var(--text-muted);font-weight:600}
+@media (max-width:420px){.acq-form{grid-template-columns:1fr}}
+/* ---------- ⚙️ 관리자 ---------- */
+.adm-open{border:1px solid rgba(255,255,255,.18);background:transparent;color:#9DB8B1;border-radius:8px;padding:5px 10px;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.adm-open:active{transform:translateY(1px)}
+.adm-modal{position:fixed;inset:0;z-index:10070;background:rgba(7,28,24,.88);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:14px 10px calc(24px + env(safe-area-inset-bottom))}
+.adm-modal.hidden{display:none!important}
+body.adm-open{overflow:hidden}
+.adm-sheet{width:100%;max-width:760px;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.adm-head{display:flex;align-items:center;gap:8px;padding:12px 15px;background:linear-gradient(120deg,#0f3d2e 0%,#1a5c4c 60%,#0f3d2e 100%);color:#F4EFE1}
+.adm-head strong{font-size:14.5px;font-weight:900;display:block;line-height:1.3}
+.adm-head small{display:block;font-size:10.5px;font-weight:700;color:#D9C88F;margin-top:2px}
+.adm-head button{margin-left:auto;flex:0 0 auto;border:1px solid rgba(201,166,83,.6);background:rgba(255,255,255,.08);color:#F0D68A;border-radius:9px;padding:6px 9px;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
+.adm-body{padding:13px 14px calc(16px + env(safe-area-inset-bottom))}
+.adm-login{display:grid;gap:8px;max-width:380px;margin:8px auto 6px;text-align:center}
+.adm-login p{margin:0;font-size:12px;font-weight:700;color:var(--text-muted);line-height:1.55}
+.adm-pin{width:100%;box-sizing:border-box;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:10px;padding:11px;font-family:inherit;font-size:18px;font-weight:900;text-align:center;letter-spacing:.35em}
+.adm-go{border:0;border-radius:11px;padding:11px 10px;font-family:inherit;font-size:13px;font-weight:900;color:#0B241E;-webkit-text-fill-color:#0B241E;background-color:#F5D576;background-image:linear-gradient(135deg,#FFE9A8 0%,#F7CD4E 52%,#D4AF37 100%);border:1px solid #FFE9A8;cursor:pointer}
+.adm-err{margin:0;font-size:11.5px;font-weight:800;color:var(--red);min-height:16px}
+.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 9px}
+.adm-stat{border:1px solid var(--border);background:var(--surface-2);border-radius:11px;padding:8px 6px;text-align:center}
+.adm-stat b{display:block;font-size:17px;font-weight:900;color:var(--primary);font-variant-numeric:tabular-nums}
+.adm-stat span{display:block;font-size:9.5px;font-weight:800;color:var(--text-muted);margin-top:2px}
+.adm-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px}
+.adm-btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:9px;padding:7px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+.adm-btn.gold{background:linear-gradient(135deg,#FFE9A8,#D4AF37);border-color:#FFE9A8;color:#0B241E}
+.adm-src{margin:0 0 8px;font-size:10.5px;line-height:1.6;color:var(--text-muted);font-weight:700;padding:8px 10px;border-radius:10px;border:1px dashed var(--border)}
+.adm-src b{color:var(--text)}
+.adm-list{display:grid;gap:8px}
+.adm-item{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px 11px}
+.adm-item-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}
+.adm-item-top b{font-size:13px;font-weight:900;color:var(--text)}
+.adm-badge{font-size:9.5px;font-weight:900;border-radius:999px;padding:2px 7px;border:1px solid}
+.adm-badge.wait{color:#8A6A00;background:#FBF0C8;border-color:#E3C46E}
+.adm-badge.done1{color:#0B5A43;background:rgba(14,124,90,.12);border-color:rgba(14,124,90,.4)}
+.adm-badge.done2{color:#0B2B26;background:#CFEAE0;border-color:#8CC7B4}
+.adm-badge.src{color:var(--text-muted);background:var(--surface-2);border-color:var(--border)}
+.adm-item-date{margin-left:auto;font-size:10px;font-weight:700;color:var(--text-muted)}
+.adm-kv{font-size:11.5px;font-weight:700;color:var(--text);line-height:1.6;word-break:break-all}
+.adm-kv a{color:var(--primary);font-weight:900;text-decoration:none}
+.adm-memo{width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:8px;padding:7px 8px;font-family:inherit;font-size:11.5px;font-weight:700;min-height:36px;resize:vertical}
+.adm-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}
+.adm-st{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.adm-st button{border:0;background:var(--surface-2);color:var(--text-muted);padding:6px 8px;font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer}
+.adm-st button.on{background:#0f3d2e;color:#F0D68A}
+.adm-save{margin-left:auto;border:1px solid #c9a653;background:#F5E3B0;color:#4B3B0C;border-radius:8px;padding:6px 10px;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer}
+.adm-empty{padding:18px 8px;text-align:center;font-size:11.5px;font-weight:700;color:var(--text-muted)}
+@media (prefers-color-scheme:dark){
+  .adm-badge.wait{color:#F0D68A;background:rgba(212,175,55,.16);border-color:rgba(212,175,55,.5)}
+  .adm-badge.done1{color:#7BE0BF;background:rgba(14,124,90,.2);border-color:rgba(14,124,90,.5)}
+  .adm-badge.done2{color:#CFEAE0;background:rgba(100,207,188,.18);border-color:rgba(100,207,188,.5)}
+  .adm-save{background:#3A341F;color:#F6E3AB;border-color:rgba(212,175,55,.5)}
+}
 </style>
 </head>
 <body>
@@ -1698,32 +1813,25 @@ body.sp-open{overflow:hidden}
     </div>
   </div>
 
-  <!-- 🔥 오늘의 등락률 상위 종목 (미국 10 · 한국 10) — 참고용 시세 현황 · 투자 권유 아님 -->
-  <section class="wpm-card" id="moversCard" aria-labelledby="wpmTitle">
-    <div class="wpm-head">
-      <div style="min-width:0;">
-        <div class="wpm-title" id="wpmTitle">🔥 오늘의 등락률 상위 종목 <span>미국 10 · 한국 10</span></div>
-        <div class="wpm-sub">참고용 시세 현황 · 투자 권유 아님</div>
-      </div>
-      <button type="button" class="wpm-refresh" id="wpmRefresh" onclick="wpmRefresh()">🔄 새로고침</button>
-    </div>
-    <div class="wpm-tabs" role="tablist" aria-label="시장 선택">
-      <button type="button" class="wpm-tab on" role="tab" aria-selected="true" data-wpm-market="us" onclick="wpmTab('us')">🇺🇸 미국 10</button>
-      <button type="button" class="wpm-tab" role="tab" aria-selected="false" data-wpm-market="kr" onclick="wpmTab('kr')">🇰🇷 한국 10</button>
-    </div>
-    <div class="wpm-asof" id="wpmAsof">시세 불러오는 중…</div>
-    <ol class="wpm-list" id="wpmList"></ol>
-    <div class="wpm-foot">※ 상승률 순 정렬 · 지연·오류가 있을 수 있는 참고용 시세이며, 특정 종목의 매수·매도를 권유하지 않습니다.</div>
-  </section>
-
-
   <!-- ══════════ 🏆 모의 종목 대결 (BATTLE:START) — 학습용 · 투자 권유 아님 ══════════ -->
   <section class="card btl-card" id="battleSection" aria-labelledby="btlTitle">
     <div class="btl-head">
       <div style="min-width:0;">
-        <div class="btl-title" id="btlTitle">🏆 모의 종목 대결 <span>(학습용 · 투자 권유 아님)</span></div>
-        <div class="btl-sub">가상의 학습 시뮬레이션 기록이며 특정 종목 매수·매도 권유가 아닙니다.</div>
+        <div class="btl-title" id="btlTitle">🏆 AI 지수 이겨라! <span>국내 KORU · 미국 TQQQ 기준 vs TOP 5 모의 대결 · 투자 권유 아님</span></div>
+        <div class="btl-sub">🏆 모의 종목 대결 (학습용 · 투자 권유 아님) — 가상의 학습 시뮬레이션 기록이며 특정 종목 매수·매도 권유가 아닙니다.</div>
       </div>
+    </div>
+
+    <!-- 🇰🇷 국내 대결(KORU 고정 기준) vs 🇺🇸 미국 대결(TQQQ 고정 기준) -->
+    <div class="btl-seg" role="tablist" aria-label="국내·미국 대결 선택">
+      <button type="button" class="btl-segbtn on" role="tab" aria-selected="true" id="btlSegKr" data-btl-seg="kr">
+        <span class="bs-flag" aria-hidden="true">🇰🇷</span>
+        <span class="bs-main">국내 대결<small>KORU 고정 기준</small></span>
+      </button>
+      <button type="button" class="btl-segbtn" role="tab" aria-selected="false" id="btlSegUs" data-btl-seg="us">
+        <span class="bs-flag" aria-hidden="true">🇺🇸</span>
+        <span class="bs-main">미국 대결<small>TQQQ 고정 기준</small></span>
+      </button>
     </div>
 
     <form class="btl-form" id="btlForm" autocomplete="off" novalidate>
@@ -1745,6 +1853,7 @@ body.sp-open{overflow:hidden}
         <span>종목 선택 <em id="btlStockNote">시뮬레이터 지원 종목·ETF + 오늘의 등락률 종목</em></span>
         <select id="btlStock" aria-label="대결 종목 선택"></select>
       </label>
+      <p class="btl-seghint" id="btlSegHint"></p>
       <button type="submit" class="btl-join" id="btlJoinBtn">🎯 대결 참가 (+30 P)</button>
       <p class="btl-msg" id="btlMsg" role="status" aria-live="polite"></p>
     </form>
@@ -1755,6 +1864,26 @@ body.sp-open{overflow:hidden}
       <button type="button" class="btl-tab" role="tab" aria-selected="false" data-btl-tab="1m">🗓️ 월간 1M</button>
     </div>
     <div class="btl-asof" id="btlAsof">기준을 불러오는 중…</div>
+
+    <!-- 📈 상위 5명 + 고정 기준(KORU · TQQQ) 등락률 추이 비교 그래프 -->
+    <div class="btl-chartbox" id="btlChartBox">
+      <div class="btl-chart-head">
+        <div style="min-width:0">
+          <div class="btl-chart-title" id="btlChartTitle">📈 상위 5명 + KORU 등락률 추이</div>
+          <div class="btl-chart-sub" id="btlChartSub">🇰🇷 국내 대결 · 고정 기준 KORU</div>
+        </div>
+        <button type="button" class="btl-replay" id="btlReplay" onclick="btlReplay()">🔄 재생</button>
+      </div>
+      <div class="btl-canvas-wrap"><canvas id="btlChart" role="img" aria-label="상위 5명과 고정 기준 종목의 등락률 추이 비교 그래프"></canvas></div>
+      <div class="btl-legend" id="btlLegend"></div>
+    </div>
+
+    <!-- 🎬 대결 순위 쇼츠 -->
+    <div class="btl-shorts">
+      <button type="button" class="btl-shorts-btn" id="btlShortsBtn" onclick="btsOpen()" aria-haspopup="dialog" aria-controls="btsModal">🎬 대결 순위 쇼츠 만들기</button>
+      <span class="btl-shorts-note">9:16 세로 영상 · 15초/30초 MP4/WebM · PNG · 1~5위 순위 + 움직이는 비교 그래프</span>
+    </div>
+
     <div class="btl-tblwrap">
       <table class="btl-tbl" aria-describedby="btlFoot">
         <thead>
@@ -1767,8 +1896,80 @@ body.sp-open{overflow:hidden}
     <p class="btl-foot" id="btlFoot">※ 현재 참가 기록은 이 브라우저(기기)와 공개 시세 데이터 기준으로 집계됩니다.</p>
     <p class="btl-fine" id="btlFine"></p>
   </section>
+
+  <!-- 🎬 대결 순위 쇼츠 만들기 모달 (9:16 · 15초/30초 · MP4/WebM + PNG · 유튜브·틱톡·인스타 문구 복사) -->
+  <div id="btsModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="btsTitle" onclick="if(event.target===this) btsClose()">
+    <div class="wps-sheet">
+      <div class="wps-head">
+        <div>
+          <strong id="btsTitle">🎬 대결 순위 쇼츠 만들기</strong>
+          <small>9:16 세로 영상 · 15초 / 30초 · 1~5위 순위 + 비교 그래프 + 학습용 면책 문구</small>
+        </div>
+        <button type="button" class="wps-x" onclick="btsClose()">✕ 닫기</button>
+      </div>
+      <div class="wps-body">
+        <div class="wps-pickrow" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="wps-lbl">대상</span>
+          <span id="btsTarget" style="font-size:12.5px;font-weight:900;color:var(--primary)">—</span>
+          <span class="wps-pickhint">지금 보고 있는 탭(🇰🇷 국내 KORU 고정 · 🇺🇸 미국 TQQQ 고정)의 1~5위와 비교 그래프로 만듭니다.</span>
+        </div>
+        <div class="wps-stage">
+          <canvas id="btsCanvas" width="1080" height="1920" aria-label="대결 순위 쇼츠 미리보기"></canvas>
+        </div>
+        <div class="wps-row">
+          <span class="wps-lbl">영상 길이</span>
+          <div class="wps-seg" role="group" aria-label="쇼츠 길이 선택">
+            <button type="button" class="wps-segbtn" data-bts-dur="15" onclick="btsSetDur(15)">15초</button>
+            <button type="button" class="wps-segbtn on" data-bts-dur="30" onclick="btsSetDur(30)">30초</button>
+          </div>
+        </div>
+        <div class="wps-btns">
+          <button type="button" class="wps-btn" id="btsPreviewBtn" onclick="btsPreview()">▶ 미리보기</button>
+          <button type="button" class="wps-btn gold" id="btsMakeBtn" onclick="btsMake()">🎬 영상 만들기 (저장)</button>
+          <button type="button" class="wps-btn" id="btsImgBtn" onclick="btsSaveImage()">🖼 이미지 저장 (PNG)</button>
+        </div>
+        <p class="wps-status" id="btsStatus">미리보기로 확인한 뒤 ‘🎬 영상 만들기’를 눌러 주세요.</p>
+
+        <div id="btsResult" class="hidden">
+          <div class="wps-dlrow">
+            <a class="wps-btn gold" id="btsDlLink" download href="#">⬇️ 영상 파일 저장</a>
+            <button type="button" class="wps-btn hidden" id="btsShareBtn" onclick="btsShareFile()">📤 공유 시트로 보내기</button>
+          </div>
+          <div class="wps-copyrow">
+            <button type="button" class="wps-chip" onclick="btsCopy('title')">📋 제목 복사</button>
+            <button type="button" class="wps-chip" onclick="btsCopy('desc')">📋 설명 복사</button>
+            <button type="button" class="wps-chip" onclick="btsCopy('tags')">📋 해시태그 복사</button>
+          </div>
+          <div class="wps-share3">
+            <a class="wps-plat yt" href="https://studio.youtube.com/" target="_blank" rel="noopener" onclick="return btsOnPlat('yt')">📺 유튜브 쇼츠 올리기</a>
+            <a class="wps-plat tt" href="https://www.tiktok.com/creator-center/upload" target="_blank" rel="noopener" onclick="return btsOnPlat('tt')">🎵 틱톡</a>
+            <a class="wps-plat ig" href="https://www.instagram.com/" target="_blank" rel="noopener" onclick="return btsOnPlat('ig')">📸 인스타(릴스)</a>
+          </div>
+          <p class="wps-note">정적 웹페이지라 <b>계정에 자동 업로드되지는 않아요.</b> <b>영상 파일을 저장</b>하고, <b>설명을 붙여넣은 뒤</b> 열린 업로드 페이지에서 올려 주세요. (누르면 그 플랫폼용 제목·설명·해시태그가 자동으로 복사됩니다)</p>
+          <textarea id="btsCopyBox" class="wps-copybox" readonly aria-label="복사할 제목·설명·해시태그"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
   <!-- ══════════ 🏆 모의 종목 대결 (BATTLE:END) ══════════ -->
 
+  <!-- 🔥 오늘의 등락률 상위 종목 (미국 10 · 한국 10) — 참고용 시세 현황 · 투자 권유 아님 -->
+  <section class="wpm-card" id="moversCard" aria-labelledby="wpmTitle">
+    <div class="wpm-head">
+      <div style="min-width:0;">
+        <div class="wpm-title" id="wpmTitle">🔥 오늘의 등락률 상위 종목 <span>미국 10 · 한국 10</span></div>
+        <div class="wpm-sub">참고용 시세 현황 · 투자 권유 아님</div>
+      </div>
+      <button type="button" class="wpm-refresh" id="wpmRefresh" onclick="wpmRefresh()">🔄 새로고침</button>
+    </div>
+    <div class="wpm-tabs" role="tablist" aria-label="시장 선택">
+      <button type="button" class="wpm-tab on" role="tab" aria-selected="true" data-wpm-market="us" onclick="wpmTab('us')">🇺🇸 미국 10</button>
+      <button type="button" class="wpm-tab" role="tab" aria-selected="false" data-wpm-market="kr" onclick="wpmTab('kr')">🇰🇷 한국 10</button>
+    </div>
+    <div class="wpm-asof" id="wpmAsof">시세 불러오는 중…</div>
+    <ol class="wpm-list" id="wpmList"></ol>
+    <div class="wpm-foot">※ 상승률 순 정렬 · 지연·오류가 있을 수 있는 참고용 시세이며, 특정 종목의 매수·매도를 권유하지 않습니다.</div>
+  </section>
 
   <nav class="quick-bar" aria-label="학습 바로가기">
     <button type="button" class="qb" onclick="scrollToId('simSection')"><span class="qb-ico">📊</span><span>수치 시뮬레이션</span></button>
@@ -2225,6 +2426,10 @@ body.sp-open{overflow:hidden}
       금융투자상품의 매매·투자 자문·투자 권유를 목적으로 하지 않으며, 특정 종목·상품의 매수를 권유하지 않습니다.</div>
     <div>※ 모든 수치는 입력한 가정과 과거 데이터에 기반한 계산 결과이며, <b>미래의 수익이나 원금을 보장하지 않습니다.</b> 투자 판단과 결과의 책임은 이용자 본인에게 있습니다.</div>
     <div style="margin-top:8px;color:#9DB8B1;">무단 복제·수집·배포를 금지합니다. 열람 화면에는 접속시각 워터마크가 표시됩니다.</div>
+    <div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="adm-open" id="admOpenBtn" onclick="openAdmin()" aria-haspopup="dialog" aria-controls="admModal">⚙️ 관리자</button>
+      <span style="font-size:10.5px;color:#7E9A93;">계좌개설 안내·문의 접수 관리 · PIN 인증</span>
+    </div>
   </div>
 </footer>
 
@@ -4982,6 +5187,22 @@ document.addEventListener("keydown", function (e) {
         • 블로그: <a href="https://blog.naver.com/etf21/224287133985" target="_blank" rel="noopener" style="color:#0F5248; font-weight:700;">왕교수 블로그 글 안내</a>
       </div>
 
+      <!-- 📝 계좌개설 안내·문의 접수 (규정 준수: 계좌개설 대행·매수 권유가 아닌 '절차 안내 및 담당자 연결 문의') -->
+      <div class="acq-card" id="acctInquiryBox">
+        <div class="acq-h">📝 계좌개설 안내·문의 접수 <span>비대면 계좌개설 절차 안내 및 담당자(TS 0406) 연결 문의</span></div>
+        <p class="acq-desc">비대면 계좌개설 <b>절차 안내</b>와 담당자(투자권유대행인 코드 <b>TS 0406</b>) <b>연결 문의</b>만 받습니다. 계좌개설을 대행하거나 특정 종목·상품의 매수를 권유하지 않습니다.</p>
+        <form id="acqForm" class="acq-form" novalidate autocomplete="off">
+          <label class="acq-f" for="aiName"><span>성함 <b>*</b></span><input id="aiName" type="text" maxlength="20" placeholder="예: 홍길동" aria-label="성함"></label>
+          <label class="acq-f" for="aiPhone"><span>연락처 <b>*</b></span><input id="aiPhone" type="tel" inputmode="tel" maxlength="20" placeholder="예: 010-0000-0000" aria-label="연락처"></label>
+          <label class="acq-f full" for="aiTime"><span>희망시간(통화·안내)</span><input id="aiTime" type="text" maxlength="40" placeholder="예: 평일 오후 2시 이후 / 아무 때나" aria-label="희망시간"></label>
+          <label class="acq-f full" for="aiMemo"><span>문의메모</span><textarea id="aiMemo" rows="3" maxlength="300" placeholder="궁금한 점을 적어 주세요 (예: TS 0406 등록이 안 돼요 / 해외주식·레버리지 ETP 신청 순서)" aria-label="문의메모"></textarea></label>
+          <label class="acq-agree" for="aiAgree"><input type="checkbox" id="aiAgree"><span>[필수] 개인정보 수집·이용 동의 — 성함·연락처·희망시간·문의메모를 <b>계좌개설 절차 안내·상담 연락</b> 목적에만 이용하며, 상담 완료 후 1년 이내 파기합니다. 동의를 거부할 수 있으나 접수가 어렵습니다.</span></label>
+          <button type="submit" class="acq-go" id="aiSubmit">📨 안내·문의 접수하기</button>
+          <p class="acq-msg" id="aiMsg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="acq-fine">※ 접수 내용은 담당자(왕교수 · 투자권유대행인 TS 0406 · 061-684-2220)가 확인 후 연락드립니다. 접수 내용은 고객 화면에 공개되지 않으며, 이 브라우저에는 내가 보낸 접수 기록만 저장됩니다.</p>
+      </div>
+
       <div style="border:1px dashed var(--border); border-radius:12px; padding:10px 12px; font-size:11.5px; color:var(--text-muted); line-height:1.6;">
         ※ 본 안내는 계좌개설 절차에 대한 이해를 돕기 위한 학습·참고용 정보입니다. 특정 종목·상품의 매수·매도를 권유하거나 수익을 보장하지 않으며, 투자 판단과 그 결과에 따른 책임은 투자자 본인에게 있습니다.
       </div>
@@ -6489,6 +6710,39 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
   else init();
 })();
 </script>
+<!-- ⚙️ 관리자 패널 (PIN SHA-256 해시 검증) — 계좌개설 안내·문의 접수 관리 -->
+<div id="admModal" class="adm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="admTitle" onclick="if(event.target===this) closeAdmin()">
+  <div class="adm-sheet" role="document">
+    <div class="adm-head">
+      <div>
+        <strong id="admTitle">⚙️ 관리자 — 계좌개설 안내·문의 접수 관리</strong>
+        <small>wangpro 복리 연구소 · 담당자 전용 (PIN 해시 인증 · 고객 화면 비공개)</small>
+      </div>
+      <button type="button" onclick="closeAdmin()">✕ 닫기</button>
+    </div>
+    <div class="adm-body" id="admBody">
+      <div class="adm-login" id="admLogin">
+        <p>🔒 관리자 PIN을 입력해 주세요.<br>PIN은 저장된 SHA-256 해시와만 비교하며 평문은 어디에도 저장하지 않습니다.</p>
+        <input type="password" id="admPin" class="adm-pin" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="관리자 PIN">
+        <button type="button" class="adm-go" id="admGo" onclick="admTryLogin()">🔓 확인</button>
+        <p class="adm-err" id="admErr" role="alert"></p>
+      </div>
+      <div id="admPanel" class="hidden">
+        <div class="adm-stats" id="admStats"></div>
+        <div class="adm-toolbar">
+          <button type="button" class="adm-btn gold" onclick="admRender()">🔄 새로고침</button>
+          <button type="button" class="adm-btn" onclick="admExportCsv()">📥 CSV 내보내기</button>
+          <button type="button" class="adm-btn" onclick="admFetchRemote()">☁️ 시트에서 불러오기</button>
+          <a class="adm-btn" id="admSheetLink" href="#" target="_blank" rel="noopener">📊 접수 시트 열기</a>
+          <button type="button" class="adm-btn" onclick="admLogout()">🔒 잠금</button>
+        </div>
+        <div class="adm-src" id="admSrc"></div>
+        <div class="adm-list" id="admList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script id="ep-btl-js">
 /* =========================================================
    📈 복리 연구소 E-Point (비환전형 학습 포인트 · 등급 · 구간별 예상 상위 %)
@@ -6817,64 +7071,84 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
 
   /* =====================================================
      🏆 모의 종목 대결 — 학습용 · 투자 권유 아님
+     · 🇰🇷 국내 대결 (KORU 고정 기준) / 🇺🇸 미국 대결 (TQQQ 고정 기준)
+     · 기간 탭: 📅 일간 1D · 📆 주간 1W · 🗓️ 월간 1M
+     · 상위 5명 + 고정 기준 등락률 추이 비교 그래프(Canvas 애니메이션 · 🔄 재생)
+     · 🎬 대결 순위 쇼츠: 9:16 · 15/30초 MP4/WebM + PNG · 유튜브·틱톡·인스타 문구 복사
      ===================================================== */
   var BTLK = "etf21_ebattle_v1";
   var BTL_PERIODS = {
-    "1d": { label: "📅 일간 1D", unit: "오늘 등락률", steps: 1 },
-    "1w": { label: "📆 주간 1W", unit: "최근 5거래일 등락률", steps: 5 },
-    "1m": { label: "🗓️ 월간 1M", unit: "최근 21거래일 등락률", steps: 21 }
+    "1d": { label: "📅 일간 1D", short: "일간 1D", unit: "오늘 등락률", steps: 1, sub: "어제 종가 → 오늘" },
+    "1w": { label: "📆 주간 1W", short: "주간 1W", unit: "최근 5거래일 등락률", steps: 5, sub: "최근 5거래일" },
+    "1m": { label: "🗓️ 월간 1M", short: "월간 1M", unit: "최근 21거래일 등락률", steps: 21, sub: "최근 21거래일" }
   };
+  var BTL_SEGS = {
+    kr: { label: "🇰🇷 국내 대결", bench: "KORU", benchKey: "EWY", benchLev: 3, benchLabel: "KORU (EWY 3배 가정)", tileKey: "kospi" },
+    us: { label: "🇺🇸 미국 대결", bench: "TQQQ", benchKey: "IXIC", benchLev: 3, benchLabel: "TQQQ (나스닥 3배 가정)", tileKey: "ndx" }
+  };
+  var BTL_COLORS = ["#FFD166", "#6FD8C4", "#F08A72", "#B79CFF", "#6AB7FF"];
+  var BENCH_COLOR = "#F6F3E8";
 
   /* 학습용 기본 참가자 시드 — 실제 이용자 기록이 아닙니다.
-     · 1D(일간): 오늘의 등락률 상위 종목 — 공개 시세(market-data.json / MARKET_SNAPSHOT)의 changePct 를 사용
-                   (시세 목록에서 빠지면 아래 pctAt 은 '참가 시점 학습용 기록'으로만 표시됩니다)
-     · 1W(주간)·1M(월간): 시뮬레이터 과거 데이터(BACKTEST_DATA·BACKTEST_CATALOG)의 최근 5거래일·21거래일 등락률을 계산 */
-  function S1(nick, sym, name, ticker, market, pctAt){
-    return { nick: nick, period: "1d", kind: "mover", sym: sym, name: name, ticker: ticker, market: market, pctAt: pctAt };
-  }
-  function S(nick, period, sym){ return { nick: nick, period: period, kind: "sim", sym: sym }; }
+     국내(KR) 6명 + 미국(US) 6명 × 기간 3종 = 36개 */
+  function SK(nick, period, sym){ return { nick: nick, period: period, seg: "kr", kind: "sim", sym: sym }; }
+  function SU(nick, period, sym){ return { nick: nick, period: period, seg: "us", kind: "sim", sym: sym }; }
+  function MK(nick, sym, name, ticker, pctAt){ return { nick: nick, period: "1d", seg: "kr", kind: "mover", sym: "mv:kr:" + sym, name: name, ticker: ticker, market: "kr", pctAt: pctAt }; }
+  function MU(nick, sym, name, ticker, pctAt){ return { nick: nick, period: "1d", seg: "us", kind: "mover", sym: "mv:us:" + sym, name: name, ticker: ticker, market: "us", pctAt: pctAt }; }
+
   var BTL_SEEDS = [
-    /* 📅 일간 1D 시드 (오늘의 등락률 상위 종목) */
-    S1("복리왕",     "mv:kr:053800", "안랩",               "053800", "kr", 30.0),
-    S1("여수개미",   "mv:us:AGLT",   "Agility Robotics",  "AGLT",   "us", 22.37),
-    S1("적립러",     "mv:us:BMNR",   "BitMine Immersion", "BMNR",   "us", 17.07),
-    S1("반도체신봉자", "mv:us:CRDO", "Credo Technology",  "CRDO",   "us", 16.21),
-    S1("코스피수호대", "mv:us:GLXY", "Galaxy Digital",    "GLXY",   "us", 15.69),
-    S1("레버리지장인", "mv:us:ALAB", "Astera Labs",       "ALAB",   "us", 14.85),
-    S1("장기적립러",  "mv:us:KMX",   "CarMax",            "KMX",    "us", 14.69),
-    S1("배당수집가",  "mv:kr:095610", "테스",              "095610", "kr", 15.37),
-    S1("초보투자자",  "mv:kr:115180", "큐리언트",           "115180", "kr", 14.26),
-    S("인내왕", "1d", "005930.KS"),
+    /* 📅 일간 1D — 🇰🇷 국내 (오늘의 등락률 상위 + 삼성전자) */
+    MK("복리왕",     "053800", "안랩",       "053800", 30.0),
+    MK("여수개미",   "095610", "테스",       "095610", 15.37),
+    MK("배당수집가", "115180", "큐리언트",   "115180", 14.26),
+    MK("코스피수호대", "240810", "원익IPS",  "240810", 11.52),
+    { nick: "인내왕", period: "1d", seg: "kr", kind: "sim", sym: "005930.KS" },
+    MK("초보투자자", "000150", "두산",       "000150", 9.43),
+    /* 📅 일간 1D — 🇺🇸 미국 */
+    MU("적립러",     "AGLT", "Agility Robotics",  "AGLT", 22.37),
+    MU("레버리지장인", "BMNR", "BitMine Immersion", "BMNR", 17.07),
+    MU("반도체신봉자", "CRDO", "Credo Technology", "CRDO", 16.21),
+    MU("장기적립러", "GLXY", "Galaxy Digital",   "GLXY", 15.69),
+    MU("나스닥전사", "ALAB", "Astera Labs",      "ALAB", 14.85),
+    MU("TQQQ장인",   "KMX",  "CarMax",           "KMX",  14.69),
 
-    /* 📆 주간 1W 시드 (최근 5거래일 등락률) */
-    S("복리왕",     "1w", "051910.KS"),  /* LG화학 */
-    S("여수개미",   "1w", "005490.KS"),  /* POSCO홀딩스 */
-    S("적립러",     "1w", "META"),       /* 메타 */
-    S("인내왕",     "1w", "TLT"),        /* 미국채 20년+ */
-    S("배당수집가", "1w", "035720.KS"),  /* 카카오 */
-    S("장기적립러", "1w", "068270.KS"),  /* 셀트리온 */
-    S("초보투자자", "1w", "AAPL"),       /* 애플 */
-    S("코스피수호대", "1w", "^KS11"),     /* 코스피 */
-    S("반도체신봉자", "1w", "NVDA"),      /* 엔비디아 */
-    S("레버리지장인", "1w", "TSLA"),      /* 테슬라 */
+    /* 📆 주간 1W — 🇰🇷 국내 (최근 5거래일) */
+    SK("복리왕",     "1w", "051910.KS"),
+    SK("여수개미",   "1w", "005490.KS"),
+    SK("배당수집가", "1w", "035720.KS"),
+    SK("인내왕",     "1w", "068270.KS"),
+    SK("코스피수호대", "1w", "^KS11"),
+    SK("초보투자자", "1w", "035420.KS"),
+    /* 📆 주간 1W — 🇺🇸 미국 */
+    SU("적립러",     "1w", "META"),
+    SU("장기적립러", "1w", "TLT"),
+    SU("반도체신봉자", "1w", "NVDA"),
+    SU("레버리지장인", "1w", "TSLA"),
+    SU("나스닥전사", "1w", "AAPL"),
+    SU("TQQQ장인",   "1w", "AMD"),
 
-    /* 🗓️ 월간 1M 시드 (최근 21거래일 등락률) */
-    S("초보투자자", "1m", "^KQ11"),       /* 코스닥 */
-    S("적립러",     "1m", "051910.KS"),  /* LG화학 */
-    S("장기적립러", "1m", "068270.KS"),  /* 셀트리온 */
-    S("복리왕",     "1m", "PLTR"),       /* 팔란티어 */
-    S("여수개미",   "1m", "000660.KS"),  /* SK하이닉스 */
-    S("배당수집가", "1m", "005490.KS"),  /* POSCO홀딩스 */
-    S("인내왕",     "1m", "005380.KS"),  /* 현대차 */
-    S("코스피수호대", "1m", "^KS11"),     /* 코스피 */
-    S("반도체신봉자", "1m", "AMD"),       /* AMD */
-    S("레버리지장인", "1m", "MSTR")       /* 마이크로스트래티지 */
+    /* 🗓️ 월간 1M — 🇰🇷 국내 (최근 21거래일) */
+    SK("초보투자자", "1m", "^KQ11"),
+    SK("복리왕",     "1m", "051910.KS"),
+    SK("인내왕",     "1m", "068270.KS"),
+    SK("여수개미",   "1m", "000660.KS"),
+    SK("배당수집가", "1m", "005490.KS"),
+    SK("코스피수호대", "1m", "005380.KS"),
+    /* 🗓️ 월간 1M — 🇺🇸 미국 */
+    SU("적립러",     "1m", "PLTR"),
+    SU("반도체신봉자", "1m", "AMD"),
+    SU("레버리지장인", "1m", "MSTR"),
+    SU("TQQQ장인",   "1m", "NVDA"),
+    SU("장기적립러", "1m", "TLT"),
+    SU("나스닥전사", "1m", "MSFT")
   ];
 
   var btlTab = "1d";
+  var btlSeg = "kr";
   var btlLive = null;      /* 최신 market-data.json (받아오면 저장) */
   var btlOptMap = {};      /* 종목 선택 옵션 값 → 종목 정보 */
   var btlClearArm = 0;
+  var btlChartState = { data: null, animId: 0 };
 
   function backtestData(){
     try { if (typeof DATA !== "undefined" && DATA && DATA.series) return DATA; } catch (e) {}
@@ -7016,6 +7290,12 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
     var r = seriesRet(p.sym, steps);
     return r ? { ret: r.ret, src: "sim", asOf: r.asOf } : null;
   }
+  function btlSegOfRecord(p){
+    if (p.seg === "kr" || p.seg === "us") return p.seg;
+    if (p.kind === "mover") return p.market === "kr" ? "kr" : "us";
+    try { if (typeof spMarketOfSim === "function" && spMarketOfSim(p.sym) === "kr") return "kr"; } catch (e) {}
+    return "us";
+  }
   function btlDisplayName(p){
     if (p.kind === "mover") {
       var mv = findMoverForEntry(p);
@@ -7049,37 +7329,15 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
   }
   function btlSave(o){ try { localStorage.setItem(BTLK, JSON.stringify(o)); } catch (e) {} }
 
-  function btlAsOfLine(){
-    var md = moversData();
-    var stamp = md ? (md.updated_at_kst_text || md.headline || "") : "";
-    var D = backtestData();
-    var lastDate = (D && D.dates && D.dates.length) ? D.dates[D.dates.length - 1] : "";
-    var liveOn = !!(btlLive && btlLive.movers);
-    if (btlTab === "1d") {
-      return (liveOn ? "🟢 최신 시세 " + esc(stamp) : "🕘 저장된 시세 " + esc(stamp)) +
-        " 기준 (오늘의 등락률 상위 종목)" +
-        " · 종목에 따라 시뮬레이터 최근 거래일(" + esc(lastDate) + ") 종가 기준";
-    }
-    if (btlTab === "1w") return "📆 주간 1W — 시뮬레이터 과거 데이터 " + esc(lastDate) + " 종가 기준 · 최근 5거래일 등락률";
-    return "🗓️ 월간 1M — 시뮬레이터 과거 데이터 " + esc(lastDate) + " 종가 기준 · 최근 21거래일 등락률";
-  }
-
-  function btlRender(){
-    var tbody = $("btlBody");
-    if (!tbody) return;
-
-    var tabs = document.querySelectorAll("[data-btl-tab]");
-    for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute("data-btl-tab") === btlTab;
-      tabs[i].classList.toggle("on", on);
-      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
-    }
-
+  /* 현재 탭(기간·국내/미국)의 순위 행 (내림차순) */
+  function btlRanked(period, seg){
     var rows = [];
-    BTL_SEEDS.forEach(function (s) { if (s.period === btlTab) rows.push({ p: s, mine: false }); });
-    var mine = btlLoad().e.filter(function (x) { return x.period === btlTab; });
-    mine.forEach(function (x) { rows.push({ p: x, mine: true }); });
-
+    BTL_SEEDS.forEach(function (s) {
+      if (s.period === period && btlSegOfRecord(s) === seg) rows.push({ p: s, mine: false });
+    });
+    btlLoad().e.forEach(function (x) {
+      if (x.period === period && btlSegOfRecord(x) === seg) rows.push({ p: x, mine: true });
+    });
     rows.forEach(function (r) {
       var q = btlReturn(r.p);
       r.ret = q ? q.ret : null;
@@ -7088,17 +7346,287 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
       r.name = btlDisplayName(r.p);
       r.ticker = btlDisplayTicker(r.p);
     });
-
     var valid = rows.filter(function (r) { return r.ret != null && isFinite(r.ret); });
     valid.sort(function (a, b) { return b.ret - a.ret; });
+    var prevRet = null, prevRank = 0;
+    valid.forEach(function (r, i) {
+      r.rank = (prevRet !== null && Math.abs(r.ret - prevRet) < 1e-9) ? prevRank : (i + 1);
+      prevRet = r.ret; prevRank = r.rank;
+    });
+    return valid;
+  }
 
-    var h = "", prevRet = null, prevRank = 0;
-    valid.forEach(function (r, idx) {
-      var rank = (prevRet !== null && Math.abs(r.ret - prevRet) < 1e-9) ? prevRank : (idx + 1);
-      prevRet = r.ret; prevRank = rank;
-      var rankCell = rank <= 3
-        ? '<span class="btl-medal" aria-label="' + rank + '위">' + (rank === 1 ? "🥇" : rank === 2 ? "🥈" : "🥉") + '</span>'
-        : String(rank);
+  /* ---------- 등락률 추이(경로) ---------- */
+  function stockPath(sym, steps){
+    var D = backtestData();
+    if (!D || !D.series) return null;
+    var arr = D.series[sym];
+    if (!arr) return null;
+    var pts = [];
+    for (var i = arr.length - 1; i >= 0 && pts.length <= steps; i--) {
+      var v = arr[i];
+      if (v != null && isFinite(v) && v > 0) pts.push(v);
+    }
+    if (pts.length < 2) return null;
+    pts.reverse();
+    var base = pts[0];
+    return pts.map(function (v) { return (v / base - 1) * 100; });
+  }
+  function benchPath(seg, steps){
+    var B = BTL_SEGS[seg];
+    if (!B) return null;
+    var D = backtestData();
+    if (!D || !D.series) return null;
+    var arr = D.series[B.benchKey];
+    if (!arr) return null;
+    var pts = [];
+    for (var i = arr.length - 1; i >= 0 && pts.length <= steps; i--) {
+      var v = arr[i];
+      if (v != null && isFinite(v) && v > 0) pts.push(v);
+    }
+    if (pts.length < 2) return null;
+    pts.reverse();
+    var out = [0], growth = 1;
+    for (var k = 1; k < pts.length; k++) {
+      var r = (pts[k] - pts[k - 1]) / pts[k - 1];
+      growth = growth * (1 + B.benchLev * r);
+      if (growth < 0) growth = 0;
+      out.push((growth - 1) * 100);
+    }
+    return { pts: out, ret: out[out.length - 1], src: "sim" };
+  }
+  /* 고정 기준(KORU · TQQQ) 등락률 추이 — 일간은 최신 지수 등락×3배(가정), 주·월간은 시뮬레이터 데이터 */
+  function btlBenchmark(seg, period){
+    var B = BTL_SEGS[seg];
+    if (!B) return null;
+    if (period === "1d") {
+      var md = moversData(), chg = null;
+      if (md && md.tiles) {
+        for (var i = 0; i < md.tiles.length; i++) if (md.tiles[i].key === B.tileKey) chg = Number(md.tiles[i].change);
+      }
+      if (chg != null && isFinite(chg)) {
+        var r = chg * B.benchLev;
+        return { pts: [0, r], ret: r, src: "live" };
+      }
+      var b1 = benchPath(seg, 1);
+      if (b1) return b1;
+      return null;
+    }
+    var steps = period === "1w" ? 5 : 21;
+    return benchPath(seg, steps);
+  }
+  function btlPathOfRecord(p, period){
+    var per = BTL_PERIODS[period] || BTL_PERIODS["1d"];
+    var q = btlReturn(p);
+    if (!q) return null;
+    if (p.kind === "sim") {
+      var sp = stockPath(p.sym, per.steps);
+      if (sp && sp.length >= 2) return { pts: sp, ret: q.ret };
+    }
+    return { pts: [0, q.ret], ret: q.ret };
+  }
+  /* 그래프 데이터 — 현재 국내/미국 × 기간의 상위 5명 + 고정 기준 */
+  function btlChartData(){
+    var rows = btlRanked(btlTab, btlSeg);
+    var series = [];
+    rows.slice(0, 5).forEach(function (r, i) {
+      var path = btlPathOfRecord(r.p, btlTab);
+      series.push({
+        rank: i + 1, nick: r.p.nick, name: r.name, ticker: r.ticker, ret: r.ret, mine: r.mine,
+        pts: (path && path.pts && path.pts.length >= 2) ? path.pts : [0, r.ret],
+        color: BTL_COLORS[i % BTL_COLORS.length]
+      });
+    });
+    var B = BTL_SEGS[btlSeg];
+    var bp = btlBenchmark(btlSeg, btlTab);
+    var bench = bp ? { rank: 0, nick: "기준", name: B.benchLabel, ticker: B.bench, ret: bp.ret, pts: bp.pts, color: BENCH_COLOR, src: bp.src } : null;
+    return { series: series, bench: bench, total: rows.length };
+  }
+
+  /* ---------- DOM 캔버스 그래프 ---------- */
+  function btlEnsureCanvas(){
+    var cv = $("btlChart");
+    if (!cv) return null;
+    var wrap = cv.parentNode;
+    var w = Math.max(240, Math.floor(wrap.clientWidth || 320));
+    var h = Math.max(180, Math.min(280, Math.round(w * 0.56)));
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      cv.style.width = w + "px"; cv.style.height = h + "px";
+    }
+    return { cv: cv, w: w, h: h, dpr: dpr };
+  }
+  function btlDrawChart(progress){
+    var c = btlEnsureCanvas();
+    if (!c) return;
+    var cv = c.cv, W = c.w, H = c.h, dpr = c.dpr;
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#06231E"); bg.addColorStop(1, "#0A322B");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    var data = btlChartState.data;
+    if (!data || (!data.series.length && !data.bench)) {
+      ctx.fillStyle = "#9DB8B1"; ctx.font = "700 12px Pretendard,sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("표시할 순위가 없습니다", W / 2, H / 2);
+      return;
+    }
+    var padL = 44, padR = 12, padT = 14, padB = 20;
+    var pw = W - padL - padR, ph = H - padT - padB;
+    var lo = 0, hi = 0;
+    function scan(pts) { pts.forEach(function (v) { if (v < lo) lo = v; if (v > hi) hi = v; }); }
+    data.series.forEach(function (s) { scan(s.pts); });
+    if (data.bench) scan(data.bench.pts);
+    if (hi - lo < 1e-6) { hi = 1; lo = -1; }
+    var pad = (hi - lo) * 0.12;
+    hi += pad; lo -= pad;
+    function X(i, n) { return padL + (n <= 1 ? 0 : (i / (n - 1)) * pw); }
+    function Y(v) { return padT + (hi - v) / (hi - lo) * ph; }
+
+    ctx.lineWidth = 1;
+    ctx.font = "700 9.5px Pretendard,sans-serif";
+    ctx.textAlign = "right";
+    [hi, (hi + lo) / 2, lo].forEach(function (tv) {
+      var y = Y(tv);
+      ctx.strokeStyle = "rgba(255,255,255,.09)";
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + pw, y); ctx.stroke();
+      ctx.fillStyle = "#8FB3A8";
+      ctx.fillText((tv >= 0 ? "+" : "") + tv.toFixed(1) + "%", padL - 4, y + 3.2);
+    });
+    if (lo < 0 && hi > 0) {
+      ctx.strokeStyle = "rgba(255,255,255,.22)";
+      ctx.beginPath(); ctx.moveTo(padL, Y(0)); ctx.lineTo(padL + pw, Y(0)); ctx.stroke();
+    }
+    ctx.textAlign = "left"; ctx.fillStyle = "#7C9E93";
+    var nMax = 2;
+    data.series.forEach(function (s) { if (s.pts.length > nMax) nMax = s.pts.length; });
+    if (data.bench && data.bench.pts.length > nMax) nMax = data.bench.pts.length;
+    ctx.fillText("시작 0%", padL, H - 6);
+    ctx.textAlign = "right";
+    ctx.fillText("지금", padL + pw, H - 6);
+
+    var prog = Math.max(0, Math.min(1, progress));
+    function drawLine(pts, color, dashed, width) {
+      var n = pts.length;
+      if (n < 2) return;
+      var total = n - 1;
+      var upto = prog * total;
+      var whole = Math.floor(upto), frac = upto - whole;
+      ctx.save();
+      ctx.strokeStyle = color; ctx.lineWidth = width;
+      ctx.lineJoin = "round"; ctx.lineCap = "round";
+      if (dashed) ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(X(0, n), Y(pts[0]));
+      for (var i = 1; i <= whole && i < n; i++) ctx.lineTo(X(i, n), Y(pts[i]));
+      var tipX = X(Math.min(whole, n - 1), n), tipY = Y(pts[Math.min(whole, n - 1)]);
+      if (whole < total && frac > 0) {
+        var nx = X(whole + 1, n), ny = Y(pts[whole + 1]);
+        tipX += (nx - tipX) * frac; tipY += (ny - tipY) * frac;
+        ctx.lineTo(tipX, tipY);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (prog > 0) {
+        ctx.beginPath(); ctx.arc(tipX, tipY, 3, 0, Math.PI * 2);
+        ctx.fillStyle = color; ctx.fill();
+      }
+      ctx.restore();
+    }
+    if (data.bench) drawLine(data.bench.pts, data.bench.color, true, 1.8);
+    data.series.forEach(function (s) { drawLine(s.pts, s.color, false, 2.4); });
+  }
+  function btlChartPlay(){
+    var st = btlChartState;
+    if (st.animId) { try { cancelAnimationFrame(st.animId); } catch (e) {} st.animId = 0; }
+    if (typeof requestAnimationFrame !== "function") { btlDrawChart(1); return; }
+    var t0 = null, DUR = 1400;
+    function step(ts) {
+      if (t0 == null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / DUR);
+      var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      btlDrawChart(e);
+      if (p < 1) st.animId = requestAnimationFrame(step);
+      else { st.animId = 0; btlDrawChart(1); }
+    }
+    st.animId = requestAnimationFrame(step);
+  }
+  window.btlReplay = function () { btlChartPlay(); };
+  var btlRzT = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(btlRzT);
+    btlRzT = setTimeout(function () { if (btlChartState.data) btlDrawChart(1); }, 180);
+  });
+
+  function btlLegendHTML(data){
+    var h = "";
+    data.series.forEach(function (s) {
+      var medal = s.rank === 1 ? "🥇" : s.rank === 2 ? "🥈" : s.rank === 3 ? "🥉" : (s.rank + "위");
+      var cls = s.ret > 0 ? "up" : (s.ret < 0 ? "down" : "flat");
+      h += '<div class="btl-lg-row">' +
+        '<span class="btl-lg-dot" style="background:' + s.color + '"></span>' +
+        '<span class="btl-lg-rank">' + medal + '</span>' +
+        '<span class="btl-lg-nm"><b>' + esc(s.nick) + '</b> ' + esc(s.name) + (s.mine ? ' <span class="btl-me">내 기록</span>' : '') + '</span>' +
+        '<span class="btl-lg-ret ' + cls + '">' + fmtRet(s.ret) + '</span>' +
+      '</div>';
+    });
+    if (data.bench) {
+      var bc = data.bench.ret > 0 ? "up" : (data.bench.ret < 0 ? "down" : "flat");
+      h += '<div class="btl-lg-row bench">' +
+        '<span class="btl-lg-dot dashed"></span>' +
+        '<span class="btl-lg-rank">🎯</span>' +
+        '<span class="btl-lg-nm"><b>' + esc(data.bench.ticker) + '</b> 고정 기준 · ' + esc(data.bench.name) + '</span>' +
+        '<span class="btl-lg-ret ' + bc + '">' + fmtRet(data.bench.ret) + '</span>' +
+      '</div>';
+    }
+    return h;
+  }
+
+  function btlAsOfLine(){
+    var md = moversData();
+    var stamp = md ? (md.updated_at_kst_text || md.headline || "") : "";
+    var D = backtestData();
+    var lastDate = (D && D.dates && D.dates.length) ? D.dates[D.dates.length - 1] : "";
+    var liveOn = !!(btlLive && btlLive.movers);
+    var B = BTL_SEGS[btlSeg];
+    var head = B.label + " · 기준 " + B.bench + " (" + B.benchLabel + ") · ";
+    if (btlTab === "1d") {
+      return head + (liveOn ? "🟢 최신 시세 " + esc(stamp) : "🕘 저장된 시세 " + esc(stamp)) +
+        " 기준 (오늘의 등락률 상위 종목) · 종목에 따라 시뮬레이터 최근 거래일(" + esc(lastDate) + ") 종가 기준";
+    }
+    if (btlTab === "1w") return head + "시뮬레이터 과거 데이터 " + esc(lastDate) + " 종가 기준 · 최근 5거래일 등락률";
+    return head + "시뮬레이터 과거 데이터 " + esc(lastDate) + " 종가 기준 · 최근 21거래일 등락률";
+  }
+
+  function btlRender(){
+    var tbody = $("btlBody");
+    if (!tbody) return;
+
+    var segBtns = document.querySelectorAll("[data-btl-seg]");
+    for (var s = 0; s < segBtns.length; s++) {
+      var son = segBtns[s].getAttribute("data-btl-seg") === btlSeg;
+      segBtns[s].classList.toggle("on", son);
+      segBtns[s].setAttribute("aria-selected", son ? "true" : "false");
+    }
+    var tabs = document.querySelectorAll("[data-btl-tab]");
+    for (var t = 0; t < tabs.length; t++) {
+      var on = tabs[t].getAttribute("data-btl-tab") === btlTab;
+      tabs[t].classList.toggle("on", on);
+      tabs[t].setAttribute("aria-selected", on ? "true" : "false");
+    }
+
+    var valid = btlRanked(btlTab, btlSeg);
+    var chart = btlChartData();
+    btlChartState.data = chart;
+
+    var h = "";
+    valid.forEach(function (r) {
+      var rankCell = r.rank <= 3
+        ? '<span class="btl-medal" aria-label="' + r.rank + '위">' + (r.rank === 1 ? "🥇" : r.rank === 2 ? "🥈" : "🥉") + '</span>'
+        : String(r.rank);
       var retCls = r.ret > 0 ? "up" : (r.ret < 0 ? "down" : "flat");
       var tip = r.src === "live" ? "최신 시세 기준" : (r.src === "at" ? "참가 시점 학습용 기록" : (r.asOf ? "시뮬레이터 데이터 " + r.asOf + " 기준" : ""));
       h += '<tr class="' + (r.mine ? "me" : "") + '">' +
@@ -7110,10 +7638,31 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
       '</tr>';
     });
     if (!valid.length) h = '<tr><td colspan="5" class="btl-empty">이 기간에 표시할 참가 기록이 없습니다. 위에서 첫 대결에 참가해 보세요.</td></tr>';
+    if (chart.bench) {
+      var bc = chart.bench.ret > 0 ? "up" : (chart.bench.ret < 0 ? "down" : "flat");
+      h += '<tr class="btl-benchrow">' +
+        '<td class="btl-rank">기준</td>' +
+        '<td class="btl-nick"><b>' + esc(btlSeg === "kr" ? "🇰🇷 국내" : "🇺🇸 미국") + '</b><span class="btl-me">고정 기준</span></td>' +
+        '<td class="btl-stock"><b>' + esc(chart.bench.ticker) + '</b><i>' + esc(chart.bench.name) + '</i></td>' +
+        '<td class="btl-ret ' + bc + '">' + fmtRet(chart.bench.ret) + '</td>' +
+        '<td class="btl-badge"><span class="btl-bd flat">🎯 기준선</span></td>' +
+      '</tr>';
+    }
     tbody.innerHTML = h;
 
     var asof = $("btlAsof");
     if (asof) asof.innerHTML = btlAsOfLine();
+
+    var B = BTL_SEGS[btlSeg];
+    var ct = $("btlChartTitle");
+    if (ct) ct.textContent = "📈 상위 5명 + " + B.bench + " 등락률 추이";
+    var cs = $("btlChartSub");
+    if (cs) cs.textContent = B.label + " · 고정 기준 " + B.benchLabel + " · " + BTL_PERIODS[btlTab].short + " (" + BTL_PERIODS[btlTab].sub + ")";
+
+    var lg = $("btlLegend");
+    if (lg) lg.innerHTML = btlLegendHTML(chart);
+
+    btlChartPlay();
 
     var all = btlLoad().e;
     var cnt = { "1d": 0, "1w": 0, "1m": 0 };
@@ -7127,12 +7676,13 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
 
     var fine = $("btlFine");
     if (fine) {
-      fine.innerHTML = "· 일간(1D): 오늘의 등락률 상위 종목은 최신 공개 시세, 그 밖의 시뮬레이터 종목은 최근 거래일 종가 기준입니다.<br>" +
-        "· 주간(1W)·월간(1M): 시뮬레이터 과거 데이터(최근 5거래일 · 21거래일) 기준 등락률입니다.<br>" +
+      fine.innerHTML = "· 일간(1D): 오늘의 등락률 상위 종목은 최신 공개 시세, 그 밖의 시뮬레이터 종목은 최근 거래일 종가 기준입니다. 일간 고정 기준(KORU·TQQQ)은 해당 지수의 오늘 등락률 × 3배(가정)입니다.<br>" +
+        "· 주간(1W)·월간(1M): 시뮬레이터 과거 데이터(최근 5거래일 · 21거래일) 기준 등락률이며, 고정 기준(KORU·TQQQ)은 시뮬레이터의 3배(가정) 일간 복리 계산으로 만든 학습용 기준선입니다.<br>" +
         "· 닉네임은 이 브라우저에만 저장되며, 다른 방문자와 공유되지 않습니다.<br>" +
         "· 기본 참가자(복리왕·여수개미 등)는 학습용 예시 기록이며 실제 이용자의 참가 기록이 아닙니다.<br>" +
         "· 가상의 학습 시뮬레이션 기록이며 특정 종목 매수·매도 권유가 아닙니다. 투자 판단과 결과의 책임은 본인에게 있습니다.";
     }
+    btlUpdateSegHint();
   }
 
   function btlBuildStockSelect(){
@@ -7170,6 +7720,18 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
         ? "시뮬레이터 종목·ETF " + simOpts.length + "개 + 오늘의 등락률 종목 " + movOpts.length + "개"
         : "시뮬레이터 종목·ETF " + simOpts.length + "개 (과거 데이터 보유 종목)";
     }
+    btlUpdateSegHint();
+  }
+
+  /* 선택한 종목이 어느 대결(국내 KORU / 미국 TQQQ)인지 안내 */
+  function btlUpdateSegHint(){
+    var hint = $("btlSegHint");
+    if (!hint) return;
+    var sel = $("btlStock");
+    var it = sel ? btlOptMap[sel.value] : null;
+    if (!it) { hint.textContent = ""; return; }
+    var seg = it.kind === "mover" ? (it.market === "kr" ? "kr" : "us") : (spMarketOfSim(it.sym) === "kr" ? "kr" : "us");
+    hint.textContent = "선택한 종목은 " + (seg === "kr" ? "🇰🇷 국내 대결 (KORU 고정 기준)" : "🇺🇸 미국 대결 (TQQQ 고정 기준)") + "에 반영됩니다.";
   }
 
   function btlFetchData(){
@@ -7207,9 +7769,10 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
       var it = sel ? btlOptMap[sel.value] : null;
       if (!it) { if (msg) msg.textContent = "종목을 선택해 주세요."; return; }
 
+      var seg = it.kind === "mover" ? (it.market === "kr" ? "kr" : "us") : (spMarketOfSim(it.sym) === "kr" ? "kr" : "us");
       var rec = {
         id: "e" + Date.now() + Math.floor(Math.random() * 1000),
-        nick: nick, period: period, kind: it.kind, sym: it.sym, name: it.name,
+        nick: nick, period: period, seg: seg, kind: it.kind, sym: it.sym, name: it.name,
         ticker: it.ticker, market: it.market || "", at: Date.now()
       };
       if (it.kind === "mover") rec.pctAt = (it.pctAt != null ? it.pctAt : null);
@@ -7225,25 +7788,30 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
 
       var added = epAdd("battle");
       btlTab = period;
+      btlSeg = seg;
       btlRender();
       if (msg) msg.innerHTML = "🎯 참가 완료! <b>" + esc(nick) + "</b> · " + esc(btlDisplayName(rec)) + " · " +
-        BTL_PERIODS[period].label + " 기준 " + fmtRet(q.ret) +
+        (seg === "kr" ? "🇰🇷 국내 대결" : "🇺🇸 미국 대결") + " · " + BTL_PERIODS[period].label + " 기준 " + fmtRet(q.ret) +
         (added ? " · +" + added + " P 적립" : " · 오늘 대결 적립 한도(3회) 도달");
     });
   }
   var btlPeriodEl = $("btlPeriod");
   if (btlPeriodEl) btlPeriodEl.addEventListener("change", function () { btlBuildStockSelect(); });
-  var btlStockEl = $("btlStock");
-  if (btlStockEl) btlStockEl.addEventListener("change", function () { if (btlLive) btlRender(); });
 
-  /* ---------- 탭 전환 ---------- */
+  /* ---------- 세그먼트(국내/미국) · 기간 탭 전환 ---------- */
   document.addEventListener("click", function (e) {
-    var t = e.target && e.target.closest ? e.target.closest("[data-btl-tab]") : null;
-    if (!t) return;
-    var v = t.getAttribute("data-btl-tab");
-    if (!BTL_PERIODS[v]) return;
-    btlTab = v;
-    btlRender();
+    if (!e.target || !e.target.closest) return;
+    var sg = e.target.closest("[data-btl-seg]");
+    if (sg) {
+      var sv = sg.getAttribute("data-btl-seg");
+      if (BTL_SEGS[sv]) { btlSeg = sv; btlRender(); }
+      return;
+    }
+    var tb = e.target.closest("[data-btl-tab]");
+    if (tb) {
+      var tv = tb.getAttribute("data-btl-tab");
+      if (BTL_PERIODS[tv]) { btlTab = tv; btlRender(); }
+    }
   }, false);
 
   /* ---------- 내 기록 지우기 (두 번 누르면 삭제) ---------- */
@@ -7280,6 +7848,491 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
   setInterval(function () {
     if (document.visibilityState === "visible") btlFetchData();
   }, 5 * 60 * 1000);
+
+  /* =====================================================
+     🎬 대결 순위 쇼츠 — 9:16 · 15초/30초 · MP4/WebM + PNG
+     ===================================================== */
+  var btsDur = 30, btsBusy = false, btsBlobUrl = "", btsFile = null, btsAnimId = 0, btsCache = null, btsTextCache = null;
+  var BTS_W = 1080, BTS_H = 1920;
+  var BTS_FONT = "'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+  var BTS_PAL = { bg0: "#031B17", bg1: "#0A332B", bg2: "#0F4A3E", gold: "#E7C35C", goldL: "#F6E3AB", cream: "#FFF8E4", sub: "#C3D8CF", dim: "#8FA9A0" };
+
+  function btsBuild(){
+    var rows = btlRanked(btlTab, btlSeg);
+    if (!rows.length) return null;
+    var seg = BTL_SEGS[btlSeg], per = BTL_PERIODS[btlTab];
+    return {
+      seg: btlSeg, period: btlTab,
+      segLabel: seg.label, bench: seg.bench, benchLabel: seg.benchLabel,
+      periodLabel: per.label, periodShort: per.short,
+      rows: rows.slice(0, 5), total: rows.length,
+      chart: btlChartData()
+    };
+  }
+  function btsTexts(D){
+    var segShort = D.seg === "kr" ? "🇰🇷 국내 대결 (KORU 고정 기준)" : "🇺🇸 미국 대결 (TQQQ 고정 기준)";
+    var r1 = D.rows[0];
+    var title = "🏆 AI 지수 이겨라! " + (D.seg === "kr" ? "🇰🇷 국내" : "🇺🇸 미국") + " " + D.periodShort + " 1위 — " + r1.p.nick + " · " + r1.name + " " + fmtRet(r1.ret);
+    var lines = D.rows.map(function (r, i) { return (i + 1) + "위 " + r.p.nick + " · " + r.name + " (" + r.ticker + ") " + fmtRet(r.ret); });
+    var benchLine = D.chart.bench ? "🎯 기준 " + D.bench + " (" + D.benchLabel + ") " + fmtRet(D.chart.bench.ret) : "";
+    var foot = "※ 가상의 학습 시뮬레이션 기록이며 특정 종목 매수·매도 권유가 아닙니다. 과거 데이터·공개 시세 단순 계산 · 투자 권유 아님";
+    var tags = "#모의종목대결 #복리연구소 #주식공부 #ETF #적립식 #학습용";
+    var desc = "🏆 AI 지수 이겨라! — 국내 KORU · 미국 TQQQ 기준 vs TOP 5 모의 대결\n" + segShort + " · " + D.periodShort + "\n\n" +
+      "🏆 상위 5명 등락률\n" + lines.join("\n") + (benchLine ? "\n" + benchLine : "") + "\n\n" + foot + "\n\n" + tags;
+    var yt = title + "\n\n" + desc;
+    var tt = title + "\n" + lines.slice(0, 3).join("\n") + "\n" + benchLine + "\n" + foot + "\n" + tags + " #주식초보 #재테크";
+    var ig = "🏆 모의 대결 " + D.periodShort + " 결과\n" + lines.join("\n") + "\n" + benchLine + "\n\n" + foot + "\n.\n.\n" + tags + " #주식공부 #복리 #모의대결";
+    return { title: title, desc: desc, tags: tags, yt: yt, tt: tt, ig: ig };
+  }
+
+  function btsRR(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function btsFitSize(ctx, text, maxW, size, weight){
+    size = size || 40;
+    ctx.font = (weight || 900) + " " + size + "px " + BTS_FONT;
+    while (ctx.measureText(text).width > maxW && size > 16) {
+      size -= 2;
+      ctx.font = (weight || 900) + " " + size + "px " + BTS_FONT;
+    }
+    return size;
+  }
+  function btsDrawChart(ctx, data, x, y, w, h, prog){
+    ctx.save();
+    ctx.fillStyle = "rgba(255,255,255,.045)";
+    btsRR(ctx, x, y, w, h, 26); ctx.fill();
+    ctx.strokeStyle = "rgba(231,195,92,.30)"; ctx.lineWidth = 2;
+    btsRR(ctx, x, y, w, h, 26); ctx.stroke();
+    if (!data || (!data.series.length && !data.bench)) { ctx.restore(); return; }
+    var padL = 112, padR = 34, padT = 34, padB = 26;
+    var pw = w - padL - padR, ph = h - padT - padB;
+    var lo = 0, hi = 0;
+    function scan(pts) { pts.forEach(function (v) { if (v < lo) lo = v; if (v > hi) hi = v; }); }
+    data.series.forEach(function (s) { scan(s.pts); });
+    if (data.bench) scan(data.bench.pts);
+    if (hi - lo < 1e-6) { hi = 1; lo = -1; }
+    var pad = (hi - lo) * 0.12;
+    hi += pad; lo -= pad;
+    function X(i, n) { return x + padL + (n <= 1 ? 0 : (i / (n - 1)) * pw); }
+    function Y(v) { return y + padT + (hi - v) / (hi - lo) * ph; }
+    ctx.lineWidth = 2;
+    ctx.font = "700 24px " + BTS_FONT;
+    ctx.textAlign = "right";
+    [hi, (hi + lo) / 2, lo].forEach(function (tv) {
+      var yy = Y(tv);
+      ctx.strokeStyle = "rgba(255,255,255,.10)";
+      ctx.beginPath(); ctx.moveTo(x + padL, yy); ctx.lineTo(x + padL + pw, yy); ctx.stroke();
+      ctx.fillStyle = "#8FB3A8";
+      ctx.fillText((tv >= 0 ? "+" : "") + tv.toFixed(1) + "%", x + padL - 10, yy + 8);
+    });
+    if (lo < 0 && hi > 0) {
+      ctx.strokeStyle = "rgba(255,255,255,.26)";
+      ctx.beginPath(); ctx.moveTo(x + padL, Y(0)); ctx.lineTo(x + padL + pw, Y(0)); ctx.stroke();
+    }
+    ctx.textAlign = "left"; ctx.fillStyle = "#7C9E93"; ctx.font = "700 22px " + BTS_FONT;
+    ctx.fillText("시작 0%", x + padL, y + h - 10);
+    ctx.textAlign = "right";
+    ctx.fillText("지금", x + padL + pw, y + h - 10);
+    var p = Math.max(0, Math.min(1, prog));
+    function drawLine(pts, color, dashed, width) {
+      var n = pts.length;
+      if (n < 2) return;
+      var total = n - 1, upto = p * total, whole = Math.floor(upto), frac = upto - whole;
+      ctx.save();
+      ctx.strokeStyle = color; ctx.lineWidth = width;
+      ctx.lineJoin = "round"; ctx.lineCap = "round";
+      if (dashed) ctx.setLineDash([12, 9]);
+      ctx.beginPath();
+      ctx.moveTo(X(0, n), Y(pts[0]));
+      for (var i = 1; i <= whole && i < n; i++) ctx.lineTo(X(i, n), Y(pts[i]));
+      var tipX = X(Math.min(whole, n - 1), n), tipY = Y(pts[Math.min(whole, n - 1)]);
+      if (whole < total && frac > 0) {
+        var nx = X(whole + 1, n), ny = Y(pts[whole + 1]);
+        tipX += (nx - tipX) * frac; tipY += (ny - tipY) * frac;
+        ctx.lineTo(tipX, tipY);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (p > 0) { ctx.beginPath(); ctx.arc(tipX, tipY, 8, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill(); }
+      ctx.restore();
+    }
+    if (data.bench) drawLine(data.bench.pts, data.bench.color, true, 5);
+    data.series.forEach(function (s) { drawLine(s.pts, s.color, false, 7); });
+    ctx.restore();
+  }
+
+  function btsDraw(progress){
+    var canvas = $("btsCanvas");
+    var D = btsCache;
+    if (!canvas || !D) return;
+    var ctx = canvas.getContext("2d");
+    var W = BTS_W, H = BTS_H;
+    var p = Math.max(0, Math.min(1, progress));
+
+    /* 배경 */
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, BTS_PAL.bg1); g.addColorStop(.55, BTS_PAL.bg0); g.addColorStop(1, BTS_PAL.bg2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var rg = ctx.createRadialGradient(W * 0.86, H * 0.06, 20, W * 0.86, H * 0.06, 520);
+    rg.addColorStop(0, "rgba(231,195,92,.22)"); rg.addColorStop(1, "rgba(231,195,92,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+
+    /* 헤더 */
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#F6E3AB";
+    ctx.font = "900 52px " + BTS_FONT;
+    ctx.fillText("🏆 AI 지수 이겨라!", 70, 128);
+    ctx.fillStyle = "#C3D8CF";
+    ctx.font = "800 36px " + BTS_FONT;
+    ctx.fillText(D.segLabel + " · " + D.bench + " 고정 기준 · TOP 5 · " + D.periodShort, 70, 190);
+
+    /* 1위 하이라이트 카드 */
+    var r1 = D.rows[0];
+    ctx.fillStyle = "rgba(231,195,92,.14)";
+    btsRR(ctx, 60, 232, 960, 132, 24); ctx.fill();
+    ctx.strokeStyle = "rgba(231,195,92,.6)"; ctx.lineWidth = 2.5;
+    btsRR(ctx, 60, 232, 960, 132, 24); ctx.stroke();
+    ctx.fillStyle = "#F6E3AB";
+    ctx.font = "800 30px " + BTS_FONT;
+    ctx.fillText("🥇 1위", 90, 288);
+    ctx.fillStyle = "#FFF8E4";
+    var hl = r1.p.nick + " · " + r1.name;
+    btsFitSize(ctx, hl, 560, 44, 900);
+    ctx.fillText(hl, 90, 338);
+    ctx.textAlign = "right";
+    ctx.fillStyle = r1.ret >= 0 ? "#7BE0BF" : "#FF9C8E";
+    ctx.font = "900 52px " + BTS_FONT;
+    ctx.fillText(fmtRet(r1.ret), 990, 332);
+    ctx.textAlign = "left";
+
+    /* 비교 그래프 */
+    var chartProg = Math.min(1, p / 0.58);
+    btsDrawChart(ctx, D.chart, 60, 392, 960, 590, chartProg);
+
+    /* 2~5위 리스트 */
+    var listY = 1020;
+    for (var i = 1; i < D.rows.length; i++) {
+      var r = D.rows[i];
+      var rp = Math.max(0, Math.min(1, (p - (0.52 + i * 0.07)) / 0.14));
+      if (rp <= 0) continue;
+      var yy = listY + (i - 1) * 112;
+      ctx.save();
+      ctx.globalAlpha = rp;
+      ctx.fillStyle = "rgba(255,255,255," + (0.05 * rp) + ")";
+      btsRR(ctx, 60, yy, 960, 96, 20); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.10)"; ctx.lineWidth = 1.5;
+      btsRR(ctx, 60, yy, 960, 96, 20); ctx.stroke();
+      ctx.fillStyle = BTL_COLORS[i % BTL_COLORS.length];
+      ctx.beginPath(); ctx.arc(106, yy + 48, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#F6E3AB";
+      ctx.font = "900 40px " + BTS_FONT;
+      ctx.textAlign = "left";
+      ctx.fillText((i + 1) + "위", 132, yy + 62);
+      ctx.fillStyle = "#FFF8E4";
+      var nm = r.p.nick + " · " + r.name;
+      btsFitSize(ctx, nm, 560, 40, 900);
+      ctx.fillText(nm, 232, yy + 62);
+      ctx.textAlign = "right";
+      ctx.fillStyle = r.ret >= 0 ? "#7BE0BF" : "#FF9C8E";
+      ctx.font = "900 44px " + BTS_FONT;
+      ctx.fillText(fmtRet(r.ret), 994, yy + 62);
+      ctx.restore();
+      ctx.textAlign = "left";
+    }
+
+    /* 고정 기준 */
+    if (D.chart.bench) {
+      var bp = Math.max(0, Math.min(1, (p - 0.80) / 0.12));
+      if (bp > 0) {
+        ctx.save(); ctx.globalAlpha = bp;
+        var by = listY + 4 * 112 + 8;
+        ctx.strokeStyle = "rgba(231,195,92,.5)"; ctx.lineWidth = 2;
+        ctx.setLineDash([10, 8]);
+        ctx.beginPath(); ctx.moveTo(60, by); ctx.lineTo(1020, by); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#F6E3AB";
+        ctx.font = "900 38px " + BTS_FONT;
+        ctx.textAlign = "left";
+        ctx.fillText("🎯 고정 기준 " + D.bench + " (" + D.benchLabel + ")", 70, by + 56);
+        ctx.textAlign = "right";
+        ctx.fillStyle = D.chart.bench.ret >= 0 ? "#7BE0BF" : "#FF9C8E";
+        ctx.font = "900 44px " + BTS_FONT;
+        ctx.fillText(fmtRet(D.chart.bench.ret), 1000, by + 56);
+        ctx.restore();
+        ctx.textAlign = "left";
+      }
+    }
+
+    /* 면책 문구 */
+    ctx.fillStyle = "rgba(255,255,255,.06)";
+    btsRR(ctx, 60, 1668, 960, 138, 20); ctx.fill();
+    ctx.fillStyle = "#C3D8CF";
+    ctx.font = "800 29px " + BTS_FONT;
+    ctx.textAlign = "center";
+    ctx.fillText("※ 가상의 학습 시뮬레이션 기록이며", W / 2, 1722);
+    ctx.fillText("특정 종목 매수·매도 권유가 아닙니다.", W / 2, 1762);
+    ctx.fillStyle = "#8FA9A0";
+    ctx.font = "700 24px " + BTS_FONT;
+    ctx.fillText("과거 데이터·공개 시세 단순 계산 · 투자 권유 아님 · 미래 수익 보장 아님", W / 2, 1900);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#E7C35C";
+    ctx.font = "800 24px " + BTS_FONT;
+    ctx.fillText("wangpro 복리 연구소 · wangpro.kr/etf21", 60, 1846);
+  }
+
+  function btsStopAnim(){
+    if (btsAnimId) { try { cancelAnimationFrame(btsAnimId); } catch (e) {} btsAnimId = 0; }
+  }
+  function btsEnsure(){
+    if (!btsCache){ btsCache = btsBuild(); btsTextCache = btsCache ? btsTexts(btsCache) : null; }
+    return btsCache;
+  }
+  window.btsOpen = function () {
+    btsCache = btsBuild();
+    if (!btsCache) {
+      if (typeof showShareToast === "function") showShareToast("표시할 대결 순위가 없어 쇼츠를 만들 수 없어요.");
+      return;
+    }
+    btsTextCache = btsTexts(btsCache);
+    var m = $("btsModal");
+    if (!m) return;
+    var tg = $("btsTarget");
+    if (tg) tg.textContent = btsCache.segLabel + " · " + btsCache.bench + " 고정 기준 · " + btsCache.periodShort + " (1~5위)";
+    document.getElementById("btsResult").classList.add("hidden");
+    var st = $("btsStatus");
+    if (st) st.textContent = "미리보기로 확인한 뒤 ‘🎬 영상 만들기’를 눌러 주세요. (현재 탭 기준 · " + btsCache.segLabel + " " + btsCache.periodShort + ")";
+    m.classList.remove("hidden");
+    document.body.classList.add("bts-open");
+    btsDraw(1);
+  };
+  window.btsClose = function () {
+    btsStopAnim();
+    var m = $("btsModal");
+    if (m) m.classList.add("hidden");
+    document.body.classList.remove("bts-open");
+  };
+  window.btsSetDur = function (sec) {
+    btsDur = Number(sec) === 15 ? 15 : 30;
+    var btns = document.querySelectorAll("#btsModal [data-bts-dur]");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", Number(btns[i].getAttribute("data-bts-dur")) === btsDur);
+  };
+  window.btsPreview = function () {
+    if (btsBusy) return;
+    if (!btsEnsure()) return;
+    btsStopAnim();
+    var st = $("btsStatus");
+    var start = performance.now();
+    var durMs = btsDur * 1000;
+    if (st) st.textContent = "▶ 미리보기 재생 중... (" + btsDur + "초)";
+    function step(now) {
+      var p = Math.min(1, (now - start) / durMs);
+      btsDraw(p);
+      if (p < 1) btsAnimId = requestAnimationFrame(step);
+      else { btsAnimId = 0; if (st) st.textContent = "✅ 미리보기 완료 · ‘🎬 영상 만들기’로 저장하세요."; }
+    }
+    btsAnimId = requestAnimationFrame(step);
+  };
+  window.btsMake = async function () {
+    if (btsBusy) return;
+    if (!btsEnsure()) return;
+    btsStopAnim();
+    btsBusy = true;
+    var status = $("btsStatus");
+    var makeBtn = $("btsMakeBtn"), prevBtn = $("btsPreviewBtn");
+    if (makeBtn) makeBtn.disabled = true;
+    if (prevBtn) prevBtn.disabled = true;
+    try { await btsRecord(btsDur, status); }
+    catch (e) { if (status) status.textContent = "영상 생성 중 문제가 생겼어요: " + (e && e.message ? e.message : e); }
+    btsBusy = false;
+    if (makeBtn) makeBtn.disabled = false;
+    if (prevBtn) prevBtn.disabled = false;
+  };
+  async function btsRecord(durSec, status) {
+    var canvas = $("btsCanvas");
+    var fps = 15, EW = 540, EH = 960;
+    var durMs = durSec * 1000;
+    /* 1순위: WebCodecs → MP4 */
+    if (typeof VideoEncoder !== "undefined" && typeof VideoFrame !== "undefined" && window.MP4Muxer) {
+      var codecs = ["avc1.42001f", "avc1.42e01f", "avc1.4d401f", "avc1.64001f"];
+      var picked = null;
+      for (var c = 0; c < codecs.length; c++) {
+        try {
+          var cfg = { codec: codecs[c], width: EW, height: EH, bitrate: 2200000, framerate: fps, avc: { format: "avc" } };
+          var sup = await VideoEncoder.isConfigSupported(cfg);
+          if (sup && sup.supported) { picked = cfg; break; }
+        } catch (e) {}
+      }
+      if (picked) {
+        var ec = document.createElement("canvas"); ec.width = EW; ec.height = EH;
+        var ectx = ec.getContext("2d");
+        var samples = [], avcCBytes = null, encError = null;
+        var encoder = new VideoEncoder({
+          output: function (chunk, meta) {
+            if (!avcCBytes && meta && meta.decoderConfig && meta.decoderConfig.description) avcCBytes = new Uint8Array(meta.decoderConfig.description);
+            var buf = new Uint8Array(chunk.byteLength); chunk.copyTo(buf);
+            samples.push({ data: buf, isKey: chunk.type === "key" });
+          },
+          error: function (err) { encError = err; }
+        });
+        encoder.configure(picked);
+        var totalFrames = durSec * fps;
+        var frameDurUs = Math.round(1000000 / fps);
+        for (var i = 0; i < totalFrames; i++) {
+          if (encError) break;
+          var p = i / Math.max(1, totalFrames - 1);
+          btsDraw(p);
+          ectx.drawImage(canvas, 0, 0, EW, EH);
+          var vf = new VideoFrame(ec, { timestamp: i * frameDurUs, duration: frameDurUs });
+          encoder.encode(vf, { keyFrame: i % (fps * 2) === 0 });
+          vf.close();
+          while (encoder.encodeQueueSize > 8 && !encError) await new Promise(function (r) { setTimeout(r, 10); });
+          if (i % 10 === 0 || i === totalFrames - 1) {
+            if (status) status.textContent = "🎥 MP4 인코딩 중... " + Math.round(((i + 1) / totalFrames) * 100) + "%";
+            await new Promise(function (r) { setTimeout(r, 0); });
+          }
+        }
+        if (!encError && avcCBytes && samples.length) {
+          await encoder.flush();
+          encoder.close();
+          var mp4Blob = window.MP4Muxer.buildMp4(samples, avcCBytes, EW, EH, fps);
+          btsFinish(mp4Blob, "mp4", durSec);
+          return;
+        }
+        try { encoder.close(); } catch (e) {}
+      }
+    }
+    /* 2순위: MediaRecorder (WebM) */
+    if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+      if (status) status.textContent = "이 브라우저는 영상 저장을 지원하지 않아요. ‘🖼 이미지 저장’을 이용해 주세요.";
+      return;
+    }
+    var cands = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+    var mime = "";
+    for (var m = 0; m < cands.length; m++) {
+      if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(cands[m])) { mime = cands[m]; break; }
+    }
+    var ext = mime.indexOf("mp4") >= 0 ? "mp4" : "webm";
+    var stream = canvas.captureStream(30);
+    var rec;
+    try { rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3000000 }) : new MediaRecorder(stream); }
+    catch (e) { if (status) status.textContent = "녹화를 시작하지 못했어요. ‘🖼 이미지 저장’을 이용해 주세요."; return; }
+    var chunks = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    var blob = await new Promise(function (resolve) {
+      rec.onstop = function () { resolve(new Blob(chunks, { type: mime || "video/webm" })); };
+      var t0 = performance.now();
+      rec.start(250);
+      (function step(now) {
+        var p = Math.min(1, (now - t0) / durMs);
+        btsDraw(p);
+        if (status) status.textContent = "🎥 영상 녹화 중... " + Math.round(p * 100) + "% (화면을 닫지 마세요)";
+        if (p < 1) requestAnimationFrame(step);
+        else setTimeout(function () { if (rec.state === "recording") rec.stop(); }, 200);
+      })(performance.now());
+    });
+    btsFinish(blob, ext, durSec);
+  }
+  function btsFinish(blob, ext, durSec) {
+    if (btsBlobUrl) URL.revokeObjectURL(btsBlobUrl);
+    btsBlobUrl = URL.createObjectURL(blob);
+    var dt = new Date();
+    var stamp = dt.getFullYear() + p2(dt.getMonth() + 1) + p2(dt.getDate()) + "_" + p2(dt.getHours()) + p2(dt.getMinutes());
+    var fileName = "wangpro_battle_shorts_" + durSec + "s_" + stamp + "." + ext;
+    var link = $("btsDlLink");
+    if (link) { link.href = btsBlobUrl; link.download = fileName; }
+    try { btsFile = new File([blob], fileName, { type: blob.type }); } catch (e) { btsFile = null; }
+    var shareBtn = $("btsShareBtn");
+    try {
+      var canShare = !!(btsFile && navigator.canShare && navigator.canShare({ files: [btsFile] }));
+      if (shareBtn) shareBtn.classList.toggle("hidden", !canShare);
+    } catch (e) { if (shareBtn) shareBtn.classList.add("hidden"); }
+    var res = $("btsResult");
+    if (res) res.classList.remove("hidden");
+    var status = $("btsStatus");
+    if (status) {
+      status.textContent = "🎉 " + durSec + "초 " + ext.toUpperCase() + " 완성 (" + (blob.size / 1048576).toFixed(1) + "MB) — 아래 ‘⬇️ 영상 파일 저장’을 눌러 저장한 뒤 유튜브·틱톡·인스타 버튼으로 올려 주세요.";
+      if (ext !== "mp4") status.textContent += " (이 브라우저는 WebM 저장 · 크롬에서는 MP4로 저장됩니다)";
+    }
+    var box = $("btsCopyBox");
+    if (box && btsTextCache) box.value = btsTextCache.desc;
+    try { if (res) res.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+  }
+  window.btsSaveImage = function () {
+    btsStopAnim();
+    if (!btsEnsure()) return;
+    btsDraw(1);
+    var canvas = $("btsCanvas");
+    if (!canvas) return;
+    canvas.toBlob(function (blob) {
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = "wangpro_battle_shorts_image.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      var st = $("btsStatus");
+      if (st) st.textContent = "🖼 이미지(1080×1920 PNG)를 저장했어요.";
+    }, "image/png");
+  };
+  window.btsShareFile = async function () {
+    if (!btsFile || !navigator.share) return;
+    try { await navigator.share({ files: [btsFile], title: (btsTextCache && btsTextCache.title) || "wangpro 복리 연구소 모의 대결 쇼츠" }); } catch (e) {}
+  };
+  window.btsCopy = function (kind) {
+    var T = btsTextCache || (btsCache && btsTexts(btsCache));
+    if (!T) return;
+    var map = { title: T.title, desc: T.desc, tags: T.tags, yt: T.yt, tt: T.tt, ig: T.ig };
+    var text = map[kind] || T.desc;
+    var box = $("btsCopyBox");
+    if (box) box.value = text;
+    var done = function (ok) {
+      var st = $("btsStatus");
+      if (st) st.textContent = ok ? "📋 복사됨 — 붙여넣기만 하면 돼요." : "복사가 막혔어요. 아래 글상자를 길게 눌러 전체 선택 후 복사해 주세요.";
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(typeof copyTextRobust === "function" ? false : false); });
+        return;
+      }
+    } catch (e) {}
+    done(false);
+  };
+  window.btsOnPlat = function (plat) {
+    var T = btsTextCache || (btsCache && btsTexts(btsCache));
+    if (!T) { btsCache = btsBuild(); if (btsCache) { btsTextCache = btsTexts(btsCache); T = btsTextCache; } }
+    if (!T) return false;
+    var text = plat === "yt" ? T.yt : (plat === "tt" ? T.tt : T.ig);
+    var box = $("btsCopyBox");
+    if (box) box.value = text;
+    var nm = plat === "yt" ? "📺 유튜브 쇼츠" : (plat === "tt" ? "🎵 틱톡" : "📸 인스타(릴스)");
+    copyTextRobust(text).then(function (ok) {
+      var st = $("btsStatus");
+      if (st) st.textContent = ok
+        ? nm + " 제목·설명·해시태그를 복사했어요. 열린 업로드 페이지에서 붙여넣고 올려 주세요. (정적 웹이라 자동 업로드는 안 됩니다)"
+        : "복사가 막혔어요. 아래 글상자를 길게 눌러 전체 선택 후 복사해 주세요.";
+    });
+    return true;
+  };
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" || e.keyCode === 27) {
+      var m = $("btsModal");
+      if (m && !m.classList.contains("hidden")) btsClose();
+    }
+  });
+
+  window.EBattle = {
+    render: btlRender,
+    tab: function (v) { if (BTL_PERIODS[v]) { btlTab = v; btlRender(); } },
+    seg: function (v) { if (BTL_SEGS[v]) { btlSeg = v; btlRender(); } },
+    list: btlLoad,
+    chart: btlChartData
+  };
 
   /* =====================================================
      🇺🇸🇰🇷 종목 선택(빠른 전환) — 결과 카드의 '🇺🇸 미국 · 🇰🇷 한국 종목 선택' 버튼
@@ -7426,9 +8479,383 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
     return true;
   };
 
+  /* =====================================================
+     📝 계좌개설 안내·문의 접수 (규정 준수)
+     · "계좌개설 대행/매수 권유"가 아닌 '비대면 계좌개설 절차 안내 및 담당자(TS 0406) 연결 문의'
+     · 저장: 이 기기 localStorage(내가 보낸 접수만) + (연결 시) POST 전용 Apps Script → 비공개 구글 시트
+     ===================================================== */
+  var ACQK = "etf21_acct_inq_v1";
+  var ACQ_ADMINK = "etf21_acct_admin_v1";
+  /* 구글 시트: 「복리연구소 계좌개설 안내·문의 접수 DB」 (etf21@naver.com · 비공개) */
+  var ACQ_SHEET_URL = "https://docs.google.com/spreadsheets/d/1Mzj7TYxtwNhL_KTdDvYcqK3IuObezNAsa9EytvbTgok/edit";
+  /* POST 전용 Apps Script 웹앱 — 배포 후 URL을 여기에 넣으면 여러 기기의 접수가 시트로 모입니다. */
+  var ACQ_ENDPOINT = "";
+  var ACQ_SECRET = "etf21-acct-2026-12-18";
+  /* 관리자 PIN 292500 의 SHA-256 (평문 미저장) */
+  var ADM_PIN_SHA256 = "a380acc340adacaa748805db7995a2d1c57e750763d13642f5968c0e6abe3029";
+  var ACQ_STATUS = { wait: "접수대기", done1: "안내완료", done2: "개설완료" };
+
+  function rotr32(v, n){ return (v >>> n) | (v << (32 - n)); }
+  function sha256Hex(str){
+    var utf8 = unescape(encodeURIComponent(String(str || "")));
+    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+             0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+             0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+             0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+             0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+             0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+             0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+             0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var len = utf8.length;
+    var bitHi = Math.floor(len * 8 / 4294967296), bitLo = (len * 8) >>> 0;
+    var bytes = [];
+    for (var i = 0; i < len; i++) bytes.push(utf8.charCodeAt(i));
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push((bitHi >>> 24) & 255, (bitHi >>> 16) & 255, (bitHi >>> 8) & 255, bitHi & 255,
+               (bitLo >>> 24) & 255, (bitLo >>> 16) & 255, (bitLo >>> 8) & 255, bitLo & 255);
+    var w = new Array(64);
+    for (var off = 0; off < bytes.length; off += 64) {
+      for (var t = 0; t < 16; t++) {
+        w[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) | (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) >>> 0;
+      }
+      for (var t2 = 16; t2 < 64; t2++) {
+        var s0 = (rotr32(w[t2 - 15], 7) ^ rotr32(w[t2 - 15], 18) ^ (w[t2 - 15] >>> 3)) >>> 0;
+        var s1 = (rotr32(w[t2 - 2], 17) ^ rotr32(w[t2 - 2], 19) ^ (w[t2 - 2] >>> 10)) >>> 0;
+        w[t2] = (w[t2 - 16] + s0 + w[t2 - 7] + s1) >>> 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (var t3 = 0; t3 < 64; t3++) {
+        var S1 = (rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25)) >>> 0;
+        var ch = ((e & f) ^ ((~e) & g)) >>> 0;
+        var t1 = (h + S1 + ch + K[t3] + w[t3]) >>> 0;
+        var S0 = (rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22)) >>> 0;
+        var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+        var t2b = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2b) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return H.map(function (x) { return ("00000000" + x.toString(16)).slice(-8); }).join("");
+  }
+
+  function acqDateStr(t){
+    var d = new Date(t || Date.now());
+    return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
+  }
+  function acqLoad(){
+    var a = null;
+    try { a = JSON.parse(localStorage.getItem(ACQK) || "null"); } catch (e) { a = null; }
+    if (!Array.isArray(a)) a = [];
+    return a.filter(function (x) { return x && typeof x === "object" && x.id; });
+  }
+  function acqSave(a){ try { localStorage.setItem(ACQK, JSON.stringify(a)); } catch (e) {} }
+
+  var acqLastSubmit = 0;
+  function acqHandle(ev){
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var msg = $("aiMsg");
+    var name = String(($("aiName") || {}).value || "").replace(/\s+/g, " ").trim().slice(0, 20);
+    var phone = String(($("aiPhone") || {}).value || "").replace(/\s+/g, " ").trim().slice(0, 20);
+    var time = String(($("aiTime") || {}).value || "").replace(/\s+/g, " ").trim().slice(0, 40);
+    var memo = String(($("aiMemo") || {}).value || "").replace(/\s+/g, " ").trim().slice(0, 300);
+    var agree = !!($("aiAgree") && $("aiAgree").checked);
+    function fail(t){ if (msg) msg.textContent = t; }
+    if (!name) { fail("성함을 입력해 주세요."); try { $("aiName").focus(); } catch (e) {} return; }
+    if (phone.replace(/\D/g, "").length < 9) { fail("연락처를 정확히 입력해 주세요. (예: 010-0000-0000)"); try { $("aiPhone").focus(); } catch (e) {} return; }
+    if (!agree) { fail("[필수] 개인정보 수집·이용 동의에 체크해 주세요."); try { $("aiAgree").focus(); } catch (e) {} return; }
+    if (Date.now() - acqLastSubmit < 3000) { fail("잠시 후 다시 시도해 주세요."); return; }
+    acqLastSubmit = Date.now();
+
+    var d = new Date();
+    var id = "AC-" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + "-" + String(Math.floor(Math.random() * 900) + 100);
+    var rec = { id: id, at: Date.now(), name: name, phone: phone, time: time, memo: memo };
+    var list = acqLoad();
+    list.unshift(rec);
+    if (list.length > 30) list = list.slice(0, 30);
+    acqSave(list);
+
+    /* 시트 연결(POST 전용 Apps Script) — 엔드포인트가 설정된 경우에만 전송 */
+    var sent = false;
+    if (ACQ_ENDPOINT) {
+      try {
+        var payload = JSON.stringify({
+          secret: ACQ_SECRET, id: rec.id, at: rec.at, atText: acqDateStr(rec.at),
+          name: rec.name, phone: rec.phone, time: rec.time, memo: rec.memo, src: "웹"
+        });
+        if (navigator.sendBeacon) {
+          try { sent = navigator.sendBeacon(ACQ_ENDPOINT, new Blob([payload], { type: "text/plain;charset=utf-8" })); } catch (e) { sent = false; }
+        }
+        if (!sent) {
+          fetch(ACQ_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: payload })
+            .then(function () {}).catch(function () {});
+          sent = true;
+        }
+      } catch (e) { sent = false; }
+    }
+
+    if (msg) msg.innerHTML = "✅ 접수 완료! 접수번호 <b>" + esc(id) + "</b> — 담당자(투자권유대행인 TS 0406 · 061-684-2220)가 확인 후 연락드립니다." +
+      (sent ? " <span style=\"font-weight:700\">(온라인 접수 전송됨)</span>" : " <span style=\"font-weight:700\">(이 기기에 저장됨)</span>");
+
+    /* 입력칸 비우기(동의 체크는 해제) */
+    try {
+      $("aiName").value = ""; $("aiPhone").value = ""; $("aiTime").value = ""; $("aiMemo").value = "";
+      $("aiAgree").checked = false;
+    } catch (e) {}
+  }
+  (function () {
+    var f = $("acqForm");
+    if (f) f.addEventListener("submit", acqHandle);
+  })();
+
+  /* =====================================================
+     ⚙️ 관리자 — PIN SHA-256 검증 · 접수 목록 · 상태 · 메모 · CSV
+     ===================================================== */
+  var admAuthed = false, admFails = 0, admLockUntil = 0, admRemote = [], admRemoteAt = 0, admRemoteMsg = "";
+  var admPinEl = $("admPin");
+  if (admPinEl) {
+    admPinEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); admTryLogin(); }
+    });
+  }
+  function admModalEl(){ return $("admModal"); }
+  window.openAdmin = function () {
+    var m = admModalEl();
+    if (!m) return;
+    m.classList.remove("hidden");
+    document.body.classList.add("adm-open");
+    $("admLogin").classList.toggle("hidden", admAuthed);
+    $("admPanel").classList.toggle("hidden", !admAuthed);
+    if (admAuthed) admRender();
+    else { var p = $("admPin"); if (p) { try { p.focus(); } catch (e) {} } }
+  };
+  window.closeAdmin = function () {
+    var m = admModalEl();
+    if (!m || m.classList.contains("hidden")) return;
+    m.classList.add("hidden");
+    document.body.classList.remove("adm-open");
+  };
+  window.admTryLogin = function () {
+    var err = $("admErr");
+    if (!err) return;
+    if (Date.now() < admLockUntil) {
+      err.textContent = "시도 횟수가 많아 잠시 잠겼습니다 · " + Math.ceil((admLockUntil - Date.now()) / 1000) + "초 뒤 다시 시도해 주세요.";
+      return;
+    }
+    var pin = String(($("admPin") || {}).value || "").replace(/\s/g, "");
+    if (!pin) { err.textContent = "PIN을 입력해 주세요."; return; }
+    if (sha256Hex(pin) === ADM_PIN_SHA256) {
+      admAuthed = true; admFails = 0; err.textContent = "";
+      var p = $("admPin"); if (p) p.value = "";
+      $("admLogin").classList.add("hidden");
+      $("admPanel").classList.remove("hidden");
+      admRender();
+    } else {
+      admFails++;
+      err.textContent = "PIN이 맞지 않습니다. (" + admFails + "회)";
+      if (admFails >= 5) { admLockUntil = Date.now() + 60000; admFails = 0; err.textContent = "5회 틀렸습니다 · 60초 뒤 다시 시도해 주세요."; }
+    }
+  };
+  window.admLogout = function () {
+    admAuthed = false;
+    $("admPanel").classList.add("hidden");
+    $("admLogin").classList.remove("hidden");
+    var p = $("admPin"); if (p) p.value = "";
+    var err = $("admErr"); if (err) err.textContent = "";
+  };
+  function admStoreLoad(){
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(ACQ_ADMINK) || "null"); } catch (e) { o = null; }
+    if (!o || typeof o !== "object" || !o.u || typeof o.u !== "object") o = { v: 1, u: {} };
+    return o;
+  }
+  function admStoreSave(o){ try { localStorage.setItem(ACQ_ADMINK, JSON.stringify(o)); } catch (e) {} }
+  function admSet(id, patch){
+    var o = admStoreLoad();
+    var cur = o.u[id] || {};
+    o.u[id] = { status: patch.status != null ? patch.status : (cur.status || "wait"), memo: patch.memo != null ? patch.memo : (cur.memo || ""), at: Date.now() };
+    admStoreSave(o);
+    /* 시트 연결 시 상태·메모를 시트에도 반영(관리자만) */
+    if (ACQ_ENDPOINT) {
+      try {
+        var payload = JSON.stringify({ action: "update", pinHash: ADM_PIN_SHA256, id: id, status: o.u[id].status, memo: o.u[id].memo });
+        fetch(ACQ_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: payload }).catch(function () {});
+      } catch (e) {}
+    }
+  }
+  function admMerged(){
+    var o = admStoreLoad();
+    var map = {}, out = [];
+    function add(rec, src){
+      if (!rec || !rec.id || map[rec.id]) return;
+      var up = o.u[rec.id] || {};
+      var row = {
+        id: rec.id, at: rec.at || 0, atText: rec.atText || acqDateStr(rec.at), name: rec.name || "", phone: rec.phone || "",
+        time: rec.time || "", memo: rec.memo || "", src: src,
+        status: up.status || rec.status || "wait", adminMemo: up.memo != null ? up.memo : (rec.adminMemo || "")
+      };
+      map[rec.id] = row; out.push(row);
+    }
+    acqLoad().forEach(function (r) { add(r, "기기"); });
+    (admRemote || []).forEach(function (r) { add(r, "시트"); });
+    out.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    return out;
+  }
+  function admStats(){
+    var el = $("admStats");
+    if (!el) return;
+    var rows = admMerged();
+    var c = { wait: 0, done1: 0, done2: 0 };
+    rows.forEach(function (r) { c[r.status] = (c[r.status] || 0) + 1; });
+    el.innerHTML =
+      '<div class="adm-stat"><b>' + rows.length + '</b><span>전체 접수</span></div>' +
+      '<div class="adm-stat"><b>' + c.wait + '</b><span>접수대기</span></div>' +
+      '<div class="adm-stat"><b>' + c.done1 + '</b><span>안내완료</span></div>' +
+      '<div class="adm-stat"><b>' + c.done2 + '</b><span>개설완료</span></div>';
+  }
+  window.admRender = function () {
+    var listBox = $("admList");
+    if (!listBox) return;
+    var link = $("admSheetLink");
+    if (link) link.href = ACQ_SHEET_URL;
+    var srcBox = $("admSrc");
+    if (srcBox) {
+      var s = "";
+      if (ACQ_ENDPOINT) {
+        s = "🟢 <b>온라인 시트 연결됨</b> — 다른 고객 기기의 접수는 ‘☁️ 시트에서 불러오기’로 확인하세요." +
+            (admRemoteAt ? " (마지막 불러오기 " + acqDateStr(admRemoteAt) + " · " + admRemote.length + "건)" : "") +
+            (admRemoteMsg ? " · " + esc(admRemoteMsg) : "") +
+            ' · <a href="' + ACQ_SHEET_URL + '" target="_blank" rel="noopener">비공개 시트 열기</a>';
+      } else {
+        s = "🟡 <b>기기 저장 모드</b> — 이 브라우저에서 접수된 내역만 표시됩니다. 다른 고객 기기의 접수까지 한곳에 모으려면 <b>비공개 구글 시트 + POST 전용 Apps Script</b>를 배포해 엔드포인트(ACQ_ENDPOINT)를 연결합니다." +
+            ' · <a href="' + ACQ_SHEET_URL + '" target="_blank" rel="noopener">접수 시트 열기</a> (etf21@naver.com · 비공개 · 배포용 코드는 work/etf_point_1218/acct_inquiry_apps_script.gs)' +
+            (admRemoteMsg ? " · " + esc(admRemoteMsg) : "");
+      }
+      srcBox.innerHTML = s;
+    }
+    admStats();
+    var rows = admMerged();
+    if (!rows.length) {
+      listBox.innerHTML = '<div class="adm-empty">아직 접수된 계좌개설 안내·문의가 없습니다.<br>고객이 ‘🏦 삼성증권 계좌개설’ 모달의 📝 계좌개설 안내·문의 접수 폼을 보내면 여기에 표시됩니다.</div>';
+      return;
+    }
+    var h = "";
+    rows.forEach(function (r) {
+      var tel = String(r.phone || "").replace(/[^\d+]/g, "");
+      h += '<div class="adm-item" data-adm-id="' + esc(r.id) + '">' +
+        '<div class="adm-item-top">' +
+          '<b>' + esc(r.name || "(이름 없음)") + '</b>' +
+          '<span class="adm-badge st ' + esc(r.status) + '">' + esc(ACQ_STATUS[r.status] || "접수대기") + '</span>' +
+          '<span class="adm-badge src">' + esc(r.src) + ' 접수</span>' +
+          '<span class="adm-item-date">' + esc(r.atText || "") + '</span>' +
+        '</div>' +
+        '<div class="adm-kv">📞 <a href="tel:' + esc(tel) + '">' + esc(r.phone || "–") + '</a>' +
+          (r.time ? ' · 🕐 희망시간: ' + esc(r.time) : "") +
+          '<br>📝 문의: ' + (r.memo ? esc(r.memo) : "(문의메모 없음)") +
+          '<br><span style="color:var(--text-muted);font-size:10.5px">접수번호 ' + esc(r.id) + '</span></div>' +
+        '<textarea class="adm-memo" data-adm-memo="' + esc(r.id) + '" placeholder="관리 메모 (상담 결과·다음 할 일)" aria-label="관리 메모">' + esc(r.adminMemo || "") + '</textarea>' +
+        '<div class="adm-row">' +
+          '<div class="adm-st" role="group" aria-label="상태 변경">' +
+            '<button type="button" data-adm-set="wait"' + (r.status === "wait" ? ' class="on"' : "") + '>접수대기</button>' +
+            '<button type="button" data-adm-set="done1"' + (r.status === "done1" ? ' class="on"' : "") + '>안내완료</button>' +
+            '<button type="button" data-adm-set="done2"' + (r.status === "done2" ? ' class="on"' : "") + '>개설완료</button>' +
+          '</div>' +
+          '<button type="button" class="adm-save" data-adm-save="' + esc(r.id) + '">💾 저장</button>' +
+        '</div>' +
+      '</div>';
+    });
+    listBox.innerHTML = h;
+  };
+  (function () {
+    var lb = $("admList");
+    if (!lb) return;
+    lb.addEventListener("click", function (e) {
+      if (!e.target || !e.target.closest) return;
+      var item = e.target.closest(".adm-item");
+      if (!item) return;
+      var id = item.getAttribute("data-adm-id");
+      var setBtn = e.target.closest("[data-adm-set]");
+      if (setBtn) {
+        var val = setBtn.getAttribute("data-adm-set");
+        admSet(id, { status: val });
+        var all = item.querySelectorAll("[data-adm-set]");
+        for (var i = 0; i < all.length; i++) all[i].classList.toggle("on", all[i] === setBtn);
+        var badge = item.querySelector(".adm-badge.st");
+        if (badge) { badge.className = "adm-badge st " + val; badge.textContent = ACQ_STATUS[val] || val; }
+        admStats();
+        return;
+      }
+      var sv = e.target.closest("[data-adm-save]");
+      if (sv) {
+        var ta = item.querySelector("[data-adm-memo]");
+        admSet(id, { memo: ta ? ta.value : "" });
+        sv.textContent = "✅ 저장됨";
+        setTimeout(function () { sv.textContent = "💾 저장"; }, 1500);
+      }
+    });
+  })();
+
+  window.admFetchRemote = function () {
+    if (!ACQ_ENDPOINT) { admRemoteMsg = "엔드포인트(ACQ_ENDPOINT)가 아직 연결되지 않았습니다."; admRender(); return; }
+    var srcBox = $("admSrc");
+    if (srcBox) srcBox.innerHTML = "☁️ 시트에서 접수 목록을 불러오는 중…";
+    var cbName = "admJsonp_" + Date.now();
+    var done = false;
+    var timer = setTimeout(function () {
+      if (done) return; done = true;
+      admRemoteMsg = "시트 응답 시간 초과 — 잠시 후 다시 시도해 주세요.";
+      admRender();
+    }, 9000);
+    window[cbName] = function (data) {
+      if (done) return; done = true; clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+      if (data && data.ok && Array.isArray(data.rows)) {
+        admRemote = data.rows; admRemoteAt = Date.now(); admRemoteMsg = "";
+      } else {
+        admRemoteMsg = "시트 조회 실패" + (data && data.error ? " (" + data.error + ")" : "");
+      }
+      admRender();
+    };
+    var s = document.createElement("script");
+    s.src = ACQ_ENDPOINT + "?action=list&pinHash=" + encodeURIComponent(ADM_PIN_SHA256) + "&callback=" + cbName + "&t=" + Date.now();
+    s.onerror = function () {
+      if (done) return; done = true; clearTimeout(timer);
+      admRemoteMsg = "시트에 연결하지 못했습니다.";
+      admRender();
+    };
+    document.body.appendChild(s);
+  };
+
+  window.admExportCsv = function () {
+    var rows = admMerged();
+    if (!rows.length) { if (typeof showShareToast === "function") showShareToast("내보낼 접수 기록이 없습니다."); return; }
+    function q(v){ return '"' + String(v == null ? "" : v).replace(/"/g, '""').replace(/\r?\n/g, " ") + '"'; }
+    var lines = [["접수ID", "접수일시", "성함", "연락처", "희망시간", "문의메모", "상태", "관리메모", "접수처"].map(q).join(",")];
+    rows.forEach(function (r) {
+      lines.push([r.id, r.atText, r.name, r.phone, r.time, r.memo, ACQ_STATUS[r.status] || "접수대기", r.adminMemo, r.src].map(q).join(","));
+    });
+    var csv = "\uFEFF" + lines.join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var d = new Date();
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "복리연구소_계좌개설_안내문의_접수_" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  };
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" || e.keyCode === 27) {
+      var m = $("admModal");
+      if (m && !m.classList.contains("hidden")) closeAdmin();
+    }
+  });
+
   /* 테스트·확장용 */
   window.EPoint = { add: epAdd, open: epOpen, close: epClose, state: epLoad, gradeOf: epGradeOf };
-  window.EBattle = { render: btlRender, tab: function (v) { if (BTL_PERIODS[v]) { btlTab = v; btlRender(); } }, list: btlLoad };
+  window.EBattle = { render: btlRender, tab: function (v) { if (BTL_PERIODS[v]) { btlTab = v; btlRender(); } }, seg: function (v) { if (BTL_SEGS[v]) { btlSeg = v; btlRender(); } }, list: btlLoad, chart: btlChartData };
 })();
 </script>
 </body>
