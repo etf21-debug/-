@@ -1464,6 +1464,26 @@ body.sp-open{overflow:hidden}
 .sp-tag.fire{color:#8A2E1E;background:rgba(224,109,90,.14);border-color:rgba(224,109,90,.45)}
 .sp-empty{padding:14px 8px;text-align:center;font-size:11px;font-weight:700;color:var(--text-muted)}
 .sp-note{margin:12px 0 0;font-size:10.5px;line-height:1.55;color:var(--text-muted);font-weight:700}
+/* 🔍 종목 찾기 검색창 (미국·한국·아시아 전체 검색 · 초성 지원) */
+.sp-search{display:flex;align-items:center;gap:5px;margin:9px 0 0;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:1px 3px 1px 9px}
+.sp-search:focus-within{border-color:#c9a653;box-shadow:0 0 0 2px rgba(201,166,83,.16)}
+.sp-search .sp-si{flex:0 0 auto;font-size:13px;line-height:1;opacity:.9}
+.sp-search input{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--text);font-family:inherit;font-size:12.5px;font-weight:800;padding:10px 0;-webkit-appearance:none;appearance:none;outline:none}
+.sp-search input::placeholder{color:var(--text-muted);font-size:11px;font-weight:700}
+.sp-search input::-webkit-search-cancel-button,.sp-search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.sp-search .sp-sx{flex:0 0 auto;display:none;border:0;background:rgba(255,255,255,.07);color:var(--text-muted);font-family:inherit;font-size:12px;font-weight:900;line-height:1;padding:7px 8px;border-radius:9px;cursor:pointer}
+.sp-search .sp-sx.on{display:block}
+.sp-smeta{margin:6px 1px 0;font-size:10.5px;font-weight:800;color:var(--text-muted);line-height:1.5}
+.sp-smeta:empty{display:none}
+.sp-smeta b{color:var(--primary);font-weight:900}
+.sp-fb{margin:12px 0 0;padding:10px 11px;border:1px dashed rgba(201,166,83,.55);border-radius:12px;background:rgba(212,175,55,.08)}
+.sp-fb-t{margin:0 0 8px;font-size:11.5px;font-weight:900;color:var(--primary);line-height:1.5}
+.sp-fb-t b{color:var(--text)}
+.sp-fb-s{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:var(--text-muted)}
+.sp-fb-b{display:flex;flex-wrap:wrap;gap:6px}
+.sp-fb-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:9px;padding:8px 10px;font-family:inherit;font-size:11px;font-weight:800;line-height:1.25;cursor:pointer;text-decoration:none;min-height:36px}
+.sp-fb-btn.key{border-color:#c9a653;background:linear-gradient(135deg,#0E423B,#146B5E);color:#F6E3AB;font-weight:900}
+.sp-fb-btn:active{transform:translateY(1px)}
 @media (prefers-color-scheme:dark){.sp-tag.fire{color:#FFCDBC}}
 /* ---------- 🏆 대결 세그먼트 탭 (🇰🇷 국내 · 🇺🇸 미국 — 🤖 AI 기준 종목) ---------- */
 .btl-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 0}
@@ -6017,6 +6037,12 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
         <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp-market="kr">🇰🇷 한국</button>
         <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp-market="asia">🌏 아시아</button>
       </div>
+      <div class="sp-search">
+        <span class="sp-si" aria-hidden="true">🔍</span>
+        <input id="spSearch" type="search" inputmode="search" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" placeholder="종목명 · 영문 · 종목코드 검색 (예: 삼성전자, 005930, NVDA, TQQQ)" aria-label="종목 찾기 — 종목명·영문·종목코드, 초성 검색" oninput="spOnSearch(this.value)" onkeydown="spSearchKey(event)">
+        <button type="button" class="sp-sx" id="spSearchX" onclick="spClearSearch()" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div class="sp-smeta" id="spSearchMeta" role="status" aria-live="polite"></div>
       <div class="sp-hint" id="spHint"></div>
       <div id="spBody"><!-- 시장별 종목 그리드 --></div>
       <p class="sp-note">※ 시뮬레이터 종목은 과거 데이터로 차트·수치가 바로 다시 계산됩니다. 오늘의 등락률 종목은 시뮬레이터 과거 데이터가 있는 종목만 전환되며, 없는 종목은 참고용 등락률만 표시합니다. (학습용 · 투자 권유 아님)</p>
@@ -9162,6 +9188,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
      🇺🇸🇰🇷 종목 선택(빠른 전환) — 결과 카드의 '🇺🇸 미국 · 🇰🇷 한국 종목 선택' 버튼
      ===================================================== */
   var spMarket = "us";
+  var spQuery = "";       /* 🔍 종목 찾기 검색어 — 있으면 시장 탭 대신 전체 시장 검색 결과를 보여 준다 */
 
   function spMarketOfSim(key){
     if (/\.(KS|KQ)$/i.test(key)) return "kr";
@@ -9178,10 +9205,12 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     if (!body) return;
     var tabs = document.querySelectorAll("#stockPickModal [data-sp-market]");
     for (var i = 0; i < tabs.length; i++){
-      var on = tabs[i].getAttribute("data-sp-market") === spMarket;
+      var on = !spQuery && tabs[i].getAttribute("data-sp-market") === spMarket;
       tabs[i].classList.toggle("on", on);
       tabs[i].setAttribute("aria-selected", on ? "true" : "false");
     }
+    if (!spQuery) spSetMeta("");
+    if (spQuery) { spRenderSearch(); return; }
     var curIdx = spCurIdx();
     var sim = simUniverse().filter(function (it) { return spMarketOfSim(it.sym) === spMarket; });
     var mvs = moversFlat().filter(function (mv) {
@@ -9221,11 +9250,317 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
       : spMarket === "kr" ? "🇰🇷 한국 — 코스피·코스닥·한국 종목과 오늘의 등락률 종목"
       : "🌏 아시아 — 홍콩 H지수·닛케이225·항셍지수";
   }
+  /* =====================================================
+     🔍 종목 찾기 검색창 — 초성·한글명·영문·종목코드로 전체 시장(미국·한국·아시아) 즉시 필터
+     검색 대상: ① 시뮬레이터 종목·ETF(카탈로그 종목 포함) ② 레버리지·인버스 ETF ③ 오늘의 등락률 종목
+     ===================================================== */
+  var SP_CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+  var SP_MKFLAG = { us: "🇺🇸", kr: "🇰🇷", asia: "🌏" };
+  var spIdxCache = { at: 0, items: null };
+
+  function spSetMeta(html){
+    var el = $("spSearchMeta");
+    if (el) el.innerHTML = html || "";
+  }
+  function spNorm(s){
+    return String(s == null ? "" : s).toLowerCase().replace(/[\s\u00a0_\-.,·:;()\[\]{}\/\\|'"`~!?@#$%^&*+=]/g, "");
+  }
+  function spChoOf(s){
+    var out = "", str = String(s || "");
+    for (var i = 0; i < str.length; i++){
+      var c = str.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) out += SP_CHO[Math.floor((c - 0xAC00) / 588)];
+      else out += str.charAt(i);
+    }
+    return out;
+  }
+  function spQuotesData(){
+    try { if (btlLive && (btlLive.leverage || btlLive.inverse)) return btlLive; } catch (e) {}
+    return window.MARKET_SNAPSHOT || null;
+  }
+  function spLevInvItems(){
+    var d = spQuotesData(), out = [];
+    ["leverage", "inverse"].forEach(function (k) {
+      var g = d && d[k];
+      if (!g || !g.items) return;
+      g.items.forEach(function (t) {
+        if (!t) return;
+        var sym = String(t.symbol || t.name || "");
+        if (!sym) return;
+        out.push({
+          kind: "lev", sym: sym, name: String(t.name || sym), ticker: String(t.ticker || sym),
+          desc: String(t.desc || ""), lev: Number(t.lev) || 0, levText: String(t.levText || ""),
+          idx: String(t.idx || ""), idxName: String(t.idxName || ""),
+          market: t.market === "kr" ? "kr" : "us",
+          changePct: Number(t.changePct), changeText: String(t.changeText || "")
+        });
+      });
+    });
+    return out;
+  }
+  function spIndexBuild(){
+    var items = [], meta = idxMeta(), seen = {};
+    function rowOf(o){
+      o._n = spNorm([o.name, o.ticker, o.sym, o.terms || ""].join(" "));
+      o._cho = spChoOf([o.name, o.ticker, o.terms || ""].join(" "));
+      o._name = spNorm(o.name); o._tick = spNorm(o.ticker); o._sym = spNorm(o.sym);
+      return o;
+    }
+    /* ① 시뮬레이터 종목·ETF — 과거 데이터가 있어 바로 계산되는 종목(삼성전자·PLTR 등 카탈로그 포함) */
+    simUniverse().forEach(function (it) {
+      var m = meta[it.sym] || {}, mk = spMarketOfSim(it.sym), tk = [];
+      [1, 2, 3].forEach(function (l) {
+        if (m.etfs) { var e1 = m.etfs[l]; if (e1) tk.push(String(e1)); }
+        if (m.inv) { var e2 = m.inv[l]; if (e2 && e2 !== "—") tk.push(String(e2)); }
+      });
+      seen["sim:" + it.sym] = 1;
+      items.push(rowOf({
+        kind: "sim", sym: it.sym, name: it.name, ticker: it.ticker, market: mk,
+        sub: (mk === "kr" ? "한국" : mk === "asia" ? "아시아" : "미국") + " · " + (m.type === "stock" ? "종목" : "지수·ETF"),
+        label: it.name + " · " + it.ticker,
+        terms: (m.desc || "") + " " + tk.join(" ")
+      }));
+    });
+    /* ② 레버리지·인버스 ETF — 오늘 시세 카드(TQQQ·SQQQ·SOXL·SOXS 등) */
+    spLevInvItems().forEach(function (it) {
+      if (seen["lev:" + it.sym]) return;
+      seen["lev:" + it.sym] = 1;
+      items.push(rowOf({
+        kind: "lev", sym: it.sym, name: it.name, ticker: it.sym, market: it.market,
+        lev: it.lev, idx: it.idx, idxName: it.idxName, changePct: it.changePct, changeText: it.changeText,
+        sub: (it.market === "kr" ? "한국" : "미국") + " · " + (it.levText || "") + (it.idxName ? " · " + it.idxName : ""),
+        label: it.name + " · " + it.sym,
+        terms: it.desc + " " + it.idxName + " " + it.levText
+      }));
+    });
+    /* ③ 오늘의 등락률 종목 — 참고용(과거 데이터 없으면 수치 계산 불가) */
+    moversFlat().forEach(function (mv) {
+      if (simKeyOfMover(mv)) return;                  /* 시뮬레이터 종목은 ①에 이미 있음 */
+      var k = mv.market + ":" + mv.sym;
+      if (seen["mv:" + k]) return;
+      seen["mv:" + k] = 1;
+      items.push(rowOf({
+        kind: "mover", sym: mv.sym, ticker: mv.ticker, name: mv.name, market: mv.market === "kr" ? "kr" : "us",
+        changePct: mv.changePct,
+        sub: (mv.market === "kr" ? "한국" : "미국") + " · 등락률 참고",
+        label: mv.name + " · " + mv.ticker
+      }));
+    });
+    /* ④ 별칭 보강 — 삼전·하이닉스·네이버·QQQ처럼 줄여 부르는 말도 찾히게 */
+    try {
+      if (typeof SHORTS_SEARCH_ALIAS !== "undefined" && SHORTS_SEARCH_ALIAS && SHORTS_SEARCH_ALIAS.length) {
+        var byKey = {};
+        items.forEach(function (o) { if (o.kind === "sim") byKey[o.sym] = o; });
+        SHORTS_SEARCH_ALIAS.forEach(function (a) {
+          if (!a || !a[0] || Number(a[2] || 1) !== 1) return;
+          var o = byKey[a[1]];
+          if (!o) return;
+          o._n += " " + spNorm(a[0]);
+          o._cho += " " + spChoOf(a[0]);
+        });
+      }
+    } catch (e) {}
+    return items;
+  }
+  function spIndexItems(){
+    var now = Date.now();
+    if (!spIdxCache.items || now - spIdxCache.at > 15000) {
+      spIdxCache.items = spIndexBuild();
+      spIdxCache.at = now;
+    }
+    return spIdxCache.items;
+  }
+  function spScore(o, qn, qcho, choOnly){
+    if (qn) {
+      if (o._tick === qn || o._sym === qn) return 100;
+      if (o._name === qn) return 96;
+      if (o._tick.indexOf(qn) === 0) return 90;
+      if (o._name.indexOf(qn) === 0) return 88;
+      if (o._sym.indexOf(qn) === 0) return 86;
+      if (o._n.indexOf(qn) >= 0) return 70;
+    }
+    if (choOnly && qcho) {                            /* 초성 검색 (예: ㅅㅅㅈㅈ → 삼성전자) */
+      if (o._cho.indexOf(qcho) === 0) return 62;
+      if (o._cho.indexOf(qcho) > 0) return 48;
+    }
+    return 0;
+  }
+  function spSearchItemHTML(o){
+    var pick = o.kind === "sim" ? ("sim:" + o.sym)
+      : o.kind === "lev" ? ("lev:" + o.idx + "|" + o.lev + "|" + o.sym)
+      : ("mover:" + o.market + ":" + o.sym);
+    var isCur = o.kind === "sim" && o.sym === spCurIdx();
+    var right = "";
+    if (o.kind === "lev") {
+      right = '<span class="sp-chg ' + (o.changePct > 0 ? "up" : o.changePct < 0 ? "down" : "flat") + '">' + esc(o.changeText || o.levText || "") + '</span>';
+    } else if (o.kind === "mover") {
+      var chg = Number(o.changePct);
+      right = '<span class="sp-chg ' + (chg > 0 ? "up" : chg < 0 ? "down" : "flat") + '">' + (chg >= 0 ? "+" : "") + chg.toFixed(2) + '%</span>';
+    }
+    return '<button type="button" class="sp-item' + (o.kind === "mover" ? " na" : "") + (isCur ? " on" : "") + '" data-sp-pick="' + esc(pick) + '" aria-label="' + esc(o.label) + '">' +
+      '<span class="sp-nm"><b>' + (SP_MKFLAG[o.market] || "") + " " + esc(o.name) + '</b>' +
+      '<i>' + esc(o.ticker) + (o.sub ? " · " + esc(o.sub) : "") + (isCur ? " · 현재 선택됨" : "") + '</i></span>' + right + '</button>';
+  }
+  function spCodeLike(q){
+    var s = String(q || "").replace(/\s+/g, "");
+    if (!s) return null;
+    if (/^\d{6}$/.test(s)) return { seg: "kr", code: s };
+    if (/^[A-Za-z][A-Za-z.\-]{0,7}$/.test(s)) return { seg: "us", code: s.toUpperCase() };
+    return null;
+  }
+  function spFallbackHTML(q, cl){
+    var code = cl ? cl.code : "";
+    var seg = cl ? cl.seg : "us";
+    var yh = "https://finance.yahoo.com/quote/" + encodeURIComponent(code || String(q || "").trim()) + "/";
+    var nv = (cl && cl.seg === "kr") ? ("https://finance.naver.com/item/main.naver?code=" + encodeURIComponent(code)) : "";
+    var h = '<div class="sp-fb">';
+    h += '<p class="sp-fb-t">' + (q ? ("‘<b>" + esc(q) + "</b>’ — 목록에 없는 종목이에요.") : "목록에 없는 종목은 이렇게 확인해요.") +
+      '<span class="sp-fb-s">계산기(과거 데이터)에 없어 차트·수치는 계산되지 않습니다. 대결 포트폴리오에 담거나 시세를 바로 확인해 보세요.</span></p>';
+    h += '<div class="sp-fb-b">';
+    if (code) h += '<button type="button" class="sp-fb-btn key" data-sp-fb-add="' + esc(code) + '" data-sp-fb-seg="' + esc(seg) + '">🎯 AI 지수 이겨라! 대결 포트폴리오에 담기</button>';
+    h += '<a class="sp-fb-btn" href="' + esc(yh) + '" target="_blank" rel="noopener">📈 야후 파이낸스에서 확인</a>';
+    if (nv) h += '<a class="sp-fb-btn" href="' + esc(nv) + '" target="_blank" rel="noopener">🇰🇷 네이버 금융에서 확인</a>';
+    h += '</div></div>';
+    return h;
+  }
+  function spRenderSearch(){
+    var body = $("spBody");
+    if (!body) return;
+    var q = String(spQuery || "").trim();
+    var qn = spNorm(q);
+    var choOnly = /^[ㄱ-ㅎ]+$/.test(qn);
+    var qcho = spChoOf(qn);
+    var items = spIndexItems(), hits = [];
+    var curIdx = spCurIdx();
+    for (var i = 0; i < items.length; i++){
+      var sc = spScore(items[i], qn, qcho, choOnly);
+      if (!sc) continue;
+      if (curIdx && items[i].kind === "sim" && items[i].sym === curIdx) sc += 4;
+      hits.push({ o: items[i], s: sc });
+    }
+    hits.sort(function (a, b) {
+      return (b.s - a.s) || ((a.o.market === "us" ? 0 : 1) - (b.o.market === "us" ? 0 : 1));
+    });
+    var simHits = [], levHits = [], mvHits = [];
+    hits.forEach(function (h) {
+      if (h.o.kind === "sim") simHits.push(h.o);
+      else if (h.o.kind === "lev") levHits.push(h.o);
+      else mvHits.push(h.o);
+    });
+    var total = hits.length;
+    var exact = false;
+    hits.forEach(function (h) { if (h.o._tick === qn || h.o._sym === qn) exact = true; });
+    var h = "";
+    function section(title, note, arr, lim){
+      if (!arr.length) return "";
+      var s = '<div class="sp-sec">' + title + '<em>' + note + '</em></div><div class="sp-grid">';
+      s += arr.slice(0, lim).map(spSearchItemHTML).join("");
+      s += '</div>';
+      if (arr.length > lim) s += '<div class="sp-empty">…외 ' + (arr.length - lim) + '개 — 검색어를 더 좁혀 주세요.</div>';
+      return s;
+    }
+    h += section("📊 시뮬레이터 종목·ETF", simHits.length + "개 · 누르면 바로 전환", simHits, 30);
+    h += section("📈 레버리지·인버스 ETF", levHits.length + "개 · 그 배율로 계산 세팅", levHits, 16);
+    h += section("🔥 오늘의 등락률 종목", mvHits.length + "개 · 참고용", mvHits, 12);
+    if (!total) h += '<div class="sp-empty">검색 결과가 없어요 — 다른 이름·티커·종목코드로 찾아보세요.</div>';
+    var cl = spCodeLike(q);
+    if (total === 0 || (cl && !exact)) h += spFallbackHTML(q, cl);
+    body.innerHTML = h;
+    var hint = $("spHint");
+    if (hint) hint.textContent = "🔍 전체 시장(🇺🇸 미국 · 🇰🇷 한국 · 🌏 아시아) 검색 — 초성(ㅅㅅㅈㅈ)·한글명·영문·종목코드 모두 찾아요. 시장 탭을 누르면 그 시장 목록으로 돌아갑니다.";
+    var mk = { us: 0, kr: 0, asia: 0 };
+    hits.forEach(function (x) { mk[x.o.market] = (mk[x.o.market] || 0) + 1; });
+    spSetMeta("🔎 <b>" + total + "</b>개 · 전체 시장" +
+      (mk.us ? " · 🇺🇸 " + mk.us : "") + (mk.kr ? " · 🇰🇷 " + mk.kr : "") + (mk.asia ? " · 🌏 " + mk.asia : "") +
+      " <span style=\"color:var(--text-muted)\">· ✕ 지우면 시장 탭 목록</span>");
+  }
+  function spSyncSearchBox(){
+    var inp = $("spSearch"), x = $("spSearchX");
+    if (inp && inp.value !== spQuery) inp.value = spQuery;
+    if (x) x.classList.toggle("on", !!spQuery);
+  }
+  window.spOnSearch = function (v){
+    spQuery = String(v == null ? "" : v);
+    spSyncSearchBox();
+    spRender();
+  };
+  window.spClearSearch = function (){
+    spQuery = "";
+    spSyncSearchBox();
+    spRender();
+    var inp = $("spSearch");
+    if (inp) { try { inp.focus(); } catch (e) {} }
+  };
+  window.spSearchKey = function (ev){
+    if (!ev) return;
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      if (spQuery) window.spClearSearch(); else window.closeStockPicker();
+      return;
+    }
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      var first = document.querySelector("#spBody [data-sp-pick]");
+      if (first) first.click();
+    }
+  };
+  /* 레버리지·인버스 ETF → 계산기를 그 지수·배율로 세팅 (시세 카드의 '계산 →'과 같은 동작) */
+  function spApplyLev(idxKey, levN, label){
+    var meta = idxMeta();
+    if (!idxKey || !meta[idxKey] || !levN) {
+      if (typeof showShareToast === "function") showShareToast("⚠️ " + (label || "이 ETF") + " — 기초 지수 데이터가 없어 계산기로 세팅하지 못했어요.");
+      return false;
+    }
+    try {
+      state.idx = idxKey;
+      state.divYield = meta[idxKey].div;
+      state.lev = String(levN);
+      state.dipTrigger = (levN === 1) ? 20 : (levN === 2 ? 30 : 40);
+      var minD = getFirstValidDate(idxKey);
+      if (!state.startDate || state.startDate < minD) state.startDate = minD;
+      saveState(); syncUI(); runAll();
+      scrollToId("simSection");
+      if (typeof showShareToast === "function") {
+        showShareToast("✅ " + (label || meta[idxKey].name) + " — " + meta[idxKey].name +
+          (levN > 0 ? " 레버리지 +" + levN + "배" : " 인버스 " + levN + "배") + "로 계산기를 세팅했어요.");
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  /* 목록에 없는 종목 → 🎯 대결 포트폴리오에 바로 담기 */
+  function spAddToBattle(code, seg){
+    var c = String(code || "").trim().replace(/\s+/g, "");
+    if (!c) return;
+    var s = (seg === "kr" || seg === "us") ? seg : (/^\d{5,6}$/.test(c) ? "kr" : "us");
+    try {
+      if (btlSeg !== s) {
+        btlSeg = s;
+        btlOptMap = {};
+        var sel0 = $("btlStock"); if (sel0) sel0.innerHTML = "";
+        btlBuildStockSelect();
+        btlPfRender();
+        btlRender();
+      }
+      var codeEl = $("btlCode");
+      if (codeEl) codeEl.value = c;
+      window.closeStockPicker();
+      if (typeof window.btlPfAdd === "function") window.btlPfAdd();
+      var msgEl = $("btlPfMsg");
+      var msg = msgEl ? String(msgEl.textContent || "") : "";
+      if (typeof showShareToast === "function") {
+        showShareToast((msg.indexOf("담김") >= 0 ? "🎯 " : "⚠️ ") + c + " — " + (msg || (s === "kr" ? "국내" : "미국") + " 대결 포트폴리오에 담았어요."));
+      }
+      if (typeof btlFocusForm === "function") btlFocusForm();
+    } catch (e) {}
+  }
+
   window.openStockPicker = function () {
     var m = $("stockPickModal");
     if (!m) return;
     var cur = spCurIdx();
     spMarket = cur ? spMarketOfSim(cur) : "us";
+    spQuery = "";
+    spSyncSearchBox();
     spRender();
     m.classList.remove("hidden");
     document.body.classList.add("sp-open");
@@ -9239,7 +9574,14 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
   document.addEventListener("click", function (e) {
     if (!e.target || !e.target.closest) return;
     var t = e.target.closest("#stockPickModal [data-sp-market]");
-    if (t) { spMarket = t.getAttribute("data-sp-market"); spRender(); return; }
+    if (t) {
+      if (spQuery) { spQuery = ""; spSyncSearchBox(); }
+      spMarket = t.getAttribute("data-sp-market");
+      spRender();
+      return;
+    }
+    var fb = e.target.closest("#stockPickModal [data-sp-fb-add]");
+    if (fb) { spAddToBattle(fb.getAttribute("data-sp-fb-add"), fb.getAttribute("data-sp-fb-seg")); return; }
     var p = e.target.closest("#stockPickModal [data-sp-pick]");
     if (!p) return;
     var v = p.getAttribute("data-sp-pick") || "";
@@ -9249,6 +9591,10 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
       try { selectIdx(key); } catch (err) {}
       var nm = (idxMeta()[key] && idxMeta()[key].name) || key;
       if (typeof showShareToast === "function") showShareToast("✅ " + nm + " 전환 완료 — 차트·수치를 다시 계산했어요.");
+    } else if (v.indexOf("lev:") === 0) {
+      var lv = v.slice(4).split("|");
+      window.closeStockPicker();
+      spApplyLev(lv[0], Number(lv[1]), lv[2] || "");
     } else if (v.indexOf("mover:") === 0) {
       var parts = v.slice(6).split(":");
       var mov = null;
