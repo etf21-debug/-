@@ -15654,6 +15654,7 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
         bar("재무·보험 안정성", "📈", r.finScore, r.insGap.length ? ("공백 " + r.insGap.length + "건") : "보장 양호") +
       '</div>' +
       '<p class="vip-note" style="color:#C9DCD3">※ 1차 참고용 자동 시뮬레이션입니다. 정밀 설계는 전문가 1:1 상담으로 확정하세요.</p>' +
+      '<button type="button" id="vipAgain" style="margin-top:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#FFE9A8;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer">🔄 새로 분석하기</button>' +
     '</div>';
 
     /* ── ① 사주 ── */
@@ -16057,7 +16058,11 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
   function open(){
     var ov = $("vipOv");
     if (!ov) return;
-    if (!S){ var last = loadLast(); S = (last && last.step === 4) ? blank() : blank(); }
+    if (!S){
+      var last = loadLast();
+      /* 같은 브라우저에서 이미 의뢰한 리포트가 있으면 그대로 다시 보여 준다(재입력 없이 확인) */
+      S = (last && last.v === 1 && last.report && last.sent && last.step === 4) ? last : blank();
+    }
     if (S.step === 4 && !S.report) S.step = 3;
     ov.hidden = false;
     document.documentElement.classList.add("vip-open");
@@ -16140,6 +16145,7 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
           return;
         }
         if (t.closest("#vipSend")) { submit(); return; }
+        if (t.closest("#vipAgain")) { S = blank(); render(); return; }
         if (t.closest("#vipCopy")) { summary(); return; }
         var rc = t.closest("[data-vip-reco]");
         if (rc) { gotoList(rc.getAttribute("data-vip-reco")); return; }
