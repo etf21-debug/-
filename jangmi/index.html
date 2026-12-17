@@ -1932,6 +1932,8 @@ var JM_SEC = (function(){
 <style>
 </style>
 <style>
+</style>
+<style>
 /* ══════════ 🎉 AI 비서 · 빵빠레 · 장미 노래방 (JM_FUN style) ══════════ */
 .jmf-fabwrap{position:fixed;left:10px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:10042;
   display:flex;flex-direction:column;gap:8px;align-items:flex-start;transition:transform .22s ease}
@@ -16873,6 +16875,8 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
 
 
 
+
+
 <!-- ══════════ 🎉 빵빠레 · AI 비서 · 장미 노래방 (JM_FUN:START) ══════════
      · 빵빠레 : 오늘 장미 + 협력 매물판 통합 접수 카운터(본사 비공개 웹앱 집계 · 실패 시 이 기기 카운트)
      · AI 비서 : 외부 유료 AI 키 없이 화면 안에서만 답하는 스마트 응답 엔진(공개 매물 추천·분양·대출·세금)
@@ -17053,33 +17057,34 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
     lsSet(K_CNT, JSON.stringify(o));
     return o.n;
   }
-  /* 서버(본사 비공개 웹앱) 집계 → {n, src:'sheet'|'local'} */
-  function pingCount(app, kind){
+  /* 서버(본사 비공개 웹앱) 집계 → {n, src:'sheet'|'local', late?}
+     · 본사 시트 집계가 8초 안에 오면 그것을, 늦거나 실패하면 이 기기 카운트를 쓴다.
+     · 늦게라도 도착하면 onLate 로 알려 화면 숫자를 고쳐 준다. */
+  function pingCount(app, kind, onLate){
     var today = dashYmd();
     return new Promise(function(res){
       if (!EP){ res({ n: bumpLocal(), src: "local" }); return; }
-      var done = false;
-      var tm = setTimeout(function(){ if (done) return; done = true; res({ n: bumpLocal(), src: "local" }); }, 3200);
+      var settled = false;
+      function done(o){ if (settled) return; settled = true; res(o); }
+      var tm = setTimeout(function(){ done({ n: bumpLocal(), src: "local", late: true }); }, 8000);
+      function ok(o){
+        if (settled){ if (onLate && o && o.src === "sheet"){ try { onLate(o); } catch(e){} } return; }
+        clearTimeout(tm); done(o);
+      }
+      function fail(){
+        if (settled) return;
+        clearTimeout(tm); done({ n: bumpLocal(), src: "local" });
+      }
       try {
         fetch(EP, {
           method: "POST", mode: "cors", cache: "no-store", keepalive: true,
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ type: "inquiry_count", app: app || "jangmi", kind: kind || "매물접수", d: today })
         }).then(function(r){ return r.json(); }).then(function(o){
-          if (done) return;
-          done = true; clearTimeout(tm);
-          if (o && o.ok && o.todayCount != null && isFinite(+o.todayCount)) res({ n: +o.todayCount, src: "sheet", total: o.total });
-          else res({ n: bumpLocal(), src: "local" });
-        }).catch(function(){
-          if (done) return;
-          done = true; clearTimeout(tm);
-          res({ n: bumpLocal(), src: "local" });
-        });
-      } catch(e){
-        if (done) return;
-        done = true; clearTimeout(tm);
-        res({ n: bumpLocal(), src: "local" });
-      }
+          if (o && o.ok && o.todayCount != null && isFinite(+o.todayCount)) ok({ n: +o.todayCount, src: "sheet", total: o.total });
+          else fail();
+        }).catch(fail);
+      } catch(e){ fail(); }
     });
   }
 
@@ -17122,7 +17127,7 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
     if (sub) sub.innerHTML = "🎉 축하합니다! 오늘 <b>" + esc(label) + "</b> <b>" + esc(opts.kind || "매물접수·예약") + "</b>이 접수되었습니다!";
     if (fine) fine.textContent = "집계 확인 중… (본사 비공개 웹앱 · 개인정보 미전송)";
     pop.hidden = false;
-    pingCount(opts.app || APPID, opts.kind || "매물접수").then(function(r){
+    function paintCount(r){
       if (big) big.textContent = "오늘 " + r.n + "번째";
       if (sub) sub.innerHTML = "🎉 축하합니다! 오늘 <b>" + esc(label) + "</b> <b>" + esc(opts.kind || "매물접수·예약") + "</b>으로 <b>" +
         r.n + "번째</b> 접수입니다!";
@@ -17131,7 +17136,8 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
           ? "집계: 본사 비공개 웹앱 실시간 누적(장미부동산 · 24부동산 · 카카오부동산 통합) · 개인정보는 전송하지 않습니다."
           : "집계: 이 기기 기준 누적(오프라인·미니앱) — 본사 시트 집계는 온라인에서 자동 반영됩니다.";
       }
-    });
+    }
+    pingCount(opts.app || APPID, opts.kind || "매물접수", paintCount).then(paintCount);
   }
   function closePop(){ var p = $("jmfPop"); if (p) p.hidden = true; popBusy = false; }
 
@@ -17331,6 +17337,22 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
     var cand = near;
     if (rk){ var g = narrow(cand, function(x){ return x.fRegion; }); if (g.length) cand = g; }
     if (o.type){ var g2 = narrow(cand, function(x){ return x.fType; }); if (g2.length) cand = g2; }
+    /* 너무 동떨어진 후보는 빼고, 조건에서 벗어난 정도가 작은 순으로 */
+    cand = cand.filter(function(x){
+      var pen = 0;
+      if (o.budget && x.pm && x.pm > o.budget * 2.2) return false;          /* 예산 2.2배 초과 제외 */
+      if (o.area && x.am && Math.abs(x.am - o.area) > 60) return false;     /* 60㎡ 이상 차이 제외 */
+      return true;
+    });
+    cand.forEach(function(x){
+      var pen = 0;
+      if (o.budget && x.pm) pen += Math.max(0, (x.pm - o.budget) / o.budget) * 100;
+      if (o.area && x.am) pen += Math.abs(x.am - o.area);
+      if (!x.fType) pen += 30;
+      if (!x.fRegion) pen += 40;
+      x.pen = pen;
+    });
+    cand.sort(function(a, b){ return a.pen - b.pen; });
     return { exact: [], near: cand.slice(0, cap) };
   }
   function nearNote(r, o){
