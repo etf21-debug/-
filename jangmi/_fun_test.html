@@ -1922,6 +1922,8 @@ var JM_SEC = (function(){
 <!-- 🛡️ JM-SEC: core end -->
 
 <style>
+</style>
+<style>
 /* ══════════ 🎉 AI 비서 · 빵빠레 · 장미 노래방 (JM_FUN style) ══════════ */
 .jmf-fabwrap{position:fixed;left:10px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:10042;
   display:flex;flex-direction:column;gap:8px;align-items:flex-start;transition:transform .22s ease}
@@ -16853,6 +16855,8 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
 </script>
 <!-- ══════════ 🏅 스포츠 체류 축하 이벤트 (SPORTS:END) ══════════ -->
 
+
+
 <!-- ══════════ 🎉 빵빠레 · AI 비서 · 장미 노래방 (JM_FUN:START) ══════════
      · 빵빠레 : 오늘 장미 + 협력 매물판 통합 접수 카운터(본사 비공개 웹앱 집계 · 실패 시 이 기기 카운트)
      · AI 비서 : 외부 유료 AI 키 없이 화면 안에서만 답하는 스마트 응답 엔진(공개 매물 추천·분양·대출·세금)
@@ -17271,9 +17275,6 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
       var pm = itemPriceMan(it), am = itemArea(it);
       var ty = String(it.type || "");
       if (/월\s*[0-9]/.test(String(it.price || ""))) ty = "월세";
-      if (o.type && ty.indexOf(o.type) < 0){
-        /* 전세 문의에 매매만 있거나 그 반대면 크게 감점만 준다(결과 0건 방지) */
-      }
       var s = 40;
       if (o.type){ s += (ty.indexOf(o.type) >= 0) ? 26 : -18; }
       if (o.budget && pm){
@@ -17293,12 +17294,27 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
         s += (ra.indexOf(o.region.replace(/(동|읍|면)$/, "")) >= 0) ? 20 : -12;
       }
       if (/급매|전매/.test(String(it.reason || ""))) s += 3;
-      arr.push({ it: it, s: s, pm: pm, am: am });
+      arr.push({ it: it, s: s, pm: pm, am: am, ty: ty });
+    }
+    /* 말씀하신 조건을 우선 적용 — 조건에 맞는 매물이 하나라도 있으면 그것만 추린다 */
+    function narrow(a, pred){
+      var f = a.filter(pred);
+      return f.length ? f : a;
+    }
+    if (o.region){
+      var rk = o.region.replace(/(동|읍|면)$/, "");
+      arr = narrow(arr, function(x){ return String(x.it.area || "").indexOf(rk) >= 0; });
+    }
+    if (o.type) arr = narrow(arr, function(x){ return x.ty.indexOf(o.type) >= 0; });
+    if (o.budget){
+      arr = narrow(arr, function(x){ return !x.pm || x.pm <= o.budget * 1.12; });
+    }
+    if (o.area){
+      arr = narrow(arr, function(x){ return x.am && Math.abs(x.am - o.area) <= 10; });
+      arr = narrow(arr, function(x){ return x.am && Math.abs(x.am - o.area) <= 20; });
     }
     arr.sort(function(a, b){ return b.s - a.s; });
-    var out = [];
-    for (var j = 0; j < arr.length && out.length < (max || 3); j++) if (arr[j].s >= 40) out.push(arr[j]);
-    return out;
+    return arr.slice(0, max || 3);
   }
   function recCards(recs){
     var h = "";
