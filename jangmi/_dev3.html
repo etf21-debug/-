@@ -13144,7 +13144,16 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
   /* ---------- 라운드 ---------- */
   function pubRound(){ return String((W3_PUB && W3_PUB.r) || ""); }
   function roundId(){ return pubRound() || ("auto-" + dstr()); }
-  function winner(){ var w = (W3_PUB && W3_PUB.winner) || null; return (w && w.oid) ? w : null; }
+  /* 관리자 [🏆 이 매물 체결]로 이 기기에 확정된 결과가 있으면 먼저 보여준다(배포 전 확인용).
+     배포 후에는 W3_PUB.winner 로 모든 고객 화면에 같은 결과가 뜬다. */
+  function localWin(){
+    try {
+      var o = JSON.parse(localStorage.getItem("jangmi_3way_admin_v1") || "null");
+      if (o && o.winner && o.winner.oid && String(o.r || "") === roundId()) return o.winner;
+    } catch (e) {}
+    return null;
+  }
+  function winner(){ var w = localWin() || (W3_PUB && W3_PUB.winner) || null; return (w && w.oid) ? w : null; }
   function cands(){
     var pub = (W3_PUB && W3_PUB.c && W3_PUB.c.length) ? W3_PUB.c.slice(0, 3) : [];
     var out = [], i;
@@ -14089,7 +14098,7 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
     if (!W3.winner && window.W3_PUB && W3_PUB.winner) W3.winner = W3_PUB.winner;
   }
   function wSave(){
-    try { localStorage.setItem(WK, JSON.stringify({ v: 1, cands: W3.cands, winner: W3.winner, updated: Date.now() })); }
+    try { localStorage.setItem(WK, JSON.stringify({ v: 1, r: (window.W3_PUB && W3_PUB.r) || dstr(), cands: W3.cands, winner: W3.winner, updated: Date.now() })); }
     catch (e) {}
   }
   function wPool(){
