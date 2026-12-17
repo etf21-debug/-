@@ -15603,10 +15603,10 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
       var sj = S.birth ? sajuOf(S.birth, S.cal) : null;
       var yong = sj ? sj.yong : "";
       pool.forEach(function(it){
-        var ty = String(it.type || "");
-        if (ty !== "매매" && ty !== "전세" && ty !== "분양권") return;   /* 월세·보증금 매물은 추천에서 뺀다 */
         var pm = null;
         try { pm = (typeof window.rtPrice === "function") ? window.rtPrice(it) : null; } catch(e){}
+        var ptxt = String(it.price || "");
+        if (/월\s*[0-9]/.test(ptxt)) return;                            /* 월세 매물 제외 */
         if (pm != null && pm < 3000) return;                              /* 3,000만 미만 = 보증금성 금액 제외 */
         var sc = 50;
         if (pm && budget > 0){
@@ -16190,7 +16190,6 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
   function boot(){
     if (built) return;
     built = true;
-    S = blank();
     bind();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
