@@ -2829,9 +2829,23 @@ var JM_SEC = (function(){
       <button type="button" onclick="jsxCopy('tt')" style="border:1px solid rgba(212,175,55,.4);background:#0E3A33;color:#EAF2ED;border-radius:10px;padding:9px 4px;font-size:12px;font-weight:800;cursor:pointer;">📋 틱톡</button>
       <button type="button" onclick="jsxCopy('dd')" style="border:1px solid rgba(212,175,55,.4);background:#0E3A33;color:#EAF2ED;border-radius:10px;padding:9px 4px;font-size:12px;font-weight:800;cursor:pointer;">📋 당근</button>
     </div>
+    <!-- 📺 올린 영상 주소 연결 (관리자 전용) -->
+    <div id="jsxVid" style="display:none;margin-top:10px;padding:10px;border-radius:12px;border:1px solid rgba(212,175,55,.45);background:rgba(255,226,138,.06);">
+      <div style="font-size:12.5px;font-weight:900;color:#FFE28A;margin-bottom:5px;">📺 올린 영상 주소 연결 <span style="font-weight:800;font-size:11px;color:#B9CCC4;">관리자</span></div>
+      <div style="font-size:11px;line-height:1.55;color:#B9CCC4;margin-bottom:7px;">쇼츠를 유튜브·틱톡에 올린 뒤 주소를 붙여넣으세요. 그 매물을 <b style="color:#FFE28A">삭제·거래완료·중개사법 위반</b>으로 내리면 자동으로 <b style="color:#FFE28A">📺 영상 비공개 대기</b> 목록에 들어갑니다.</div>
+      <select id="jsxVidPick" onchange="jsxVidLoad()" style="width:100%;padding:9px;border-radius:10px;border:1px solid rgba(212,175,55,.4);background:#0E3A33;color:#EAF2ED;font-size:12px;font-weight:800;margin-bottom:6px;"></select>
+      <input id="jsxVidYt" class="jsx-q" placeholder="유튜브 URL (https://youtube.com/shorts/…)" autocomplete="off">
+      <input id="jsxVidTt" class="jsx-q" placeholder="틱톡 URL (https://www.tiktok.com/@tqqq1004/video/…)" autocomplete="off">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px;">
+        <button type="button" onclick="jsxVidSave()" style="border:0;background:linear-gradient(180deg,#14513F,#0B302A);color:#F5E7AE;border-radius:10px;padding:9px;font-size:12px;font-weight:900;cursor:pointer;">🔗 연결 저장</button>
+        <button type="button" onclick="jsxVidOpenAdmin()" style="border:1px solid rgba(212,175,55,.4);background:#0E3A33;color:#EAF2ED;border-radius:10px;padding:9px;font-size:12px;font-weight:800;cursor:pointer;">📺 비공개 대기 열기</button>
+      </div>
+      <div id="jsxVidMsg" style="font-size:11px;color:#B9CCC4;margin-top:6px;min-height:14px;line-height:1.5;"></div>
+    </div>
+
     <textarea id="jsxCopyBox" readonly rows="6" style="display:none;width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid rgba(212,175,55,.4);background:#061F1B;color:#EAF2ED;font-size:11.5px;line-height:1.55;font-family:inherit;resize:vertical;"></textarea>
 
-    <p style="font-size:11.5px;color:#93A9A1;margin:10px 0 0;line-height:1.6;">※ 9:16 세로 영상입니다. 휴대폰에 저장한 뒤 유튜브 쇼츠·틱톡·당근에 올리면 됩니다. 🔊 목소리를 켜면 매물 설명이 한국어 음성으로 나오고 저장한 영상에도 함께 들어갑니다. 하단에 장미공인중개사사무소 법정 표기(등록번호)와 연락처가 함께 들어갑니다.</p>
+    <p style="font-size:11.5px;color:#93A9A1;margin:10px 0 0;line-height:1.6;">※ 9:16 세로 영상입니다. 휴대폰에 저장한 뒤 유튜브 쇼츠·틱톡·당근에 올리면 됩니다. 🔊 목소리를 켜면 매물 설명이 한국어 음성으로 나오고 저장한 영상에도 함께 들어갑니다. 하단에 장미공인중개사사무소 법정 표기(등록번호)와 연락처, 그리고 <b>「제작일 기준 · 최신/거래완료 여부는 장미앱 확인 · 무단 재배포 시 책임 없음」</b> 안내가 작은 반투명 글씨로 함께 들어갑니다.</p>
   </div>
 </div>
 <!-- JSX:MODAL:END -->
@@ -6449,6 +6463,7 @@ var JSX_LEGAL1 = "장미공인중개사사무소 · 대표 유옥 · 등록번�
 var JSX_LEGAL2 = "061-684-2220 · 유옥 대표 010-4605-2925";
 var JSX_UMI = "소제지구 중흥S-클래스 우미린 분양·전매 상담 061-684-2220";
 var JSX_SITE = "wangpro.kr/jangmi/";
+var JSX_MARK = "※ 제작일 기준 · 최신/거래완료 여부는 장미앱(wangpro.kr/jangmi/) 확인 · 무단 재배포 시 책임 없음";
 
 function jsxToday() {
   var d = new Date();
@@ -6640,6 +6655,7 @@ function jsxApplySelection() {
     if (it) items.push(it);
   }
   jsxState.items = items;
+  try { jsxVidFill(); } catch (e) {}
   var modal = document.getElementById("jsxModal");
   if (modal && modal.style.display === "block") {
     jsxPrepare();
@@ -6655,6 +6671,61 @@ function jsxVoiceToggle(on) {
     jsxTimelineText();
     jsxSetStatus(on ? "목소리를 켰어요. [▶️ 미리보기]에서 음성까지 확인할 수 있어요." : "목소리를 껐어요. 화면 자막만 들어간 영상이 만들어집니다.");
   }
+}
+
+/* ---------- 📺 올린 영상 주소 연결 (관리자 전용) ---------- */
+function jsxVidOk() { try { return document.body.classList.contains("jm-admin") && !!window.JMVID; } catch (e) { return false; } }
+function jsxVidEl(id) { return document.getElementById(id); }
+function jsxVidFill() {
+  var box = jsxVidEl("jsxVid"), sel = jsxVidEl("jsxVidPick");
+  if (!box) return;
+  var ok = jsxVidOk();
+  box.style.display = ok ? "block" : "none";
+  if (!ok || !sel) return;
+  var api = window.JMVID, cur = sel.value || "", h = "", i, j, keep = false;
+  if (jsxState.items.length) {
+    for (i = 0; i < jsxState.items.length; i++) {
+      var it = jsxState.items[i], k = api.keyOf(it);
+      h += '<option value="' + jsxAttr(k) + '">' + jsxEsc(it.title) + " · " + jsxEsc(it.dong || it.type) + "</option>";
+    }
+  } else h = '<option value="">먼저 위에서 매물을 고르세요</option>';
+  sel.innerHTML = h;
+  for (j = 0; j < sel.options.length; j++) if (sel.options[j].value === cur) keep = true;
+  if (keep) sel.value = cur;
+  jsxVidLoad();
+}
+function jsxVidCurrent() {
+  var sel = jsxVidEl("jsxVidPick"), k = sel ? sel.value : "";
+  if (!k || !window.JMVID) return null;
+  for (var i = 0; i < jsxState.items.length; i++) { if (window.JMVID.keyOf(jsxState.items[i]) === k) return jsxState.items[i]; }
+  return null;
+}
+function jsxVidLoad() {
+  var api = window.JMVID, msg = jsxVidEl("jsxVidMsg"), sel = jsxVidEl("jsxVidPick");
+  if (!api || !sel) return;
+  var rec = sel.value ? api.get(sel.value) : null;
+  if (jsxVidEl("jsxVidYt")) jsxVidEl("jsxVidYt").value = rec ? (rec.ytUrl || "") : "";
+  if (jsxVidEl("jsxVidTt")) jsxVidEl("jsxVidTt").value = rec ? (rec.ttUrl || "") : "";
+  if (msg) msg.textContent = rec
+    ? ("연결됨 · 상태 " + api.statusText(sel.value) + " — 이 매물을 내리면 비공개 대기 목록에 들어갑니다.")
+    : "아직 연결된 영상이 없습니다.";
+}
+function jsxVidSave() {
+  var api = window.JMVID, msg = jsxVidEl("jsxVidMsg");
+  if (!api) return;
+  var it = jsxVidCurrent();
+  if (!it) { if (msg) msg.textContent = "먼저 위에서 매물을 골라 주세요."; return; }
+  var ye = jsxVidEl("jsxVidYt"), te = jsxVidEl("jsxVidTt");
+  var yt = ye ? String(ye.value || "").trim() : "", tt = te ? String(te.value || "").trim() : "";
+  if (!yt && !tt) { if (msg) msg.textContent = "유튜브·틱톡 주소 중 하나는 넣어 주세요."; return; }
+  api.set(api.keyOf(it), it.title, yt, tt);
+  if (msg) msg.textContent = "🔗 저장했습니다 — " + it.title + " · 이 매물을 내리면 자동으로 비공개 대기 목록에 들어갑니다.";
+  jsxSetStatus("📺 영상 주소를 연결했습니다. 매물을 삭제·거래완료·법규위반으로 내리면 비공개 대기 목록에 쌓입니다.");
+}
+function jsxVidOpenAdmin() {
+  var api = window.JMVID; if (!api) return;
+  jsxClose();
+  setTimeout(function () { api.open(); }, 120);
 }
 
 /* ---------- 열기 / 닫기 ---------- */
@@ -6694,6 +6765,7 @@ function jsxOpen(mode, idx) {
   if (modal) modal.style.display = "block";
   document.body.style.overflow = "hidden";
   jsxPickRender();
+  jsxVidFill();
   jsxPrepare();
   jsxDraw(Math.min(jsxState.dur * 0.35, 1.2));
   jsxTimelineText();
@@ -6944,6 +7016,22 @@ function jsxChrome(ctx, t) {
   ctx.fillRect(56, 1222, 608, 4);
   ctx.fillStyle = "rgba(212,175,55,.9)";
   ctx.fillRect(56, 1222, 608 * pct, 4);
+
+  /* 하단 반투명 마크 — 매물 정보·법정 표기를 가리지 않게 맨 아래 한 줄로만 */
+  ctx.save();
+  var mfont = "600 11px Pretendard, sans-serif";
+  ctx.font = mfont;
+  var mw = ctx.measureText(JSX_MARK).width;
+  if (mw > 596){ mfont = "600 9.5px Pretendard, sans-serif"; ctx.font = mfont; mw = ctx.measureText(JSX_MARK).width; }
+  if (mw > 596){ mfont = "600 8.5px Pretendard, sans-serif"; ctx.font = mfont; mw = ctx.measureText(JSX_MARK).width; }
+  var bww = Math.min(620, Math.round(mw) + 24), bxx = 360 - bww / 2;
+  ctx.fillStyle = "rgba(4,20,17,.42)";
+  jsxRound(ctx, bxx, 1230, bww, 22, 11);
+  ctx.fill();
+  ctx.textBaseline = "middle";
+  jsxText(ctx, JSX_MARK, 360, 1241, mfont, "rgba(214,227,218,.66)", "center");
+  ctx.textBaseline = "alphabetic";
+  ctx.restore();
 }
 
 /* ---------- 장면: 인트로 ---------- */
@@ -9792,6 +9880,38 @@ var PRESALE_BANNERS = [
   .jmapp-acts a.jmapp-open{ border:0; background:linear-gradient(180deg,#14513F,#0B302A); color:#F5E7AE; }
   .jmapp-acts button.del{ border-color:#EFC7BF; background:#FDF1EE; color:#A32B1B; }
   .jmapp-empty{ font-size:11px; font-weight:800; color:#7A7568; text-align:center; padding:14px 8px; }
+  /* ── 📺 매물 ↔ 유튜브·틱톡 영상 비공개 대기 ── */
+  .jmvid-note{ font-size:10.5px; font-weight:700; color:#6B4A12; background:#FBF3E2; border:1px dashed #EBD9AE; border-radius:9px; padding:7px 9px; line-height:1.5; margin:0 0 9px; }
+  .jmvid-sum{ display:flex; gap:6px; flex-wrap:wrap; margin:0 0 9px; }
+  .jmvid-sum span{ border-radius:999px; padding:4px 9px; font-size:10.5px; font-weight:900; background:#F1EDE0; color:#0D3B34; border:1px solid #DED5C1; }
+  .jmvid-sum span.pending{ background:#FDF1EE; border-color:#EFC7BF; color:#A32B1B; }
+  .jmvid-sum span.done{ background:#E7F3EA; border-color:#BFDDC8; color:#14532D; }
+  .jmvid-item{ border:1px solid #E2DBC9; border-radius:12px; background:#FFFDF7; padding:10px 11px; margin:0 0 8px; }
+  .jmvid-item.pending{ border-color:#E5B9AE; background:#FFFAF8; }
+  .jmvid-item.done{ border-color:#BFDDC8; background:#F8FDF9; }
+  .jmvid-top{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px; }
+  .jmvid-top b{ font-size:12.5px; font-weight:900; color:#0B2A24; line-height:1.35; word-break:break-all; }
+  .jmvid-badge{ margin-left:auto; border-radius:999px; padding:2px 8px; font-size:9.5px; font-weight:900; white-space:nowrap; }
+  .jmvid-badge.pending{ background:#A32B1B; color:#fff; }
+  .jmvid-badge.done{ background:#14532D; color:#EAF7EE; }
+  .jmvid-meta{ font-size:10.5px; font-weight:700; color:#5A6156; line-height:1.55; }
+  .jmvid-url{ font-size:10.5px; font-weight:800; color:#14513F; line-height:1.5; word-break:break-all; }
+  .jmvid-url a{ color:#14513F; }
+  .jmvid-acts{ display:flex; gap:6px; margin-top:7px; flex-wrap:wrap; }
+  .jmvid-acts a, .jmvid-acts button{ flex:1 1 76px; min-height:34px; border-radius:9px; border:1px solid #DED5C1; background:#F3EFE4;
+    color:#0D3B34; font-size:10.5px; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; text-decoration:none; box-sizing:border-box; padding:0 4px; text-align:center; }
+  .jmvid-acts a.yt{ border:0; background:linear-gradient(180deg,#B33A2B,#8F2A1E); color:#FFF6E2; }
+  .jmvid-acts a.tt{ border:0; background:#0B1B2A; color:#EAF2ED; }
+  .jmvid-acts button.copy{ border:0; background:linear-gradient(180deg,#14513F,#0B302A); color:#F5E7AE; }
+  .jmvid-acts button.pri{ border:0; background:#14532D; color:#EAF7EE; }
+  .jmvid-acts button.del{ border-color:#EFC7BF; background:#FDF1EE; color:#A32B1B; flex:0 0 44px; }
+  .jmvid-empty{ font-size:11px; font-weight:800; color:#7A7568; text-align:center; padding:14px 8px; }
+  .jmvid-reason{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px; }
+  .jmvid-reason select{ flex:1 1 120px; border:1px solid #DCD5C4; border-radius:9px; background:#FFFDF8; color:#0B2A24; padding:7px; font:800 11.5px/1.3 inherit; }
+  .jmvid-vline{ margin:5px 0 0; }
+  .jmvid-vbadge{ display:inline-block; border-radius:999px; padding:2px 7px; font-size:9.5px; font-weight:900; background:#E7F3EA; color:#14532D; border:1px solid #BFDDC8; margin-right:4px; }
+  .jmvid-vbadge.pending{ background:#FDF1EE; color:#A32B1B; border-color:#EFC7BF; }
+  .jmvid-vbadge.done{ background:#EDEEF2; color:#4A4F5A; border-color:#D6D9E0; }
 </style>
 <script>
 /* ===== 📝 JMADM: 공인중개사 직접 매물등록·관리 =====
@@ -9812,7 +9932,7 @@ window.JMADM = (function(){
   var ELEMS = ["", "수", "목", "화", "토", "금"];
   var ST = { public: "공개중", held: "보류", done: "거래완료" };
 
-  var A = { items: [], tab: "form", edit: null, filter: "all", confirm: null, q: "", page: 1 };
+  var A = { items: [], tab: "form", edit: null, filter: "all", confirm: null, q: "", page: 1, vconfirm: null };
   var PAGE = 20;
   var ov = null, toastEl = null, toastT = 0, cmpOv = null;
 
@@ -9886,6 +10006,188 @@ window.JMADM = (function(){
     }
   }
 
+  /* ══════════ 📺 매물 ↔ 유튜브·틱톡 영상 연결 · 비공개 대기열 ══════════
+     · 저장 : jangmi_video_links_v1 (매물별 URL·상태) / jangmi_takedown_queue_v1 (비공개 대기)
+     · 상태 : none(영상 없음) · public(공개 중) · takedown_pending(비공개 대기) · private_done(비공개 완료)
+     · 정적 웹페이지는 유튜브·틱톡 계정에 로그인해 공개 상태를 바꿀 수 없다.
+       그래서 '대기열 + 요청 문구 복사 + 완료 표시'로 처리한다(과장 없이 화면에도 그대로 적는다). */
+  var VL_KEY = "jangmi_video_links_v1";
+  var TQ_KEY = "jangmi_takedown_queue_v1";
+  var VID_ST = { none: "영상 없음", public: "공개 중", takedown_pending: "비공개 대기", private_done: "비공개 완료" };
+  var VID_REASONS = ["거래완료", "매물삭제", "중개사법 위반"];
+  var VD = { links: {}, queue: [], pick: "" };
+
+  function vLoad(){
+    var raw = null, o = null;
+    try { raw = localStorage.getItem(VL_KEY); } catch (e){ raw = null; }
+    try { o = raw ? JSON.parse(raw) : null; } catch (e){ o = null; }
+    VD.links = (o && typeof o === "object" && !(o instanceof Array)) ? o : {};
+    raw = null; o = null;
+    try { raw = localStorage.getItem(TQ_KEY); } catch (e){ raw = null; }
+    try { o = raw ? JSON.parse(raw) : null; } catch (e){ o = null; }
+    VD.queue = (o && o.entries instanceof Array) ? o.entries.filter(function(x){ return x && x.id; }) : [];
+  }
+  function vPersistLinks(){
+    try { localStorage.setItem(VL_KEY, JSON.stringify(VD.links)); return true; }
+    catch (e){ toast("⚠ 영상 연결 정보를 이 브라우저에 저장하지 못했습니다 — 📤 JSON으로 복사해 두세요."); return false; }
+  }
+  function vPersistQueue(){
+    try { localStorage.setItem(TQ_KEY, JSON.stringify({ v: 1, app: "jangmi-video-takedown", updated: Date.now(), entries: VD.queue })); return true; }
+    catch (e){ toast("⚠ 비공개 대기 목록을 저장하지 못했습니다 — 📤 JSON으로 복사해 두세요."); return false; }
+  }
+  function vNormUrl(u){
+    u = String(u == null ? "" : u).trim();
+    if (!u) return "";
+    if (!/^https?:\/\//i.test(u)) u = "https://" + u.replace(/^\/+/, "");
+    return u;
+  }
+  function vKeyOf(it){
+    if (!it) return "";
+    if (it.vkey) return String(it.vkey);
+    if (it.id && /^adm-/.test(String(it.id))) return String(it.id);
+    return "k:" + [String(it.title || ""), String(it.dong || ""), String(it.price || "")].join("|");
+  }
+  function vTitleKey(it){ return "k:" + [String(it.title || ""), String(it.dong || ""), String(it.price || "")].join("|"); }
+  function vFindAdmin(key){
+    for (var i = 0; i < A.items.length; i++) if (A.items[i].id === key) return A.items[i];
+    return null;
+  }
+  function vGet(key){ var r = key ? VD.links[key] : null; return (r && typeof r === "object") ? r : null; }
+  function vGetOf(it){
+    if (!it) return null;
+    var r = vGet(vKeyOf(it));
+    if (!r && !it.id) r = vGet(vTitleKey(it));
+    if (r) return r;
+    if (it.ytUrl || it.ttUrl){
+      return { key: vKeyOf(it), title: it.title || "", ytUrl: it.ytUrl || "", ttUrl: it.ttUrl || "",
+               status: it.videoPrivacyStatus || "public", updatedAt: it.updatedAt || 0 };
+    }
+    return null;
+  }
+  function vHas(it){ var r = vGetOf(it); return !!(r && (r.ytUrl || r.ttUrl)); }
+  function vStatusFor(yt, tt){
+    if (!yt && !tt) return "none";
+    var cur = "", lk = A.edit ? vGet(A.edit) : null;
+    if (A.edit){ var it = vFindAdmin(A.edit); if (it) cur = it.videoPrivacyStatus || ""; }
+    if (lk && lk.status === "private_done") return "private_done";
+    if (cur === "private_done") return "private_done";
+    if (lk && lk.status === "takedown_pending") return "takedown_pending";
+    if (cur === "takedown_pending") return "takedown_pending";
+    return "public";
+  }
+  function vPaintState(){
+    var el = $("admVidState"); if (!el) return;
+    var yt = vNormUrl(val("admYt")), tt = vNormUrl(val("admTt"));
+    if (!yt && !tt){ el.textContent = "연결된 영상 없음 — 비워 두어도 등록할 수 있습니다."; return; }
+    var st = vStatusFor(yt, tt);
+    el.innerHTML = "📺 연결 영상 : " + (yt ? "유튜브 1개" : "") + (yt && tt ? " · " : "") + (tt ? "틱톡 1개" : "") +
+      " · 상태 <b>" + esc(VID_ST[st] || st) + "</b>" + (st === "takedown_pending" ? " — 이미 비공개 대기 중입니다." : "");
+  }
+  /* 연결 저장 — 관리자 매물이면 매물 데이터(it.ytUrl·videoPrivacyStatus)에도 같이 남긴다 */
+  function vSet(key, title, yt, tt, statusOverride){
+    key = String(key || ""); if (!key) return null;
+    yt = vNormUrl(yt); tt = vNormUrl(tt);
+    var it = vFindAdmin(key);
+    if (!yt && !tt){
+      delete VD.links[key]; vPersistLinks();
+      if (it){ it.ytUrl = ""; it.ttUrl = ""; it.videoPrivacyStatus = "none"; it.updatedAt = Date.now(); persist(); }
+      return null;
+    }
+    var prev = vGet(key);
+    var st = statusOverride || ((prev && (prev.status === "private_done" || prev.status === "takedown_pending")) ? prev.status : "public");
+    var rec = { key: key, title: String(title || (prev && prev.title) || ""), ytUrl: yt, ttUrl: tt,
+                status: st, updatedAt: Date.now() };
+    VD.links[key] = rec;
+    vPersistLinks();
+    if (it){
+      it.ytUrl = yt; it.ttUrl = tt;
+      it.videoPrivacyStatus = st;
+      it.updatedAt = Date.now();
+      persist();
+    }
+    return rec;
+  }
+  /* 대기열 등록 — 영상이 연결된 매물만 들어간다 */
+  function vEnqueue(itOrKey, title, reason, yt, tt){
+    var key = String(itOrKey || ""), it = vFindAdmin(key) || null;
+    if (it) key = vKeyOf(it);
+    var rec = vGet(key);
+    if (it && !rec && (it.ytUrl || it.ttUrl)){
+      rec = { key: key, title: it.title || "", ytUrl: it.ytUrl || "", ttUrl: it.ttUrl || "", status: it.videoPrivacyStatus || "public" };
+    }
+    yt = vNormUrl(yt || (rec && rec.ytUrl) || "");
+    tt = vNormUrl(tt || (rec && rec.ttUrl) || "");
+    title = String(title || (rec && rec.title) || (it && it.title) || "매물");
+    if (!yt && !tt) return null;
+    reason = (VID_REASONS.indexOf(reason) >= 0) ? reason : "매물삭제";
+    var dup = null, i;
+    for (i = 0; i < VD.queue.length; i++){
+      if (VD.queue[i].key === key && VD.queue[i].status === "pending"){ dup = VD.queue[i]; break; }
+    }
+    if (dup){
+      dup.reason = reason; dup.ytUrl = yt || dup.ytUrl; dup.ttUrl = tt || dup.ttUrl;
+      dup.title = title; dup.at = nowStamp(); dup.reqAt = Date.now();
+    } else {
+      dup = { id: "tq-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+              key: key, title: title, reason: reason, ytUrl: yt, ttUrl: tt,
+              status: "pending", at: nowStamp(), reqAt: Date.now(), doneAt: "" };
+      VD.queue.unshift(dup);
+    }
+    if (rec){ rec.status = "takedown_pending"; rec.updatedAt = Date.now(); vPersistLinks(); }
+    if (it){
+      it.ytUrl = yt || it.ytUrl || ""; it.ttUrl = tt || it.ttUrl || "";
+      it.videoPrivacyStatus = "takedown_pending"; it.updatedAt = Date.now(); persist();
+    }
+    vPersistQueue();
+    return dup;
+  }
+  function vDone(qid){
+    var e = null, i;
+    for (i = 0; i < VD.queue.length; i++) if (VD.queue[i].id === qid) e = VD.queue[i];
+    if (!e) return;
+    e.status = "private_done"; e.doneAt = nowStamp();
+    var rec = vGet(e.key); if (rec){ rec.status = "private_done"; rec.updatedAt = Date.now(); vPersistLinks(); }
+    var it = vFindAdmin(e.key);
+    if (it){ it.videoPrivacyStatus = "private_done"; it.updatedAt = Date.now(); persist(); }
+    vPersistQueue();
+    toast("✅ 비공개 완료로 표시했습니다 — " + (e.title || "매물"));
+  }
+  function vReopen(qid){
+    var e = null, i;
+    for (i = 0; i < VD.queue.length; i++) if (VD.queue[i].id === qid) e = VD.queue[i];
+    if (!e) return;
+    e.status = "pending"; e.doneAt = "";
+    var rec = vGet(e.key); if (rec){ rec.status = "takedown_pending"; rec.updatedAt = Date.now(); vPersistLinks(); }
+    var it = vFindAdmin(e.key);
+    if (it){ it.videoPrivacyStatus = "takedown_pending"; it.updatedAt = Date.now(); persist(); }
+    vPersistQueue();
+    toast("↩ 다시 비공개 대기로 돌렸습니다");
+  }
+  function vRemove(qid){
+    var e = null, i;
+    for (i = 0; i < VD.queue.length; i++) if (VD.queue[i].id === qid) e = VD.queue[i];
+    VD.queue = VD.queue.filter(function(x){ return x.id !== qid; });
+    vPersistQueue();
+    toast("🗑 대기 목록에서 지웠습니다" + (e ? " — " + (e.title || "") : ""));
+  }
+  function vReqText(e){
+    var L = [];
+    L.push("[장미부동산 · 영상 비공개 요청]");
+    L.push("매물명 : " + (e.title || "매물"));
+    L.push("사유 : " + (e.reason || "매물삭제") + (e.reason === "중개사법 위반" ? " (공인중개사법 위반 소지)" : ""));
+    L.push("유튜브 : " + (e.ytUrl || "없음"));
+    L.push("틱톡 : " + (e.ttUrl || "없음"));
+    L.push("요청 : 위 영상을 즉시 '비공개'로 전환해 주세요. 매물이 내려가 광고를 유지할 수 없습니다.");
+    L.push("요청일 : " + nowStamp());
+    return L.join("\n");
+  }
+  function vPending(){ return VD.queue.filter(function(x){ return x.status === "pending"; }); }
+  function vStudioUrl(url){
+    if (!url) return "https://studio.youtube.com/";
+    return "https://studio.youtube.com/";
+  }
+  function vTTUrl(url){ return "https://www.tiktok.com/@tqqq1004"; }
+
   /* ── 고객 매물판에 합치기 (거래완료·보류는 제외, 탑재 매물은 보완본(fromBase)이 있으면 대체) ── */
   function merge(){
     var d = (typeof JM_SEC !== "undefined" && JM_SEC.data) ? JM_SEC.data() : null;
@@ -9924,6 +10226,12 @@ window.JMADM = (function(){
   function baseData(){
     var d = (typeof JM_SEC !== "undefined" && JM_SEC.data) ? JM_SEC.data() : null;
     return { a: (d && d.a instanceof Array) ? d.a : [], h: (d && d.h instanceof Array) ? d.h : [] };
+  }
+  function baseFindByKey(k){
+    var b = baseData(), i;
+    for (i = 0; i < b.a.length; i++) if (baseKey(b.a[i]) === k) return b.a[i];
+    for (i = 0; i < b.h.length; i++) if (baseKey(b.h[i]) === k) return b.h[i];
+    return null;
   }
   /* 탑재 매물 고유키 — 감사 ID(oid) 우선, 없으면 단지+동+유형 */
   function baseKey(it){
@@ -10013,6 +10321,9 @@ window.JMADM = (function(){
       coStatus: (function(){ var o = coFind(val("admCoPick")); return o ? (o.status === "done" ? "동의 완료" : "확인 대기") : ""; })(),
       elem: val("admElem"),
       reason: val("admFeature"),
+      ytUrl: vNormUrl(val("admYt")),
+      ttUrl: vNormUrl(val("admTt")),
+      videoPrivacyStatus: vStatusFor(vNormUrl(val("admYt")), vNormUrl(val("admTt"))),
       src: "",
       memo: "",
       status: co ? "public" : "held",
@@ -10120,6 +10431,7 @@ window.JMADM = (function(){
       '<button type="button" class="jmadm-tab" data-tab="list">📋 매물 관리 <em id="jmadmCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="co">🤝 공동중개 <em id="jmadmCoCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="apps">🏢 앱 모음 <em id="jmadmAppCnt">0</em></button>' +
+      '<button type="button" class="jmadm-tab" data-tab="vid">📺 영상 비공개 <em id="jmadmVidCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="sync">📤 반영·영업자료</button>' +
       '</div>';
   }
@@ -10192,6 +10504,15 @@ window.JMADM = (function(){
         '<div class="jmadm-f"><label for="admFeature">한줄 특징 (급매·신축·바다조망 등)</label><input id="admFeature" placeholder="급매 · 리모델링 · 바다조망" autocomplete="off"></div>' +
         '<div class="jmadm-f"><label for="admElem">사주 오행 태그</label><select id="admElem">' + opts(ELEMS, "", "선택 안 함") + '</select></div>' +
       '</div>' +
+    '</div>' +
+    '<div class="jmadm-sec">' +
+      '<h4>⑤ 유튜브 · 틱톡 영상 연결 (선택)</h4>' +
+      '<p class="jmadm-hint">이 매물로 만든 쇼츠를 이미 올렸다면 주소를 넣어 두세요. 매물을 <b>삭제 · 거래완료 · 중개사법 위반</b>으로 내리면 이 영상이 자동으로 <b>📺 영상 비공개 대기</b> 목록에 등록됩니다.</p>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="admYt">유튜브 URL</label><input id="admYt" inputmode="url" placeholder="https://youtube.com/shorts/…" autocomplete="off"></div>' +
+        '<div class="jmadm-f"><label for="admTt">틱톡 URL</label><input id="admTt" inputmode="url" placeholder="https://www.tiktok.com/@tqqq1004/video/…" autocomplete="off"></div>' +
+      '</div>' +
+      '<p class="jmadm-hint" id="admVidState" style="margin:-2px 0 8px">연결된 영상 없음 — 비워 두어도 등록할 수 있습니다.</p>' +
     '</div>' +
     '<div class="jmadm-guard bad" id="admGuard"></div>' +
     '<div class="jmadm-btnrow"><button type="button" class="jmadm-save" id="admSave">✅ 매물 등록</button>' +
@@ -10786,6 +11107,7 @@ window.JMADM = (function(){
       '<div class="jmadm-view" id="jmadmViewSync" hidden>' + syncHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewCo" hidden>' + coHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewApps" hidden>' + appsHtml() + '</div>' +
+      '<div class="jmadm-view" id="jmadmViewVid" hidden>' + vidHtml() + '</div>' +
       '</div>' +
       '<div class="jmadm-foot2">' +
         '<button type="button" id="jmAdmVis">👀 방문자 현황</button>' +
@@ -10835,9 +11157,43 @@ window.JMADM = (function(){
       b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); });
     });
 
+    /* 📺 영상 비공개 탭 */
+    if ($("admVidSave")) $("admVidSave").addEventListener("click", vSaveFromForm);
+    if ($("admVidUnlink")) $("admVidUnlink").addEventListener("click", function(){
+      var sel = $("admVidPick"); if (!sel || !sel.value) return;
+      var r = vGet(sel.value);
+      vSet(sel.value, r ? r.title : "", "", "");
+      vMsg("연결을 해제했습니다."); paintVid(); paintList();
+    });
+    if ($("admVidPick")) $("admVidPick").addEventListener("change", function(){ VD.pick = this.value; vFillLinkInputs(); });
+    if ($("admVidQueue")) $("admVidQueue").addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target.closest("[data-vact]") : null; if (!t) return;
+      var act = t.getAttribute("data-vact"), vid = t.getAttribute("data-vid");
+      if (act === "copy"){
+        var ent = null; VD.queue.forEach(function(x){ if (x.id === vid) ent = x; });
+        if (ent) copyText(vReqText(ent), "📋 왕교수에게 보낼 비공개 요청 문구를 복사했습니다");
+        return;
+      }
+      if (act === "done"){ vDone(vid); paintVid(); paintList(); return; }
+      if (act === "reopen"){ vReopen(vid); paintVid(); paintList(); return; }
+      if (act === "del"){ vRemove(vid); paintVid(); paintList(); return; }
+    });
+    if ($("admVidLinks")) $("admVidLinks").addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target.closest("[data-vact]") : null; if (!t) return;
+      var act = t.getAttribute("data-vact"), key = t.getAttribute("data-vkey");
+      if (act === "enq"){ vEnqueueFromLink(key); return; }
+      if (act === "edit"){
+        VD.pick = key;
+        var sel = $("admVidPick"); if (sel) sel.value = key;
+        vFillLinkInputs(); vMsg("주소를 고친 뒤 [🔗 연결 저장]을 누르세요.");
+        try { $("admVidYt").focus(); } catch (e){}
+        return;
+      }
+    });
+
     /* 폼 */
     var form = $("jmadmViewForm");
-    form.addEventListener("input", function(){ paintGuard(); });
+    form.addEventListener("input", function(){ paintGuard(); vPaintState(); });
     form.addEventListener("change", function(e){
       var id = e.target && e.target.id;
       if (id === "admType") typeUi();
@@ -10867,15 +11223,38 @@ window.JMADM = (function(){
       if (act === "more"){ A.page++; paintList(); return; }
       if (act === "cmp"){ openCompare(kind, key); return; }
       var id = key;
-      if (act === "del"){ A.confirm = id; paintList(); return; }
+      if (act === "vq"){
+        var bit = (kind === "base") ? baseFindByKey(key) : vFindAdmin(key);
+        if (!bit){ toast("매물을 찾지 못했습니다"); return; }
+        VD.pick = vKeyOf(bit); A.vconfirm = null; showTab("vid"); paintVid();
+        if (!vHas(bit)) vMsg("📺 이 매물에 연결된 영상이 없습니다 — 아래에서 유튜브·틱톡 주소를 먼저 연결해 주세요.", true);
+        else vMsg("📺 " + (bit.title || "매물") + " — 사유를 골라 [📺 대기 등록]을 누르세요.");
+        return;
+      }
+      if (act === "vok"){
+        var va = A.vconfirm; A.vconfirm = null;
+        if (va) setStatus(va.id, va.act);
+        return;
+      }
+      if (act === "vno"){ A.vconfirm = null; paintList(); return; }
+      if (act === "del"){ A.confirm = id; A.vconfirm = null; paintList(); return; }
       if (act === "del-no"){ A.confirm = null; paintList(); return; }
       if (act === "del-yes"){
+        var dIt = vFindAdmin(id);
+        if (dIt){
+          var dl = vGetOf(dIt);
+          if (dl && (dl.ytUrl || dl.ttUrl)) vEnqueue(dIt, dIt.title, "매물삭제", dl.ytUrl, dl.ttUrl);
+        }
         A.items = A.items.filter(function(x){ return x.id !== id; });
-        A.confirm = null; persist(); merge(); paintList(); paintJson();
-        toast("🗑 삭제했습니다");
+        A.confirm = null; A.vconfirm = null; persist(); merge(); paintList(); paintJson(); paintVid();
+        toast("🗑 삭제했습니다" + ((dIt && vHas(dIt)) ? " · 📺 영상 비공개 대기 등록" : ""));
         return;
       }
       if (act === "edit"){ startEdit(id); return; }
+      if ((act === "done" || act === "same" || act === "viol") && vHas(vFindAdmin(id))){
+        A.vconfirm = { id: id, act: act, reason: (act === "viol" ? "중개사법 위반" : "거래완료") };
+        A.confirm = null; paintList(); return;
+      }
       setStatus(id, act);
     });
     $("jmadmCodeGo").addEventListener("click", function(){
@@ -10938,10 +11317,12 @@ window.JMADM = (function(){
     $("jmadmViewSync").hidden = (A.tab !== "sync");
     $("jmadmViewCo").hidden = (A.tab !== "co");
     $("jmadmViewApps").hidden = (A.tab !== "apps");
+    $("jmadmViewVid").hidden = (A.tab !== "vid");
     if (A.tab === "list") paintList();
     if (A.tab === "sync") paintJson();
     if (A.tab === "co"){ paintCo(); paintCoOptions(); }
     if (A.tab === "apps") paintApps();
+    if (A.tab === "vid") paintVid();
     if (A.tab === "form") paintGuard();
     try { ov.querySelector(".jmadm-card").scrollIntoView({ block: "start" }); } catch (e){}
   }
@@ -10971,6 +11352,14 @@ window.JMADM = (function(){
     var org = orgOf(it) ? '<span class="jmadm-org ' + (orgOf(it) === "골드리치" ? "org-gold" : "org-rose") + '">' + esc(orgOf(it)) + "</span>" : "";
     var acts = actsHtml(it);
     var c = entryCodes(it);
+    var vlk = vGetOf(it);
+    var vidLine = "";
+    if (vlk && (vlk.ytUrl || vlk.ttUrl)){
+      var vst = vlk.status || it.videoPrivacyStatus || "public";
+      vidLine = '<div class="jmvid-vline"><span class="jmvid-vbadge' + (vst === "takedown_pending" ? " pending" : (vst === "private_done" ? " done" : "")) + '">📺 ' +
+        esc(VID_ST[vst] || vst) + '</span><span class="jmvid-url">' + (vlk.ytUrl ? "▶️ 유튜브" : "") +
+        (vlk.ytUrl && vlk.ttUrl ? " · " : "") + (vlk.ttUrl ? "🎵 틱톡" : "") + " 연결</span></div>";
+    }
     var audLine = "";
     if (it.aud || it.fromBase){
       var miss = (it.aud && it.aud.compliant && it.aud.compliant.heldMissing) || (it.audit && it.audit.heldMissing) || [];
@@ -10988,7 +11377,7 @@ window.JMADM = (function(){
       (it.spec ? '<div class="jmadm-imeta">' + esc(it.spec) + "</div>" : "") +
       '<div class="jmadm-ilaw">관리비 ' + esc(it.fee || "미기재") + " | 사용승인 " + esc(it.approve || "미기재") +
         " | 주차 " + esc(it.park || "미기재") + " | " + esc(it.room || "방/욕실 미기재") + " | 입주 " + esc(moveLbl(it.move)) + "</div>" +
-      audLine +
+      audLine + vidLine +
       (it.status === "done"
         ? '<div class="jmadm-idone">🏷️ 거래완료 · 사유 ' + esc(it.doneWhy || "계약완료") + " · 처리 " + esc(it.doneAt || "기록 없음") + " · 영업자료 보관</div>"
         : (it.status === "held" && it.doneWhy ? '<div class="jmadm-idone">보류 사유 · ' + esc(it.doneWhy) + "</div>" : "")) +
@@ -10999,16 +11388,28 @@ window.JMADM = (function(){
   }
   function actsHtml(it){
     if (A.confirm === it.id){
-      return '<div class="jmadm-confirm"><span>' + (it.fromBase ? "이 보완본을 삭제하고 원래 보류 상태로 되돌릴까요?" : "정말 삭제할까요? 되돌릴 수 없습니다.") + "</span>" +
+      var vl = vGetOf(it), vn = (vl && (vl.ytUrl || vl.ttUrl)) ? 1 : 0;
+      return '<div class="jmadm-confirm"><span>' + (it.fromBase ? "이 보완본을 삭제하고 원래 보류 상태로 되돌릴까요?" : "정말 삭제할까요? 되돌릴 수 없습니다.") +
+        (vn ? "<br>📺 연결된 영상 " + ((vl.ytUrl ? 1 : 0) + (vl.ttUrl ? 1 : 0)) + "개는 <b>비공개 대기 목록</b>에 등록됩니다." : "") + "</span>" +
         '<button type="button" class="jmadm-del" data-act="del-yes" data-id="' + esc(it.id) + '">삭제</button>' +
         '<button type="button" class="jmadm-ghost" data-act="del-no" data-id="' + esc(it.id) + '">취소</button></div>';
+    }
+    if (A.vconfirm && A.vconfirm.id === it.id){
+      var vc = vGetOf(it);
+      var n = vc ? ((vc.ytUrl ? 1 : 0) + (vc.ttUrl ? 1 : 0)) : 0;
+      return '<div class="jmadm-confirm vconf"><span>📺 연결된 영상 <b>' + n + '개</b>를 <b>비공개 대기 목록</b>에 등록합니다.<br>' +
+        '사유 · <b>' + esc(A.vconfirm.reason) + '</b> — 계속할까요?<br><i>등록 후 [📺 영상 비공개] 탭에서 요청 문구를 복사해 보내면 됩니다.</i></span>' +
+        '<button type="button" class="jmadm-del" data-act="vok" data-id="' + esc(it.id) + '">대기 등록 후 진행</button>' +
+        '<button type="button" class="jmadm-ghost" data-act="vno" data-id="' + esc(it.id) + '">취소</button></div>';
     }
     var b = [];
     if (it.status === "public"){
       b.push(btn("done", "✅ 계약완료(비공개)", "jmadm-a-done"));
       b.push(btn("same", "🚫 동일매물", "jmadm-a-same"));
       b.push(btn("held", "⏸ 보류", "jmadm-a-held"));
+      b.push(btn("viol", "⚖ 중개사법 위반(비공개)", "jmadm-a-held"));
     } else if (it.status === "held"){
+      b.push(btn("viol", "⚖ 중개사법 위반", "jmadm-a-held"));
       b.push(btn("pub", "👁 공개", "jmadm-a-pub"));
       b.push(btn("done", "✅ 계약완료", "jmadm-a-done"));
       b.push(btn("same", "🚫 동일매물", "jmadm-a-same"));
@@ -11073,8 +11474,17 @@ window.JMADM = (function(){
       '<div class="jmadm-iaud">⚖ 위반 ' + c.v.length + "건" + (c.f.length ? " · 주의·보류 " + c.f.length + "건" : "") +
         (codesHtml ? "<br>" + codesHtml : "") +
         (miss.length ? "<br>보류 사유: " + esc(miss.join(" · ")) : "") + "</div>" +
+      (function(){
+        var lk = vGetOf(it);
+        if (!lk || (!lk.ytUrl && !lk.ttUrl)) return "";
+        var vst = lk.status || "public";
+        return '<div class="jmvid-vline"><span class="jmvid-vbadge' + (vst === "takedown_pending" ? " pending" : (vst === "private_done" ? " done" : "")) + '">📺 ' +
+          esc(VID_ST[vst] || vst) + '</span><span class="jmvid-url">' + (lk.ytUrl ? "▶️ 유튜브" : "") +
+          (lk.ytUrl && lk.ttUrl ? " · " : "") + (lk.ttUrl ? "🎵 틱톡" : "") + " 연결</span></div>";
+      })() +
       '<div class="jmadm-iacts">' +
         '<button type="button" class="jmadm-cmpbtn" data-act="cmp" data-kind="base" data-key="' + esc(e.key) + '">🔍 원본 vs 시정본 비교 · 보완 공개</button>' +
+        '<button type="button" class="jmadm-a-held" data-act="vq" data-kind="base" data-key="' + esc(e.key) + '">📺 영상 비공개</button>' +
       "</div></article>";
   }
   function paintList(){
@@ -11177,13 +11587,18 @@ window.JMADM = (function(){
     })(it.date);
     $("admFeature").value = it.reason || "";
     $("admElem").value = (ELEMS.indexOf(it.elem) >= 0) ? it.elem : "";
+    var vl = vGetOf(it);
+    $("admYt").value = (vl && vl.ytUrl) || it.ytUrl || "";
+    $("admTt").value = (vl && vl.ttUrl) || it.ttUrl || "";
+    vPaintState();
     typeUi(); areaUi(); paintGuard();
     toast("✏️ 수정 중 — 값을 고치고 [수정 저장]을 누르세요");
   }
 
   function resetForm(){
     ["admTitle","admDong","admMan","admDep","admMon","admExcl","admSup","admFloorN","admFloorT",
-     "admFeeAmt","admFeeInc","admPark","admMove","admFeature","admAreaEtc"].forEach(function(id){ var e = $(id); if (e) e.value = ""; });
+     "admFeeAmt","admFeeInc","admPark","admMove","admFeature","admAreaEtc","admYt","admTt"].forEach(function(id){ var e = $(id); if (e) e.value = ""; });
+    vPaintState();
     $("admType").value = "매매";
     $("admEok").value = "0";
     $("admDir").value = "";
@@ -11217,7 +11632,8 @@ window.JMADM = (function(){
       }
       A.edit = null;
       persist(); merge();
-      resetForm(); paintGuard(); paintList(); paintJson();
+      if (it.ytUrl || it.ttUrl) vSet(it.id, it.title, it.ytUrl, it.ttUrl, it.videoPrivacyStatus);
+      resetForm(); paintGuard(); paintList(); paintJson(); paintVid();
       showTab("list");
       toast("💾 수정했습니다 · " + it.title);
       return;
@@ -11226,6 +11642,7 @@ window.JMADM = (function(){
     it.updatedAt = Date.now();
     A.items.unshift(it);
     persist(); merge();
+    if (it.ytUrl || it.ttUrl) vSet(it.id, it.title, it.ytUrl, it.ttUrl, it.videoPrivacyStatus);
     resetForm(); paintGuard();
     A.filter = "all"; showTab("list"); paintList(); paintJson();
     toast("✅ 등록했습니다 · " + it.title + " (" + ST[it.status] + ")");
@@ -11235,13 +11652,19 @@ window.JMADM = (function(){
     var it = null, i;
     for (i = 0; i < A.items.length; i++) if (A.items[i].id === id) it = A.items[i];
     if (!it) return;
-    var msg = "";
+    var msg = "", vReason = "";
     if (act === "done"){
       it.status = "done"; it.doneWhy = "계약완료"; it.doneAt = nowStamp();
+      vReason = "거래완료";
       msg = "🏷️ 거래완료 — 고객 화면에서 즉시 제외, 관리자 목록에 영업자료로 보관";
     } else if (act === "same"){
       it.status = "done"; it.doneWhy = "동일매물"; it.doneAt = nowStamp();
+      vReason = "거래완료";
       msg = "🚫 동일매물 — 고객 화면에서 즉시 제외(중복 광고 방지)";
+    } else if (act === "viol"){
+      it.status = "held"; it.doneWhy = "중개사법 위반"; it.doneAt = nowStamp();
+      vReason = "중개사법 위반";
+      msg = "⚖ 중개사법 위반 — 고객 화면에서 즉시 제외(공개 중단)";
     } else if (act === "held"){
       it.status = "held"; it.doneWhy = "보류"; it.doneAt = "";
       msg = "⏸ 비공개 — 고객 화면에서 제외";
@@ -11255,14 +11678,22 @@ window.JMADM = (function(){
       msg = "👁 공개 — 고객 매물판에 표시";
     }
     it.updatedAt = Date.now();
-    persist(); merge(); paintList(); paintJson();
+    if (vReason){
+      var vl = vGetOf(it);
+      if (vl && (vl.ytUrl || vl.ttUrl)){
+        var q = vEnqueue(it, it.title, vReason, vl.ytUrl, vl.ttUrl);
+        if (q) msg += " · 📺 영상 비공개 대기 등록 (" + vReason + ")";
+      }
+    }
+    persist(); merge(); paintList(); paintJson(); paintVid();
     toast(msg);
   }
 
   /* ── JSON 반영·영업자료 ── */
   function exportJson(){
     return JSON.stringify({ v: 1, app: "jangmi-admin", exported: new Date().toISOString(),
-      items: A.items, coOffices: CO.items, partnerApps: APP.items }, null, 1);
+      items: A.items, coOffices: CO.items, partnerApps: APP.items,
+      videoLinks: VD.links, takedownQueue: VD.queue }, null, 1);
   }
   function paintJson(){
     var ta = $("admJson");
@@ -11312,8 +11743,10 @@ window.JMADM = (function(){
     var hasItems = !!(obj && obj.items instanceof Array);
     var hasCo = !!(obj && obj.coOffices instanceof Array);
     var hasApps = !!(obj && obj.partnerApps instanceof Array);
-    if (!hasItems && !hasCo && !hasApps){ msg.textContent = "형식이 맞지 않습니다(‘items’·‘coOffices’·‘partnerApps’ 중 배열이 필요합니다)."; return; }
-    var added = 0, upd = 0, coAdd = 0, coUpd = 0, appAdd = 0, appUpd = 0;
+    var hasVids = !!(obj && obj.videoLinks && typeof obj.videoLinks === "object");
+    var hasTq = !!(obj && obj.takedownQueue instanceof Array);
+    if (!hasItems && !hasCo && !hasApps && !hasVids && !hasTq){ msg.textContent = "형식이 맞지 않습니다(‘items’·‘coOffices’·‘partnerApps’·‘videoLinks’·‘takedownQueue’ 중 하나가 필요합니다)."; return; }
+    var added = 0, upd = 0, coAdd = 0, coUpd = 0, appAdd = 0, appUpd = 0, vidAdd = 0, tqAdd = 0;
     /* 🤝 공동중개사무소 명단 병합 (같은 상호는 갱신) */
     if (hasCo){
       obj.coOffices.forEach(function(src){
@@ -11341,11 +11774,39 @@ window.JMADM = (function(){
       });
       if (appAdd || appUpd){ appPersist(); paintApps(); }
     }
+    /* 📺 영상 연결·비공개 대기 병합 (같은 매물키·같은 id는 갱신) */
+    if (hasVids){
+      Object.keys(obj.videoLinks).forEach(function(k){
+        var src = obj.videoLinks[k];
+        if (!src || (!src.ytUrl && !src.ttUrl)) return;
+        var prev = VD.links[k];
+        VD.links[k] = { key: k, title: src.title || (prev && prev.title) || "",
+          ytUrl: vNormUrl(src.ytUrl), ttUrl: vNormUrl(src.ttUrl),
+          status: src.status || (prev && prev.status) || "public", updatedAt: src.updatedAt || Date.now() };
+        vidAdd++;
+      });
+      if (vidAdd) vPersistLinks();
+    }
+    if (hasTq){
+      obj.takedownQueue.forEach(function(src){
+        if (!src || !src.id) return;
+        var at = -1, i;
+        for (i = 0; i < VD.queue.length; i++){ if (VD.queue[i].id === src.id || (VD.queue[i].key === src.key && VD.queue[i].status === src.status)){ at = i; break; } }
+        var ent = { id: src.id, key: String(src.key || ""), title: String(src.title || "매물"), reason: src.reason || "매물삭제",
+          ytUrl: vNormUrl(src.ytUrl), ttUrl: vNormUrl(src.ttUrl), status: src.status === "private_done" ? "private_done" : "pending",
+          at: src.at || nowStamp(), reqAt: src.reqAt || Date.now(), doneAt: src.doneAt || "" };
+        if (at >= 0) VD.queue[at] = ent; else VD.queue.unshift(ent);
+        tqAdd++;
+      });
+      if (tqAdd) vPersistQueue();
+    }
     if (!hasItems){
       msg.style.color = "#14532D";
       var only = [];
       if (hasCo) only.push("공동중개사무소 새로 " + coAdd + "곳, 갱신 " + coUpd + "곳");
       if (hasApps) only.push("앱 모음 새로 " + appAdd + "곳, 갱신 " + appUpd + "곳");
+      if (hasVids) only.push("영상 연결 " + vidAdd + "건");
+      if (hasTq) only.push("비공개 대기 " + tqAdd + "건");
       msg.textContent = "✅ " + only.join(" / ") + "만 가져왔습니다";
       return;
     }
@@ -11366,11 +11827,13 @@ window.JMADM = (function(){
       if (at >= 0){ it.id = A.items[at].id; A.items[at] = it; upd++; }
       else { A.items.unshift(it); added++; }
     });
-    persist(); merge(); paintList(); paintJson();
+    persist(); merge(); paintList(); paintJson(); paintVid();
     msg.style.color = "#14532D";
     msg.textContent = "✅ 가져오기 완료 — 매물 새로 " + added + "건, 갱신 " + upd + "건" +
       (hasCo ? (" / 공동중개 " + coAdd + "곳 추가, " + coUpd + "곳 갱신") : "") +
-      (hasApps ? (" / 앱 모음 " + appAdd + "곳 추가, " + appUpd + "곳 갱신") : "");
+      (hasApps ? (" / 앱 모음 " + appAdd + "곳 추가, " + appUpd + "곳 갱신") : "") +
+      (hasVids ? (" / 영상 연결 " + vidAdd + "건") : "") +
+      (hasTq ? (" / 비공개 대기 " + tqAdd + "건") : "");
   }
   function doneText(){
     var arr = A.items.filter(function(it){ return it.status === "done"; });
@@ -11647,9 +12110,171 @@ window.JMADM = (function(){
     toast(doPublish ? "✅ 보완 완료 — 고객 매물판에 공개했습니다" : "💾 보완 내용을 보류 상태로 저장했습니다");
   }
 
+  /* ── 📺 영상 비공개 화면 ── */
+  function vidHtml(){
+    return '' +
+    '<div class="jmadm-sec">' +
+      '<h4>📺 영상 비공개 대기</h4>' +
+      '<p class="jmadm-hint">매물을 <b>삭제 · 거래완료 · 중개사법 위반</b>으로 내리면, 그 매물에 연결된 <b>유튜브 · 틱톡 영상</b>이 자동으로 여기 모입니다. ' +
+      '아래 <b>[📋 왕교수 요청 복사]</b>를 눌러 채팅에 붙여 보내면 왕교수가 각 사이트에서 바로 비공개 처리합니다.</p>' +
+      '<div class="jmvid-note">ℹ️ 솔직히 말씀드리면 — 이 앱은 브라우저에서 도는 웹페이지라 <b>유튜브·틱톡 계정에 로그인해 영상을 직접 비공개로 바꿀 수 없습니다</b>(각 사이트가 막습니다). ' +
+      '그래서 <b>대기 목록 · 요청 문구 복사 · 완료 표시</b> 방식으로 처리합니다. 계정 연동(유튜브 API)을 붙이면 자동화할 수 있지만, 지금은 이 방식이 가장 확실합니다.</div>' +
+      '<div class="jmvid-sum" id="admVidSum"></div>' +
+      '<div id="admVidQueue"></div>' +
+    '</div>' +
+    '<div class="jmadm-sec">' +
+      '<h4>➕ 영상 주소 연결</h4>' +
+      '<p class="jmadm-hint">쇼츠를 유튜브·틱톡에 올린 뒤 주소를 붙여넣으면 이 매물에 연결됩니다. 관리자 등록 매물은 <b>[✏️ 수정]</b> 화면 ⑤에서도 넣을 수 있습니다.</p>' +
+      '<div class="jmadm-row"><div class="jmadm-f" style="flex:1 1 100%"><label for="admVidPick">매물</label><select id="admVidPick"></select></div></div>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="admVidYt">유튜브 URL</label><input id="admVidYt" inputmode="url" placeholder="https://youtube.com/shorts/…" autocomplete="off"></div>' +
+        '<div class="jmadm-f"><label for="admVidTt">틱톡 URL</label><input id="admVidTt" inputmode="url" placeholder="https://www.tiktok.com/@tqqq1004/video/…" autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="jmadm-btnrow"><button type="button" class="jmadm-save" id="admVidSave">🔗 연결 저장</button>' +
+        '<button type="button" class="jmadm-ghost" id="admVidUnlink">연결 해제</button></div>' +
+      '<p class="jmadm-msg" id="admVidMsg"></p>' +
+    '</div>' +
+    '<div class="jmadm-sec">' +
+      '<h4>🔗 연결된 영상 <span id="admVidLinkCnt">0</span></h4>' +
+      '<p class="jmadm-hint">연결된 영상 전체입니다. 매물을 내리지 않아도 여기서 사유를 골라 <b>대기 등록</b>을 할 수 있습니다.</p>' +
+      '<div id="admVidLinks"></div>' +
+    '</div>';
+  }
+  function vidLabel(e){
+    var it = e.item || {};
+    return String(it.title || "매물") + (it.dong ? " · " + it.dong : "") + (it.type ? " · " + it.type : "") +
+      " · " + (e.status === "done" ? "거래완료" : (e.status === "public" ? "공개중" : "보류"));
+  }
+  function vOptions(){
+    var all = adminEntries(), seen = {}, h = "", i, k;
+    for (i = 0; i < all.length; i++){
+      k = vKeyOf(all[i].item);
+      if (seen[k]) continue;
+      seen[k] = 1;
+      h += '<option value="' + esc(k) + '">' + esc(vidLabel(all[i])) + '</option>';
+    }
+    return h || '<option value="">매물이 없습니다</option>';
+  }
+  function vQueueCard(e){
+    var pend = e.status === "pending";
+    var status = pend ? "비공개 대기" : "비공개 완료";
+    var cls = pend ? "pending" : "done";
+    return '<div class="jmvid-item ' + cls + '">' +
+      '<div class="jmvid-top"><b>' + esc(e.title || "매물") + '</b>' +
+        '<span class="jmvid-badge ' + cls + '">' + status + '</span></div>' +
+      '<div class="jmvid-meta">사유 · <b>' + esc(e.reason || "매물삭제") + '</b> · ' +
+        (pend ? "등록 " + esc(e.at || "–") : "완료 " + esc(e.doneAt || "–")) + '</div>' +
+      '<div class="jmvid-url">▶️ 유튜브 : ' + (e.ytUrl ? '<a href="' + esc(e.ytUrl) + '" target="_blank" rel="noopener">' + esc(e.ytUrl) + '</a>' : '없음') + '</div>' +
+      '<div class="jmvid-url">🎵 틱톡 : ' + (e.ttUrl ? '<a href="' + esc(e.ttUrl) + '" target="_blank" rel="noopener">' + esc(e.ttUrl) + '</a>' : '없음') + '</div>' +
+      '<div class="jmvid-acts">' +
+        '<a class="yt" href="https://studio.youtube.com/" target="_blank" rel="noopener">🎬 유튜브 스튜디오</a>' +
+        '<a class="tt" href="https://www.tiktok.com/@tqqq1004" target="_blank" rel="noopener">🎵 틱톡 열기</a>' +
+        '<button type="button" class="copy" data-vact="copy" data-vid="' + esc(e.id) + '">📋 왕교수 요청 복사</button>' +
+        (pend ? '<button type="button" class="pri" data-vact="done" data-vid="' + esc(e.id) + '">✅ 비공개 완료</button>'
+              : '<button type="button" data-vact="reopen" data-vid="' + esc(e.id) + '">↩ 다시 대기</button>') +
+        '<button type="button" class="del" data-vact="del" data-vid="' + esc(e.id) + '" aria-label="대기 목록에서 삭제">🗑</button>' +
+      '</div></div>';
+  }
+  function vLinkCard(k, r){
+    var st = r.status || "public";
+    var badge = st === "private_done" ? '<span class="jmvid-vbadge done">비공개 완료</span>'
+              : (st === "takedown_pending" ? '<span class="jmvid-vbadge pending">비공개 대기</span>'
+              : '<span class="jmvid-vbadge">공개 중</span>');
+    return '<div class="jmvid-item">' +
+      '<div class="jmvid-top"><b>' + esc(r.title || "매물") + '</b>' + badge + '</div>' +
+      '<div class="jmvid-url">▶️ 유튜브 : ' + (r.ytUrl ? '<a href="' + esc(r.ytUrl) + '" target="_blank" rel="noopener">' + esc(r.ytUrl) + '</a>' : '없음') + '</div>' +
+      '<div class="jmvid-url">🎵 틱톡 : ' + (r.ttUrl ? '<a href="' + esc(r.ttUrl) + '" target="_blank" rel="noopener">' + esc(r.ttUrl) + '</a>' : '없음') + '</div>' +
+      '<div class="jmvid-reason">' +
+        '<select data-vreason="' + esc(k) + '" aria-label="비공개 사유">' +
+          VID_REASONS.map(function(x){ return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join("") +
+        '</select>' +
+        '<button type="button" class="jmadm-copy" data-vact="enq" data-vkey="' + esc(k) + '">📺 대기 등록</button>' +
+        '<button type="button" class="jmadm-ghost" data-vact="edit" data-vkey="' + esc(k) + '">✏️ 주소 수정</button>' +
+      '</div></div>';
+  }
+  function paintVid(){
+    var cnt = $("jmadmVidCnt");
+    var pend = vPending();
+    if (cnt) cnt.textContent = String(pend.length);
+    var sum = $("admVidSum");
+    if (sum){
+      sum.innerHTML = '<span class="pending">비공개 대기 ' + pend.length + '</span>' +
+        '<span class="done">비공개 완료 ' + VD.queue.filter(function(x){ return x.status === "private_done"; }).length + '</span>' +
+        '<span>연결 영상 ' + Object.keys(VD.links).length + '</span>';
+    }
+    var q = $("admVidQueue");
+    if (q){
+      var arr = VD.queue.slice().sort(function(a, b){
+        if ((a.status === "pending") !== (b.status === "pending")) return a.status === "pending" ? -1 : 1;
+        return (b.reqAt || 0) - (a.reqAt || 0);
+      });
+      q.innerHTML = arr.length ? arr.map(vQueueCard).join("")
+        : '<div class="jmvid-empty">대기 중인 영상이 없습니다.<br>매물을 삭제·거래완료·법규위반으로 내리면 여기에 자동으로 쌓입니다.</div>';
+    }
+    var sel = $("admVidPick");
+    if (sel){
+      var cur = VD.pick || sel.value || "";
+      sel.innerHTML = vOptions();
+      if (cur){
+        var hit = false;
+        Array.prototype.forEach.call(sel.options, function(o){ if (o.value === cur) hit = true; });
+        if (hit) sel.value = cur;
+      }
+      VD.pick = sel.value;
+      vFillLinkInputs();
+    }
+    var lc = $("admVidLinkCnt"); if (lc) lc.textContent = Object.keys(VD.links).length + "건";
+    var box = $("admVidLinks");
+    if (box){
+      var keys = Object.keys(VD.links);
+      box.innerHTML = keys.length ? keys.map(function(k){ return vLinkCard(k, VD.links[k]); }).join("")
+        : '<div class="jmvid-empty">아직 연결된 영상이 없습니다.<br>위에서 매물을 고르고 유튜브·틱톡 주소를 넣어 [🔗 연결 저장]을 눌러 주세요.</div>';
+    }
+  }
+  function vFillLinkInputs(){
+    var sel = $("admVidPick"); if (!sel) return;
+    var rec = vGet(sel.value);
+    if ($("admVidYt")) $("admVidYt").value = rec ? (rec.ytUrl || "") : "";
+    if ($("admVidTt")) $("admVidTt").value = rec ? (rec.ttUrl || "") : "";
+  }
+  function vMsg(t, bad){
+    var m = $("admVidMsg"); if (!m) return;
+    m.textContent = t || "";
+    m.style.color = bad ? "#A32B1B" : "#14532D";
+  }
+  function vSaveFromForm(){
+    var sel = $("admVidPick"); if (!sel) return;
+    var key = sel.value || "";
+    if (!key){ vMsg("매물을 고르세요.", true); return; }
+    var yt = vNormUrl(val("admVidYt")), tt = vNormUrl(val("admVidTt"));
+    if (!yt && !tt){ vMsg("유튜브·틱톡 주소 중 하나는 넣어 주세요.", true); return; }
+    var it = vFindAdmin(key);
+    var title = it ? it.title : (vGet(key) && vGet(key).title) || "";
+    if (!title){
+      var all = adminEntries(), i;
+      for (i = 0; i < all.length; i++){ if (vKeyOf(all[i].item) === key){ title = all[i].item.title; break; } }
+    }
+    var r = vSet(key, title, yt, tt);
+    vMsg("🔗 " + (title || "매물") + " 에 영상 주소를 연결했습니다. 이 매물을 내리면 자동으로 비공개 대기 목록에 들어갑니다.");
+    paintVid(); paintList();
+    if (r) toast("🔗 영상 주소를 연결했습니다");
+  }
+  function vEnqueueFromLink(key){
+    var reason = "매물삭제";
+    Array.prototype.forEach.call(document.querySelectorAll('[data-vreason]'), function(sel){
+      if (sel.getAttribute("data-vreason") === key) reason = sel.value || "매물삭제";
+    });
+    var rec = vGet(key);
+    if (!rec || (!rec.ytUrl && !rec.ttUrl)){ vMsg("이 매물에는 연결된 영상이 없습니다.", true); return; }
+    var q = vEnqueue(key, rec.title, reason, rec.ytUrl, rec.ttUrl);
+    if (q){ vMsg("📺 " + (rec.title || "매물") + " 을(를) 비공개 대기 목록에 넣었습니다 · 사유 " + reason); toast("📺 비공개 대기 목록에 등록했습니다"); }
+    paintVid(); paintList();
+  }
+
   /* ── 열기/닫기 ── */
   function open(){
     load();
+    vLoad();
     coLoad();
     appLoad();
     if (!ov) build();
@@ -11663,6 +12288,7 @@ window.JMADM = (function(){
     paintJson();
     paintCo();
     paintApps();
+    paintVid();
   }
   function close(){
     if (ov) ov.hidden = true;
@@ -11671,6 +12297,7 @@ window.JMADM = (function(){
 
   function init(){
     load();
+    vLoad();
     coLoad();
     merge();                       /* 고객 매물판에 등록 매물 합치기(거래완료·비공개 제외) */
     /* ⚙️ 관리자 버튼(게이트 카드 구석 · 푸터) → 관리자 PIN */
@@ -11692,7 +12319,17 @@ window.JMADM = (function(){
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 
-  return { open: open, close: close, merge: merge, reload: function(){ load(); merge(); } };
+  /* 다른 화면(🎬 쇼츠 모달)에서도 영상 주소를 연결할 수 있게 공개 */
+  window.JMVID = {
+    keyOf: vKeyOf, titleKey: vTitleKey, get: vGet, getOf: vGetOf, has: vHas, set: vSet,
+    enqueue: vEnqueue, done: vDone, reqText: vReqText,
+    pending: function(){ vLoad(); return vPending().length; },
+    refresh: function(){ vLoad(); },
+    open: function(){ open(); showTab("vid"); paintVid(); },
+    statusText: function(k){ var r = vGet(k); return r ? (VID_ST[r.status] || r.status) : "영상 없음"; }
+  };
+
+  return { open: open, close: close, merge: merge, reload: function(){ load(); vLoad(); merge(); } };
 })();
 </script>
 <!-- JMADM:END -->
