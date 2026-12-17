@@ -9428,6 +9428,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     if (!body) return;
     var q = String(spQuery || "").trim();
     var qn = spNorm(q);
+    var cl = spCodeLike(q);
     var choOnly = /^[ㄱ-ㅎ]+$/.test(qn);
     var qcho = spChoOf(qn);
     var items = spIndexItems(), hits = [];
@@ -9462,17 +9463,16 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     h += section("📊 시뮬레이터 종목·ETF", simHits.length + "개 · 누르면 바로 전환", simHits, 30);
     h += section("📈 레버리지·인버스 ETF", levHits.length + "개 · 그 배율로 계산 세팅", levHits, 16);
     h += section("🔥 오늘의 등락률 종목", mvHits.length + "개 · 참고용", mvHits, 12);
-    if (!total) h += '<div class="sp-empty">검색 결과가 없어요 — 다른 이름·티커·종목코드로 찾아보세요.</div>';
-    var cl = spCodeLike(q);
+    if (!total && !(cl && !exact)) h += '<div class="sp-empty">검색 결과가 없어요 — 다른 이름·티커·종목코드로 찾아보세요.</div>';
     if (total === 0 || (cl && !exact)) h += spFallbackHTML(q, cl);
     body.innerHTML = h;
     var hint = $("spHint");
-    if (hint) hint.textContent = "🔍 전체 시장(🇺🇸 미국 · 🇰🇷 한국 · 🌏 아시아) 검색 — 초성(ㅅㅅㅈㅈ)·한글명·영문·종목코드 모두 찾아요. 시장 탭을 누르면 그 시장 목록으로 돌아갑니다.";
+    if (hint) hint.textContent = "🔍 전체 시장 검색 — 초성(ㅅㅅㅈㅈ)·한글명·영문·종목코드 모두 찾아요. 아래 시장 탭을 누르면 그 시장 목록으로 돌아갑니다.";
     var mk = { us: 0, kr: 0, asia: 0 };
     hits.forEach(function (x) { mk[x.o.market] = (mk[x.o.market] || 0) + 1; });
     spSetMeta("🔎 <b>" + total + "</b>개 · 전체 시장" +
       (mk.us ? " · 🇺🇸 " + mk.us : "") + (mk.kr ? " · 🇰🇷 " + mk.kr : "") + (mk.asia ? " · 🌏 " + mk.asia : "") +
-      " <span style=\"color:var(--text-muted)\">· ✕ 지우면 시장 탭 목록</span>");
+      " <span style=\"color:var(--text-muted)\">· ✕ 지우면 시장 목록</span>");
   }
   function spSyncSearchBox(){
     var inp = $("spSearch"), x = $("spSearchX");
