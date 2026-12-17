@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>fetch test</title>
+<style>body{font:13px/1.5 monospace;padding:12px;white-space:pre-wrap}</style></head>
+<body>
+<div id="out">running…</div>
+<script>
+var EP = "https://script.google.com/macros/s/AKfycbyH9tW6p5rHvPqgjvlkzGXE12jF_eHmUpC3uJZxnSNhDKPtEGovTX5RQJsfEzVDdJpzOA/exec";
+var log = [];
+function w(s){ log.push(s); document.getElementById("out").textContent = log.join("\n"); }
+var t0 = Date.now();
+w("start " + new Date().toISOString());
+
+fetch(EP + "?action=count", { mode: "cors", cache: "no-store" })
+  .then(function(r){ w("GET cors status=" + r.status + " type=" + r.type + " t=" + (Date.now()-t0) + "ms"); return r.text(); })
+  .then(function(t){ w("GET body=" + t.slice(0, 200)); })
+  .catch(function(e){ w("GET ERR " + (e && e.message) + " t=" + (Date.now()-t0) + "ms"); })
+  .then(function(){
+    var t1 = Date.now();
+    return fetch(EP, { method: "POST", mode: "cors", cache: "no-store",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ type: "inquiry_count" }) })
+      .then(function(r){ w("POST cors status=" + r.status + " type=" + r.type + " t=" + (Date.now()-t1) + "ms"); return r.text(); })
+      .then(function(t){ w("POST body=" + t.slice(0, 200)); })
+      .catch(function(e){ w("POST ERR " + (e && e.message) + " t=" + (Date.now()-t1) + "ms"); });
+  })
+  .then(function(){
+    var t2 = Date.now();
+    return fetch(EP, { method: "POST", mode: "no-cors", cache: "no-store",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ type: "inquiry_count" }) })
+      .then(function(r){ w("POST no-cors status=" + r.status + " type=" + r.type + " t=" + (Date.now()-t2) + "ms"); })
+      .catch(function(e){ w("POST no-cors ERR " + (e && e.message) + " t=" + (Date.now()-t2) + "ms"); });
+  })
+  .then(function(){ w("done"); });
+</script>
+</body></html>
