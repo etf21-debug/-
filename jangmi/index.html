@@ -9655,6 +9655,28 @@ var PRESALE_BANNERS = [
   .jmco-acts button.pri{ border:0; background:linear-gradient(180deg,#14513F,#0B302A); color:#F5E7AE; }
   .jmco-acts button.del{ border-color:#EFC7BF; background:#FDF1EE; color:#A32B1B; }
   .jmco-empty{ font-size:11px; font-weight:800; color:#7A7568; text-align:center; padding:14px 8px; }
+  /* ── 🏢 부동산 앱 모음 (장미부동산 앱 전용) ── */
+  .jmapp-sum{ display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
+  .jmapp-sum span{ border-radius:999px; padding:4px 9px; font-size:10.5px; font-weight:900; background:#F1EDE0; color:#0D3B34; border:1px solid #DED5C1; }
+  .jmapp-sum span.ok{ background:#E7F3EA; border-color:#BFDDC8; color:#14532D; }
+  .jmapp-sum span.wait{ background:#FBF3E2; border-color:#EBD9AE; color:#8A5A12; }
+  .jmapp-item{ border:1px solid #E2DBC9; border-radius:12px; background:#FFFDF7; padding:10px 11px; margin:0 0 8px; }
+  .jmapp-item.editing{ border-color:#C9A94E; box-shadow:0 0 0 2px rgba(212,175,55,.22); }
+  .jmapp-top{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px; }
+  .jmapp-top b{ font-size:12.5px; font-weight:900; color:#0B2A24; line-height:1.35; word-break:break-all; }
+  .jmapp-badge{ margin-left:auto; border-radius:999px; padding:2px 8px; font-size:9.5px; font-weight:900; white-space:nowrap; }
+  .jmapp-badge.cat-sale{ background:#14513F; color:#F5E7AE; }
+  .jmapp-badge.cat-list{ background:#E9EEF8; color:#1D3E7A; }
+  .jmapp-badge.cat-etc{ background:#EFEAE0; color:#5A5244; }
+  .jmapp-meta{ font-size:10.5px; font-weight:700; color:#5A6156; line-height:1.55; word-break:break-all; }
+  .jmapp-url{ font-size:10.5px; font-weight:800; color:#14513F; line-height:1.5; word-break:break-all; }
+  .jmapp-code{ font-size:10.5px; font-weight:800; color:#7A5310; background:#FBF3E2; border:1px dashed #EBD9AE; border-radius:8px; padding:4px 7px; margin-top:4px; word-break:break-all; }
+  .jmapp-acts{ display:flex; gap:6px; margin-top:7px; flex-wrap:wrap; }
+  .jmapp-acts a, .jmapp-acts button{ flex:1 1 68px; min-height:38px; border-radius:9px; border:1px solid #DED5C1; background:#F3EFE4;
+    color:#0D3B34; font-size:10.5px; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; text-decoration:none; box-sizing:border-box; padding:0 3px; white-space:nowrap; }
+  .jmapp-acts a.jmapp-open{ border:0; background:linear-gradient(180deg,#14513F,#0B302A); color:#F5E7AE; }
+  .jmapp-acts button.del{ border-color:#EFC7BF; background:#FDF1EE; color:#A32B1B; }
+  .jmapp-empty{ font-size:11px; font-weight:800; color:#7A7568; text-align:center; padding:14px 8px; }
 </style>
 <script>
 /* ===== 📝 JMADM: 공인중개사 직접 매물등록·관리 =====
@@ -9982,6 +10004,7 @@ window.JMADM = (function(){
       '<button type="button" class="jmadm-tab on" data-tab="form">📝 매물 등록</button>' +
       '<button type="button" class="jmadm-tab" data-tab="list">📋 매물 관리 <em id="jmadmCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="co">🤝 공동중개 <em id="jmadmCoCnt">0</em></button>' +
+      '<button type="button" class="jmadm-tab" data-tab="apps">🏢 앱 모음 <em id="jmadmAppCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="sync">📤 반영·영업자료</button>' +
       '</div>';
   }
@@ -10359,6 +10382,246 @@ window.JMADM = (function(){
     paintGuard();
   }
 
+  /* ── 🏢 부동산 앱 모음 (장미부동산 앱 전용 · localStorage jangmi_partner_apps_v1) ──
+     · 장미부동산 앱의 관리자 화면에서만 보인다(다른 중개사 사이트·고객 화면에는 없음).
+     · 기본 13개 앱은 실제 각 페이지의 상호·대표자·연락처를 확인해 시드로 넣었다(2026-12-17).
+       (/lee/ 는 이영재 부장 010-6214-7900, /beommu/ 는 평택 법무사이종현사무소 031-654-7881) */
+  var APP_KEY = "jangmi_partner_apps_v1";
+  var APP_CATS = ["분양앱", "매물판", "기타"];
+  var APP_SEED = [
+    { id: "app-umilynn-main", name: "우미린 분양 메인 (장미·왕교수)", url: "https://wangpro.kr/", cat: "분양앱",
+      owner: "유옥 대표 · 안왕섭 (왕교수)", tel: "061-684-2220", code: "",
+      memo: "여수 소제지구 중흥S-클래스 우미린 분양 대표 홈페이지" },
+    { id: "app-jangmi", name: "장미부동산 매물판 (본 앱)", url: "https://wangpro.kr/jangmi/", cat: "매물판",
+      owner: "유옥 대표", tel: "061-684-2220", code: "",
+      memo: "장미공인중개사사무소 · 여수 아파트 매매·전세·분양권 매물판 (이 앱)" },
+    { id: "app-24-main", name: "24부동산(박성아) 우미린 분양", url: "https://wangpro.kr/24/", cat: "분양앱",
+      owner: "박성아 대표", tel: "061-682-3456 · 010-5681-0459", code: "",
+      memo: "24부동산중개법인(주)" },
+    { id: "app-24-jangmi", name: "24부동산(박성아) 매물판", url: "https://wangpro.kr/24/jangmi/", cat: "매물판",
+      owner: "박성아 대표", tel: "061-682-3456 · 010-5681-0459", code: "",
+      memo: "24부동산중개법인(주) 매물판" },
+    { id: "app-yeoun", name: "명품여운(염창열) 우미린 분양", url: "https://wangpro.kr/yeoun/", cat: "분양앱",
+      owner: "염창열 대표", tel: "061-662-9977 · 010-6460-1523", code: "",
+      memo: "명품여운공인중개사사무소" },
+    { id: "app-singi", name: "신기이편한(박일순) 우미린 분양", url: "https://wangpro.kr/singi/", cat: "분양앱",
+      owner: "박일순 대표", tel: "061-683-5051 · 010-4651-4893", code: "",
+      memo: "신기이편한공인중개사사무소 · 신기동" },
+    { id: "app-kakao", name: "여수카카오(육미진) 우미린 분양", url: "https://wangpro.kr/kakao/", cat: "분양앱",
+      owner: "육미진 대표", tel: "061-685-0010 · 010-3066-8574", code: "",
+      memo: "여수카카오공인중개사사무소" },
+    { id: "app-kakao-jangmi", name: "여수카카오(육미진) 매물판", url: "https://wangpro.kr/kakao/jangmi/", cat: "매물판",
+      owner: "육미진 대표", tel: "061-685-0010 · 010-3066-8574", code: "",
+      memo: "여수카카오공인중개사사무소 매물판" },
+    { id: "app-songhyun", name: "송현(오채미) 우미린 분양", url: "https://wangpro.kr/songhyun/", cat: "분양앱",
+      owner: "오채미 대표", tel: "061-691-8588 · 010-2697-8588", code: "",
+      memo: "송현공인중개사사무소 · 웅천동" },
+    { id: "app-goldrich", name: "골드리치(김태경) 우미린 분양", url: "https://wangpro.kr/goldrich/", cat: "분양앱",
+      owner: "김태경 대표", tel: "061-691-1111 · 010-2767-3525", code: "",
+      memo: "골드리치공인중개사사무소 · 죽림지구" },
+    { id: "app-lee", name: "이영재 부장 우미린 분양", url: "https://wangpro.kr/lee/", cat: "분양앱",
+      owner: "이영재 부장", tel: "010-6214-7900 · 직통 010-7987-7300", code: "",
+      memo: "여수 소제지구 중흥S-클래스 우미린 분양사무소" },
+    { id: "app-beommu", name: "법무사이종현사무소 (평택)", url: "https://wangpro.kr/beommu/", cat: "기타",
+      owner: "이종현 법무사", tel: "031-654-7881", code: "",
+      memo: "평택 등기·상속·회생 상담 고객 확인 전용" },
+    { id: "app-etf21", name: "왕교수 복리 연구소", url: "https://wangpro.kr/etf21/", cat: "기타",
+      owner: "안왕섭 (왕교수)", tel: "", code: "",
+      memo: "복리·적립 학습 시뮬레이터 · etf21@naver.com" }
+  ];
+  var APP = { items: [], edit: null, confirm: null, filter: "all", q: "" };
+
+  function appNorm(it){
+    it = it || {};
+    return {
+      id: it.id || ("app-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6)),
+      name: String(it.name || "").trim(),
+      url: String(it.url || "").trim(),
+      cat: (APP_CATS.indexOf(String(it.cat || "")) >= 0) ? String(it.cat) : "기타",
+      owner: String(it.owner || "").trim(),
+      tel: String(it.tel || "").trim(),
+      code: String(it.code || "").trim(),
+      memo: String(it.memo || "").trim()
+    };
+  }
+  function appLoad(){
+    var raw = null;
+    try { raw = localStorage.getItem(APP_KEY); } catch (e){ raw = null; }
+    if (!raw){ APP.items = APP_SEED.map(appNorm); appPersist(); return; }
+    var obj = null;
+    try { obj = JSON.parse(raw); } catch (e){ obj = null; }
+    if (obj && obj.items instanceof Array){
+      APP.items = obj.items.filter(function(x){ return x && String(x.name || "").trim(); }).map(appNorm);
+    } else {
+      APP.items = APP_SEED.map(appNorm); appPersist();
+    }
+  }
+  function appPersist(){
+    var data = JSON.stringify({ v: 1, app: "jangmi-partner-apps", updated: Date.now(), items: APP.items });
+    try { localStorage.setItem(APP_KEY, data); }
+    catch (e){ toast("⚠ 앱 모음을 이 브라우저에 저장하지 못했습니다(저장 공간·사생활 모드)"); return false; }
+    try { paintJson(); } catch (e){}
+    return true;
+  }
+  function appFind(id){
+    for (var i = 0; i < APP.items.length; i++) if (APP.items[i].id === id) return APP.items[i];
+    return null;
+  }
+  function appCount(){ return APP.items.length; }
+
+  function appsHtml(){
+    return '' +
+    '<div class="jmadm-sec">' +
+      '<h4>🏢 부동산 앱 모음 <span id="admAppTotal">0</span></h4>' +
+      '<p class="jmadm-hint">장미부동산 앱 <b>관리자에서만</b> 보고 관리하는 앱 모음입니다(고객 화면·다른 중개사 사이트에는 보이지 않습니다). ' +
+      '부동산·분양 관련 앱 주소를 한곳에 모아 두고 [🔗 열기]로 바로 이동하세요. 이 브라우저(localStorage)에만 저장되며 <b>서버로 보내지 않습니다</b>.</p>' +
+      '<input class="jmadm-search" id="admAppSearch" type="search" inputmode="search" autocomplete="off" placeholder="🔎 앱 이름 · 주소 · 담당자 · 연락처 · 메모 검색" aria-label="앱 검색">' +
+      '<div class="jmadm-filters" id="admAppFilters"></div>' +
+      '<div id="admAppItems"></div>' +
+    '</div>' +
+    '<div class="jmadm-sec">' +
+      '<h4>➕ 새 부동산 앱 추가 · 수정</h4>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="appName">앱 이름 *</label><input id="appName" placeholder="예: 명품여운(염창열) 우미린 분양" autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="appUrl">주소 URL *</label><input id="appUrl" inputmode="url" placeholder="https://wangpro.kr/..." autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="appCat">분류</label><select id="appCat"><option value="분양앱">분양앱</option><option value="매물판">매물판</option><option value="기타">기타</option></select></div>' +
+        '<div class="jmadm-f"><label for="appOwner">대표자 / 담당자</label><input id="appOwner" placeholder="예: 염창열 대표" autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="appTel">연락처</label><input id="appTel" inputmode="tel" placeholder="예: 061-662-9977 · 010-6460-1523" autocomplete="off"></div>' +
+        '<div class="jmadm-f"><label for="appCode">입장코드 / PIN 메모</label><input id="appCode" placeholder="예: 2925 (메모용)" autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="jmadm-row">' +
+        '<div class="jmadm-f"><label for="appMemo">비고</label><input id="appMemo" placeholder="상호 · 용도 · 특이사항" autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="jmadm-btnrow"><button type="button" class="jmadm-save" id="admAppSave">➕ 앱 추가</button>' +
+        '<button type="button" class="jmadm-ghost" id="admAppReset">입력 지우기</button></div>' +
+      '<p class="jmadm-msg" id="admAppMsg"></p>' +
+    '</div>';
+  }
+
+  function appFiltered(){
+    var q = String(APP.q || "").toLowerCase();
+    return APP.items.filter(function(a){
+      if (APP.filter !== "all" && a.cat !== APP.filter) return false;
+      if (!q) return true;
+      return [a.name, a.url, a.owner, a.tel, a.code, a.memo, a.cat].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  function appHref(a){ return /^https?:\/\//i.test(a.url) ? a.url : ("https://" + a.url); }
+
+  function paintApps(){
+    var box = $("admAppItems");
+    if (!box) return;
+    var cnt = $("jmadmAppCnt"); if (cnt) cnt.textContent = appCount();
+    var tot = $("admAppTotal"); if (tot) tot.textContent = appCount();
+    var c = { all: appCount(), "분양앱": 0, "매물판": 0, "기타": 0 };
+    APP.items.forEach(function(a){ if (c[a.cat] != null) c[a.cat]++; });
+    var f = $("admAppFilters");
+    if (f){
+      var keys = [["all", "전체"], ["분양앱", "분양앱"], ["매물판", "매물판"], ["기타", "기타"]];
+      f.innerHTML = keys.map(function(k){
+        return '<button type="button" class="jmadm-fl' + (APP.filter === k[0] ? " on" : "") + '" data-afl="' + k[0] + '">' +
+          k[1] + " " + c[k[0]] + "</button>";
+      }).join("");
+    }
+    var list = appFiltered();
+    if (!list.length){
+      box.innerHTML = '<div class="jmapp-empty">' + (appCount()
+        ? "조건에 맞는 앱이 없습니다. 검색어를 지우거나 ‘전체’를 눌러 보세요."
+        : "등록된 앱이 없습니다.<br>아래 [➕ 앱 추가]에서 첫 앱을 등록해 보세요.") + "</div>";
+      return;
+    }
+    var h = "";
+    list.forEach(function(a){
+      var editing = APP.edit === a.id;
+      h += '<div class="jmapp-item' + (editing ? " editing" : "") + '" data-aid="' + escAttr(a.id) + '">' +
+        '<div class="jmapp-top"><b>' + esc(a.name) + '</b>' +
+          '<span class="jmapp-badge ' + (a.cat === "분양앱" ? "cat-sale" : a.cat === "매물판" ? "cat-list" : "cat-etc") + '">' + esc(a.cat) + '</span></div>' +
+        '<div class="jmapp-meta">' + (a.owner ? "👤 " + esc(a.owner) : "👤 담당자 미기재") + '</div>' +
+        (a.tel ? '<div class="jmapp-meta">☎ ' + esc(a.tel) + '</div>' : '') +
+        '<div class="jmapp-url">' + esc(a.url) + '</div>' +
+        (a.code ? '<div class="jmapp-code">🔑 입장코드/PIN 메모 · ' + esc(a.code) + '</div>' : '') +
+        (a.memo ? '<div class="jmco-memo">' + esc(a.memo) + '</div>' : '') +
+        '<div class="jmapp-acts">' +
+          '<a class="jmapp-open" href="' + escAttr(appHref(a)) + '" target="_blank" rel="noopener noreferrer" data-aact="open" data-aid="' + escAttr(a.id) + '">🔗 열기</a>' +
+          '<button type="button" data-aact="copy" data-aid="' + escAttr(a.id) + '">📋 주소 복사</button>' +
+          '<button type="button" data-aact="edit" data-aid="' + escAttr(a.id) + '">✏️ 수정</button>' +
+          (APP.confirm === a.id
+            ? '<button type="button" class="del" data-aact="del-yes" data-aid="' + escAttr(a.id) + '">정말 삭제</button>' +
+              '<button type="button" data-aact="del-no" data-aid="' + escAttr(a.id) + '">취소</button>'
+            : '<button type="button" class="del" data-aact="del" data-aid="' + escAttr(a.id) + '">🗑 삭제</button>') +
+        '</div></div>';
+    });
+    box.innerHTML = h;
+  }
+
+  function appMsg(t, bad){
+    var m = $("admAppMsg"); if (!m) return;
+    m.textContent = t || "";
+    m.style.color = bad ? "#A32B1B" : "#14532D";
+  }
+  function appResetForm(){
+    ["appName", "appUrl", "appOwner", "appTel", "appCode", "appMemo"].forEach(function(id){ var e = $(id); if (e) e.value = ""; });
+    if ($("appCat")) $("appCat").value = "분양앱";
+    APP.edit = null;
+    var b = $("admAppSave"); if (b) b.textContent = "➕ 앱 추가";
+    paintApps();
+  }
+  function appSave(){
+    var name = val("appName");
+    var url = val("appUrl");
+    if (!name){ appMsg("앱 이름은 필수입니다.", true); return; }
+    if (!url){ appMsg("주소 URL은 필수입니다.", true); return; }
+    if (!/^https?:\/\//i.test(url)) url = "https://" + url.replace(/^\/+/, "");
+    if (!/^https?:\/\/[^\s]+$/i.test(url)){ appMsg("주소 URL 형식이 올바르지 않습니다. 예: https://wangpro.kr/24/", true); return; }
+    var dupN = null, dupU = null;
+    APP.items.forEach(function(a){
+      if (a.id === APP.edit) return;
+      if (norm(a.name) === norm(name)) dupN = a;
+      if (norm(String(a.url || "").replace(/\/+$/, "")) === norm(url.replace(/\/+$/, ""))) dupU = a;
+    });
+    if (dupN){ appMsg("같은 이름의 앱이 이미 있습니다 — [✏️ 수정]으로 바꿔 주세요.", true); return; }
+    if (dupU){ appMsg("같은 주소가 이미 등록되어 있습니다 — ‘" + dupU.name + "’", true); return; }
+    var cat = APP_CATS.indexOf(val("appCat")) >= 0 ? val("appCat") : "기타";
+    if (APP.edit){
+      var a = appFind(APP.edit);
+      if (a){
+        a.name = name; a.url = url; a.cat = cat; a.owner = val("appOwner");
+        a.tel = val("appTel"); a.code = val("appCode"); a.memo = val("appMemo");
+      }
+      appMsg("✏️ " + name + " 정보를 수정했습니다.");
+    } else {
+      APP.items.unshift(appNorm({ name: name, url: url, cat: cat, owner: val("appOwner"),
+        tel: val("appTel"), code: val("appCode"), memo: val("appMemo") }));
+      appMsg("➕ " + name + " 앱을 추가했습니다.");
+    }
+    appPersist();
+    appResetForm();
+  }
+  function appEdit(id){
+    var a = appFind(id); if (!a) return;
+    APP.edit = id;
+    $("appName").value = a.name; $("appUrl").value = a.url; $("appCat").value = a.cat;
+    $("appOwner").value = a.owner; $("appTel").value = a.tel; $("appCode").value = a.code; $("appMemo").value = a.memo;
+    var b = $("admAppSave"); if (b) b.textContent = "💾 수정 저장";
+    appMsg("✏️ " + a.name + " 수정 중 — 고친 뒤 [💾 수정 저장]을 누르세요.");
+    paintApps();
+    try { $("appName").scrollIntoView({ block: "center" }); $("appName").focus(); } catch (e){}
+  }
+  function appDel(id){
+    var a = appFind(id); if (!a) return;
+    APP.items = APP.items.filter(function(x){ return x.id !== id; });
+    APP.confirm = null;
+    if (APP.edit === id) appResetForm();
+    appPersist(); paintApps();
+    appMsg("🗑 " + a.name + " 앱을 모음에서 삭제했습니다.");
+  }
+
   function build(){
     ov = document.createElement("div");
     ov.className = "jmadm-ov";
@@ -10371,6 +10634,7 @@ window.JMADM = (function(){
       '<div class="jmadm-view" id="jmadmViewList" hidden>' + listHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewSync" hidden>' + syncHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewCo" hidden>' + coHtml() + '</div>' +
+      '<div class="jmadm-view" id="jmadmViewApps" hidden>' + appsHtml() + '</div>' +
       '</div>' +
       '<div class="jmadm-foot2">' +
         '<button type="button" id="jmAdmVis">👀 방문자 현황</button>' +
@@ -10391,6 +10655,29 @@ window.JMADM = (function(){
       if (act === "del"){ CO.confirm = cid; paintCo(); return; }
       if (act === "del-no"){ CO.confirm = null; paintCo(); return; }
       if (act === "del-yes"){ coDel(cid); return; }
+    });
+
+    /* 🏢 앱 모음 탭 (장미부동산 앱 전용) */
+    $("admAppSave").addEventListener("click", appSave);
+    $("admAppReset").addEventListener("click", function(){ appResetForm(); appMsg(""); });
+    $("admAppSearch").addEventListener("input", function(){ APP.q = String(this.value || "").trim(); paintApps(); });
+    $("admAppFilters").addEventListener("click", function(e){
+      var t = e.target.closest("[data-afl]"); if (!t) return;
+      APP.filter = t.getAttribute("data-afl"); paintApps();
+    });
+    $("admAppItems").addEventListener("click", function(e){
+      var t = e.target.closest("[data-aact]"); if (!t) return;
+      var act = t.getAttribute("data-aact"), aid = t.getAttribute("data-aid");
+      if (act === "open") return;                 /* <a> 기본 동작(새 창·새 탭)에 맡김 */
+      if (act === "copy"){
+        var a = appFind(aid);
+        if (a) copyText(appHref(a), "📋 " + a.name + " 주소를 복사했습니다");
+        return;
+      }
+      if (act === "edit"){ appEdit(aid); return; }
+      if (act === "del"){ APP.confirm = aid; paintApps(); return; }
+      if (act === "del-no"){ APP.confirm = null; paintApps(); return; }
+      if (act === "del-yes"){ appDel(aid); return; }
     });
 
     Array.prototype.forEach.call(ov.querySelectorAll(".jmadm-tab"), function(b){
@@ -10499,9 +10786,11 @@ window.JMADM = (function(){
     $("jmadmViewList").hidden = (A.tab !== "list");
     $("jmadmViewSync").hidden = (A.tab !== "sync");
     $("jmadmViewCo").hidden = (A.tab !== "co");
+    $("jmadmViewApps").hidden = (A.tab !== "apps");
     if (A.tab === "list") paintList();
     if (A.tab === "sync") paintJson();
     if (A.tab === "co"){ paintCo(); paintCoOptions(); }
+    if (A.tab === "apps") paintApps();
     if (A.tab === "form") paintGuard();
     try { ov.querySelector(".jmadm-card").scrollIntoView({ block: "start" }); } catch (e){}
   }
@@ -10822,7 +11111,7 @@ window.JMADM = (function(){
   /* ── JSON 반영·영업자료 ── */
   function exportJson(){
     return JSON.stringify({ v: 1, app: "jangmi-admin", exported: new Date().toISOString(),
-      items: A.items, coOffices: CO.items }, null, 1);
+      items: A.items, coOffices: CO.items, partnerApps: APP.items }, null, 1);
   }
   function paintJson(){
     var ta = $("admJson");
@@ -10871,8 +11160,9 @@ window.JMADM = (function(){
     try { obj = JSON.parse(raw); } catch (e){ obj = null; }
     var hasItems = !!(obj && obj.items instanceof Array);
     var hasCo = !!(obj && obj.coOffices instanceof Array);
-    if (!hasItems && !hasCo){ msg.textContent = "형식이 맞지 않습니다(‘items’ 또는 ‘coOffices’ 배열이 필요합니다)."; return; }
-    var added = 0, upd = 0, coAdd = 0, coUpd = 0;
+    var hasApps = !!(obj && obj.partnerApps instanceof Array);
+    if (!hasItems && !hasCo && !hasApps){ msg.textContent = "형식이 맞지 않습니다(‘items’·‘coOffices’·‘partnerApps’ 중 배열이 필요합니다)."; return; }
+    var added = 0, upd = 0, coAdd = 0, coUpd = 0, appAdd = 0, appUpd = 0;
     /* 🤝 공동중개사무소 명단 병합 (같은 상호는 갱신) */
     if (hasCo){
       obj.coOffices.forEach(function(src){
@@ -10885,9 +11175,27 @@ window.JMADM = (function(){
       });
       if (coAdd || coUpd){ coPersist(); paintCo(); paintCoOptions(); }
     }
+    /* 🏢 앱 모음 병합 (같은 id·이름·주소는 갱신) */
+    if (hasApps){
+      obj.partnerApps.forEach(function(src){
+        if (!src || !String(src.name || "").trim()) return;
+        var nm = norm(src.name), ur = norm(String(src.url || "").replace(/\/+$/, "")), at = -1, i;
+        for (i = 0; i < APP.items.length; i++){
+          if ((src.id && APP.items[i].id === src.id) || norm(APP.items[i].name) === nm ||
+              (ur && norm(String(APP.items[i].url || "").replace(/\/+$/, "")) === ur)){ at = i; break; }
+        }
+        var ap = appNorm(src);
+        if (at >= 0){ ap.id = APP.items[at].id; APP.items[at] = ap; appUpd++; }
+        else { APP.items.unshift(ap); appAdd++; }
+      });
+      if (appAdd || appUpd){ appPersist(); paintApps(); }
+    }
     if (!hasItems){
       msg.style.color = "#14532D";
-      msg.textContent = "✅ 공동중개사무소 명단만 가져왔습니다 — 새로 " + coAdd + "곳, 갱신 " + coUpd + "곳";
+      var only = [];
+      if (hasCo) only.push("공동중개사무소 새로 " + coAdd + "곳, 갱신 " + coUpd + "곳");
+      if (hasApps) only.push("앱 모음 새로 " + appAdd + "곳, 갱신 " + appUpd + "곳");
+      msg.textContent = "✅ " + only.join(" / ") + "만 가져왔습니다";
       return;
     }
     obj.items.forEach(function(src){
@@ -10910,7 +11218,8 @@ window.JMADM = (function(){
     persist(); merge(); paintList(); paintJson();
     msg.style.color = "#14532D";
     msg.textContent = "✅ 가져오기 완료 — 매물 새로 " + added + "건, 갱신 " + upd + "건" +
-      (hasCo ? (" / 공동중개 " + coAdd + "곳 추가, " + coUpd + "곳 갱신") : "");
+      (hasCo ? (" / 공동중개 " + coAdd + "곳 추가, " + coUpd + "곳 갱신") : "") +
+      (hasApps ? (" / 앱 모음 " + appAdd + "곳 추가, " + appUpd + "곳 갱신") : "");
   }
   function doneText(){
     var arr = A.items.filter(function(it){ return it.status === "done"; });
@@ -11191,6 +11500,7 @@ window.JMADM = (function(){
   function open(){
     load();
     coLoad();
+    appLoad();
     if (!ov) build();
     paintCoOptions();
     merge();
@@ -11200,6 +11510,7 @@ window.JMADM = (function(){
     paintHead();
     paintList();
     paintJson();
+    paintApps();
   }
   function close(){
     if (ov) ov.hidden = true;
