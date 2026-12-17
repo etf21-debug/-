@@ -8125,6 +8125,18 @@ document.addEventListener("keydown", function (e) {
   .jmad-btns button{flex:1;border:0;border-radius:11px;padding:12px 8px;font-size:13px;font-weight:900;cursor:pointer}
   .jmad-ok{background:var(--navy-900);color:#F0DC9A}
   .jmad-no{background:#F1EDE5;color:#5B564C}
+  /* ⏰ 오전 09:00~10:30 '오늘의 첫 업무' 배너 (2026-12-18 사용자 지시 — 매일 메시지 대신 관리자 화면 상단 배너) */
+  .jmad-daily{position:fixed;left:0;right:0;top:0;z-index:170;padding:10px 12px 9px;
+    background:linear-gradient(135deg,#3A2A06,#7A5A12);color:#FFF6DA;
+    border-bottom:2px solid var(--gold-400);box-shadow:0 10px 24px rgba(4,17,15,.35)}
+  .jmad-daily[hidden]{display:none !important}
+  .jmad-daily-t{font-size:10.5px;font-weight:900;color:#FFE28A;letter-spacing:-.2px}
+  .jmad-daily-b{font-size:12px;font-weight:800;line-height:1.55;margin:3px 0 8px}
+  .jmad-daily-b b{color:#FFE28A;font-weight:900}
+  .jmad-daily-a{display:flex;gap:6px}
+  .jmad-daily-a button{flex:1 1 auto;border:1px solid rgba(255,246,218,.45);background:rgba(255,246,218,.12);
+    color:#FFF6DA;border-radius:9px;padding:8px 9px;font-size:11px;font-weight:900;cursor:pointer;min-height:36px}
+  .jmad-daily-a button#jmadDailyMute{background:#FFE28A;color:#3A2A06;border-color:#FFE28A}
 </style>
 <script>
 /* ===== 🔐 관리자 전용 · 매물 출처·중개업자 확인 (JMAD:START) =====
@@ -8174,6 +8186,7 @@ document.addEventListener("keydown", function (e) {
     if(badge && badge.parentNode) badge.parentNode.removeChild(badge);
     badge = null;
     closeDetail();
+    kDailyHide();
   }
   function unlock(){
     on = true;
@@ -8181,7 +8194,62 @@ document.addEventListener("keydown", function (e) {
     document.body.classList.add("jm-admin");
     makeBadge();
     closePin();
+    kDailyCheck();               /* ⏰ 오전 09:00~10:30 이면 첫 업무 배너를 띄운다 */
   }
+  /* ══════════ ⏰ 오늘의 첫 업무 배너 (오전 09:00 ~ 10:30 · 관리자 모드에서만) ══════════
+     · 2026-12-18 사용자 지시 : 매일 메시지를 보내면 부담이 되니, 관리자 화면에 들어오면
+       그 시간대에만 자동으로 배너가 뜨게 한다.
+     · 닫기 = 이번 화면에서만 숨김 / 오늘 하루 다시 보지 않기 = 오늘 날짜를 저장해 하루 종일 숨김 */
+  var DAILY_KEY = "kakaojangmi_daily_firsttask_hide_v1";
+  var dailyBox = null;
+  function kTwo(n){ return (n < 10 ? "0" : "") + n; }
+  function kDailyToday(){
+    var d = new Date();
+    return d.getFullYear() + "-" + kTwo(d.getMonth() + 1) + "-" + kTwo(d.getDate());
+  }
+  function kDailyHiddenToday(){
+    var v = "";
+    try { v = localStorage.getItem(DAILY_KEY) || ""; } catch (e){ v = ""; }
+    return v === kDailyToday();
+  }
+  function kDailyInWindow(){
+    var now = new Date(), m = now.getHours() * 60 + now.getMinutes();
+    return m >= 9 * 60 && m <= 10 * 60 + 30;
+  }
+  function kDailyBuild(){
+    dailyBox = el("div", "jmad-daily");
+    dailyBox.id = "jmadmDailyBanner";
+    dailyBox.hidden = true;
+    dailyBox.appendChild(el("div", "jmad-daily-t", "⏰ 오늘의 첫 업무"));
+    var b = el("div", "jmad-daily-b");
+    b.innerHTML = "손님 문의·모니터링이 몰리기 전에 어제 <b>계약완료·거래중지</b> 매물을 먼저 <b>비공개(삭제)</b> 처리해 주세요!";
+    dailyBox.appendChild(b);
+    var act = el("div", "jmad-daily-a");
+    var x = el("button", null, "닫기"); x.type = "button";
+    x.setAttribute("aria-label", "오늘의 첫 업무 알림 닫기");
+    x.addEventListener("click", kDailyHide);
+    var mute = el("button", null, "오늘 하루 다시 보지 않기"); mute.type = "button"; mute.id = "jmadDailyMute";
+    mute.addEventListener("click", function(){
+      try { localStorage.setItem(DAILY_KEY, kDailyToday()); } catch (e){}
+      kDailyHide();
+    });
+    act.appendChild(x); act.appendChild(mute);
+    dailyBox.appendChild(act);
+    document.body.appendChild(dailyBox);
+    return dailyBox;
+  }
+  function kDailyHide(){
+    if (dailyBox){
+      if (dailyBox.parentNode) dailyBox.parentNode.removeChild(dailyBox);
+      dailyBox = null;
+    }
+  }
+  function kDailyCheck(){
+    if (!kDailyInWindow() || kDailyHiddenToday()){ kDailyHide(); return; }
+    if (!dailyBox) kDailyBuild();
+    dailyBox.hidden = false;
+  }
+
   function closePin(){ if(pinBox && pinBox.parentNode){ pinBox.parentNode.removeChild(pinBox); } pinBox = null; }
   function closeDetail(){ if(detailBox && detailBox.parentNode){ detailBox.parentNode.removeChild(detailBox); } detailBox = null; }
 
@@ -8372,7 +8440,7 @@ document.addEventListener("keydown", function (e) {
   function init(){
     bindTaps();
     bindCards();
-    if(readFlag()){ on = true; document.body.classList.add("jm-admin"); makeBadge(); }
+    if(readFlag()){ on = true; document.body.classList.add("jm-admin"); makeBadge(); kDailyCheck(); }
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
