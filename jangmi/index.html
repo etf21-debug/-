@@ -1947,7 +1947,10 @@ window.OFFICE_CONFIG = {
   visitorEndpoint: "https://script.google.com/macros/s/AKfycbz4H-qc9wZ6t7paGvLveF8VxDheH30n1JOfAQF1pWlRjA31ljWvsSbyYgXz6yIfzddo/exec",
   visitorSheetUrl: "https://docs.google.com/spreadsheets/d/1g95_3hfo6uvuU98vw8ITDgrc2MgCZYj7frTYtcls4HQ/edit",
   visitorSheetName: "장미부동산 익명 방문통계 DB",
-  visitorSummary: true
+  visitorSummary: true,
+  /* 📋 무료 종합재무·부동산 자동분석 → 본사 비공개 구글시트(POST 전용 · 공개 조회 없음) */
+  vipEndpoint: "https://script.google.com/macros/s/AKfycbyH9tW6p5rHvPqgjvlkzGXE12jF_eHmUpC3uJZxnSNhDKPtEGovTX5RQJsfEzVDdJpzOA/exec",
+  vipSheetUrl: "https://docs.google.com/spreadsheets/d/13HdhQviz2AIJ7JMyPYMI5UhPBrAY35buv-xh3ywzNp8/edit"
 };
 </script>
 <!-- ① 🛡️ 1단계 : 열람 목적 동의 게이트 (동의 전에는 이 화면만 보입니다 · 코드 입력 없음) -->
@@ -2163,6 +2166,283 @@ window.OFFICE_CONFIG = {
 
 <div class="rp-toast" id="rpToast" role="status" aria-live="polite"></div>
 <!-- ══════════ 💎 장미 R-Point (RPOINT:END) ══════════ -->
+<!-- ══════════ 📋 무료 종합재무·부동산 자동분석 (VIP:CSS:START) ══════════ -->
+<style>
+/* 🎨 종합분석 — 도화·재물 팔레트(딥 에메랄드 · 샴페인 골드 · 로즈골드) */
+.vip-banner-wrap{padding-top:14px}
+.vip-banner{position:relative;display:flex;align-items:center;gap:11px;width:100%;text-align:left;cursor:pointer;
+  border:1.5px solid rgba(212,175,55,.66);border-radius:18px;padding:14px 14px 13px;
+  background:linear-gradient(135deg,#0B3229 0%,#0D3B34 46%,#155045 100%);
+  box-shadow:0 14px 34px -16px rgba(8,41,35,.85),inset 0 1px 0 rgba(255,255,255,.08);
+  font-family:inherit;color:#F4EEDC;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.vip-banner::after{content:"";position:absolute;inset:-40% -10% auto auto;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,.42),rgba(212,175,55,0) 70%);pointer-events:none}
+.vip-banner:active{transform:translateY(1px)}
+.vip-badge{position:absolute;top:0;right:0;background:linear-gradient(180deg,#F3E3A6,#D4AF37);color:#0B2A24;
+  font-size:10px;font-weight:900;letter-spacing:1px;padding:4px 10px 4px 12px;border-radius:0 16px 0 12px}
+.vip-bico{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;background:rgba(255,255,255,.09);border:1px solid rgba(212,175,55,.5)}
+.vip-btxt{flex:1 1 auto;min-width:0;display:block}
+.vip-btxt b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.5px;color:#FFF0BE;line-height:1.32}
+.vip-btxt b em{font-style:normal;font-size:11px;font-weight:900;color:#0B2A24;background:#F0DC9A;border-radius:6px;padding:1px 5px;margin-left:5px;vertical-align:2px}
+.vip-btxt i{display:block;margin-top:4px;font-style:normal;font-size:11px;font-weight:700;color:#D7E4DC;line-height:1.5}
+.vip-bchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.vip-bchips span{font-size:10px;font-weight:800;color:#FFE9A8;background:rgba(212,175,55,.16);
+  border:1px solid rgba(212,175,55,.4);border-radius:999px;padding:2px 7px;letter-spacing:-.2px}
+.vip-bgo{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#0B2A24;background:linear-gradient(180deg,#F5E7B4,#D4AF37);
+  border-radius:999px;padding:8px 12px;letter-spacing:-.2px;box-shadow:0 4px 12px rgba(169,130,44,.4)}
+
+/* ── 오버레이 · 카드 ── */
+.vip-ov{position:fixed;inset:0;z-index:10060;background:rgba(3,20,17,.82);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  display:flex;align-items:flex-end;justify-content:center;padding:0}
+.vip-ov[hidden]{display:none!important}
+@media(min-width:760px){.vip-ov{align-items:center;padding:20px}}
+.vip-card{width:100%;max-width:620px;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;
+  background:#FFFDF7;border-radius:20px 20px 0 0;border:1px solid #E4DCC8;overflow:hidden;
+  box-shadow:0 -16px 60px rgba(3,20,17,.6)}
+@media(min-width:760px){.vip-card{max-height:88vh;border-radius:20px}}
+.vip-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;padding:13px 14px 10px;
+  background:linear-gradient(135deg,#0B3229,#0D3B34 60%,#155045);color:#F4EEDC}
+.vip-kicker{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.3px;color:#FFE9A8;
+  background:rgba(212,175,55,.17);border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:2px 8px}
+.vip-head h3{margin:5px 0 0;font-size:15.5px;font-weight:900;letter-spacing:-.5px;color:#FFF0BE;line-height:1.3}
+.vip-x{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.13);color:#F4EEDC;
+  font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1}
+
+/* ── 진행 바 · 완성도 ── */
+.vip-meter{padding:9px 14px 9px;background:#F6F1E4;border-bottom:1px solid #E7DFCC}
+.vip-steps{display:flex;gap:4px;margin-bottom:7px}
+.vip-st{flex:1 1 0;min-width:0;text-align:center;font-size:10px;font-weight:900;letter-spacing:-.3px;color:#8A8477;
+  background:#FFFDF8;border:1px solid #E4DCC8;border-radius:8px;padding:5px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vip-st.on{color:#0B2A24;background:linear-gradient(180deg,#F7ECC9,#E7D08F);border-color:#D4AF37}
+.vip-st.done{color:#0B6B4F;background:#EAF6EF;border-color:#BFE3CD}
+.vip-bar{height:7px;border-radius:99px;background:#E7DFCC;overflow:hidden}
+.vip-bar i{display:block;height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,#0D3B34,#1C7A63 55%,#D4AF37);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.vip-mtxt{margin:6px 0 0;font-size:11px;font-weight:800;color:#6B6A60;letter-spacing:-.2px}
+.vip-mtxt b{color:#0B6B4F;font-size:12px}
+.vip-mtxt span{color:#A9822C;font-weight:900}
+.vip-mtxt span.ok{color:#0B6B4F}
+
+/* ── 본문 · 단계 ── */
+.vip-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:13px 14px 16px;min-height:0}
+.vip-step{animation:vipIn .28s ease both}
+@keyframes vipIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.vip-h{display:flex;align-items:center;gap:7px;margin:0 0 3px;font-size:13.5px;font-weight:900;color:#0A2E29;letter-spacing:-.4px}
+.vip-h b{color:#0B6B4F}
+.vip-sub{margin:0 0 10px;font-size:11px;font-weight:700;color:#6B6A60;line-height:1.55}
+.vip-f{display:block;margin:0 0 10px}
+.vip-f>span{display:block;margin-bottom:5px;font-size:11.5px;font-weight:900;color:#3F4A44;letter-spacing:-.2px}
+.vip-f>span em{font-style:normal;color:#C85A53;font-weight:900}
+.vip-f input[type=text],.vip-f input[type=tel],.vip-f input[type=date],.vip-f input[type=number],.vip-f input[type=month]{
+  width:100%;border:1.5px solid #E0D8C6;border-radius:11px;padding:11px 12px;font-family:inherit;font-size:14px;font-weight:700;
+  color:#1B241F;background:#fff;outline:0}
+.vip-f input:focus{border-color:#0D3B34;box-shadow:0 0 0 3px rgba(13,59,52,.1)}
+.vip-f input::placeholder{color:#B3AFA2;font-weight:600}
+.vip-f select{width:100%;border:1.5px solid #E0D8C6;border-radius:11px;padding:11px 12px;font-family:inherit;font-size:13px;
+  font-weight:800;color:#1B241F;background:#fff;outline:0}
+.vip-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vip-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+
+/* 칩 */
+.vip-g{margin:0 0 11px}
+.vip-g>span{display:flex;align-items:center;gap:5px;margin-bottom:6px;font-size:11.5px;font-weight:900;color:#3F4A44;letter-spacing:-.2px}
+.vip-g>span i{font-style:normal;font-size:9.5px;font-weight:800;color:#A9822C;background:#FBF3DC;border:1px solid #EBD9A2;border-radius:999px;padding:1px 6px}
+.vip-chips{display:flex;flex-wrap:wrap;gap:5px}
+.vip-chip{border:1.5px solid #E0D8C6;background:#FFFDF8;color:#4B5248;border-radius:11px;padding:9px 10px;cursor:pointer;
+  font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.3px;line-height:1.2;transition:transform .12s,background .12s}
+.vip-chip:active{transform:scale(.97)}
+.vip-chip.on{background:linear-gradient(180deg,#12564A,#0D3B34);color:#FFF0BE;border-color:#0D3B34;
+  box-shadow:0 6px 16px -10px rgba(8,41,35,.9)}
+.vip-chip.on::before{content:"✓ ";font-weight:900;color:#F0DC9A}
+.vip-chip small{display:block;margin-top:2px;font-size:9px;font-weight:700;opacity:.75}
+
+/* 동의 */
+.vip-agree{display:flex;gap:8px;align-items:flex-start;margin:4px 0 8px;padding:10px;border-radius:11px;
+  background:#F6F1E4;border:1.5px solid #E4DCC8;cursor:pointer}
+.vip-agree input{margin:2px 0 0;width:17px;height:17px;flex:0 0 auto;accent-color:#0D3B34}
+.vip-agree span{font-size:10.5px;font-weight:700;color:#5F5B51;line-height:1.55;letter-spacing:-.2px}
+.vip-agree span b{color:#0A2E29;font-weight:900}
+.vip-agree.on{border-color:#0D3B34;background:#EAF6EF}
+.vip-priv{margin:0 0 9px;font-size:9.5px;font-weight:700;color:#8A8477;line-height:1.6}
+.vip-priv b{color:#5F5B51}
+.vip-err{margin:6px 0 0;font-size:11px;font-weight:900;color:#C85A53;min-height:0}
+.vip-hint{margin:0 0 9px;padding:8px 10px;border-radius:10px;background:#F0F7F2;border:1px solid #C9E4D4;
+  font-size:10.5px;font-weight:800;color:#14532D;line-height:1.55}
+.vip-hint b{color:#0B6B4F}
+
+/* 하단 버튼 */
+.vip-foot{flex:0 0 auto;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));
+  background:#FFFDF7;border-top:1px solid #EDE6D8}
+.vip-foot.one{grid-template-columns:1fr}
+.vip-prev{border:1.5px solid #E0D8C6;background:#FFFDF8;color:#5F5B51;border-radius:13px;padding:13px 15px;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.2px}
+.vip-next{border:0;border-radius:13px;padding:13px 12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:900;
+  letter-spacing:-.3px;color:#0B2A24;background:linear-gradient(180deg,#F5E7B4,#D4AF37);box-shadow:0 8px 20px rgba(169,130,44,.36)}
+.vip-next:active{transform:translateY(1px)}
+.vip-next[disabled]{opacity:.45;box-shadow:none;cursor:default}
+
+/* ── 결과 : 점수판 ── */
+.vip-report{animation:vipIn .3s ease both}
+.vip-hero{position:relative;border-radius:16px;padding:14px;color:#F4EEDC;overflow:hidden;
+  background:linear-gradient(135deg,#0B3229,#0D3B34 55%,#1A5C4E);border:1px solid rgba(212,175,55,.55)}
+.vip-hero::after{content:"";position:absolute;inset:-30% -20% auto auto;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,.36),rgba(212,175,55,0) 70%)}
+.vip-grade{display:flex;align-items:center;gap:10px}
+.vip-gico{flex:0 0 auto;width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:27px;background:linear-gradient(160deg,rgba(240,220,154,.95),rgba(212,175,55,.8));
+  box-shadow:0 8px 22px -8px rgba(212,175,55,.9);animation:vipPop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes vipPop{0%{transform:scale(.4) rotate(-12deg);opacity:0}60%{transform:scale(1.12) rotate(3deg)}100%{transform:none;opacity:1}}
+.vip-gtxt b{display:block;font-size:22px;font-weight:900;letter-spacing:-.8px;color:#FFF0BE;line-height:1.15}
+.vip-gtxt b small{font-size:12px;font-weight:900;color:#0B2A24;background:#F0DC9A;border-radius:7px;padding:1px 7px;margin-left:6px;vertical-align:4px}
+.vip-gtxt i{display:block;margin-top:3px;font-style:normal;font-size:11.5px;font-weight:800;color:#D6E6DE;letter-spacing:-.2px}
+.vip-total{margin-top:11px;display:flex;align-items:flex-end;gap:6px}
+.vip-total b{font-size:34px;font-weight:900;letter-spacing:-1.5px;color:#FFE9A8;line-height:1}
+.vip-total span{font-size:11px;font-weight:800;color:#BFD6CC;padding-bottom:4px}
+.vip-4x{margin-top:12px;display:grid;gap:9px}
+.vip-idx{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.28);border-radius:11px;padding:8px 10px}
+.vip-idx .t{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:900;color:#EAF2ED;letter-spacing:-.2px}
+.vip-idx .t em{font-style:normal;font-size:10px;font-weight:800;color:#CBBE93}
+.vip-idx .v{font-size:15px;font-weight:900;color:#FFE9A8;font-variant-numeric:tabular-nums}
+.vip-idx .track{margin-top:5px;height:7px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.vip-idx .track i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#F0DC9A,#D4AF37 60%,#C08C3A);transition:width .9s cubic-bezier(.2,.9,.2,1)}
+.vip-sec{margin-top:12px;border:1px solid #E7DFCC;border-radius:14px;background:#fff;overflow:hidden}
+.vip-sec>h4{margin:0;padding:10px 12px;font-size:12px;font-weight:900;letter-spacing:-.3px;color:#0B2A24;
+  background:linear-gradient(180deg,#F7F2E6,#F1EADA);border-bottom:1px solid #EDE6D8;display:flex;align-items:center;gap:6px}
+.vip-sec>h4 em{font-style:normal;margin-left:auto;font-size:10px;font-weight:800;color:#8A8477}
+.vip-sec .in{padding:10px 12px 11px}
+.vip-kv{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:11.5px}
+.vip-kv dt{font-weight:800;color:#6B6A60;white-space:nowrap}
+.vip-kv dd{margin:0;font-weight:900;color:#1B241F;letter-spacing:-.2px}
+.vip-kv dd b{color:#0B6B4F}
+.vip-kv dd.hi{color:#A9822C}
+.vip-note{margin:8px 0 0;font-size:10px;font-weight:700;color:#8A8477;line-height:1.6}
+.vip-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.vip-tags span{font-size:10px;font-weight:800;color:#0B6B4F;background:#EAF6EF;border:1px solid #BFE3CD;border-radius:999px;padding:2px 7px}
+.vip-tags span.warn{color:#8A4B12;background:#FFF3E6;border-color:#F0C79A}
+.vip-tags span.gold{color:#7A5C15;background:#FBF3DC;border-color:#EBD9A2}
+.vip-reco{display:grid;gap:7px;margin-top:8px}
+.vip-rc{display:block;width:100%;text-align:left;border:1px solid #E4DCC8;border-radius:12px;background:#FFFDF8;
+  padding:9px 11px;cursor:pointer;font-family:inherit}
+.vip-rc:active{transform:translateY(1px)}
+.vip-rc b{display:block;font-size:12px;font-weight:900;color:#0A2E29;letter-spacing:-.3px}
+.vip-rc i{display:block;margin-top:2px;font-style:normal;font-size:10.5px;font-weight:700;color:#6B6A60}
+.vip-rc em{display:inline-block;margin-top:4px;font-style:normal;font-size:10px;font-weight:900;color:#7A5C15;
+  background:#FBF3DC;border:1px solid #EBD9A2;border-radius:999px;padding:1px 7px}
+.vip-cta{display:grid;gap:7px;margin-top:12px}
+.vip-cta button,.vip-cta a{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border-radius:13px;
+  padding:13px 10px;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.3px;cursor:pointer;text-decoration:none;border:0}
+.vip-cta .p1{background:linear-gradient(180deg,#12564A,#0D3B34);color:#FFF0BE;box-shadow:0 8px 20px -12px rgba(8,41,35,.9)}
+.vip-cta .p2{background:linear-gradient(180deg,#F5E7B4,#D4AF37);color:#0B2A24;box-shadow:0 8px 20px -12px rgba(169,130,44,.9)}
+.vip-cta .p3{background:#FFFDF8;color:#0B3A31;border:1.5px solid #0D3B34}
+.vip-cta .p4{background:#F6F1E4;color:#5F5B51;border:1.5px solid #E0D8C6}
+.vip-fine{margin:10px 0 0;padding:9px 10px;border-radius:10px;background:#FAF7F0;border:1px solid #EDE6D8;
+  font-size:9.5px;font-weight:700;color:#7A7565;line-height:1.62}
+.vip-fine b{color:#A8433C}
+.vip-ok{margin:9px 0 0;padding:10px;border-radius:11px;background:#EAF6EF;border:1.5px solid #BFE3CD;
+  font-size:11.5px;font-weight:900;color:#0B6B4F;line-height:1.55}
+.vip-ok small{display:block;margin-top:3px;font-size:10px;font-weight:700;color:#3F6B57}
+.vip-warnbox{margin:9px 0 0;padding:10px;border-radius:11px;background:#FFF3E6;border:1.5px solid #F0C79A;
+  font-size:10.5px;font-weight:800;color:#8A4B12;line-height:1.6}
+
+/* ── 관리자 👤 고객관리 ── */
+.jmcrm-top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.jmcrm-stat{flex:1 1 30%;min-width:88px;background:#F3EEE0;border:1px solid #E4DCC8;border-radius:11px;padding:8px 9px}
+.jmcrm-stat b{display:block;font-size:16px;font-weight:900;color:#0D3B34;line-height:1.1}
+.jmcrm-stat i{display:block;margin-top:2px;font-style:normal;font-size:10px;font-weight:800;color:#8A8477}
+.jmcrm-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+.jmcrm-btns button,.jmcrm-btns a{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:11px;
+  padding:11px 6px;font-family:inherit;font-size:11.5px;font-weight:900;text-decoration:none;cursor:pointer;letter-spacing:-.2px}
+.jmcrm-btns .sheet{background:#F0DC9A;color:#0B2A24;border:1px solid #D4AF37}
+.jmcrm-btns .ghost{background:#FFFDF8;color:#4B5248;border:1.5px solid #E0D8C6}
+.jmcrm-form{background:#F7F2E6;border:1px solid #E4DCC8;border-radius:13px;padding:10px;margin:9px 0}
+.jmcrm-form .r{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.jmcrm-form label{display:block;font-size:10.5px;font-weight:900;color:#5F5B51}
+.jmcrm-form input,.jmcrm-form select,.jmcrm-form textarea{width:100%;margin-top:3px;border:1.5px solid #E0D8C6;border-radius:9px;
+  padding:8px 9px;font-family:inherit;font-size:12px;font-weight:700;background:#fff;outline:0}
+.jmcrm-form textarea{min-height:54px;resize:vertical}
+.jmcrm-form .save{width:100%;margin-top:4px;border:0;border-radius:11px;padding:11px;font-family:inherit;font-size:12.5px;
+  font-weight:900;color:#0B2A24;background:linear-gradient(180deg,#F5E7B4,#D4AF37);cursor:pointer}
+.jmcrm-list{display:grid;gap:7px;margin-top:9px}
+.jmcrm-card{border:1px solid #E4DCC8;border-radius:12px;background:#FFFDF8;padding:10px}
+.jmcrm-card h5{margin:0 0 3px;font-size:12.5px;font-weight:900;color:#0A2E29;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.jmcrm-card .st{font-size:9.5px;font-weight:900;border-radius:999px;padding:2px 7px;border:1px solid}
+.jmcrm-card .st.new{color:#8A4B12;background:#FFF3E6;border-color:#F0C79A}
+.jmcrm-card .st.plan{color:#0B5C87;background:#E8F2FA;border-color:#B9D6EC}
+.jmcrm-card .st.go{color:#0B6B4F;background:#EAF6EF;border-color:#BFE3CD}
+.jmcrm-card .st.done{color:#5F5B51;background:#F1EBDD;border-color:#DDD3C0}
+.jmcrm-card .meta{font-size:10.5px;font-weight:700;color:#6B6A60;line-height:1.6;margin:2px 0 6px;word-break:break-all}
+.jmcrm-card .meta b{color:#3F4A44}
+.jmcrm-card .acts{display:flex;flex-wrap:wrap;gap:4px}
+.jmcrm-card .acts button,.jmcrm-card .acts a{font-family:inherit;font-size:10.5px;font-weight:900;border-radius:8px;padding:6px 8px;
+  cursor:pointer;text-decoration:none;border:1px solid #E0D8C6;background:#FFFDF8;color:#4B5248}
+.jmcrm-card .acts .tel{border-color:#BFE3CD;background:#EAF6EF;color:#0B6B4F}
+.jmcrm-card .acts .del{border-color:#F0C79A;background:#FFF3E6;color:#8A4B12}
+.jmcrm-empty{padding:16px 10px;text-align:center;font-size:11.5px;font-weight:800;color:#8A8477;background:#F7F2E6;border-radius:12px}
+.jmcrm-fine{margin-top:9px;font-size:9.5px;font-weight:700;color:#8A8477;line-height:1.6}
+</style>
+<!-- ══════════ 📋 무료 종합재무·부동산 자동분석 (VIP:CSS:END) ══════════ -->
+
+<!-- ══════════ 📋 무료 종합재무·부동산 자동분석 — 배너 (VIP:HTML:START) ══════════ -->
+<div class="wrap vip-banner-wrap">
+  <button class="vip-banner" type="button" id="vipOpen" aria-haspopup="dialog" aria-controls="vipOv"
+          aria-label="무료 종합분석 의뢰 — 사주·입지·실거래·대출·세금·재무·보험 60초 진단">
+    <span class="vip-badge">FREE</span>
+    <span class="vip-bico" aria-hidden="true">📋</span>
+    <span class="vip-btxt">
+      <b>무료 종합분석 의뢰 <em>+100 P</em></b>
+      <i>사주·입지·실거래·대출·세금·재무·보험 — 60초면 내 등급이 나옵니다</i>
+      <span class="vip-bchips"><span>🔮 사주</span><span>📍 입지</span><span>🏦 대출·세금</span><span>📈 재무·보험</span></span>
+    </span>
+    <span class="vip-bgo">시작</span>
+  </button>
+</div>
+
+<div class="vip-ov" id="vipOv" role="dialog" aria-modal="true" aria-labelledby="vipTitle" hidden>
+  <div class="vip-card" role="document">
+    <div class="vip-head">
+      <div>
+        <span class="vip-kicker">📋 무료 종합재무·부동산 자동분석</span>
+        <h3 id="vipTitle">내 등급 60초 진단 · 사주부터 보험까지</h3>
+      </div>
+      <button class="vip-x" type="button" id="vipClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="vip-meter">
+      <div class="vip-steps" id="vipSteps">
+        <span class="vip-st on" data-st="1">1/3 기본</span>
+        <span class="vip-st" data-st="2">2/3 자산·보험</span>
+        <span class="vip-st" data-st="3">3/3 매물</span>
+        <span class="vip-st" data-st="4">🏆 결과</span>
+      </div>
+      <div class="vip-bar"><i id="vipBarFill"></i></div>
+      <p class="vip-mtxt"><b id="vipPct">0%</b> 분석 완성도 <span id="vipWait">· +100 P 대기중</span></p>
+    </div>
+    <div class="vip-body" id="vipBody"></div>
+    <div class="vip-foot" id="vipFoot">
+      <button class="vip-prev" type="button" id="vipPrev" hidden>← 이전</button>
+      <button class="vip-next" type="button" id="vipNext">다음 단계 →</button>
+    </div>
+  </div>
+</div>
+<!-- ══════════ 📋 무료 종합재무·부동산 자동분석 — 배너 (VIP:HTML:END) ══════════ -->
+<!-- ══════════ 🏅 내 응원 스포츠 (SPORTS:HTML:START) ══════════ -->
+<div class="wrap spo-wrap">
+  <div class="spo-bar" id="spoBar" role="group" aria-label="내 응원 스포츠 선택">
+    <span class="spo-k">🏅 내 응원 스포츠</span>
+    <div class="spo-list" id="spoList">
+      <button type="button" class="spo-b" data-spo="baseball" aria-pressed="false">⚾ 야구</button>
+      <button type="button" class="spo-b" data-spo="soccer" aria-pressed="false">⚽ 축구</button>
+      <button type="button" class="spo-b" data-spo="volley" aria-pressed="false">🏐 배구</button>
+      <button type="button" class="spo-b" data-spo="basket" aria-pressed="false">🏀 농구</button>
+      <button type="button" class="spo-b" data-spo="golf" aria-pressed="false">⛳ 골프</button>
+    </div>
+    <span class="spo-hint" id="spoHint">고르면 머문 시간마다 축하 이벤트가 터집니다</span>
+  </div>
+</div>
+<!-- ══════════ 🏅 내 응원 스포츠 (SPORTS:HTML:END) ══════════ -->
+
+
 <!-- ══════════ 🎯 오늘의 급매 3파전 + 📸 현장 실사 사진 (WAY3:START) ══════════ -->
 <style>
 /* 🎯 오늘의 급매 3파전 */
@@ -10744,6 +11024,7 @@ window.JMADM = (function(){
       '<button type="button" class="jmadm-tab" data-tab="apps">🏢 앱 모음 <em id="jmadmAppCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="vid">📺 영상 비공개 <em id="jmadmVidCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="w3">🎯 급매 3파전 <em id="jmadmW3Cnt">0</em></button>' +
+      '<button type="button" class="jmadm-tab" data-tab="crm">👤 고객관리 <em id="jmadmCrmCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="sync">📤 반영·영업자료</button>' +
       '</div>';
   }
@@ -11455,6 +11736,7 @@ window.JMADM = (function(){
       '<div class="jmadm-view" id="jmadmViewVid" hidden>' + vidHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewRev" hidden><div id="jmrevRoot"></div></div>' +
       '<div class="jmadm-view" id="jmadmViewW3" hidden><div id="jmw3Root"></div></div>' +
+      '<div class="jmadm-view" id="jmadmViewCrm" hidden><div id="jmcrmRoot"></div></div>' +
       '</div>' +
       '<div class="jmadm-foot2">' +
         '<button type="button" id="jmAdmVis">👀 방문자 현황</button>' +
@@ -11696,6 +11978,7 @@ window.JMADM = (function(){
     $("jmadmViewVid").hidden = (A.tab !== "vid");
     if ($("jmadmViewRev")) $("jmadmViewRev").hidden = (A.tab !== "rev");
     if ($("jmadmViewW3")) $("jmadmViewW3").hidden = (A.tab !== "w3");
+    if ($("jmadmViewCrm")) $("jmadmViewCrm").hidden = (A.tab !== "crm");
     if (A.tab === "list") paintList();
     if (A.tab === "sync") paintJson();
     if (A.tab === "co"){ paintCo(); paintCoOptions(); }
@@ -11703,6 +11986,7 @@ window.JMADM = (function(){
     if (A.tab === "vid") paintVid();
     if (A.tab === "rev" && window.JMREV) window.JMREV.paint();
     if (A.tab === "w3" && window.JMW3) window.JMW3.paint();
+    if (A.tab === "crm" && window.JMCRM) window.JMCRM.paint();
     if (A.tab === "form") paintGuard();
     try { ov.querySelector(".jmadm-card").scrollIntoView({ block: "start" }); } catch (e){}
   }
@@ -12740,9 +13024,13 @@ window.JMADM = (function(){
     vote:   { p: 20,  max: 1, ico: "🎯", name: "급매 3파전 투표", note: "후보 1곳에 투표 (라운드 1회)" },
     photo:  { p: 50,  max: 3, ico: "📸", name: "현장 실사 사진 등록", note: "직접 촬영 사진 · 하루 3회" },
     video:  { p: 80,  max: 2, ico: "🎥", name: "현장 실사 동영상 등록", note: "직접 촬영 동영상 · 하루 2회" },
-    hit:    { p: 200, max: 1, ico: "🏆", name: "급매 3파전 적중 보너스", note: "우승 매물을 맞혔을 때" }
+    hit:    { p: 200, max: 1, ico: "🏆", name: "급매 3파전 적중 보너스", note: "우승 매물을 맞혔을 때" },
+    vip:    { p: 100, max: 1, ico: "📋", name: "무료 종합분석 의뢰", note: "사주·입지·실거래·대출·세금·재무·보험 · 하루 1회" },
+    dwell1: { p: 5,   max: 1, ico: "⚾", name: "1분 머무름 축하", note: "응원 스포츠 · 하루 1회" },
+    dwell3: { p: 10,  max: 1, ico: "🎯", name: "3분 머무름 축하", note: "응원 스포츠 · 하루 1회" },
+    dwell5: { p: 15,  max: 1, ico: "🏆", name: "5분 MVP 완주", note: "응원 스포츠 · 하루 1회" }
   };
-  var ORDER = ["search", "saju", "detail", "shorts", "vote", "photo", "video", "hit"];
+  var ORDER = ["search", "saju", "detail", "shorts", "vote", "photo", "video", "hit", "vip", "dwell1", "dwell3", "dwell5"];
   var GRADES = [
     { min: 700, ico: "💎", name: "VIP",  note: "신규 매물·급매 최우선 안내" },
     { min: 300, ico: "🥇", name: "골드", note: "신규 급매 우선 안내" },
@@ -14861,5 +15149,1478 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
 })();
 </script>
 <!-- ══════════ 📊 익명 방문통계 (JMDB:END) ══════════ -->
+<!-- ══════════ 📋 무료 종합재무·부동산 자동분석 컨트롤러 (VIP:JS:START) ══════════
+     · 고객 화면 4단계 위저드(1~3 입력 → 4 결과) + 종합 점수판
+     · 개인정보: 이 브라우저에는 '내가 방금 조회한 리포트'만 저장합니다(다른 고객 정보 없음).
+     · 접수: 본사 비공개 구글시트(POST 전용 웹앱)로만 전송 · 공개 조회 경로 없음
+     · 보험·세금·대출·재무는 확정 권유가 아닌 1차 참고용 자동 시뮬레이션입니다. -->
+<script>
+(function(){
+  "use strict";
+
+  var CFG   = window.OFFICE_CONFIG || {};
+  var EP    = CFG.vipEndpoint || "";
+  var SHEET = CFG.vipSheetUrl || "https://docs.google.com/spreadsheets/d/13HdhQviz2AIJ7JMyPYMI5UhPBrAY35buv-xh3ywzNp8/edit";
+  var TELTX = CFG.tel || "061-684-2220";
+  var TEL   = TELTX.replace(/[^0-9]/g, "");
+  var REP   = CFG.repName || "유옥";
+  var SITE  = CFG.siteRoot || "https://wangpro.kr/jangmi/";
+  var K_LAST = "jangmi_vip_last_v1";
+
+  /* ── 선택지(원터치 칩 · 만원 단위 중간값으로 계산) ── */
+  var NEEDS = [["bu","🏠 부동산 매수·갈아타기"],["money","📈 재무·복리 적립"],["ins","🛡 보험 점검"],["all","🧭 종합설계"]];
+  var CASH  = [["a","500만 미만",250],["b","500~2,000만",1250],["c","2,000~5,000만",3500],["d","5,000만~1억",7500],["e","1억~3억",20000],["f","3억 이상",40000]];
+  var STOCK = [["a","없음",0],["b","1,000만 미만",500],["c","1,000~5,000만",3000],["d","5,000만~1억",7500],["e","1억~3억",20000],["f","3억 이상",40000]];
+  var PROPS = [["0","없음",0],["1","1채",1],["2","2채",2],["3","3채 이상",3]];
+  var LOAN  = [["0","없음",0],["a","1억 미만",5000],["b","1~3억",20000],["c","3~5억",40000],["d","5억 이상",60000]];
+  var INCOME= [["a","3,000만 미만",2400],["b","3,000~5,000만",4000],["c","5,000~8,000만",6500],["d","8,000만~1.2억",10000],["e","1.2억 이상",15000]];
+  var SAVE  = [["a","30만 미만",15],["b","30~50만",40],["c","50~100만",75],["d","100~200만",150],["e","200만 이상",250]];
+  var INS   = [["sil","실손의료"],["cancer","암·건강"],["pen","연금·저축"],["life","종신"],["none","미가입·모름"]];
+  var PURPOSE = [["live","🏠 실거주"],["move","🔄 갈아타기"],["invest","📈 투자"]];
+  var PRICE_CHIPS = [[25000,"2.5억"],[30000,"3억"],[40000,"4억"],[50000,"5억"],[60000,"6억"],[80000,"8억"]];
+  var AREA_CHIPS  = [[59,"59㎡"],[74,"74㎡"],[84,"84㎡"],[101,"101㎡"],[135,"135㎡"]];
+
+  var S = null, built = false;
+
+  /* ── 도우미 ── */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function num(v){ var n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g,"")); return isFinite(n) ? n : 0; }
+  function digits(v){ return String(v || "").replace(/\D/g,""); }
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function won(w){
+    w = Math.round(num(w));
+    if (typeof window.jmcWon === "function") { try { return window.jmcWon(w); } catch(e){} }
+    var eok = Math.floor(w / 1e8), man = Math.round((w % 1e8) / 1e4);
+    return (eok > 0 ? eok + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만" : "") : man.toLocaleString("ko-KR") + "만");
+  }
+  function wonW(w){ return won(w) + " 원"; }
+  function pctTxt(n){ return Math.max(0, Math.min(100, Math.round(n))) + "%"; }
+  function mid(list, key){
+    for (var i = 0; i < list.length; i++) if (String(list[i][0]) === String(key)) return list[i][2];
+    return null;
+  }
+  /* 페이지 전역의 사주·실거래 자료는 const/let 으로 선언되어 있어 window에 없습니다.
+     typeof 가드로 안전하게 읽어 옵니다(파일이 바뀌어도 오류 없음). */
+  function ELEM_DIR(){ return (typeof ICH_ELEM_DIR !== "undefined") ? ICH_ELEM_DIR : {}; }
+  function ELEM_NUM(){ return (typeof ICH_ELEM_NUM !== "undefined") ? ICH_ELEM_NUM : {}; }
+  function ELEM_H(){ return (typeof ICH_ELEM_H !== "undefined") ? ICH_ELEM_H : {}; }
+  function FLOOR(){ return (typeof ICH_FLOOR !== "undefined") ? ICH_FLOOR : {}; }
+  function CTRL_BY(){ return (typeof ICH_CONTROLLED_BY !== "undefined") ? ICH_CONTROLLED_BY : {}; }
+  function TRADES(){ return (typeof REAL_TRADES !== "undefined" && REAL_TRADES) ? REAL_TRADES : null; }
+  function JEONSE(){ return (typeof REAL_JEONSE !== "undefined" && REAL_JEONSE) ? REAL_JEONSE : null; }
+  function labelOf(list, key){
+    for (var i = 0; i < list.length; i++) if (String(list[i][0]) === String(key)) return list[i][1];
+    return "";
+  }
+  function multiLabels(list, keys){
+    var out = [];
+    (keys || []).forEach(function(k){ var l = labelOf(list, k); if (l) out.push(l); });
+    return out.join(" · ");
+  }
+  function okPhone(v){ var d = digits(v); return d.length >= 9 && d.length <= 11; }
+  function ymd(){
+    var d = new Date();
+    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  }
+  function stamp(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " +
+           pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function blank(){
+    return { v: 1, step: 1, name: "", phone: "", birth: "", cal: "양", needs: [],
+             cash: "", stock: "", props: "", loan: "", income: "", save: "", ins: [],
+             pick: "", title: "", region: "", price: "", jeonse: "", excl: "", purpose: "",
+             consent: false, sent: null, at: 0 };
+  }
+  function loadLast(){
+    try {
+      var o = JSON.parse(localStorage.getItem(K_LAST) || "null");
+      return (o && o.v === 1) ? o : null;
+    } catch(e){ return null; }
+  }
+  function saveLast(o){ try { localStorage.setItem(K_LAST, JSON.stringify(o)); } catch(e){} }
+
+  /* ── 진행률 ── */
+  function pct(){
+    var p = 0;
+    if (String(S.name || "").trim().length > 1) p += 8;
+    if (okPhone(S.phone)) p += 10;
+    if (S.birth) p += 10;
+    if (S.needs.length) p += 7;
+    if (S.cash) p += 7;
+    if (S.stock) p += 6;
+    if (S.props) p += 5;
+    if (S.loan) p += 7;
+    if (S.income) p += 8;
+    if (S.save) p += 6;
+    if (S.ins.length) p += 6;
+    if (S.price || S.pick || S.title) p += 12;
+    if (S.excl) p += 4;
+    if (S.purpose) p += 4;
+    return Math.min(100, p);
+  }
+  function paintMeter(){
+    var p = pct(), done = !!S.sent;
+    var fill = $("vipBarFill"), tx = $("vipPct"), wait = $("vipWait");
+    if (fill) fill.style.width = (S.step === 4 ? 100 : p) + "%";
+    if (tx) tx.textContent = (S.step === 4 ? 100 : p) + "%";
+    if (wait){
+      if (done){ wait.textContent = "· +100 P 적립 완료"; wait.className = "ok"; }
+      else if (p >= 100){ wait.textContent = "· +100 P 받을 준비 완료"; wait.className = "ok"; }
+      else { wait.textContent = "· +100 P 대기중"; wait.className = ""; }
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("#vipSteps .vip-st"), function(b){
+      var st = parseInt(b.getAttribute("data-st"), 10);
+      b.classList.toggle("on", st === S.step);
+      b.classList.toggle("done", st < S.step);
+    });
+  }
+
+  /* ── 칩 그리기 ── */
+  function chips(g, list, sel, multi, extra){
+    var on = multi ? (sel || []) : [sel];
+    var h = '<div class="vip-chips">';
+    list.forEach(function(it){
+      var v = it[0], l = it[1], s = it[2];
+      var isOn = multi ? on.indexOf(v) >= 0 : String(on[0]) === String(v);
+      h += '<button class="vip-chip' + (isOn ? " on" : "") + '" type="button" role="button" aria-pressed="' + (isOn ? "true" : "false") +
+           '" data-vip-chip="1" data-g="' + esc(g) + '" data-v="' + esc(v) + '">' + esc(l) +
+           (extra && extra[v] ? "<small>" + esc(extra[v]) + "</small>" : "") + "</button>";
+    });
+    return h + "</div>";
+  }
+
+  /* ── 1단계 ── */
+  function step1(){
+    return '<div class="vip-step">' +
+      '<h4 class="vip-h">① <b>기본정보</b> · 30초</h4>' +
+      '<p class="vip-sub">성함·연락처만 있으면 분석이 시작됩니다. 생년월일을 넣으면 사주·오행까지 반영됩니다.</p>' +
+      '<label class="vip-f" for="vipName"><span>성함 <em>*</em></span>' +
+        '<input id="vipName" type="text" maxlength="20" placeholder="예: 김여수" autocomplete="name" value="' + esc(S.name) + '"></label>' +
+      '<label class="vip-f" for="vipPhone"><span>연락처 <em>*</em></span>' +
+        '<input id="vipPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel" value="' + esc(S.phone) + '"></label>' +
+      '<div class="vip-row">' +
+        '<label class="vip-f" for="vipBirth"><span>생년월일 <em>*</em></span>' +
+          '<input id="vipBirth" type="date" min="1930-01-01" max="2015-12-31" value="' + esc(S.birth) + '"></label>' +
+        '<div class="vip-f"><span>양력 / 음력</span>' +
+          '<div class="vip-chips">' +
+            '<button class="vip-chip' + (S.cal === "양" ? " on" : "") + '" type="button" data-vip-chip="1" data-g="cal" data-v="양">양력</button>' +
+            '<button class="vip-chip' + (S.cal === "음" ? " on" : "") + '" type="button" data-vip-chip="1" data-g="cal" data-v="음">음력</button>' +
+          '</div></div>' +
+      '</div>' +
+      '<div class="vip-g"><span>관심 분야 <i>복수 선택</i></span>' + chips("needs", NEEDS, S.needs, true) + '</div>' +
+      '<label class="vip-agree' + (S.consent ? " on" : "") + '" for="vipConsent">' +
+        '<input type="checkbox" id="vipConsent"' + (S.consent ? " checked" : "") + '>' +
+        '<span><b>[필수] 개인정보 수집·이용 동의</b><br>' +
+        '· 수집 항목: 성함 · 연락처 · 생년월일 · 관심 분야 · 자산·부채·보험 구간 · 관심 매물<br>' +
+        '· 수집 목적: 무료 종합분석 리포트 제공 및 1:1 상담 연결<br>' +
+        '· 보유 기간: 상담 종료 후 1년 이내(요청 시 즉시 파기)<br>' +
+        '· 제3자 제공: <b>없음</b> — 분석·상담 목적 외에는 사용하지 않습니다.<br>' +
+        '동의를 거부할 수 있으며, 이 경우 분석·상담이 제공되지 않습니다.</span>' +
+      '</label>' +
+      '<p class="vip-priv">만 14세 미만 아동의 정보는 받지 않습니다. 입력하신 정보는 <b>본사 비공개 DB(구글시트)</b>로만 전송되며, 이 브라우저에는 본인이 조회한 리포트만 남습니다.</p>' +
+      '<p class="vip-err" id="vipErr"></p>' +
+    '</div>';
+  }
+
+  /* ── 2단계 ── */
+  function step2(){
+    return '<div class="vip-step">' +
+      '<h4 class="vip-h">② <b>자산·부채·보험</b> · 눌러서 고르기만</h4>' +
+      '<p class="vip-sub">타이핑 없이 구간만 눌러 주세요. 대출 여력(DSR)·취득세·복리 적립을 이 값으로 계산합니다.</p>' +
+      '<div class="vip-g"><span>💰 가용 현금·예적금 <i>필수</i></span>' + chips("cash", CASH, S.cash, false) + '</div>' +
+      '<div class="vip-g"><span>📈 주식·ETF 자산 <i>선택</i></span>' + chips("stock", STOCK, S.stock, false) + '</div>' +
+      '<div class="vip-g"><span>🏠 보유 부동산·분양권 <i>선택</i></span>' + chips("props", PROPS, S.props, false) + '</div>' +
+      '<div class="vip-g"><span>🏦 기존 대출 잔액 <i>필수</i></span>' + chips("loan", LOAN, S.loan, false) + '</div>' +
+      '<div class="vip-g"><span>💵 연소득(세전) <i>필수</i></span>' + chips("income", INCOME, S.income, false) + '</div>' +
+      '<div class="vip-g"><span>📥 월 투자·저축 여력 <i>필수</i></span>' + chips("save", SAVE, S.save, false) + '</div>' +
+      '<div class="vip-g"><span>🛡 현재 보험 <i>복수 선택 · 없으면 ‘미가입·모름’</i></span>' + chips("ins", INS, S.ins, true) + '</div>' +
+      '<p class="vip-hint">선택하지 않은 항목은 <b>0원 기준</b>으로 계산합니다. 나중에 리포트에서 다시 의뢰할 수 있어요.</p>' +
+      '<p class="vip-err" id="vipErr"></p>' +
+    '</div>';
+  }
+
+  /* ── 3단계 ── */
+  function step3(){
+    var picks = [];
+    try {
+      var pool = (typeof window.publicPool === "function") ? window.publicPool() : [];
+      picks = (pool || []).slice(0, 60);
+    } catch(e){ picks = []; }
+    var opt = '<option value="">매물을 고르면 자동으로 채워집니다</option>';
+    picks.forEach(function(it, i){
+      var k = it.id || String(i);
+      opt += '<option value="' + esc(k) + '"' + (S.pick === String(k) ? " selected" : "") + '>' +
+             esc(String(it.title || "매물") + " · " + String(it.dong || "") + " · " + String(it.type || "") + " " + String(it.price || "")) +
+             "</option>";
+    });
+    var locked = picks.length === 0;
+    return '<div class="vip-step">' +
+      '<h4 class="vip-h">③ <b>관심 매물</b> · 고르거나 금액만</h4>' +
+      '<p class="vip-sub">매물을 고르면 단지·가격·면적이 자동으로 들어가고, 실거래가와 바로 비교합니다.</p>' +
+      (locked
+        ? '<p class="vip-hint">지금은 매물 목록이 잠겨 있습니다(입장코드 필요). <b>아래 금액·면적만 골라도 분석은 그대로 나옵니다.</b></p>'
+        : '<label class="vip-f" for="vipPick"><span>매물 목록에서 고르기 <i>(선택)</i></span><select id="vipPick">' + opt + '</select></label>') +
+      '<div class="vip-row">' +
+        '<label class="vip-f" for="vipTitle"><span>단지명 <i>(선택)</i></span>' +
+          '<input id="vipTitle" type="text" maxlength="30" placeholder="예: 여수웅천포레나2단지" value="' + esc(S.title) + '"></label>' +
+        '<label class="vip-f" for="vipRegion"><span>지역 <i>(선택)</i></span>' +
+          '<input id="vipRegion" type="text" maxlength="12" placeholder="예: 웅천동" value="' + esc(S.region) + '"></label>' +
+      '</div>' +
+      '<div class="vip-g"><span>💰 매매가 <i>원터치</i></span>' + chips("price", PRICE_CHIPS.map(function(p){ return [p[0], p[1], null]; }), S.price, false) +
+        '<div class="vip-chips" style="margin-top:5px">' +
+          '<input id="vipPrice" inputmode="numeric" placeholder="직접 입력 (만원) 예: 45000" value="' + esc(S.price) + '" ' +
+            'style="flex:1 1 130px;min-width:0;border:1.5px solid #E0D8C6;border-radius:11px;padding:10px 11px;font-family:inherit;font-size:13px;font-weight:800;background:#fff">' +
+        '</div></div>' +
+      '<div class="vip-g"><span>📐 전용면적 <i>원터치</i></span>' + chips("excl", AREA_CHIPS.map(function(p){ return [p[0], p[1], null]; }), S.excl, false) +
+        '<div class="vip-chips" style="margin-top:5px">' +
+          '<input id="vipExcl" inputmode="decimal" placeholder="직접 입력 (㎡) 예: 84" value="' + esc(S.excl) + '" ' +
+            'style="flex:1 1 130px;min-width:0;border:1.5px solid #E0D8C6;border-radius:11px;padding:10px 11px;font-family:inherit;font-size:13px;font-weight:800;background:#fff">' +
+        '</div></div>' +
+      '<div class="vip-g"><span>🎯 사는 목적 <i>선택</i></span>' + chips("purpose", PURPOSE, S.purpose, false) + '</div>' +
+      '<label class="vip-f" for="vipJeonse"><span>전세가 <i>(선택 · 있으면 전세가율까지)</i></span>' +
+        '<input id="vipJeonse" inputmode="numeric" maxlength="8" placeholder="예: 28000 (만원)" value="' + esc(S.jeonse) + '"></label>' +
+      '<p class="vip-err" id="vipErr"></p>' +
+    '</div>';
+  }
+
+  /* ── 4단계 : 분석 ── */
+  function sajuOf(birth, cal){
+    if (!birth) return null;
+    var m = String(birth).split("-");
+    if (m.length !== 3) return null;
+    var y = +m[0], mo = +m[1], d = +m[2];
+    if (!y || !mo || !d) return null;
+    try {
+      if (typeof window.ichingSaju === "function") return window.ichingSaju({ y: y, m: mo, d: d });
+    } catch(e){}
+    return null;
+  }
+  function rtOf(title){
+    var out = { trade: null, jeon: null, key: "" };
+    if (!title) return out;
+    var T = null, J = null;
+    try { T = TRADES(); } catch(e){}
+    try { J = JEONSE(); } catch(e){}
+    if (!T) return out;
+    var t = String(title).replace(/\s+/g, "");
+    var keys = Object.keys(T), hit = null;
+    if (T[title]) hit = title;
+    else {
+      for (var i = 0; i < keys.length; i++){
+        var k = keys[i].replace(/\s+/g, "");
+        if (k === t || k.indexOf(t) >= 0 || t.indexOf(k) >= 0){ hit = keys[i]; break; }
+      }
+    }
+    if (hit){ out.trade = T[hit]; out.key = hit; out.jeon = J ? (J[hit] || null) : null; }
+    return out;
+  }
+  function analyze(){
+    var r = {};
+    var priceMan = num(S.price);                        /* 만원 */
+    var priceWon = priceMan * 10000;
+    var excl = num(S.excl);
+    var cashMid = mid(CASH, S.cash) || 0, stockMid = mid(STOCK, S.stock) || 0;
+    var loanMid = mid(LOAN, S.loan) || 0, incomeMid = mid(INCOME, S.income) || 0, saveMid = mid(SAVE, S.save) || 0;
+    var propsN = mid(PROPS, S.props) || 0;
+    r.input = { priceWon: priceWon, excl: excl, cash: cashMid, stock: stockMid, loan: loanMid, income: incomeMid, save: saveMid, props: propsN };
+
+    /* ① 사주 */
+    var sj = sajuOf(S.birth, S.cal);
+    r.saju = sj;
+    var sajuScore = 62, sajuBits = [];
+    if (sj){
+      sajuScore = 76;
+      var yong = sj.yong;
+      try {
+        var F = FLOOR(), ED = ELEM_DIR(), EN = ELEM_NUM(), CB = CTRL_BY();
+        var dirGood = ED[yong] || "";
+        var floorMain = (F[yong] && F[yong].main) ? F[yong].main : "";
+        var floorAvoid = EN[CB[sj.elem]] || "";
+        r.sajuDir = dirGood; r.sajuFloor = floorMain; r.sajuFloorAvoid = floorAvoid;
+        r.sajuNums = (sj.nums || []).slice(0, 4);
+        r.sajuColors = sj.colors || [];
+        if (dirGood) sajuScore += 8;
+        var specTxt = "";
+        try {
+          if (S.pick && typeof window.publicPool === "function"){
+            window.publicPool().forEach(function(it){ if (String(it.id) === String(S.pick)) specTxt = String(it.spec || ""); });
+          }
+        } catch(e){}
+        if (dirGood && specTxt && specTxt.indexOf(dirGood.slice(0, 2)) >= 0) { sajuScore += 8; sajuBits.push("매물 방향이 용신 방향과 맞음"); }
+        if (r.sajuFloor && specTxt && specTxt.indexOf(r.sajuFloor.split(" ")[0]) >= 0) { sajuScore += 5; sajuBits.push("추천 층수대와 일치"); }
+        if (propsN >= 2) sajuScore -= 2;
+      } catch(e){}
+    }
+    r.sajuScore = Math.max(45, Math.min(97, sajuScore));
+
+    /* ② 입지·실거래 */
+    var rt = rtOf(S.title);
+    r.rt = rt;
+    var landScore = 64, landBits = [];
+    var med = rt.trade && isFinite(rt.trade.med) ? rt.trade.med : null;   /* 만원 */
+    if (priceMan > 0 && med){
+      var gap = (priceMan - med) / med * 100;
+      r.gapPct = gap;
+      if (gap <= -5) landScore = 94;
+      else if (gap <= 0) landScore = 89;
+      else if (gap <= 3) landScore = 83;
+      else if (gap <= 7) landScore = 76;
+      else if (gap <= 12) landScore = 68;
+      else landScore = 58;
+      if (gap <= 0) landBits.push("호가가 실거래 중앙값 이하");
+      else if (gap > 10) landBits.push("호가가 실거래보다 높음 — 협상 여지 확인");
+    } else if (priceMan > 0){
+      landScore = 66;
+      landBits.push("국토부 실거래 자료 없는 단지·유형");
+    } else {
+      landScore = 60;
+    }
+    if (rt.trade && rt.trade.last){
+      var lp = String(rt.trade.last).replace(/[^0-9]/g, "");
+      if (lp.length >= 6){
+        var ly = +lp.slice(0, 4), lm = +lp.slice(4, 6);
+        var nowY = new Date().getFullYear(), nowM = new Date().getMonth() + 1;
+        var months = (nowY - ly) * 12 + (nowM - lm);
+        if (months <= 6) { landScore += 4; landBits.push("최근 6개월 내 실거래 있음"); }
+        else if (months <= 12) { landScore += 2; }
+      }
+    }
+    if (S.purpose === "live") { landScore += 2; }
+    r.landScore = Math.max(40, Math.min(97, Math.round(landScore)));
+
+    /* ③ 대출·세금 */
+    var ltv = propsN >= 2 ? 0.6 : 0.7;
+    if (S.purpose === "invest" && propsN >= 1) ltv = Math.min(ltv, 0.6);
+    var loanWon = priceWon > 0 ? Math.floor(priceWon * ltv / 10000) * 10000 : 0;
+    var acqRate = 0.01, tax = 0, fee = { rate: 0.004, fee: 0, vat: 0 };
+    if (priceWon > 0 && typeof window.jmcAcqRate === "function") { try { acqRate = window.jmcAcqRate(priceWon); } catch(e){} }
+    if (priceWon > 0){
+      var edu = priceWon * acqRate * 0.1;
+      var farm = (excl > 85) ? priceWon * 0.002 : 0;
+      tax = Math.round(priceWon * acqRate + edu + farm);
+      if (typeof window.jmcFeeCalc === "function") { try { fee = window.jmcFeeCalc(priceWon); } catch(e){} }
+    }
+    var feeTot = Math.round((fee.fee || 0) + (fee.vat || 0));
+    var ownNeed = Math.max(0, priceWon - loanWon) + tax + feeTot;
+    var month = 0;
+    if (loanWon > 0){
+      if (typeof window.jmcMonthly === "function") { try { month = window.jmcMonthly(loanWon, 4.5, 30); } catch(e){} }
+      if (!month){
+        var rr = 4.5 / 100 / 12, nn = 360;
+        month = loanWon * rr * Math.pow(1 + rr, nn) / (Math.pow(1 + rr, nn) - 1);
+      }
+    }
+    var incomeWon = incomeMid * 10000;
+    var dsr = incomeWon > 0 ? ((month * 12) + (loanMid * 10000 * 0.045)) / incomeWon : 0;
+    var availWon = (cashMid + stockMid * 0.5) * 10000;
+    var loanScore = 92;
+    if (dsr > 0.4) loanScore -= Math.min(34, (dsr - 0.4) * 130);
+    if (dsr > 0 && dsr <= 0.3) loanScore += 3;
+    if (ownNeed > 0 && availWon > 0 && ownNeed > availWon) loanScore -= Math.min(26, (ownNeed - availWon) / availWon * 45);
+    if (ownNeed > 0 && availWon <= 0) loanScore -= 22;
+    if (priceWon <= 0) loanScore = 66;
+    r.loan = { ltv: Math.round(ltv * 100), loanWon: loanWon, ownNeed: ownNeed, tax: tax, acqRate: acqRate,
+               feeTot: feeTot, feeRate: fee.rate || 0, month: month, dsr: dsr, availWon: availWon,
+               holdTax: Math.round(priceWon * 0.7 * 0.6 * 0.0025) };   /* 보유세 참고(시세 70% 공시·60% 과표·0.25%) */
+    r.loanScore = Math.max(28, Math.min(97, Math.round(loanScore)));
+
+    /* ④ 재무·보험 */
+    var finScore = 70, insGap = [];
+    if (S.ins.indexOf("none") >= 0 || S.ins.length === 0){ finScore -= 8; insGap.push("보험 점검 필요(미가입·모름)"); }
+    if (S.ins.length && S.ins.indexOf("sil") < 0 && S.ins.indexOf("none") < 0){ finScore -= 10; insGap.push("실손의료보험 공백"); }
+    if (S.ins.length && S.ins.indexOf("cancer") < 0 && S.ins.indexOf("none") < 0){ finScore -= 7; insGap.push("암·건강 진단비 공백"); }
+    if (S.ins.length && S.ins.indexOf("pen") < 0 && S.ins.indexOf("none") < 0){ finScore -= 4; insGap.push("노후 연금 공백"); }
+    if (saveMid >= 150) finScore += 12; else if (saveMid >= 75) finScore += 8; else if (saveMid >= 40) finScore += 5; else finScore += 1;
+    if (loanMid >= 40000) finScore -= 7; else if (loanMid >= 20000) finScore -= 3;
+    if (stockMid > 0) finScore += 3;
+    r.insGap = insGap;
+    r.saveMid = saveMid;
+    r.finScore = Math.max(32, Math.min(97, Math.round(finScore)));
+
+    /* 복리 적립 참고(월 여력 · 연 7% 가정) */
+    var mrate = 0.07 / 12, months = 120, fv = 0;
+    if (saveMid > 0){
+      var principal = saveMid * 10000 * months;
+      fv = saveMid * 10000 * ((Math.pow(1 + mrate, months) - 1) / mrate);
+      r.comp = { principal: principal, value: fv, gain: fv - principal, years: 10, rate: 7 };
+    }
+
+    /* 종합 */
+    r.total = Math.round(r.sajuScore * 0.2 + r.landScore * 0.25 + r.loanScore * 0.25 + r.finScore * 0.3);
+    var g;
+    if (r.total >= 85) g = { ico: "💎", grade: "S", txt: "S등급", cls: "s" };
+    else if (r.total >= 75) g = { ico: "🥇", grade: "A", txt: "A등급", cls: "a" };
+    else if (r.total >= 65) g = { ico: "🥈", grade: "B", txt: "B등급", cls: "b" };
+    else g = { ico: "🌱", grade: "C", txt: "C등급", cls: "c" };
+    r.grade = g;
+    var type = "준비형";
+    if (r.loanScore >= 80 && r.finScore >= 75) type = "균형형";
+    else if (r.finScore >= 78 && r.landScore >= 72) type = "성장형";
+    else if (r.loanScore >= 78 && r.finScore < 70) type = "도전형";
+    else if (r.finScore >= 72) type = "안정형";
+    else if (r.sajuScore >= 84) type = "감성형";
+    r.type = type;
+    return r;
+  }
+
+  /* 추천 매물 3곳 */
+  function recommend(){
+    var out = [];
+    try {
+      var pool = (typeof window.publicPool === "function") ? window.publicPool() : [];
+      if (!pool || !pool.length) return out;
+      var cashMid = mid(CASH, S.cash) || 0, stockMid = mid(STOCK, S.stock) || 0;
+      var incomeMid = mid(INCOME, S.income) || 0;
+      var loanCap = Math.min(incomeMid * 2.6, 60000);      /* 개략 대출 여력(만원) */
+      var budget = cashMid + stockMid * 0.5 + loanCap;
+      var sj = S.birth ? sajuOf(S.birth, S.cal) : null;
+      var yong = sj ? sj.yong : "";
+      pool.forEach(function(it){
+        var pm = null;
+        try { pm = (typeof window.rtPrice === "function") ? window.rtPrice(it) : null; } catch(e){}
+        var sc = 50;
+        if (pm && budget > 0){
+          if (pm <= budget) sc += 18;
+          else if (pm <= budget * 1.15) sc += 6;
+          else sc -= 12;
+        }
+        if (S.region && String(it.area || "").indexOf(String(S.region).replace(/(동|읍|면)$/,"")) >= 0) sc += 10;
+        if (yong && String(it.elem || "") === yong) sc += 9;
+        if (S.purpose === "invest" && String(it.type || "").indexOf("분양권") >= 0) sc += 5;
+        if (S.purpose === "live" && String(it.type || "") === "매매") sc += 4;
+        var rt = rtOf(it.title);
+        if (rt.trade && pm && rt.trade.med && pm <= rt.trade.med) sc += 12;
+        if (String(it.title || "") === String(S.title || "")) sc -= 40;
+        out.push({ it: it, sc: sc, pm: pm });
+      });
+      out.sort(function(a, b){ return b.sc - a.sc; });
+      out = out.slice(0, 3);
+    } catch(e){ return []; }
+    return out;
+  }
+
+  function bar(label, ico, val, note){
+    return '<div class="vip-idx"><div class="t"><span>' + ico + " " + esc(label) + '</span>' +
+      '<em>' + esc(note || "") + '</em><span class="v">' + val + '</span></div>' +
+      '<div class="track"><i data-w="' + val + '"></i></div></div>';
+  }
+
+  function report(){
+    var r = analyze();
+    S.report = r;
+    var sj = r.saju;
+    var h = '<div class="vip-report">';
+
+    /* ── 점수판 ── */
+    h += '<div class="vip-hero">' +
+      '<div class="vip-grade"><span class="vip-gico">' + r.grade.ico + '</span>' +
+        '<div class="vip-gtxt"><b>' + r.grade.txt + '<small>' + esc(r.type) + '</small></b>' +
+        '<i>' + esc(S.name || "고객") + '님 종합재무·부동산 진단</i></div></div>' +
+      '<div class="vip-total"><b data-count="' + r.total + '">0</b><span>/ 100점 · 4대 지수 종합</span></div>' +
+      '<div class="vip-4x">' +
+        bar("사주·오행 궁합", "🔮", r.sajuScore, sj ? ("용신 " + sj.yong) : "생년월일 미입력") +
+        bar("입지·시세 매력", "📍", r.landScore, r.gapPct != null ? ("호가 " + (r.gapPct > 0 ? "+" : "") + r.gapPct.toFixed(1) + "%") : "실거래 비교") +
+        bar("대출·세금 여력", "🏦", r.loanScore, "DSR " + Math.round(r.loan.dsr * 100) + "%") +
+        bar("재무·보험 안정성", "📈", r.finScore, r.insGap.length ? ("공백 " + r.insGap.length + "건") : "보장 양호") +
+      '</div>' +
+      '<p class="vip-note" style="color:#C9DCD3">※ 1차 참고용 자동 시뮬레이션입니다. 정밀 설계는 전문가 1:1 상담으로 확정하세요.</p>' +
+    '</div>';
+
+    /* ── ① 사주 ── */
+    h += '<div class="vip-sec"><h4>🔮 ① 사주·오행 성향 & 추천 방향·층수 <em>전통 역학 참고</em></h4><div class="in">';
+    if (sj){
+      h += '<dl class="vip-kv">' +
+        '<dt>사주(년·월·일)</dt><dd>' + esc((sj.pillars || []).map(function(p){ return p.h; }).join(" ")) + '</dd>' +
+        '<dt>일간·기운</dt><dd>' + esc(sj.stemHan || "") + ' · <b>' + esc(sj.elem) + ' ' + esc(ELEM_H()[sj.elem] || "") + '</b> · ' + esc(sj.strengthLabel || "") + '</dd>' +
+        '<dt>용신 / 희신</dt><dd class="hi">' + esc(sj.yong) + " / " + esc(sj.hee) + '</dd>' +
+        '<dt>추천 방향</dt><dd><b>' + esc(r.sajuDir || "-") + '</b></dd>' +
+        '<dt>추천 층수</dt><dd><b>' + esc(r.sajuFloor || "-") + '</b></dd>' +
+        '<dt>피하면 좋은 층</dt><dd>' + esc(r.sajuFloorAvoid || "-") + '</dd>' +
+        '<dt>행운 숫자·색</dt><dd>' + esc((r.sajuNums || []).join(" · ") || "-") + ' · ' + esc((r.sajuColors || []).join(" ")) + '</dd>' +
+      '</dl>';
+      if (r.sajuBits && r.sajuBits.length) h += '<div class="vip-tags">' + r.sajuBits.map(function(t){ return "<span>" + esc(t) + "</span>"; }).join("") + '</div>';
+      h += '<p class="vip-note">※ 생년월일을 양력 기준으로 계산했습니다' + (S.cal === "음" ? ' (음력으로 선택하셨으니 상담 시 확인)' : '') + '. 사주 풀이는 참고용이며 계약 판단의 근거가 아닙니다.</p>';
+    } else {
+      h += '<p class="vip-note">생년월일을 입력하지 않아 사주 지수는 기본값입니다. 다음 의뢰 때 생년월일을 넣으면 방향·층수까지 맞춰 드립니다.</p>';
+    }
+    h += '</div></div>';
+
+    /* ── ② 입지·실거래 ── */
+    var areaTxt = S.title || (num(S.price) ? ("예산 " + won(num(S.price) * 10000)) : "매물 미정");
+    h += '<div class="vip-sec"><h4>📍 ② 입지·실거래 비교 · 최근 여수 동향 <em>국토부 실거래 기준</em></h4><div class="in">';
+    h += '<dl class="vip-kv">' +
+      '<dt>관심 매물</dt><dd>' + esc(areaTxt) + (S.region ? " · " + esc(S.region) : "") + '</dd>' +
+      '<dt>희망 가격</dt><dd>' + (num(S.price) ? '<b>' + won(num(S.price) * 10000) + '</b>' : "미정(예산 기준)") +
+        (num(S.excl) ? " · 전용 " + esc(S.excl) + "㎡" : "") + '</dd>';
+    if (num(S.price) && num(S.excl)){
+      h += '<dt>㎡당 단가</dt><dd>' + won(num(S.price) * 10000 / num(S.excl)) + ' / ㎡</dd>';
+    }
+    if (r.rt && r.rt.trade){
+      var t = r.rt.trade;
+      h += '<dt>단지 실거래 중앙값</dt><dd><b>' + won((t.med || 0) * 10000) + '</b> <em style="font-style:normal;color:#8A8477">(' + (t.n || 0) + '건)</em></dd>' +
+           '<dt>최근 거래·최고가</dt><dd>' + esc(t.last || "-") + ' · ' + won((t.maxP || 0) * 10000) + '</dd>';
+      if (r.gapPct != null){
+        h += '<dt>호가 vs 실거래</dt><dd class="' + (r.gapPct <= 0 ? "" : "hi") + '"><b>' + (r.gapPct > 0 ? "+" : "") + r.gapPct.toFixed(1) + '%</b> ' +
+             (r.gapPct <= 0 ? "(실거래 이하 — 협상 유리)" : "(실거래보다 높음)") + '</dd>';
+      }
+    } else {
+      h += '<dt>단지 실거래</dt><dd>' + (S.title ? "해당 단지·유형 실거래 자료 없음" : "단지명을 넣으면 실거래와 바로 비교") + '</dd>';
+    }
+    if (r.rt && r.rt.jeon && r.rt.jeon.med) {
+      h += '<dt>전세 실거래 중앙값</dt><dd>' + won(r.rt.jeon.med * 10000) + '</dd>';
+    }
+    if (num(S.jeonse) && num(S.price)) {
+      h += '<dt>전세가율</dt><dd>' + (num(S.jeonse) / num(S.price) * 100).toFixed(1) + '% (전세가 ' + won(num(S.jeonse) * 10000) + ')</dd>';
+    }
+    h += '</dl>';
+    h += '<div class="vip-tags"><span class="gold">국토부 매매 1,739건</span><span class="gold">분양권 92건</span><span class="gold">전세 3,250건</span>' +
+         '<span>기준 2025-12-14~2026-12-13</span></div>';
+    h += '<p class="vip-note">※ 실거래 신고는 계약일로부터 30일 이내 반영됩니다. 동일 평형이라도 층·향·수리 상태에 따라 차이가 있습니다. ' +
+         '<a href="https://rt.molit.go.kr/" target="_blank" rel="noopener" style="color:#0B6B4F;font-weight:900;text-decoration:underline">국토교통부 실거래가 공개시스템에서 직접 확인 ↗</a></p>';
+
+    /* 추천 매물 */
+    var recs = recommend();
+    if (recs.length){
+      h += '<div class="vip-reco" id="vipReco">';
+      recs.forEach(function(x){
+        var it = x.it;
+        h += '<button class="vip-rc" type="button" data-vip-reco="' + esc(it.area || "") + '">' +
+          '<b>' + esc(it.title || "매물") + '</b>' +
+          '<i>' + esc(it.dong || "") + " · " + esc(it.type || "") + " " + esc(it.price || "") + (it.spec ? " · " + esc(String(it.spec).slice(0, 26)) : "") + '</i>' +
+          '<em>내 점수에 맞는 추천' + (x.pm ? " · " + won(x.pm * 10000) : "") + '</em></button>';
+      });
+      h += '</div>';
+    } else {
+      h += '<p class="vip-note">매물 목록이 잠겨 있어 추천 매물은 표시하지 못했습니다. 입장코드로 열면 예산·사주에 맞는 3곳을 바로 골라 드립니다.</p>';
+    }
+    h += '</div></div>';
+
+    /* ── ③ 대출·세금 ── */
+    h += '<div class="vip-sec"><h4>🏦 ③ 대출(LTV·DSR) · 취득세·보유세 참고 <em>참고 시뮬레이션</em></h4><div class="in">';
+    if (num(S.price)){
+      h += '<dl class="vip-kv">' +
+        '<dt>LTV ' + r.loan.ltv + '% 대출</dt><dd>' + won(r.loan.loanWon) + '</dd>' +
+        '<dt>필요 자기자본</dt><dd><b>' + won(r.loan.ownNeed) + '</b> <em style="font-style:normal;color:#8A8477">(계약금·잔금 + 취득세 + 중개보수)</em></dd>' +
+        '<dt>월 원리금</dt><dd>' + (r.loan.month ? won(r.loan.month) + ' <em style="font-style:normal;color:#8A8477">(30년·연 4.5% 균등)</em>' : "대출 없음") + '</dd>' +
+        '<dt>DSR 추정</dt><dd class="' + (r.loan.dsr > 0.4 ? "hi" : "") + '"><b>' + Math.round(r.loan.dsr * 100) + '%</b> ' + (r.loan.dsr > 0.4 ? "(40% 초과 — 한도 축소 가능)" : "(은행 심사 여지 있음)") + '</dd>' +
+        '<dt>가용 자기자금</dt><dd>' + won(r.loan.availWon) + (r.loan.availWon >= r.loan.ownNeed ? " — 충당 가능" : " — " + won(r.loan.ownNeed - r.loan.availWon) + " 부족") + '</dd>' +
+        '<dt>취득세 등</dt><dd>' + won(r.loan.tax) + ' <em style="font-style:normal;color:#8A8477">(세율 ' + (r.loan.acqRate * 100).toFixed(1) + '% + 지방교육세' + (num(S.excl) > 85 ? " + 농특세" : "") + ')</em></dd>' +
+        '<dt>중개보수</dt><dd>' + won(r.loan.feeTot) + ' <em style="font-style:normal;color:#8A8477">(상한요율 ' + (r.loan.feeRate * 100).toFixed(1) + '%·VAT 포함)</em></dd>' +
+        '<dt>보유세 참고</dt><dd>연 ' + won(r.loan.holdTax) + ' <em style="font-style:normal;color:#8A8477">(재산세 개략)</em></dd>' +
+      '</dl>';
+    } else {
+      h += '<p class="vip-note">매물가나 예산을 넣으시면 LTV·DSR·취득세·보유세를 바로 계산해 드립니다. 지금은 재무·보험만 진단했습니다.</p>';
+    }
+    h += '<p class="vip-fine"><b>참고용 고지</b> — 위 대출·세금은 입력하신 구간과 일반 기준(LTV 70%/60%, 30년·연 4.5%)으로 계산한 <b>1차 참고용 자동 시뮬레이션</b>입니다. ' +
+         '실제 금리·한도·세율은 금융기관 심사, 보유 주택 수, 조정대상지역·생애최초 감면 등에 따라 달라집니다. 확정은 세무·금융 전문가 상담으로 확인하세요.</p>';
+    h += '</div></div>';
+
+    /* ── ④ 재무·보험 ── */
+    h += '<div class="vip-sec"><h4>📈 ④ 재무(복리 적립) · 보험 점검 <em>참고 시뮬레이션</em></h4><div class="in">';
+    if (r.comp){
+      h += '<dl class="vip-kv">' +
+        '<dt>월 적립 여력</dt><dd><b>' + won(r.saveMid * 10000) + '</b></dd>' +
+        '<dt>10년 원금</dt><dd>' + won(r.comp.principal) + '</dd>' +
+        '<dt>10년 후(연 7%)</dt><dd class="hi"><b>' + won(r.comp.value) + '</b></dd>' +
+        '<dt>복리 수익</dt><dd>+' + won(r.comp.gain) + ' <em style="font-style:normal;color:#8A8477">(원금의 ' + (r.comp.gain / Math.max(1, r.comp.principal) * 100).toFixed(0) + '%)</em></dd>' +
+      '</dl>';
+    } else {
+      h += '<p class="vip-note">월 적립 여력을 선택하지 않아 복리 시뮬레이션은 생략했습니다.</p>';
+    }
+    h += '<div class="vip-tags">' + (r.insGap.length
+        ? r.insGap.map(function(g){ return '<span class="warn">' + esc(g) + '</span>'; }).join("")
+        : '<span>실손·진단비·연금 기본 보장 확인됨</span>') + '</div>';
+    h += '<p class="vip-note">※ 복리는 연 7% 가정의 교육용 계산이며 수익을 보장하지 않습니다. 보험은 확정 권유가 아닌 <b>보장 공백 점검 포인트</b>입니다. ' +
+         '정밀 설계는 ' + esc(REP) + ' 대표(장미부동산)와 1:1 상담으로 진행합니다.</p>';
+    h += '</div></div>';
+
+    /* ── 접수 · 이어서 하기 ── */
+    if (S.sent){
+      h += '<div class="vip-ok">✅ 접수 완료 · 접수번호 ' + esc(S.sent.id) +
+        '<small>' + esc(S.sent.at) + ' · 본사 비공개 DB에 저장되었습니다. ' + esc(REP) + ' 대표가 확인 후 연락드립니다.</small></div>';
+    } else {
+      h += '<div class="vip-cta">' +
+        '<button class="vip-next p2" type="button" id="vipSend" style="padding:14px">📞 1:1 정밀 상담 신청하고 +100 P 받기</button>' +
+        '<a class="p1" href="tel:' + esc(TEL) + '">☎ ' + esc(TELTX) + ' 바로 전화</a>' +
+        '</div>';
+      if (EP){
+        h += '<p class="vip-note">신청하면 입력하신 내용과 이 리포트 요약이 <b>본사 비공개 구글시트</b>로 전송됩니다. 다른 방문자에게는 보이지 않습니다.</p>';
+      } else {
+        h += '<p class="vip-note">이 버전(앱 화면)은 본사 DB 전송 없이 <b>이 브라우저에만</b> 저장됩니다. 전화·문자로 신청하시면 바로 접수됩니다.</p>';
+      }
+    }
+    h += '<div class="vip-cta">' +
+      '<button class="p3" type="button" id="vipRecoGo">🏠 내 점수에 딱 맞는 추천 매물 바로 보기</button>' +
+      '<button class="p3" type="button" id="vipCalc">📊 복리·대출 시뮬레이션 열기</button>' +
+      '<button class="p4" type="button" id="vipCopy">📋 결과 요약 복사</button>' +
+      '</div>';
+    h += '<p class="vip-fine"><b>꼭 확인하세요</b> — 이 리포트는 사주(전통 역학)·실거래가·일반 금융 기준을 조합한 <b>1차 참고용 자동 분석</b>입니다. ' +
+         '투자 권유·보험 모집·세무 대리가 아니며, 계약·대출·보험 가입의 확정 판단은 자격을 갖춘 전문가와 상담해 결정하세요. ' +
+         '표시된 실거래는 국토교통부 공개 자료(2026.12.13 확인) 기준입니다.</p>';
+    h += '</div>';
+    return h;
+  }
+
+  /* ── 렌더 ── */
+  function render(){
+    var body = $("vipBody");
+    if (!body) return;
+    if (S.step === 1) body.innerHTML = step1();
+    else if (S.step === 2) body.innerHTML = step2();
+    else if (S.step === 3) body.innerHTML = step3();
+    else body.innerHTML = report();
+    var prev = $("vipPrev"), next = $("vipNext"), foot = $("vipFoot");
+    if (S.step === 4){
+      if (foot) foot.className = "vip-foot one";
+      if (prev) prev.hidden = true;
+      if (next){ next.hidden = false; next.textContent = "✕ 닫기"; next.disabled = false; }
+    } else {
+      if (foot) foot.className = "vip-foot";
+      if (prev){ prev.hidden = (S.step === 1); }
+      if (next){
+        next.hidden = false;
+        next.textContent = (S.step === 3 ? "🏆 내 등급 확인 →" : "다음 단계 →");
+        next.disabled = false;
+      }
+    }
+    if (S.step === 4) animate();
+    paintMeter();
+    try { body.scrollTop = 0; } catch(e){}
+  }
+  function animate(){
+    setTimeout(function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#vipBody .track i"), function(i){
+        var w = parseInt(i.getAttribute("data-w"), 10) || 0;
+        i.style.width = Math.max(3, Math.min(100, w)) + "%";
+      });
+      var c = document.querySelector("#vipBody [data-count]");
+      if (c){
+        var target = parseInt(c.getAttribute("data-count"), 10) || 0, n = 0;
+        var t = setInterval(function(){
+          n += Math.max(1, Math.round((target - n) / 6));
+          if (n >= target){ n = target; clearInterval(t); }
+          c.textContent = n;
+        }, 34);
+      }
+    }, 60);
+  }
+
+  /* ── 입력 수집/검증 ── */
+  function syncFields(){
+    var el;
+    if ((el = $("vipName"))) S.name = el.value.trim();
+    if ((el = $("vipPhone"))){
+      var d = digits(el.value).slice(0, 11);
+      S.phone = d.length === 11 ? d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7) :
+                d.length === 10 ? d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6) : el.value.trim();
+      el.value = S.phone;
+    }
+    if ((el = $("vipBirth"))) S.birth = el.value;
+    if ((el = $("vipTitle"))) S.title = el.value.trim();
+    if ((el = $("vipRegion"))) S.region = el.value.trim();
+    if ((el = $("vipPrice"))) S.price = String(el.value).replace(/[^0-9]/g, "");
+    if ((el = $("vipExcl"))) S.excl = String(el.value).replace(/[^0-9.]/g, "");
+    if ((el = $("vipJeonse"))) S.jeonse = String(el.value).replace(/[^0-9]/g, "");
+    if ((el = $("vipPick"))) S.pick = el.value;
+    if ((el = $("vipConsent"))) S.consent = !!el.checked;
+  }
+  function err(m){
+    var e = $("vipErr");
+    if (e) e.textContent = m ? "⚠ " + m : "";
+  }
+  function validate(){
+    if (S.step === 1){
+      if (String(S.name).trim().length < 2) return "성함을 2자 이상 입력해 주세요.";
+      if (!okPhone(S.phone)) return "연락처를 정확히 입력해 주세요(예: 010-1234-5678).";
+      if (!S.birth) return "생년월일을 선택해 주세요.";
+      if (!S.needs.length) return "관심 분야를 하나 이상 골라 주세요.";
+      if (!S.consent) return "개인정보 수집·이용 동의에 체크해 주세요.";
+      return "";
+    }
+    if (S.step === 2){
+      if (!S.cash) return "가용 현금·예적금 구간을 골라 주세요.";
+      if (!S.loan) return "기존 대출 잔액 구간을 골라 주세요(없으면 ‘없음’).";
+      if (!S.income) return "연소득 구간을 골라 주세요.";
+      if (!S.save) return "월 투자·저축 여력 구간을 골라 주세요.";
+      return "";
+    }
+    if (S.step === 3){
+      if (!num(S.price) && !S.title && !S.pick) return "매물을 고르거나 매매가를 입력해 주세요.";
+      if (num(S.price) > 0 && num(S.price) < 1000) return "매매가는 만원 단위로 입력해 주세요(예: 45000 = 4억 5,000만).";
+      return "";
+    }
+    return "";
+  }
+
+  /* ── 접수(전송) ── */
+  function payload(){
+    var r = S.report || analyze();
+    return {
+      type: "vip",
+      id: (S.sent && S.sent.id) || ("VIP-" + ymd() + "-" + pad(new Date().getHours()) + pad(new Date().getMinutes()) + "-" + Math.floor(1000 + Math.random() * 9000)),
+      at: stamp(),
+      app: "장미부동산 · " + (CFG.shortName || "jangmi"),
+      site: SITE,
+      name: S.name,
+      phone: S.phone,
+      birth: S.birth,
+      cal: S.cal,
+      needs: multiLabels(NEEDS, S.needs),
+      cash: labelOf(CASH, S.cash),
+      stock: labelOf(STOCK, S.stock),
+      props: labelOf(PROPS, S.props),
+      loan: labelOf(LOAN, S.loan),
+      income: labelOf(INCOME, S.income),
+      save: labelOf(SAVE, S.save),
+      ins: multiLabels(INS, S.ins),
+      title: S.title,
+      region: S.region,
+      price: num(S.price) ? String(num(S.price)) : "",
+      jeonse: S.jeonse || "",
+      excl: S.excl || "",
+      purpose: labelOf(PURPOSE, S.purpose),
+      grade: r.grade.txt + " · " + r.type,
+      total: String(r.total),
+      sSaju: String(r.sajuScore), sLand: String(r.landScore), sLoan: String(r.loanScore), sFin: String(r.finScore),
+      dir: r.sajuDir || "", floor: r.sajuFloor || "",
+      rtMed: (r.rt && r.rt.trade && r.rt.trade.med) ? String(r.rt.trade.med) : "",
+      perM2: (num(S.price) && num(S.excl)) ? String(Math.round(num(S.price) * 10000 / num(S.excl))) : "",
+      status: "신규접수",
+      memo: "",
+      ref: (function(){ try { return document.referrer ? new URL(document.referrer).hostname : "직접"; } catch(e){ return "직접"; } })()
+    };
+  }
+  function sendRecord(cb){
+    var p = payload();
+    if (!EP){ S.sent = { id: p.id, at: p.at, local: true }; saveLast(clone()); cb && cb(true); return; }
+    var ok = false;
+    try {
+      var body = JSON.stringify(p);
+      if (navigator.sendBeacon){
+        try { ok = navigator.sendBeacon(EP, new Blob([body], { type: "text/plain;charset=utf-8" })); } catch(e){ ok = false; }
+      }
+      if (!ok && typeof fetch === "function"){
+        fetch(EP, { method: "POST", mode: "no-cors", keepalive: true,
+                    headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body }).catch(function(){});
+        ok = true;
+      }
+    } catch(e){ ok = false; }
+    S.sent = { id: p.id, at: p.at, local: false, ok: ok };
+    saveLast(clone());
+    cb && cb(ok);
+  }
+  function clone(){
+    var o = {};
+    for (var k in S) if (Object.prototype.hasOwnProperty.call(S, k)) o[k] = S[k];
+    return JSON.parse(JSON.stringify(o));
+  }
+  function submit(){
+    syncFields();
+    var e = validate();
+    if (e){ err(e); return; }
+    if (S.step !== 4){ S.step = 4; render(); }
+    var btn = $("vipSend");
+    if (btn) { btn.disabled = true; btn.textContent = "접수 중…"; }
+    sendRecord(function(ok){
+      try { if (window.RPOINT && typeof window.RPOINT.add === "function") window.RPOINT.add("vip"); } catch(e){}
+      render();
+      var n = $("vipNext"); if (n) n.textContent = "✕ 닫기";
+    });
+  }
+
+  /* ── 요약 복사 ── */
+  function summary(){
+    var r = S.report || analyze();
+    var L = [];
+    L.push("[장미부동산 종합재무·부동산 자동분석]");
+    L.push("성함 " + S.name + " · " + (r.grade.txt) + " " + r.type + " (" + r.total + "점)");
+    L.push("🔮 사주 " + r.sajuScore + " · 📍 입지 " + r.landScore + " · 🏦 대출·세금 " + r.loanScore + " · 📈 재무·보험 " + r.finScore);
+    L.push("관심매물 " + (S.title || "미정") + (num(S.price) ? " · " + won(num(S.price) * 10000) : "") + (num(S.excl) ? " · " + S.excl + "㎡" : ""));
+    if (num(S.price)) L.push("예상 대출 " + won(r.loan.loanWon) + " · 필요 자기자본 " + won(r.loan.ownNeed) + " · 월 " + won(r.loan.month));
+    if (r.sajuDir) L.push("추천 방향 " + r.sajuDir + " · 추천 층 " + r.sajuFloor);
+    if (r.insGap.length) L.push("보험 점검 " + r.insGap.join(", "));
+    L.push("※ 1차 참고용 자동 시뮬레이션 · 정밀 상담 " + TELTX + " (" + REP + " 대표)");
+    if (S.sent) L.push("접수번호 " + S.sent.id);
+    var txt = L.join("\n");
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta);
+      var w = document.createElement("div");
+      w.textContent = "복사되었습니다. 카톡·문자에 붙여 넣으세요.";
+      w.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:10070;background:#0D3B34;color:#FFE9A8;padding:10px 16px;border-radius:12px;font-size:12px;font-weight:900";
+      document.body.appendChild(w);
+      setTimeout(function(){ try { document.body.removeChild(w); } catch(e){} }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(fallback, fallback);
+      try { navigator.clipboard.writeText(txt); } catch(e){}
+    } else fallback();
+  }
+
+  /* ── 추천 매물로 이동 ── */
+  function gotoList(area){
+    close();
+    var target = null;
+    try {
+      var chips = document.querySelectorAll("#areaChips .chip");
+      Array.prototype.forEach.call(chips, function(c){
+        var a = String(c.getAttribute("data-area") || "");
+        if (area && (a.indexOf(String(area).replace(/(동|읍|면)$/,"")) >= 0)) target = c;
+      });
+    } catch(e){}
+    if (target){
+      setTimeout(function(){
+        try { target.click(); } catch(e){}
+        var sec = document.getElementById("listingSec");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 260);
+    } else {
+      var sec = document.getElementById("listingSec");
+      if (sec) setTimeout(function(){ sec.scrollIntoView({ behavior: "smooth", block: "start" }); }, 200);
+    }
+  }
+  function openCalc(){
+    var price = num(S.price);
+    var key = S.pick || "";
+    try {
+      if (typeof window.jmcOpenCash === "function") { window.jmcOpenCash(key); }
+      else {
+        var b = document.getElementById("jmcQuickCalc");
+        if (b) b.click();
+      }
+    } catch(e){}
+    close();
+    setTimeout(function(){
+      var m = document.getElementById("jmcCash");
+      if (m && price){
+        var inp = document.getElementById("jmcPrice");
+        if (inp){ inp.value = String(price); inp.dispatchEvent(new Event("input", { bubbles: true })); }
+      }
+    }, 320);
+  }
+
+  /* ── 열기/닫기 ── */
+  function open(){
+    var ov = $("vipOv");
+    if (!ov) return;
+    if (!S){ var last = loadLast(); S = (last && last.step === 4) ? blank() : blank(); }
+    if (S.step === 4 && !S.report) S.step = 3;
+    ov.hidden = false;
+    document.documentElement.classList.add("vip-open");
+    document.body.style.overflow = "hidden";
+    render();
+  }
+  function close(){
+    var ov = $("vipOv");
+    if (ov) ov.hidden = true;
+    document.documentElement.classList.remove("vip-open");
+    document.body.style.overflow = "";
+    try { if (window.RPOINT) window.RPOINT.close(); } catch(e){}
+  }
+
+  /* ── 이벤트 ── */
+  function bind(){
+    var openBtn = $("vipOpen");
+    if (openBtn) openBtn.addEventListener("click", open);
+    var x = $("vipClose");
+    if (x) x.addEventListener("click", close);
+    var ov = $("vipOv");
+    if (ov) ov.addEventListener("click", function(e){ if (e.target === ov) close(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && ov && !ov.hidden) close(); });
+
+    var prev = $("vipPrev"), next = $("vipNext");
+    if (prev) prev.addEventListener("click", function(){
+      syncFields();
+      if (S.step > 1){ S.step--; render(); }
+    });
+    if (next) next.addEventListener("click", function(){
+      syncFields(); err("");
+      if (S.step === 4){ close(); return; }
+      var e = validate();
+      if (e){ err(e); return; }
+      S.step++;
+      render();
+    });
+
+    var body = $("vipBody");
+    if (body){
+      body.addEventListener("click", function(e){
+        var t = e.target;
+        if (!t || !t.closest) return;
+        var chip = t.closest("[data-vip-chip]");
+        if (chip){
+          syncFields();
+          var g = chip.getAttribute("data-g"), v = chip.getAttribute("data-v");
+          if (g === "needs" || g === "ins"){
+            var arr = S[g] || [];
+            var i = arr.indexOf(v);
+            if (i >= 0) arr.splice(i, 1);
+            else {
+              if (g === "ins" && v === "none") arr = [];
+              if (g === "ins" && v !== "none") arr = arr.filter(function(k){ return k !== "none"; });
+              arr.push(v);
+            }
+            S[g] = arr;
+          } else if (g === "price" || g === "excl"){
+            S[g] = (String(S[g]) === String(v)) ? "" : v;
+            var fi = $(g === "price" ? "vipPrice" : "vipExcl");
+            if (fi) fi.value = S[g];
+          } else {
+            S[g] = v;
+          }
+          err("");
+          render();
+          return;
+        }
+        if (t.closest("#vipSend")) { submit(); return; }
+        if (t.closest("#vipCopy")) { summary(); return; }
+        var rc = t.closest("[data-vip-reco]");
+        if (rc) { gotoList(rc.getAttribute("data-vip-reco")); return; }
+        if (t.closest("#vipRecoGo")) { gotoList(S.region || ""); return; }
+        if (t.closest("#vipCalc")) { openCalc(); return; }
+      });
+      body.addEventListener("input", function(e){
+        var t = e.target;
+        if (!t || !t.id) return;
+        if (t.id === "vipPrice" || t.id === "vipExcl" || t.id === "vipJeonse"){
+          var g = t.id === "vipPrice" ? "price" : (t.id === "vipExcl" ? "excl" : "jeonse");
+          S[g] = String(t.value).replace(g === "excl" ? /[^0-9.]/g : /[^0-9]/g, "");
+        }
+        paintMeter();
+        err("");
+      });
+      body.addEventListener("change", function(e){
+        var t = e.target;
+        if (!t) return;
+        if (t.id === "vipPick"){
+          S.pick = t.value;
+          try {
+            var pool = (typeof window.publicPool === "function") ? window.publicPool() : [];
+            pool.forEach(function(it){
+              if (String(it.id) === String(S.pick)){
+                S.title = it.title || "";
+                S.region = it.area || S.region;
+                S.price = (function(){ try { var v = window.rtPrice ? window.rtPrice(it) : null; return v ? String(v) : ""; } catch(e){ return ""; } })();
+                S.excl = (function(){ try { var a = window.rtArea ? window.rtArea(it) : null; return a ? String(a) : ""; } catch(e){ return ""; } })();
+              }
+            });
+          } catch(e){}
+          render();
+        }
+        if (t.id === "vipConsent"){ S.consent = !!t.checked; paintMeter(); }
+      });
+    }
+  }
+
+  /* ── 시작 ── */
+  function boot(){
+    if (built) return;
+    built = true;
+    S = blank();
+    bind();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  window.JMVIP = {
+    open: open, close: close,
+    state: function(){ return clone(); },
+    analyze: analyze,
+    hasEndpoint: function(){ return !!EP; },
+    sheet: SHEET
+  };
+})();
+</script>
+<!-- ══════════ 📋 무료 종합재무·부동산 자동분석 컨트롤러 (VIP:JS:END) ══════════ -->
+
+<!-- ══════════ 👤 관리자 고객관리 보드 (JMCRM:START) ══════════
+     · 관리자 PIN 인증 후에만 그려집니다(관리자 오버레이 안).
+     · 저장: 이 브라우저 localStorage `jangmi_crm_v1` — 다른 사람에게 전송되지 않습니다.
+     · 접수 원본(개인정보)은 본사 비공개 구글시트에만 있고, 이 보드는 그 시트를 여는 링크와
+       관리자가 직접 추가·정리하는 상담 보드입니다(JSON 내보내기/가져오기로 백업·이동). -->
+<script>
+(function(){
+  "use strict";
+  var K = "jangmi_crm_v1";
+  var CFG = window.OFFICE_CONFIG || {};
+  var SHEET = CFG.vipSheetUrl || "https://docs.google.com/spreadsheets/d/13HdhQviz2AIJ7JMyPYMI5UhPBrAY35buv-xh3ywzNp8/edit";
+  var ST = [["new","신규접수"],["plan","상담예정"],["go","진행중"],["done","계약완료"]];
+  var NEEDS = [["bu","부동산"],["money","재무"],["ins","보험"],["all","종합"]];
+  var D = null;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function load(){
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(K) || "null"); } catch(e){ o = null; }
+    if (!o || typeof o !== "object" || !Array.isArray(o.items)) o = { v: 1, items: [] };
+    return o;
+  }
+  function save(){
+    try { localStorage.setItem(K, JSON.stringify(D)); } catch(e){ alertMsg("이 브라우저에 저장하지 못했습니다(저장 공간·사생활 모드)"); }
+  }
+  function stLabel(k){ for (var i = 0; i < ST.length; i++) if (ST[i][0] === k) return ST[i][1]; return "신규접수"; }
+  function stCls(k){ return k === "plan" ? "plan" : (k === "go" ? "go" : (k === "done" ? "done" : "new")); }
+  function telHref(p){ return "tel:" + String(p || "").replace(/[^0-9+]/g, ""); }
+  function smsHref(p){ return "sms:" + String(p || "").replace(/[^0-9+]/g, ""); }
+  function nowStamp(){
+    var d = new Date(), p = function(n){ return n < 10 ? "0" + n : "" + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function alertMsg(m){
+    var el = $("jmcrmMsg");
+    if (el){ el.textContent = m; setTimeout(function(){ if (el.textContent === m) el.textContent = ""; }, 4000); }
+  }
+
+  function html(){
+    var items = D.items.slice().sort(function(a, b){ return String(b.at || "").localeCompare(String(a.at || "")); });
+    var c = { new: 0, plan: 0, go: 0, done: 0 };
+    items.forEach(function(x){ c[x.status || "new"] = (c[x.status || "new"] || 0) + 1; });
+    var h = "";
+    h += '<div class="jmcrm-top">' +
+      '<div class="jmcrm-stat"><b>' + items.length + '</b><i>전체 고객</i></div>' +
+      '<div class="jmcrm-stat"><b>' + c.new + '</b><i>신규접수</i></div>' +
+      '<div class="jmcrm-stat"><b>' + c.plan + '</b><i>상담예정</i></div>' +
+      '<div class="jmcrm-stat"><b>' + c.go + '</b><i>진행중</i></div>' +
+      '<div class="jmcrm-stat"><b>' + c.done + '</b><i>계약완료</i></div>' +
+    '</div>';
+    h += '<div class="jmcrm-btns">' +
+      '<a class="sheet" href="' + esc(SHEET) + '" target="_blank" rel="noopener">🗂 본사 DB 시트 열기</a>' +
+      '<button class="ghost" type="button" id="jmcrmExport">⬇ JSON 내보내기</button>' +
+      '<button class="ghost" type="button" id="jmcrmImportBtn">⬆ JSON 가져오기</button>' +
+      '<button class="ghost" type="button" id="jmcrmRefresh">↻ 새로고침</button>' +
+    '</div>' +
+    '<input type="file" id="jmcrmFile" accept="application/json,.json" hidden>' +
+    '<p class="jmcrm-fine">🔒 접수된 개인정보(성함·연락처·생년월일·자산)는 <b>본사 비공개 구글시트</b>에만 저장됩니다. 이 보드는 관리자 브라우저에만 저장되며 고객 화면에는 절대 표시되지 않습니다.</p>' +
+    '<p class="jmcrm-fine" id="jmcrmMsg" style="color:#0B6B4F;font-weight:900"></p>';
+
+    h += '<div class="jmcrm-form">' +
+      '<div class="r">' +
+        '<label>성함<input id="jmcrmName" placeholder="예: 김여수" maxlength="20"></label>' +
+        '<label>연락처<input id="jmcrmPhone" placeholder="010-0000-0000" maxlength="14" inputmode="numeric"></label>' +
+      '</div>' +
+      '<div class="r">' +
+        '<label>상담 상태<select id="jmcrmStatus">' + ST.map(function(s){ return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join("") + '</select></label>' +
+        '<label>핵심 니즈<select id="jmcrmNeed">' + NEEDS.map(function(s){ return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join("") + '</select></label>' +
+      '</div>' +
+      '<label>관심 매물·자산 메모<textarea id="jmcrmMemo" placeholder="예: 웅천 84㎡ · 4억 예산 · 실손 없음 · 11월 상담"></textarea></label>' +
+      '<button class="save" type="button" id="jmcrmAdd">＋ 상담 고객 등록</button>' +
+    '</div>';
+
+    if (!items.length){
+      h += '<div class="jmcrm-empty">아직 등록된 고객이 없습니다.<br>위에서 직접 등록하거나, 시트를 내려받아 JSON으로 가져오세요.</div>';
+    } else {
+      h += '<div class="jmcrm-list">';
+      items.forEach(function(x){
+        h += '<div class="jmcrm-card" data-id="' + esc(x.id) + '">' +
+          '<h5>' + esc(x.name || "이름 없음") +
+            '<span class="st ' + stCls(x.status) + '">' + esc(stLabel(x.status)) + '</span>' +
+            (x.src ? '<span class="st done">' + esc(x.src) + '</span>' : '') +
+          '</h5>' +
+          '<div class="meta">' + esc(x.phone || "-") + ' · ' + esc(x.need || "-") +
+            (x.grade ? ' · <b>' + esc(x.grade) + '</b>' : '') + '<br>' +
+            (x.title ? '관심 ' + esc(x.title) + (x.price ? ' · ' + esc(x.price) + '만' : '') + '<br>' : '') +
+            (x.memo ? esc(x.memo) + '<br>' : '') +
+            '<span style="color:#9A9484">' + esc(x.at || "") + (x.id ? ' · ' + esc(x.id) : '') + '</span></div>' +
+          '<div class="acts">' +
+            (x.phone ? '<a class="tel" href="' + esc(telHref(x.phone)) + '">☎ 전화</a>' : '') +
+            (x.phone ? '<a href="' + esc(smsHref(x.phone)) + '">💬 문자</a>' : '') +
+            ST.map(function(s){ return '<button type="button" data-jmcrm-st="' + s[0] + '">' + s[1] + '</button>'; }).join("") +
+            '<button class="del" type="button" data-jmcrm-del="1">🗑 삭제</button>' +
+          '</div></div>';
+      });
+      h += '</div>';
+    }
+    h += '<p class="jmcrm-fine">· 고객이 앱에서 의뢰하면 <b>본사 시트에 즉시 쌓입니다</b>. 이 보드로 옮겨 관리하려면 시트에서 JSON으로 내려받아 <b>⬆ JSON 가져오기</b>를 누르세요.<br>· JSON에는 개인정보가 들어 있으니 카톡·메일로 아무에게나 보내지 마세요.</p>';
+    return h;
+  }
+
+  function paint(){
+    var root = $("jmcrmRoot");
+    if (!root) return;
+    D = D || load();
+    root.innerHTML = html();
+    var cnt = $("jmadmCrmCnt");
+    if (cnt){
+      var n = D.items.filter(function(x){ return (x.status || "new") === "new"; }).length;
+      cnt.textContent = n ? String(n) : String(D.items.length);
+    }
+  }
+
+  function add(){
+    var name = String(($("jmcrmName") || {}).value || "").trim();
+    var phone = String(($("jmcrmPhone") || {}).value || "").trim();
+    if (name.length < 1){ alertMsg("성함을 입력해 주세요."); return; }
+    var needSel = $("jmcrmNeed"), stSel = $("jmcrmStatus");
+    var needTxt = needSel ? needSel.options[needSel.selectedIndex].text : "";
+    D.items.unshift({
+      id: "CRM-" + Date.now().toString(36).toUpperCase(),
+      name: name, phone: phone, need: needTxt,
+      status: stSel ? stSel.value : "new",
+      memo: String(($("jmcrmMemo") || {}).value || "").trim(),
+      at: nowStamp(), src: "직접등록"
+    });
+    save(); paint();
+    alertMsg("✅ " + name + " 고객을 등록했습니다.");
+  }
+
+  function bind(){
+    var root = $("jmcrmRoot");
+    if (!root || root.__crm) return;
+    root.__crm = 1;
+    root.addEventListener("click", function(e){
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest("#jmcrmAdd")) { add(); return; }
+      if (t.closest("#jmcrmRefresh")) { D = load(); paint(); alertMsg("새로고침했습니다."); return; }
+      if (t.closest("#jmcrmExport")){
+        var blob = new Blob([JSON.stringify(D, null, 1)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "장미부동산_고객관리_" + nowStamp().replace(/[: ]/g, "") + ".json";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ try { URL.revokeObjectURL(a.href); document.body.removeChild(a); } catch(e){} }, 800);
+        alertMsg("JSON 파일로 내보냈습니다(개인정보 주의).");
+        return;
+      }
+      if (t.closest("#jmcrmImportBtn")){ var f = $("jmcrmFile"); if (f) f.click(); return; }
+      var stBtn = t.closest("[data-jmcrm-st]");
+      if (stBtn){
+        var card = stBtn.closest("[data-id]"); if (!card) return;
+        var id = card.getAttribute("data-id");
+        D.items = D.items.map(function(x){ if (x.id === id) x.status = stBtn.getAttribute("data-jmcrm-st"); return x; });
+        save(); paint(); alertMsg("상담 상태를 바꿨습니다."); return;
+      }
+      var del = t.closest("[data-jmcrm-del]");
+      if (del){
+        var card2 = del.closest("[data-id]"); if (!card2) return;
+        var id2 = card2.getAttribute("data-id");
+        var who = (D.items.filter(function(x){ return x.id === id2; })[0] || {}).name || "";
+        if (!confirm2("이 고객 기록을 이 브라우저에서 지울까요?\n(시트 원본은 그대로 남습니다)")) return;
+        D.items = D.items.filter(function(x){ return x.id !== id2; });
+        save(); paint(); alertMsg(who + " 기록을 지웠습니다.");
+        return;
+      }
+    });
+    root.addEventListener("change", function(e){
+      var t = e.target;
+      if (t && t.id === "jmcrmFile" && t.files && t.files[0]){
+        var fr = new FileReader();
+        fr.onload = function(){
+          try {
+            var o = JSON.parse(String(fr.result || "{}"));
+            var arr = Array.isArray(o) ? o : (o.items || []);
+            if (!arr.length) throw new Error("empty");
+            var have = {};
+            D.items.forEach(function(x){ have[x.id] = 1; });
+            var added = 0;
+            arr.forEach(function(x){
+              if (!x || !x.name) return;
+              var id = x.id || ("CRM-" + Date.now().toString(36) + "-" + (added++));
+              if (have[id]) return;
+              D.items.push({ id: id, name: String(x.name), phone: String(x.phone || ""), need: String(x.need || x.needs || ""),
+                status: x.status || "new", memo: String(x.memo || ""), at: String(x.at || nowStamp()),
+                grade: String(x.grade || ""), title: String(x.title || ""), price: String(x.price || ""), src: String(x.src || "JSON") });
+            });
+            save(); paint();
+            alertMsg("가져오기 완료 · " + D.items.length + "건");
+          } catch(err){ alertMsg("JSON을 읽지 못했습니다. 형식을 확인해 주세요."); }
+        };
+        fr.readAsText(t.files[0]);
+      }
+    });
+    root.addEventListener("input", function(){});
+  }
+  function confirm2(msg){
+    try { if (typeof window.jmConfirm === "function") return window.jmConfirm(msg); } catch(e){}
+    try { return window.confirm(msg); } catch(e){ return false; }
+  }
+
+  /* 관리자 오버레이가 그려지면 탭 배지·보드를 붙인다 */
+  function hook(){
+    var cnt = $("jmadmCrmCnt");
+    if (cnt && !cnt.__crm){ }
+    bind();
+  }
+  try {
+    var mo = new MutationObserver(function(){ try { hook(); } catch(e){} });
+    mo.observe(document.body, { childList: true, subtree: true });
+  } catch(e){}
+
+  window.JMCRM = {
+    paint: function(){ D = D || load(); bind(); paint(); },
+    count: function(){ var d = load(); return d.items.length; },
+    sheet: SHEET
+  };
+})();
+</script>
+<!-- ══════════ 👤 관리자 고객관리 보드 (JMCRM:END) ══════════ -->
+
+<!-- ══════════ 🏅 스포츠 체류 축하 이벤트 (SPORTS:START) ══════════
+     · 고른 스포츠를 이 브라우저에만 기억(localStorage)하고, 오늘 머문 시간 1분·3분·5분에
+       축하 이모지 이벤트 + R-Point(5/10/15 P, 각 1일 1회)를 드립니다.
+     · 개인정보 수집 없음 · R-Point는 환전되지 않는 활동 지표입니다. -->
+<style>
+.spo-wrap{padding-top:9px}
+.spo-bar{display:flex;flex-direction:column;gap:6px;background:#FFFDF8;border:1.5px solid #E7DFCC;
+  border-radius:14px;padding:9px 11px 10px;box-shadow:0 6px 18px -14px rgba(8,41,35,.7)}
+.spo-k{font-size:11px;font-weight:900;color:#0B3A31;letter-spacing:-.2px}
+.spo-list{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:1px}
+.spo-list::-webkit-scrollbar{display:none}
+.spo-b{flex:0 0 auto;border:1.5px solid #E0D8C6;background:#FFFDF8;color:#4B5248;border-radius:999px;
+  padding:7px 10px;font-family:inherit;font-size:11px;font-weight:900;letter-spacing:-.3px;cursor:pointer;white-space:nowrap;
+  transition:transform .12s,background .12s}
+.spo-b:active{transform:scale(.96)}
+.spo-b.on{background:linear-gradient(180deg,#12564A,#0D3B34);color:#FFF0BE;border-color:#0D3B34;
+  box-shadow:0 6px 14px -10px rgba(8,41,35,.9)}
+.spo-hint{font-size:10px;font-weight:800;color:#8A8477;letter-spacing:-.2px}
+.spo-hint b{color:#0B6B4F}
+
+/* 축하 이벤트 */
+.spo-ov{position:fixed;inset:0;z-index:10055;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;
+  padding:0 12px calc(84px + env(safe-area-inset-bottom))}
+.spo-ov[hidden]{display:none!important}
+.spo-card{position:relative;pointer-events:auto;width:100%;max-width:360px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(140deg,#0B3229,#0D3B34 55%,#1B5F50);border:1.5px solid rgba(212,175,55,.7);
+  box-shadow:0 22px 50px -18px rgba(3,20,17,.85);color:#F4EEDC;
+  animation:spoIn .42s cubic-bezier(.16,1.2,.3,1) both}
+@keyframes spoIn{0%{opacity:0;transform:translateY(26px) scale(.9)}100%{opacity:1;transform:none}}
+.spo-card.out{animation:spoOut .3s ease both}
+@keyframes spoOut{to{opacity:0;transform:translateY(14px) scale(.96)}}
+.spo-top{display:flex;align-items:center;gap:9px;padding:12px 12px 6px}
+.spo-emo{font-size:34px;line-height:1;filter:drop-shadow(0 4px 10px rgba(212,175,55,.55));animation:spoBounce .9s ease infinite}
+@keyframes spoBounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+.spo-tx b{display:block;font-size:15px;font-weight:900;letter-spacing:-.5px;color:#FFF0BE;line-height:1.25}
+.spo-tx i{display:block;margin-top:2px;font-style:normal;font-size:10.5px;font-weight:800;color:#D6E6DE}
+.spo-x{position:absolute;top:8px;right:8px;width:26px;height:26px;border:0;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.16);color:#F4EEDC;font-size:11px;font-weight:900;font-family:inherit;line-height:1;pointer-events:auto}
+.spo-pt{display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 12px 10px;font-size:12.5px;font-weight:900;color:#0B2A24}
+.spo-pt span{background:linear-gradient(180deg,#F5E7B4,#D4AF37);border-radius:999px;padding:4px 12px;letter-spacing:-.2px;
+  box-shadow:0 5px 14px -8px rgba(212,175,55,.9)}
+.spo-fine{margin:0;padding:0 12px 10px;font-size:8.5px;font-weight:700;color:#B9CCC4;line-height:1.5}
+
+/* 이모지 폭죽 */
+.spo-burst{position:fixed;inset:0;z-index:10054;pointer-events:none;overflow:hidden}
+.spo-burst[hidden]{display:none!important}
+.spo-burst i{position:absolute;bottom:-8vh;font-style:normal;font-size:22px;opacity:0;
+  animation:spoFly 2.1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes spoFly{
+  0%{opacity:0;transform:translateY(0) rotate(0) scale(.6)}
+  12%{opacity:1}
+  100%{opacity:0;transform:translateY(-112vh) rotate(var(--r,180deg)) scale(1.25)}
+}
+@media (prefers-reduced-motion: reduce){
+  .spo-burst{display:none!important}
+  .spo-card,.spo-emo{animation:none!important}
+}
+</style>
+
+<div class="spo-burst" id="spoBurst" hidden aria-hidden="true"></div>
+<div class="spo-ov" id="spoOv" role="status" aria-live="polite" hidden>
+  <div class="spo-card" id="spoCard">
+    <button class="spo-x" type="button" id="spoClose" aria-label="닫기">✕</button>
+    <div class="spo-top">
+      <span class="spo-emo" id="spoEmo">⚾</span>
+      <span class="spo-tx"><b id="spoTitle">안타!</b><i id="spoSub">1분 머무름 축하</i></span>
+    </div>
+    <div class="spo-pt"><span id="spoPt">+5 P</span></div>
+    <p class="spo-fine">R-Point는 현금·상품권·중개보수 할인으로 환전되지 않는 앱 활동 지표입니다. (1일 1회)</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var K_SPO = "jangmi_sport_v1";
+  var K_DW  = "jangmi_dwell_v1";
+  var SPORTS = {
+    baseball: { ico: "⚾", name: "야구",
+      s1: "안타·2루타!", s3: "만루 홈런!! 💥", sub3: "3분 머무름 · 만루 홈런" },
+    soccer:   { ico: "⚽", name: "축구",
+      s1: "날카로운 패스!", s3: "슈퍼 원더골!! 🔥", sub3: "3분 머무름 · 원더골" },
+    volley:   { ico: "🏐", name: "배구",
+      s1: "깔끔한 리시브!", s3: "강스파이크!! ⚡", sub3: "3분 머무름 · 강스파이크" },
+    basket:   { ico: "🏀", name: "농구",
+      s1: "레이업 슛!", s3: "버저비터 3점슛!! 🎯", sub3: "3분 머무름 · 버저비터" },
+    golf:     { ico: "⛳", name: "골프",
+      s1: "나이스 온!", s3: "홀인원!! 🏆", sub3: "3분 머무름 · 홀인원" }
+  };
+  var MILE = [
+    { t: 60,  kind: "dwell1", p: 5,  stage: 1 },
+    { t: 180, kind: "dwell3", p: 10, stage: 3 },
+    { t: 300, kind: "dwell5", p: 15, stage: 5 }
+  ];
+
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function ymd(){
+    var d = new Date();
+    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  }
+  function lsGet(k, fb){
+    try { var v = localStorage.getItem(k); return v == null ? fb : v; } catch(e){ return fb; }
+  }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+  var sport = lsGet(K_SPO, "");
+  function dwLoad(){
+    var o = null;
+    try { o = JSON.parse(lsGet(K_DW, "null")); } catch(e){ o = null; }
+    if (!o || o.d !== ymd()) o = { d: ymd(), s: 0, hit: [] };
+    if (!Array.isArray(o.hit)) o.hit = [];
+    o.s = Math.max(0, Math.round(Number(o.s) || 0));
+    return o;
+  }
+  var dw = dwLoad();
+  function dwSave(){ lsSet(K_DW, JSON.stringify(dw)); }
+
+  /* ── 스포츠 선택 바 ── */
+  function paintBar(){
+    Array.prototype.forEach.call(document.querySelectorAll("#spoList .spo-b"), function(b){
+      var on = b.getAttribute("data-spo") === sport;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var hint = $("spoHint");
+    if (hint){
+      hint.innerHTML = sport
+        ? "<b>" + SPORTS[sport].ico + " " + SPORTS[sport].name + " 응원 중</b> · 1분·3분·5분마다 축하 + 포인트"
+        : "고르면 머문 시간마다 축하 이벤트가 터집니다";
+    }
+  }
+  function bindBar(){
+    var list = $("spoList");
+    if (!list || list.__spo) return;
+    list.__spo = 1;
+    list.addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target.closest("[data-spo]") : null;
+      if (!t) return;
+      var v = t.getAttribute("data-spo");
+      sport = (sport === v) ? "" : v;
+      lsSet(K_SPO, sport);
+      paintBar();
+    });
+  }
+
+  /* ── 축하 이벤트 ── */
+  var closeT = 0, burstT = 0;
+  function closeCard(){
+    var ov = $("spoOv"), card = $("spoCard");
+    if (!ov || ov.hidden) return;
+    if (card) card.classList.add("out");
+    setTimeout(function(){
+      if (ov) ov.hidden = true;
+      if (card) card.classList.remove("out");
+    }, 280);
+  }
+  function burst(ico, n){
+    var box = $("spoBurst");
+    if (!box) return;
+    box.innerHTML = "";
+    box.hidden = false;
+    var total = n || 18;
+    for (var i = 0; i < total; i++){
+      var s = document.createElement("i");
+      s.textContent = ico;
+      s.style.left = (4 + Math.random() * 92) + "%";
+      s.style.fontSize = (16 + Math.random() * 22) + "px";
+      s.style.animationDelay = (Math.random() * 0.5) + "s";
+      s.style.setProperty("--r", Math.round(-360 + Math.random() * 720) + "deg");
+      box.appendChild(s);
+    }
+    clearTimeout(burstT);
+    burstT = setTimeout(function(){ box.hidden = true; box.innerHTML = ""; }, 2800);
+  }
+  function celebrate(stage){
+    if (!sport || !SPORTS[sport]) return;
+    var sp = SPORTS[sport];
+    var m = null;
+    for (var i = 0; i < MILE.length; i++) if (MILE[i].stage === stage) m = MILE[i];
+    if (!m) return;
+    /* 이미 오늘 받았으면 이벤트를 띄우지 않는다 */
+    try {
+      if (window.RPOINT && typeof window.RPOINT.state === "function"){
+        var st = window.RPOINT.state();
+        if (st && st.c && st.c[m.kind] >= 1) return;
+      }
+    } catch(e){}
+
+    var title, sub, ico = sp.ico;
+    if (stage === 1){ title = sp.ico + " " + sp.s1; sub = "1분 머무름 축하 · +5 P"; }
+    else if (stage === 3){ title = sp.s3; sub = sp.sub3 + " · +10 P"; }
+    else { title = "🏆 오늘의 MVP 완주!!"; sub = sp.ico + " " + sp.name + " 응원 · 5분 완주 · +15 P"; ico = "🏆"; }
+
+    var emo = $("spoEmo"), tt = $("spoTitle"), sb = $("spoSub"), pt = $("spoPt"), ov = $("spoOv");
+    if (emo) emo.textContent = ico;
+    if (tt) tt.textContent = title;
+    if (sb) sb.textContent = sub;
+    if (pt) pt.textContent = "+" + m.p + " P";
+    if (ov) ov.hidden = false;
+    burst(ico, stage === 5 ? 30 : (stage === 3 ? 22 : 14));
+
+    clearTimeout(closeT);
+    closeT = setTimeout(closeCard, 4000);
+
+    try {
+      if (window.RPOINT && typeof window.RPOINT.add === "function") window.RPOINT.add(m.kind);
+    } catch(e){}
+    if (dw.hit.indexOf(m.kind) < 0) dw.hit.push(m.kind);
+  }
+
+  /* ── 체류 시간(오늘 누적) ── */
+  var last = Date.now(), tickN = 0;
+  function tick(){
+    if (document.visibilityState && document.visibilityState !== "visible"){ last = Date.now(); return; }
+    var now = Date.now();
+    var add = Math.min(5, Math.max(0, Math.round((now - last) / 1000)));
+    last = now;
+    if (!add) return;
+    if (dw.d !== ymd()){ dw = dwLoad(); }
+    dw.s += add;
+    tickN++;
+    if (tickN % 10 === 0) dwSave();
+    /* 1회씩만: 세션 안에서 중복 표시 방지 */
+    for (var i = 0; i < MILE.length; i++){
+      var m = MILE[i];
+      if (dw.s >= m.t && dw.hit.indexOf(m.kind) < 0){
+        if (!sport){ dw.hit.push(m.kind); continue; }   /* 스포츠 미선택이면 조용히 넘김 */
+        celebrate(m.stage);
+      }
+    }
+  }
+
+  function boot(){
+    bindBar();
+    paintBar();
+    var x = $("spoClose");
+    if (x) x.addEventListener("click", closeCard);
+    setInterval(tick, 1000);
+    document.addEventListener("visibilitychange", function(){ last = Date.now(); });
+    window.addEventListener("pagehide", dwSave);
+    setTimeout(dwSave, 12000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  window.JMSPO = {
+    sport: function(){ return sport; },
+    seconds: function(){ return dwLoad().s; },
+    pick: function(v){ sport = v || ""; lsSet(K_SPO, sport); paintBar(); },
+    test: function(stage){ celebrate(stage); }
+  };
+})();
+</script>
+<!-- ══════════ 🏅 스포츠 체류 축하 이벤트 (SPORTS:END) ══════════ -->
+
 </body>
 </html>
