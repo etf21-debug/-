@@ -1578,7 +1578,7 @@ body.sp-open{overflow:hidden}
 .sp-empty{padding:14px 8px;text-align:center;font-size:11px;font-weight:700;color:var(--text-muted)}
 .sp-note{margin:12px 0 0;font-size:10.5px;line-height:1.55;color:var(--text-muted);font-weight:700}
 @media (prefers-color-scheme:dark){.sp-tag.fire{color:#FFCDBC}}
-/* ---------- 🏆 대결 세그먼트 탭 (🇰🇷 국내 KORU · 🇺🇸 미국 TQQQ) ---------- */
+/* ---------- 🏆 대결 세그먼트 탭 (🇰🇷 국내 · 🇺🇸 미국 — 🤖 AI 기준 종목) ---------- */
 .btl-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 0}
 .btl-segbtn{display:flex;align-items:center;gap:7px;text-align:left;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);border-radius:12px;padding:9px 10px;font-family:inherit;cursor:pointer;min-width:0}
 .btl-segbtn .bs-flag{font-size:18px;line-height:1;flex:0 0 auto}
@@ -1751,6 +1751,8 @@ body.adm-open{overflow:hidden}
 .btl-prof-note{margin-top:6px;font-size:9.5px;font-weight:700;color:var(--text-muted);line-height:1.55}
 .btl-prof-note a{color:var(--primary);font-weight:800}
 .btl-tbl tr.btl-profrow td{background:rgba(212,175,55,.10);border-top:1px dashed rgba(212,175,55,.6);font-weight:800}
+.btl-sub2{margin:2px 0 0;font-size:10px;font-weight:700;color:var(--text-muted);line-height:1.45}
+#btlCode{width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1875,8 +1877,9 @@ body.adm-open{overflow:hidden}
   <section class="card btl-card" id="battleSection" aria-labelledby="btlTitle">
     <div class="btl-head">
       <div style="min-width:0;">
-        <div class="btl-title" id="btlTitle">🏆 AI 지수 이겨라! <span>국내 KORU · 미국 TQQQ 기준 vs TOP 5 모의 대결 · 투자 권유 아님</span></div>
-        <div class="btl-sub">🏆 모의 종목 대결 (학습용 · 투자 권유 아님) — 가상의 학습 시뮬레이션 기록이며 특정 종목 매수·매도 권유가 아닙니다.</div>
+        <div class="btl-title" id="btlTitle">🏆 AI 지수 이겨라!</div>
+        <div class="btl-sub">🏆 실시간 시세 모의투자 대결 (참고용 · 투자 권유 아님)</div>
+        <div class="btl-sub2">가상의 학습 시뮬레이션 기록이며 특정 종목 매수·매도 권유가 아닙니다.</div>
       </div>
     </div>
 
@@ -1914,8 +1917,12 @@ body.adm-open{overflow:hidden}
         <button type="button" class="btl-typebtn" data-btl-type="long" id="btlTypeLong">🌱 장기 대결<small>월간 1M · 장기 1Y — 장기파</small></button>
       </div>
       <label class="btl-field" for="btlStock">
-        <span>종목 선택 <em id="btlStockNote">시뮬레이터 지원 종목·ETF + 오늘의 등락률 종목 (국내·미국 자유)</em></span>
+        <span>종목 선택 <em id="btlStockNote">🇰🇷 국내 종목 — 탭을 바꾸면 목록이 자동 전환됩니다</em></span>
         <select id="btlStock" aria-label="대결 종목 선택"></select>
+      </label>
+      <label class="btl-field" for="btlCode">
+        <span id="btlCodeLbl">🇰🇷 국내 종목 코드·종목명 직접 입력 (선택 — 목록에 없어도 참가)</span>
+        <input id="btlCode" type="text" maxlength="24" placeholder="예: 005930 · 에코프로" aria-label="종목 코드·종목명 직접 입력" autocomplete="off">
       </label>
       <p class="btl-seghint" id="btlSegHint"></p>
       <button type="submit" class="btl-join" id="btlJoinBtn">🎯 대결 참가 (+30 P)</button>
@@ -7449,6 +7456,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
   }
   function btlDisplayTicker(p){
     if (p.kind === "mover") return p.ticker || (p.sym || "").split(":").pop() || "";
+    if (p.kind === "custom") return p.ticker || p.name || "";
     return simTicker(p.sym);
   }
   function btlBadge(ret){
@@ -7917,7 +7925,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
     if (!top) { btlSetCommentary("🏇 아직 출전한 참가자가 없습니다. 위에서 첫 참가자가 되어 보세요!"); return "idle"; }
     var gap = second ? (top.ret - second.ret) : null;
     btlSetCommentary("🏇 " + top.p.nick + " 님(" + top.name + " " + fmtRet(top.ret) + ")이 선두를 달립니다!" +
-      (second ? " 2위 " + second.p.nick + " 님과 " + gap.toFixed(2) + "%p 차 · " : " ") + bTxt2);
+      (second ? " 2위 " + second.p.nick + " 님과 " + gap.toFixed(2) + "%p 차" : "") + bTxt2);
     return "steady";
   }
   function btlRaceScript(){
@@ -8063,6 +8071,16 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
         '<td class="btl-badge"><span class="btl-bd flat">🤖 기준선</span></td>' +
       '</tr>';
     }
+    btlLoad().e.forEach(function (x) {
+      if (x.period !== btlTab || btlSegOfRecord(x) !== btlSeg || x.kind !== "custom") return;
+      h += '<tr class="me">' +
+        '<td class="btl-rank">—</td>' +
+        '<td class="btl-nick"><b>' + esc(x.nick) + '</b><span class="btl-me">내 기록</span></td>' +
+        '<td class="btl-stock"><b>' + esc(x.name) + '</b><i>' + esc(x.ticker || "") + '</i></td>' +
+        '<td class="btl-ret flat">미연동</td>' +
+        '<td class="btl-badge"><span class="btl-bd flat">🕓 시세 미연동</span></td>' +
+      '</tr>';
+    });
     if (typeCls === "long") {
       var ps = btlPortState();
       var pc = btlPctCls(ps.ret);
@@ -8143,6 +8161,46 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
     btlBuildStockSelect();
   }
 
+  /* ---------- ✏️ 종목 코드·종목명 직접 입력 → 시뮬레이터·등락률 종목 매칭, 없으면 '입력값 그대로' 참가(custom) ---------- */
+  function btlResolveCustom(text, seg){
+    var raw = String(text || "").trim().replace(/\s+/g, " ").slice(0, 24);
+    if (!raw) return null;
+    var up = raw.toUpperCase();
+    var meta = idxMeta();
+    var keys = Object.keys(meta);
+    var i, k, m, tk;
+    for (i = 0; i < keys.length; i++) {
+      k = keys[i]; m = meta[k] || {}; tk = simTicker(k);
+      if (up === String(k).toUpperCase() || up === String(tk).toUpperCase()) {
+        return { kind: "sim", sym: k, name: m.name || k, ticker: tk, market: "sim" };
+      }
+    }
+    var rawNs = raw.replace(/\s/g, "");
+    for (i = 0; i < keys.length; i++) {
+      k = keys[i]; m = meta[k] || {}; tk = simTicker(k);
+      var nm = String(m.name || ""), nmNs = nm.replace(/\s/g, "");
+      if (nm && (nmNs === rawNs || (raw.length >= 2 && nm.indexOf(raw) >= 0) || (nmNs.length >= 2 && nmNs.indexOf(rawNs) >= 0))) {
+        return { kind: "sim", sym: k, name: m.name, ticker: tk, market: "sim" };
+      }
+    }
+    if (/^\d{6}$/.test(raw)) {
+      if (meta[raw + ".KS"]) return { kind: "sim", sym: raw + ".KS", name: meta[raw + ".KS"].name, ticker: simTicker(raw + ".KS"), market: "sim" };
+      if (meta[raw + ".KQ"]) return { kind: "sim", sym: raw + ".KQ", name: meta[raw + ".KQ"].name, ticker: simTicker(raw + ".KQ"), market: "sim" };
+    }
+    var mv = moversFlat();
+    for (i = 0; i < mv.length; i++) {
+      if (up === String(mv[i].sym).toUpperCase() || up === String(mv[i].code).toUpperCase() || rawNs === String(mv[i].name || "").replace(/\s/g, "")) {
+        return { kind: "mover", sym: "mv:" + mv[i].market + ":" + mv[i].sym, name: mv[i].name, ticker: mv[i].ticker, market: mv[i].market, pctAt: mv[i].changePct };
+      }
+    }
+    return { kind: "custom", sym: "custom:" + up, name: raw, ticker: raw, market: seg };
+  }
+  function btlUpdateCodeUi(){
+    var c = $("btlCode"), lbl = $("btlCodeLbl");
+    if (c) c.placeholder = (btlSeg === "kr") ? "예: 005930 · 에코프로" : "예: TQQQ · NVDA · PLTR";
+    if (lbl) lbl.textContent = (btlSeg === "kr" ? "🇰🇷 국내" : "🇺🇸 미국") + " 종목 코드·종목명 직접 입력 (선택 — 목록에 없어도 참가)";
+  }
+
   function btlBuildStockSelect(){
     var sel = $("btlStock");
     if (!sel) return;
@@ -8152,7 +8210,10 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
 
     var prevItem = btlOptMap[sel.value] || null;
     var prevKey = prevItem ? (prevItem.kind + "|" + (prevItem.sym || prevItem.ticker)) : "";
-    var list = stockUniverse(period);
+    var list = stockUniverse(period).filter(function (it) {
+      if (it.kind === "mover") return (it.market === "kr" ? "kr" : "us") === btlSeg;
+      return ((typeof spMarketOfSim === "function" && spMarketOfSim(it.sym) === "kr") ? "kr" : "us") === btlSeg;
+    });
     btlOptMap = {};
     var simOpts = [], movOpts = [];
     list.forEach(function (it, i) {
@@ -8174,10 +8235,10 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
     }
     var note = $("btlStockNote");
     if (note) {
-      note.textContent = (period === "1d")
-        ? "시뮬레이터 종목·ETF " + simOpts.length + "개 + 오늘의 등락률 종목 " + movOpts.length + "개 (국내·미국 자유)"
-        : "시뮬레이터 종목·ETF " + simOpts.length + "개 (과거 데이터 보유 종목 · 국내·미국 자유)";
+      note.textContent = (btlSeg === "kr" ? "🇰🇷 국내" : "🇺🇸 미국") + " — 시뮬레이터 종목·ETF " + simOpts.length + "개" +
+        (movOpts.length ? " + 오늘의 등락률 종목 " + movOpts.length + "개" : "") + " (목록에 없으면 아래에 직접 입력)";
     }
+    btlUpdateCodeUi();
     btlUpdateSegHint();
   }
 
@@ -8185,11 +8246,14 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
   function btlUpdateSegHint(){
     var hint = $("btlSegHint");
     if (!hint) return;
+    var segTxt = btlSeg === "kr" ? "🇰🇷 국내 대결" : "🇺🇸 미국 대결";
+    var codeEl = $("btlCode");
+    var raw = codeEl ? String(codeEl.value || "").trim() : "";
+    if (raw) { hint.textContent = "✏️ 직접 입력: " + raw + " → " + segTxt + "에 참가합니다 (목록 매칭 시 실시세, 없으면 입력값 그대로)."; return; }
     var sel = $("btlStock");
     var it = sel ? btlOptMap[sel.value] : null;
     if (!it) { hint.textContent = ""; return; }
-    var seg = it.kind === "mover" ? (it.market === "kr" ? "kr" : "us") : (spMarketOfSim(it.sym) === "kr" ? "kr" : "us");
-    hint.textContent = "선택한 종목은 " + (seg === "kr" ? "🇰🇷 국내 대결" : "🇺🇸 미국 대결") + "에 반영됩니다 · 🤖 AI 기준 종목과 대결";
+    hint.textContent = "선택한 종목은 " + segTxt + "에 반영됩니다 · 🤖 AI 기준 종목과 대결";
   }
 
   function btlFetchData(){
@@ -8223,11 +8287,14 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
       var periodEl = $("btlPeriod");
       var period = periodEl ? periodEl.value : "1d";
       if (!BTL_PERIODS[period]) period = "1d";
+      var typeTxt = BTL_PERIODS[period].type === "short" ? "⚡ 단기 대결" : "🌱 장기 대결";
       var sel = $("btlStock");
-      var it = sel ? btlOptMap[sel.value] : null;
-      if (!it) { if (msg) msg.textContent = "종목을 선택해 주세요."; return; }
+      var codeEl = $("btlCode");
+      var codeRaw = codeEl ? String(codeEl.value || "").trim() : "";
+      var it = codeRaw ? btlResolveCustom(codeRaw, btlSeg) : (sel ? btlOptMap[sel.value] : null);
+      if (!it) { if (msg) msg.textContent = "종목을 선택하거나 종목 코드를 입력해 주세요."; return; }
 
-      var seg = it.kind === "mover" ? (it.market === "kr" ? "kr" : "us") : (spMarketOfSim(it.sym) === "kr" ? "kr" : "us");
+      var seg = btlSeg;
       var rec = {
         id: "e" + Date.now() + Math.floor(Math.random() * 1000),
         nick: nick, period: period, seg: seg, kind: it.kind, sym: it.sym, name: it.name,
@@ -8235,8 +8302,9 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
       };
       if (it.kind === "mover") rec.pctAt = (it.pctAt != null ? it.pctAt : null);
       var q = btlReturn(rec);
-      if (!q) {
-        if (msg) msg.textContent = "선택한 종목은 " + BTL_PERIODS[period].unit + " 데이터가 없어 참가할 수 없어요. 다른 종목을 선택해 주세요.";
+      var unlinked = (!q && it.kind === "custom");
+      if (!q && !unlinked) {
+        if (msg) msg.textContent = "선택한 종목은 " + BTL_PERIODS[period].unit + " 데이터가 없어 참가할 수 없어요. 다른 종목을 선택하거나 코드를 직접 입력해 주세요.";
         return;
       }
       var st = btlLoad();
@@ -8247,7 +8315,15 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
       var added = epAdd("battle");
       btlTab = period;
       btlSeg = seg;
+      if (codeEl) codeEl.value = "";
       btlRender();
+      if (unlinked) {
+        if (msg) msg.innerHTML = "🎯 참가 완료! <b>" + esc(nick) + "</b> · ✏️ " + esc(rec.name) + " · " +
+          (seg === "kr" ? "🇰🇷 국내 대결" : "🇺🇸 미국 대결") + " · " + typeTxt + " · " + BTL_PERIODS[period].label +
+          (added ? " · 참가 +" + added + " P" : " · 오늘 참가 적립 한도(3회) 도달") +
+          " · 🕓 입력한 종목은 아직 시세 데이터가 없어 순위에는 ‘시세 미연동’으로 표시됩니다.";
+        return;
+      }
 
       /* 🏆 등수에 따른 비환전 학습 포인트 보너스 — 기간별 하루 1회 */
       var rankedNow = btlRanked(period, seg);
@@ -8261,7 +8337,6 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
       if (bonus.added > 0) bonusTxt = " · 순위 보너스 <b>+" + bonus.added + " P</b> 적립!";
       else if (bonus.reason === "limit") bonusTxt = " · 오늘 " + BTL_PERIODS[period].short + " 순위 보너스는 이미 받았어요 (기간별 하루 1회)";
       else if (rankNo > 5) bonusTxt = " · 5위 안에 들면 순위 보너스(+100 ~ +30 P)가 적립돼요";
-      var typeTxt = BTL_PERIODS[period].type === "short" ? "⚡ 단기 대결" : "🌱 장기 대결";
       if (msg) msg.innerHTML = "🎯 참가 완료! <b>" + esc(nick) + "</b> · " + esc(btlDisplayName(rec)) + " · " +
         (seg === "kr" ? "🇰🇷 국내 대결" : "🇺🇸 미국 대결") + " · " + typeTxt + " · " + BTL_PERIODS[period].label + " 기준 " + fmtRet(q.ret) +
         (added ? " · 참가 +" + added + " P" : " · 오늘 참가 적립 한도(3회) 도달") + " · " + rankTxt + bonusTxt;
@@ -8271,6 +8346,8 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
   if (btlPeriodEl) btlPeriodEl.addEventListener("change", function () { btlBuildStockSelect(); });
   var btlStockEl = $("btlStock");
   if (btlStockEl) btlStockEl.addEventListener("change", function () { btlUpdateSegHint(); });
+  var btlCodeEl = $("btlCode");
+  if (btlCodeEl) btlCodeEl.addEventListener("input", function () { btlUpdateSegHint(); });
 
   /* ---------- 세그먼트(국내/미국) · 기간 탭 · 유형(⚡단기/🌱장기) ---------- */
   document.addEventListener("click", function (e) {
@@ -8280,7 +8357,14 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
     var sg = e.target.closest("[data-btl-seg]");
     if (sg) {
       var sv = sg.getAttribute("data-btl-seg");
-      if (BTL_SEGS[sv]) { btlSeg = sv; btlRender(); }
+      if (BTL_SEGS[sv]) {
+        btlSeg = sv;
+        btlOptMap = {};
+        var sEl0 = $("btlStock"); if (sEl0) sEl0.innerHTML = "";
+        btlBuildStockSelect();
+        btlRender();
+        btlSetCommentary("🏇 " + (sv === "kr" ? "🇰🇷 국내 대결" : "🇺🇸 미국 대결") + " — 종목 목록도 " + (sv === "kr" ? "국내 종목" : "미국 종목") + "(으)로 바뀌었습니다. 코드를 직접 입력해도 돼요!", false);
+      }
       return;
     }
     var tb = e.target.closest("[data-btl-tab]");
@@ -8332,6 +8416,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
   /* ---------- 최초 표시 · 시세 갱신 ---------- */
   function btlInit(){
     btlSetFormType("short");
+    btlUpdateCodeUi();
     btlRender();
     btlFetchData();
   }
