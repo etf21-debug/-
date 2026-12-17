@@ -1529,6 +1529,55 @@ body.wps-open{overflow:hidden}
   .btl-join{width:auto;white-space:nowrap;padding:11px 16px}
   .btl-msg{grid-column:1 / -1}
 }
+/* ---------- 📈 결과 카드 툴바: 🇺🇸 미국 · 🇰🇷 한국 종목 선택 + 바로 올리기 ---------- */
+.ct-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
+.stock-pick-btn{flex:1 1 150px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  border:1px solid #D4AF37!important;background:linear-gradient(135deg,#0E423B 0%,#0F5549 55%,#146B5E 100%)!important;color:#F6E3AB!important;font-weight:900!important;
+  box-shadow:0 5px 14px -8px rgba(15,82,72,.95),inset 0 1px 0 rgba(255,255,255,.18);letter-spacing:-.2px;text-align:center}
+.stock-pick-btn:active{transform:translateY(1px)}
+.out-plats{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.out-plat{display:inline-flex;align-items:center;justify-content:center;gap:3px;border-radius:8px;padding:5px 9px;font-size:11.5px;font-weight:900;text-decoration:none!important;line-height:1.25;border:1px solid transparent;white-space:nowrap}
+.out-plat:active{transform:translateY(1px)}
+.out-plat.yt{background:#D93025;color:#fff!important}
+.out-plat.tt{background:#111111;color:#fff!important}
+.out-plat.ig{background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff!important}
+.out-fb{margin:8px 0 2px;padding:9px 10px;border:1px solid var(--border);background:var(--surface-2);border-radius:10px}
+.out-fb textarea{width:100%;box-sizing:border-box;min-height:88px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:8px;font-family:inherit;font-size:11.5px;font-weight:600;line-height:1.5;resize:vertical}
+.out-fb .out-fb-h{margin-top:5px;font-size:10.5px;font-weight:700;color:var(--text-muted)}
+/* ---------- 🇺🇸🇰🇷 종목 선택 모달 (빠른 전환) ---------- */
+.sp-modal{position:fixed;inset:0;z-index:9998;background:rgba(7,28,24,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+.sp-modal.hidden{display:none!important}
+body.sp-open{overflow:hidden}
+.sp-sheet{width:100%;max-width:600px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.sp-head{display:flex;align-items:flex-start;gap:10px;padding:13px 15px 11px;background:linear-gradient(120deg,#0f3d2e 0%,#1a5c4c 60%,#0f3d2e 100%);color:#F4EFE1}
+.sp-head strong{display:block;font-size:15px;font-weight:900;letter-spacing:-.3px;color:#fff}
+.sp-head small{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:#D9C88F;line-height:1.45}
+.sp-x{margin-left:auto;flex:0 0 auto;border:1px solid rgba(201,166,83,.6);background:rgba(255,255,255,.08);color:#F0D68A;border-radius:9px;padding:6px 9px;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
+.sp-body{padding:11px 13px calc(14px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:3px}
+.sp-tab{border:0;background:transparent;border-radius:8px;padding:9px 4px;font-size:12.5px;font-weight:800;color:var(--text-muted);cursor:pointer;font-family:inherit;white-space:nowrap}
+.sp-tab.on{background:linear-gradient(180deg,#0F5248,#0A302B);color:#F6E3AB;font-weight:900}
+.sp-hint{margin:9px 1px 2px;font-size:10.8px;font-weight:700;color:var(--text-muted);line-height:1.5}
+.sp-sec{display:flex;align-items:center;gap:6px;margin:12px 0 6px;font-size:11.5px;font-weight:900;color:var(--primary)}
+.sp-sec em{margin-left:auto;font-style:normal;font-size:10px;font-weight:800;color:var(--text-muted)}
+.sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (min-width:520px){.sp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sp-item{display:flex;align-items:center;gap:6px;width:100%;min-width:0;text-align:left;border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:11px;padding:8px 9px;font-family:inherit;cursor:pointer}
+.sp-item:active{transform:translateY(1px)}
+.sp-item.on{border-color:#c9a653;background:rgba(212,175,55,.16);box-shadow:inset 3px 0 0 #D4AF37}
+.sp-item .sp-nm{flex:1 1 auto;min-width:0}
+.sp-item .sp-nm b{display:block;font-size:12px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-item .sp-nm i{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-item .sp-chg{flex:0 0 auto;font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-item .sp-chg.up{color:var(--green)}
+.sp-item .sp-chg.down{color:var(--red)}
+.sp-item .sp-chg.flat{color:var(--text-muted)}
+.sp-item.na{opacity:.66}
+.sp-tag{display:inline-block;font-size:8.5px;font-weight:900;border-radius:4px;padding:0 3px;margin-left:3px;border:1px solid var(--border);color:var(--text-muted);vertical-align:1px}
+.sp-tag.fire{color:#8A2E1E;background:rgba(224,109,90,.14);border-color:rgba(224,109,90,.45)}
+.sp-empty{padding:14px 8px;text-align:center;font-size:11px;font-weight:700;color:var(--text-muted)}
+.sp-note{margin:12px 0 0;font-size:10.5px;line-height:1.55;color:var(--text-muted);font-weight:700}
+@media (prefers-color-scheme:dark){.sp-tag.fire{color:#FFCDBC}}
 </style>
 </head>
 <body>
@@ -1610,6 +1659,7 @@ body.wps-open{overflow:hidden}
             aria-label="복리 연구소 E-Point — 내 포인트·등급·예상 순위 자세히 보기">
       <span class="ep-ico" aria-hidden="true">📈</span>
       <span class="ep-main"><b id="epPts">0 P</b><i>·</i><span id="epGrade">🌱 새싹</span></span>
+      <b id="epRk" class="ep-rk">예상 48위</b>
       <b id="epRank">상위 95%</b>
       <span class="ep-go">내 등급 ›</span>
     </button>
@@ -1987,10 +2037,16 @@ body.wps-open{overflow:hidden}
       <div class="card" style="margin-bottom:14px;">
         <div class="card-title" style="margin-bottom:8px;"><span>📈 누적 자산 성장 곡선</span><span class="updated">차트에 손가락을 대면 날짜별 평가액</span></div>
         <div class="chart-toolbar">
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="ct-btns" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <a class="btn-dl" id="csvLink" download="wang_backtest.csv" href="#">📥 엑셀(CSV) 다운로드</a>
+            <button type="button" class="btn-dl stock-pick-btn" id="stockPickBtn" onclick="openStockPicker()" aria-haspopup="dialog" aria-controls="stockPickModal" title="미국·한국 종목(시뮬레이터 전체 + 오늘의 등락률 종목)을 골라 바로 전환">🇺🇸 미국 · 🇰🇷 한국 종목 선택</button>
             <button class="btn-dl" id="shareResultBtn" onclick="shareResult()">🔗 계산 결과 복사·공유</button>
             <button type="button" class="btn-dl wps-open-btn" id="shortsMakeBtn" onclick="wpsOpen()" aria-haspopup="dialog" aria-controls="wpsModal">🎬 쇼츠 만들기</button>
+            <span class="out-plats" role="group" aria-label="쇼츠 올리기 — 제목·설명 복사 후 업로드 창 열기">
+              <a class="out-plat yt" href="https://studio.youtube.com/" target="_blank" rel="noopener" onclick="return outerPlat('yt')" title="유튜브 제목·설명 복사 + 스튜디오 열기">📺 유튜브</a>
+              <a class="out-plat tt" href="https://www.tiktok.com/creator-center/upload" target="_blank" rel="noopener" onclick="return outerPlat('tt')" title="틱톡 문구 복사 + 업로드 창 열기">🎵 틱톡</a>
+              <a class="out-plat ig" href="https://www.instagram.com/" target="_blank" rel="noopener" onclick="return outerPlat('ig')" title="인스타 릴스 캡션 복사 + 인스타 열기">📸 인스타</a>
+            </span>
           </div>
           <div style="display:flex; align-items:center; gap:10px;">
             <div class="legend" id="chartLegend"></div>
@@ -1998,6 +2054,10 @@ body.wps-open{overflow:hidden}
               <input type="checkbox" id="logScale" onchange="onInputChange()"> 로그 스케일
             </label>
           </div>
+        </div>
+        <div id="outerCopyFallback" class="out-fb hidden">
+          <textarea id="outerCopyText" readonly rows="4" aria-label="복사할 제목·설명 문구"></textarea>
+          <div class="out-fb-h">복사가 막혔어요. 위 글을 길게 눌러 전체 선택 후 복사해 주세요.</div>
         </div>
         <div class="chart-wrap" id="growthChart"></div>
         <div class="tooltip-bar mono" id="growthTip">차트에 손가락이나 마우스를 대면 날짜별 평가액을 볼 수 있어요.</div>
@@ -5546,6 +5606,29 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
 })();
 </script>
 
+<!-- 🇺🇸🇰🇷 종목 선택 모달 (시뮬레이터 전체 + 오늘의 등락률 종목 → 바로 전환) -->
+<div id="stockPickModal" class="sp-modal hidden" role="dialog" aria-modal="true" aria-labelledby="spTitle" onclick="if(event.target===this) closeStockPicker()">
+  <div class="sp-sheet" role="document">
+    <div class="sp-head">
+      <div style="min-width:0">
+        <strong id="spTitle">🇺🇸 미국 · 🇰🇷 한국 종목 선택</strong>
+        <small>시뮬레이터 전체 종목·ETF + 오늘의 등락률 종목 · 누르면 바로 전환</small>
+      </div>
+      <button type="button" class="sp-x" onclick="closeStockPicker()">✕ 닫기</button>
+    </div>
+    <div class="sp-body">
+      <div class="sp-tabs" role="tablist" aria-label="시장 선택">
+        <button type="button" class="sp-tab on" role="tab" aria-selected="true" data-sp-market="us">🇺🇸 미국</button>
+        <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp-market="kr">🇰🇷 한국</button>
+        <button type="button" class="sp-tab" role="tab" aria-selected="false" data-sp-market="asia">🌏 아시아</button>
+      </div>
+      <div class="sp-hint" id="spHint"></div>
+      <div id="spBody"><!-- 시장별 종목 그리드 --></div>
+      <p class="sp-note">※ 시뮬레이터 종목은 과거 데이터로 차트·수치가 바로 다시 계산됩니다. 오늘의 등락률 종목은 시뮬레이터 과거 데이터가 있는 종목만 전환되며, 없는 종목은 참고용 등락률만 표시합니다. (학습용 · 투자 권유 아님)</p>
+    </div>
+  </div>
+</div>
+
 <!-- 🎬 복리 연구소 쇼츠 만들기 모달 (9:16 · 15초/30초 · MP4/WebM + PNG · 유튜브·틱톡·인스타 문구 복사) -->
 <div id="wpsModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="wpsTitle" onclick="if(event.target===this) wpsClose()">
   <div class="wps-sheet">
@@ -6234,6 +6317,14 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
     });
   };
 
+  /* 결과 카드의 바로 올리기 버튼용: 현재 설정으로 제목·설명 문구를 새로 만들어 돌려줍니다. */
+  window.wpsOuterTexts = function(){
+    var D = wpsBuild();
+    if (!D) return null;
+    wpsCache = D; wpsTextCache = wpsBuildTexts(D);
+    return wpsTextCache;
+  };
+
   window.wpsOnPlat = function(plat){
     var T = wpsTextCache || (wpsCache && wpsBuildTexts(wpsCache));
     if (!T) return true;
@@ -6519,15 +6610,17 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
   }
 
   /* ---------- 상단 요약 바 ---------- */
+  function epRankNo(p){ return Math.max(1, Math.round(EP_POOL * epBandOf(p) / 100)); }
   function epPaint(){
-    var s = epLoad(), g = epGradeOf(s.p), pct = epBandOf(s.p);
-    var a = $("epPts"), b = $("epGrade"), c = $("epRank");
+    var s = epLoad(), g = epGradeOf(s.p), pct = epBandOf(s.p), rk = epRankNo(s.p);
+    var a = $("epPts"), b = $("epGrade"), c = $("epRank"), d = $("epRk");
     if (a) a.textContent = fmt(s.p) + " P";
     if (b) b.textContent = g.ico + " " + g.name;
     if (c) c.textContent = "상위 " + pct + "%";
+    if (d) d.textContent = "예상 " + fmt(rk) + "위";
     var bar = $("epBar");
     if (bar) bar.setAttribute("aria-label",
-      "복리 연구소 E-Point — 현재 " + fmt(s.p) + " 포인트, " + g.name + " 등급, 상위 " + pct + "퍼센트. 눌러서 자세히 보기");
+      "복리 연구소 E-Point — 현재 " + fmt(s.p) + " 포인트, " + g.name + " 등급, 예상 " + rk + "위, 상위 " + pct + "퍼센트. 눌러서 자세히 보기");
     if (!epOvHidden()) epRenderModal(s);
   }
 
@@ -6536,7 +6629,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
     var body = $("epBody");
     if (!body) return;
     s = s || epLoad();
-    var g = epGradeOf(s.p), nx = epNextOf(s.p), pct = epBandOf(s.p);
+    var g = epGradeOf(s.p), nx = epNextOf(s.p), pct = epBandOf(s.p), rk = epRankNo(s.p);
     var span = nx ? (nx.min - s.p) : 0;
     var prevMin = g.min, nextMin = nx ? nx.min : g.min + 1;
     var prog = nx ? Math.max(3, Math.min(100, Math.round((s.p - prevMin) / Math.max(1, nextMin - prevMin) * 100))) : 100;
@@ -6546,12 +6639,14 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
     h += '<div class="ep-hero">' +
       '<div class="ep-line"><b class="ep-big">' + fmt(s.p) + '<small>P</small></b>' +
         '<span class="ep-chip">' + g.ico + " " + g.name + '</span>' +
+        '<span class="ep-chip rank">예상 ' + fmt(rk) + '위</span>' +
         '<span class="ep-chip rank">상위 ' + pct + '%</span></div>' +
       '<div class="ep-prog"><i style="width:' + prog + '%"></i></div>' +
       '<p class="ep-sub">' + (nx
         ? "다음 등급 <b>" + nx.ico + " " + nx.name + "</b>까지 <b>" + fmt(span) + " P</b> 남았습니다 · " + nx.note
         : "최고 등급입니다 · " + g.note) + '</p>' +
       '<p class="ep-sub">현재 등급 <b>' + g.ico + " " + g.name + "</b> (" + g.range + ") · 학습 활동으로 쌓은 기록입니다.</p>" +
+      '<p class="ep-sub">예상 등수 <b>' + fmt(rk) + "위</b> · 상위 <b>" + pct + "%</b> (참여자 " + fmt(EP_POOL) + "명 기준 참고값) — 포인트가 오르면 등수도 함께 올라갑니다.</p>" +
       '<p class="ep-sub" style="opacity:.85">시뮬레이션을 돌리고, 쇼츠를 만들고, 오늘의 등락률을 확인하고, 모의 종목 대결에 참가하면 자동으로 적립됩니다.</p>' +
     "</div>";
 
@@ -6600,8 +6695,8 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
     h += "</div></div>";
 
     /* ⑤ 구간별 예상 상위 % */
-    h += '<div class="ep-h4">📈 구간별 예상 상위 %<em>참여자 ' + fmt(EP_POOL) + '명 기준 참고값</em></div>';
-    h += '<table class="ep-tbl"><thead><tr><th>포인트 구간</th><th>등급</th><th style="text-align:right">예상 상위</th></tr></thead><tbody>';
+    h += '<div class="ep-h4">📈 구간별 예상 상위 % · 예상 등수<em>참여자 ' + fmt(EP_POOL) + '명 기준 참고값</em></div>';
+    h += '<table class="ep-tbl"><thead><tr><th>포인트 구간</th><th>등급</th><th style="text-align:right">상위</th><th style="text-align:right">예상 등수</th></tr></thead><tbody>';
     var rows = [
       { lo: 1000, hi: null }, { lo: 700, hi: 999 }, { lo: 500, hi: 699 }, { lo: 300, hi: 499 },
       { lo: 200, hi: 299 }, { lo: 100, hi: 199 }, { lo: 50, hi: 99 }, { lo: 10, hi: 49 }, { lo: 0, hi: 9 }
@@ -6613,7 +6708,8 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
       var label = r.hi == null ? (fmt(r.lo) + " P 이상") : (fmt(r.lo) + " ~ " + fmt(r.hi) + " P");
       h += '<tr' + (now ? ' class="now"' : "") + '><td>' + label + '</td>' +
         '<td>' + gRow.ico + " " + gRow.name + '</td>' +
-        '<td class="n">상위 ' + pctRow + '%</td></tr>';
+        '<td class="n">상위 ' + pctRow + '%</td>' +
+        '<td class="n">' + fmt(Math.max(1, Math.round(EP_POOL * pctRow / 100))) + '위</td></tr>';
     });
     h += "</tbody></table>";
 
@@ -6716,7 +6812,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
   var epOvEl = $("epOv");
   if (epOvEl) epOvEl.addEventListener("click", function (e) { if (e.target === epOvEl) epClose(); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" || e.keyCode === 27) epClose();
+    if (e.key === "Escape" || e.keyCode === 27) { epClose(); if (typeof window.closeStockPicker === "function") window.closeStockPicker(); }
   });
 
   /* =====================================================
@@ -7184,6 +7280,151 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
   setInterval(function () {
     if (document.visibilityState === "visible") btlFetchData();
   }, 5 * 60 * 1000);
+
+  /* =====================================================
+     🇺🇸🇰🇷 종목 선택(빠른 전환) — 결과 카드의 '🇺🇸 미국 · 🇰🇷 한국 종목 선택' 버튼
+     ===================================================== */
+  var spMarket = "us";
+
+  function spMarketOfSim(key){
+    if (/\.(KS|KQ)$/i.test(key)) return "kr";
+    if (key === "^KS11" || key === "^KQ11" || key === "EWY") return "kr";
+    if (key === "HSCE" || key === "^N225" || key === "^HSI") return "asia";
+    return "us";
+  }
+  function spCurIdx(){
+    try { if (typeof state !== "undefined" && state && state.idx) return state.idx; } catch (e) {}
+    return "";
+  }
+  function spRender(){
+    var body = $("spBody");
+    if (!body) return;
+    var tabs = document.querySelectorAll("#stockPickModal [data-sp-market]");
+    for (var i = 0; i < tabs.length; i++){
+      var on = tabs[i].getAttribute("data-sp-market") === spMarket;
+      tabs[i].classList.toggle("on", on);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    var curIdx = spCurIdx();
+    var sim = simUniverse().filter(function (it) { return spMarketOfSim(it.sym) === spMarket; });
+    var mvs = moversFlat().filter(function (mv) {
+      var mk = mv.market === "kr" ? "kr" : "us";
+      return mk === spMarket && !simKeyOfMover(mv);
+    });
+    var h = "";
+    h += '<div class="sp-sec">📊 시뮬레이터 종목·ETF<em>' + sim.length + '개 · 누르면 바로 전환</em></div>';
+    if (sim.length) {
+      h += '<div class="sp-grid">';
+      sim.forEach(function (it) {
+        var hot = moverForSim(it.sym);
+        var isCur = it.sym === curIdx;
+        h += '<button type="button" class="sp-item' + (isCur ? " on" : "") + '" data-sp-pick="sim:' + esc(it.sym) + '" aria-label="' + esc(it.name) + '로 전환">' +
+          '<span class="sp-nm"><b>' + esc(it.name) + (hot && isFinite(hot.changePct) ? '<span class="sp-tag fire">🔥 ' + (hot.changePct >= 0 ? "+" : "") + Number(hot.changePct).toFixed(2) + '%</span>' : '') + '</b>' +
+          '<i>' + esc(it.ticker) + (isCur ? ' · 현재 선택됨' : '') + '</i></span></button>';
+      });
+      h += '</div>';
+    } else {
+      h += '<div class="sp-empty">이 시장의 시뮬레이터 종목이 없습니다.</div>';
+    }
+    if (mvs.length) {
+      h += '<div class="sp-sec">🔥 오늘의 등락률 종목<em>' + mvs.length + '개 · 참고용</em></div>';
+      h += '<div class="sp-grid">';
+      mvs.forEach(function (x) {
+        var chg = Number(x.changePct);
+        var cls = chg > 0 ? "up" : (chg < 0 ? "down" : "flat");
+        h += '<button type="button" class="sp-item na" data-sp-pick="mover:' + esc(x.market + ":" + x.sym) + '" aria-disabled="true" title="시뮬레이터 과거 데이터가 없어 수치 계산은 지원되지 않아요 (오늘 등락률 참고)">' +
+          '<span class="sp-nm"><b>' + esc(x.name) + '</b><i>' + esc(x.ticker) + ' · 등락률 참고</i></span>' +
+          '<span class="sp-chg ' + cls + '">' + (chg >= 0 ? "+" : "") + chg.toFixed(2) + '%</span></button>';
+      });
+      h += '</div>';
+    }
+    body.innerHTML = h;
+    var hint = $("spHint");
+    if (hint) hint.textContent = spMarket === "us" ? "🇺🇸 미국 — 지수·ETF·대표 종목과 오늘의 등락률 종목"
+      : spMarket === "kr" ? "🇰🇷 한국 — 코스피·코스닥·한국 종목과 오늘의 등락률 종목"
+      : "🌏 아시아 — 홍콩 H지수·닛케이225·항셍지수";
+  }
+  window.openStockPicker = function () {
+    var m = $("stockPickModal");
+    if (!m) return;
+    var cur = spCurIdx();
+    spMarket = cur ? spMarketOfSim(cur) : "us";
+    spRender();
+    m.classList.remove("hidden");
+    document.body.classList.add("sp-open");
+  };
+  window.closeStockPicker = function () {
+    var m = $("stockPickModal");
+    if (!m || m.classList.contains("hidden")) return;
+    m.classList.add("hidden");
+    document.body.classList.remove("sp-open");
+  };
+  document.addEventListener("click", function (e) {
+    if (!e.target || !e.target.closest) return;
+    var t = e.target.closest("#stockPickModal [data-sp-market]");
+    if (t) { spMarket = t.getAttribute("data-sp-market"); spRender(); return; }
+    var p = e.target.closest("#stockPickModal [data-sp-pick]");
+    if (!p) return;
+    var v = p.getAttribute("data-sp-pick") || "";
+    if (v.indexOf("sim:") === 0) {
+      var key = v.slice(4);
+      window.closeStockPicker();
+      try { selectIdx(key); } catch (err) {}
+      var nm = (idxMeta()[key] && idxMeta()[key].name) || key;
+      if (typeof showShareToast === "function") showShareToast("✅ " + nm + " 전환 완료 — 차트·수치를 다시 계산했어요.");
+    } else if (v.indexOf("mover:") === 0) {
+      var parts = v.slice(6).split(":");
+      var mov = null;
+      moversFlat().forEach(function (x) { if (x.market === parts[0] && x.sym === parts[1]) mov = x; });
+      if (typeof showShareToast === "function") showShareToast("⚠️ " + ((mov && mov.name) || "이 종목") + "은(는) 시뮬레이터 과거 데이터가 없어 수치 계산은 지원되지 않아요 · 오늘 등락률 " + (mov ? (mov.changePct >= 0 ? "+" : "") + Number(mov.changePct).toFixed(2) + "%" : "") + " 참고");
+    }
+  }, false);
+
+  /* ---------- 결과 카드 바로 올리기: 📺 유튜브 · 🎵 틱톡 · 📸 인스타 ---------- */
+  function copyTextRobust(text){
+    function legacy(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.setAttribute("aria-hidden", "true");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+      document.body.appendChild(ta);
+      var ok = false;
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); ok = !!(document.execCommand && document.execCommand("copy")); } catch (e) { ok = false; }
+      try { document.body.removeChild(ta); } catch (e) {}
+      return ok;
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacy(); });
+      }
+    } catch (e) {}
+    return Promise.resolve(legacy());
+  }
+  window.outerPlat = function (plat) {
+    var T = null;
+    try { T = (typeof window.wpsOuterTexts === "function") ? window.wpsOuterTexts() : null; } catch (e) { T = null; }
+    if (!T) {
+      if (typeof showShareToast === "function") showShareToast("먼저 위에서 계산을 한 번 실행해 주세요.");
+      return false;
+    }
+    var text = plat === "yt" ? (T.yt || T.desc || "") : plat === "tt" ? (T.tt || T.desc || "") : (T.ig || T.desc || "");
+    var box = $("wpsCopyBox");
+    if (box) box.value = text;
+    var nm = plat === "yt" ? "📺 유튜브 쇼츠" : (plat === "tt" ? "🎵 틱톡" : "📸 인스타(릴스)");
+    copyTextRobust(text).then(function (ok) {
+      var fb = $("outerCopyFallback"), ta = $("outerCopyText");
+      if (ok) {
+        if (fb) fb.classList.add("hidden");
+        if (typeof showShareToast === "function") showShareToast(nm + " 제목·설명을 복사했어요 — 열린 업로드 창에 붙여넣으세요.");
+      } else if (ta) {
+        ta.value = text;
+        if (fb) fb.classList.remove("hidden");
+        if (typeof showShareToast === "function") showShareToast("복사가 막혔어요 — 아래 글상자를 길게 눌러 복사해 주세요.");
+      }
+    });
+    return true;
+  };
 
   /* 테스트·확장용 */
   window.EPoint = { add: epAdd, open: epOpen, close: epClose, state: epLoad, gradeOf: epGradeOf };
