@@ -1921,6 +1921,177 @@ var JM_SEC = (function(){
 </script>
 <!-- 🛡️ JM-SEC: core end -->
 
+<style>
+</style>
+<style>
+</style>
+<style>
+</style>
+<style>
+</style>
+<style>
+</style>
+<style>
+/* ══════════ 🎉 AI 비서 · 빵빠레 · 장미 노래방 (JM_FUN style) ══════════ */
+.jmf-fabwrap{position:fixed;left:10px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:10042;
+  display:flex;flex-direction:column;gap:8px;align-items:flex-start;transition:transform .22s ease}
+body.jmf-player-on .jmf-fabwrap{transform:translateY(-58px)}
+.jmf-fab{border:0;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;
+  border-radius:999px;padding:9px 13px;font-size:12px;font-weight:900;letter-spacing:-.3px;
+  box-shadow:0 10px 24px -12px rgba(4,17,15,.8);-webkit-tap-highlight-color:transparent}
+.jmf-fab:active{transform:scale(.97)}
+.jmf-fab.ai{background:linear-gradient(135deg,#12564A,#0D3B34 60%,#0A2C26);color:#FFEFC2;border:1.5px solid rgba(212,175,55,.75)}
+.jmf-fab.kj{background:linear-gradient(135deg,#C85A53,#A8433C);color:#fff;border:1.5px solid rgba(255,226,138,.55)}
+.jmf-fab i{font-style:normal;font-size:15px;line-height:1}
+.jmf-fab .dot{width:7px;height:7px;border-radius:50%;background:#7CFFB2;box-shadow:0 0 0 0 rgba(124,255,178,.7);animation:jmfPulse 2.1s infinite}
+@keyframes jmfPulse{0%{box-shadow:0 0 0 0 rgba(124,255,178,.7)}70%{box-shadow:0 0 0 7px rgba(124,255,178,0)}100%{box-shadow:0 0 0 0 rgba(124,255,178,0)}}
+
+/* ── 공용 시트(모달) ── */
+.jmf-ov{position:fixed;inset:0;z-index:10130;background:rgba(3,20,17,.84);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  display:flex;align-items:flex-end;justify-content:center;overscroll-behavior:contain}
+.jmf-ov[hidden]{display:none!important}
+.jmf-card{width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column;
+  background:#FBF8F1;border:1px solid #D8C79A;border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden;
+  box-shadow:0 -18px 46px -18px rgba(3,20,17,.9)}
+.jmf-head{flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:13px 14px 11px;
+  background:linear-gradient(140deg,#0B3229,#0D3B34 58%,#16564A);color:#F6EFD8;border-bottom:1px solid rgba(212,175,55,.45)}
+.jmf-head .h-ico{font-size:20px;line-height:1}
+.jmf-head b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.4px;color:#FFF0BE}
+.jmf-head small{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#CFE0D6;line-height:1.4}
+.jmf-x{margin-left:auto;flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.13);color:#fff;font-size:12px;font-weight:900;cursor:pointer;font-family:inherit}
+.jmf-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 13px calc(16px + env(safe-area-inset-bottom))}
+.jmf-btn{border:0;cursor:pointer;font-family:inherit;font-weight:900;border-radius:11px;padding:11px 13px;font-size:13px}
+.jmf-btn.primary{background:linear-gradient(180deg,#155A4C,#0B322A);color:#FFF0BE;box-shadow:0 8px 18px -12px rgba(8,41,35,.9)}
+.jmf-btn.gold{background:linear-gradient(180deg,#F5E7B4,#D4AF37);color:#0A302B}
+.jmf-btn.ghost{background:#fff;color:#0D3B34;border:1.5px solid #DCCFAE}
+.jmf-btn.rose{background:linear-gradient(180deg,#E06D5A,#C85A53);color:#fff}
+.jmf-btn:disabled{opacity:.5;cursor:default}
+.jmf-note{font-size:10.5px;font-weight:700;color:#7E7A6D;line-height:1.6;margin:8px 0 0}
+.jmf-note b{color:#0B6B4F}
+
+/* ── AI 비서 채팅 ── */
+.jmf-chat{display:flex;flex-direction:column;gap:8px;min-height:180px}
+.jmf-msg{max-width:88%;padding:9px 11px;border-radius:13px;font-size:12.5px;line-height:1.62;font-weight:700;letter-spacing:-.2px;
+  box-shadow:0 6px 16px -14px rgba(4,17,15,.8);word-break:keep-all}
+.jmf-msg.bot{align-self:flex-start;background:#fff;color:#26332D;border:1px solid #E7DFCC;border-bottom-left-radius:5px}
+.jmf-msg.me{align-self:flex-end;background:linear-gradient(140deg,#14594B,#0D3B34);color:#F3F8F4;border-bottom-right-radius:5px}
+.jmf-msg b{color:#0B6B4F}
+.jmf-msg.me b{color:#FFE9A8}
+.jmf-msg .lk{display:inline-block;margin-top:6px;border:0;background:#0D3B34;color:#FFE9A8;border-radius:9px;
+  padding:7px 10px;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.jmf-mcard{border:1px solid #E2D5B4;border-radius:12px;background:#fff;padding:9px 10px;margin-top:7px}
+.jmf-mcard .t{font-size:12.5px;font-weight:900;color:#0D3B34;line-height:1.35;letter-spacing:-.3px}
+.jmf-mcard .m{font-size:11px;font-weight:800;color:#6B6A60;margin-top:3px;line-height:1.5}
+.jmf-mcard .p{font-size:13px;font-weight:900;color:#A8433C;margin-top:4px}
+.jmf-mcard button{margin-top:7px;border:0;background:#F3EBD6;color:#0D3B34;border-radius:8px;padding:6px 9px;
+  font-family:inherit;font-size:11px;font-weight:900;cursor:pointer}
+.jmf-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.jmf-chip{border:1.5px solid #DCCFAE;background:#fff;color:#3F4B43;border-radius:999px;padding:6px 10px;
+  font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
+.jmf-chip.on{background:#0D3B34;color:#FFE9A8;border-color:#0D3B34}
+.jmf-inbar{flex:0 0 auto;display:flex;gap:6px;padding:9px 11px calc(11px + env(safe-area-inset-bottom));
+  background:#fff;border-top:1px solid #E7DFCC}
+.jmf-inbar input{flex:1 1 auto;min-width:0;border:1.5px solid #E0D8C6;border-radius:11px;padding:11px;
+  font-family:inherit;font-size:13px;font-weight:800;background:#FFFDF8;color:#1B241F}
+.jmf-inbar button{flex:0 0 auto;border:0;border-radius:11px;padding:0 14px;background:linear-gradient(180deg,#155A4C,#0B322A);
+  color:#FFEFC2;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer}
+.jmf-form{display:grid;gap:7px;margin-top:9px}
+.jmf-form label{display:block;font-size:11px;font-weight:900;color:#4B5248}
+.jmf-form input,.jmf-form textarea{width:100%;margin-top:3px;border:1.5px solid #E0D8C6;border-radius:10px;padding:10px;
+  font-family:inherit;font-size:12.5px;font-weight:800;background:#fff;color:#1B241F;resize:vertical}
+.jmf-agree{display:flex;gap:7px;align-items:flex-start;border:1.5px solid #E7DFCC;border-radius:11px;background:#fff;
+  padding:9px 10px;font-size:10.5px;font-weight:700;line-height:1.6;color:#4B5248;cursor:pointer}
+.jmf-agree input{margin-top:2px;flex:0 0 auto}
+.jmf-agree.on{border-color:#0D3B34;background:#F4F8F5}
+
+/* ── 빵빠레 ── */
+.jmf-pop{position:fixed;inset:0;z-index:10140;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(3,20,17,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.jmf-pop[hidden]{display:none!important}
+.jmf-popc{position:relative;width:100%;max-width:340px;border-radius:20px;overflow:hidden;text-align:center;
+  background:linear-gradient(150deg,#0B3229,#0D3B34 55%,#1B5F50);border:1.5px solid rgba(212,175,55,.8);
+  box-shadow:0 26px 60px -20px rgba(1,12,10,.95);color:#F6EFD8;padding:20px 16px 15px;
+  animation:jmfPopIn .46s cubic-bezier(.16,1.2,.3,1) both}
+@keyframes jmfPopIn{0%{opacity:0;transform:translateY(22px) scale(.88)}100%{opacity:1;transform:none}}
+.jmf-popc .em{font-size:42px;line-height:1;display:block;animation:jmfBounce .9s ease infinite}
+@keyframes jmfBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.jmf-popc h3{margin:8px 0 0;font-size:16px;font-weight:900;letter-spacing:-.5px;color:#FFF0BE;line-height:1.35}
+.jmf-popc .big{display:inline-block;margin:9px 0 0;background:linear-gradient(180deg,#F7EBBE,#D4AF37);color:#0A302B;
+  border-radius:999px;padding:6px 16px;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;
+  box-shadow:0 8px 20px -10px rgba(212,175,55,.95)}
+.jmf-popc p{margin:9px 2px 0;font-size:11.5px;font-weight:800;color:#CFE0D6;line-height:1.6}
+.jmf-popc p b{color:#FFE9A8}
+.jmf-popc .row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:13px}
+.jmf-popc .one{border:0;border-radius:11px;padding:11px;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+.jmf-popc .one.a{background:linear-gradient(180deg,#F5E7B4,#D4AF37);color:#0A302B}
+.jmf-popc .one.b{background:rgba(255,255,255,.12);color:#F6EFD8;border:1px solid rgba(255,255,255,.3)}
+.jmf-popc .fine{margin:10px 0 0;font-size:9px;font-weight:700;color:#A9C0B6;line-height:1.5}
+
+/* ── 노래방 ── */
+.jmf-songrow{display:flex;gap:8px;align-items:center;border:1px solid #E7DFCC;border-radius:13px;background:#fff;padding:9px 10px}
+.jmf-songrow.on{border-color:#0D3B34;box-shadow:0 0 0 2px rgba(13,59,52,.08)}
+.jmf-songrow .sico{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;background:linear-gradient(140deg,#0D3B34,#14594B);color:#FFE9A8}
+.jmf-songrow .stx{flex:1 1 auto;min-width:0}
+.jmf-songrow .stx b{display:block;font-size:12.5px;font-weight:900;color:#182420;letter-spacing:-.3px;line-height:1.3}
+.jmf-songrow .stx i{display:block;font-style:normal;font-size:10px;font-weight:800;color:#8A8477;margin-top:2px}
+.jmf-songrow .sgo{flex:0 0 auto;border:0;background:#0D3B34;color:#FFE9C6;border-radius:9px;padding:8px 11px;
+  font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.jmf-songrow .sgo.mr{background:#C85A53}
+.jmf-lyric{border:1px solid #E7DFCC;border-radius:12px;background:#FFFDF8;padding:10px 12px;max-height:150px;overflow-y:auto;
+  font-size:12px;font-weight:800;color:#3F4B43;line-height:1.85;white-space:pre-line;letter-spacing:-.2px}
+.jmf-beat{display:flex;align-items:center;gap:6px;margin-top:8px}
+.jmf-beat .bd{width:11px;height:11px;border-radius:50%;background:#E2D5B4;transition:transform .08s}
+.jmf-beat .bd.on{background:#C85A53;transform:scale(1.35)}
+.jmf-recbar{display:flex;align-items:center;gap:9px;border:1.5px dashed #D8C79A;border-radius:13px;background:#FFFDF8;padding:10px 11px;margin-top:9px}
+.jmf-recbar .dot{width:10px;height:10px;border-radius:50%;background:#B7B0A0;flex:0 0 auto}
+.jmf-recbar.rec .dot{background:#D64545;animation:jmfPulse2 1s infinite}
+@keyframes jmfPulse2{0%,100%{opacity:1}50%{opacity:.25}}
+.jmf-recbar .tx{flex:1 1 auto;font-size:11.5px;font-weight:800;color:#4B5248;line-height:1.45}
+.jmf-mylist{display:grid;gap:7px;margin-top:8px}
+.jmf-myitem{border:1px solid #E7DFCC;border-radius:12px;background:#fff;padding:9px 10px}
+.jmf-myitem .hd{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.jmf-myitem .hd b{font-size:12px;font-weight:900;color:#182420}
+.jmf-myitem .hd .tag{font-size:9.5px;font-weight:900;border-radius:999px;padding:3px 8px;background:#EFE9D9;color:#6B6A60}
+.jmf-myitem .hd .tag.priv{background:#E7F0EA;color:#0B6B4F}
+.jmf-myitem .hd .tag.pend{background:#FBF0D8;color:#8A6216}
+.jmf-myitem .hd .tag.pub{background:#E4F2E8;color:#0B6B4F}
+.jmf-myitem .hd .tag.rep{background:#FBE4E1;color:#A8433C}
+.jmf-myitem .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.jmf-myitem .acts button{border:1.5px solid #DCCFAE;background:#fff;color:#3F4B43;border-radius:9px;padding:7px 10px;
+  font-family:inherit;font-size:11px;font-weight:900;cursor:pointer}
+.jmf-myitem .acts button.del{border-color:#E8C4BE;color:#A8433C}
+.jmf-myitem .acts button.pub{border-color:#0D3B34;background:#0D3B34;color:#FFE9C6}
+.jmf-serv{display:grid;gap:6px;margin-top:8px}
+.jmf-serv label{display:flex;gap:7px;align-items:flex-start;border:1.5px solid #E7DFCC;border-radius:11px;background:#fff;
+  padding:9px 10px;font-size:10.5px;font-weight:700;line-height:1.55;color:#4B5248;cursor:pointer}
+.jmf-serv label.on{border-color:#C85A53;background:#FDF4F2}
+.jmf-serv input{margin-top:2px;flex:0 0 auto}
+.jmf-credit{margin:9px 0 0;font-size:9.5px;font-weight:800;color:#8A8477;line-height:1.55;text-align:center}
+.jmf-credit b{color:#0B6B4F}
+
+/* ── 미니 플레이어 ── */
+.jmf-player{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:10041;
+  background:linear-gradient(140deg,#0B3229,#0D3B34 60%,#145045);border-top:1.5px solid rgba(212,175,55,.7);
+  color:#F6EFD8;box-shadow:0 -12px 28px -18px rgba(2,14,12,.95);transform:translateY(130%);
+  transition:transform .26s cubic-bezier(.2,.9,.3,1)}
+.jmf-player.on{transform:none}
+.jmf-player .pin{display:flex;align-items:center;gap:8px;padding:8px 11px}
+.jmf-player .pico{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:15px;background:rgba(255,255,255,.1);border:1px solid rgba(212,175,55,.45)}
+.jmf-player .ptx{flex:1 1 auto;min-width:0}
+.jmf-player .ptx b{display:block;font-size:11.5px;font-weight:900;color:#FFEFC2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jmf-player .ptx i{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:#B9CCC4;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jmf-player .pbtn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;font-size:14px;
+  background:rgba(255,255,255,.14);color:#FFEFC2;font-family:inherit;font-weight:900;line-height:1}
+.jmf-player .pbtn.main{background:linear-gradient(180deg,#F5E7B4,#D4AF37);color:#0A302B;width:38px;height:38px}
+.jmf-player .pbtn:active{transform:scale(.95)}
+.jmf-player .pprog{height:3px;background:rgba(255,255,255,.14)}
+.jmf-player .pprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D4AF37,#F5E7B4)}
+
+</style>
 </head>
 <body>
 <!-- ══════════ 🏢 0. 사무소 표준 설정 · OFFICE_CONFIG (표준 원본 / 2026-12-17) ══════════
@@ -11025,6 +11196,7 @@ window.JMADM = (function(){
       '<button type="button" class="jmadm-tab" data-tab="vid">📺 영상 비공개 <em id="jmadmVidCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="w3">🎯 급매 3파전 <em id="jmadmW3Cnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="crm">👤 고객관리 <em id="jmadmCrmCnt">0</em></button>' +
+      '<button type="button" class="jmadm-tab" data-tab="kj">🎤 노래방 검수 <em id="jmadmKjCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="sync">📤 반영·영업자료</button>' +
       '</div>';
   }
@@ -11737,6 +11909,7 @@ window.JMADM = (function(){
       '<div class="jmadm-view" id="jmadmViewRev" hidden><div id="jmrevRoot"></div></div>' +
       '<div class="jmadm-view" id="jmadmViewW3" hidden><div id="jmw3Root"></div></div>' +
       '<div class="jmadm-view" id="jmadmViewCrm" hidden><div id="jmcrmRoot"></div></div>' +
+      '<div class="jmadm-view" id="jmadmViewKj" hidden><div id="jmkjRoot"></div></div>' +
       '</div>' +
       '<div class="jmadm-foot2">' +
         '<button type="button" id="jmAdmVis">👀 방문자 현황</button>' +
@@ -11987,6 +12160,7 @@ window.JMADM = (function(){
     if (A.tab === "rev" && window.JMREV) window.JMREV.paint();
     if (A.tab === "w3" && window.JMW3) window.JMW3.paint();
     if (A.tab === "crm" && window.JMCRM) window.JMCRM.paint();
+    if (A.tab === "kj" && window.JMKJ) window.JMKJ.paint();
     if (A.tab === "form") paintGuard();
     try { ov.querySelector(".jmadm-card").scrollIntoView({ block: "start" }); } catch (e){}
   }
@@ -16688,6 +16862,1377 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
 })();
 </script>
 <!-- ══════════ 🏅 스포츠 체류 축하 이벤트 (SPORTS:END) ══════════ -->
+
+
+
+
+
+
+
+
+
+
+
+<!-- ══════════ 🎉 빵빠레 · AI 비서 · 장미 노래방 (JM_FUN:START) ══════════
+     · 빵빠레 : 오늘 장미 + 협력 매물판 통합 접수 카운터(본사 비공개 웹앱 집계 · 실패 시 이 기기 카운트)
+     · AI 비서 : 외부 유료 AI 키 없이 화면 안에서만 답하는 스마트 응답 엔진(공개 매물 추천·분양·대출·세금)
+     · 노래방 : 자체 AI 제작곡(저작권 안전) + 비공개 녹음(이 기기) + 서약 3종 후 관리자 검수 + 플로팅 미니 플레이어
+     · 개인정보: 녹음 파일은 이 기기(IndexedDB)에만 저장되고 서버로 올라가지 않습니다. -->
+<div class="jmf-fabwrap" id="jmfFab">
+  <button class="jmf-fab ai" type="button" id="jmfAiBtn" aria-haspopup="dialog" aria-controls="jmfAiOv">
+    <i>💬</i><span>AI 비서 상담</span><span class="dot" aria-hidden="true"></span>
+  </button>
+  <button class="jmf-fab kj" type="button" id="jmfKjBtn" aria-haspopup="dialog" aria-controls="jmfKjOv">
+    <i>🎤</i><span>장미 노래방</span>
+  </button>
+</div>
+
+<!-- 💬 AI 비서 -->
+<div class="jmf-ov" id="jmfAiOv" role="dialog" aria-modal="true" aria-labelledby="jmfAiTitle" hidden>
+  <div class="jmf-card">
+    <div class="jmf-head">
+      <span class="h-ico" aria-hidden="true">💬</span>
+      <div>
+        <b id="jmfAiTitle">장미공인중개사사무소 유옥 대표 AI 비서</b>
+        <small>전화·방문 부담 없이 여기서 먼저 물어보세요 · 24시간 무료</small>
+      </div>
+      <button class="jmf-x" type="button" id="jmfAiClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="jmf-body">
+      <div class="jmf-chat" id="jmfChat" aria-live="polite"></div>
+      <div class="jmf-chips" id="jmfChips"></div>
+    </div>
+    <div class="jmf-inbar">
+      <input id="jmfQ" type="text" placeholder="예: 3억 예산 웅천 84㎡ 매매 있어요?" autocomplete="off" maxlength="80" aria-label="AI 비서에게 질문">
+      <button type="button" id="jmfSend">보내기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🎤 장미 노래방 -->
+<div class="jmf-ov" id="jmfKjOv" role="dialog" aria-modal="true" aria-labelledby="jmfKjTitle" hidden>
+  <div class="jmf-card">
+    <div class="jmf-head">
+      <span class="h-ico" aria-hidden="true">🎤</span>
+      <div>
+        <b id="jmfKjTitle">🎤 장미 노래방</b>
+        <small>저작권 걱정 없는 자체 AI 제작곡 · 매물 보면서 계속 들을 수 있어요</small>
+      </div>
+      <button class="jmf-x" type="button" id="jmfKjClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="jmf-body" id="jmfKjBody"></div>
+  </div>
+</div>
+
+<!-- 🎵 플로팅 미니 플레이어 -->
+<div class="jmf-player" id="jmfPlayer" role="region" aria-label="노래 미니 플레이어">
+  <div class="pin">
+    <span class="pico" aria-hidden="true">🎵</span>
+    <div class="ptx"><b id="jmfPlTitle">장미 노래방</b><i id="jmfPlSub">곡을 고르면 여기서 계속 재생됩니다</i></div>
+    <button class="pbtn main" type="button" id="jmfPlPlay" aria-label="재생·일시정지">▶</button>
+    <button class="pbtn" type="button" id="jmfPlNext" aria-label="다음 곡">⏭</button>
+    <button class="pbtn" type="button" id="jmfPlClose" aria-label="플레이어 닫기">✕</button>
+  </div>
+  <div class="pprog"><i id="jmfPlBar"></i></div>
+</div>
+<audio id="jmfAudio" preload="none" playsinline></audio>
+
+<!-- 🎉 빵빠레 -->
+<div class="jmf-pop" id="jmfPop" role="alertdialog" aria-modal="true" aria-labelledby="jmfPopTitle" hidden>
+  <div class="jmf-popc">
+    <span class="em" aria-hidden="true">🎉</span>
+    <h3 id="jmfPopTitle">축하합니다!</h3>
+    <span class="big" id="jmfPopBig">오늘 1번째</span>
+    <p id="jmfPopSub">오늘 장미부동산 · 협력 매물판 <b>매물접수·예약</b>이 접수되었습니다.</p>
+    <div class="row">
+      <button class="one a" type="button" id="jmfPopAi">💬 AI 비서에게 묻기</button>
+      <button class="one b" type="button" id="jmfPopClose">확인</button>
+    </div>
+    <p class="fine" id="jmfPopFine">집계 기준: 본사 비공개 웹앱(장미·24·카카오 통합) · 개인정보는 전송하지 않습니다.</p>
+  </div>
+</div>
+<!-- ══════════ 🎉 빵빠레 · AI 비서 · 장미 노래방 (JM_FUN:HTML:END) ══════════ -->
+
+<script>
+/* ══════════ 🎉 빵빠레 · 💬 AI 비서 · 🎤 장미 노래방 (JM_FUN:JS:START) ══════════
+   · 외부 유료 AI 키 0원 — 답변은 이 화면 안의 스마트 응답 엔진이 만듭니다.
+   · 접수 집계는 본사 비공개 웹앱(vipEndpoint, 이름·연락처 없이 앱구분·종류만)으로 보내고,
+     실패·오프라인이면 이 기기 카운트로 안내합니다.
+   · 녹음 파일은 이 기기 IndexedDB에만 저장됩니다(서버 전송 없음). */
+(function(){
+  "use strict";
+
+  var CFG   = window.OFFICE_CONFIG || {};
+  var REP   = CFG.repName || "유옥";
+  var SHORT = CFG.shortName || "장미부동산";
+  var OFFICE= CFG.officeName || "장미공인중개사사무소";
+  var TELTX = CFG.tel || "061-684-2220";
+  var TEL   = TELTX.replace(/[^0-9]/g, "");
+  var SITE  = CFG.siteRoot || "https://wangpro.kr/jangmi/";
+  var EP    = CFG.vipEndpoint || "";
+  var SONG_BASE = "https://wangpro.kr/jangmi/songs/";
+  var APPID = (function(){
+    var p = String((location && location.pathname) || "");
+    if (p.indexOf("/24/") >= 0) return "24";
+    if (p.indexOf("/kakao/") >= 0) return "kakao";
+    return "jangmi";
+  })();
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function ymd(d){ d = d || new Date(); return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  function dashYmd(d){ d = d || new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function hhmm(d){ d = d || new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  function stamp(d){ d = d || new Date(); return dashYmd(d) + " " + hhmm(d); }
+  function num(v){ var n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
+  function won(w){
+    w = Math.round(num(w));
+    var eok = Math.floor(w / 1e8), man = Math.round((w % 1e8) / 1e4);
+    return (eok > 0 ? eok + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만" : "") : man.toLocaleString("ko-KR") + "만");
+  }
+  function wonMan(man){ return won(num(man) * 10000); }          /* 만원 단위 → 표기 */
+  function lsGet(k, fb){ try { var v = localStorage.getItem(k); return v == null ? fb : v; } catch(e){ return fb; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function lsJson(k, fb){ try { var o = JSON.parse(lsGet(k, "null")); return o == null ? fb : o; } catch(e){ return fb; } }
+  function toast(msg, ms){
+    var w = document.createElement("div");
+    w.textContent = msg;
+    w.style.cssText = "position:fixed;left:50%;bottom:calc(132px + env(safe-area-inset-bottom));transform:translateX(-50%);" +
+      "z-index:10145;background:#0D3B34;color:#FFE9A8;padding:10px 15px;border-radius:12px;font-size:12px;font-weight:900;" +
+      "box-shadow:0 12px 26px -14px rgba(3,20,17,.9);max-width:88vw;text-align:center;line-height:1.5";
+    document.body.appendChild(w);
+    setTimeout(function(){ try { document.body.removeChild(w); } catch(e){} }, ms || 2400);
+  }
+  function pool(){
+    try { if (typeof window.publicPool === "function") return window.publicPool() || []; } catch(e){}
+    return [];
+  }
+  function itemPriceMan(it){
+    try { if (typeof window.rtPrice === "function"){ var v = window.rtPrice(it); if (v) return +v; } } catch(e){}
+    var s = String(it && it.price || "").replace(/,/g, "");
+    var eok = s.match(/([0-9.]+)\s*억/), man = s.match(/([0-9.]+)\s*만/);
+    var v = (eok ? +eok[1] * 10000 : 0) + (man ? +man[1] : 0);
+    return v || null;
+  }
+  function itemArea(it){
+    try { if (typeof window.rtArea === "function"){ var a = window.rtArea(it); if (a) return +a; } } catch(e){}
+    var s = String(it && it.spec || "");
+    var m = s.match(/전용\s*([0-9]+(?:\.[0-9]+)?)\s*㎡/) || s.match(/([0-9]+(?:\.[0-9]+)?)\s*㎡/);
+    return m ? +m[1] : null;
+  }
+  /* 매물 데이터의 type 은 건물 종류(아파트·단독/다가구…) — 거래 종류는 가격 문구에서 읽는다 */
+  function dealOf(it){
+    var p = String((it && it.price) || "");
+    if (/월세|월\s*[0-9]/.test(p)) return "월세";
+    if (/전세/.test(p)) return "전세";
+    if (/분양권|입주권|프리미엄/.test(p)) return "분양권";
+    if (/매매/.test(p)) return "매매";
+    return "";
+  }
+  function itemLabel(it){
+    if (!it) return "";
+    return String(it.title || "매물") + (it.area ? " · " + it.area : "") + (it.type ? " · " + it.type : "") + (it.price ? " " + it.price : "");
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     ① 통합 접수 카운터 + 빵빠레
+     ══════════════════════════════════════════════════════════════ */
+  var K_CNT = "jangmi_inq_count_v1";
+
+  function countLocal(){
+    var o = lsJson(K_CNT, null);
+    if (!o || o.d !== ymd()) o = { d: ymd(), n: 0 };
+    return o;
+  }
+  function bumpLocal(){
+    var o = countLocal();
+    o.n = (o.n || 0) + 1;
+    lsSet(K_CNT, JSON.stringify(o));
+    return o.n;
+  }
+  /* 서버(본사 비공개 웹앱) 집계 → {n, src:'sheet'|'local'} */
+  function pingCount(app, kind){
+    var today = dashYmd();
+    return new Promise(function(res){
+      if (!EP){ res({ n: bumpLocal(), src: "local" }); return; }
+      var done = false;
+      var tm = setTimeout(function(){ if (done) return; done = true; res({ n: bumpLocal(), src: "local" }); }, 3200);
+      try {
+        fetch(EP, {
+          method: "POST", mode: "cors", cache: "no-store", keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ type: "inquiry_count", app: app || "jangmi", kind: kind || "매물접수", d: today })
+        }).then(function(r){ return r.json(); }).then(function(o){
+          if (done) return;
+          done = true; clearTimeout(tm);
+          if (o && o.ok && o.todayCount != null && isFinite(+o.todayCount)) res({ n: +o.todayCount, src: "sheet", total: o.total });
+          else res({ n: bumpLocal(), src: "local" });
+        }).catch(function(){
+          if (done) return;
+          done = true; clearTimeout(tm);
+          res({ n: bumpLocal(), src: "local" });
+        });
+      } catch(e){
+        if (done) return;
+        done = true; clearTimeout(tm);
+        res({ n: bumpLocal(), src: "local" });
+      }
+    });
+  }
+
+  /* 이모지 폭죽 — 스포츠 축하(.spo-burst)의 애니메이션을 그대로 쓴다 */
+  var EMO = ["🎉","🎊","✨","🎈","🌟","💛","🥳","🎵"];
+  function burst(){
+    var box = $("spoBurst");
+    if (!box){
+      box = document.createElement("div");
+      box.id = "spoBurst"; box.className = "spo-burst"; box.setAttribute("aria-hidden", "true");
+      box.style.cssText = "position:fixed;inset:0;z-index:10138;pointer-events:none;overflow:hidden";
+      document.body.appendChild(box);
+    }
+    box.hidden = false;
+    box.innerHTML = "";
+    for (var i = 0; i < 34; i++){
+      var it = document.createElement("i");
+      it.textContent = EMO[i % EMO.length];
+      it.style.left = (4 + Math.random() * 92) + "%";
+      it.style.fontSize = (16 + Math.random() * 20) + "px";
+      it.style.animationDelay = (Math.random() * .5).toFixed(2) + "s";
+      it.style.setProperty("--r", Math.round((Math.random() * 520) - 260) + "deg");
+      box.appendChild(it);
+    }
+    clearTimeout(burst._t);
+    burst._t = setTimeout(function(){ box.innerHTML = ""; box.hidden = true; }, 2900);
+  }
+
+  var popBusy = false;
+  function celebrate(opts){
+    opts = opts || {};
+    if (popBusy) return;                      /* 중복 방지: 한 번에 하나만 */
+    popBusy = true;
+    burst();
+    var pop = $("jmfPop");
+    if (!pop){ popBusy = false; return; }
+    var big = $("jmfPopBig"), sub = $("jmfPopSub"), fine = $("jmfPopFine");
+    var label = opts.label || (SHORT + " · 협력 매물판");
+    if (big) big.textContent = "오늘 ?번째";
+    if (sub) sub.innerHTML = "🎉 축하합니다! 오늘 <b>" + esc(label) + "</b> <b>" + esc(opts.kind || "매물접수·예약") + "</b>이 접수되었습니다!";
+    if (fine) fine.textContent = "집계 확인 중… (본사 비공개 웹앱 · 개인정보 미전송)";
+    pop.hidden = false;
+    pingCount(opts.app || APPID, opts.kind || "매물접수").then(function(r){
+      if (big) big.textContent = "오늘 " + r.n + "번째";
+      if (sub) sub.innerHTML = "🎉 축하합니다! 오늘 <b>" + esc(label) + "</b> <b>" + esc(opts.kind || "매물접수·예약") + "</b>으로 <b>" +
+        r.n + "번째</b> 접수입니다!";
+      if (fine){
+        fine.textContent = (r.src === "sheet")
+          ? "집계: 본사 비공개 웹앱 실시간 누적(장미부동산 · 24부동산 · 카카오부동산 통합) · 개인정보는 전송하지 않습니다."
+          : "집계: 이 기기 기준 누적(오프라인·미니앱) — 본사 시트 집계는 온라인에서 자동 반영됩니다.";
+      }
+    });
+  }
+  function closePop(){ var p = $("jmfPop"); if (p) p.hidden = true; popBusy = false; }
+
+  /* ══════════════════════════════════════════════════════════════
+     ② 상담·접수 폼으로 넘기기 (사진·동영상·쇼츠 완료 화면)
+     ══════════════════════════════════════════════════════════════ */
+  function scrollToConsult(title){
+    var f = $("f-item");
+    if (f && title) f.value = title;
+    var ov = $("phxOv"); if (ov) ov.hidden = true;
+    var jsx = $("jsxModal"); if (jsx) jsx.style.display = "none";
+    var sec = $("consult");
+    if (sec){
+      try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){ sec.scrollIntoView(); }
+    }
+    setTimeout(function(){
+      var n = $("f-name");
+      if (n){ try { n.focus({ preventScroll: true }); } catch(e){ try { n.focus(); } catch(e2){} } }
+    }, 620);
+    toast("📝 매물명이 채워졌어요 — 성함·연락처만 넣고 보내 주세요");
+  }
+  function inqBtn(text, cls){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = cls || "";
+    b.innerHTML = "📝 이 매물 상담·접수하기";
+    b.addEventListener("click", function(){ scrollToConsult(text); });
+    return b;
+  }
+  function hookDonePanels(){
+    var p1 = $("phxDone");
+    if (p1 && !p1.querySelector(".jmf-inq")){
+      var b1 = inqBtn("", "jmf-inq");
+      b1.style.cssText = "margin-top:7px;width:100%;border:0;border-radius:11px;padding:11px;cursor:pointer;font-family:inherit;" +
+        "font-size:13px;font-weight:900;background:linear-gradient(180deg,#155A4C,#0B322A);color:#FFF0BE";
+      b1.addEventListener("click", function(){
+        var s = $("phxListing"), t = "";
+        if (s && s.selectedIndex >= 0) t = s.options[s.selectedIndex].text;
+        var d = $("phxDesc");
+        if (d && d.value) t = t ? t + " · " + d.value : d.value;
+        scrollToConsult(t);
+      });
+      p1.appendChild(b1);
+    }
+    var p2 = $("phvDone");
+    if (p2 && !p2.querySelector(".jmf-inq")){
+      var b2 = inqBtn("", "jmf-inq");
+      b2.style.cssText = "margin-top:7px;width:100%;border:0;border-radius:11px;padding:11px;cursor:pointer;font-family:inherit;" +
+        "font-size:13px;font-weight:900;background:linear-gradient(180deg,#155A4C,#0B322A);color:#FFF0BE";
+      b2.addEventListener("click", function(){
+        var s = $("phvListing"), t = "";
+        if (s && s.selectedIndex >= 0) t = s.options[s.selectedIndex].text;
+        var d = $("phvDesc");
+        if (d && d.value) t = t ? t + " · " + d.value : d.value;
+        scrollToConsult(t);
+      });
+      p2.appendChild(b2);
+    }
+  }
+  /* 쇼츠 완성 → 같은 자리에서 상담·접수 */
+  function hookShorts(){
+    var dl = $("jsxDl");
+    if (!dl || $("jsxInq")) return;
+    var b = inqBtn("", "jmf-inq");
+    b.id = "jsxInq";
+    b.style.cssText = "display:none;align-items:center;justify-content:center;gap:6px;margin:-2px 0 8px;padding:11px;" +
+      "border-radius:10px;border:1.5px solid #D8C79A;background:#fff;color:#0D3B34;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit";
+    b.addEventListener("click", function(){
+      var t = "";
+      try {
+        if (window.jsxState && jsxState.items && jsxState.items.length){
+          t = itemLabel(jsxState.items[0]);
+          if (jsxState.items.length > 1) t = t + " 외 " + (jsxState.items.length - 1) + "건";
+        }
+      } catch(e){}
+      scrollToConsult(t);
+    });
+    dl.parentNode.insertBefore(b, dl.nextSibling);
+  }
+  function showShortsInq(){
+    var b = $("jsxInq");
+    if (b) b.style.display = "flex";
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     ③ 💬 AI 비서
+     ══════════════════════════════════════════════════════════════ */
+  var ai = { opened: false, said: 0, ctx: { title: "", kind: "" } };
+
+  function aiOpen(){
+    var ov = $("jmfAiOv");
+    if (!ov) return;
+    ov.hidden = false;
+    if (!ai.opened){ ai.opened = true; aiHello(); }
+    setTimeout(function(){ var q = $("jmfQ"); if (q) try { q.focus({ preventScroll: true }); } catch(e){} }, 260);
+  }
+  function aiHello(){
+    aiSay("안녕하세요! " + OFFICE + " " + REP + " 대표 비서입니다. 😊<br>" +
+      "전화나 방문이 부담스러우시면 저한테 먼저 편하게 물어보세요!<br>" +
+      "· 예산·지역·평형만 말해 주시면 지금 공개된 매물 중에서 골라 드려요.<br>" +
+      "· 소제지구 중흥S-클래스 우미린 분양·전매, 대출·취득세도 제가 1차로 정리해 드립니다.");
+    aiChips(["3억 예산 웅천 84㎡ 매매", "전세 2억대 학동", "우미린 분양가 얼마예요?", "대출 얼마나 나와요?", "취득세 얼마예요?"]);
+  }
+  function aiSay(html, extra){
+    var box = $("jmfChat");
+    if (!box) return null;
+    var d = document.createElement("div");
+    d.className = "jmf-msg bot";
+    d.innerHTML = html + (extra || "");
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+    var body = box.parentNode;
+    if (body) body.scrollTop = body.scrollHeight;
+    ai.said++;
+    return d;
+  }
+  function aiMe(text){
+    var box = $("jmfChat");
+    if (!box) return;
+    var d = document.createElement("div");
+    d.className = "jmf-msg me";
+    d.textContent = text;
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+  }
+  var CTA = '<br><br><button type="button" class="lk" data-ai="contact">🤫 부담 없이 카톡·문자로만 답변 받기</button>' +
+            '<br><small style="font-size:10px;color:#8A8477;font-weight:800">전화·방문 없이 문자·카톡으로만 답변드립니다.</small>';
+  function aiChips(list){
+    var box = $("jmfChips");
+    if (!box) return;
+    box.innerHTML = "";
+    (list || []).forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "jmf-chip"; b.textContent = t;
+      b.addEventListener("click", function(){ aiAsk(t); });
+      box.appendChild(b);
+    });
+  }
+
+  function parseQ(text){
+    var q = String(text || "").replace(/\s+/g, " ");
+    var o = { q: q, budget: null, area: null, region: null, type: null };
+    var m = q.match(/([0-9]+(?:\.[0-9]+)?)\s*억/);
+    if (m) o.budget = Math.round(+m[1] * 10000);
+    var m2 = q.match(/([0-9][0-9,]{1,4})\s*만/);
+    if (m2) o.budget = (o.budget || 0) + (+m2[1].replace(/,/g, ""));
+    var m3 = q.match(/([0-9]{2,3}(?:\.[0-9]+)?)\s*(㎡|m2|제곱|평)/i);
+    if (m3){ var n = +m3[1]; o.area = /평/.test(m3[2]) ? Math.round(n * 3.3058) : n; }
+    var regions = {};
+    pool().forEach(function(it){ var a = String(it.area || "").trim(); if (a) regions[a] = 1; });
+    var keys = Object.keys(regions).sort(function(a, b){ return b.length - a.length; });
+    for (var i = 0; i < keys.length; i++){
+      var k = keys[i], kk = k.replace(/(동|읍|면)$/, "");
+      if (q.indexOf(k) >= 0 || (kk.length >= 2 && q.indexOf(kk) >= 0)){ o.region = k; break; }
+    }
+    if (/월세/.test(q)) o.type = "월세";
+    else if (/전세/.test(q)) o.type = "전세";
+    else if (/분양권|입주권/.test(q)) o.type = "분양권";
+    else if (/매매/.test(q)) o.type = "매매";
+    return o;
+  }
+  function recommend(o, max){
+    var arr = [], list = pool();
+    var rk = o.region ? o.region.replace(/(동|읍|면)$/, "") : "";
+    for (var i = 0; i < list.length; i++){
+      var it = list[i];
+      var pm = itemPriceMan(it), am = itemArea(it);
+      var ty = dealOf(it);
+      var fRegion = !rk || String(it.area || "").indexOf(rk) >= 0;
+      var fType   = !o.type || ty.indexOf(o.type) >= 0;
+      var fBudget = !o.budget || !pm || pm <= o.budget * 1.15;
+      var fArea   = !o.area || !am || Math.abs(am - o.area) <= 15;
+      var s = 40;
+      if (o.type) s += fType ? 26 : -18;
+      if (o.budget && pm){
+        if (pm <= o.budget * 1.02) s += 24;
+        else if (pm <= o.budget * 1.12) s += 10;
+        else s -= Math.min(26, (pm / o.budget - 1) * 60);
+      }
+      if (o.area && am){
+        var d = Math.abs(am - o.area);
+        if (d <= 5) s += 22; else if (d <= 12) s += 12; else if (d <= 25) s += 2; else s -= 12;
+      }
+      if (rk) s += fRegion ? 20 : -12;
+      if (/급매|전매/.test(String(it.reason || ""))) s += 3;
+      arr.push({ it: it, s: s, pm: pm, am: am, ty: ty,
+                 ok: (fRegion && fType && fBudget && fArea),
+                 fRegion: fRegion, fType: fType, fBudget: fBudget, fArea: fArea });
+    }
+    arr.sort(function(a, b){ return b.s - a.s; });
+    var exact = arr.filter(function(x){ return x.ok; });
+    var near = arr.filter(function(x){ return !x.ok; });
+    var cap = max || 3;
+    if (exact.length) return { exact: exact.slice(0, cap), near: [] };
+    /* 조건에 맞는 것이 없으면 — 지역은 지키고, 나머지 조건을 조금 넓힌 후보 */
+    function narrow(a, pred){ var f = a.filter(pred); return f.length ? f : []; }
+    var cand = near;
+    if (rk){ var g = narrow(cand, function(x){ return x.fRegion; }); if (g.length) cand = g; }
+    if (o.type){ var g2 = narrow(cand, function(x){ return x.fType; }); if (g2.length) cand = g2; }
+    return { exact: [], near: cand.slice(0, cap) };
+  }
+  function nearNote(r, o){
+    var n = [];
+    if (!r.fBudget && o.budget && r.pm) n.push("예산 " + wonMan(o.budget) + "보다 " + wonMan(r.pm - o.budget) + " 높음");
+    if (!r.fArea && o.area && r.am) n.push("전용 " + o.area + "㎡ 아님(" + Math.round(r.am) + "㎡)");
+    if (!r.fType && o.type) n.push(o.type + " 아님(" + r.ty + ")");
+    if (!r.fRegion && o.region) n.push(o.region + " 아님");
+    return n.join(" · ");
+  }
+  function recCards(recs, o, isNear){
+    var h = "";
+    recs.forEach(function(r, i){
+      var it = r.it;
+      var note = (isNear && o) ? nearNote(r, o) : "";
+      h += '<div class="jmf-mcard">' +
+        '<div class="t">' + (i + 1) + ". " + esc(String(it.title || "매물")) + "</div>" +
+        '<div class="m">' + esc([it.area, it.type, it.spec].filter(Boolean).join(" · ") || "-") + "</div>" +
+        '<div class="p">' + esc(String(it.price || (r.pm ? wonMan(r.pm) : "가격 문의"))) + "</div>" +
+        (note ? '<div class="m" style="color:#A8433C">⚠ ' + esc(note) + "</div>" : "") +
+        '<button type="button" data-ai="inq" data-title="' + esc(itemLabel(it)) + '">📝 이 매물 상담·접수</button>' +
+      "</div>";
+    });
+    return h;
+  }
+  function answer(text){
+    var o = parseQ(text);
+    var q = o.q;
+
+    /* 인사 */
+    if (/^(안녕|하이|반가|hello|hi)/i.test(q) && q.length < 12){
+      aiSay("안녕하세요! " + REP + " 대표 비서입니다. 😊 예산·지역·평형을 말해 주시면 바로 골라 드릴게요." + CTA);
+      aiChips(["3억 예산 웅천 84㎡", "우미린 분양", "대출·취득세"]);
+      return;
+    }
+    /* 노래방 */
+    if (/노래|karaoke|노래방/.test(q)){
+      aiSay("🎤 <b>장미 노래방</b>이 앱에 있어요! 저희가 직접 만든 <b>저작권 안전 AI 창작곡</b>(여수 장미 응원 트로트 · 여수 밤바다 힐링곡)으로 부를 수 있고, " +
+        "녹음은 <b>🔒 나 혼자 듣기</b>로 이 기기에만 저장됩니다. 왼쪽 아래 <b>🎤 장미 노래방</b> 버튼을 눌러 보세요.<br>" +
+        "노래를 틀어 놓고도 매물 검색·비교가 그대로 됩니다(작은 미니 플레이어)." + CTA);
+      return;
+    }
+    /* 쇼츠·사진 */
+    if (/쇼츠|영상|사진|홍보물/.test(q)){
+      aiSay("🎬 매물 카드에서 <b>🎬 쇼츠 만들기</b>를 누르면 9:16 세로 영상이 만들어져요. 현장 사진(+50P)·동영상(+80P)을 올리면 그 사진·영상으로 바로 쇼츠가 됩니다.<br>" +
+        "완성 화면 아래 <b>📝 이 매물 상담·접수하기</b>를 누르면 그 매물명이 채워진 접수 폼으로 이동합니다." + CTA);
+      return;
+    }
+    /* 우미린 분양 */
+    if (/우미린|중흥|분양|전매|소제/.test(q)){
+      aiSay("🏠 <b>여수 소제지구 중흥S-클래스 우미린</b><br>" +
+        "· 분양가 <b>3억 9,250만 원~</b> · 계약금 <b>1,000만 원</b> · 중도금 <b>이자 0원</b>(분양가상한제)<br>" +
+        "· 84 · 109 · 135㎡ / A3 1,095세대 · A4 584세대<br>" +
+        "· 전매 제한 해제 전 <b>전매·매칭 상담</b>은 " + REP + " 대표가 직접 봅니다(" + TELTX + ").<br>" +
+        "· 2027년 6월경 <b>죽림지구 중흥S-클래스</b>도 준비 중이라 지금 상담해 두시면 우선 안내드려요." + CTA);
+      aiChips(["우미린 방문예약 하고 싶어요", "전매는 언제부터 되나요?", "계약금·중도금 조건"]);
+      return;
+    }
+    /* 대출 */
+    if (/대출|이자|dsr|ltv|한도|은행/.test(q)){
+      aiSay("🏦 대출 1차 정리(참고용)입니다.<br>" +
+        "· <b>LTV</b> 무주택 70% · 2주택 60% · 투자 목적이면 보수적으로 60%<br>" +
+        "· <b>DSR</b>은 연소득 대비 원리금 상환액 40% 이내가 일반적 기준<br>" +
+        "· 3억 매매 · LTV 70%면 대출 약 <b>2억 1,000만 원</b>, 자기자본은 취득세·중개보수 포함 <b>1억 1,000만~1억 2,000만 원</b> 정도를 보시면 됩니다.<br>" +
+        "정확한 한도는 은행 심사로 확정되니, 원하시면 <b>비대면 상담</b>으로 조건을 정리해 드릴게요." + CTA);
+      return;
+    }
+    /* 세금 */
+    if (/취득세|세금|재산세|양도세|중개보수|복비/.test(q)){
+      aiSay("🧾 세금·비용 1차 정리(참고용)입니다.<br>" +
+        "· <b>취득세</b> 6억 이하 1% · 6~9억 1~3% · 9억 초과 3% (+ 지방교육세 0.1%p, 85㎡ 초과 농특세 0.2%)<br>" +
+        "· <b>중개보수</b> 매매 5억~9억 구간 0.4% 안팎(협의·한도 내)<br>" +
+        "· 3억 매매 기준 취득세는 약 <b>330만 원</b> 선입니다.<br>" +
+        "매물 가격을 알려 주시면 정확한 금액으로 다시 계산해 드려요." + CTA);
+      return;
+    }
+    /* 시세 */
+    if (/시세|실거래|얼마|호가/.test(q)){
+      var m = q.match(/([가-힣A-Za-z0-9]{2,}(?:단지|아파트|마을|타워|포레나|어울림|자이|더샵|푸르지오|힐스테이트))/);
+      var t = m ? m[1] : "";
+      var info = "";
+      try {
+        var T = null;
+        try { T = (typeof REAL_TRADES !== "undefined") ? REAL_TRADES : null; } catch(e0){ T = null; }
+        if (T && t){
+          var keys = Object.keys(T);
+          for (var i = 0; i < keys.length; i++){
+            if (keys[i].replace(/\s+/g, "").indexOf(t.replace(/\s+/g, "")) >= 0){
+              var d = T[keys[i]];
+              info = "· " + esc(keys[i]) + " 실거래 중앙값 <b>" + wonMan(d.med) + "</b> (" + (d.n || 0) + "건 · 최근 " + esc(d.last || "-") + ")<br>";
+              break;
+            }
+          }
+        }
+      } catch(e){}
+      aiSay("📊 " + (info || "단지명을 함께 적어 주시면 국토부 실거래 중앙값과 호가를 바로 비교해 드려요.<br>") +
+        "매물 카드의 <b>📍 단지별 실거래가 vs 호가</b>에서도 바로 보실 수 있습니다." + CTA);
+      return;
+    }
+    /* 절차 */
+    if (/계약|절차|등기|잔금|가계약|입주/.test(q)){
+      aiSay("📋 매매 절차는 이렇게 진행됩니다.<br>" +
+        "① 조건 확인(가격·관리비·입주일) → ② 가계약금(보통 500만~1,000만 원) → ③ 계약서 작성·계약금 10% → " +
+        "④ 잔금·등기(중도금·대출 실행) → ⑤ 열쇠 인도<br>" +
+        "· 계약 전 <b>등기부등본</b>·<b>건축물대장</b>은 저희가 확인해 함께 보여 드립니다.<br>" +
+        "· 필요서류는 신분증·도장·계약금만 준비하시면 됩니다." + CTA);
+      return;
+    }
+    /* 방문예약 */
+    if (/방문|예약|모델하우스|보러|임장/.test(q)){
+      aiSay("🚗 방문·임장 예약 도와드릴게요. 원하시는 <b>날짜·시간대</b>와 <b>보실 매물(단지·평형)</b>을 알려 주세요.<br>" +
+        "전화가 어려우시면 아래 <b>카톡·문자로만 답변</b>을 눌러 주시면 문자로 시간을 확정해 드립니다." + CTA);
+      return;
+    }
+
+    /* 매물 추천 (예산·지역·평형 또는 일반 매물 문의) */
+    var want = o.budget || o.area || o.region || o.type || /매물|추천|집|아파트|평형|예산|급매/.test(q);
+    if (want){
+      var list = pool();
+      if (!list.length){
+        aiSay("지금은 매물 목록이 <b>입장코드</b>로 잠겨 있어 제가 조건 검색을 못 해요. 😅<br>" +
+          "입장코드(상담 시 문자로 안내)를 넣으시면 바로 골라 드리고, 지금도 <b>비대면 상담</b>으로는 접수 가능합니다." + CTA);
+        return;
+      }
+      var res = recommend(o, 3);
+      var cond = [];
+      if (o.budget) cond.push("예산 " + wonMan(o.budget));
+      if (o.region) cond.push(o.region);
+      if (o.area) cond.push("전용 " + o.area + "㎡ 안팎");
+      if (o.type) cond.push(o.type);
+      var condTx = esc(cond.join(" · ") || "말씀하신 조건");
+      if (res.exact.length){
+        aiSay("조건(" + condTx + ")에 맞는 매물 <b>" + res.exact.length + "곳</b>을 찾았어요. " +
+          "공개 매물 " + list.length + "건 중에서 비교했습니다." + recCards(res.exact, o, false) +
+          "<br>마음에 드는 매물이 있으면 <b>📝 이 매물 상담·접수</b>를 눌러 주세요." + CTA);
+        aiChips(["전세로도 보여줘", "조금 더 싼 매물", "우미린 분양도 알려줘"]);
+        return;
+      }
+      if (res.near.length){
+        var tips = [];
+        if (o.region) tips.push("지역을 <b>웅천·소호·학동·죽림·소제</b>로 넓히면");
+        if (o.budget) tips.push("예산을 <b>조금 더</b> 올리면");
+        if (o.area) tips.push("<b>다른 평형</b>도 함께 보면");
+        aiSay("조건(" + condTx + ")에 <b>딱 맞는 매물은 지금 없습니다.</b><br>" +
+          "공개 매물 " + list.length + "건 중 <b>가장 가까운 후보 " + res.near.length + "곳</b>을 보여 드릴게요 — ⚠ 표시된 부분이 조건과 다릅니다." +
+          recCards(res.near, o, true) +
+          (tips.length ? "<br>· " + tips.join(" · ") + " 더 찾아 드릴 수 있어요." : "") +
+          "<br>· 원하시는 조건을 문자로 남겨 주시면 <b>새 매물이 나오는 즉시</b> 연락드립니다." + CTA);
+        aiChips(["예산 3억 5천으로 다시", "지역 넓혀서 보여줘", "우미린 분양도 알려줘"]);
+        return;
+      }
+      aiSay("조건(" + condTx + ")에 맞는 매물을 지금 공개 매물 " + list.length + "건에서는 찾지 못했어요.<br>" +
+        "· 예산·지역·평형 중 하나를 바꿔 다시 물어봐 주세요.<br>" +
+        "· 조건을 남겨 주시면 새 매물이 나올 때 먼저 연락드립니다." + CTA);
+      return;
+    }
+
+    /* 기본 */
+    aiSay("제가 도와드릴 수 있는 것: <b>매물 추천(예산·지역·평형)</b>, <b>우미린 분양·전매</b>, <b>대출·취득세</b>, <b>시세·실거래</b>, <b>계약 절차</b>, <b>방문예약</b>입니다.<br>" +
+      "예를 들어 <b>\"2억 5천 전세 학동\"</b>, <b>\"우미린 계약금\"</b>처럼 한 줄만 적어 주세요." + CTA);
+  }
+
+  function aiAsk(text){
+    text = String(text || "").trim();
+    if (!text) return;
+    aiMe(text);
+    var q = $("jmfQ"); if (q) q.value = "";
+    var box = $("jmfChat");
+    var typing = document.createElement("div");
+    typing.className = "jmf-msg bot";
+    typing.textContent = "···";
+    if (box) { box.appendChild(typing); box.scrollTop = box.scrollHeight; }
+    setTimeout(function(){
+      try { if (typing.parentNode) typing.parentNode.removeChild(typing); } catch(e){}
+      answer(text);
+    }, 380);
+  }
+
+  /* 비대면 접수 폼 */
+  function aiContact(preTitle){
+    var box = $("jmfChat");
+    if (!box) return;
+    ai.ctx.title = preTitle || ai.ctx.title || "";
+    var id = "jmfForm" + Date.now();
+    var html = '<div id="' + id + '">' +
+      "<b>🤫 카톡·문자로만 답변 받기</b><br>전화·방문 없이, 남겨 주신 번호로만 답변드립니다." +
+      '<div class="jmf-form">' +
+        '<label>성함 *<input id="jmfName" type="text" maxlength="20" placeholder="예: 김여수" autocomplete="name"></label>' +
+        '<label>연락처 *<input id="jmfPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" autocomplete="tel"></label>' +
+        '<label>카톡 ID (선택)<input id="jmfKakao" type="text" maxlength="30" placeholder="카톡으로만 받고 싶으면 적어 주세요"></label>' +
+        '<label>궁금한 점 (선택)<textarea id="jmfMemo" rows="2" maxlength="200" placeholder="' + esc(ai.ctx.title || "예: 3억 예산 웅천 84㎡ 매매 상담") + '"></textarea></label>' +
+        '<label class="jmf-agree" for="jmfAgree" id="jmfAgreeBox"><input type="checkbox" id="jmfAgree">' +
+          "<span><b>[필수] 개인정보 수집·이용 동의</b><br>성함·연락처·카톡ID / 비대면 상담 답변 목적 / 상담 종료 후 1년 보관 / 제3자 제공 없음</span></label>" +
+        '<button type="button" class="jmf-btn primary" id="jmfSend2">📨 비대면 상담 접수하기</button>' +
+        '<button type="button" class="jmf-btn ghost" id="jmfSms2">📱 문자로 바로 보내기</button>' +
+      "</div>" +
+      '<p class="jmf-note">· 접수는 <b>본사 비공개 시트</b>로만 저장되고 앱 화면에 공개되지 않습니다.<br>· 전화는 드리지 않고 <b>문자·카톡 답변만</b> 드립니다.</p>' +
+    "</div>";
+    var d = aiSay(html);
+    if (!d) return;
+    var agree = d.querySelector("#jmfAgree"), box2 = d.querySelector("#jmfAgreeBox");
+    if (agree && box2) agree.addEventListener("change", function(){ box2.classList.toggle("on", agree.checked); });
+    var s2 = d.querySelector("#jmfSend2");
+    if (s2) s2.addEventListener("click", function(){ aiSubmit(d); });
+    var sms = d.querySelector("#jmfSms2");
+    if (sms) sms.addEventListener("click", function(){ aiSms(d); });
+    setTimeout(function(){ var n = d.querySelector("#jmfName"); if (n) try { n.focus({preventScroll:true}); } catch(e){} }, 120);
+  }
+  function aiFormData(d){
+    var g = function(id){ var e = d.querySelector(id); return e ? String(e.value || "").trim() : ""; };
+    return { name: g("#jmfName"), phone: g("#jmfPhone"), kakao: g("#jmfKakao"), memo: g("#jmfMemo") };
+  }
+  function aiValidate(d){
+    var f = aiFormData(d);
+    if (f.name.length < 2){ toast("성함을 2자 이상 적어 주세요"); return null; }
+    var digits = f.phone.replace(/\D/g, "");
+    if (digits.length < 9 || digits.length > 11){ toast("연락처를 정확히 적어 주세요"); return null; }
+    var ag = d.querySelector("#jmfAgree");
+    if (ag && !ag.checked){ toast("개인정보 수집·이용 동의를 체크해 주세요"); return null; }
+    f.phone = digits;
+    return f;
+  }
+  function aiSubmit(d){
+    var f = aiValidate(d);
+    if (!f) return;
+    var btn = d.querySelector("#jmfSend2");
+    if (btn){ btn.disabled = true; btn.textContent = "접수 중…"; }
+    var rid = "AI" + ymd() + "-" + pad(new Date().getHours()) + pad(new Date().getMinutes()) + "-" + Math.floor(Math.random() * 90 + 10);
+    var payload = {
+      type: "vip", id: rid, at: stamp(),
+      name: f.name, phone: f.phone, birth: "", cal: "",
+      needs: "AI 비서 비대면 상담", cash: "", stock: "", props: "", loan: "", income: "", save: "", ins: "",
+      title: ai.ctx.title || "", region: "", price: "", jeonse: "", excl: "", purpose: "문의: " + (f.memo || "AI 비서 상담"),
+      grade: "AI 비서 · 카톡/문자 답변", total: "", sSaju: "", sLand: "", sLoan: "", sFin: "", dir: "", floor: "", rtMed: "", perM2: "",
+      ref: "AI비서" + (f.kakao ? " · 카톡 " + f.kakao : ""), q: f.memo || "", status: "신규접수", memo: ""
+    };
+    function finish(ok, mode){
+      if (btn){ btn.disabled = false; btn.textContent = "📨 비대면 상담 접수하기"; }
+      if (ok){
+        aiSay("✅ 접수 완료! 접수번호 <b>" + esc(rid) + "</b><br>" +
+          "· " + REP + " 대표가 확인 후 <b>문자·카톡으로만</b> 답변드립니다.<br>" +
+          "· 급하시면 " + TELTX + " 로 전화 주셔도 됩니다.<br>" +
+          "<small style=\"color:#8A8477;font-weight:800\">" + (mode === "local" ? "※ 지금은 이 기기에만 접수 저장(오프라인·미니앱) — 온라인 앱에서 다시 보내시면 본사 시트로 전달됩니다." : "※ 본사 비공개 시트에 저장되었습니다(앱 화면에 공개되지 않음).") + "</small>");
+        storeLead(payload);
+        celebrate({ app: APPID, kind: "AI 비서 비대면 상담" });
+      } else {
+        aiSay("⚠️ 접수 전송이 지금은 안 됩니다. <b>📱 문자로 바로 보내기</b>를 눌러 주시면 같은 내용이 문자로 전달됩니다.");
+      }
+    }
+    if (!EP){ storeLead(payload); finish(true, "local"); return; }
+    storeLead(payload);
+    try {
+      fetch(EP, { method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+        .then(function(){ finish(true, "sheet"); })
+        .catch(function(){ finish(true, "local"); });
+    } catch(e){ finish(true, "local"); }
+  }
+  function storeLead(p){
+    try {
+      var k = "jangmi_ai_leads_v1";
+      var arr = lsJson(k, []);
+      if (!Array.isArray(arr)) arr = [];
+      arr.unshift({ id: p.id, at: p.at, name: p.name, phone: p.phone, memo: p.q, title: p.title });
+      lsSet(k, JSON.stringify(arr.slice(0, 40)));
+    } catch(e){}
+  }
+  function aiSms(d){
+    var f = aiFormData(d);
+    var body = "[" + SHORT + " AI 비서 비대면 상담]\n" +
+      "· 성함: " + (f.name || "미기재") + "\n" +
+      "· 연락처: " + (f.phone || "미기재") + "\n" +
+      (f.kakao ? "· 카톡 ID: " + f.kakao + "\n" : "") +
+      (ai.ctx.title ? "· 관심 매물: " + ai.ctx.title + "\n" : "") +
+      (f.memo ? "· 문의: " + f.memo + "\n" : "") +
+      "· 전화 대신 문자로만 답변 부탁드립니다.";
+    try { location.href = "sms:" + (CFG.mobile || TEL) + "?body=" + encodeURIComponent(body); } catch(e){}
+    toast("문자 앱에 상담 내용을 담았습니다");
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     ④ 🎤 장미 노래방
+     ══════════════════════════════════════════════════════════════ */
+  var SONGS = [
+    { id: "trot",    ico: "🌹", title: "여수 장미부동산 응원 트로트", sub: "신나는 트로트 · 자체 AI 창작곡", file: "jangmi_trot.mp3",    mr: "jangmi_trot_mr.mp3",    bpm: 118,
+      lyr: "여수 바다 해 뜨는 아침\n장미꽃 활짝 피는 동네\n웅천 소호 학동 죽림\n내 집 마련 꿈을 찾아 왔네\n\n장미부동산 믿어요 얼씨구\n공일 육팔 사 이이이공 좋다\n매매 전세 분양권까지\n유옥 대표가 책임져요\n\n급매 매물 쇼츠로 보고\n사주 궁합까지 맞춰 보니\n오늘 계약 내일 입주\n웃음꽃이 활짝 피네\n\n장미부동산 믿어요 얼씨구\n공일 육팔 사 이이이공 좋다\n여수 장미 장미 장미\n우리 모두 부자 되세" },
+    { id: "ballad", ico: "🌙", title: "여수 밤바다 내 집 마련 힐링곡", sub: "잔잔한 어쿠스틱 발라드 · 자체 AI 창작곡", file: "jangmi_ballad.mp3", mr: "jangmi_ballad_mr.mp3", bpm: 72,
+      lyr: "여수 밤바다 불빛이 번져\n작은 창가에 내 집 하나\n오늘도 한 걸음 적립해 두면\n어느 봄엔 내 이름 석 자\n\n천천히 가도 괜찮아\n복리는 기다림을 이기니까\n여수 장미부동산 함께 걸어요\n내 집 마련 그날까지\n\n비 오는 날엔 차 한 잔에\n실거래 표를 들여다보네\n조급한 마음 반쯤 내려놓으면\n좋은 집이 먼저 손 흔드네\n\n천천히 가도 괜찮아\n복리는 기다림을 이기니까\n여수 장미부동산 함께 걸어요\n내 집 마련 그날까지" }
+  ];
+  var K_RECS = "jangmi_kj_recs_v1";
+  var kj = { cur: -1, mr: true, beatOn: false, beatTimer: null, beatStep: 0, rec: null, chunks: [], stream: null, recSong: null, started: 0 };
+
+  function playlist(){ return [0, 1]; }   /* 곡 index */
+  function tracks(){
+    var out = [];
+    SONGS.forEach(function(s, i){
+      out.push({ key: s.id + "-v", ico: s.ico, title: s.title, sub: s.sub, src: SONG_BASE + s.file, song: i, mr: false });
+      out.push({ key: s.id + "-mr", ico: "🎼", title: s.title + " (반주 MR)", sub: "노래방 반주 · 자막 보고 부르세요", src: SONG_BASE + s.mr, song: i, mr: true });
+    });
+    return out;
+  }
+  function audio(){ return $("jmfAudio"); }
+  function playerBar(){
+    var p = $("jmfPlayer");
+    return p;
+  }
+  function setPlayer(o){
+    var p = playerBar();
+    if (!p) return;
+    p.classList.toggle("on", !!o.on);
+    document.body.classList.toggle("jmf-player-on", !!o.on);
+    var t = $("jmfPlTitle"), s = $("jmfPlSub"), b = $("jmfPlPlay");
+    if (t && o.title) t.textContent = o.title;
+    if (s && o.sub != null) s.textContent = o.sub;
+    if (b) b.textContent = o.playing ? "⏸" : "▶";
+  }
+  function playTrack(idx, autoplay){
+    var T = tracks();
+    if (!T.length) return;
+    idx = (idx + T.length) % T.length;
+    kj.cur = idx;
+    var a = audio();
+    if (!a) return;
+    a.src = T[idx].src;
+    a.load();
+    setPlayer({ on: true, title: T[idx].title, sub: T[idx].sub, playing: false });
+    if (autoplay !== false){
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function(){ setPlayer({ on: true, title: T[idx].title, sub: "재생 버튼을 한 번 더 눌러 주세요", playing: false }); });
+    }
+    kjPaint();
+  }
+  function togglePlay(){
+    var a = audio();
+    if (!a) return;
+    if (kj.cur < 0 || !a.src) { playTrack(0); return; }
+    if (a.paused){ var pr = a.play(); if (pr && pr.catch) pr.catch(function(){}); }
+    else a.pause();
+  }
+  function closePlayer(){
+    var a = audio();
+    if (a){ try { a.pause(); } catch(e){} a.removeAttribute("src"); a.load(); }
+    kj.cur = -1;
+    setPlayer({ on: false, playing: false });
+    kjPaint();
+  }
+
+  /* 녹음 목록 */
+  function recLoad(){
+    var a = lsJson(K_RECS, []);
+    return Array.isArray(a) ? a : [];
+  }
+  function recSave(a){ lsSet(K_RECS, JSON.stringify(a)); }
+  function recFind(id){ var a = recLoad(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+  function recUpdate(id, patch){
+    var a = recLoad();
+    for (var i = 0; i < a.length; i++) if (a[i].id === id){ for (var k in patch) if (Object.prototype.hasOwnProperty.call(patch, k)) a[i][k] = patch[k]; }
+    recSave(a);
+  }
+  function recRemove(id){
+    var a = recLoad().filter(function(x){ return x.id !== id; });
+    recSave(a);
+    idbDel(id).catch(function(){});
+  }
+  function statusTag(st){
+    if (st === "public") return '<span class="tag pub">🌐 전체 공개</span>';
+    if (st === "pending") return '<span class="tag pend">⏳ 검수 대기</span>';
+    if (st === "reported") return '<span class="tag rep">🚨 신고 접수</span>';
+    if (st === "rejected") return '<span class="tag">반려</span>';
+    return '<span class="tag priv">🔒 나 혼자 듣기</span>';
+  }
+
+  /* IndexedDB */
+  var IDB = null, IDB_FAIL = false;
+  function idbOpen(){
+    return new Promise(function(res, rej){
+      if (IDB) return res(IDB);
+      if (IDB_FAIL || !window.indexedDB) return rej(new Error("no-idb"));
+      var rq = indexedDB.open("jangmi_karaoke", 1);
+      rq.onupgradeneeded = function(){ var db = rq.result; if (!db.objectStoreNames.contains("recs")) db.createObjectStore("recs"); };
+      rq.onsuccess = function(){ IDB = rq.result; res(IDB); };
+      rq.onerror = function(){ IDB_FAIL = true; rej(rq.error || new Error("idb")); };
+    });
+  }
+  function idbPut(id, blob){
+    return idbOpen().then(function(db){
+      return new Promise(function(res, rej){
+        var tx = db.transaction("recs", "readwrite");
+        tx.objectStore("recs").put(blob, id);
+        tx.oncomplete = function(){ res(true); };
+        tx.onerror = function(){ rej(tx.error || new Error("put")); };
+      });
+    });
+  }
+  function idbGet(id){
+    return idbOpen().then(function(db){
+      return new Promise(function(res, rej){
+        var tx = db.transaction("recs", "readonly"), rq = tx.objectStore("recs").get(id);
+        rq.onsuccess = function(){ res(rq.result || null); };
+        rq.onerror = function(){ rej(rq.error || new Error("get")); };
+      });
+    });
+  }
+  function idbDel(id){
+    return idbOpen().then(function(db){
+      return new Promise(function(res){
+        var tx = db.transaction("recs", "readwrite");
+        try { tx.objectStore("recs").delete(id); } catch(e){}
+        tx.oncomplete = function(){ res(true); };
+        tx.onerror = function(){ res(false); };
+      });
+    });
+  }
+
+  /* 화면 */
+  function kjPaint(){
+    var body = $("jmfKjBody");
+    if (!body) return;
+    var T = tracks();
+    var cur = kj.cur;
+    var h = "";
+
+    h += '<div style="display:flex;align-items:center;gap:7px;margin-bottom:8px;">' +
+      '<b style="font-size:12.5px;color:#0D3B34">🎵 자체 AI 제작곡 (저작권 안전)</b>' +
+      '<span style="margin-left:auto;font-size:10px;font-weight:900;color:#8A8477">2곡 · 원곡/반주</span></div>';
+
+    SONGS.forEach(function(s, i){
+      var vi = i * 2, mi = i * 2 + 1;
+      h += '<div class="jmf-songrow' + (cur === vi || cur === mi ? " on" : "") + '">' +
+        '<span class="sico">' + s.ico + '</span>' +
+        '<span class="stx"><b>' + esc(s.title) + '</b><i>' + esc(s.sub) + ' · ♩' + s.bpm + '</i></span>' +
+        (cur === vi ? '<button class="sgo" type="button" data-kj="toggle" data-i="' + vi + '">❚❚</button>'
+                    : '<button class="sgo" type="button" data-kj="play" data-i="' + vi + '">▶ 원곡</button>') +
+        '<button class="sgo mr" type="button" data-kj="play" data-i="' + mi + '">🎼 반주</button>' +
+      "</div>";
+    });
+
+    /* 가사 + 박자 */
+    var showIdx = cur >= 0 ? cur : 0;
+    var s = SONGS[T[showIdx].song];
+    h += '<div style="margin-top:10px;display:flex;align-items:center;gap:7px;">' +
+      '<b style="font-size:12px;color:#0D3B34">📜 가사 · ' + esc(s.title) + (T[showIdx].mr ? " (반주)" : "") + '</b>' +
+      '<button type="button" class="jmf-chip" data-kj="beat" style="margin-left:auto">' + (kj.beatOn ? "🔊 박자 가이드 ON" : "🥁 박자 가이드") + '</button>' +
+    "</div>";
+    h += '<div class="jmf-lyric" id="jmfLyric">' + esc(s.lyr) + "</div>";
+    h += '<div class="jmf-beat" id="jmfBeat"><span style="font-size:10px;font-weight:900;color:#8A8477">박자</span>' +
+      '<i class="bd"></i><i class="bd"></i><i class="bd"></i><i class="bd"></i>' +
+      '<span style="font-size:10px;font-weight:800;color:#8A8477;margin-left:4px">' + (kj.beatOn ? "소리 ON · 곡에 맞춰 4박" : "켜면 곡 박자에 맞춰 점이 뜹니다") + "</span></div>";
+
+    /* 녹음 */
+    var sel = kj.recSong == null ? T[showIdx].song : kj.recSong;
+    var rec = !!kj.rec;
+    h += '<div class="jmf-recbar' + (rec ? " rec" : "") + '" id="jmfRecBar">' +
+      '<span class="dot"></span>' +
+      '<span class="tx" id="jmfRecTx">' + (rec ? "녹음 중… " + esc(SONGS[sel].title) + " 반주에 맞춰 부르세요" :
+        "🎤 마이크로 직접 불러 보세요 · 녹음은 <b>이 기기(🔒 나 혼자 듣기)</b>에만 저장됩니다") + "</span>" +
+      '<button type="button" class="' + (rec ? "jmf-btn rose" : "jmf-btn primary") + '" data-kj="rec" style="padding:9px 12px;font-size:12px">' + (rec ? "⏹ 녹음 끝내기" : "🎤 녹음 시작") + "</button>" +
+    "</div>";
+    h += '<div class="jmf-chips" style="margin-top:6px">' + SONGS.map(function(x, i){
+      return '<button type="button" class="jmf-chip' + (sel === i ? " on" : "") + '" data-kj="songpick" data-i="' + i + '">' + x.ico + " " + esc(x.title.split(" ").slice(0, 3).join(" ")) + " 반주로 부르기</button>";
+    }).join("") + "</div>";
+    h += '<p class="jmf-note">· 음치부터 프로까지 — 반주에 맞춰 부르면 됩니다. 박자 가이드를 켜면 4박마다 점이 뜨고 소리도 납니다.<br>' +
+      '· 녹음 파일은 <b>서버로 전송되지 않습니다</b>(이 브라우저 IndexedDB). 공개를 신청해야만 검수 대기열에 들어갑니다.</p>';
+
+    /* 내 녹음 */
+    var list = recLoad();
+    h += '<div style="display:flex;align-items:center;gap:7px;margin-top:14px;">' +
+      '<b style="font-size:12.5px;color:#0D3B34">🔒 내 녹음함</b>' +
+      '<span style="margin-left:auto;font-size:10px;font-weight:900;color:#8A8477">' + list.length + "곡</span></div>";
+    if (!list.length){
+      h += '<p class="jmf-note">아직 녹음이 없습니다. 위에서 <b>🎤 녹음 시작</b>을 눌러 보세요.</p>';
+    } else {
+      h += '<div class="jmf-mylist">';
+      list.forEach(function(r){
+        h += '<div class="jmf-myitem">' +
+          '<div class="hd"><b>' + esc(r.title) + '</b>' + statusTag(r.status) +
+            '<span style="font-size:10px;font-weight:800;color:#8A8477;margin-left:auto">' + esc(r.at) + " · " + (r.sec || 0) + "초</span></div>" +
+          '<div class="acts">' +
+            '<button type="button" data-kj="myplay" data-id="' + esc(r.id) + '">▶ 들어보기</button>' +
+            '<button type="button" data-kj="myrename" data-id="' + esc(r.id) + '">✏️ 제목</button>' +
+            (r.status === "private" || r.status === "rejected"
+              ? '<button type="button" class="pub" data-kj="mypub" data-id="' + esc(r.id) + '">🌐 전체 공개 신청</button>'
+              : (r.status === "pending" ? '<button type="button" data-kj="mycancel" data-id="' + esc(r.id) + '">⏳ 신청 취소</button>' : "")) +
+            '<button type="button" class="del" data-kj="mydel" data-id="' + esc(r.id) + '">🗑 삭제</button>' +
+          "</div></div>";
+      });
+      h += "</div>";
+    }
+
+    /* 공개 목록 */
+    var pubs = recLoad().filter(function(r){ return r.status === "public"; });
+    if (pubs.length){
+      h += '<div style="display:flex;align-items:center;gap:7px;margin-top:14px;">' +
+        '<b style="font-size:12.5px;color:#0D3B34">🌐 공개된 노래</b><span style="margin-left:auto;font-size:10px;font-weight:900;color:#8A8477">' + pubs.length + "곡</span></div>";
+      h += '<div class="jmf-mylist">';
+      pubs.forEach(function(r){
+        h += '<div class="jmf-myitem"><div class="hd"><b>' + esc(r.title) + '</b><span class="tag pub">🌐 공개</span>' +
+          '<span style="font-size:10px;font-weight:800;color:#8A8477;margin-left:auto">' + (r.by || "익명") + '</span></div>' +
+          '<div class="acts"><button type="button" class="pub" data-kj="myplay" data-id="' + esc(r.id) + '">▶ 듣기</button>' +
+          '<button type="button" class="del" data-kj="report" data-id="' + esc(r.id) + '">🚨 저작권 신고</button></div></div>';
+      });
+      h += "</div>";
+    }
+
+    h += '<p class="jmf-credit">🎵 <b>장미부동산 자체 AI 제작곡 (저작권 안전)</b> · 기성 가요·타인 음원·MR 미사용<br>' +
+      '녹음·공개는 서약 3종 확인 후 검수 대기열을 거칩니다 · 저작권 문제 시 즉시 비공개·삭제</p>';
+
+    body.innerHTML = h;
+    kjBind(body);
+    paintBeat();
+  }
+  function paintBeat(){
+    var wrap = $("jmfBeat");
+    if (!wrap) return;
+    var dots = wrap.querySelectorAll(".bd");
+    Array.prototype.forEach.call(dots, function(d, i){ d.classList.toggle("on", kj.beatOn && i === kj.beatStep); });
+  }
+  function beatStart(){
+    beatStop();
+    if (!kj.beatOn) return;
+    var s = SONGS[kj.cur >= 0 ? tracks()[kj.cur].song : 0];
+    var ms = Math.round(60000 / (s.bpm || 100));
+    kj.beatTimer = setInterval(function(){
+      kj.beatStep = (kj.beatStep + 1) % 4;
+      paintBeat();
+      if (kj.beatOn) click(kj.beatStep === 0);
+    }, ms);
+  }
+  function beatStop(){ if (kj.beatTimer){ clearInterval(kj.beatTimer); kj.beatTimer = null; } }
+  var actx = null;
+  function click(strong){
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.value = strong ? 1180 : 760;
+      g.gain.value = 0.06;
+      o.connect(g); g.connect(actx.destination);
+      o.start(); o.stop(actx.currentTime + 0.05);
+    } catch(e){}
+  }
+
+  function kjBind(box){
+    Array.prototype.forEach.call(box.querySelectorAll("[data-kj]"), function(el){
+      el.addEventListener("click", function(){
+        var act = el.getAttribute("data-kj");
+        var id = el.getAttribute("data-id");
+        var i = parseInt(el.getAttribute("data-i"), 10);
+        if (act === "play"){ playTrack(i); }
+        else if (act === "toggle"){ togglePlay(); }
+        else if (act === "beat"){ kj.beatOn = !kj.beatOn; kjPaint(); beatStart(); }
+        else if (act === "songpick"){ kj.recSong = i; kjPaint(); }
+        else if (act === "rec"){ if (kj.rec) recStop(); else recStart(); }
+        else if (act === "myplay"){ myPlay(id); }
+        else if (act === "myrename"){ myRename(id); }
+        else if (act === "mypub"){ myPub(id); }
+        else if (act === "mycancel"){ recUpdate(id, { status: "private" }); toast("공개 신청을 취소했습니다"); kjPaint(); admPaint(); }
+        else if (act === "mydel"){ if (confirm("이 녹음을 삭제할까요? (되돌릴 수 없습니다)")){ recRemove(id); toast("삭제했습니다"); kjPaint(); admPaint(); } }
+        else if (act === "report"){ reportSong(id); }
+      });
+    });
+  }
+  function myPlay(id){
+    var r = recFind(id);
+    if (!r) return;
+    idbGet(id).then(function(blob){
+      if (!blob){ toast("녹음 파일을 찾지 못했습니다(브라우저 저장이 지워졌을 수 있어요)"); return; }
+      var ur = URL.createObjectURL(blob);
+      var a = audio();
+      if (a){ a.src = ur; a.load(); var pr = a.play(); if (pr && pr.catch) pr.catch(function(){}); }
+      setPlayer({ on: true, title: "🎤 " + r.title, sub: "내 녹음 재생 (이 기기에만 저장됨)", playing: true });
+      setTimeout(function(){ try { URL.revokeObjectURL(ur); } catch(e){} }, 1000 * 60 * 30);
+    }).catch(function(){ toast("이 브라우저에서는 녹음을 읽을 수 없습니다"); });
+  }
+  function myRename(id){
+    var r = recFind(id);
+    if (!r) return;
+    var t = prompt("녹음 제목", r.title);
+    if (t == null) return;
+    t = String(t).trim().slice(0, 40);
+    if (!t) return;
+    recUpdate(id, { title: t });
+    kjPaint(); admPaint();
+  }
+  function myPub(id){
+    var r = recFind(id);
+    if (!r) return;
+    var old = $("jmfServ");
+    if (old){ try { old.parentNode.removeChild(old); } catch(e){} }
+    var ov = document.createElement("div");
+    ov.className = "jmf-ov";
+    ov.id = "jmfServ";
+    ov.innerHTML = '<div class="jmf-card">' +
+      '<div class="jmf-head"><span class="h-ico">🌐</span><div><b>전체 공개 신청 — 저작권 안전 서약</b>' +
+        '<small>' + esc(r.title) + ' · 서약 3가지를 모두 확인해야 검수 대기열에 들어갑니다</small></div>' +
+        '<button class="jmf-x" type="button" data-svx="1" aria-label="닫기">✕</button></div>' +
+      '<div class="jmf-body">' +
+        '<div class="jmf-serv">' +
+          '<label><input type="checkbox" data-sv="1"><span>① <b>기성 가요·타인 음원·타사 MR을 사용하지 않았습니다.</b> 순수 본인 창작(자작) 또는 앱이 제공한 반주만 사용했습니다.</span></label>' +
+          '<label><input type="checkbox" data-sv="2"><span>② 이 녹음을 <b>전체 공개 재생</b>하는 데 동의합니다.</span></label>' +
+          '<label><input type="checkbox" data-sv="3"><span>③ 저작권 문제가 생기면 <b>본인 책임</b>으로 해결하고, 요청 시 <b>즉시 비공개·삭제</b>에 동의합니다.</span></label>' +
+        '</div>' +
+        '<label style="display:block;font-size:11px;font-weight:900;color:#4B5248;margin-top:10px">공개 이름 (선택)' +
+          '<input id="jmfPubName" type="text" maxlength="12" placeholder="예: 여수 노래왕" style="width:100%;margin-top:3px;border:1.5px solid #E0D8C6;border-radius:10px;padding:10px;font-family:inherit;font-size:12.5px;font-weight:800"></label>' +
+        '<button type="button" class="jmf-btn rose" id="jmfPubGo" style="width:100%;margin-top:9px">🌐 서약하고 검수 신청</button>' +
+        '<p class="jmf-note">· 신청곡은 관리자 <b>🎤 노래방 검수</b> 탭에서 미리듣기 후 승인·삭제됩니다.<br>' +
+        '· 공개 목록 옆 <b>🚨 저작권 신고</b>로 누구나 즉시 차단을 요청할 수 있습니다.<br>' +
+        '· 승인 전에도 내 녹음은 <b>🔒 나 혼자 듣기</b>로 그대로 남습니다.</p>' +
+      '</div></div>';
+    document.body.appendChild(ov);
+    function closeServ(){ try { ov.parentNode.removeChild(ov); } catch(e){} }
+    ov.addEventListener("click", function(e){ if (e.target === ov) closeServ(); });
+    var xb = ov.querySelector('[data-svx]');
+    if (xb) xb.addEventListener("click", closeServ);
+    Array.prototype.forEach.call(ov.querySelectorAll(".jmf-serv label"), function(l){
+      var cb = l.querySelector("input");
+      cb.addEventListener("change", function(){ l.classList.toggle("on", cb.checked); });
+    });
+    var go = ov.querySelector("#jmfPubGo");
+    if (go) go.addEventListener("click", function(){
+      var cbs = ov.querySelectorAll('[data-sv]'), ok = 0;
+      Array.prototype.forEach.call(cbs, function(c){ if (c.checked) ok++; });
+      if (ok < 3){ toast("서약 3가지를 모두 체크해 주세요"); return; }
+      var nm = ov.querySelector("#jmfPubName");
+      recUpdate(id, { status: "pending", oath: { t: stamp(), v: 3 }, by: (nm && nm.value ? nm.value.trim().slice(0, 12) : "익명") });
+      closeServ();
+      toast("검수 대기열에 올렸습니다 — 관리자 승인 후 공개됩니다");
+      kjPaint(); admPaint();
+    });
+  }
+  function reportSong(id){
+    var r = recFind(id);
+    if (!r) return;
+    if (!confirm("🚨 이 곡을 저작권 신고로 즉시 차단 요청할까요?\n공개 목록에서 바로 내려가고 관리자 검수 대기로 넘어갑니다.")) return;
+    recUpdate(id, { status: "reported", reportAt: stamp() });
+    toast("신고 접수 — 공개 목록에서 즉시 내렸습니다");
+    kjPaint(); admPaint();
+  }
+
+  /* 녹음 */
+  function recStart(){
+    if (kj.rec) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+      toast("이 브라우저는 녹음을 지원하지 않아요 — 크롬·사파리 최신 버전에서 열어 주세요");
+      return;
+    }
+    var songIdx = kj.recSong == null ? (kj.cur >= 0 ? tracks()[kj.cur].song : 0) : kj.recSong;
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(st){
+      kj.stream = st;
+      var mime = "";
+      ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].forEach(function(m){
+        if (!mime && window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) mime = m;
+      });
+      var rec;
+      try { rec = mime ? new MediaRecorder(st, { mimeType: mime }) : new MediaRecorder(st); } catch(e){ rec = new MediaRecorder(st); }
+      kj.chunks = [];
+      rec.ondataavailable = function(e){ if (e.data && e.data.size) kj.chunks.push(e.data); };
+      rec.onstop = function(){
+        var type = rec.mimeType || "audio/webm";
+        var blob = new Blob(kj.chunks, { type: type });
+        var sec = Math.max(1, Math.round((Date.now() - kj.started) / 1000));
+        var id = "kj" + Date.now() + Math.floor(Math.random() * 90 + 10);
+        var title = SONGS[songIdx].title + " · 내 녹음";
+        idbPut(id, blob).then(function(){
+          var a = recLoad();
+          a.unshift({ id: id, title: title, song: SONGS[songIdx].id, at: stamp(), sec: sec, status: "private", size: blob.size });
+          recSave(a);
+          toast("🔒 녹음 저장 완료 · 나 혼자 듣기(" + sec + "초)");
+          kjPaint(); admPaint();
+        }).catch(function(){
+          toast("이 브라우저에 녹음을 저장하지 못했어요(저장 공간 부족·사생활 모드)");
+          kjPaint();
+        });
+        if (kj.stream){ try { kj.stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){} kj.stream = null; }
+        kj.rec = null;
+        var au = audio(); if (au) try { au.pause(); } catch(e){}
+        beatStop();
+        kjPaint();
+      };
+      kj.rec = rec;
+      kj.started = Date.now();
+      try { rec.start(250); } catch(e){ toast("녹음을 시작하지 못했어요"); kj.rec = null; return; }
+      playTrack(songIdx * 2 + 1);          /* 반주를 처음부터 재생 */
+      beatStart();
+      kjPaint();
+      toast("🎤 녹음 시작 — 반주에 맞춰 부르세요");
+    }).catch(function(){
+      toast("마이크 권한이 필요합니다 — 브라우저 주소창의 마이크 허용을 눌러 주세요");
+    });
+  }
+  function recStop(){
+    if (!kj.rec) return;
+    try { kj.rec.stop(); } catch(e){}
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     ⑤ 관리자 🎤 노래방 검수 탭
+     ══════════════════════════════════════════════════════════════ */
+  function admHtml(){
+    var list = recLoad();
+    var pend = list.filter(function(r){ return r.status === "pending"; });
+    var rep  = list.filter(function(r){ return r.status === "reported"; });
+    var h = "";
+    h += '<div class="jmcrm-top" style="display:flex;gap:6px;flex-wrap:wrap">' +
+      '<div class="jmcrm-stat"><b>' + list.length + '</b><i>전체 녹음</i></div>' +
+      '<div class="jmcrm-stat"><b>' + pend.length + '</b><i>검수 대기</i></div>' +
+      '<div class="jmcrm-stat"><b>' + rep.length + '</b><i>신고</i></div>' +
+      '<div class="jmcrm-stat"><b>' + list.filter(function(r){ return r.status === "public"; }).length + '</b><i>공개 중</i></div>' +
+    '</div>';
+    h += '<p class="jmcrm-fine">🎤 <b>노래방 검수</b> — 고객이 <b>서약 3종</b>에 동의하고 공개를 신청한 녹음만 여기로 올라옵니다. ' +
+      '미리듣기로 <b>기성 가요·타인 음원</b>이 섞였는지 확인한 뒤 <b>승인</b> 또는 <b>삭제</b>해 주세요. ' +
+      '신고된 곡은 공개 목록에서 즉시 내려가 있으며 여기서 삭제할 수 있습니다.</p>';
+
+    function row(r){
+      return '<div class="jmf-myitem" style="margin-top:7px">' +
+        '<div class="hd"><b>' + esc(r.title) + '</b>' + statusTag(r.status) +
+          '<span style="font-size:10px;font-weight:800;color:#8A8477;margin-left:auto">' + esc(r.at) + " · " + (r.sec || 0) + "초" +
+          (r.by ? " · " + esc(r.by) : "") + '</span></div>' +
+        (r.oath ? '<div style="font-size:10px;font-weight:800;color:#0B6B4F;margin-top:4px">서약 3종 동의 ' + esc(r.oath.t) + '</div>' : "") +
+        (r.reportAt ? '<div style="font-size:10px;font-weight:800;color:#A8433C;margin-top:4px">🚨 신고 접수 ' + esc(r.reportAt) + '</div>' : "") +
+        '<div class="acts">' +
+          '<button type="button" data-admkj="play" data-id="' + esc(r.id) + '">▶ 미리듣기</button>' +
+          (r.status === "pending" ? '<button type="button" class="pub" data-admkj="ok" data-id="' + esc(r.id) + '">✅ 승인(공개)</button>' +
+            '<button type="button" data-admkj="no" data-id="' + esc(r.id) + '">↩ 반려</button>' : "") +
+          (r.status === "public" ? '<button type="button" data-admkj="no" data-id="' + esc(r.id) + '">⛔ 비공개로</button>' : "") +
+          '<button type="button" class="del" data-admkj="del" data-id="' + esc(r.id) + '">🗑 삭제</button>' +
+        "</div></div>";
+    }
+    if (!list.length){
+      h += '<div class="jmcrm-empty">아직 신청된 노래가 없습니다.<br>고객이 <b>🌐 전체 공개 신청</b>을 하면 여기로 들어옵니다.</div>';
+    } else {
+      if (rep.length){ h += '<h4 style="margin:12px 0 2px;font-size:12px;color:#A8433C">🚨 신고 접수 (' + rep.length + ')</h4>'; rep.forEach(function(r){ h += row(r); }); }
+      if (pend.length){ h += '<h4 style="margin:12px 0 2px;font-size:12px;color:#8A6216">⏳ 검수 대기 (' + pend.length + ')</h4>'; pend.forEach(function(r){ h += row(r); }); }
+      var rest = list.filter(function(r){ return r.status !== "pending" && r.status !== "reported"; });
+      if (rest.length){ h += '<h4 style="margin:12px 0 2px;font-size:12px;color:#0D3B34">그 외 (' + rest.length + ')</h4>'; rest.forEach(function(r){ h += row(r); }); }
+    }
+    h += '<p class="jmcrm-fine" id="jmkjMsg" style="color:#0B6B4F;font-weight:900"></p>';
+    return h;
+  }
+  function admPaint(){
+    var root = $("jmkjRoot");
+    if (!root) return;
+    root.innerHTML = admHtml();
+    Array.prototype.forEach.call(root.querySelectorAll("[data-admkj]"), function(b){
+      b.addEventListener("click", function(){
+        var act = b.getAttribute("data-admkj"), id = b.getAttribute("data-id");
+        var msg = $("jmkjMsg");
+        if (act === "play"){ myPlay(id); return; }
+        if (act === "ok"){
+          recUpdate(id, { status: "public", okAt: stamp() });
+          if (msg) msg.textContent = "✅ 공개 승인 — 공개 목록에 올렸습니다";
+        } else if (act === "no"){
+          recUpdate(id, { status: "rejected" });
+          if (msg) msg.textContent = "↩ 반려 — 공개 목록에서 내렸습니다";
+        } else if (act === "del"){
+          if (!confirm("이 녹음을 완전히 삭제할까요? (파일까지 삭제)")) return;
+          recRemove(id);
+          if (msg) msg.textContent = "🗑 삭제했습니다";
+        }
+        admPaint(); kjPaint();
+      });
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     ⑥ 초기화 · 이벤트
+     ══════════════════════════════════════════════════════════════ */
+  function bindAi(){
+    var b = $("jmfAiBtn"); if (b) b.addEventListener("click", aiOpen);
+    var x = $("jmfAiClose"); if (x) x.addEventListener("click", function(){ $("jmfAiOv").hidden = true; });
+    var ov = $("jmfAiOv");
+    if (ov) ov.addEventListener("click", function(e){ if (e.target === ov) ov.hidden = true; });
+    var s = $("jmfSend"); if (s) s.addEventListener("click", function(){ aiAsk($("jmfQ").value); });
+    var q = $("jmfQ");
+    if (q) q.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); aiAsk(q.value); } });
+    var chat = $("jmfChat");
+    if (chat) chat.addEventListener("click", function(e){
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var act = t.getAttribute("data-ai");
+      if (act === "contact"){ aiContact(); }
+      else if (act === "inq"){
+        var title = t.getAttribute("data-title") || "";
+        ai.ctx.title = title;
+        $("jmfAiOv").hidden = true;
+        scrollToConsult(title);
+      }
+    });
+  }
+  function bindKj(){
+    var b = $("jmfKjBtn"); if (b) b.addEventListener("click", function(){ $("jmfKjOv").hidden = false; kjPaint(); });
+    var x = $("jmfKjClose"); if (x) x.addEventListener("click", function(){ $("jmfKjOv").hidden = true; });
+    var ov = $("jmfKjOv");
+    if (ov) ov.addEventListener("click", function(e){ if (e.target === ov) ov.hidden = true; });
+    var pp = $("jmfPlPlay"); if (pp) pp.addEventListener("click", togglePlay);
+    var pn = $("jmfPlNext"); if (pn) pn.addEventListener("click", function(){ playTrack((kj.cur < 0 ? 0 : kj.cur + 1)); });
+    var pc = $("jmfPlClose"); if (pc) pc.addEventListener("click", closePlayer);
+    var a = audio();
+    if (a){
+      a.addEventListener("play", function(){ setPlayer({ on: true, playing: true, sub: (kj.cur >= 0 ? tracks()[kj.cur].sub : "") }); });
+      a.addEventListener("pause", function(){ setPlayer({ on: true, playing: false }); });
+      a.addEventListener("timeupdate", function(){
+        var bar = $("jmfPlBar");
+        if (bar && a.duration) bar.style.width = Math.min(100, (a.currentTime / a.duration) * 100) + "%";
+      });
+      a.addEventListener("ended", function(){
+        if (kj.rec) return;
+        playTrack((kj.cur < 0 ? 0 : kj.cur + 1));
+      });
+      a.addEventListener("error", function(){
+        setPlayer({ on: true, sub: "음원을 불러오지 못했습니다 — 잠시 후 다시 시도해 주세요", playing: false });
+      });
+    }
+  }
+  function bindPop(){
+    var c = $("jmfPopClose"); if (c) c.addEventListener("click", closePop);
+    var ai2 = $("jmfPopAi");
+    if (ai2) ai2.addEventListener("click", function(){ closePop(); aiOpen(); });
+  }
+  /* 접수 폼 제출 → 빵빠레 (장미 / 24 / 카카오) */
+  function bindInquiry(){
+    var f = $("applyForm");
+    if (f && !f.__jmf){
+      f.__jmf = 1;
+      f.addEventListener("submit", function(){
+        var n = $("f-name"), p = $("f-phone"), ag = $("f-agree");
+        var ok = n && String(n.value || "").trim().length > 0 &&
+                 p && String(p.value || "").replace(/\D/g, "").length >= 9 &&
+                 (!ag || ag.checked);
+        if (!ok) return;
+        setTimeout(function(){ celebrate({ app: APPID, kind: "매물접수·예약" }); }, 500);
+      }, true);
+    }
+    /* VIP 종합분석 접수 완료(+100 P 적립 완료 문구) 감지 */
+    var w = $("vipWait");
+    if (w && !w.__jmf){
+      w.__jmf = 1;
+      var mo = new MutationObserver(function(){
+        var t = String(w.textContent || "");
+        if (t.indexOf("적립 완료") >= 0 && !w.__jmfDone){
+          w.__jmfDone = 1;
+          celebrate({ app: "jangmi", kind: "무료 종합분석 의뢰" });
+          setTimeout(function(){ w.__jmfDone = 0; }, 8000);
+        }
+      });
+      try { mo.observe(w, { childList: true, characterData: true, subtree: true }); } catch(e){}
+    }
+  }
+  function bindKakao(){
+    /* 카카오부동산은 문자·메일 접수 링크만 있어, 누르는 순간을 접수로 기록한다 */
+    ["consultSms", "consultMail"].forEach(function(id){
+      var el = $(id);
+      if (el && !el.__jmf){
+        el.__jmf = 1;
+        el.addEventListener("click", function(){
+          celebrate({ app: "kakao", kind: (id === "consultSms" ? "문자 매물접수" : "이메일 매물접수") });
+        });
+      }
+    });
+  }
+
+  function boot(){
+    bindAi(); bindKj(); bindPop(); bindInquiry(); bindKakao();
+    hookDonePanels(); hookShorts();
+    var mo = new MutationObserver(function(){
+      if (mo._t) return;
+      mo._t = setTimeout(function(){ mo._t = 0; try { hookDonePanels(); hookShorts(); bindKakao(); } catch(e){} }, 400);
+    });
+    try { mo.observe(document.body, { childList: true, subtree: true }); } catch(e){}
+    /* 쇼츠 저장 완료 → 상담 버튼 노출 */
+    if (typeof window.jsxFinish === "function" && !window.jsxFinish.__jmf){
+      var orig = window.jsxFinish;
+      window.jsxFinish = function(){
+        var r = orig.apply(this, arguments);
+        try { showShortsInq(); } catch(e){}
+        return r;
+      };
+      window.jsxFinish.__jmf = 1;
+    }
+    /* 관리자 탭이 그려지면 노래방 검수 내용 채우기 */
+    setInterval(function(){
+      var root = $("jmkjRoot");
+      if (root && !root.getAttribute("data-painted")){ root.setAttribute("data-painted", "1"); admPaint(); }
+      if (root && root.getAttribute("data-painted") === "1" && !root.firstChild) admPaint();
+    }, 1500);
+  }
+
+  window.JMKJ = { paint: admPaint, refresh: kjPaint };
+  window.JMFUN = {
+    celebrate: celebrate,
+    count: pingCount,
+    aiOpen: aiOpen,
+    karaoke: function(){ $("jmfKjOv").hidden = false; kjPaint(); },
+    play: function(key){ var T = tracks(); for (var i = 0; i < T.length; i++) if (T[i].key === key) return playTrack(i); },
+    recs: recLoad,
+    songs: SONGS
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- ══════════ 🎉 빵빠레 · AI 비서 · 장미 노래방 (JM_FUN:JS:END) ══════════ -->
 
 </body>
 </html>
