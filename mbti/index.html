@@ -1,60 +1,1378 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide class="wpgLock">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="yetibot" content="noindex, nofollow, noarchive, nosnippet">
-<title>🔒 사이트 점검 중 (비공개)</title>
-<meta name="description" content="사이트 점검 중입니다.">
+<meta name="naverbot" content="noindex, nofollow, noarchive, nosnippet">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>wangpro MBTI 성향·재테크 — 16유형 주식·부동산 진단</title>
+<meta name="description" content="12문항으로 내 성향을 읽고, 16유형별 주식·재테크 성향과 부동산·집 고르기 기준, 궁합과 오늘의 실천까지 한 번에 봅니다. 이미 아는 MBTI로 바로 결과 보기도 가능합니다.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="shortcut icon" href="./favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="canonical" href="https://wangpro.kr/mbti/">
+<meta name="theme-color" content="#0D3B34">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MBTI 성향">
 <meta property="og:type" content="website">
-<meta property="og:title" content="사이트 점검 중 (비공개)">
-<meta property="og:description" content="사이트 점검 중입니다.">
+<meta property="og:title" content="wangpro MBTI 성향·재테크 — 16유형 주식·부동산 진단">
+<meta property="og:description" content="12문항 검사로 내 성향을 읽고 16유형별 재테크·집 고르기 기준까지. wangpro 성향 진단.">
+<meta property="og:url" content="https://wangpro.kr/mbti/">
+<meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="사이트 점검 중 (비공개)">
-<meta name="twitter:description" content="사이트 점검 중입니다.">
-<meta name="theme-color" content="#082923">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    min-height:100vh; word-break:keep-all; color:#F3F1E7;
-    background:radial-gradient(120% 80% at 50% 0%, #17564A 0%, #0A2E27 42%, #06211C 100%);
-    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
-    line-height:1.7; -webkit-font-smoothing:antialiased;
-    display:flex; align-items:center; justify-content:center;
-    padding:28px 16px calc(28px + env(safe-area-inset-bottom));
+:root{
+  --paper:#FAF7F2; --paper-2:#F3EDE2; --card:#FFFDF9;
+  --ink:#14211E; --ink2:#3A4B46; --muted:#68786F;
+  --em:#0D3B34; --em2:#145147; --em-soft:#E7EFEC;
+  --gold:#D4AF37; --gold2:#A9852A; --gold-soft:#F6EBCB; --gold-bright:#F0D67E;
+  --rose:#C85A53; --rose2:#A03B37; --rose-soft:#F7E3E0;
+  --line:rgba(13,59,52,.14); --line-gold:rgba(212,175,55,.5); --line-soft:rgba(13,59,52,.08);
+  --shadow:0 10px 30px rgba(13,59,52,.08); --shadow-lg:0 18px 44px rgba(13,59,52,.14);
+  --track:#EDE5D6; --track2:#E4DCCB;
+  --r:18px; --r2:13px;
+  --safe:env(safe-area-inset-bottom,0px);
+  color-scheme:light dark;
+  --font-serif:"Hahmlet","Nanum Myeongjo","Noto Serif KR","Apple SD Gothic Neo",serif;
+  --font-sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  --font-code:"Bodoni Moda","Didot","Times New Roman",var(--font-serif);
+  --font-mono:"JetBrains Mono","SFMono-Regular",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#061815; --paper-2:#0A241F; --card:#0B2A25;
+    --ink:#F6F1E4; --ink2:#D6E0DA; --muted:#9CB0A8;
+    --em:#0D3B34; --em2:#17594E; --em-soft:#123A33;
+    --gold:#E2C061; --gold2:#D4AF37; --gold-soft:#2A2517; --gold-bright:#F5E1A3;
+    --rose:#E68C82; --rose2:#C85A53; --rose-soft:#33201E;
+    --line:rgba(226,192,97,.2); --line-gold:rgba(226,192,97,.45); --line-soft:rgba(226,192,97,.1);
+    --shadow:0 10px 28px rgba(0,0,0,.3); --shadow-lg:0 18px 44px rgba(0,0,0,.42);
+    --track:#123029; --track2:#0E2620;
   }
-  .shell{width:100%; max-width:520px; margin:0 auto}
-  .card{
-    background:rgba(255,255,255,.045); border:1px solid rgba(212,175,55,.28); border-radius:22px;
-    padding:40px 24px 34px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.28);
-  }
-  .lock{
-    width:68px; height:68px; margin:0 auto 18px; border-radius:50%; display:grid; place-items:center; font-size:30px;
-    background:radial-gradient(circle at 30% 25%, #F2DFA4, #D4AF37 55%, #A9822C 100%); color:#08231D;
-    box-shadow:0 0 0 8px rgba(212,175,55,.10);
-  }
-  h1{margin:0 0 14px; font-size:22px; line-height:1.4; font-weight:900; letter-spacing:-.6px}
-  .lead{margin:0 auto; max-width:420px; font-size:14px; color:#DDE7E0}
-  .state{
-    display:inline-block; margin-top:20px; font-size:11px; font-weight:800; letter-spacing:.04em;
-    color:#0A2E27; background:linear-gradient(135deg,#E8CE86,#D4AF37); border-radius:999px; padding:6px 12px;
-  }
-  footer{margin-top:20px; text-align:center; font-size:11px; line-height:1.8; color:#8FA79A}
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-sans);color:var(--ink);background:var(--paper);
+  word-break:keep-all;
+  font-size:15px;line-height:1.72;letter-spacing:-.01em;
+  padding-bottom:calc(24px + var(--safe));
+  background-image:radial-gradient(circle at 16% 6%,rgba(212,175,55,.08),transparent 42%),radial-gradient(circle at 86% 2%,rgba(13,59,52,.06),transparent 40%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px}
+@media (min-width:780px){ .wrap{max-width:720px} }
+h1,h2,h3,p,ul,ol{margin:0}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+
+/* ── 표지 ─────────────────────────────────────────── */
+.cover{
+  position:relative;margin:0 -16px 16px;padding:26px 20px 24px;text-align:center;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 88% -12%,rgba(212,175,55,.32),transparent 58%),
+    radial-gradient(100% 80% at 6% 112%,rgba(200,90,83,.18),transparent 62%),
+    linear-gradient(158deg,#12443A,#08241F 62%,#061C18);
+  color:#F6F1E4;border-bottom:1px solid var(--line-gold);
+  border-radius:0 0 26px 26px;
+  box-shadow:0 14px 38px rgba(6,30,26,.24);
+}
+.cover::after{content:"";position:absolute;inset:10px;border:1px solid rgba(212,175,55,.26);border-radius:18px;pointer-events:none}
+.cover .eyebrow{
+  position:relative;display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.34em;
+  text-transform:uppercase;color:rgba(240,214,126,.92);margin-bottom:10px;
+}
+.cover .seal{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;flex-direction:column;
+  width:54px;height:54px;margin:0 auto 12px;border-radius:12px;
+  background:linear-gradient(160deg,#C85A53,#A03B37);color:#FFF6EE;
+  box-shadow:0 6px 18px rgba(160,59,55,.45),inset 0 0 0 2px rgba(255,255,255,.16);
+  font-family:var(--font-serif);font-size:22px;line-height:1;font-weight:700;transform:rotate(-3deg);
+}
+.cover h1{margin:0;font-family:var(--font-serif);font-weight:700;font-size:26px;line-height:1.34;letter-spacing:-.02em;color:#FBF6E9}
+.cover h1 small{display:block;font-family:var(--font-sans);font-size:11.5px;font-weight:400;letter-spacing:.24em;color:rgba(226,192,97,.92);margin-bottom:7px}
+.cover p{margin:9px auto 0;max-width:31em;font-size:13.4px;line-height:1.72;color:rgba(246,241,228,.86)}
+.cover .letters{position:relative;margin-top:16px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.cover .letters span{
+  font-family:var(--font-code);font-size:13px;font-weight:700;letter-spacing:.02em;
+  color:rgba(246,241,228,.9);border:1px solid rgba(226,192,97,.34);border-radius:7px;
+  padding:1px 7px 2px;background:rgba(255,255,255,.05);
+}
+.cover .letters span.hot{color:#16241F;background:linear-gradient(160deg,#F0D67E,#D4AF37);border-color:transparent}
+
+/* ── 공통 카드 ────────────────────────────────────── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:17px 16px;margin:14px 0}
+.card.tight{padding:13px 14px}
+.sec-head{display:flex;align-items:baseline;gap:9px;margin:0 0 11px;flex-wrap:wrap}
+.sec-head .num{flex:0 0 auto;font-family:var(--font-serif);font-size:12px;font-weight:700;color:var(--em);background:var(--gold-soft);border:1px solid var(--line-gold);border-radius:8px;padding:1px 7px;letter-spacing:.06em}
+@media (prefers-color-scheme: dark){ .sec-head .num{color:#F5E1A3} }
+.sec-head h2{font-family:var(--font-serif);font-size:16.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+.sec-head .sub{margin-left:auto;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.hint{font-size:12.2px;color:var(--muted);line-height:1.68}
+
+/* ── 진입 버튼 ────────────────────────────────────── */
+.enter{display:grid;gap:10px;margin:0}
+.ebtn{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  border:1px solid var(--line-gold);border-radius:15px;padding:13px 14px;min-width:0;
+  background:linear-gradient(180deg,var(--card),var(--paper-2));
+  box-shadow:0 4px 14px rgba(13,59,52,.07);
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.ebtn:active{transform:scale(.985)}
+.ebtn .ic{
+  flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;background:var(--em-soft);color:var(--em);
+}
+.ebtn.pri{background:linear-gradient(150deg,#14524A,#0A2C26 70%);border-color:rgba(226,192,97,.55);color:#FBF6E9}
+.ebtn.pri .ic{background:rgba(226,192,97,.16);color:var(--gold-bright)}
+.ebtn .tx{min-width:0}
+.ebtn .tx b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.ebtn .tx small{display:block;font-size:11.6px;color:var(--muted);line-height:1.55;margin-top:1px}
+.ebtn.pri .tx small{color:rgba(246,241,228,.76)}
+.ebtn .ar{margin-left:auto;flex:0 0 auto;font-size:17px;color:var(--gold2);font-weight:700}
+.ebtn.pri .ar{color:var(--gold-bright)}
+
+.mine{
+  display:flex;align-items:center;gap:10px;margin-top:11px;padding:10px 12px;border-radius:13px;
+  background:var(--em-soft);border:1px dashed var(--line-gold);min-width:0;
+}
+.mine .c{font-family:var(--font-code);font-weight:700;font-size:19px;color:var(--em);letter-spacing:.04em}
+@media (prefers-color-scheme: dark){ .mine .c{color:var(--gold-bright)} }
+.mine .t{font-size:12px;color:var(--ink2);min-width:0;line-height:1.5}
+.mine button{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:800;color:var(--em);background:var(--card);border:1px solid var(--line-gold);border-radius:9px;padding:6px 10px}
+@media (prefers-color-scheme: dark){ .mine button{color:#F5E1A3} }
+
+/* ── 검사 ─────────────────────────────────────────── */
+.qbrand{display:flex;align-items:center;gap:8px;margin:16px 2px 10px}
+.qbrand .seal{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(160deg,#C85A53,#A03B37);color:#FFF6EE;font-family:var(--font-serif);font-size:13px;font-weight:700;transform:rotate(-3deg)}
+.qbrand b{font-family:var(--font-serif);font-size:14px;letter-spacing:-.01em}
+.qbrand span:last-child{margin-left:auto;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.qaxis{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;color:var(--gold2);border:1px solid var(--line-gold);border-radius:7px;padding:1px 7px;background:var(--gold-soft)}
+@media (prefers-color-scheme: dark){ .qaxis{color:var(--gold-bright)} }
+.qcount{margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+.qbar{height:6px;border-radius:4px;background:var(--track);overflow:hidden;margin-bottom:16px}
+.qbar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--em2),var(--gold));transition:width .35s ease}
+.qtext{font-family:var(--font-serif);font-size:19px;font-weight:700;line-height:1.5;letter-spacing:-.02em;margin:2px 0 4px;overflow-wrap:anywhere}
+.qsub{font-size:12px;color:var(--muted);margin-bottom:14px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;min-width:0;
+  border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:9px;
+  background:var(--paper);line-height:1.62;font-size:14px;font-weight:600;color:var(--ink2);
+  transition:border-color .15s ease,background .15s ease,transform .1s ease;
+}
+.opt:hover{border-color:var(--line-gold);background:var(--card)}
+.opt:active{transform:scale(.99)}
+.opt .k{
+  flex:0 0 auto;width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--em);background:var(--gold-soft);border:1px solid var(--line-gold);
+}
+@media (prefers-color-scheme: dark){ .opt .k{color:var(--gold-bright)} }
+.opt.sel{border-color:var(--gold);background:var(--gold-soft)}
+.opt.sel .k{background:var(--gold);color:#16241F;border-color:transparent}
+.qax{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:15px;padding-top:12px;border-top:1px dashed var(--line)}
+.qaxi{display:flex;flex-direction:column;align-items:center;gap:5px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;color:var(--muted)}
+.qaxi .d{display:flex;gap:3px}
+.qaxi .d i{width:5px;height:5px;border-radius:50%;background:var(--track2)}
+.qaxi .d i.on{background:var(--gold)}
+.qaxi.cur{color:var(--ink)}
+.qaxi.cur .l{color:var(--gold2);font-weight:600}
+@media (prefers-color-scheme: dark){ .qaxi.cur .l{color:var(--gold-bright)} }
+.qnav{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qback{font-size:12.5px;font-weight:700;color:var(--muted);padding:7px 2px}
+.qquit{margin-left:auto;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:7px 2px}
+
+/* ── 16유형 그리드 ────────────────────────────────── */
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px;justify-content:flex-start;font-size:11px;color:var(--ink2);background:var(--paper-2);border:1px solid var(--line-soft);border-radius:999px;padding:2px 9px}
+.legend span b{font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.06em}
+.legend i{width:8px;height:8px;border-radius:3px;display:block}
+.grid16{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+@media (min-width:560px){ .grid16{gap:9px} }
+.tile{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-width:0;padding:9px 2px 8px;border:1px solid var(--line);border-radius:12px;background:var(--paper);
+  transition:transform .12s ease,border-color .15s ease,box-shadow .15s ease;overflow:hidden;
+}
+.tile::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--tc,var(--gold))}
+.tile:active{transform:scale(.97)}
+.tile .c{font-family:var(--font-code);font-weight:700;font-size:15px;letter-spacing:.03em;color:var(--ink);line-height:1.25}
+.tile .n{font-size:9.5px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile:hover{border-color:var(--line-gold);box-shadow:0 4px 12px rgba(13,59,52,.08)}
+
+/* ── 결과 카드 ────────────────────────────────────── */
+.rcard{
+  position:relative;margin:14px 0;padding:16px 16px 18px;border-radius:20px;overflow:hidden;
+  background:linear-gradient(168deg,#12443A,#0A2A24 58%,#08211C);
+  border:1px solid rgba(226,192,97,.42);box-shadow:0 16px 40px rgba(6,30,26,.28);color:#F6F1E4;
+}
+.rcard::before{content:"";position:absolute;inset:7px;border:1px solid rgba(226,192,97,.22);border-radius:14px;pointer-events:none}
+.rcard::after{
+  content:"";position:absolute;top:-40%;right:-18%;width:62%;height:160%;transform:rotate(16deg);
+  background:linear-gradient(90deg,transparent,rgba(240,214,126,.14),transparent);pointer-events:none;
+}
+.rhead{position:relative;display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.rhead .seal{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(160deg,#C85A53,#A03B37);color:#FFF6EE;font-family:var(--font-serif);font-size:16px;font-weight:700;
+  box-shadow:0 4px 12px rgba(160,59,55,.42),inset 0 0 0 1.5px rgba(255,255,255,.18);transform:rotate(-3deg);
+}
+.rhead .l{font-family:var(--font-serif);font-size:12.5px;font-weight:700;letter-spacing:.06em;line-height:1.3}
+.rhead .l small{display:block;font-family:var(--font-sans);font-size:10px;font-weight:400;letter-spacing:.14em;color:rgba(226,192,97,.88)}
+.rhead .r{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:rgba(246,241,228,.62);letter-spacing:.04em}
+.rcode{
+  position:relative;text-align:center;font-family:var(--font-code);font-weight:700;
+  font-size:clamp(46px,15.5vw,64px);line-height:1;letter-spacing:.05em;color:#FBF6E9;
+  background:linear-gradient(180deg,#FBF6E9 30%,#E2C061 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  padding:4px 0 2px;
+}
+.rnick{position:relative;text-align:center;font-family:var(--font-serif);font-size:18px;font-weight:700;letter-spacing:-.01em;margin-top:5px;color:#FBF6E9}
+.rtag{position:relative;text-align:center;font-size:11px;letter-spacing:.16em;color:rgba(226,192,97,.82);margin-top:2px}
+.rone{position:relative;text-align:center;font-size:13.6px;line-height:1.72;color:rgba(246,241,228,.9);margin:11px auto 0;max-width:26em}
+
+.axes{position:relative;margin:15px 0 0;padding:13px 12px 9px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid rgba(226,192,97,.2)}
+.axes .atitle{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:rgba(226,192,97,.8);margin-bottom:8px;text-transform:uppercase}
+.ax{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:8px;margin:7px 0}
+.ax .p{font-family:var(--font-mono);font-size:11.5px;color:rgba(246,241,228,.9);letter-spacing:.02em;white-space:nowrap}
+.ax .p b{color:var(--gold-bright);font-weight:700}
+.ax .p.r{text-align:right}
+.axtrack{position:relative;height:8px;border-radius:5px;background:rgba(255,255,255,.14);overflow:visible}
+.axtrack::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.28)}
+.axfill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,rgba(226,192,97,.35),var(--gold))}
+.axmk{position:absolute;top:50%;width:11px;height:11px;margin-left:-5.5px;margin-top:-5.5px;border-radius:3px;background:var(--rose);transform:rotate(45deg);box-shadow:0 0 0 2px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.35)}
+.axhint{font-size:11px;color:rgba(246,241,228,.72);margin-top:6px;line-height:1.6;text-align:center}
+
+.mixwrap{position:relative;margin-top:13px}
+.mixbar{display:flex;height:11px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.12)}
+.mixbar i{display:block;height:100%}
+.mixleg{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px}
+.mixleg span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:rgba(246,241,228,.82)}
+.mixleg i{width:7px;height:7px;border-radius:2px;display:block}
+.mixcap{font-size:10.5px;color:rgba(246,241,228,.55);margin-top:5px;letter-spacing:.02em}
+
+/* ── 결과 본문 ────────────────────────────────────── */
+.li{display:flex;gap:9px;margin:0 0 8px;font-size:13.8px;line-height:1.7;color:var(--ink2);overflow-wrap:anywhere}
+.li:last-child{margin-bottom:0}
+.li .mk{flex:0 0 auto;font-size:11px;line-height:1.9;color:var(--gold2)}
+.li.good .mk{color:#1B7A5C}
+.li.warn .mk{color:var(--rose)}
+@media (prefers-color-scheme: dark){ .li.good .mk{color:#4ADE9B} .li.warn .mk{color:var(--rose)} }
+.two{display:grid;gap:12px}
+@media (min-width:620px){ .two{grid-template-columns:1fr 1fr;gap:14px} }
+.subhead{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:-.01em;margin:0 0 8px;color:var(--em)}
+@media (prefers-color-scheme: dark){ .subhead{color:#F5E1A3} }
+.subhead i{width:6px;height:6px;border-radius:2px;background:var(--gold);display:block;transform:rotate(45deg)}
+.iname{display:inline-block;font-family:var(--font-serif);font-size:14.5px;font-weight:700;color:var(--ink);background:var(--gold-soft);border:1px solid var(--line-gold);border-radius:9px;padding:2px 10px;margin-bottom:9px}
+.invbody{font-size:13.8px;line-height:1.78;color:var(--ink2);overflow-wrap:anywhere}
+.doavoid{display:grid;gap:8px;margin-top:11px}
+.da{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.62;border-radius:11px;padding:9px 11px;border:1px solid var(--line-soft)}
+.da.do{background:var(--em-soft);border-color:rgba(27,122,92,.22)}
+.da.no{background:var(--rose-soft);border-color:rgba(200,90,83,.22)}
+.da .k{flex:0 0 auto;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.06em;padding:1px 6px;border-radius:6px;line-height:1.7}
+.da.do .k{background:#1B7A5C;color:#F4FFF9}
+.da.no .k{background:var(--rose2);color:#FFF6F4}
+.da span.t{min-width:0;color:var(--ink)}
+.checks{display:grid;gap:7px;margin-top:10px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.6;color:var(--ink2)}
+.chk .b{flex:0 0 auto;width:16px;height:16px;margin-top:2px;border-radius:5px;border:1.5px solid var(--line-gold);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--gold2);font-weight:700;line-height:1}
+.matches{display:grid;gap:11px}
+.mrow{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mrow .lbl{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--muted);padding-top:5px;width:60px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--line-gold);background:var(--paper);color:var(--ink);transition:transform .1s ease;
+}
+.chip:active{transform:scale(.96)}
+.chip b{font-family:var(--font-code);font-size:13.5px;letter-spacing:.03em;color:var(--em)}
+@media (prefers-color-scheme: dark){ .chip b{color:var(--gold-bright)} }
+.chip.best{border-color:var(--rose);background:var(--rose-soft)}
+.chip.best b{color:var(--rose2)}
+@media (prefers-color-scheme: dark){ .chip.best b{color:#F4B3AC} }
+.chip small{font-size:10.5px;font-weight:600;color:var(--muted)}
+.act{
+  position:relative;display:flex;gap:11px;align-items:flex-start;padding:14px 15px;border-radius:15px;
+  background:linear-gradient(150deg,var(--gold-soft),var(--card));border:1px solid var(--line-gold);
+}
+.act .ic{flex:0 0 auto;font-size:19px;line-height:1.3}
+.act b{display:block;font-family:var(--font-serif);font-size:14.5px;margin-bottom:3px}
+.act span{font-size:13.6px;line-height:1.68;color:var(--ink2);overflow-wrap:anywhere}
+
+/* ── 결과 동작 ────────────────────────────────────── */
+.acts{display:grid;gap:8px;margin:14px 0}
+.abtn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 14px;border-radius:13px;
+  font-size:14px;font-weight:800;letter-spacing:-.01em;border:1px solid var(--line-gold);
+  background:var(--card);color:var(--ink);transition:transform .12s ease;
+}
+.abtn:active{transform:scale(.985)}
+.abtn.pri{background:linear-gradient(150deg,#14524A,#0A2C26 72%);color:#FBF6E9;border-color:rgba(226,192,97,.5)}
+.abtn .ic{font-size:15px}
+.acts .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ── 복사 시트 ────────────────────────────────────── */
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;padding:16px 16px calc(16px + var(--safe));
+  background:var(--card);border-top:1px solid var(--line-gold);border-radius:20px 20px 0 0;
+  box-shadow:0 -14px 40px rgba(6,30,26,.28);max-height:82vh;overflow:auto;
+}
+.sheet .sh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sheet .sh b{font-family:var(--font-serif);font-size:15px}
+.sheet .sh button{margin-left:auto;font-size:13px;color:var(--muted);font-weight:700}
+.sharetxt{
+  font-family:var(--font-sans);font-size:12.6px;line-height:1.72;white-space:pre-wrap;
+  color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  padding:11px 12px;max-height:44vh;overflow:auto;overflow-wrap:anywhere;
+  user-select:text;-webkit-user-select:text;
+}
+.sheet .sact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sheet .sact button{padding:11px;border-radius:11px;font-size:13px;font-weight:800;border:1px solid var(--line-gold);background:var(--paper)}
+.sheet .sact button.pri{background:var(--em);color:#FBF6E9;border-color:transparent}
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(6,24,21,.5);backdrop-filter:blur(2px)}
+.toast{
+  position:fixed;left:50%;bottom:calc(28px + var(--safe));transform:translateX(-50%) translateY(8px);z-index:80;
+  background:#0A2C26;color:#FBF6E9;border:1px solid rgba(226,192,97,.4);border-radius:999px;
+  padding:9px 18px;font-size:12.5px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── 푸터 · 바로가기 ──────────────────────────────── */
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.lnk{
+  display:flex;align-items:center;gap:8px;padding:10px 11px;border:1px solid var(--line);border-radius:12px;
+  background:var(--paper);text-decoration:none;color:var(--ink);font-weight:800;font-size:12.4px;min-width:0;
+}
+.lnk .ico{font-size:14px;flex:0 0 auto}
+.lnk .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnk .ar{margin-left:auto;color:var(--muted);font-weight:900;flex:0 0 auto}
+.lnk.mystic{border-color:var(--line-gold);background:linear-gradient(180deg,var(--gold-soft),var(--paper))}
+body[data-view="quiz"] .common-bottom{display:none}
+.disclaimer{
+  font-size:11.2px;line-height:1.75;color:var(--muted);background:var(--paper-2);border:1px solid var(--line-soft);
+  border-radius:13px;padding:12px 13px;margin:14px 0;
+}
+.disclaimer b{color:var(--ink2)}
+footer{text-align:center;font-size:11px;line-height:1.8;color:var(--muted);padding:6px 0 20px}
+.creed{text-align:center;margin:16px 0 4px}
+.creed p{font-family:var(--font-serif);font-size:14.5px;line-height:1.7;color:var(--ink);letter-spacing:-.01em}
+.creed span{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--muted);margin-top:5px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.anim{animation:fadeUp .34s ease both}
+@keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+</style>
+
+<style id="wpgSecStyle">
+/* ===== 🛡️ 고객 확인 전용 열람 보안 레이어 (2026-12-17) ===== */
+html.wpgLock, html.wpgLock body{overflow:hidden !important;height:100% !important}
+/* ③ 복사·드래그 방지 (입력칸은 예외) */
+html body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none}
+html body input,html body textarea,html body select,html body option,
+html body [contenteditable="true"]{-webkit-user-select:text !important;-moz-user-select:text !important;
+  -ms-user-select:text !important;user-select:text !important}
+html body img,html body video{-webkit-user-drag:none;user-drag:none}
+/* 앱 자체 '복사' 버튼이 실행되는 순간에만 선택 허용 */
+html.wpgCopy, html.wpgCopy body, html.wpgCopy body *{
+  -webkit-user-select:text !important;-moz-user-select:text !important;
+  -ms-user-select:text !important;user-select:text !important}
+/* ② 워터마크 */
+#wpgWM{position:fixed;inset:0;z-index:2147482000;pointer-events:none;overflow:hidden;
+  background-repeat:repeat;background-position:0 0;opacity:1}
+/* ① 게이트 */
+#wpgGate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
+  padding:18px;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(120% 80% at 50% 0%,#17564A 0%,#0C3630 45%,#06211C 100%)}
+#wpgGate .wpg-g{width:100%;max-width:430px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(212,175,55,.34);border-radius:20px;padding:22px 20px 18px;
+  color:#F3F1E7;box-shadow:0 24px 60px rgba(0,0,0,.45);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  line-height:1.6;word-break:keep-all}
+#wpgGate .wpg-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+#wpgGate .wpg-brand .m{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+  background:linear-gradient(145deg,#F4E1A9,#D9B94A);color:#2A2306}
+#wpgGate .wpg-brand b{display:block;font-size:14.5px;color:#fff;letter-spacing:-.01em}
+#wpgGate .wpg-brand i{display:block;font-style:normal;font-size:11.5px;color:#B9C8BE;font-weight:700}
+#wpgGate h1{margin:0 0 10px;font-size:19px;line-height:1.42;color:#fff;letter-spacing:-.03em}
+#wpgGate h1 em{font-style:normal;color:#F4E1A9}
+#wpgGate .wpg-desc{margin:0 0 14px;font-size:13px;color:#DCE7E0;font-weight:700;
+  background:rgba(212,175,55,.10);border-left:3px solid #D4AF37;border-radius:8px;padding:10px 12px}
+#wpgGate .wpg-lbl{display:flex;gap:9px;align-items:flex-start;margin:0 0 14px;font-size:12.5px;
+  color:#EDF3EF;font-weight:700;cursor:pointer;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:11px 12px}
+#wpgGate .wpg-lbl input{width:17px;height:17px;margin:2px 0 0;accent-color:#D4AF37;flex:0 0 auto}
+#wpgGate .wpg-lbl b{color:#F4E1A9}
+#wpgGate button{width:100%;border:0;border-radius:12px;padding:14px 16px;cursor:pointer;
+  font-size:15.5px;font-weight:900;letter-spacing:-.01em;color:#1F1A05;
+  background:linear-gradient(145deg,#F4E1A9,#D4AF37 60%,#B8912B);
+  box-shadow:0 10px 22px rgba(212,175,55,.28);font-family:inherit}
+#wpgGate button:active{transform:translateY(1px)}
+#wpgGate #wpgErr{margin:10px 0 0;min-height:1px;font-size:12px;font-weight:800;color:#FFC9C2}
+#wpgGate .wpg-note{margin:14px 0 0;font-size:11.4px;line-height:1.75;color:#B9C8BE}
+#wpgGate .wpg-note a{color:#F0DC9A;text-decoration:underline}
+#wpgGate .wpg-seal{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+#wpgGate .wpg-seal span{font-size:10.6px;font-weight:800;color:#CBDAD3;border:1px solid rgba(212,175,55,.30);
+  border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.05)}
+/* ③ 인쇄 차단 */
+@media print{
+  html,body{display:none !important;visibility:hidden !important}
+}
+</style>
+
+<style id="wpgLegalCss">
+.wpg-legal{position:relative;z-index:5;margin:22px 0 0;padding:20px 16px 26px;
+  background:#0A2E27;color:#E7EFE9;border-top:3px solid #D4AF37;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:12.4px;line-height:1.75;letter-spacing:-.01em;word-break:keep-all;text-align:left}
+.wpg-legal .in{max-width:760px;margin:0 auto}
+.wpg-legal h2{margin:0 0 10px;font-size:13.6px;font-weight:900;color:#F4E1A9;letter-spacing:-.02em}
+.wpg-legal h3{margin:16px 0 6px;font-size:12.6px;font-weight:900;color:#F0DC9A}
+.wpg-legal ul{margin:0;padding-left:16px}
+.wpg-legal li{margin:0 0 7px;color:#D9E4DD}
+.wpg-legal b{color:#FFF7DF;font-weight:900}
+.wpg-legal .meta{margin:16px 0 0;padding-top:12px;border-top:1px dashed rgba(212,175,55,.34);
+  font-size:11.4px;color:#A9BCB2;line-height:1.8}
+.wpg-legal .meta a{color:#F0DC9A;text-decoration:none}
+.wpg-legal .robotsline{display:inline-block;margin-top:6px;font-size:10.8px;font-weight:800;
+  color:#CBDAD3;border:1px solid rgba(212,175,55,.30);border-radius:999px;padding:3px 9px}
 </style>
 </head>
 <body>
-<div class="shell">
-  <main class="card">
-    <div class="lock" aria-hidden="true">🔒</div>
-    <h1>사이트 점검 중<br>(비공개)</h1>
-    <p class="lead">현재 사이트를 점검하고 있습니다. 내용을 정리하고 확인을 마친 뒤 다시 열겠습니다.</p>
-    <span class="state">비공개 점검</span>
-  </main>
-  <footer>점검을 마치면 다시 공개됩니다.</footer>
+<noscript><div style="padding:16px;background:#06211C;color:#F3F1E7;font:700 13px/1.6 sans-serif">
+본 안내는 MBTI 성향·재테크 진단 고객 확인·참고 전용이며, 무단 수집·복제·외부 유포를 금합니다.
+자바스크립트를 켜 주세요. 문의 : 061-684-2220</div></noscript>
+
+<!-- 🛡️ ① 필수 열람 목적 동의 게이트 (동의 전에는 이 화면만 보입니다 · 입력 코드 없음) -->
+<div id="wpgGate" role="dialog" aria-modal="true" aria-labelledby="wpgGateTitle">
+  <div class="wpg-g">
+    <div class="wpg-brand">
+      <span class="m" aria-hidden="true">🧬</span>
+      <span><b>wangpro MBTI 성향·재테크</b><i>16유형 주식·부동산 성향 진단</i></span>
+    </div>
+    <h1 id="wpgGateTitle">🧬 <em>wangpro MBTI 성향·재테크</em><br>고객 확인 전용 안내</h1>
+    <p class="wpg-desc">본 안내는 <b>MBTI 성향·재테크 진단 고객 확인·참고 전용</b>이며, 무단 수집·복제·외부 유포를 금합니다.</p>
+    <label class="wpg-lbl" for="wpgAgree">
+      <input type="checkbox" id="wpgAgree">
+      <span>위 내용을 확인했고, <b>열람·참고 목적</b>에 동의합니다. <b>(필수)</b></span>
+    </label>
+    <button type="button" id="wpgEnter">👀 동의하고 안내 보기</button>
+    <p id="wpgErr" role="alert"></p>
+    <div class="wpg-seal">
+      <span>🔒 복사·인쇄 차단</span><span>💧 접속시각 워터마크</span><span>🚫 무단 수집·유포 금지</span>
+    </div>
+    <p class="wpg-note">
+      · 열람 화면에는 <b>접속시각 워터마크</b>가 표시되고 복사·인쇄·소스 열람이 제한됩니다.<br>
+      · 문의 : 안왕섭(왕교수) · <a href="tel:0616842220">061-684-2220</a>
+    </p>
+  </div>
 </div>
+<!-- 💧 ② 워터마크 레이어 -->
+<div id="wpgWM" aria-hidden="true"></div>
+<script>
+try{
+  if(sessionStorage.getItem('wpg_consent_v1')){
+    window.__wpgOn=1;
+    document.documentElement.classList.remove('wpgLock');
+    var _g=document.getElementById('wpgGate'); if(_g){_g.style.display='none';}
+  }
+}catch(e){}
+</script>
+
+<div class="wrap">
+
+  <!-- ══ 홈 ══ -->
+  <section id="vHome">
+    <header class="cover">
+      <span class="eyebrow">Wang Professor · Type Reading</span>
+      <span class="seal" aria-hidden="true">診</span>
+      <h1><small>wangpro 성향 진단</small>MBTI 성향 · 재테크<br>16유형 진단</h1>
+      <p>12문항으로 내 성향을 읽고, <b>주식·재테크 습관</b>과 <b>집 고르는 기준</b>까지 16유형으로 정리합니다. 이미 아는 유형이 있으면 검사 없이 바로 볼 수 있습니다.</p>
+      <div class="letters" aria-hidden="true">
+        <span class="hot">E</span><span>I</span><span class="hot">S</span><span>N</span><span class="hot">T</span><span>F</span><span class="hot">J</span><span>P</span>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="enter">
+        <button class="ebtn pri" id="btnQuiz" type="button">
+          <span class="ic" aria-hidden="true">⏱️</span>
+          <span class="tx"><b>12문항 빠른 검사</b><small>E·I / S·N / T·F / J·P 각 3문항 · 약 2분</small></span>
+          <span class="ar" aria-hidden="true">›</span>
+        </button>
+        <button class="ebtn" id="btnPick" type="button">
+          <span class="ic" aria-hidden="true">🧭</span>
+          <span class="tx"><b>내 MBTI 16유형 바로 선택</b><small>아는 유형으로 검사 없이 결과 보기</small></span>
+          <span class="ar" aria-hidden="true">›</span>
+        </button>
+      </div>
+      <div class="mine" id="mineBar" hidden>
+        <span class="c" id="mineCode">ENFP</span>
+        <span class="t" id="mineTxt">저장된 내 유형</span>
+        <button id="mineGo" type="button">결과 보기</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head"><span class="num">안내</span><h2>성향으로 재테크를 보는 이유</h2></div>
+      <div class="li good"><span class="mk">◆</span><span><b>같은 상품도 성향에 따라 결과가 갈립니다.</b> 급락장에서 버티는 사람과 파는 사람의 차이는 정보가 아니라 습관입니다.</span></div>
+      <div class="li good"><span class="mk">◆</span><span><b>내 성향에 맞는 규칙이 오래 갑니다.</b> 남의 성공법보다 내가 지킬 수 있는 규칙 하나가 낫습니다.</span></div>
+      <div class="li good"><span class="mk">◆</span><span><b>집도 성향의 문제입니다.</b> 채광·관리·확장성 중 무엇이 먼저인지는 사람마다 다릅니다.</span></div>
+      <p class="hint" style="margin-top:10px">※ 검사 결과는 자기 이해를 돕는 참고 자료입니다. 투자·계약의 최종 판단은 본인의 확인과 책임입니다.</p>
+    </div>
+
+    <div class="card tight">
+      <div class="sec-head"><span class="num">도감</span><h2>16유형 한눈에 보기</h2><span class="sub" id="homeCount">16유형</span></div>
+      <div class="grid16" id="homeGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══ 검사 ══ -->
+  <section id="vQuiz" hidden>
+    <div class="qbrand"><span class="seal" aria-hidden="true">診</span><b>wangpro 성향 진단</b><span>12문항 빠른 검사</span></div>
+    <div class="card">
+      <div class="qtop">
+        <span class="qaxis" id="qAxis">E · I</span>
+        <span class="qcount" id="qCount">1 / 12</span>
+      </div>
+      <div class="qbar"><i id="qFill"></i></div>
+      <h2 class="qtext" id="qText" aria-live="polite">질문</h2>
+      <p class="qsub" id="qSub">더 가까운 쪽을 골라 주세요. 정답은 없습니다.</p>
+      <div id="qOpts"></div>
+      <div class="qnav">
+        <button class="qback" id="qBack" type="button">← 이전</button>
+        <button class="qquit" id="qQuit" type="button">검사 그만두기</button>
+      </div>
+      <div class="qax" id="qAx" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ══ 16유형 선택 ══ -->
+  <section id="vPick" hidden>
+    <div class="card">
+      <div class="sec-head"><span class="num">16</span><h2>내 MBTI 유형 선택</h2></div>
+      <p class="hint" style="margin-bottom:12px">이미 아는 유형을 누르면 바로 결과가 열립니다. 모르면 <b>12문항 검사</b>로 확인해 보세요.</p>
+      <div class="legend" id="pickLegend"></div>
+      <div class="grid16" id="pickGrid"></div>
+      <div class="acts" style="margin-bottom:0">
+        <button class="abtn pri" id="pickQuiz" type="button"><span class="ic">⏱️</span>12문항 검사로 확인하기</button>
+        <button class="abtn" id="pickHome" type="button"><span class="ic">←</span>처음으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 결과 ══ -->
+  <section id="vResult" hidden>
+    <div class="rcard" id="rCard">
+      <div class="rhead">
+        <span class="seal" aria-hidden="true">診</span>
+        <span class="l">wangpro 성향 진단<small>재테크 · 주거 기준</small></span>
+        <span class="r" id="rDate">2026.12.16</span>
+      </div>
+      <div class="rcode" id="rCode">ENFP</div>
+      <h2 class="rnick" id="rNick">아이디어 스파크형</h2>
+      <div class="rtag" id="rTag">재기발랄한 활동가</div>
+      <p class="rone" id="rOne"></p>
+      <div class="axes" id="rAxes"></div>
+      <div class="mixwrap">
+        <div class="mixbar" id="rMix"></div>
+        <div class="mixleg" id="rMixLeg"></div>
+        <div class="mixcap">성향 설명을 돕는 예시 비중 · 특정 상품 권유가 아닙니다</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head"><span class="num">①</span><h2>강점과 주의점</h2></div>
+      <div class="two">
+        <div>
+          <div class="subhead"><i></i>이런 점이 강합니다</div>
+          <div id="rStrength"></div>
+        </div>
+        <div>
+          <div class="subhead"><i></i>이런 점을 조심하세요</div>
+          <div id="rWatch"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head"><span class="num">②</span><h2>주식 · 재테크 성향</h2></div>
+      <div class="iname" id="rInvName"></div>
+      <div class="invbody" id="rInvBody"></div>
+      <div class="doavoid">
+        <div class="da do"><span class="k">DO</span><span class="t" id="rInvDo"></span></div>
+        <div class="da no"><span class="k">NO</span><span class="t" id="rInvNo"></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head"><span class="num">③</span><h2>부동산 · 집 고르기 기준</h2></div>
+      <div class="invbody" id="rHomeBody"></div>
+      <div class="checks" id="rHomeChecks"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head"><span class="num">④</span><h2>잘 맞는 유형</h2></div>
+      <div class="matches">
+        <div class="mrow">
+          <span class="lbl">잘 맞는 궁합</span>
+          <div class="chips" id="rBest"></div>
+        </div>
+        <div class="mrow">
+          <span class="lbl">보완 궁합</span>
+          <div class="chips" id="rGood"></div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:11px">잘 맞는 궁합은 네 글자가 모두 반대인 유형 — 서로 못 보는 것을 봐 줍니다. 보완 궁합은 한 글자만 다른 유형으로, 생활 리듬이 같아 오래 갑니다. 유형을 누르면 그 유형의 결과가 열립니다.</p>
+    </div>
+
+    <div class="act">
+      <span class="ic" aria-hidden="true">🌅</span>
+      <div><b>오늘의 실천 한 줄</b><span id="rAction"></span></div>
+    </div>
+
+    <div class="acts">
+      <button class="abtn pri" id="btnCopy" type="button"><span class="ic">📋</span>결과 문구 복사</button>
+      <div class="row">
+        <button class="abtn" id="btnSave" type="button"><span class="ic">⭐</span>내 유형 저장</button>
+        <button class="abtn" id="btnAgain" type="button"><span class="ic">⏱️</span>다시 검사</button>
+      </div>
+      <button class="abtn" id="btnPick2" type="button"><span class="ic">🧭</span>다른 유형 보기</button>
+    </div>
+  </section>
+
+  <!-- ══ 공통 하단 ══ -->
+  <div class="common-bottom">
+  <div class="creed">
+    <p>&ldquo;부자는 복리를 믿고,<br>공부하고 적립하며 인내한다.&rdquo;</p>
+    <span>왕교수 · 40년 시장 경험 · 적립의 철학</span>
+  </div>
+
+  <div class="links">
+    <a class="lnk mystic" href="https://wangpro.kr/tojeong/" target="_blank" rel="noopener"><span class="ico">📜</span><span class="tx">토정비결 144괘</span><span class="ar">›</span></a>
+    <a class="lnk mystic" href="https://wangpro.kr/juyeok/" target="_blank" rel="noopener"><span class="ico">☯️</span><span class="tx">정통 주역 64괘</span><span class="ar">›</span></a>
+    <a class="lnk mystic" href="https://wangpro.kr/tarot/" target="_blank" rel="noopener"><span class="ico">🃏</span><span class="tx">타로점</span><span class="ar">›</span></a>
+    <a class="lnk mystic" href="https://wangpro.kr/stock-fortune/" target="_blank" rel="noopener"><span class="ico">🔮</span><span class="tx">AI 주역 주식운세</span><span class="ar">›</span></a>
+    <a class="lnk" href="https://wangpro.kr/etf21/" target="_blank" rel="noopener"><span class="ico">📊</span><span class="tx">wangpro 복리 연구소</span><span class="ar">›</span></a>
+    <a class="lnk" href="https://wangpro.kr/jangmi/" target="_blank" rel="noopener"><span class="ico">🏡</span><span class="tx">장미부동산 매물</span><span class="ar">›</span></a>
+    <a class="lnk" href="https://wangpro.kr/" target="_blank" rel="noopener" style="grid-column:1 / -1"><span class="ico">🏠</span><span class="tx">여수 소제지구 중흥S-클래스 우미린 분양 · 방문예약</span><span class="ar">›</span></a>
+  </div>
+
+  <div class="disclaimer">
+    <b>참고용 안내</b><br>
+    이 진단은 MBTI 성향 이론을 재테크·주거 습관에 비춰 본 <b>자기 이해용 콘텐츠</b>이며, 심리검사 전문기관의 공식 검사가 아닙니다.
+    성향별 비중 예시와 실천 문구는 <b>특정 종목·금융상품·부동산의 매수·매도 권유나 투자 자문이 아닙니다.</b>
+    투자와 계약의 최종 판단과 결과에 대한 책임은 본인에게 있습니다.
+  </div>
+
+  <footer>
+    ⓒ 2026 왕교수재테크TV · wangpro 성향 진단 (MBTI · 재테크 · 주거)<br>
+    16유형 · 12문항 자체 검사 · 성향별 재테크·주거 기준 — 참고용 교육 콘텐츠
+  </footer>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="sh"><b>공유 문구</b><button type="button" id="sheetClose">닫기 ✕</button></div>
+  <p class="hint" style="margin-bottom:8px">아래 글을 길게 눌러 <b>전체 선택 → 복사</b>하세요. (복사가 막히는 화면에서는 이 글상자가 열립니다)</p>
+  <div class="sharetxt" id="shareBox" role="textbox" aria-readonly="true"></div>
+  <div class="sact">
+    <button type="button" id="sheetSel">전체 선택</button>
+    <button type="button" class="pri" id="sheetCopy">복사 시도</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═════════════════════════════════════════════════════════
+   wangpro MBTI 성향·재테크 · 16유형 진단
+   · 모든 계산·데이터는 이 파일 안에서만 (외부 요청 없음)
+   ═════════════════════════════════════════════════════════ */
+
+const AX = {
+  EI:{a:"E",b:"I",an:"외향",bn:"내향"},
+  SN:{a:"S",b:"N",an:"감각",bn:"직관"},
+  TF:{a:"T",b:"F",an:"사고",bn:"감정"},
+  JP:{a:"J",b:"P",an:"판단",bn:"인식"}
+};
+
+/* 성향군 — 색 띠 */
+const GROUP = {
+  NT:{n:"분석형",color:"#145147"},
+  NF:{n:"외교형",color:"#C85A53"},
+  SJ:{n:"관리자형",color:"#C69F1E"},
+  SP:{n:"탐험가형",color:"#1B7A5C"}
+};
+function groupOf(c){ return c[1]==="N" ? (c[2]==="T"?"NT":"NF") : (c[3]==="J"?"SJ":"SP"); }
+
+/* 12문항 */
+const QS = [
+  {ax:"EI",q:"주말에 상담 문의가 몰렸다.",s:"더 편한 쪽을 골라 주세요.",
+   o:[["E","사람을 직접 만나 설명할수록 힘이 난다."],["I","혼자 정리한 뒤 문자·카톡으로 차분히 답한다."]]},
+  {ax:"EI",q:"새 단지 설명회에 갔다.",s:"먼저 움직이는 쪽은?",
+   o:[["E","먼저 다가가 인사하고 명함을 건넨다."],["I","뒤쪽 자리에서 자료를 꼼꼼히 읽는다."]]},
+  {ax:"EI",q:"투자 아이디어가 떠올랐다.",s:"보통 어떻게 하나요?",
+   o:[["E","바로 사람들에게 말해 반응부터 본다."],["I","혼자 검증하고 확신이 설 때 꺼낸다."]]},
+  {ax:"SN",q:"종목을 고를 때 먼저 보는 것",s:"더 가까운 쪽을 고르세요.",
+   o:[["S","지금의 숫자 — 실적·차트·현재가"],["N","앞으로의 그림 — 산업 변화·시나리오"]]},
+  {ax:"SN",q:"집을 볼 때 먼저 보는 것",s:"현장에 섰다고 생각해 보세요.",
+   o:[["S","지금의 생활 — 채광·수압·주차·관리비"],["N","5년 뒤 — 개발 계획·인구·지역 방향"]]},
+  {ax:"SN",q:"뉴스를 볼 때",s:"기억에 남는 쪽은?",
+   o:[["S","사실·수치·일정 위주로 남는다."],["N","맥락과 의미, 패턴이 먼저 보인다."]]},
+  {ax:"TF",q:"평가손실이 났을 때",s:"솔직하게 고르세요.",
+   o:[["T","원인을 숫자로 따져 규칙을 고친다."],["F","마음을 다독이고 회복할 시간을 준다."]]},
+  {ax:"TF",q:"가족이 부동산 계약을 물어본다.",s:"나의 첫 반응은?",
+   o:[["T","조건·권리·금액을 표로 정리해 준다."],["F","그 사람의 형편과 마음을 먼저 살핀다."]]},
+  {ax:"TF",q:"파트너의 제안이 마음에 안 든다.",s:"어떻게 말하나요?",
+   o:[["T","근거를 들어 정면으로 말한다."],["F","관계를 고려해 표현을 골라 말한다."]]},
+  {ax:"JP",q:"적립 계획은",s:"실제 모습에 가까운 쪽은?",
+   o:[["J","정한 날 자동이체, 흔들리지 않는다."],["P","그때그때 여유를 보고 넣는다."]]},
+  {ax:"JP",q:"이사를 준비할 때",s:"보통 어떻게 하나요?",
+   o:[["J","체크리스트와 날짜를 먼저 짠다."],["P","마음에 드는 집이 나오면 그때 움직인다."]]},
+  {ax:"JP",q:"시장이 크게 빠졌다.",s:"내 행동은?",
+   o:[["J","미리 정한 규칙대로 분할 매수한다."],["P","상황을 보며 기회를 찾아 유연하게 움직인다."]]}
+];
+
+/* 16유형 */
+const TYPES = {
+ISTJ:{nick:"장부형",tag:"청렴결백한 논리주의자",
+ lean:[30,75,70,80],
+ one:"숫자가 맞아야 마음이 놓인다. 기록이 곧 자산이다.",
+ st:["약속한 날 정확히 적립한다 — 적립 성공의 8할이 이 습관이다.","지출을 장부로 남겨 새는 돈을 누구보다 빨리 찾아낸다."],
+ wt:["확신이 설 때까지 미뤄 저점을 놓친다.","'원래 하던 방식'이 수익률보다 앞설 때가 있다."],
+ inv:{n:"정기적립 · 장부 검증형",
+  b:"매월 같은 날 지수 ETF를 자동이체로 사고, 분기마다 거래내역을 대조하세요. 40년 시장에서 살아남은 사람들의 공통점은 화려한 매매가 아니라 끊기지 않은 적립이었습니다. 복리는 규칙을 지킨 사람에게만 붙습니다.",
+  do:"적립일을 급여일 다음 날로 고정하고 자동이체로 잠그기.",no:"남의 수익 인증에 흔들려 계획 밖 종목 담기."},
+ home:{b:"실거래가·관리비·세대수·주차를 표로 비교해야 결정이 됩니다. 감이 아니라 숫자가 기준입니다.",
+  c:["5년 실거래가 추이와 호가 격차","관리비·장기수선충당금 이력","역·학교·마트까지 도보 시간 실측"]},
+ best:"ENFP",good:["ESTJ","ISFJ"],
+ act:"오늘 통장 하나 골라 자동이체 10만 원을 걸어 두세요.",
+ mix:[65,10,20,5]},
+
+ISFJ:{nick:"살림 지킴이형",tag:"용감한 수호자",
+ lean:[35,65,40,70],
+ one:"가족의 안전이 수익률보다 먼저다. 조용히, 오래 모은다.",
+ st:["새는 돈을 막는 감각이 좋아 생활비가 새지 않는다.","위험한 제안을 정중히 거절하는 힘이 있다."],
+ wt:["손실이 나면 혼자 오래 앓는다 — 미리 정한 규칙이 약이 된다.","괜찮은 사람에게 먼저 물어 결정이 늦어진다."],
+ inv:{n:"안전판 우선 · 소액 적립형",
+  b:"생활비 6~12개월치를 따로 두고, 남는 돈만 지수 ETF에 적립하세요. 안전판이 있으면 급락장에서 팔지 않고 버틸 수 있고, 버틴 시간이 복리의 재료가 됩니다.",
+  do:"생활비 6개월치 통장을 만들어 손대지 않기.",no:"권유받은 고수익 상품을 검증 없이 가입하기."},
+ home:{b:"집은 가족이 매일 쓰는 공간입니다. 채광·수납·안전을 먼저 보고 시세 상승은 그다음에 봅니다.",
+  c:["남향 일조 시간과 곰팡이·결로 흔적","병원·마트·학교까지 도보 거리","주차 동선과 엘리베이터 대수"]},
+ best:"ENTP",good:["ISTJ","ESFJ"],
+ act:"이번 주에 생활비 6개월치 목표액을 적고, 지금 모인 돈과의 차이를 확인하세요.",
+ mix:[40,10,45,5]},
+
+INFJ:{nick:"장기 안목형",tag:"선의의 옹호자",
+ lean:[25,30,35,65],
+ one:"지금의 소음보다 10년 뒤의 방향을 본다.",
+ st:["남들이 외면한 가치를 먼저 알아본다.","한 번 세운 원칙은 쉽게 흔들리지 않는다."],
+ wt:["확신이 강해 반대 의견을 흘려듣는다.","생각이 길어져 실행이 늦다."],
+ inv:{n:"장기 테마 · 소수 집중형",
+  b:"산업의 방향(인구·기술·에너지)을 정하고, 그 방향의 대표 지수나 우량주를 3~5개로 좁혀 10년 보유를 전제로 적립하세요. 확신이 셀수록 비중 상한(예: 총자산의 10%)을 미리 정해 두는 것이 오래 가는 방법입니다.",
+  do:"테마별 비중 상한을 종이에 적어 두기.",no:"확신하는 한 종목에 자산을 몰아넣기."},
+ home:{b:"입지의 '왜'를 먼저 따집니다. 개발 계획·인구 흐름·정책이 맞물리는 곳을 고르고 지금의 불편은 감수합니다.",
+  c:["10년 단위 도시·개발 계획 열람","인구·세대수 추이","학군·교통 개선 일정"]},
+ best:"ESTP",good:["INTJ","INFP"],
+ act:"관심 지역의 도시계획 열람을 오늘 20분만 해 보세요.",
+ mix:[55,25,15,5]},
+
+INTJ:{nick:"설계도형",tag:"용의주도한 전략가",
+ lean:[30,35,80,75],
+ one:"계획을 세우면 끝까지 간다. 시장은 그 계획의 시험대다.",
+ st:["구조를 빨리 파악해 규칙으로 만든다.","감정 없이 손실을 처리한다."],
+ wt:["자기 설계를 검증해 줄 사람을 두지 않는다.","타인의 조언을 '비효율'로 치부한다."],
+ inv:{n:"시스템 적립형",
+  b:"매수 조건·비중·리밸런싱 날짜·손절 기준을 문서로 적고, 그 문서에 없는 매매는 하지 않습니다. 백테스트로 규칙을 검증한 뒤에는 최소 3년은 그대로 두세요. 규칙을 자주 고치는 것이 규칙이 없는 것보다 나쁩니다.",
+  do:"적립 규칙 1장을 만들어 폰 배경화면에 두기.",no:"검증 없이 규칙을 자주 바꾸기."},
+ home:{b:"수익률 계산이 먼저입니다. 실입주금·취득세·대출이자·임대수익을 표로 만들어 감정이 끼어들 자리를 지웁니다.",
+  c:["실투자금 대비 임대수익률","재건축·리모델링 가능성과 규제","대출 금리·한도 변동 위험"]},
+ best:"ESFP",good:["INFJ","ENTJ"],
+ act:"관심 단지의 실입주금을 계산기로 한 번 뽑아 보세요.",
+ mix:[60,25,10,5]},
+
+INTP:{nick:"원리 탐구형",tag:"논리적인 사색가",
+ lean:[30,45,85,30],
+ one:"'왜 오르는가'를 알아야 산다. 원리를 모르면 사지 않는다.",
+ st:["남들이 놓친 논리적 허점을 찾아낸다.","새 지표·도구를 빨리 익힌다."],
+ wt:["분석이 즐거워 매매는 계속 미룬다.","결론이 자주 바뀐다."],
+ inv:{n:"검증 실험형",
+  b:"가설을 세우고 작은 금액으로 실험하세요. 같은 규칙으로 3개월 이상 기록이 쌓이면 비중을 키우고, 안 되면 접습니다. 분석가의 최대 위험은 틀리는 것보다 아무것도 시작하지 않는 것입니다.",
+  do:"이번 달 실험 1개만 정해 기록장 만들기.",no:"분석만 하고 적립 시작을 미루기."},
+ home:{b:"데이터가 촘촘한 동네를 좋아합니다. 실거래·인구·개발 자료가 잘 갖춰진 곳은 검증이 빠릅니다.",
+  c:["국토부 실거래가 원문 확인","인구·전입 추이","개발 호재의 실제 진행 단계"]},
+ best:"ESFJ",good:["INFP","ISTP"],
+ act:"관심 동네 실거래가를 원문으로 3건만 직접 열어 보세요.",
+ mix:[50,30,15,5]},
+
+ENTJ:{nick:"총지휘형",tag:"대담한 통솔자",
+ lean:[75,45,80,80],
+ one:"기회를 보면 규모를 키운다. 다만 속도가 위험이다.",
+ st:["결정이 빠르고 실행이 강하다.","사람을 모아 판을 키우는 힘이 있다."],
+ wt:["레버리지·집중이 위험선을 쉽게 넘는다.","손실을 인정하기보다 밀어붙인다."],
+ inv:{n:"코어-새틀라이트 공격형",
+  b:"지수 적립 코어(자산의 60~70%)는 건드리지 않고, 나머지로 집중 투자하세요. 규모를 키울수록 '잃어도 되는 돈'의 경계선을 먼저 정해 두어야 오래 갑니다.",
+  do:"잃어도 되는 금액의 상한을 오늘 정하기.",no:"빌린 돈으로 레버리지 확대하기."},
+ home:{b:"사업성과 확장성을 봅니다. 상가·토지·다세대처럼 현금흐름이 나오는 자산을 선호하고, 입지의 확장 가능성을 높게 삽니다.",
+  c:["월 현금흐름(월세−대출이자−관리)","용도지역·규제와 인허가 난이도","주변 개발로 인한 가치 변동"]},
+ best:"ISFP",good:["INTJ","ESTJ"],
+ act:"가진 자산의 '잃어도 되는 선'을 한 줄로 적어 보세요.",
+ mix:[50,40,5,5]},
+
+ENTP:{nick:"역발상형",tag:"뜨거운 논쟁을 즐기는 변론가",
+ lean:[70,45,70,30],
+ one:"남들이 파는 자리에서 산다. 단, 근거는 챙긴다.",
+ st:["적은 손실·큰 이익의 비대칭 기회를 잘 찾는다.","새 시장·새 상품에 빨리 적응한다."],
+ wt:["아이디어가 많아 실행과 기록이 흩어진다.","지루한 적립을 못 견딘다."],
+ inv:{n:"소액 다중 실험형",
+  b:"자산의 80%는 지수 적립으로 자동화하고, 20%만 '실험 계좌'로 분리하세요. 실험은 1건당 상한을 정해 여러 개를 동시에 검증하면 됩니다. 자동 적립이 지루할수록 계좌는 더 커집니다.",
+  do:"실험 계좌와 적립 계좌를 분리하기.",no:"실험 계좌에 생활자금 넣기."},
+ home:{b:"남들이 꺼리는 매물에서 기회를 봅니다. 다만 '왜 싼지'를 반드시 확인해야 합니다.",
+  c:["급매 사유(권리·하자·분쟁)","등기부등본·건축물대장 원문","리모델링 예상 비용"]},
+ best:"ISFJ",good:["INTP","ENFP"],
+ act:"관심 매물 등기부등본을 오늘 한 건 열어 보세요.",
+ mix:[70,20,5,5]},
+
+INFP:{nick:"가치 투자형",tag:"열정적인 중재자",
+ lean:[30,35,30,35],
+ one:"믿는 것에 오래 담는다. 다만 확인은 미루지 말자.",
+ st:["사람과 가치를 보는 눈이 있다.","좋아하는 일에는 오래 집중한다."],
+ wt:["검증 없이 마음으로 고른다.","손실을 마음에 담아 두고 규칙을 안 만든다."],
+ inv:{n:"가치 적립형",
+  b:"믿는 방향(사람을 돕는 기술·친환경·좋은 기업)에 적립하되, 매수 전에 숫자 3개(매출·이익·부채)만 확인하는 습관을 붙이세요. 마음과 숫자가 같은 방향을 가리킬 때 오래 버틸 수 있습니다.",
+  do:"매수 전 숫자 3개 확인하기.",no:"이야기가 좋다는 이유만으로 사기."},
+ home:{b:"집에서의 마음이 중요합니다. 조용하고 햇빛 드는 곳, 돌아올 이유가 있는 동네를 고릅니다.",
+  c:["소음·층간 진동·주변 환경","일조와 조망","공원·산책로 등 회복 공간"]},
+ best:"ESTJ",good:["INFJ","ENFP"],
+ act:"지금 살아온 동네에서 '돌아오고 싶은 이유' 3개를 적어 보세요.",
+ mix:[50,20,25,5]},
+
+ENFP:{nick:"스파크형",tag:"재기발랄한 활동가",
+ lean:[75,35,35,30],
+ one:"재미가 없으면 오래 못 간다 — 그래서 '자동'이 답이다.",
+ st:["새 흐름을 빨리 알아챈다.","사람을 설득해 함께 시작하는 힘이 있다."],
+ wt:["흥미가 식으면 적립이 멈춘다.","충동 소비·충동 매수가 잦다."],
+ inv:{n:"자동 적립 + 재미 예산형",
+  b:"적립은 눈에 보이지 않게 자동으로 돌리고, 대신 '재미 예산'을 따로 정해 소액으로 실험하세요. 의지가 아니라 장치로 지키는 방식이 맞습니다. 적립이 끊기지 않으면 20년 뒤 차이는 상상보다 큽니다.",
+  do:"급여 다음 날 자동이체, 금액은 부담 없는 수준으로.",no:"수익 인증을 보고 즉시 추격 매수하기."},
+ home:{b:"'살고 싶은 마음'이 중요합니다. 다만 계약 전 체크 3가지는 반드시 확인받으세요.",
+  c:["예산·대출 한도 냉정하게 재확인","학군·교통·생활환경","계약 특약(잔금·수리·하자)"]},
+ best:"ISTJ",good:["INFP","ENTP"],
+ act:"오늘 자동이체 10만 원 하나만 걸어 두세요.",
+ mix:[60,15,20,5]},
+
+ENFJ:{nick:"사람 키우는형",tag:"정의로운 사회운동가",
+ lean:[75,35,35,70],
+ one:"함께 잘되는 판을 만든다. 돈도 사람을 따라온다.",
+ st:["사람을 모으고 설득하는 힘이 뛰어나다.","오래 관계를 쌓아 신뢰를 만든다."],
+ wt:["남의 부탁에 돈을 빌려주거나 보증을 선다.","가족·지인의 제안을 거절하지 못한다."],
+ inv:{n:"관계 자산 · 분산 적립형",
+  b:"돈이 오가는 관계는 문서로 정리하세요. 수익은 지수 적립으로 꾸준히 쌓고, 지인 권유 상품은 '설명서를 읽고 하루 뒤 결정' 같은 지연 규칙을 두면 관계도 돈도 지킬 수 있습니다.",
+  do:"돈 거래는 금액·날짜를 문자로 남기기.",no:"보증·동업 지분을 감정으로 결정하기."},
+ home:{b:"이웃과 관계가 집의 만족도를 바꿉니다. 학군·커뮤니티·편의시설을 중요하게 봅니다.",
+  c:["이웃·단지 커뮤니티 활동","학군과 아이들 환경","병원·마트·문화시설 접근성"]},
+ best:"ISTP",good:["ESFJ","INFJ"],
+ act:"가족과 '돈 이야기 규칙' 한 가지를 오늘 정해 보세요.",
+ mix:[55,15,25,5]},
+
+ESTJ:{nick:"조직 관리형",tag:"엄격한 관리자",
+ lean:[75,60,80,80],
+ one:"규칙이 있으면 흔들리지 않는다. 관리가 수익을 만든다.",
+ st:["계획을 세우고 밀어붙이는 힘이 있다.","비용을 통제해 낭비를 잘라낸다."],
+ wt:["효율만 보다 사람 마음을 놓친다.","융통성이 부족해 급변하는 장에서 늦다."],
+ inv:{n:"예산 배분형",
+  b:"월 예산을 항목별로 나누고(생활·적립·비상금) 적립은 '지출'로 먼저 빼 두세요. 분기마다 비중을 점검해 리밸런싱하면 됩니다. 관리가 되는 돈은 줄지 않습니다.",
+  do:"월 예산표를 만들고 적립을 첫 줄에 두기.",no:"수익률만 보고 생활 예산을 무너뜨리기."},
+ home:{b:"관리가 잘 되는 단지를 좋아합니다. 관리비·규약·주차·시설 상태를 직접 확인합니다.",
+  c:["관리비 수준과 인상 이력","주차 대수와 등록 방식","단지 규약·관리 상태·경비 체계"]},
+ best:"INFP",good:["ISTJ","ENTJ"],
+ act:"이번 달 예산표를 한 장 만들고 적립 항목을 맨 위로 올리세요.",
+ mix:[60,15,20,5]},
+
+ESFJ:{nick:"인맥 신용형",tag:"사교적인 외교관",
+ lean:[75,60,35,75],
+ one:"사람이 곧 신용이다. 다정함이 가장 오래 가는 자산이다.",
+ st:["사람을 챙기는 힘이 좋아 정보가 먼저 들어온다.","약속을 잘 지켜 신용이 두텁다."],
+ wt:["주변의 권유에 쉽게 따라간다.","남에게 잘 보이려는 지출이 는다."],
+ inv:{n:"이웃 정보 + 확인 적립형",
+  b:"귀한 정보는 사람에게 먼저 오지만, 결정은 숫자로 하세요. '문자·카톡으로 들은 정보는 원문(공시·실거래가·등기)으로 확인'이라는 규칙 하나면 충분합니다.",
+  do:"들어온 정보를 원문으로 확인하기.",no:"분위기에 밀려 즉석에서 계약하기."},
+ home:{b:"생활의 편리함과 이웃이 중요합니다. 시장·병원·학교가 가까운 곳을 좋아합니다.",
+  c:["생활 편의시설 도보 거리","학군·교통","단지 분위기와 이웃 관계"]},
+ best:"INTP",good:["ISFJ","ENFJ"],
+ act:"오늘 들은 부동산 이야기 하나를 원문으로 확인해 보세요.",
+ mix:[55,10,30,5]},
+
+ISTP:{nick:"실전 감각형",tag:"만능 재주꾼",
+ lean:[35,70,80,35],
+ one:"직접 만져 봐야 안다. 손끝의 정보가 정확하다.",
+ st:["현장에서 하자·상태를 바로 본다.","필요할 때 빠르게 움직인다."],
+ wt:["계획 없이 감으로 들어간다.","관심이 식으면 관리(리밸런싱)를 안 한다."],
+ inv:{n:"현장 검증 · 단기 회전형",
+  b:"매수 전에 현장·자료를 직접 확인하는 강점을 살리세요. 다만 적립 코어는 자동으로 두고, 회전 매매는 '전체 자산의 몇 %'라는 상한 안에서만 하면 실력이 실력으로 남습니다.",
+  do:"회전 매매 상한(예: 20%)을 정하기.",no:"확인 없이 소문만으로 진입하기."},
+ home:{b:"구조와 상태를 직접 봅니다. 수리 이력·배관·방수·결로를 눈으로 확인해야 만족합니다.",
+  c:["배관·전기·방수 이력","결로·곰팡이·균열","수리 시 예상 비용과 업체"]},
+ best:"ENFJ",good:["ESTP","ISFP"],
+ act:"살고 있는 집의 하자 3곳을 오늘 사진으로 남겨 보세요.",
+ mix:[50,30,15,5]},
+
+ISFP:{nick:"감각 추종형",tag:"호기심 많은 예술가",
+ lean:[35,55,30,35],
+ one:"좋은 것은 알아본다. 다만 좋음과 값어치는 다르다.",
+ st:["분위기·조망·마감의 가치를 정확히 느낀다.","지금의 삶을 소중히 여겨 무리하지 않는다."],
+ wt:["계산보다 감각이 앞선다.","비교·검증을 미룬다."],
+ inv:{n:"소액 감각 적립형",
+  b:"감이 좋은 만큼 '숫자 3개 확인'만 습관으로 붙이면 강합니다. 좋아하는 산업·브랜드에 소액 적립하며 시장을 배우고, 금액은 처음부터 무리하지 않는 선에서 시작하세요.",
+  do:"매수 전 매출·이익·부채 확인하기.",no:"느낌만으로 큰 금액 넣기."},
+ home:{b:"빛과 소재, 조망이 삶의 질을 바꾼다고 믿습니다. 리모델링 가능성도 함께 봅니다.",
+  c:["일조·조망·층 위치","마감재·수납·구조 변경 가능성","소음·진동·주변 환경"]},
+ best:"ENTJ",good:["ISTP","INFP"],
+ act:"지금 집에서 가장 마음에 드는 곳을 사진으로 남기고, 다음 집 조건 1개를 적어 보세요.",
+ mix:[45,20,30,5]},
+
+ESTP:{nick:"승부사형",tag:"모험을 즐기는 사업가",
+ lean:[80,70,70,30],
+ one:"기회는 짧다. 다만 살아남는 사람이 끝까지 번다.",
+ st:["기회 포착과 실행이 빠르다.","현장 협상에 강하다."],
+ wt:["레버리지·몰빵 성향이 크다.","손실을 빨리 인정하지 못한다."],
+ inv:{n:"단기 승부 + 생존 규칙형",
+  b:"승부는 전체 자산의 일부로 제한하고, '한 번의 손실 허용치'를 금액으로 정해 두세요. 40년 시장에서 살아남은 사람은 크게 번 사람이 아니라 크게 잃지 않은 사람입니다.",
+  do:"1회 손실 허용액을 정해 적어 두기.",no:"손실 만회를 위한 물타기 반복."},
+ home:{b:"시세 차익과 회전을 봅니다. 급매·리모델링·재개발 초입에서 기회를 찾습니다.",
+  c:["급매 사유와 시세 격차","리모델링 비용 대비 상승 여지","권리관계·규제 리스크"]},
+ best:"INFJ",good:["ISTP","ESFP"],
+ act:"지금 관심 매물의 '왜 싼지'를 한 줄로 적어 보세요.",
+ mix:[60,30,5,5]},
+
+ESFP:{nick:"즐거움 소비형",tag:"자유로운 영혼의 연예인",
+ lean:[80,65,35,35],
+ one:"오늘의 즐거움도 자산이다. 다만 내일의 즐거움을 빼앗지 말자.",
+ st:["사람을 즐겁게 해 관계가 넓다.","현재를 잘 살아 스트레스가 적다."],
+ wt:["충동 소비가 적립을 이긴다.","미래의 나에게 미루는 습관."],
+ inv:{n:"선저축 후지출형",
+  b:"월급이 들어오면 가장 먼저 적립을 빼고 남은 돈으로 생활하세요. '먼저 빼기' 하나만 바꿔도 결과가 달라집니다. 즐길 돈은 예산 안에서 마음껏 쓰세요.",
+  do:"급여일 자동이체로 적립 먼저 빼기.",no:"카드 할부로 여행·명품 먼저 사기."},
+ home:{b:"교통과 즐길 거리가 중요합니다. 중심지·문화시설·친구들과 가까운 곳을 좋아합니다.",
+  c:["교통(역·버스)·중심지 접근성","문화·여가 시설","주차·방문객 편의"]},
+ best:"INTJ",good:["ISFP","ESTP"],
+ act:"급여일 자동이체를 확인하고 적립 금액을 1만 원이라도 올려 보세요.",
+ mix:[35,15,45,5]}
+};
+
+const GRID_ORDER = ["ISTJ","ISFJ","ESTJ","ESFJ","INTJ","INTP","ENTJ","ENTP","INFJ","INFP","ENFJ","ENFP","ISTP","ISFP","ESTP","ESFP"];
+const MIXL = [
+  {k:"지수 ETF 적립",c:"#D4AF37"},
+  {k:"개별주·테마",c:"#C85A53"},
+  {k:"현금·예금",c:"#7F9C93"},
+  {k:"부동산",c:"#145147"}
+];
+
+function kstDate(){
+  try{
+    const p = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    return p.replace(/-/g,".");
+  }catch(e){
+    const d = new Date();
+    return d.getFullYear() + "." + String(d.getMonth()+1).padStart(2,"0") + "." + String(d.getDate()).padStart(2,"0");
+  }
+}
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+
+/* ── 화면 전환 ── */
+const VIEWS = {home:"#vHome",quiz:"#vQuiz",pick:"#vPick",result:"#vResult"};
+function show(v, opts){
+  document.body.dataset.view = v;
+  Object.keys(VIEWS).forEach(k => { const el=$(VIEWS[k]); if(el) el.hidden = (k!==v); });
+  if(!(opts&&opts.keepScroll)){ window.scrollTo({top:0,behavior:"instant"}); }
+  const sec = $(VIEWS[v]); if(sec){ sec.classList.remove("anim"); void sec.offsetWidth; sec.classList.add("anim"); }
+}
+
+/* ── 토스트 ── */
+let toastT;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("on"), 2200);
+}
+
+/* ── 16유형 그리드 ── */
+function tileHTML(code){
+  const t = TYPES[code], g = GROUP[groupOf(code)];
+  return '<button class="tile" type="button" data-code="'+code+'" style="--tc:'+g.color+'" aria-label="'+code+' '+t.nick+'">'
+    + '<span class="c">'+code+'</span><span class="n">'+t.nick+'</span></button>';
+}
+function fillGrid(el, codes){
+  el.innerHTML = codes.map(tileHTML).join("");
+  el.querySelectorAll(".tile").forEach(b => b.addEventListener("click", () => openResult(b.dataset.code)));
+}
+function fillLegend(el){
+  el.innerHTML = ["NT","NF","SJ","SP"].map(g =>
+    '<span><i style="background:'+GROUP[g].color+'"></i>'+GROUP[g].n+' <b>'+g+'</b></span>').join("");
+}
+
+/* ── 검사 ── */
+let quiz = {i:0, ans:[]};
+function startQuiz(){
+  quiz = {i:0, ans:[]};
+  show("quiz"); renderQ();
+}
+function renderQ(){
+  const i = quiz.i, q = QS[i], ax = AX[q.ax];
+  $("#qAxis").textContent = ax.a + " · " + ax.b + "  " + ax.an + " / " + ax.bn;
+  $("#qCount").textContent = (i+1) + " / " + QS.length;
+  $("#qFill").style.width = ((i)/QS.length*100).toFixed(1) + "%";
+  $("#qText").textContent = q.q;
+  $("#qSub").textContent = q.s || "더 가까운 쪽을 골라 주세요.";
+  const prev = quiz.ans[i];
+  $("#qOpts").innerHTML = q.o.map((o,idx) =>
+    '<button class="opt'+(prev===idx?" sel":"")+'" type="button" data-idx="'+idx+'">'
+    + '<span class="k">'+(idx===0?"A":"B")+'</span><span>'+o[1]+'</span></button>').join("");
+  $$("#qOpts .opt").forEach(b => b.addEventListener("click", () => answer(Number(b.dataset.idx))));
+  $("#qBack").style.visibility = i===0 ? "hidden" : "visible";
+  renderAxisMap(i);
+}
+function renderAxisMap(cur){
+  const keys = Object.keys(AX);
+  $("#qAx").innerHTML = keys.map((k, ai) => {
+    const a = AX[k], base = ai*3;
+    const got = [0,1,2].filter(j => typeof quiz.ans[base+j] === "number").length;
+    return '<div class="qaxi'+(ai===Math.floor(cur/3)?" cur":"")+'">'
+      + '<span class="l">'+a.a+' / '+a.b+'</span>'
+      + '<span class="d">'+[0,1,2].map(j => '<i class="'+(j<got?"on":"")+'"></i>').join("")+'</span>'
+      + '</div>';
+  }).join("");
+}
+function answer(idx){
+  const q = QS[quiz.i];
+  quiz.ans[quiz.i] = idx;
+  $$("#qOpts .opt").forEach(b => b.classList.toggle("sel", Number(b.dataset.idx)===idx));
+  $("#qFill").style.width = ((quiz.i+1)/QS.length*100).toFixed(1) + "%";
+  const code = q.o[idx][0];
+  setTimeout(() => {
+    if(quiz.i < QS.length-1){ quiz.i++; renderQ(); }
+    else { finishQuiz(); }
+  }, 190);
+}
+function finishQuiz(){
+  const sc = {E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+  quiz.ans.forEach((a,i) => { const letter = QS[i].o[a][0]; sc[letter]++; });
+  const code = (sc.E>=sc.I?"E":"I") + (sc.S>=sc.N?"S":"N") + (sc.T>=sc.F?"T":"F") + (sc.J>=sc.P?"J":"P");
+  const pct = {
+    EI:[Math.round(sc.E/3*100), 100-Math.round(sc.E/3*100)],
+    SN:[Math.round(sc.S/3*100), 100-Math.round(sc.S/3*100)],
+    TF:[Math.round(sc.T/3*100), 100-Math.round(sc.T/3*100)],
+    JP:[Math.round(sc.J/3*100), 100-Math.round(sc.J/3*100)]
+  };
+  openResult(code, pct);
+}
+
+/* ── 결과 ── */
+let cur = {code:null, pct:null};
+function openResult(code, pct){
+  const t = TYPES[code];
+  if(!t) return;
+  cur = {code, pct:pct||null};
+  $("#rDate").textContent = kstDate();
+  $("#rCode").textContent = code;
+  $("#rNick").textContent = t.nick;
+  $("#rTag").textContent = t.tag;
+  $("#rOne").textContent = t.one;
+
+  // 축 자 — 검사 결과는 내 기울기, 유형 선택은 그 유형의 일반적 경향
+  const axes = $("#rAxes");
+  const use = pct || (function(){
+    const L = t.lean || [50,50,50,50];
+    return { EI:[L[0],100-L[0]], SN:[L[1],100-L[1]], TF:[L[2],100-L[2]], JP:[L[3],100-L[3]] };
+  })();
+  axes.innerHTML = '<div class="atitle">' + (pct ? '네 축의 기울기' : '이 유형의 일반적 경향') + '</div>'
+    + Object.keys(AX).map(k => {
+        const a = AX[k], p = use[k] || [50,50];
+        return '<div class="ax"><span class="p"><b>'+a.a+'</b> '+p[0]+'</span>'
+          + '<span class="axtrack"><i class="axfill" style="width:'+p[0]+'%"></i><i class="axmk" style="left:'+p[0]+'%"></i></span>'
+          + '<span class="p r">'+p[1]+' <b>'+a.b+'</b></span></div>';
+      }).join("")
+    + (pct ? '' : '<div class="axhint">유형으로 바로 본 결과입니다. <b>12문항 검사</b>를 하면 내 기울기로 다시 볼 수 있습니다.</div>');
+
+  // 비중
+  $("#rMix").innerHTML = t.mix.map((v,i) => '<i style="width:'+v+'%;background:'+MIXL[i].c+'"></i>').join("");
+  $("#rMixLeg").innerHTML = t.mix.map((v,i) => '<span><i style="background:'+MIXL[i].c+'"></i>'+MIXL[i].k+' '+v+'%</span>').join("");
+
+  $("#rStrength").innerHTML = t.st.map(x => '<div class="li good"><span class="mk">◆</span><span>'+x+'</span></div>').join("");
+  $("#rWatch").innerHTML = t.wt.map(x => '<div class="li warn"><span class="mk">▲</span><span>'+x+'</span></div>').join("");
+  $("#rInvName").textContent = t.inv.n;
+  $("#rInvBody").textContent = t.inv.b;
+  $("#rInvDo").textContent = t.inv["do"];
+  $("#rInvNo").textContent = t.inv.no;
+  $("#rHomeBody").textContent = t.home.b;
+  $("#rHomeChecks").innerHTML = t.home.c.map(x => '<div class="chk"><span class="b">✓</span><span>'+x+'</span></div>').join("");
+
+  const bt = TYPES[t.best];
+  $("#rBest").innerHTML = '<button class="chip best" type="button" data-code="'+t.best+'"><b>'+t.best+'</b><small>'+bt.nick+'</small></button>';
+  $("#rGood").innerHTML = t.good.map(c => '<button class="chip" type="button" data-code="'+c+'"><b>'+c+'</b><small>'+TYPES[c].nick+'</small></button>').join("");
+  $$("#rBest .chip, #rGood .chip").forEach(b => b.addEventListener("click", () => openResult(b.dataset.code)));
+
+  $("#rAction").textContent = t.act;
+
+  const saved = store.get("wmbti_mine");
+  $("#btnSave").innerHTML = saved === code
+    ? '<span class="ic">✅</span>내 유형으로 저장됨'
+    : '<span class="ic">⭐</span>내 유형 저장';
+
+  show("result");
+  if(pct) store.set("wmbti_last", code);
+  paintMine();
+}
+
+/* ── 내 유형 저장 ── */
+function paintMine(){
+  const code = store.get("wmbti_mine");
+  const bar = $("#mineBar");
+  if(code && TYPES[code]){
+    $("#mineCode").textContent = code;
+    $("#mineTxt").textContent = TYPES[code].nick + " · 저장된 내 유형";
+    bar.hidden = false;
+  } else { bar.hidden = true; }
+}
+
+/* ── 공유 문구 ── */
+function shareText(){
+  const code = cur.code, t = TYPES[code];
+  if(!t) return "";
+  let s = "[wangpro MBTI 성향 진단]\n";
+  s += code + " · " + t.nick + " (" + t.tag + ")\n";
+  s += "“" + t.one + "”\n\n";
+  s += "· 재테크 성향: " + t.inv.n + "\n";
+  s += "  " + t.inv.b + "\n";
+  s += "· 집 고르기: " + t.home.b + "\n";
+  s += "· 잘 맞는 궁합 " + t.best + " / 보완 궁합 " + t.good.join("·") + "\n";
+  s += "· 오늘의 실천: " + t.act + "\n\n";
+  s += "내 유형 확인 → https://wangpro.kr/mbti/";
+  return s;
+}
+async function copyPlain(text){
+  try{
+    if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; }
+  }catch(e){}
+  try{
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0"; ta.style.top="0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    const ok = document.execCommand("copy"); document.body.removeChild(ta);
+    if(ok) return true;
+  }catch(e){}
+  return false;
+}
+function openSheet(){
+  $("#shareBox").textContent = shareText();
+  $("#sheet").hidden = false; $("#scrim").hidden = false;
+  setTimeout(()=>{ selectBox(); }, 60);
+}
+function selectBox(){
+  try{
+    const el = $("#shareBox");
+    const r = document.createRange(); r.selectNodeContents(el);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    el.scrollTop = 0;
+    setTimeout(()=>{ try{ el.scrollTop = 0; }catch(e){} }, 80);
+  }catch(e){}
+}
+function closeSheet(){ $("#sheet").hidden = true; $("#scrim").hidden = true; }
+
+/* ── 이벤트 ── */
+$("#btnQuiz").addEventListener("click", startQuiz);
+$("#btnPick").addEventListener("click", ()=>{ fillLegend($("#pickLegend")); fillGrid($("#pickGrid"), GRID_ORDER); show("pick"); });
+$("#pickQuiz").addEventListener("click", startQuiz);
+$("#pickHome").addEventListener("click", ()=>show("home"));
+$("#qBack").addEventListener("click", ()=>{ if(quiz.i>0){ quiz.i--; renderQ(); } });
+$("#qQuit").addEventListener("click", ()=>show("home"));
+$("#btnAgain").addEventListener("click", startQuiz);
+$("#btnPick2").addEventListener("click", ()=>{ fillLegend($("#pickLegend")); fillGrid($("#pickGrid"), GRID_ORDER); show("pick"); });
+$("#btnSave").addEventListener("click", ()=>{
+  store.set("wmbti_mine", cur.code); paintMine();
+  $("#btnSave").innerHTML = '<span class="ic">✅</span>내 유형으로 저장됨';
+  toast(cur.code + " · 내 유형으로 저장했습니다");
+});
+$("#btnCopy").addEventListener("click", async ()=>{
+  // 클립보드 객체가 없는 환경(피클 미니앱 화면 등)은 곧바로 선택 가능한 글상자를 연다
+  if(!navigator.clipboard){ openSheet(); return; }
+  const ok = await copyPlain(shareText());
+  if(ok){ toast("결과 문구를 복사했습니다"); }
+  else { openSheet(); }
+});
+$("#mineGo").addEventListener("click", ()=>{ const c = store.get("wmbti_mine"); if(c) openResult(c); });
+$("#sheetClose").addEventListener("click", closeSheet);
+$("#scrim").addEventListener("click", closeSheet);
+$("#sheetSel").addEventListener("click", ()=>{ selectBox(); toast("전체 선택했습니다 — 길게 눌러 '복사'를 선택하세요"); });
+$("#sheetCopy").addEventListener("click", async ()=>{
+  selectBox();
+  const ok = await copyPlain(shareText());
+  toast(ok ? "복사했습니다" : "길게 눌러 '복사'를 선택해 주세요");
+  if(ok) closeSheet();
+});
+
+/* 해시 진입: #ENFP */
+(function init(){
+  fillGrid($("#homeGrid"), GRID_ORDER);
+  paintMine();
+  $("#homeCount").textContent = "16유형";
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, "")).toUpperCase();
+  if(h && TYPES[h]){ openResult(h); }
+  else if(h === "QUIZ"){ startQuiz(); }
+  else if(h === "PICK"){ fillLegend($("#pickLegend")); fillGrid($("#pickGrid"), GRID_ORDER); show("pick"); }
+  else { show("home"); }
+})();
+</script>
+
+<!-- ⚖️ ⑤ 법정 고지 · 개인정보 처리 안내 -->
+<section class="wpg-legal" id="wpgLegal" aria-label="법정 고지 및 개인정보 처리 안내">
+  <div class="in">
+    <h2>⚖️ 법정 고지 · 개인정보 처리 안내</h2>
+    <h3>1. 이 페이지의 성격과 면책</h3>
+    <ul>
+      <li>이 진단은 <b>참고·재미 목적</b>의 자체 문항 검사로, 심리검사 전문기관의 공식 검사가 아니며 <b>투자·의료·법률·재무적 조언이 아닙니다.</b> 성향별 비중 예시와 실천 문구는 특정 종목·금융상품·부동산의 매수·매도 권유나 투자 자문이 아닙니다.</li>
+      <li>투자와 계약의 최종 판단과 결과에 대한 책임은 본인에게 있습니다(자본시장법상 투자자문·일임이 아닙니다).</li>
+    </ul>
+    <h3>2. 개인정보 처리 (수집 항목·목적·보유기간·거부권)</h3>
+    <ul>
+      <li>입력한 생년월일·선택지는 <b>서버로 전송되지 않고</b> 이 기기(브라우저) 안에서만 계산됩니다. 저장값은 브라우저 기록 삭제로 언제든 지울 수 있으며, 입력을 거부해도 이용에 제한이 없습니다.</li>
+    </ul>
+    <h3>3. 저작권 · 열람 기준</h3>
+    <ul>
+      <li>이 페이지의 문구·화면·계산 로직은 <b>안왕섭(왕교수)</b>가 제작한 것으로, 무단 복제·배포·재판매를 금합니다.</li>
+      <li>열람 화면에는 접속시각이 표시된 <b>워터마크</b>가 남으며, 복사·인쇄·소스 열람이 제한됩니다.</li>
+    </ul>
+    <p class="meta">
+      제작·문의 : 안왕섭(왕교수) · wangpro 홍보제작소 · <a href="tel:0616842220">061-684-2220</a><br>
+      이 안내는 2026-12-17 기준이며, 관련 법령·정책이 바뀌면 갱신합니다.<br>
+      <span class="robotsline">검색 노출 차단(noindex) · 고객 확인 전용</span>
+    </p>
+  </div>
+</section>
+
+<script id="wpgSecScript">
+(function(){
+  'use strict';
+  var KEY='wpg_consent_v1';
+
+  /* ── ② 동적 워터마크 — 1분마다 접속시각 갱신 · 밝은/어두운 배경 2겹 ── */
+  function pad(n){return (n<10?'0':'')+n;}
+  function stamp(){
+    var d=new Date();
+    return 'wangpro 안내 · 고객 확인 전용 · '
+      + d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '
+      + pad(d.getHours())+':'+pad(d.getMinutes()) + ' · 무단 수집·복제·유포 금지';
+  }
+  function wmLayer(t, color, op){
+    var svg="<svg xmlns='http://www.w3.org/2000/svg' width='560' height='200'>"
+      + "<text x='10' y='124' transform='rotate(-26 280 100)' font-family='sans-serif'"
+      + " font-size='13' font-weight='800' fill='"+color+"' fill-opacity='"+op+"'>"+t+"</text></svg>";
+    return "url(\"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)+"\")";
+  }
+  function wmPaint(){
+    var el=document.getElementById('wpgWM'); if(!el) return;
+    var t=stamp().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* 밝은 구간에는 진한 글자, 어두운 구간에는 흰 글자 — 두 겹을 겹쳐 어디서나 보이게 */
+    el.style.backgroundImage = wmLayer(t,'#ffffff','0.44') + ',' + wmLayer(t,'#0A2E27','0.26');
+  }
+  wmPaint();
+  setInterval(wmPaint, 60000);
+  window.__wpgStamp = stamp;
+
+  /* ── ① 게이트 해제 ── */
+  function unlock(){
+    try{ sessionStorage.setItem(KEY, new Date().toISOString()); }catch(e){}
+    document.documentElement.classList.remove('wpgLock');
+    var gate=document.getElementById('wpgGate');
+    if(gate){
+      gate.style.display='none';
+      gate.setAttribute('aria-hidden','true');
+      setTimeout(function(){ if(gate && gate.parentNode) gate.parentNode.removeChild(gate); }, 400);
+    }
+    wmPaint();
+    window.scrollTo(0,0);
+  }
+  if(!window.__wpgOn){
+    var gate=document.getElementById('wpgGate'),
+        cb=document.getElementById('wpgAgree'),
+        btn=document.getElementById('wpgEnter'),
+        err=document.getElementById('wpgErr');
+    if(btn){
+      btn.addEventListener('click', function(){
+        if(!cb || !cb.checked){ if(err) err.textContent='열람 목적 동의에 체크해 주세요. (필수)'; if(cb) cb.focus(); return; }
+        if(err) err.textContent='';
+        unlock();
+      });
+    }
+    if(cb){ cb.addEventListener('change', function(){ if(cb.checked && err) err.textContent=''; }); }
+  }
+
+  /* ── ③ 복사·우클릭·드래그·선택·인쇄·개발자도구 차단 ── */
+  function inField(t){
+    try{ return !!(t && t.closest && t.closest('input,textarea,select,option,[contenteditable="true"]')); }catch(e){ return false; }
+  }
+  function no(e){ e.preventDefault(); e.stopPropagation(); return false; }
+
+  /* 앱 자체 '복사' 버튼(execCommand)은 허용 — 호출 순간에만 선택 허용 클래스를 켠다 */
+  try{
+    var _ec=document.execCommand;
+    if(typeof _ec==='function'){
+      document.execCommand=function(cmd){
+        var c=String(cmd||'').toLowerCase();
+        if(c==='copy'||c==='cut'){
+          window.__wpgAllow=1;
+          document.documentElement.classList.add('wpgCopy');
+          try{ return _ec.apply(document, arguments); }
+          finally{
+            window.__wpgAllow=0;
+            setTimeout(function(){ document.documentElement.classList.remove('wpgCopy'); },30);
+          }
+        }
+        return _ec.apply(document, arguments);
+      };
+    }
+  }catch(e){}
+
+  document.addEventListener('contextmenu', no, true);
+  document.addEventListener('selectstart', function(e){ if(inField(e.target)) return; if(window.__wpgAllow) return; no(e); }, true);
+  document.addEventListener('dragstart', no, true);
+  document.addEventListener('copy', function(e){ if(inField(e.target) || window.__wpgAllow || document.documentElement.classList.contains('wpgCopy')) return; no(e); }, true);
+  document.addEventListener('cut', function(e){ if(inField(e.target) || window.__wpgAllow || document.documentElement.classList.contains('wpgCopy')) return; no(e); }, true);
+
+  document.addEventListener('keydown', function(e){
+    var k=(e.key||'').toLowerCase(), mod=(e.ctrlKey||e.metaKey);
+    if(inField(e.target) && mod && (k==='a'||k==='c'||k==='x'||k==='v')) return;
+    var hit=false;
+    if(e.key==='F12' || e.keyCode===123) hit=true;
+    if(mod && !e.shiftKey && (k==='u'||k==='s'||k==='p'||k==='a')) hit=true;
+    if(mod && e.shiftKey && (k==='i'||k==='j'||k==='c'||k==='k')) hit=true;
+    if(hit){ no(e); }
+  }, true);
+
+  window.addEventListener('beforeprint', function(){ document.documentElement.classList.add('wpgLock'); });
+  window.addEventListener('afterprint', function(){ if(!document.getElementById('wpgGate')) document.documentElement.classList.remove('wpgLock'); });
+})();
+</script>
 </body>
 </html>

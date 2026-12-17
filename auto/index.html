@@ -1,60 +1,2872 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide class="wpgLock">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="yetibot" content="noindex, nofollow, noarchive, nosnippet">
-<title>🔒 사이트 점검 중 (비공개)</title>
-<meta name="description" content="사이트 점검 중입니다.">
+<meta name="naverbot" content="noindex, nofollow, noarchive, nosnippet">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>🚗 wangpro 오토 영업앱 샘플</title>
+<meta name="description" content="중고차 딜러·신차 영업사원용 홍보 시연 앱 — 성향 맞춤 차종·색 추천, 매물·신차 특가 필터, 할부·리스·현금 월 납입금 계산기, 30초 쇼츠 대본 생성, 1분 상담 접수까지 한 화면에.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="shortcut icon" href="./favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="canonical" href="https://wangpro.kr/auto/">
+<meta name="theme-color" content="#0D3B34">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오토 영업앱">
 <meta property="og:type" content="website">
-<meta property="og:title" content="사이트 점검 중 (비공개)">
-<meta property="og:description" content="사이트 점검 중입니다.">
+<meta property="og:title" content="🚗 wangpro 오토 영업앱 샘플">
+<meta property="og:description" content="성향 맞춤 차 추천 · 매물 필터 · 할부/리스 계산기 · 30초 쇼츠 대본 · 1분 상담. 중고차·신차 영업사원용 홍보 시연 앱.">
+<meta property="og:url" content="https://wangpro.kr/auto/">
+<meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="사이트 점검 중 (비공개)">
-<meta name="twitter:description" content="사이트 점검 중입니다.">
-<meta name="theme-color" content="#082923">
 <style>
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    min-height:100vh; word-break:keep-all; color:#F3F1E7;
-    background:radial-gradient(120% 80% at 50% 0%, #17564A 0%, #0A2E27 42%, #06211C 100%);
-    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
-    line-height:1.7; -webkit-font-smoothing:antialiased;
-    display:flex; align-items:center; justify-content:center;
-    padding:28px 16px calc(28px + env(safe-area-inset-bottom));
+:root{
+  --paper:#FAF7F2; --paper2:#F1EBE0; --card:#FFFDF9;
+  --ink:#14211E; --ink2:#3A4B46; --muted:#6B7A72;
+  --em:#0D3B34; --em2:#145147; --em3:#1C6B5D; --em-soft:#E7EFEC;
+  --gold:#D4AF37; --gold2:#A9852A; --gold-soft:#F7ECCB;
+  --rose:#C85A53; --rose-soft:#F8E4E1;
+  --good:#1B7A5C; --warn:#A9761A; --bad:#B03A2E;
+  --line:rgba(13,59,52,.14); --line2:rgba(13,59,52,.08);
+  --dash:#08201C;
+  --shadow:0 8px 24px rgba(13,59,52,.08); --shadow-lg:0 18px 44px rgba(13,59,52,.16);
+  --r:18px; --r2:13px; --safe:env(safe-area-inset-bottom,0px); --hh:52px;
+  color-scheme:light dark;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --disp:"Do Hyeon","Pretendard","Apple SD Gothic Neo",system-ui,sans-serif;
+  --num:"JetBrains Mono","Pretendard",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#051714; --paper2:#0A241F; --card:#0B2A25;
+    --ink:#F6F1E4; --ink2:#D8E2DC; --muted:#9CB0A8;
+    --em:#0D3B34; --em2:#1A6155; --em3:#2C8A79; --em-soft:#123A33;
+    --gold:#E2C061; --gold2:#D4AF37; --gold-soft:#2B2517;
+    --rose:#E68C82; --rose-soft:#33201E;
+    --good:#4ADE9B; --warn:#F2C94C; --bad:#F08A7A;
+    --line:rgba(226,192,97,.24); --line2:rgba(226,192,97,.13);
+    --dash:#03120F;
+    --shadow:0 8px 24px rgba(0,0,0,.36); --shadow-lg:0 18px 44px rgba(0,0,0,.52);
   }
-  .shell{width:100%; max-width:520px; margin:0 auto}
-  .card{
-    background:rgba(255,255,255,.045); border:1px solid rgba(212,175,55,.28); border-radius:22px;
-    padding:40px 24px 34px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:15px; line-height:1.5;
+  -webkit-text-size-adjust:100%;
+  background-image:radial-gradient(120% 55% at 50% -8%, rgba(212,175,55,.16), transparent 68%);
+  background-repeat:no-repeat;
+}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+p{margin:0}
+a{color:var(--em3);text-underline-offset:2px}
+@media (prefers-color-scheme:dark){a{color:var(--gold)}}
+button{font-family:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px}
+.app{padding-bottom:calc(22px + var(--safe))}
+
+/* ===== header ===== */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.top-in{max-width:860px;margin:0 auto;height:var(--hh);padding:0 14px;display:flex;align-items:center;gap:9px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand .mk{width:28px;height:28px;flex:0 0 28px;border-radius:9px;background:linear-gradient(150deg,var(--em2),var(--em));display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(212,175,55,.5)}
+.brand .mk svg{width:18px;height:18px}
+.brand .t{font-family:var(--disp);font-size:16px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .t small{display:block;font-family:var(--sans);font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.btn-top{margin-left:auto;flex:0 0 auto;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold),var(--gold2));color:#221A00;font-weight:800;font-size:12px;padding:8px 11px;border-radius:11px;box-shadow:0 3px 10px rgba(212,175,55,.3);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn-top:active{transform:translateY(1px)}
+
+/* ===== demo banner ===== */
+.demo{background:linear-gradient(100deg,var(--gold),#E8C766 45%,var(--gold2));color:#231A00}
+.demo .in{max-width:860px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.demo .txt{font-size:12.2px;font-weight:800;line-height:1.35}
+.demo .txt b{font-weight:900}
+.demo .txt .u{display:block;font-weight:600;font-size:11px;opacity:.78}
+.demo a.go{margin-left:auto;background:#231A00;color:#F6E7B8;text-decoration:none;font-size:11.5px;font-weight:800;padding:7px 11px;border-radius:9px;white-space:nowrap}
+.demo a.go::after{content:" →"}
+
+/* ===== tabs ===== */
+.tabs{position:sticky;top:var(--hh);z-index:35;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+.tabs .in{max-width:860px;margin:0 auto;padding:7px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs .in::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:11.8px;font-weight:800;padding:8px 9px;border-radius:11px;cursor:pointer;white-space:nowrap;min-width:0}
+.tab[aria-selected="true"]{background:var(--em);border-color:var(--em);color:#FDF8EC;box-shadow:var(--shadow)}
+.tab[aria-selected="true"] .em{filter:none}
+
+/* ===== panes ===== */
+.pane{display:none;animation:in .2s ease both}
+.pane.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);padding:14px;margin-top:11px;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:baseline;gap:8px}
+.card-h .idx{font-family:var(--num);font-size:11px;font-weight:800;color:var(--gold2);letter-spacing:.04em}
+.card-h h2{font-family:var(--disp);font-size:19px;font-weight:400;letter-spacing:0}
+.card-sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.sec-t{font-size:11px;font-weight:800;color:var(--gold2);letter-spacing:.1em;margin:14px 0 6px;text-transform:uppercase}
+
+/* ===== hero ===== */
+.hero{margin-top:11px;border-radius:20px;padding:16px;color:#F7F1E3;position:relative;overflow:hidden;
+  background:radial-gradient(120% 130% at 92% -10%, rgba(212,175,55,.30), transparent 56%),linear-gradient(160deg,#0B2E28,var(--em) 62%,#114a40);
+  box-shadow:var(--shadow-lg)}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(226,192,97,.45);background:rgba(212,175,55,.1);color:#F0D68A;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:5px 10px;border-radius:999px}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:26px;letter-spacing:-.01em;margin:11px 0 6px;color:#FFFDF4}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{font-size:12.8px;color:#CFE0D6;line-height:1.55}
+.hero .gwrap{display:flex;align-items:center;justify-content:center;margin:0}
+.hero .gbox{margin:6px 0 2px}
+@media (min-width:760px){
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;column-gap:20px;align-items:center;padding:22px}
+  .hero .kicker{grid-column:1 / -1;justify-self:start}
+  .hero h1{grid-column:1;margin:8px 0 4px;font-size:31px}
+  .hero p.lead{grid-column:1;align-self:start}
+  .hero .gbox{grid-column:2;grid-row:2 / span 2;margin:0}
+  .hero .cta,.hero .stats{grid-column:1 / -1}
+}
+.gauge{width:100%;max-width:250px;height:auto;display:block}
+.gauge .g-track{fill:none;stroke:rgba(247,241,227,.16);stroke-width:11;stroke-linecap:round}
+.gauge .g-fill{fill:none;stroke:url(#gd);stroke-width:11;stroke-linecap:round;transition:stroke-dasharray .5s ease}
+.gauge .tick{stroke:rgba(247,241,227,.28);stroke-width:2}
+.gauge .tick.maj{stroke:rgba(226,192,97,.6);stroke-width:2.4}
+.gauge .needle{stroke:var(--gold);stroke-width:3;stroke-linecap:round;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.gauge .hub{fill:#F0D68A}
+.gauge .cap{fill:rgba(247,241,227,.55);font-size:9px;font-weight:800;font-family:var(--sans)}
+.hero .glabel{text-align:center;margin-top:-2px}
+.hero .glabel .k{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:rgba(247,241,227,.6)}
+.hero .glabel .v{font-family:var(--num);font-size:30px;font-weight:800;letter-spacing:-.04em;color:var(--gold);line-height:1.15}
+.hero .glabel .v small{font-size:13px;font-weight:700;letter-spacing:0;color:rgba(247,241,227,.75);margin-left:2px}
+.hero .glabel .s{font-size:10.8px;color:rgba(247,241,227,.7);font-weight:700}
+.hero .cta{display:flex;gap:7px;margin-top:13px}
+.hero .cta button{flex:1 1 0;min-width:0;font-size:12.8px;font-weight:800;padding:11px 8px;border-radius:12px;cursor:pointer;border:1px solid transparent}
+.hero .cta .p1{background:linear-gradient(180deg,#E8C766,var(--gold));color:#231A00}
+.hero .cta .p2{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#F7F1E3}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(226,192,97,.22);border-radius:12px;padding:7px 8px;min-width:0}
+.stat .k{font-size:9.8px;font-weight:800;color:rgba(247,241,227,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v{font-family:var(--num);font-size:15px;font-weight:800;color:#FFFDF4;display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v em{font-style:normal;font-size:10px;color:rgba(247,241,227,.7);font-weight:700;margin-left:1px}
+
+/* ===== chips / fields ===== */
+.f{margin-top:10px}
+.f > label,.f > .lab{display:block;font-size:12.2px;font-weight:800;color:var(--ink2);margin-bottom:5px}
+.f .hint{font-weight:600;color:var(--muted);font-size:11px;margin-left:4px}
+input[type=text],input[type=tel],input[type=number],input[type=date],select,textarea{
+  width:100%;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);
+  font-family:inherit;font-size:15px;font-weight:700;padding:0 12px;height:44px;appearance:none;
+}
+textarea{height:auto;min-height:76px;padding:10px 12px;font-size:14px;line-height:1.5;resize:vertical}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:32px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--em3);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{position:relative;display:inline-flex}
+.chips input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;justify-content:center;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--paper);font-size:12.5px;font-weight:800;color:var(--ink2);cursor:pointer;transition:.14s;white-space:nowrap}
+.chips input:checked + span{background:var(--em);border-color:var(--em);color:#FBF6E9;box-shadow:0 2px 8px rgba(13,59,52,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:12px;font-weight:800;font-size:14px;padding:12px 16px;cursor:pointer;text-decoration:none;min-height:44px}
+.btn.gold{background:linear-gradient(180deg,#E8C766,var(--gold));color:#231A00;box-shadow:0 3px 10px rgba(212,175,55,.28)}
+.btn.em{background:var(--em);color:#FBF6E9;border-color:var(--em)}
+.btn.ghost{background:var(--card);color:var(--ink2);border-color:var(--line)}
+.btn.sm{font-size:12px;padding:8px 11px;min-height:34px;border-radius:10px}
+.btn.block{width:100%;margin-top:11px}
+.btn:active{transform:translateY(1px)}
+
+/* ===== taste ===== */
+.taste-out{margin-top:11px;border-top:1px dashed var(--line);padding-top:11px}
+.taste-hero{display:flex;gap:11px;align-items:center;background:var(--em);border-radius:14px;padding:12px;color:#F7F1E3}
+.taste-hero .ico{flex:0 0 44px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(212,175,55,.16);border:1px solid rgba(226,192,97,.4)}
+.taste-hero .b{min-width:0}
+.taste-hero .k{font-size:10px;font-weight:800;letter-spacing:.1em;color:rgba(247,241,227,.6)}
+.taste-hero .v{font-family:var(--disp);font-size:19px;font-weight:400;color:#FFFDF4;line-height:1.25}
+.taste-hero .v em{font-style:normal;color:var(--gold)}
+.swatch-row{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.sw{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:5px 9px 5px 6px;background:var(--paper);font-size:11.8px;font-weight:800;color:var(--ink2)}
+.sw i{width:15px;height:15px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.28)}
+.why{margin-top:9px;display:grid;gap:5px}
+.why div{display:flex;gap:7px;font-size:12.2px;color:var(--ink2);line-height:1.45}
+.why .n{flex:0 0 auto;font-family:var(--num);font-size:10.5px;font-weight:800;color:var(--gold2);padding-top:1px}
+.match{margin-top:10px;display:grid;gap:6px}
+.match .row{display:flex;align-items:center;gap:9px;border:1px solid var(--line2);border-radius:12px;padding:8px 10px;background:var(--paper)}
+.match .row .nm{min-width:0;flex:1 1 auto;font-size:12.6px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.match .row .nm small{display:block;font-weight:600;font-size:10.6px;color:var(--muted)}
+.match .row .pr{font-family:var(--num);font-size:12.5px;font-weight:800;color:var(--em3);white-space:nowrap}
+@media (prefers-color-scheme:dark){.match .row .pr{color:var(--gold)}}
+.disc{font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px}
+/* 행운 색 · 출고 길일 */
+.days{margin-top:9px;display:grid;gap:6px}
+.day{display:flex;align-items:center;gap:9px;border:1px solid var(--line2);border-radius:12px;padding:8px 10px;background:var(--paper)}
+.day.best{border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,175,55,.35)}
+.day .no{flex:0 0 22px;height:22px;border-radius:7px;background:var(--gold-soft);color:var(--gold2);display:grid;place-items:center;font-family:var(--num);font-size:11px;font-weight:800}
+.day .dt{min-width:0;flex:1 1 auto}
+.day .dt b{display:block;font-size:12.8px;font-weight:900;color:var(--ink)}
+.day .dt small{display:block;font-size:10.6px;color:var(--muted);line-height:1.4}
+.day .tag{flex:0 0 auto;font-size:10px;font-weight:800;border-radius:7px;padding:2px 6px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.day .tag.o{color:var(--em3);border-color:var(--em3);background:var(--em-soft)}
+.day .tag.c{color:#8A6A12;border-color:rgba(176,140,36,.5);background:var(--gold-soft)}
+@media (prefers-color-scheme:dark){.day .tag.c{color:#F2D98A;border-color:rgba(229,198,105,.5);background:#2B2516}}
+.lucky-note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:9px}
+.lucky-cta{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:10px;background:var(--paper)}
+.lucky-cta b{display:block;font-size:12px;color:var(--ink)}
+.lucky-cta span{display:block;font-size:11px;color:var(--muted);line-height:1.5;margin-top:3px}
+
+/* ===== inventory ===== */
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0;margin-top:10px}
+.fchip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:11.8px;font-weight:800;padding:9px 10px;border-radius:11px;cursor:pointer;white-space:nowrap}
+.fchip[aria-pressed="true"]{background:var(--em);border-color:var(--em);color:#FDF8EC}
+.fchip .c{font-family:var(--num);font-size:10.5px;opacity:.72;margin-left:3px}
+.grid{margin-top:10px;display:grid;gap:9px}
+@media (min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.car{background:var(--card);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.car .shot{position:relative;padding:9px 10px 0;background:linear-gradient(165deg,var(--paper2),var(--card));border-bottom:1px solid var(--line2)}
+.car .shot svg{width:100%;height:auto;display:block}
+.car .shot .fl{position:absolute;top:8px;left:9px;display:flex;gap:4px;flex-wrap:wrap}
+.badge{font-size:9.6px;font-weight:900;padding:3px 7px;border-radius:7px;background:var(--em-soft);color:var(--em3);border:1px solid var(--line);white-space:nowrap;letter-spacing:.01em}
+.badge.kind{background:var(--gold-soft);color:var(--gold2);border-color:rgba(212,175,55,.4)}
+.badge.sale{background:var(--rose-soft);color:var(--bad);border-color:rgba(200,90,83,.35)}
+.badge.new{background:var(--em);color:var(--gold);border-color:var(--em)}
+.car .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:7px;flex:1}
+.car .title{font-size:14.2px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.car .meta{font-size:11.6px;color:var(--muted);font-weight:700}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:7px 8px}
+.spec .s{min-width:0}
+.spec .s .k{font-size:9.4px;font-weight:800;color:var(--muted);letter-spacing:.04em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spec .s .v{font-family:var(--num);font-size:11.4px;font-weight:800;color:var(--ink2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spec .s .v.ok{color:var(--good)}
+.spec .s .v.warn{color:var(--warn)}
+.car .foot{display:flex;align-items:flex-end;gap:8px;margin-top:auto}
+.car .price{font-family:var(--num);font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.car .price small{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:0;margin-left:1px}
+.car .price .was{display:block;font-size:10.5px;font-weight:700;color:var(--muted);text-decoration:line-through;letter-spacing:0}
+.car .acts{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px;background:var(--card);border:1px dashed var(--line);border-radius:14px;margin-top:10px}
+
+/* ===== calculator ===== */
+.odo{border-radius:14px;padding:12px 14px;background:linear-gradient(170deg,#0A241F,var(--dash) 70%);border:1px solid rgba(212,175,55,.32);box-shadow:inset 0 2px 12px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.odo::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);pointer-events:none}
+.odo .k{font-size:10px;font-weight:800;letter-spacing:.12em;color:rgba(240,214,138,.62)}
+.odo .v{font-family:var(--num);font-size:34px;font-weight:800;letter-spacing:-.045em;color:#F2D881;line-height:1.18;text-shadow:0 0 18px rgba(226,192,97,.28)}
+.odo .v small{font-size:14px;letter-spacing:0;color:rgba(240,214,138,.72);margin-left:3px}
+.odo .s{font-size:11px;font-weight:700;color:rgba(247,241,227,.62);margin-top:1px}
+.cmp{margin-top:9px;display:grid;gap:6px}
+.cmp .r{display:flex;align-items:center;gap:9px;border:1px solid var(--line2);border-radius:12px;padding:9px 11px;background:var(--paper)}
+.cmp .r .n{flex:0 0 auto;font-size:11.6px;font-weight:800;color:var(--ink2);width:64px}
+.cmp .r .m{font-family:var(--num);font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap}
+.cmp .r .m small{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:0;margin-left:1px}
+.cmp .r .t{margin-left:auto;font-size:10.8px;font-weight:700;color:var(--muted);text-align:right;line-height:1.35}
+.cmp .r.on{border-color:rgba(212,175,55,.55);background:var(--gold-soft)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.kv .b{background:var(--paper);border:1px solid var(--line2);border-radius:12px;padding:8px 10px;min-width:0}
+.kv .b .k{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv .b .v{font-family:var(--num);font-size:14.5px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv .b .v small{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:0;margin-left:1px}
+.note{font-size:11.2px;color:var(--ink2);background:var(--gold-soft);border:1px solid rgba(212,175,55,.36);border-radius:11px;padding:8px 10px;line-height:1.5;margin-top:10px}
+
+/* ===== shorts ===== */
+.out{margin-top:9px;border:1px solid var(--line2);border-radius:13px;background:var(--paper);overflow:hidden}
+.out .h{display:flex;align-items:center;gap:7px;padding:8px 11px;background:var(--em-soft);border-bottom:1px solid var(--line2)}
+.out .h .t{font-size:11.6px;font-weight:900;color:var(--em3)}
+@media (prefers-color-scheme:dark){.out .h .t{color:var(--gold)}}
+.out .h .cp{margin-left:auto}
+.out pre{margin:0;padding:10px 11px;font-family:var(--sans);font-size:12.4px;line-height:1.62;color:var(--ink2);white-space:pre-wrap;word-break:keep-all}
+.out pre.tags{font-family:var(--num);font-size:11.8px;line-height:1.7;color:var(--em3)}
+@media (prefers-color-scheme:dark){.out pre.tags{color:var(--gold)}}
+.copybtn{border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:11px;font-weight:800;border-radius:8px;padding:5px 9px;cursor:pointer}
+
+/* ===== contact ===== */
+.who{display:flex;gap:11px;align-items:center;border:1px solid rgba(212,175,55,.4);border-radius:14px;padding:11px 12px;background:linear-gradient(160deg,var(--em),#0A2A24);color:#F7F1E3}
+.who .av{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(212,175,55,.18);border:1px solid rgba(226,192,97,.5);font-size:20px}
+.who .b{min-width:0;flex:1 1 auto}
+.who .nm{font-family:var(--disp);font-size:16px;font-weight:400;color:#FFFDF4}
+.who .tg{font-size:11px;color:rgba(247,241,227,.7);font-weight:700}
+.who a{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-family:var(--num);font-size:12.6px;font-weight:800;color:#F2D881;text-decoration:none}
+.steps3{display:grid;gap:6px;margin-top:10px}
+.steps3 .s{display:flex;gap:8px;font-size:12.2px;color:var(--ink2);line-height:1.45}
+.steps3 .s .n{flex:0 0 20px;height:20px;border-radius:50%;background:var(--em);color:var(--gold);font-family:var(--num);font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.result{margin-top:10px}
+.result pre{margin:0;padding:11px 12px;font-family:var(--num);font-size:11.8px;line-height:1.65;color:var(--ink2);white-space:pre-wrap;word-break:keep-all;background:var(--paper);border:1px solid var(--line2);border-radius:11px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.foot{border-top:1px solid var(--line2);margin-top:16px;padding:14px 0 6px;font-size:11.4px;color:var(--muted);line-height:1.7}
+.foot b{color:var(--ink2)}
+.foot .brandline{font-family:var(--disp);font-size:14px;color:var(--ink);letter-spacing:0}
+.foot .promo{display:flex;align-items:center;gap:8px;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--card);font-size:11.6px;font-weight:700;color:var(--ink2);text-decoration:none}
+.foot .promo b{color:var(--em3)}
+@media (prefers-color-scheme:dark){.foot .promo b{color:var(--gold)}}
+.foot .promo .ar{margin-left:auto;color:var(--gold2);font-weight:900}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(22px + var(--safe));transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  background:var(--em);color:#F7F1E3;font-size:12.5px;font-weight:800;padding:9px 15px;border-radius:999px;border:1px solid rgba(226,192,97,.5);
+  box-shadow:var(--shadow-lg);z-index:80;transition:.22s;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+/* ===== 📞 전화 목록 일괄 입력 · AI비서 순차 연락 요청 ===== */
+.cl-sec{padding:18px 0 6px}
+.cl-card{
+  --cl-ink:#0A2E29; --cl-mut:#7A7565; --cl-line:#E7DCC6; --cl-gold:#A9822C;
+  --cl-card:#fff; --cl-in:#FFFDF7; --cl-inline:#E2D6BC; --cl-list:#fff;
+  position:relative;overflow:hidden;border-radius:16px;
+  background:
+    repeating-linear-gradient(180deg,rgba(180,150,90,.09) 0 1px,rgba(0,0,0,0) 1px 34px),
+    linear-gradient(170deg,#FFFDF6 0%,#FBF4E4 100%);
+  border:1.5px solid rgba(212,175,55,.55);
+  box-shadow:0 14px 30px -24px rgba(8,41,35,.75);
+  padding:0 0 13px;color:var(--cl-ink);
+}
+.cl-head{
+  padding:11px 13px 10px;color:#fff;
+  background:linear-gradient(135deg,#082923 0%,#0D3B34 58%,#155A4C 100%);
+  border-bottom:2px solid rgba(212,175,55,.7);
+}
+.cl-kicker{
+  display:inline-block;background:rgba(240,220,154,.16);border:1px solid rgba(240,220,154,.55);
+  color:#F0DC9A;font-size:10px;font-weight:900;letter-spacing:.03em;padding:2px 8px;border-radius:999px;
+}
+.cl-head h2{margin:6px 0 3px;font-size:15.5px;font-weight:900;letter-spacing:-.4px;line-height:1.32}
+.cl-head h2 b{color:#FFE28A}
+.cl-sub{margin:0;font-size:11.5px;font-weight:700;color:#CFE0D4;line-height:1.5}
+.cl-body{padding:11px 13px 0}
+.cl-row{margin-bottom:10px}
+.cl-lab{display:block;font-size:10.5px;font-weight:900;color:#7A6A42;letter-spacing:.01em;margin-bottom:4px}
+.cl-card .cl-sel{
+  width:100%;padding:9px 10px;border:1px solid var(--cl-inline);border-radius:10px;background:var(--cl-card);
+  font-family:inherit;font-size:13.5px;font-weight:800;color:var(--cl-ink);outline:none;min-width:0;
+}
+.cl-card .cl-sel:focus{border-color:#0D3B34}
+.cl-etc{margin-top:5px}
+.cl-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.cl-seg button{
+  padding:7px 4px;border:1.5px solid var(--cl-line);background:var(--cl-card);border-radius:10px;cursor:pointer;
+  font-family:inherit;font-size:11px;font-weight:900;color:#5C5A50;line-height:1.2;letter-spacing:-.3px;min-width:0;
+}
+.cl-seg button em{display:block;font-style:normal;font-size:9px;font-weight:700;margin-top:2px;opacity:.78}
+.cl-seg button.on{background:linear-gradient(150deg,#0D3B34,#155A4C);border-color:#D4AF37;color:#FFE28A}
+.cl-addbox{background:var(--cl-card);border:1px solid var(--cl-line);border-radius:12px;padding:9px 9px 8px;margin-bottom:10px}
+.cl-addgrid{display:grid;grid-template-columns:1fr 1.12fr;gap:6px;margin-bottom:6px}
+.cl-in{
+  width:100%;padding:8px 9px;border:1px solid var(--cl-inline);border-radius:9px;background:var(--cl-in);
+  font-family:inherit;font-size:13px;font-weight:800;color:var(--cl-ink);outline:none;min-width:0;
+}
+.cl-in::placeholder{font-weight:600;color:#A99E86}
+.cl-in:focus{border-color:#0D3B34;background:var(--cl-card)}
+.cl-add-btn{
+  width:100%;margin-top:6px;padding:9px;border:0;border-radius:9px;cursor:pointer;
+  font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.2px;
+  background:linear-gradient(135deg,#EBCB6B,#C9A235);color:#3B2A0E;
+}
+.cl-err{margin:5px 0 0;font-size:11px;font-weight:800;color:#B03A2E;line-height:1.45}
+.cl-err:empty{display:none}
+.cl-paste{margin-bottom:10px;border:1px dashed #D9C79A;border-radius:11px;background:#FFFDF3;padding:0 9px}
+.cl-paste summary{cursor:pointer;list-style:none;padding:9px 0;font-size:11.5px;font-weight:900;color:#7A5C15;letter-spacing:-.2px}
+.cl-paste summary::-webkit-details-marker{display:none}
+.cl-paste summary::after{content:"▾";float:right;color:#A9822C}
+.cl-paste[open] summary::after{content:"▴"}
+.cl-paste-in{padding:0 0 9px}
+.cl-ta{
+  width:100%;min-height:76px;padding:8px 9px;border:1px solid var(--cl-inline);border-radius:9px;background:var(--cl-card);
+  font-family:inherit;font-size:12px;font-weight:700;color:var(--cl-ink);line-height:1.5;resize:vertical;outline:none;min-width:0;
+}
+.cl-ta:focus{border-color:#0D3B34}
+.cl-hint{margin:5px 0 0;font-size:10px;font-weight:600;color:#8A8570;line-height:1.5}
+.cl-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px}
+.cl-count{font-size:12px;font-weight:900;color:var(--cl-ink);letter-spacing:-.2px}
+.cl-count span{color:var(--cl-gold)}
+.cl-clear{
+  border:1px solid #E0D3B4;background:var(--cl-card);border-radius:999px;padding:4px 9px;cursor:pointer;
+  font-family:inherit;font-size:10.5px;font-weight:900;color:#8A6A3A;white-space:nowrap;
+}
+.cl-clear.arm{background:#FBEDEA;border-color:#E0AFA6;color:#A8433C}
+.cl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.cl-item{
+  display:grid;grid-template-columns:20px minmax(0,1fr) 26px;gap:6px;align-items:center;
+  background:var(--cl-list);border:1px solid var(--cl-line);border-radius:10px;padding:7px 8px;min-width:0;
+}
+.cl-no{
+  display:grid;place-items:center;width:20px;height:20px;border-radius:50%;
+  background:rgba(212,175,55,.18);color:#8A6A1E;font-size:10px;font-weight:900;line-height:1;
+}
+.cl-mid{min-width:0;display:block}
+.cl-nm{display:block;font-size:12.5px;font-weight:900;color:var(--cl-ink);letter-spacing:-.2px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-ph{display:block;font-size:11.5px;font-weight:800;color:#0D3B34;letter-spacing:.02em;line-height:1.35;font-variant-numeric:tabular-nums}
+.cl-mm{display:block;font-size:10.5px;font-weight:600;color:var(--cl-mut);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-del{
+  width:26px;height:26px;border-radius:50%;border:1px solid var(--cl-line);background:var(--cl-in);
+  color:#A8433C;font-size:11px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1;padding:0;
+}
+.cl-empty{margin:6px 0 0;font-size:11px;font-weight:700;color:#8A8570;line-height:1.55;text-align:center;padding:10px 6px;border:1px dashed #E0D3B4;border-radius:10px;background:rgba(255,255,255,.6)}
+.cl-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.cl-btn{
+  padding:11px 8px;border-radius:10px;border:0;cursor:pointer;font-family:inherit;
+  font-size:12px;font-weight:900;letter-spacing:-.3px;line-height:1.25;
+}
+.cl-copy{background:linear-gradient(135deg,#0D3B34,#155A4C);color:#FFE28A}
+.cl-csv{background:#FFFDF3;color:#7A5C15;border:1.5px solid #E3C46E}
+.cl-honest{margin:9px 0 0;padding:8px 9px;border-radius:9px;background:rgba(200,90,83,.07);border:1px solid rgba(200,90,83,.28);font-size:10.5px;font-weight:700;color:#8E4438;line-height:1.55}
+.cl-save{margin:6px 0 0;font-size:10px;font-weight:600;color:#8A8570;line-height:1.5}
+.cl-ov{position:fixed;inset:0;z-index:136;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,22,19,.78);overflow-y:auto;padding:0}
+.cl-ov[hidden]{display:none!important}
+@media(min-width:700px){.cl-ov{align-items:center;padding:20px}}
+.cl-sheet{
+  width:100%;max-width:560px;max-height:94vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(168deg,#FFFDF7,#FBF3E2);border:1px solid #E3C46E;border-radius:20px 20px 0 0;
+  padding:14px 13px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.45);
+}
+@media(min-width:700px){.cl-sheet{border-radius:20px;padding-bottom:16px}}
+.cl-sheet-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.cl-sheet-top h2{margin:0;font-size:16px;font-weight:900;color:#0A2E29;letter-spacing:-.4px}
+.cl-x{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid #DDD0AE;background:#fff;color:#0D3B34;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1;padding:0}
+.cl-sheet-note{margin:0 0 7px;font-size:11px;font-weight:700;color:#6B6A60;line-height:1.5}
+.cl-sheet-ta{
+  width:100%;min-height:230px;padding:10px;border:1px solid #E2D6BC;border-radius:10px;background:#fff;
+  font-family:inherit;font-size:12px;font-weight:700;color:#0A2E29;line-height:1.6;resize:vertical;outline:none;
+  -webkit-user-select:text;user-select:text;
+}
+.cl-sheet-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.cl-sheet-btns button{padding:11px 8px;border-radius:10px;border:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:900}
+.cl-sheet-btns .cb{background:linear-gradient(135deg,#0D3B34,#155A4C);color:#FFE28A}
+.cl-sheet-btns .cc{background:#FFFDF3;color:#7A5C15;border:1.5px solid #E3C46E}
+
+/* 다크 모드 */
+@media (prefers-color-scheme:dark){
+  .cl-card{
+    --cl-ink:#F2EEE3; --cl-mut:#A9B5AE; --cl-line:rgba(212,175,55,.32); --cl-gold:#E8CE86;
+    --cl-card:#122A25; --cl-in:#0E2320; --cl-inline:rgba(212,175,55,.34); --cl-list:#122A25;
+    background:
+      repeating-linear-gradient(180deg,rgba(240,220,154,.05) 0 1px,rgba(0,0,0,0) 1px 34px),
+      linear-gradient(170deg,#0C221E 0%,#123029 100%);
+    border-color:rgba(212,175,55,.42);
+    box-shadow:0 14px 30px -24px rgba(0,0,0,.9);
   }
-  .lock{
-    width:68px; height:68px; margin:0 auto 18px; border-radius:50%; display:grid; place-items:center; font-size:30px;
-    background:radial-gradient(circle at 30% 25%, #F2DFA4, #D4AF37 55%, #A9822C 100%); color:#08231D;
-    box-shadow:0 0 0 8px rgba(212,175,55,.10);
-  }
-  h1{margin:0 0 14px; font-size:22px; line-height:1.4; font-weight:900; letter-spacing:-.6px}
-  .lead{margin:0 auto; max-width:420px; font-size:14px; color:#DDE7E0}
-  .state{
-    display:inline-block; margin-top:20px; font-size:11px; font-weight:800; letter-spacing:.04em;
-    color:#0A2E27; background:linear-gradient(135deg,#E8CE86,#D4AF37); border-radius:999px; padding:6px 12px;
-  }
-  footer{margin-top:20px; text-align:center; font-size:11px; line-height:1.8; color:#8FA79A}
+  .cl-lab{color:#C9B27A}
+  .cl-seg button{color:#D8DFD9;background:#0E2320;border-color:rgba(212,175,55,.28)}
+  .cl-seg button.on{background:linear-gradient(150deg,#155A4C,#1E6B5F);border-color:#D4AF37;color:#FFE28A}
+  .cl-in::placeholder{color:#7E8C86}
+  .cl-paste{background:#0E2320;border-color:rgba(212,175,55,.34)}
+  .cl-paste summary{color:#E8CE86}
+  .cl-clear{background:#0E2320;border-color:rgba(212,175,55,.3);color:#E0C98E}
+  .cl-empty{background:rgba(255,255,255,.03);border-color:rgba(212,175,55,.26);color:#A9B5AE}
+  .cl-ph{color:#9BE0C8}
+  .cl-no{background:rgba(212,175,55,.22);color:#F0DC9A}
+  .cl-honest{background:rgba(200,90,83,.14);border-color:rgba(224,141,130,.4);color:#F0B8AE}
+  .cl-save{color:#8E9A93}
+  .cl-sheet{background:linear-gradient(168deg,#0E2320,#123029);border-color:rgba(212,175,55,.45)}
+  .cl-sheet-top h2{color:#F2EEE3}
+  .cl-sheet-note{color:#A9B5AE}
+  .cl-x{background:#122A25;border-color:rgba(212,175,55,.35);color:#F0DC9A}
+  .cl-sheet-ta{background:#0B1E1A;border-color:rgba(212,175,55,.3);color:#F2EEE3}
+  .cl-csv{background:#0E2320;color:#E8CE86}
+  .cl-sheet-btns .cc{background:#0E2320;color:#E8CE86}
+}
+
+  .cl-sec{padding:16px 0 10px}
+</style>
+<!-- ═══════════ 지인 소개(리퍼럴) — 배너 + 모달 ═══════════ -->
+<style>
+/* 지인 소개 띠·모달 (도화 팔레트 고정값 · 페이지 변수와 독립) */
+.rf-strip{display:flex;align-items:center;gap:9px;width:100%;
+  padding:10px 12px;border-radius:13px;cursor:pointer;text-align:left;
+  background:linear-gradient(100deg,#0D3B34,#14514A 58%,#1E6B5F);
+  margin:0;
+  border:1px solid rgba(212,175,55,.45);box-shadow:0 8px 20px rgba(13,59,52,.18);
+  color:#FFF6D6;font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.35;
+  box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.rf-strip .ic{font-size:17px;line-height:1;flex:0 0 auto}
+.rf-strip .tx{min-width:0}
+.rf-strip .tx b{color:#F7E7AE}
+.rf-strip .go{margin-left:auto;font-size:11.5px;font-weight:800;color:#F7E7AE;white-space:nowrap;flex:0 0 auto}
+@media(max-width:440px){.rf-strip .go{display:none}.rf-strip .tx{font-size:12px}}
+.rf-strip:hover{filter:brightness(1.06)}
+.rf-wrap{max-width:972px;margin:0 auto;padding:8px 16px 0;box-sizing:border-box}
+.rf-inbar{display:none;align-items:center;gap:8px;flex-wrap:wrap;width:100%;max-width:940px;margin:8px auto 0;
+  padding:8px 12px;border-radius:11px;background:#FBF3D9;border:1px dashed rgba(176,140,36,.5);
+  color:#3B4B46;font-size:12px;box-sizing:border-box}
+.rf-inbar.on{display:flex}
+.rf-inbar b{font-family:'JetBrains Mono',ui-monospace,monospace;color:#B08C24;font-size:12.5px}
+.rf-inbar button{margin-left:auto;border:1px solid rgba(176,140,36,.45);background:#fff;color:#3B4B46;
+  border-radius:8px;padding:3px 9px;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.rf-modal{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(6,25,23,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:0}
+.rf-modal.on{display:flex}
+.rf-modal .sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:#FAF7F2;color:#16211E;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));
+  font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;font-size:14px;line-height:1.6;
+  box-shadow:0 -12px 40px rgba(0,0,0,.28);text-align:left;box-sizing:border-box}
+@media(min-width:600px){.rf-modal{align-items:center}.rf-modal .sheet{border-radius:18px;margin:16px}}
+.rf-modal .hd{display:flex;align-items:flex-start;gap:9px;margin-bottom:4px}
+.rf-modal .hd .ic2{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;
+  background:#0D3B34;color:#F7E7AE;font-size:17px}
+.rf-modal h3{margin:0;font-family:'Hahmlet',serif;font-size:17px;letter-spacing:-.03em;line-height:1.3}
+.rf-modal .sub{font-size:11.5px;color:#6C7B75;margin-top:3px;display:block;font-weight:600}
+.rf-modal .x{margin-left:auto;border:0;background:#EFE8DB;color:#3B4B46;width:30px;height:30px;border-radius:50%;
+  font-size:15px;font-weight:800;cursor:pointer;flex:0 0 auto;line-height:1;font-family:inherit}
+.rf-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rf-f{margin-top:9px}
+.rf-f label{display:block;font-size:11.5px;font-weight:800;color:#3B4B46;margin-bottom:4px}
+.rf-f input{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;color:#16211E;background:#FDFBF7;
+  border:1px solid rgba(13,59,52,.14);border-radius:10px;padding:9px 10px;-webkit-appearance:none;appearance:none}
+.rf-f input:focus{outline:2px solid rgba(176,140,36,.34);outline-offset:1px;border-color:#D4AF37}
+.rf-code{margin:11px 0 9px;background:#FDFBF7;border:1px solid rgba(13,59,52,.14);border-radius:4px;padding:10px 12px}
+.rf-code .rw{display:block;padding:3px 0;border-bottom:1px dashed rgba(13,59,52,.08)}
+.rf-code .rw:last-child{border-bottom:0}
+.rf-code .k{font-size:10.5px;font-weight:800;color:#6C7B75;letter-spacing:.04em;flex:0 0 auto}
+.rf-code .v{display:block;margin-top:1px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;color:#0D3B34;word-break:break-all;text-align:left}
+.rf-code .v.big{font-size:19px;letter-spacing:.02em}
+.rf-btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.rf-btns button{flex:1 1 auto;border:0;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:800;
+  cursor:pointer;font-family:inherit;letter-spacing:-.02em}
+.rf-btns .p{background:#0D3B34;color:#FFF6D6}
+.rf-btns .g{background:#FBF3D9;color:#8A6A12;border:1px solid rgba(176,140,36,.45)}
+.rf-msgs{display:grid;gap:7px;margin-top:10px}
+.rf-msg{background:#F3EDE2;border:1px solid rgba(13,59,52,.08);border-radius:10px;padding:8px 10px}
+.rf-msg .h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.rf-msg .h b{font-size:11px;color:#14514A}
+.rf-msg .h button{border:1px solid rgba(13,59,52,.14);background:#fff;color:#16211E;border-radius:7px;
+  padding:2px 8px;font-size:10px;font-weight:800;cursor:pointer;font-family:inherit}
+.rf-msg p{margin:0;font-size:11.5px;color:#3B4B46;white-space:pre-wrap;line-height:1.55}
+.rf-note{margin-top:10px;background:#F3EDE2;border-radius:10px;padding:9px 10px;font-size:11px;color:#6C7B75;line-height:1.55}
+.rf-note b{color:#3B4B46}
+.rf-legal{margin-top:8px;border:1px solid rgba(192,101,92,.55);background:#FBEDEA;border-radius:10px;
+  padding:9px 10px;font-size:10.8px;color:#3B4B46;line-height:1.55}
+.rf-legal b{color:#B3453E}
+.rf-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);
+  background:rgba(13,59,52,.95);color:#FFF6D6;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.2s;z-index:140;max-width:88vw;text-align:center;
+  font-family:'Pretendard',system-ui,sans-serif}
+.rf-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-color-scheme:dark){
+  .rf-modal .sheet{background:#08211D;color:#F6F1E4}
+  .rf-modal h3{color:#F6F1E4}
+  .rf-modal .sub,.rf-note,.rf-code .k{color:#9FB2AB}
+  .rf-modal .x{background:#123029;color:#D9E3DE}
+  .rf-f label{color:#D9E3DE}
+  .rf-f input{background:#0E322B;color:#F6F1E4;border-color:rgba(229,198,105,.24)}
+  .rf-code{background:#0E322B;border-color:rgba(229,198,105,.24)}
+  .rf-code .v{color:#E5C669}
+  .rf-btns .g{background:#2B2516;color:#E5C669;border-color:rgba(229,198,105,.34)}
+  .rf-msg{background:#10362F;border-color:rgba(229,198,105,.16)}
+  .rf-msg .h b{color:#67C9B2}
+  .rf-msg .h button{background:#0E322B;color:#F6F1E4;border-color:rgba(229,198,105,.24)}
+  .rf-msg p{color:#D9E3DE}
+  .rf-note{background:#10362F}
+  .rf-note b{color:#F6F1E4}
+  .rf-legal{background:#341E1C;border-color:rgba(232,144,134,.5);color:#D9E3DE}
+  .rf-legal b{color:#F0908A}
+  .rf-inbar{background:#2B2516;color:#D9E3DE;border-color:rgba(229,198,105,.34)}
+  .rf-inbar b{color:#E5C669}
+  .rf-inbar button{background:#0E322B;color:#D9E3DE;border-color:rgba(229,198,105,.3)}
+}
+</style>
+
+
+<style id="wpgSecStyle">
+/* ===== 🛡️ 고객 확인 전용 열람 보안 레이어 (2026-12-17) ===== */
+html.wpgLock, html.wpgLock body{overflow:hidden !important;height:100% !important}
+/* ③ 복사·드래그 방지 (입력칸은 예외) */
+html body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none}
+html body input,html body textarea,html body select,html body option,
+html body [contenteditable="true"]{-webkit-user-select:text !important;-moz-user-select:text !important;
+  -ms-user-select:text !important;user-select:text !important}
+html body img,html body video{-webkit-user-drag:none;user-drag:none}
+/* 앱 자체 '복사' 버튼이 실행되는 순간에만 선택 허용 */
+html.wpgCopy, html.wpgCopy body, html.wpgCopy body *{
+  -webkit-user-select:text !important;-moz-user-select:text !important;
+  -ms-user-select:text !important;user-select:text !important}
+/* ② 워터마크 */
+#wpgWM{position:fixed;inset:0;z-index:2147482000;pointer-events:none;overflow:hidden;
+  background-repeat:repeat;background-position:0 0;opacity:1}
+/* ① 게이트 */
+#wpgGate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
+  padding:18px;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(120% 80% at 50% 0%,#17564A 0%,#0C3630 45%,#06211C 100%)}
+#wpgGate .wpg-g{width:100%;max-width:430px;background:rgba(255,255,255,.055);
+  border:1px solid rgba(212,175,55,.34);border-radius:20px;padding:22px 20px 18px;
+  color:#F3F1E7;box-shadow:0 24px 60px rgba(0,0,0,.45);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  line-height:1.6;word-break:keep-all}
+#wpgGate .wpg-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+#wpgGate .wpg-brand .m{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+  background:linear-gradient(145deg,#F4E1A9,#D9B94A);color:#2A2306}
+#wpgGate .wpg-brand b{display:block;font-size:14.5px;color:#fff;letter-spacing:-.01em}
+#wpgGate .wpg-brand i{display:block;font-style:normal;font-size:11.5px;color:#B9C8BE;font-weight:700}
+#wpgGate h1{margin:0 0 10px;font-size:19px;line-height:1.42;color:#fff;letter-spacing:-.03em}
+#wpgGate h1 em{font-style:normal;color:#F4E1A9}
+#wpgGate .wpg-desc{margin:0 0 14px;font-size:13px;color:#DCE7E0;font-weight:700;
+  background:rgba(212,175,55,.10);border-left:3px solid #D4AF37;border-radius:8px;padding:10px 12px}
+#wpgGate .wpg-lbl{display:flex;gap:9px;align-items:flex-start;margin:0 0 14px;font-size:12.5px;
+  color:#EDF3EF;font-weight:700;cursor:pointer;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:11px 12px}
+#wpgGate .wpg-lbl input{width:17px;height:17px;margin:2px 0 0;accent-color:#D4AF37;flex:0 0 auto}
+#wpgGate .wpg-lbl b{color:#F4E1A9}
+#wpgGate button{width:100%;border:0;border-radius:12px;padding:14px 16px;cursor:pointer;
+  font-size:15.5px;font-weight:900;letter-spacing:-.01em;color:#1F1A05;
+  background:linear-gradient(145deg,#F4E1A9,#D4AF37 60%,#B8912B);
+  box-shadow:0 10px 22px rgba(212,175,55,.28);font-family:inherit}
+#wpgGate button:active{transform:translateY(1px)}
+#wpgGate #wpgErr{margin:10px 0 0;min-height:1px;font-size:12px;font-weight:800;color:#FFC9C2}
+#wpgGate .wpg-note{margin:14px 0 0;font-size:11.4px;line-height:1.75;color:#B9C8BE}
+#wpgGate .wpg-note a{color:#F0DC9A;text-decoration:underline}
+#wpgGate .wpg-seal{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+#wpgGate .wpg-seal span{font-size:10.6px;font-weight:800;color:#CBDAD3;border:1px solid rgba(212,175,55,.30);
+  border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.05)}
+/* ③ 인쇄 차단 */
+@media print{
+  html,body{display:none !important;visibility:hidden !important}
+}
+</style>
+
+<style id="wpgLegalCss">
+.wpg-legal{position:relative;z-index:5;margin:22px 0 0;padding:20px 16px 26px;
+  background:#0A2E27;color:#E7EFE9;border-top:3px solid #D4AF37;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:12.4px;line-height:1.75;letter-spacing:-.01em;word-break:keep-all;text-align:left}
+.wpg-legal .in{max-width:760px;margin:0 auto}
+.wpg-legal h2{margin:0 0 10px;font-size:13.6px;font-weight:900;color:#F4E1A9;letter-spacing:-.02em}
+.wpg-legal h3{margin:16px 0 6px;font-size:12.6px;font-weight:900;color:#F0DC9A}
+.wpg-legal ul{margin:0;padding-left:16px}
+.wpg-legal li{margin:0 0 7px;color:#D9E4DD}
+.wpg-legal b{color:#FFF7DF;font-weight:900}
+.wpg-legal .meta{margin:16px 0 0;padding-top:12px;border-top:1px dashed rgba(212,175,55,.34);
+  font-size:11.4px;color:#A9BCB2;line-height:1.8}
+.wpg-legal .meta a{color:#F0DC9A;text-decoration:none}
+.wpg-legal .robotsline{display:inline-block;margin-top:6px;font-size:10.8px;font-weight:800;
+  color:#CBDAD3;border:1px solid rgba(212,175,55,.30);border-radius:999px;padding:3px 9px}
 </style>
 </head>
 <body>
-<div class="shell">
-  <main class="card">
-    <div class="lock" aria-hidden="true">🔒</div>
-    <h1>사이트 점검 중<br>(비공개)</h1>
-    <p class="lead">현재 사이트를 점검하고 있습니다. 내용을 정리하고 확인을 마친 뒤 다시 열겠습니다.</p>
-    <span class="state">비공개 점검</span>
-  </main>
-  <footer>점검을 마치면 다시 공개됩니다.</footer>
+<noscript><div style="padding:16px;background:#06211C;color:#F3F1E7;font:700 13px/1.6 sans-serif">
+본 안내는 자동차 영업 상담·시승 안내 고객 확인·참고 전용이며, 무단 수집·복제·외부 유포를 금합니다.
+자바스크립트를 켜 주세요. 문의 : 061-684-2220</div></noscript>
+
+<!-- 🛡️ ① 필수 열람 목적 동의 게이트 (동의 전에는 이 화면만 보입니다 · 입력 코드 없음) -->
+<div id="wpgGate" role="dialog" aria-modal="true" aria-labelledby="wpgGateTitle">
+  <div class="wpg-g">
+    <div class="wpg-brand">
+      <span class="m" aria-hidden="true">🚗</span>
+      <span><b>wangpro 오토 영업앱</b><i>자동차 영업사원용 상담·시승 안내 샘플</i></span>
+    </div>
+    <h1 id="wpgGateTitle">🚗 <em>wangpro 오토 영업앱</em><br>고객 확인 전용 안내</h1>
+    <p class="wpg-desc">본 안내는 <b>자동차 영업 상담·시승 안내 고객 확인·참고 전용</b>이며, 무단 수집·복제·외부 유포를 금합니다.</p>
+    <label class="wpg-lbl" for="wpgAgree">
+      <input type="checkbox" id="wpgAgree">
+      <span>위 내용을 확인했고, <b>열람·참고 목적</b>에 동의합니다. <b>(필수)</b></span>
+    </label>
+    <button type="button" id="wpgEnter">👀 동의하고 안내 보기</button>
+    <p id="wpgErr" role="alert"></p>
+    <div class="wpg-seal">
+      <span>🔒 복사·인쇄 차단</span><span>💧 접속시각 워터마크</span><span>🚫 무단 수집·유포 금지</span>
+    </div>
+    <p class="wpg-note">
+      · 열람 화면에는 <b>접속시각 워터마크</b>가 표시되고 복사·인쇄·소스 열람이 제한됩니다.<br>
+      · 문의 : 안왕섭(왕교수) · <a href="tel:0616842220">061-684-2220</a>
+    </p>
+  </div>
 </div>
+<!-- 💧 ② 워터마크 레이어 -->
+<div id="wpgWM" aria-hidden="true"></div>
+<script>
+try{
+  if(sessionStorage.getItem('wpg_consent_v1')){
+    window.__wpgOn=1;
+    document.documentElement.classList.remove('wpgLock');
+    var _g=document.getElementById('wpgGate'); if(_g){_g.style.display='none';}
+  }
+}catch(e){}
+</script>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="mk" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E8C766" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v-3l2-1 1.6-3.2A2 2 0 0 1 8.4 6.5h7.2a2 2 0 0 1 1.8 1.3L19 11l2 1v3"/><circle cx="7" cy="16.5" r="1.9"/><circle cx="17" cy="16.5" r="1.9"/><path d="M9 16.5h6"/></svg>
+      </span>
+      <span class="t">OO모터스<small>중고차 · 신차 영업앱</small></span>
+    </div>
+    <a class="btn-top" href="https://wangpro.kr/promo/">내 명의로 제작 신청</a>
+  </div>
+</header>
+<div class="rf-wrap">
+<button class="rf-strip" type="button" id="rfOpen" aria-haspopup="dialog">
+  <span class="ic">🤝</span>
+  <span class="tx">지인 소개하고 혜택 받기 — <b>성함 + 전화 뒤 4자리</b>로 내 소개 링크 3초 생성</span>
+  <span class="go">만들기 →</span>
+</button>
+
+<div class="rf-inbar" id="rfInbar">
+  <span>🤝 소개받고 오셨네요 · 소개 코드</span><b id="rfInCode">—</b>
+  <button type="button" id="rfInClear">지우기</button>
+</div>
+</div>
+
+
+
+<div class="demo">
+  <div class="in">
+    <div class="txt">🚗 <b>샘플 OO모터스</b> · 신차/중고차 영업앱 <span class="u">(홍보 시연용 · 차량·가격·연락처는 모두 예시입니다)</span></div>
+    <a class="go" href="https://wangpro.kr/promo/">내 명의로 이 앱 제작 신청하기</a>
+  </div>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="화면 이동">
+  <div class="in">
+    <button class="tab" role="tab" aria-selected="true" data-tab="home">🏠 홈</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="cars">🚙 매물</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="calc">🧮 할부</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="shorts">🎬 대본</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="contact">📝 상담</button>
+  </div>
+</nav>
+
+<main class="wrap app">
+
+  <!-- ============ HOME ============ -->
+  <section class="pane on" id="pane-home" role="tabpanel" aria-label="홈">
+    <div class="hero">
+      <span class="kicker">홍보 시연용 샘플 · 영업사원 1인 앱</span>
+      <h1>차 한 대를<br>3분 만에 <em>견적·문의</em>까지</h1>
+      <p class="lead">성향으로 차를 골라 주고, 할부금을 바로 계산하고, 30초 쇼츠 대본까지 뽑아 주는 손안의 전시장.</p>
+      <div class="gbox">
+      <div class="gwrap">
+        <svg class="gauge" viewBox="0 0 220 140" role="img" aria-label="월 예상 납입금 계기판">
+          <defs>
+            <linearGradient id="gd" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#1C6B5D"/><stop offset=".55" stop-color="#D4AF37"/><stop offset="1" stop-color="#F0D68A"/>
+            </linearGradient>
+          </defs>
+          <g id="gTicks"></g>
+          <path class="g-track" d="M30 118 A80 80 0 0 1 190 118"/>
+          <path class="g-fill" id="gFill" d="M30 118 A80 80 0 0 1 190 118" stroke-dasharray="0 999"/>
+          <line class="needle" id="gNeedle" x1="110" y1="118" x2="110" y2="58" transform="rotate(-26 110 118)"/>
+          <circle class="hub" cx="110" cy="118" r="5.5"/>
+          <text class="cap" x="26" y="134">최소</text>
+          <text class="cap" x="176" y="134">최고</text>
+        </svg>
+      </div>
+      <div class="glabel">
+        <div class="k">이번 주 기본 조건 월 납입 예상</div>
+        <div class="v" id="heroPay">280,000<small>원</small></div>
+        <div class="s" id="heroSub">아반떼 CN7 · 선납 10% · 60개월 · 연 6.5%</div>
+      </div>
+      </div>
+      <div class="cta">
+        <button class="p1" type="button" data-jump="cars">🚙 매물·특가 보기</button>
+        <button class="p2" type="button" data-jump="calc">🧮 내 조건 계산</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="k">보유 매물</span><span class="v" id="stCount">10<em>대</em></span></div>
+        <div class="stat"><span class="k">무사고</span><span class="v" id="stClean">7<em>대</em></span></div>
+        <div class="stat"><span class="k">급매·특가</span><span class="v" id="stSale">4<em>대</em></span></div>
+      </div>
+    </div>
+
+    <!-- 성향 추천 -->
+    <div class="card">
+      <div class="card-h"><span class="idx">01</span><h2>성향으로 고르는 내 차</h2></div>
+      <p class="card-sub">생년월일·MBTI·혈액형으로 행운의 차 색과 어울리는 차종을 골라 드립니다. 재미로 보는 참고용이지만, 상담 첫 대화는 늘 여기서 시작됩니다.</p>
+      <div class="f">
+        <label for="birth">생년월일 <span class="hint">사주 오행 · 띠</span></label>
+        <input type="date" id="birth" value="1990-05-15" min="1930-01-01" max="2012-12-31">
+      </div>
+      <div class="row2" style="margin-top:8px">
+        <div class="f" style="margin-top:0">
+          <label for="mbti">MBTI</label>
+          <select id="mbti">
+            <option value="">선택 안 함</option>
+            <option>ISTJ</option><option>ISFJ</option><option>INFJ</option><option>INTJ</option>
+            <option>ISTP</option><option>ISFP</option><option>INFP</option><option>INTP</option>
+            <option>ESTP</option><option>ESFP</option><option>ENFP</option><option>ENTP</option>
+            <option>ESTJ</option><option>ESFJ</option><option>ENFJ</option><option>ENTJ</option>
+          </select>
+        </div>
+        <div class="f" style="margin-top:0">
+          <span class="lab">혈액형</span>
+          <div class="chips" id="bloodChips">
+            <label><input type="radio" name="blood" value="A"><span>A</span></label>
+            <label><input type="radio" name="blood" value="B"><span>B</span></label>
+            <label><input type="radio" name="blood" value="O" checked><span>O</span></label>
+            <label><input type="radio" name="blood" value="AB"><span>AB</span></label>
+          </div>
+        </div>
+      </div>
+      <button class="btn em block" type="button" id="tasteGo">✨ 내 성향으로 추천받기</button>
+      <div class="taste-out" id="tasteOut" hidden></div>
+      <p class="disc">사주·MBTI·혈액형은 차량 성능과 무관한 재미 요소입니다. 실제 구매 결정은 시승과 성능·상태점검기록부, 보험이력 확인으로 하세요.</p>
+    </div>
+
+    <!-- 행운 차량 색 · 출고 길일 -->
+    <div class="card" id="luckyCard">
+      <div class="card-h"><span class="idx">02</span><h2>생년월일 차량 색 · 출고 길일</h2></div>
+      <p class="card-sub">사주 오행으로 어울리는 차량 색과 이번 주 <b>출고·계약 길일 3선</b>을 뽑아 드립니다. 상담 첫머리에 “생년월일만 알려 주세요”로 시작해 보세요.</p>
+      <div class="f">
+        <label for="luckBirth">생년월일 <span class="hint">사주 오행 · 띠 (재미 요소)</span></label>
+        <input type="date" id="luckBirth" value="1990-05-15" min="1930-01-01" max="2012-12-31">
+      </div>
+      <button class="btn em block" type="button" id="luckGo">🔮 행운 색 · 길일 보기</button>
+      <div class="taste-out" id="luckOut" hidden></div>
+      <p class="disc">오행·간지는 생년 기준 계산으로 차량 성능과 무관한 재미 요소입니다. 실제 출고일은 판매점·등록 일정과 본인 사정으로 정하세요.</p>
+    </div>
+
+    <!-- 특가 strip -->
+    <div class="card">
+      <div class="card-h"><span class="idx">03</span><h2>이번 주 급매·특가</h2></div>
+      <p class="card-sub">조건이 바뀌면 바로 내려가는 자리입니다. 눌러서 할부금과 쇼츠 대본까지 확인하세요.</p>
+      <div class="grid" id="saleGrid" style="margin-top:9px"></div>
+    </div>
+
+    <!-- 앱 구성 -->
+    <div class="card">
+      <div class="card-h"><span class="idx">04</span><h2>이 앱에 담은 것</h2></div>
+      <div class="steps3">
+        <div class="s"><span class="n">1</span><span><b>성향 추천</b> — 첫 상담의 빙긋 웃음. 생년월일·MBTI·혈액형으로 색과 차종 제안</span></div>
+        <div class="s"><span class="n">2</span><span><b>매물·특가 필터</b> — 급매 / 패밀리 SUV / 하이브리드·전기 / 2천만 원 이하 원터치</span></div>
+        <div class="s"><span class="n">3</span><span><b>할부·리스·현금 계산</b> — 선납·기간·금리 넣으면 월 납입금과 총 이자 즉시</span></div>
+        <div class="s"><span class="n">4</span><span><b>30초 쇼츠 대본</b> — 차만 고르면 내레이션·제목·해시태그가 채널별로 나옴</span></div>
+        <div class="s"><span class="n">5</span><span><b>성능·보험 요약</b> — 점검일·전손·침수·사고 건수를 카드에 그대로 노출</span></div>
+        <div class="s"><span class="n">6</span><span><b>1분 상담 접수</b> — 이름·번호·희망차종만 넣으면 문자로 바로 보낼 양식 완성</span></div>
+      </div>
+      <button class="btn gold block" type="button" data-jump="contact">📝 1분 상담 접수하기</button>
+    </div>
+  </section>
+
+  <!-- ============ CARS ============ -->
+  <section class="pane" id="pane-cars" role="tabpanel" aria-label="매물·특가">
+    <div class="card">
+      <div class="card-h"><span class="idx">재고</span><h2 id="carsTitle">보유 매물 · 신차 특가</h2></div>
+      <p class="card-sub">모두 예시 차량입니다. 카드의 성능점검·보험이력은 실제 성능·상태점검기록부와 보험개발원 조회로 다시 확인하세요.</p>
+      <div class="filters" id="filters">
+        <button class="fchip" type="button" data-f="all" aria-pressed="true">전체 <span class="c" id="cAll"></span></button>
+        <button class="fchip" type="button" data-f="sale" aria-pressed="false">🔥 급매·특가 <span class="c" id="cSale"></span></button>
+        <button class="fchip" type="button" data-f="family" aria-pressed="false">🚙 패밀리 SUV <span class="c" id="cFamily"></span></button>
+        <button class="fchip" type="button" data-f="eco" aria-pressed="false">⚡ 하이브리드·전기 <span class="c" id="cEco"></span></button>
+        <button class="fchip" type="button" data-f="under20" aria-pressed="false">💎 2천만 원 이하 <span class="c" id="cUnder"></span></button>
+      </div>
+      <div class="grid" id="invGrid"></div>
+      <p class="disc">표시가는 보험·취득세·등록비 별도 기준이며, 실제 견적은 금융사 심사와 옵션에 따라 달라집니다. 신차 특가는 출고 시점·재고에 따라 바뀝니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ CALC ============ -->
+  <section class="pane" id="pane-calc" role="tabpanel" aria-label="할부 계산">
+    <div class="card">
+      <div class="card-h"><span class="idx">05</span><h2>할부 · 리스 · 현금 계산기</h2></div>
+      <p class="card-sub">고객 앞에서 3초. 차량가·선납·기간·금리만 넣으면 월 납입금과 총 이자가 바로 나옵니다.</p>
+
+      <div class="f">
+        <label for="calcCar">차량 선택 <span class="hint">고르면 차량가가 채워집니다</span></label>
+        <select id="calcCar"></select>
+      </div>
+      <div class="row2" style="margin-top:8px">
+        <div class="f" style="margin-top:0">
+          <label for="price">차량가 <span class="hint">만원</span></label>
+          <input type="number" id="price" value="1590" min="100" max="30000" step="10" inputmode="numeric">
+        </div>
+        <div class="f" style="margin-top:0">
+          <label for="down">선납금 <span class="hint">%</span></label>
+          <input type="number" id="down" value="10" min="0" max="80" step="5" inputmode="numeric">
+        </div>
+      </div>
+      <div class="f">
+        <span class="lab">할부 기간</span>
+        <div class="chips" id="termChips">
+          <label><input type="radio" name="term" value="12"><span>12개월</span></label>
+          <label><input type="radio" name="term" value="24"><span>24개월</span></label>
+          <label><input type="radio" name="term" value="36"><span>36개월</span></label>
+          <label><input type="radio" name="term" value="48"><span>48개월</span></label>
+          <label><input type="radio" name="term" value="60" checked><span>60개월</span></label>
+        </div>
+      </div>
+      <div class="f">
+        <label for="rate">연 이자율 <span class="hint">% · 금융사 심사 결과에 따름</span></label>
+        <input type="number" id="rate" value="6.5" min="0" max="25" step="0.1" inputmode="decimal">
+      </div>
+
+      <div class="odo" style="margin-top:12px">
+        <div class="k">MONTHLY PAYMENT · 월 예상 납입금</div>
+        <div class="v" id="calcPay">280,000<small>원</small></div>
+        <div class="s" id="calcSub">선납 159만 원 · 60개월 · 원리금균등</div>
+      </div>
+
+      <div class="cmp" id="cmp">
+        <div class="r on" data-row="inst"><span class="n">할부</span><span class="m" id="rInst">—</span><span class="t" id="tInst">총 이자 —</span></div>
+        <div class="r" data-row="lease"><span class="n">리스</span><span class="m" id="rLease">—</span><span class="t" id="tLease">잔존가치 —</span></div>
+        <div class="r" data-row="cash"><span class="n">현금</span><span class="m" id="rCash">—</span><span class="t" id="tCash">취득세 포함</span></div>
+      </div>
+
+      <div class="kv">
+        <div class="b"><span class="k">총 납입액 (할부)</span><span class="v" id="kTotal">—</span></div>
+        <div class="b"><span class="k">총 이자 (할부)</span><span class="v" id="kInterest">—</span></div>
+      </div>
+
+      <div class="note">계산은 참고용 추정입니다. 할부는 원리금균등 가정, 리스는 잔존가치(기간별 65·58·48·42·36%)와 보증금 0원 가정, 현금은 취득세 7%와 등록·번호판 등 약 35만 원을 더했습니다. 실제 조건은 금융사 심사·캐시백·프로모션에 따라 달라집니다.</div>
+      <button class="btn gold block" type="button" data-jump="contact">이 조건으로 상담 접수</button>
+    </div>
+  </section>
+
+  <!-- ============ SHORTS ============ -->
+  <section class="pane" id="pane-shorts" role="tabpanel" aria-label="쇼츠 대본">
+    <div class="card">
+      <div class="card-h"><span class="idx">06</span><h2>차량 30초 홍보 대본</h2></div>
+      <p class="card-sub">차만 고르면 30초 내레이션과 채널별 제목·해시태그가 나옵니다. 복사해서 쇼츠·틱톡·릴스·당근에 그대로 붙이세요.</p>
+      <div class="f">
+        <label for="shortCar">차량 선택</label>
+        <select id="shortCar"></select>
+      </div>
+      <button class="btn em block" type="button" id="shortGo">🎬 대본 만들기</button>
+      <div id="shortOut" style="margin-top:11px"></div>
+      <p class="disc">쇼츠는 문의 1건이 목적입니다. 첫 3초에 가격·연식·주행을 먼저 보여 주고, 설명란 첫 줄에 연락처를 넣으세요. '최저가'·'무사고 보증' 같은 단정 문구는 쓰지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="pane" id="pane-contact" role="tabpanel" aria-label="1분 상담">
+    <div class="card">
+      <div class="card-h"><span class="idx">07</span><h2>1분 시승·견적·내차팔기 상담</h2></div>
+      <p class="card-sub">이름과 번호만 남기면 담당자가 바로 연락드립니다. 샘플 앱이라 실제 접수는 저장되지 않고, 아래 문자가 완성됩니다.</p>
+
+      <div class="chips" id="modeChips" style="margin-top:9px">
+        <label><input type="radio" name="mode" value="buy" checked><span>🚗 차 구매·견적</span></label>
+        <label><input type="radio" name="mode" value="test"><span>🔑 시승 예약</span></label>
+        <label><input type="radio" name="mode" value="sell"><span>💰 내차팔기</span></label>
+      </div>
+
+      <div class="row2" style="margin-top:9px">
+        <div class="f" style="margin-top:0">
+          <label for="cName">고객명</label>
+          <input type="text" id="cName" placeholder="예: 김여수" autocomplete="name">
+        </div>
+        <div class="f" style="margin-top:0">
+          <label for="cPhone">연락처</label>
+          <input type="tel" id="cPhone" placeholder="010-1234-5678" inputmode="tel" autocomplete="tel">
+        </div>
+      </div>
+      <div class="f">
+        <label for="cWant" id="cWantLab">희망 차종</label>
+        <input type="text" id="cWant" placeholder="예: 쏘렌토 · 3천만 원대 SUV">
+      </div>
+      <div class="f">
+        <label for="cMemo">문의 내용 <span class="hint">선택</span></label>
+        <textarea id="cMemo" placeholder="예: 주말에 시승 가능한가요? 선납 20%로 견적 부탁드립니다."></textarea>
+      </div>
+      <button class="btn em block" type="button" id="contactGo">✍️ 접수 문장 만들기</button>
+      <div id="contactOut" class="result"></div>
+
+      <div class="sec-t">이렇게 진행됩니다</div>
+      <div class="steps3">
+        <div class="s"><span class="n">1</span><span>접수 → 담당자가 30분 안에 전화 (영업시간 09:00~20:00)</span></div>
+        <div class="s"><span class="n">2</span><span>성능·상태점검기록부와 보험이력 먼저 보내 드립니다</span></div>
+        <div class="s"><span class="n">3</span><span>시승 → 조건 확정 → 계약. 취득세·등록비까지 한 번에 안내</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="who">
+        <span class="av">👨‍💼</span>
+        <div class="b">
+          <div class="nm">홍길동 과장</div>
+          <div class="tg">OO모터스 · 중고차·신차 상담 (샘플)</div>
+          <a href="tel:010-0000-0000">📞 010-0000-0000</a>
+        </div>
+      </div>
+      <div class="acts2">
+        <a class="btn ghost" href="tel:010-0000-0000">📞 바로 전화</a>
+        <button class="btn ghost" type="button" id="copyPhone">📋 번호 복사</button>
+      </div>
+      <p class="disc">이 앱은 <b>홍보 시연용 샘플</b>입니다. 실제 영업에 쓰려면 사업자·상호·연락처·매물을 대표님 것으로 바꿔 제작합니다.</p>
+    </div>
+
+
+
+  <!-- 📞 전화 목록 일괄 입력 · AI비서 순차 연락 요청 -->
+  <section class="cl-sec" id="calllist">
+    <div class="cl-card">
+      <div class="cl-head">
+        <span class="cl-kicker">📞 순차 연락 요청</span>
+        <h2>전화할 명단을 <b>한 번에 정리</b>해 AI비서에 맡기기</h2>
+        <p class="cl-sub">명단을 담고 요청서를 복사해 AI비서 채팅에 보내면, 영업시간 중 순서대로 전화해 결과를 표로 보고합니다.</p>
+      </div>
+
+      <div class="cl-body">
+        <div class="cl-row">
+          <label class="cl-lab" for="clPurpose">① 통화 목적</label>
+          <select class="cl-sel" id="clPurpose">
+            <option value="시승 예약">시승 예약</option>
+            <option value="견적·할부 상담">견적 · 할부 상담</option>
+            <option value="내차팔기 시세 상담">내차팔기 시세 상담</option>
+            <option value="__custom">직접 입력</option>
+          </select>
+          <input class="cl-in cl-etc" id="clPurposeEtc" type="text" placeholder="직접 입력: 예) 법인 리스 견적" autocomplete="off" hidden>
+        </div>
+
+        <div class="cl-row">
+          <span class="cl-lab">② 발신 희망 시간대</span>
+          <div class="cl-seg" id="clWindow" role="group" aria-label="발신 희망 시간대">
+            <button type="button" class="on" data-cl-win="영업시간(10:00~17:00)">영업시간<em>10:00~17:00</em></button>
+            <button type="button" data-cl-win="오전(10:00~12:00)">오전<em>10:00~12:00</em></button>
+            <button type="button" data-cl-win="오후(14:00~17:00)">오후<em>14:00~17:00</em></button>
+          </div>
+        </div>
+
+        <div class="cl-row">
+          <span class="cl-lab">③ 대상 추가 — 한 건씩</span>
+          <div class="cl-addbox">
+            <div class="cl-addgrid">
+              <input class="cl-in" id="clName" type="text" placeholder="성함" autocomplete="off" maxlength="20">
+              <input class="cl-in" id="clPhone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="off" maxlength="18">
+            </div>
+            <input class="cl-in" id="clMemo" type="text" placeholder="메모 (선택) 예) 쏘렌토 3천만 원대 SUV" autocomplete="off" maxlength="60">
+            <button class="cl-add-btn" type="button" id="clAddBtn">＋ 명단에 담기</button>
+            <div class="cl-err" id="clErr"></div>
+          </div>
+          <details class="cl-paste">
+            <summary>📋 여러 줄 붙여넣기 (홍길동, 010-1234-5678, 메모)</summary>
+            <div class="cl-paste-in">
+              <textarea class="cl-ta" id="clBulk" placeholder="홍길동, 010-1234-5678, 예) 쏘렌토 3천만 원대 SUV&#10;김영희, 010-2222-3333, 메모&#10;박정수	010-4444-5555	메모"></textarea>
+              <button class="cl-add-btn" type="button" id="clBulkBtn">한 번에 담기</button>
+              <p class="cl-hint">쉼표·탭·띄어쓰기로 나눠도 됩니다. 전화번호가 없는 줄은 건너뜁니다.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="cl-list-head">
+          <b class="cl-count">통화 명단 <span id="clCount">0</span> / 30</b>
+          <button class="cl-clear" type="button" id="clClear" hidden>전체 비우기</button>
+        </div>
+        <ol class="cl-list" id="clList"></ol>
+        <p class="cl-empty" id="clEmpty">아직 명단이 비어 있습니다. 위에서 한 건씩 담거나, 여러 줄을 붙여넣어 주세요.</p>
+
+        <div class="cl-actions">
+          <button class="cl-btn cl-copy" type="button" id="clCopy">📋 AI비서에 보낼 요청서 복사</button>
+          <button class="cl-btn cl-csv" type="button" id="clCsv">📥 명단 CSV 내려받기</button>
+        </div>
+
+        <p class="cl-honest">정적 화면에서 자동 발신되지 않으며, 복사한 요청서를 AI비서 채팅에 붙여 넣으면 AI비서가 영업시간에 순차 통화 후 결과를 보고합니다.</p>
+        <p class="cl-save">명단은 이 화면(내 기기)에만 저장되고 저절로 밖으로 나가지 않습니다. 지우면 바로 사라집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cl-ov" id="clOv" hidden>
+    <div class="cl-sheet" role="dialog" aria-modal="true" aria-labelledby="clSheetTitle">
+      <div class="cl-sheet-top">
+        <h2 id="clSheetTitle">📋 AI비서에 보낼 요청서</h2>
+        <button class="cl-x" type="button" id="clSheetClose" aria-label="닫기">✕</button>
+      </div>
+      <p class="cl-sheet-note">아래 글을 길게 눌러 전체를 선택해 복사한 뒤, AI비서 채팅에 붙여넣어 보내 주세요.</p>
+      <textarea class="cl-sheet-ta" id="clSheetTa" readonly></textarea>
+      <div class="cl-sheet-btns">
+        <button class="cb" type="button" id="clSheetCopy">📋 다시 복사</button>
+        <button class="cc" type="button" id="clSheetClose2">닫기</button>
+      </div>
+    </div>
+  </div>
+    <footer class="foot">
+      <div class="brandline">샘플 OO모터스</div>
+      <b>홍길동 과장</b> · 010-0000-0000 · 여수 (샘플 표기)<br>
+      차량·가격·성능점검·보험이력은 모두 예시 값이며 실제 매물 정보가 아닙니다. 거래 조건과 표시·광고의 최종 확인 책임은 판매자(사업자)에게 있습니다.<br>
+      © 2026 wangpro 홍보제작소 · 샘플 앱
+      <a class="promo" href="https://wangpro.kr/promo/"><span>이 앱을 <b>내 이름·내 매물</b>로 바꾸고 싶다면</span><span class="ar">제작 신청 →</span></a>
+    </footer>
+  </section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- data ---------- */
+  var STORE_KEY = "auto_v1";
+  var CARS = [
+    {id:"avante", kind:"중고", name:"아반떼 CN7 1.6 가솔린 스마트", year:2022, km:38200, price:1590, body:"세단", fuel:"가솔린", color:"화이트", hex:"#EDEDE7",
+     badges:["무사고","1인신조"], insp:{d:"2026.11.18", v:"정상", ok:true}, ins:{all:0, water:0, acc:0, owner:1},
+     tags:{sale:false,family:false,eco:false,under20:true}, line:"연비 15.4km/L · 스마트크루즈 · 후방카메라"},
+    {id:"sorento", kind:"중고", name:"쏘렌토 MQ4 2.2 디젤 시그니처", year:2021, km:71400, price:3290, body:"SUV", fuel:"디젤", color:"블랙", hex:"#1C1F22",
+     badges:["무사고"], insp:{d:"2026.11.05", v:"정상", ok:true}, ins:{all:0, water:0, acc:1, owner:2},
+     tags:{sale:true,family:true,eco:false,under20:false}, line:"6인승 · 파노라마선루프 · 통풍시트"},
+    {id:"tucson", kind:"중고", name:"투싼 NX4 1.6 터보 프레스티지", year:2022, km:45100, price:2480, body:"SUV", fuel:"가솔린", color:"실버", hex:"#C9CDD1",
+     badges:["무사고"], insp:{d:"2026.12.02", v:"정상", ok:true}, ins:{all:0, water:0, acc:0, owner:1},
+     tags:{sale:false,family:true,eco:false,under20:false}, line:"하이패스 · 스마트폰 무선충전 · 18인치 휠"},
+    {id:"grandeur", kind:"중고", name:"그랜저 IG 2.5 프리미엄", year:2020, km:92300, price:1890, body:"세단", fuel:"가솔린", color:"네이비", hex:"#23334F",
+     badges:["1인신조"], insp:{d:"2026.10.28", v:"양호", ok:false}, ins:{all:0, water:0, acc:1, owner:1},
+     tags:{sale:false,family:false,eco:false,under20:true}, line:"타이어 60% (교체 권장) · 앞범퍼 도색 이력"},
+    {id:"ioniq5", kind:"중고", name:"아이오닉5 롱레인지 프레스티지", year:2022, km:54600, price:3450, body:"SUV", fuel:"전기", color:"그린", hex:"#2F6B5A",
+     badges:["무사고"], insp:{d:"2026.11.25", v:"배터리 SOH 96%", ok:true}, ins:{all:0, water:0, acc:0, owner:1},
+     tags:{sale:false,family:false,eco:true,under20:false}, line:"1회 충전 429km · V2L · 급속충전 어댑터 포함"},
+    {id:"k5", kind:"중고", name:"K5 DL3 2.0 LPG 프레스티지", year:2021, km:60800, price:1750, body:"세단", fuel:"LPG", color:"화이트", hex:"#EDEDE7",
+     badges:["급매"], insp:{d:"2026.11.12", v:"정상", ok:true}, ins:{all:0, water:0, acc:1, owner:2},
+     tags:{sale:true,family:false,eco:false,under20:true}, line:"LPG 연료비 절감 · 앞좌석 열선 · 후방 감지"},
+    {id:"bmw320i", kind:"중고", name:"BMW 320i M 스포츠 (수입)", year:2021, km:42700, price:3890, body:"세단", fuel:"가솔린", color:"블랙", hex:"#1C1F22",
+     badges:["무사고","1인신조"], insp:{d:"2026.11.20", v:"정상", ok:true}, ins:{all:0, water:0, acc:0, owner:1},
+     tags:{sale:false,family:false,eco:false,under20:false}, line:"M 스포츠 패키지 · 서비스 이력 전체 · 19인치"},
+    {id:"carnival", kind:"중고", name:"카니발 KA4 1.6 하이브리드 시그니처", year:2023, km:38900, price:3740, body:"SUV", fuel:"하이브리드", color:"화이트", hex:"#EDEDE7",
+     badges:["무사고"], insp:{d:"2026.12.05", v:"정상", ok:true}, ins:{all:0, water:0, acc:0, owner:1},
+     tags:{sale:false,family:true,eco:true,under20:false}, line:"9인승 · 전동 슬라이딩도어 · 후석 모니터"},
+    {id:"gn7", kind:"신차특가", name:"그랜저 GN7 2.5 프리미엄 (즉시출고)", year:2026, km:0, price:3590, was:3890, body:"세단", fuel:"가솔린", color:"샴페인골드", hex:"#C8B586",
+     badges:["신차","즉시출고"], insp:{d:"출고 전 점검", v:"신차 PDI", ok:true}, ins:{all:0, water:0, acc:0, owner:0},
+     tags:{sale:true,family:false,eco:false,under20:false}, line:"이달 출고 조건 · 캐시백 별도 문의 · 색상 3종"},
+    {id:"ev6", kind:"신차특가", name:"EV6 롱레인지 에어 (즉시출고)", year:2026, km:0, price:5190, was:5490, body:"SUV", fuel:"전기", color:"실버", hex:"#C9CDD1",
+     badges:["신차","즉시출고"], insp:{d:"출고 전 점검", v:"신차 PDI", ok:true}, ins:{all:0, water:0, acc:0, owner:0},
+     tags:{sale:true,family:false,eco:true,under20:false}, line:"1회 충전 475km · 800V 초급속 · 보조금 상담"}
+  ];
+
+  var COLORS = {
+    "화이트":"#EDEDE7", "실버":"#C9CDD1", "블랙":"#1C1F22", "네이비":"#23334F",
+    "그린":"#2F6B5A", "샴페인골드":"#C8B586", "레드로즈":"#9E3B36"
+  };
+  var ELEM = {
+    "목":{colors:["그린","실버"], body:"SUV", ico:"🌳", line:"나무처럼 뻗는 기운 · 넓은 트렁크와 확장성"},
+    "화":{colors:["레드로즈","샴페인골드"], body:"세단", ico:"🔥", line:"불의 기운 · 존재감과 화려한 색이 도화를 살립니다"},
+    "토":{colors:["샴페인골드","화이트"], body:"SUV", ico:"⛰️", line:"흙의 기운 · 묵직한 차체와 안정감"},
+    "금":{colors:["화이트","실버"], body:"세단", ico:"⚔️", line:"쇠의 기운 · 결단과 깔끔한 무채색"},
+    "수":{colors:["블랙","네이비"], body:"하이브리드", ico:"💧", line:"물의 기운 · 유연하고 조용한 주행"}
+  };
+  var BODY_LABEL = {"세단":"세단","SUV":"SUV","하이브리드":"하이브리드","전기":"전기차"};
+  var MBTI = {
+    E:{body:"SUV", colors:["레드로즈","샴페인골드"], why:"사람 앞에 서는 기운 — 눈에 띄는 색이 유리"},
+    I:{body:"세단", colors:["화이트","실버"], why:"혼자만의 정숙한 공간 — 무채색이 편안"},
+    N:{body:"전기", colors:["그린","네이비"], why:"새것을 먼저 보는 눈 — 전기차가 어울림"},
+    S:{body:"하이브리드", colors:["화이트","실버"], why:"검증된 실용 — 연비와 유지비를 먼저"},
+    T:{body:"세단", colors:["블랙","실버"], why:"숫자로 따지는 주행·효율 — 단단한 세단"},
+    F:{body:"SUV", colors:["화이트","샴페인골드"], why:"가족과 사람이 먼저 — 넓은 실내"},
+    J:{body:"세단", colors:["네이비","블랙"], why:"계획과 정돈 — 흔들림 없는 색"},
+    P:{body:"SUV", colors:["그린","실버"], why:"주말에 떠나는 자유 — 레저에 맞는 SUV"}
+  };
+  var BLOOD = {
+    A:{body:"세단", colors:["화이트","실버"], why:"꼼꼼함 — 신뢰감 있는 무채색"},
+    B:{body:"SUV", colors:["그린","레드로즈"], why:"개성 — 남들과 다른 색을 골라도 소화"},
+    O:{body:"SUV", colors:["네이비","블랙"], why:"추진력 — 묵직한 색이 리더십과 맞음"},
+    AB:{body:"전기", colors:["샴페인골드","화이트"], why:"남다른 취향 — 희소한 색이 잘 어울림"}
+  };
+  var ZODIAC = ["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+  var HEAVEN = ["갑","을","병","정","무","기","경","신","임","계"];
+  var HEAVEN_ELEM = ["목","목","화","화","토","토","금","금","수","수"];
+  var RV = {12:65, 24:58, 36:48, 48:42, 60:36};
+
+  /* ---------- helpers ---------- */
+  function $(s,r){ return (r||document).querySelector(s); }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function won(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function man(p){ return p.toLocaleString("ko-KR"); }
+  function kmText(k){ return k > 0 ? (k/10000).toFixed(1) + "만km" : "신차"; }
+  function carById(id){ for(var i=0;i<CARS.length;i++){ if(CARS[i].id===id) return CARS[i]; } return null; }
+
+  var toastT = null;
+  function toast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    if(toastT) clearTimeout(toastT);
+    toastT = setTimeout(function(){ t.classList.remove("on"); }, 1800);
+  }
+  function copyText(text, okMsg, srcEl){
+    var done = function(){ toast(okMsg || "복사했어요. 붙여넣기 하세요."); };
+    var fallback = function(){
+      if(srcEl){ try{ selectEl(srcEl); }catch(e){} }
+      toast("복사가 막히면 글자를 길게 눌러 복사하세요.");
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ legacy(); });
+    } else { legacy(); }
+    function legacy(){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly","");
+        ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = false;
+        try{ ok = document.execCommand("copy"); }catch(e2){ ok = false; }
+        ta.parentNode.removeChild(ta);
+        if(ok) done(); else fallback();
+      }catch(e){
+        fallback();
+      }
+    }
+  }
+  function selectEl(el){
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+  }
+
+  /* storage (mini-app keeps localStorage; on plain web it still works) */
+  var mem = {};
+  function save(k,v){ try{ localStorage.setItem(STORE_KEY+"_"+k, v); }catch(e){ mem[k]=v; } }
+  function load(k){ try{ var v = localStorage.getItem(STORE_KEY+"_"+k); return v===null ? (mem[k]||null) : v; }catch(e){ return mem[k]||null; } }
+
+  /* ---------- finance ---------- */
+  function inst(priceMan, downPct, months, ratePct){
+    var A = priceMan * 10000 * (1 - downPct/100);
+    var r = ratePct/100/12;
+    var m = r > 0 ? A*r/(1-Math.pow(1+r,-months)) : A/months;
+    var total = m*months;
+    return {princ:A, m:m, total:total, interest:total-A};
+  }
+  function lease(priceMan, downPct, months, ratePct){
+    var A = priceMan * 10000 * (1 - downPct/100);
+    var rvPct = RV[months] || 42;
+    var RVv = priceMan * 10000 * rvPct/100;
+    var r = ratePct/100/12;
+    var m = (A - RVv)/months + (A + RVv)/2 * r;
+    return {rvPct:rvPct, rv:RVv, m:m, total:m*months};
+  }
+  function cash(priceMan){
+    var car = priceMan * 10000;
+    var tax = Math.round(car * 0.07);
+    var reg = 350000;
+    return {car:car, tax:tax, reg:reg, total:car+tax+reg};
+  }
+
+  /* ---------- gauge ---------- */
+  function buildTicks(){
+    var g = $("#gTicks");
+    if(!g) return;
+    var out = "";
+    for(var i=0;i<=20;i++){
+      var a = Math.PI - (i/20)*Math.PI;
+      var maj = i%5===0;
+      var r1 = maj ? 62 : 66, r2 = 72;
+      var x1 = 110 + r1*Math.cos(a), y1 = 118 - r1*Math.sin(a);
+      var x2 = 110 + r2*Math.cos(a), y2 = 118 - r2*Math.sin(a);
+      out += '<line class="tick'+(maj?' maj':'')+'" x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"/>';
+    }
+    g.innerHTML = out;
+  }
+  function setGauge(pay){
+    var lo = 150000, hi = 1200000;
+    var p = Math.max(0, Math.min(1, (pay - lo)/(hi - lo)));
+    var fill = $("#gFill");
+    if(fill){
+      var len = Math.PI*80;
+      fill.setAttribute("stroke-dasharray", (len*p).toFixed(1)+" 999");
+    }
+    var nd = $("#gNeedle");
+    if(nd) nd.setAttribute("transform","rotate("+(-90 + 180*p).toFixed(1)+" 110 118)");
+  }
+
+  /* ---------- hero ---------- */
+  function heroDefault(){
+    var c = carById("avante");
+    var f = inst(c.price, 10, 60, 6.5);
+    $("#heroPay").innerHTML = won(Math.round(f.m/1000)*1000) + "<small>원</small>";
+    $("#heroSub").textContent = "아반떼 CN7 · 선납 10% · 60개월 · 연 6.5%";
+    setGauge(f.m);
+  }
+
+  /* ---------- stats ---------- */
+  function stats(){
+    var clean = 0, sale = 0;
+    CARS.forEach(function(c){ if(c.ins.all===0 && c.ins.water===0 && c.ins.acc===0) clean++; if(c.tags.sale) sale++; });
+    $("#stCount").innerHTML = CARS.length + "<em>대</em>";
+    $("#stClean").innerHTML = clean + "<em>대</em>";
+    $("#stSale").innerHTML = sale + "<em>대</em>";
+    $("#cAll").textContent = CARS.length;
+    var nSale=0,nFam=0,nEco=0,nUnder=0;
+    CARS.forEach(function(c){ if(c.tags.sale)nSale++; if(c.tags.family)nFam++; if(c.tags.eco)nEco++; if(c.tags.under20)nUnder++; });
+    $("#cSale").textContent = nSale; $("#cFamily").textContent = nFam; $("#cEco").textContent = nEco; $("#cUnder").textContent = nUnder;
+  }
+
+  /* ---------- car art ---------- */
+  function carSVG(){
+    return '<svg viewBox="0 0 260 92" aria-hidden="true">'
+      + '<line x1="12" y1="80" x2="248" y2="80" stroke="rgba(13,59,52,.22)" stroke-width="1.4" stroke-dasharray="4 5"/>'
+      + '<path d="M24 76v-9c0-6 4-10 11-11l14-3 15-13c3-2.6 6.5-4 11-4h56c6 0 11 2 15 6l17 15 26 4c8 1.4 12 5 12 11v4z" fill="rgba(28,107,93,.16)" stroke="#0D3B34" stroke-width="2.1" stroke-linejoin="round"/>'
+      + '<path d="M68 52 L78 40 H128 L140 52 Z" fill="rgba(212,175,55,.32)" stroke="#0D3B34" stroke-width="1.4" stroke-linejoin="round"/>'
+      + '<path d="M93 40 V52 M116 40 V52" stroke="#0D3B34" stroke-width="1.5" opacity=".75"/>'
+      + '<circle cx="78" cy="76" r="10.5" fill="#0B2A25" stroke="#D4AF37" stroke-width="2.4"/><circle cx="78" cy="76" r="4" fill="#D4AF37"/>'
+      + '<circle cx="190" cy="76" r="10.5" fill="#0B2A25" stroke="#D4AF37" stroke-width="2.4"/><circle cx="190" cy="76" r="4" fill="#D4AF37"/>'
+      + '<path d="M150 70h28" stroke="#D4AF37" stroke-width="2.4" stroke-linecap="round"/>'
+      + '</svg>';
+  }
+
+  /* ---------- inventory ---------- */
+  function badgeHTML(c){
+    var out = "";
+    if(c.kind === "신차특가") out += '<span class="badge new">신차특가</span>';
+    c.badges.forEach(function(b){
+      var cls = "badge";
+      if(b === "급매") cls += " sale";
+      out += '<span class="'+cls+'">'+b+'</span>';
+    });
+    return out;
+  }
+  function specHTML(c){
+    var insAcc = c.ins.acc === 0 ? "사고 0건" : "사고 " + c.ins.acc + "건";
+    var accCls = c.ins.acc === 0 ? "ok" : "warn";
+    var inspCls = c.insp.ok ? "ok" : "warn";
+    return '<div class="spec">'
+      + '<div class="s"><span class="k">성능·상태점검</span><span class="v '+inspCls+'">'+c.insp.d+' · '+c.insp.v+'</span></div>'
+      + '<div class="s"><span class="k">보험이력</span><span class="v '+accCls+'">전손0 · 침수0 · '+insAcc+'</span></div>'
+      + '</div>';
+  }
+  function carCard(c, withActions){
+    var priceHTML = (c.was ? '<span class="was">정가 ' + man(c.was) + '만원</span>' : '') + man(c.price) + '<small>만원</small>';
+    var meta = (c.kind === "신차특가" ? "신차 · 즉시출고" : c.year + "년 · " + kmText(c.km)) + " · " + c.fuel + " · " + c.body;
+    var acts = withActions === false ? '' :
+      '<div class="acts">'
+      + '<button class="btn ghost sm" type="button" data-act="calc" data-id="'+c.id+'">할부</button>'
+      + '<button class="btn ghost sm" type="button" data-act="shorts" data-id="'+c.id+'">대본</button>'
+      + '<button class="btn em sm" type="button" data-act="ask" data-id="'+c.id+'">문의</button>'
+      + '</div>';
+    return '<article class="car" data-id="'+c.id+'">'
+      + '<div class="shot"><div class="fl">'+badgeHTML(c)+'</div>'+carSVG()+'</div>'
+      + '<div class="body">'
+      + '<div class="title">'+c.name+'</div>'
+      + '<div class="meta">'+meta+' · '+c.color+'</div>'
+      + specHTML(c)
+      + '<div class="meta" style="font-size:11.2px">'+c.line+'</div>'
+      + '<div class="foot"><div class="price">'+priceHTML+'</div>'+acts+'</div>'
+      + '</div></article>';
+  }
+  var filter = "all";
+  function matchFilter(c){
+    if(filter === "all") return true;
+    return !!c.tags[filter];
+  }
+  function renderInv(){
+    var list = CARS.filter(matchFilter);
+    var g = $("#invGrid");
+    if(!list.length){ g.innerHTML = '<div class="empty">조건에 맞는 차가 없습니다. 다른 필터를 눌러 보세요.</div>'; return; }
+    g.innerHTML = list.map(function(c){ return carCard(c); }).join("");
+  }
+  function renderSale(){
+    var list = CARS.filter(function(c){ return c.tags.sale; });
+    $("#saleGrid").innerHTML = list.map(function(c){ return carCard(c); }).join("");
+  }
+
+  /* ---------- taste ---------- */
+  function calcTaste(){
+    var birth = $("#birth").value;
+    var mbti = $("#mbti").value;
+    var bloodEl = document.querySelector('input[name="blood"]:checked');
+    var blood = bloodEl ? bloodEl.value : "O";
+
+    var score = {"세단":0,"SUV":0,"하이브리드":0,"전기":0};
+    var cscore = {};
+    Object.keys(COLORS).forEach(function(k){ cscore[k]=0; });
+    var why = [];
+    var elem = null, zodiac = null, heaven = null;
+
+    if(birth && birth.length >= 4){
+      var y = parseInt(birth.slice(0,4), 10);
+      if(!isNaN(y)){
+        var hi = ((y - 4) % 10 + 10) % 10;
+        heaven = HEAVEN[hi];
+        elem = HEAVEN_ELEM[hi];
+        var zi = ((y - 4) % 12 + 12) % 12;
+        zodiac = ZODIAC[zi];
+        score[ELEM[elem].body] += 3;
+        ELEM[elem].colors.forEach(function(c,i){ cscore[c] += (i===0?2:1); });
+        why.push({n:"사주", t:(heaven + elem + "년 · " + zodiac + "띠") + " → " + elem + " 기운. " + ELEM[elem].line});
+      }
+    }
+    if(mbti && mbti.length === 4){
+      for(var i=0;i<4;i++){
+        var d = MBTI[mbti.charAt(i)];
+        if(!d) continue;
+        score[d.body] += 1;
+        d.colors.forEach(function(c,k){ cscore[c] += (k===0?1:0.5); });
+        why.push({n:"MBTI", t:mbti.charAt(i) + " — " + d.why});
+      }
+    }
+    if(blood && BLOOD[blood]){
+      var b = BLOOD[blood];
+      score[b.body] += 1.5;
+      b.colors.forEach(function(c,k){ cscore[c] += (k===0?1:0.5); });
+      why.push({n:"혈액형", t:blood + "형 — " + b.why});
+    }
+
+    var bodies = Object.keys(score).sort(function(a,b){ return score[b]-score[a]; });
+    var main = bodies[0];
+    var second = (score[bodies[1]] >= score[main] - 0.5 && score[bodies[1]] > 0) ? bodies[1] : null;
+    var cols = Object.keys(cscore).sort(function(a,b){ return cscore[b]-cscore[a]; }).filter(function(k){ return cscore[k] > 0; });
+    if(!cols.length) cols = ["화이트","블랙"];
+    var mainCols = cols.slice(0,2);
+
+    /* matching cars */
+    var scored = CARS.map(function(c){
+      var s = 0;
+      if(c.body === main) s += 3;
+      else if(c.body === "SUV" && main === "SUV") s += 3;
+      if((main === "하이브리드" && (c.fuel === "하이브리드")) || (main === "전기" && c.fuel === "전기")) s += 3;
+      else if(main === "세단" && c.body === "세단") s += 2;
+      if(mainCols.indexOf(c.color) >= 0) s += 2;
+      if(second && c.body === second) s += 1;
+      if(c.tags.sale) s += 0.3;
+      return {c:c, s:s};
+    }).sort(function(a,b){ return b.s-a.s; }).slice(0,3);
+
+    var res = {
+      main:main, second:second, colors:mainCols, why:why, elem:elem, heaven:heaven, zodiac:zodiac,
+      blood:blood, mbti:mbti, birth:birth, cars:scored.map(function(x){ return x.c.id; })
+    };
+    return res;
+  }
+  function bodyColorHint(body){
+    return BODY_LABEL[body] || body;
+  }
+  function renderTaste(res){
+    var out = $("#tasteOut");
+    var cico = {"세단":"🚘","SUV":"🚙","하이브리드":"🔋","전기":"⚡"};
+    var sw = res.colors.map(function(c){
+      return '<span class="sw"><i style="background:'+(COLORS[c]||"#ccc")+'"></i>'+c+'</span>';
+    }).join("");
+    var why = res.why.map(function(w,i){
+      return '<div><span class="n">'+(i+1)+'</span><span><b>'+w.n+'</b> · '+w.t+'</span></div>';
+    }).join("");
+    var cars = res.cars.map(function(id){
+      var c = carById(id);
+      return '<div class="row"><div class="nm">'+c.name+'<small>'+c.year+'년 · '+kmText(c.km)+' · '+c.fuel+' · '+c.color+'</small></div>'
+        + '<div class="pr">'+man(c.price)+'만</div>'
+        + '<button class="btn ghost sm" type="button" data-act="calc" data-id="'+c.id+'">할부</button></div>';
+    }).join("");
+
+    out.hidden = false;
+    out.innerHTML =
+      '<div class="taste-hero"><div class="ico">'+cico[res.main]+'</div><div class="b">'
+      + '<div class="k">오늘의 추천 차종</div>'
+      + '<div class="v">'+bodyColorHint(res.main)+(res.second ? ' <em>·</em> '+bodyColorHint(res.second) : '')+'</div></div></div>'
+      + '<div class="swatch-row">'+sw+'</div>'
+      + '<div class="why">'+why+'</div>'
+      + '<div class="sec-t">이 성향에 맞는 매물</div>'
+      + '<div class="match">'+cars+'</div>'
+      + '<div class="acts2"><button class="btn ghost" type="button" id="tasteCopy">📋 추천 결과 복사</button>'
+      + '<button class="btn gold" type="button" data-jump="contact" data-want="'+res.main+'">이 차로 상담</button></div>';
+
+    var text = "[OO모터스 성향 추천]\n"
+      + (res.birth ? "생년월일 " + res.birth + " (" + (res.heaven||"") + (res.elem||"") + "년·" + (res.zodiac||"") + "띠)\n" : "")
+      + (res.mbti ? "MBTI " + res.mbti + " · " : "") + "혈액형 " + res.blood + "형\n"
+      + "→ 추천 차종: " + bodyColorHint(res.main) + (res.second ? " / " + bodyColorHint(res.second) : "") + "\n"
+      + "→ 어울리는 색: " + res.colors.join(", ") + "\n"
+      + "→ 추천 매물: " + res.cars.map(function(id){ var c = carById(id); return c.name + " " + man(c.price) + "만원"; }).join(" / ") + "\n"
+      + "재미로 보는 참고용입니다. 시승 상담 010-0000-0000 (샘플)";
+    bind(out);
+    var cp = $("#tasteCopy");
+    if(cp) cp.addEventListener("click", function(){ copyText(text, "추천 결과를 복사했어요.", out); });
+  }
+
+  /* ---------- calc ---------- */
+  function fillCarSelects(){
+    var opts = CARS.map(function(c){
+      return '<option value="'+c.id+'">'+c.name+' · ' + man(c.price) + '만원</option>';
+    }).join("");
+    $("#calcCar").innerHTML = '<option value="">직접 입력</option>' + opts;
+    $("#shortCar").innerHTML = opts;
+    $("#calcCar").value = "avante";
+    $("#shortCar").value = "avante";
+  }
+  function curTerm(){
+    var el = document.querySelector('input[name="term"]:checked');
+    return el ? parseInt(el.value, 10) : 60;
+  }
+  function readNum(id, def){
+    var v = parseFloat(($("#"+id).value || "").replace(/[, ]/g,""));
+    return isNaN(v) ? def : v;
+  }
+  function updateCalc(){
+    var price = Math.max(100, Math.min(30000, readNum("price", 1590)));
+    var down = Math.max(0, Math.min(80, readNum("down", 10)));
+    var rate = Math.max(0, Math.min(25, readNum("rate", 6.5)));
+    var months = curTerm();
+
+    var f = inst(price, down, months, rate);
+    var L = lease(price, down, months, rate);
+    var C = cash(price);
+
+    $("#calcPay").innerHTML = won(f.m) + '<small>원</small>';
+    $("#calcSub").textContent = "선납 " + man(Math.round(f.princ ? (price*10000 - f.princ)/10000 : 0)) + "만 원 · " + months + "개월 · 원리금균등";
+
+    $("#rInst").innerHTML = won(f.m) + '<small>원/월</small>';
+    $("#tInst").textContent = "총 이자 " + won(f.interest) + "원";
+    $("#rLease").innerHTML = won(L.m) + '<small>원/월</small>';
+    $("#tLease").textContent = "잔존 " + L.rvPct + "% · " + man(Math.round(L.rv/10000)) + "만원";
+    $("#rCash").innerHTML = man(Math.round(C.total/10000)) + '<small>만원</small>';
+    $("#tCash").textContent = "취득세 " + man(Math.round(C.tax/10000)) + "만 + 등록 35만";
+
+    $("#kTotal").innerHTML = won(f.total) + '<small>원</small>';
+    $("#kInterest").innerHTML = won(f.interest) + '<small>원</small>';
+
+    $$("#cmp .r").forEach(function(r){
+      r.classList.toggle("on", r.getAttribute("data-row") === "inst");
+    });
+    save("calc", JSON.stringify({car:$("#calcCar").value, price:price, down:down, rate:rate, months:months}));
+  }
+
+  /* ---------- shorts ---------- */
+  function shortsText(c){
+    var f = inst(c.price, 10, 60, 6.5);
+    var monthly = Math.round(f.m/10000);
+    var accTxt = c.ins.acc === 0 ? "사고 이력 없음" : "사고 " + c.ins.acc + "건(경미)";
+    var t1 = c.kind === "신차특가"
+      ? c.name.split(" (")[0] + ", 이번 달 출고 조건 " + man(c.price) + "만 원입니다."
+      : c.year + "년식 " + c.name + ", " + man(c.price) + "만 원입니다.";
+    var t2 = c.kind === "신차특가"
+      ? "정가 " + man(c.was || c.price) + "만 원에서 특가로 내려왔고, 색상 3종 바로 출고됩니다."
+      : "주행 " + kmText(c.km) + ", " + c.fuel + " " + c.body + "입니다. " + c.line + ".";
+    var t3 = "성능·상태점검 " + c.insp.d + " " + c.insp.v + ", 보험 " + accTxt + ", 전손·침수 0건. 기록부 먼저 보내 드립니다.";
+    var t4 = "선납 10%, 60개월 기준이면 월 " + man(monthly) + "만 원대. 본인 조건으로 다시 계산해 드립니다.";
+    var t5 = "여수 OO모터스 홍길동 과장, 010-0000-0000. 시승 예약 받습니다.";
+
+    var body = "[0~3초] " + t1 + "\n"
+      + "[3~10초] " + t2 + "\n"
+      + "[10~20초] " + t3 + "\n"
+      + "[20~26초] " + t4 + "\n"
+      + "[26~30초] " + t5;
+    return body;
+  }
+  function hashtags(c, ch){
+    var short = c.name.split(" ")[0];
+    var base = ["여수중고차","OO모터스","중고차","자동차"];
+    var yt = ["#" + short, "#여수신차", "#중고차추천", "#할부중고차", "#여수자동차", "#시승예약", "#wangpro오토"];
+    var tt = ["#카스타그램", "#틱톡자동차", "#중고차스타그램", "#" + short + "추천", "#여수", "#차스타그램"];
+    var ig = ["#자동차스타그램", "#" + short, "#중고차매매", "#여수중고차", "#신차", "#카리그램", "#오늘의차", "#차구매"];
+    var dg = ["여수 중고차", "여수 " + short, "여수 시승", "여수 자동차 매매"];
+    if(ch === "yt") return (base.concat(yt).map(function(t){ return t.charAt(0)==="#" ? t : "#"+t; })).join(" ");
+    if(ch === "tt") return tt.concat(base.map(function(t){ return "#"+t; })).join(" ");
+    if(ch === "ig") return ig.concat(base.map(function(t){ return "#"+t; })).join(" ");
+    return dg.join(" · ");
+  }
+  function renderShorts(c){
+    var f = inst(c.price, 10, 60, 6.5);
+    var title = "🔥 " + c.name + " " + man(c.price) + "만원 · " + c.color + " " + c.fuel;
+    var out = $("#shortOut");
+    out.innerHTML =
+      '<div class="out"><div class="h"><span class="t">🎙️ 30초 내레이션 대본</span><button class="copybtn cp" type="button" data-copy="script">복사</button></div>'
+      + '<pre>' + shortsText(c) + '</pre></div>'
+      + '<div class="out"><div class="h"><span class="t">▶️ 유튜브 쇼츠</span><button class="copybtn cp" type="button" data-copy="yt">복사</button></div>'
+      + '<pre>' + title + '\n' + hashtags(c,"yt") + '</pre></div>'
+      + '<div class="out"><div class="h"><span class="t">🎵 틱톡</span><button class="copybtn cp" type="button" data-copy="tt">복사</button></div>'
+      + '<pre>' + title.replace("🔥 ","") + '\n' + hashtags(c,"tt") + '</pre></div>'
+      + '<div class="out"><div class="h"><span class="t">📸 인스타 릴스</span><button class="copybtn cp" type="button" data-copy="ig">복사</button></div>'
+      + '<pre>' + title.replace("🔥 ","") + ' · 시승 문의 DM\n' + hashtags(c,"ig") + '</pre></div>'
+      + '<div class="out"><div class="h"><span class="t">🥕 당근 (해시태그 대신 동네·차종 키워드)</span><button class="copybtn cp" type="button" data-copy="dg">복사</button></div>'
+      + '<pre>' + c.name + ' ' + man(c.price) + '만원 · ' + kmText(c.km) + ' · ' + c.color + '\n' + hashtags(c,"dg") + '\n성능점검·보험이력 확인 후 연락 주세요. 010-0000-0000</pre></div>'
+      + '<p class="disc">월 ' + man(Math.round(f.m/10000)) + '만 원은 선납 10%·60개월·연 6.5% 가정값입니다. 영상 설명란에도 "조건은 금융사 심사에 따라 달라집니다"를 넣어 주세요.</p>';
+    $$("#shortOut .cp").forEach(function(b){
+      b.addEventListener("click", function(){
+        var k = b.getAttribute("data-copy");
+        var txt = k === "script" ? shortsText(c)
+          : k === "dg" ? (c.name + ' ' + man(c.price) + '만원 · ' + kmText(c.km) + ' · ' + c.color + '\n' + hashtags(c,"dg") + '\n성능점검·보험이력 확인 후 연락 주세요. 010-0000-0000')
+          : (k === "yt" ? title + '\n' : title.replace("🔥 ","") + (k==="ig" ? ' · 시승 문의 DM\n' : '\n')) + hashtags(c,k);
+        copyText(txt, "복사했어요. 그대로 붙여넣으세요.", b.parentNode.querySelector("pre"));
+      });
+    });
+  }
+
+  /* ---------- contact ---------- */
+  function contactText(){
+    var modeEl = document.querySelector('input[name="mode"]:checked');
+    var mode = modeEl ? modeEl.value : "buy";
+    var mLabel = mode === "sell" ? "내차팔기" : mode === "test" ? "시승 예약" : "차 구매·견적";
+    var name = ($("#cName").value || "").trim() || "(이름)";
+    var phone = ($("#cPhone").value || "").trim() || "(연락처)";
+    var want = ($("#cWant").value || "").trim() || "(미정)";
+    var memo = ($("#cMemo").value || "").trim();
+    var carSel = $("#calcCar").value ? carById($("#calcCar").value) : null;
+    var lines = [
+      "[OO모터스 " + mLabel + " 접수]",
+      "· 고객명: " + name,
+      "· 연락처: " + phone,
+      "· " + (mode === "sell" ? "내 차량(번호판)" : "희망 차종") + ": " + want
+    ];
+    if(carSel && want === "(미정)") lines.push("· 관심 매물: " + carSel.name + " (" + man(carSel.price) + "만원)");
+    if(memo) lines.push("· 문의: " + memo);
+    lines.push("· 접수: " + new Date().toLocaleDateString("ko-KR"));
+    lines.push("→ 담당 홍길동 과장 010-0000-0000 (샘플)");
+    return {text:lines.join("\n"), mode:mode, name:name, phone:phone, want:want, memo:memo};
+  }
+  function renderContact(){
+    var r = contactText();
+    if(r.name === "(이름)" || r.phone === "(연락처)"){
+      toast("고객명과 연락처를 먼저 넣어 주세요.");
+      $("#contactOut").innerHTML = "";
+      return;
+    }
+    $("#contactOut").innerHTML =
+      '<pre id="contactPre">' + r.text + '</pre>'
+      + '<div class="acts2">'
+      + '<button class="btn gold" type="button" id="copyContact">📋 접수 문장 복사</button>'
+      + '<a class="btn ghost" href="tel:010-0000-0000">📞 담당자에게 전화</a>'
+      + '</div>'
+      + '<p class="disc">복사한 문장을 문자·카톡에 붙여넣어 보내면 그대로 접수됩니다.</p>';
+    $("#copyContact").addEventListener("click", function(){
+      copyText(r.text, "접수 내용을 복사했어요.", $("#contactPre"));
+    });
+    save("contact", JSON.stringify({name:r.name === "(이름)" ? "" : r.name, phone:r.phone === "(연락처)" ? "" : r.phone, want:r.want === "(미정)" ? "" : r.want, memo:r.memo, mode:r.mode}));
+  }
+
+  /* ---------- tabs & jumps ---------- */
+  function showTab(name){
+    $$(".tab").forEach(function(t){
+      t.setAttribute("aria-selected", t.getAttribute("data-tab") === name ? "true" : "false");
+    });
+    $$(".pane").forEach(function(p){
+      p.classList.toggle("on", p.id === "pane-" + name);
+    });
+    save("tab", name);
+    window.scrollTo({top:0, behavior:"auto"});
+  }
+  function jump(name, want){
+    showTab(name);
+    if(name === "contact" && want){
+      $("#cWant").value = want + " 상담 희망";
+    }
+  }
+
+  function bind(root){
+    $$("[data-act]", root).forEach(function(b){
+      if(b.getAttribute("data-bound")) return;
+      b.setAttribute("data-bound","1");
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-id");
+        var act = b.getAttribute("data-act");
+        var c = carById(id);
+        if(!c) return;
+        if(act === "calc"){
+          $("#calcCar").value = c.id;
+          $("#price").value = c.price;
+          updateCalc();
+          jump("calc");
+          toast(c.name.split(" ")[0] + " 조건으로 계산했어요.");
+        } else if(act === "shorts"){
+          $("#shortCar").value = c.id;
+          renderShorts(c);
+          jump("shorts");
+        } else if(act === "ask"){
+          $("#cWant").value = c.name + " (" + man(c.price) + "만원)";
+          jump("contact");
+        }
+      });
+    });
+    $$("[data-jump]", root).forEach(function(b){
+      if(b.getAttribute("data-bound")) return;
+      b.setAttribute("data-bound","1");
+      b.addEventListener("click", function(){
+        jump(b.getAttribute("data-jump"), b.getAttribute("data-want"));
+      });
+    });
+  }
+
+  /* ---------- init ---------- */
+  function init(){
+    buildTicks();
+    stats();
+    heroDefault();
+    fillCarSelects();
+    renderInv();
+    renderSale();
+    bind(document);
+
+    $$(".tab").forEach(function(t){
+      t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab")); });
+    });
+    $$("#filters .fchip").forEach(function(b){
+      b.addEventListener("click", function(){
+        filter = b.getAttribute("data-f");
+        $$("#filters .fchip").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderInv();
+        save("filter", filter);
+      });
+    });
+
+    $("#tasteGo").addEventListener("click", function(){
+      var res = calcTaste();
+      renderTaste(res);
+      try{ localStorage.setItem(STORE_KEY + "_taste", JSON.stringify({birth:$("#birth").value, mbti:$("#mbti").value, blood:res.blood})); }catch(e){}
+      toast("추천을 만들었어요. 마음에 들면 상담으로 이어가세요.");
+    });
+
+    $("#calcCar").addEventListener("change", function(){
+      var c = carById($("#calcCar").value);
+      if(c){ $("#price").value = c.price; }
+      updateCalc();
+    });
+    ["price","down","rate"].forEach(function(id){
+      $("#"+id).addEventListener("input", updateCalc);
+      $("#"+id).addEventListener("change", updateCalc);
+    });
+    $$('input[name="term"]').forEach(function(r){ r.addEventListener("change", updateCalc); });
+    updateCalc();
+
+    $("#shortGo").addEventListener("click", function(){
+      var c = carById($("#shortCar").value) || CARS[0];
+      renderShorts(c);
+      toast("대본을 만들었어요. 복사해서 바로 올리세요.");
+    });
+    renderShorts(CARS[0]);
+
+    $$('input[name="mode"]').forEach(function(r){
+      r.addEventListener("change", function(){
+        var sell = r.value === "sell" && r.checked;
+        $("#cWantLab").textContent = sell ? "내 차량 (번호판 포함)" : (r.value === "test" && r.checked ? "시승 희망 차종" : "희망 차종");
+        $("#cWant").placeholder = sell ? "예: 2019년 쏘렌토 · 12가3456 · 8만km" : (r.value === "test" ? "예: 카니발 하이브리드 · 토요일 오전" : "예: 쏘렌토 · 3천만 원대 SUV");
+      });
+    });
+    $("#contactGo").addEventListener("click", renderContact);
+    $("#copyPhone").addEventListener("click", function(){ copyText("010-0000-0000", "담당자 번호를 복사했어요."); });
+
+    /* restore */
+    try{
+      var t = load("taste");
+      if(t){
+        var o = JSON.parse(t);
+        if(o.birth) $("#birth").value = o.birth;
+        if(o.mbti) $("#mbti").value = o.mbti;
+        if(o.blood){
+          var bEl = document.querySelector('input[name="blood"][value="'+o.blood+'"]');
+          if(bEl) bEl.checked = true;
+        }
+      }
+      var cc = load("calc");
+      if(cc){
+        var c2 = JSON.parse(cc);
+        if(c2.car && carById(c2.car)) $("#calcCar").value = c2.car;
+        if(typeof c2.price === "number") $("#price").value = c2.price;
+        if(typeof c2.down === "number") $("#down").value = c2.down;
+        if(typeof c2.rate === "number") $("#rate").value = c2.rate;
+        if(c2.months){
+          var tr = document.querySelector('input[name="term"][value="'+c2.months+'"]');
+          if(tr) tr.checked = true;
+        }
+        updateCalc();
+      }
+      var ct = load("contact");
+      if(ct){
+        var c3 = JSON.parse(ct);
+        if(c3.name) $("#cName").value = c3.name;
+        if(c3.phone) $("#cPhone").value = c3.phone;
+        if(c3.want) $("#cWant").value = c3.want;
+        if(c3.memo) $("#cMemo").value = c3.memo;
+        if(c3.mode){
+          var mr = document.querySelector('input[name="mode"][value="'+c3.mode+'"]');
+          if(mr) mr.checked = true;
+        }
+      }
+      var ft = load("filter");
+      if(ft){
+        filter = ft;
+        $$("#filters .fchip").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-f") === ft ? "true" : "false"); });
+        renderInv();
+      }
+    }catch(e){ /* ignore bad saved values */ }
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<div class="rf-modal" id="rfModal" role="dialog" aria-modal="true" aria-labelledby="rfTitle">
+  <div class="sheet">
+    <div class="hd">
+      <span class="ic2">🤝</span>
+      <span>
+        <h3 id="rfTitle">지인 소개하고 혜택 받기</h3>
+        <span class="sub">고객이 고객을 소개하는 프로그램입니다. 성함과 전화 뒤 4자리만 넣으면 내 소개 링크와 카톡 문구 3종이 바로 만들어집니다.</span>
+      </span>
+      <button class="x" type="button" id="rfClose" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="rf-two">
+      <div class="rf-f" style="margin-top:10px">
+        <label for="rfName">성함</label>
+        <input type="text" id="rfName" placeholder="홍길동" autocomplete="off" maxlength="12">
+      </div>
+      <div class="rf-f" style="margin-top:10px">
+        <label for="rfTel">전화 뒤 4자리</label>
+        <input type="text" id="rfTel" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="rf-code">
+      <div class="rw"><span class="k">내 추천 코드</span><span class="v big" id="rfCode">— — — —</span></div>
+      <div class="rw"><span class="k">내 소개 링크</span><span class="v" id="rfLink">성함과 뒤 4자리를 넣으면 생성됩니다</span></div>
+    </div>
+
+    <div class="rf-btns">
+      <button type="button" class="p" id="rfCopyLink">🔗 링크 복사</button>
+      <button type="button" class="g" id="rfCopyAll">📋 카톡 문구 3종</button>
+    </div>
+
+    <div class="rf-msgs" id="rfMsgs"></div>
+
+    <div class="rf-note"><b>🔒 저장 안내</b> · 성함과 전화 뒤 4자리는 <b>이 기기(브라우저)에만</b> 저장되고 서버로 전송되지 않습니다. 이 링크로 들어온 분이 상담을 접수하면 소개 코드가 함께 표시됩니다.</div>
+
+    <div class="rf-legal"><b>⚠️ 운영 기준</b> · 소개 보상은 업종별 법령이 허용하는 <b>사전 약정 범위 안에서만</b> 운영합니다. 지인이 지인에게 알려 주는 <b>1단계 직접 소개</b>만 하고(다단계 금지), 계약·수익을 보장하는 표현은 쓰지 않으며, 소개받는 분의 동의 없이 연락처를 전달하지 않습니다.</div>
+  </div>
+</div>
+
+<div class="rf-toast" id="rfToast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var SITE = window.location.origin + window.location.pathname.replace(/index\.html$/, "");
+  var $ = function(s){ return document.querySelector(s); };
+  var toastEl = $("#rfToast"), tT;
+  function toast(msg){
+    if(!toastEl){ return; }
+    toastEl.textContent = msg; toastEl.classList.add("on");
+    clearTimeout(tT); tT = setTimeout(function(){ toastEl.classList.remove("on"); }, 1900);
+  }
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+
+  var SITE_NAME = (document.title || "이 앱").replace(/^[^\w가-힣]+/,"").split("·")[0].trim() || "이 앱";
+
+  var R = { name: (store("tg_ref_name") || "").replace(/\s+/g,""), tel4: (store("tg_ref_tel4")||"").replace(/\D/g,"").slice(0,4), incoming: "" };
+
+  function code(){ return (R.name && R.tel4) ? (R.name + R.tel4) : ""; }
+  function link(){ var c = code(); return c ? SITE + "?ref=" + c : ""; }
+
+  function msgs(){
+    var c = code(); if(!c) return [];
+    var u = link(), nm = R.name;
+    return [
+      {h:"① 친근하게", t:"안녕하세요! " + nm + "입니다.\n" + SITE_NAME + " 안내 링크 보내드려요. 궁금한 점 한 화면에서 확인되고, 아래 링크로 들어가 상담하면 제 소개로 이어집니다 :)\n" + u + "\n(소개 코드 " + c + ")"},
+      {h:"② 짧게", t:SITE_NAME + " 상담 링크입니다.\n" + u + "\n소개 코드: " + c + " (" + nm + " 소개)"},
+      {h:"③ 정보형", t:SITE_NAME + "에서 필요한 내용을 한 화면에서 확인하고 상담까지 바로 이어집니다.\n상담 접수 시 제 소개 코드가 함께 전달됩니다.\n" + u + "\n소개 코드: " + c + " · 소개 " + nm}
+    ];
+  }
+
+  function render(){
+    var c = code(), u = link();
+    $("#rfCode").textContent = c || "— — — —";
+    $("#rfLink").textContent = u || "성함과 뒤 4자리를 넣으면 생성됩니다";
+    var box = $("#rfMsgs"), ms = msgs();
+    if(!ms.length){ box.innerHTML = '<div class="rf-msg"><p>성함과 뒤 4자리를 넣으면 카톡·문자로 보낼 문구 3종이 여기에 나옵니다.</p></div>'; return; }
+    box.innerHTML = ms.map(function(m,i){
+      return '<div class="rf-msg"><div class="h"><b>'+m.h+'</b><button type="button" data-m="'+i+'">복사</button></div>'
+        + '<p>'+m.t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</p></div>';
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-m]"), function(b){
+      b.addEventListener("click", function(){ copy(msgs()[+b.getAttribute("data-m")].t, "문구"); });
+    });
+  }
+
+  function copy(text, label){
+    if(!text){ toast("먼저 성함과 뒤 4자리를 넣어 주세요"); return; }
+    var done = function(){ toast((label||"복사") + " 완료 — 붙여넣기 하세요"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fb(text, done); });
+    } else { fb(text, done); }
+  }
+  function fb(text, done){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly","");
+      ta.style.cssText = "position:fixed;top:-1000px;left:-1000px;opacity:0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length);
+      document.execCommand("copy"); document.body.removeChild(ta); done();
+    }catch(e){ toast("길게 눌러 직접 복사해 주세요"); }
+  }
+
+  function openModal(){
+    $("#rfModal").classList.add("on");
+    document.documentElement.style.overflow = "hidden";
+    setTimeout(function(){ try{ $("#rfName").focus({preventScroll:true}); }catch(e){} }, 220);
+  }
+  function closeModal(){
+    $("#rfModal").classList.remove("on");
+    document.documentElement.style.overflow = "";
+  }
+
+  function renderInbar(){
+    var bar = $("#rfInbar");
+    if(!R.incoming){ bar.classList.remove("on"); return; }
+    bar.classList.add("on");
+    $("#rfInCode").textContent = R.incoming;
+  }
+
+  /* 시작 */
+  function init(){
+    $("#rfName").value = R.name;
+    $("#rfTel").value = R.tel4;
+
+    try{
+      var q = new URLSearchParams(location.search).get("ref");
+      R.incoming = q ? decodeURIComponent(q).slice(0,24) : (store("tg_ref_in") || "");
+    }catch(e){ R.incoming = store("tg_ref_in") || ""; }
+    if(R.incoming){ store("tg_ref_in", R.incoming); }
+    renderInbar();
+
+    $("#rfOpen").addEventListener("click", openModal);
+    $("#rfClose").addEventListener("click", closeModal);
+    $("#rfModal").addEventListener("click", function(e){ if(e.target === $("#rfModal")) closeModal(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && $("#rfModal").classList.contains("on")) closeModal(); });
+
+    $("#rfName").addEventListener("input", function(e){ R.name = e.target.value.replace(/\s+/g,"").trim().slice(0,12); store("tg_ref_name", R.name); render(); });
+    $("#rfTel").addEventListener("input", function(e){
+      var v = e.target.value.replace(/\D/g,"").slice(0,4); e.target.value = v;
+      R.tel4 = v; store("tg_ref_tel4", v); render();
+    });
+    $("#rfCopyLink").addEventListener("click", function(){ copy(link(), "소개 링크"); });
+    $("#rfCopyAll").addEventListener("click", function(){
+      var ms = msgs();
+      if(!ms.length){ toast("먼저 성함과 뒤 4자리를 넣어 주세요"); return; }
+      copy(ms.map(function(m){ return m.h + "\n" + m.t; }).join("\n\n---\n\n"), "문구 3종");
+    });
+    $("#rfInClear").addEventListener("click", function(){
+      R.incoming = ""; store("tg_ref_in", ""); renderInbar(); toast("소개 코드를 지웠습니다");
+    });
+
+    /* 소개받고 온 방문: 접수 메모 입력칸이 있으면 코드를 넣어 준다 */
+    var memoTa = document.querySelector("#cMemo") || document.querySelector("#memo") || document.querySelector("textarea[name='memo']");
+    if(R.incoming && memoTa){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "🤝 접수 메모에 소개 코드 넣기";
+      btn.style.cssText = "margin:2px 0 8px;border:1px solid rgba(176,140,36,.45);background:#FBF3D9;color:#8A6A12;border-radius:9px;padding:7px 11px;font-size:11.5px;font-weight:800;font-family:inherit;cursor:pointer";
+      btn.addEventListener("click", function(){
+        var tag = "소개: " + R.incoming;
+        if(memoTa.value.indexOf(tag) === -1){
+          memoTa.value = (memoTa.value ? memoTa.value.replace(/\s+$/,"") + " / " : "") + tag;
+          memoTa.dispatchEvent(new Event("input", {bubbles:true}));
+          toast("접수 메모에 소개 코드를 넣었습니다");
+        }
+      });
+      memoTa.parentNode.insertBefore(btn, memoTa);
+    }
+
+    render();
+  }
+
+  if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", init); } else { init(); }
+})();
+</script>
+
+<script>
+/* ===== 📞 전화 목록 일괄 입력 · AI비서 순차 연락 요청 (CALL:LIST:START)
+   명단을 이 화면에서 정리해 ① AI비서에 붙여 넣을 요청서 ② CSV로 넘긴다.
+   · 이 화면은 전화를 걸지 않는다. 요청서를 AI비서 채팅에 보내면 AI비서가 순차 통화한다.
+   · 명단은 이 화면(localStorage)에만 남고 서버로 보내지 않는다. 최대 30건. */
+(function(){
+  var MAX = 30;
+  var PFX = "AUTO_CL_ITEM_";
+  var K_PURPOSE = "AUTO_CL_PURPOSE";
+  var K_WINDOW = "AUTO_CL_WINDOW";
+  var K_CUSTOM = "AUTO_CL_CUSTOM";
+  var DEFAULT_PURPOSE = "시승 예약";
+  var WINDOWS = ["영업시간(10:00~17:00)", "오전(10:00~12:00)", "오후(14:00~17:00)"];
+  var GUIDES = {"__custom": "위에서 적어 주신 통화 목적대로 짧게 안내해 주세요.", "시승 예약": "희망 차종과 가능한 시간을 확인해 시승 일정을 잡아 주세요.", "견적·할부 상담": "차량 가격과 선납·할부 조건을 확인해 월 납입금 기준으로 안내해 주세요.", "내차팔기 시세 상담": "보유 차량의 연식·주행거리를 확인하고 시세 상담 일정을 잡아 주세요."};
+  var items = [];
+  var win = WINDOWS[0];
+  var clearArmed = 0, clearTimer = null;
+
+  function $(id){ return document.getElementById(id); }
+  function store(){ try { return window.localStorage; } catch (e) { return null; } }
+  function save(k, v){ var s = store(); if (s) { try { s.setItem(k, v); } catch (e) {} } }
+  function load(k){ var s = store(); if (!s) return null; try { return s.getItem(k); } catch (e) { return null; } }
+  function drop(k){ var s = store(); if (s) { try { s.removeItem(k); } catch (e) {} } }
+  function digits(v){ return String(v || "").replace(/[^0-9]/g, ""); }
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+
+  function fmtPhone(v){
+    var d = digits(v);
+    if (d.length === 12 && d.slice(0, 2) === "82") d = "0" + d.slice(2);
+    if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    if (d.length === 9) return d.slice(0, 2) + "-" + d.slice(2, 5) + "-" + d.slice(5);
+    return d;
+  }
+  function today(){
+    var d = new Date();
+    var w = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " (" + w + ")";
+  }
+  function todayKey(){
+    var d = new Date();
+    return "" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  }
+
+  /* ---------- 저장·불러오기 ---------- */
+  function readItems(){
+    var s = store();
+    items = [];
+    if (!s) return;
+    try {
+      for (var i = 0; i < s.length; i++) {
+        var k = s.key(i);
+        if (!k || k.indexOf(PFX) !== 0) continue;
+        var o = null;
+        try { o = JSON.parse(s.getItem(k)); } catch (e) { o = null; }
+        if (!o) continue;
+        items.push({
+          id: k.slice(PFX.length),
+          name: String(o.name || ""),
+          phone: String(o.phone || ""),
+          memo: String(o.memo || ""),
+          ord: Number(o.ord || 0)
+        });
+      }
+    } catch (e) {}
+    items.sort(function(a, b){ return (a.ord - b.ord) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+  }
+  function nextOrd(){
+    var m = 0;
+    for (var i = 0; i < items.length; i++) if (items[i].ord > m) m = items[i].ord;
+    return m + 1;
+  }
+  function saveItem(it){
+    save(PFX + it.id, JSON.stringify({ name: it.name, phone: it.phone, memo: it.memo, ord: it.ord }));
+  }
+
+  /* ---------- 명단 추가 ---------- */
+  function addItem(name, phone, memo){
+    name = String(name || "").replace(/\s+/g, " ").trim();
+    memo = String(memo || "").replace(/\s+/g, " ").trim();
+    var d = digits(phone);
+    if (!name) return { code: "name", why: "성함을 적어 주세요." };
+    if (d.length < 8 || d.length > 12) return { code: "phone", why: "전화번호를 확인해 주세요. (숫자 8~11자리)" };
+    if (items.length >= MAX) return { code: "full", why: "명단은 최대 " + MAX + "건입니다. 한 건 지우고 담아 주세요." };
+    for (var i = 0; i < items.length; i++) {
+      if (digits(items[i].phone) === d) {
+        return { code: "dup", why: "이미 명단에 있는 번호입니다. (" + (items[i].name || "성함 미기재") + ")" };
+      }
+    }
+    var it = {
+      id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 7),
+      name: name,
+      phone: fmtPhone(d),
+      memo: memo,
+      ord: nextOrd()
+    };
+    items.push(it);
+    saveItem(it);
+    return { code: "ok" };
+  }
+  function parseBulk(txt){
+    var lines = String(txt || "").split(/\r?\n/);
+    var rows = [], skipped = 0;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].replace(/\u00a0/g, " ").trim();
+      if (!line) continue;
+      var m = line.match(/(0\d{1,2}[\s.\-]?\d{3,4}[\s.\-]?\d{4})/);
+      if (!m) { skipped++; continue; }
+      var phone = m[1];
+      var rest = line.replace(phone, " ").replace(/^[\s,;|\-]+|[\s,;|\-]+$/g, "");
+      var chunks = rest.split(/[,\t;|]+/).map(function(s){ return s.trim(); }).filter(function(s){ return s; });
+      if (chunks.length < 2) {
+        var toks = rest.split(/\s+/).filter(function(s){ return s; });
+        if (toks.length) {
+          chunks = [toks[0]];
+          var tail = toks.slice(1).join(" ");
+          if (tail) chunks.push(tail);
+        }
+      }
+      rows.push({ name: chunks.length ? chunks[0] : "", phone: phone, memo: chunks.length > 1 ? chunks.slice(1).join(" · ") : "" });
+    }
+    return { rows: rows, skipped: skipped };
+  }
+
+  /* ---------- 화면 ---------- */
+  function err(msg){
+    var e = $("clErr");
+    if (e) e.textContent = msg || "";
+  }
+  function render(){
+    var ol = $("clList");
+    var cnt = $("clCount");
+    var empty = $("clEmpty");
+    var clr = $("clClear");
+    if (cnt) cnt.textContent = String(items.length);
+    if (ol) {
+      ol.textContent = "";
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var li = document.createElement("li");
+        li.className = "cl-item";
+        var no = document.createElement("span");
+        no.className = "cl-no";
+        no.textContent = String(i + 1);
+        var mid = document.createElement("span");
+        mid.className = "cl-mid";
+        var nm = document.createElement("b");
+        nm.className = "cl-nm";
+        nm.textContent = it.name || "성함 미기재";
+        var ph = document.createElement("i");
+        ph.className = "cl-ph";
+        ph.textContent = it.phone;
+        mid.appendChild(nm);
+        mid.appendChild(ph);
+        if (it.memo) {
+          var mm = document.createElement("span");
+          mm.className = "cl-mm";
+          mm.textContent = it.memo;
+          mid.appendChild(mm);
+        }
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "cl-del";
+        del.setAttribute("data-cl-del", it.id);
+        del.setAttribute("aria-label", (it.name || "이 항목") + " 명단에서 삭제");
+        del.textContent = "✕";
+        li.appendChild(no);
+        li.appendChild(mid);
+        li.appendChild(del);
+        ol.appendChild(li);
+      }
+    }
+    if (empty) empty.hidden = items.length > 0;
+    if (clr) {
+      clr.hidden = items.length === 0;
+      if (items.length === 0) { clearArmed = 0; clr.textContent = "전체 비우기"; clr.classList.remove("arm"); }
+    }
+  }
+  function purposeKey(){
+    var sel = $("clPurpose");
+    return sel ? sel.value : DEFAULT_PURPOSE;
+  }
+  function purposeText(){
+    var sel = $("clPurpose");
+    if (sel && sel.value === "__custom") {
+      var e = $("clPurposeEtc");
+      var v = e ? e.value : (load(K_CUSTOM) || "");
+      return String(v || "").trim();
+    }
+    return sel ? sel.value : "";
+  }
+
+  /* ---------- 요청서 ---------- */
+  function buildSheet(){
+    var p = purposeText();
+    var lines = [];
+    lines.push("[샘플 OO모터스 전화 연락 요청]");
+    lines.push("· 요청일 : " + today());
+    lines.push("· 통화 목적 : " + (p || "미정"));
+    lines.push("· 발신 희망 시간대 : " + win);
+    lines.push("· 대상 : " + items.length + "명");
+    lines.push("");
+    lines.push("■ 통화 순서");
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      lines.push((i + 1) + ". " + (it.name || "성함 미기재") + " " + it.phone + (it.memo ? " — " + it.memo : ""));
+    }
+    lines.push("");
+    lines.push("■ 이렇게 해 주세요");
+    lines.push("1) " + win + " 안에 위 순서대로 한 분씩 전화해 주세요.");
+    lines.push("2) 연결되면 \"안녕하세요, OO모터스 영업팀입니다.\"로 시작해 용건을 짧게 말해 주세요.");
+    lines.push("3) 통화 목적 — " + (GUIDES[purposeKey()] || GUIDES["__custom"]));
+    lines.push("4) 연결되지 않으면 다시 걸지 말고 결과에 '부재중'으로 남겨 주세요.");
+    lines.push("5) 끝나면 표로 보고해 주세요: 연번 / 성함 / 통화(연결·부재중·거절) / 한 줄 내용 / 다음 할 일");
+    lines.push("   → 방문·상담 일시가 정해졌으면 표에 날짜·시간까지 적어 주세요.");
+    lines.push("");
+    lines.push("· 명단에 없는 분께는 연락하지 말아 주세요.");
+    lines.push("· 진행 전에 통화 순서나 문구를 바꾸실 부분이 있으면 먼저 물어봐 주세요.");
+    lines.push("");
+    lines.push("샘플 OO모터스 · 홍길동 과장 010-0000-0000 (홍보 시연용 · 실제 연락처 아님)");
+    return lines.join("\n");
+  }
+  function openSheet(txt){
+    var ov = $("clOv");
+    var ta = $("clSheetTa");
+    if (ta) ta.value = txt;
+    if (ov) ov.hidden = false;
+    if (document.body) document.body.style.overflow = "hidden";
+    if (ta && ta.focus) {
+      try { ta.focus(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+    }
+  }
+  function closeSheet(){
+    var ov = $("clOv");
+    if (ov) ov.hidden = true;
+    if (document.body) document.body.style.overflow = "";
+  }
+  function legacyCopy(txt){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "readonly");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      var ok = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function needItems(){
+    if (!items.length) { err("명단이 비어 있습니다. 먼저 전화할 분을 담아 주세요."); return false; }
+    if (purposeKey() === "__custom" && !purposeText()) { err("통화 목적을 직접 입력해 주세요."); return false; }
+    err("");
+    return true;
+  }
+  var LABEL_COPY = "📋 AI비서에 보낼 요청서 복사";
+  function flash(btn, msg, back){
+    if (!btn) return;
+    btn.textContent = msg;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){ btn.textContent = back; }, 2600);
+  }
+  function doCopy(){
+    if (!needItems()) return;
+    var txt = buildSheet();
+    var btn = $("clCopy");
+    function fallback(){ openSheet(txt); flash(btn, "아래 글을 길게 눌러 복사", LABEL_COPY); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function(){ flash(btn, "✅ 복사됨 · AI비서에 붙여넣기", LABEL_COPY); }, function(){
+          if (legacyCopy(txt)) flash(btn, "✅ 복사됨 · AI비서에 붙여넣기", LABEL_COPY);
+          else fallback();
+        });
+        return;
+      }
+    } catch (e) {}
+    /* 클립보드 API가 없는 화면(AI비서 미니앱 등)은 글상자를 바로 띄워 길게 눌러 복사하게 한다 */
+    fallback();
+  }
+
+  /* ---------- CSV ---------- */
+  function csvCell(v){
+    var s = String(v == null ? "" : v);
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function downloadCsv(){
+    if (!needItems()) return;
+    var rows = [["순번", "성함", "전화번호", "메모"].map(csvCell).join(",")];
+    for (var i = 0; i < items.length; i++) {
+      rows.push([String(i + 1), items[i].name, items[i].phone, items[i].memo].map(csvCell).join(","));
+    }
+    var csv = "\ufeff" + rows.join("\r\n") + "\r\n";
+    var name = "오토_전화명단_" + todayKey() + ".csv";
+    var btn = $("clCsv");
+    try {
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+      flash(btn, "✅ 내려받는 중", "📥 명단 CSV 내려받기");
+    } catch (e) {
+      err("이 브라우저에서는 내려받기가 막혀 있습니다. 요청서를 복사해 쓰시면 됩니다.");
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function syncWindow(){
+    var box = $("clWindow");
+    if (!box) return;
+    var btns = box.querySelectorAll("[data-cl-win]");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-cl-win") === win;
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function init(){
+    readItems();
+
+    var p = load(K_PURPOSE);
+    var sel = $("clPurpose");
+    if (sel && p) {
+      var hit = false;
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === p) { sel.selectedIndex = i; hit = true; }
+      }
+      if (!hit) {
+        sel.value = "__custom";
+        var etc0 = $("clPurposeEtc");
+        var custom = load(K_CUSTOM) || "";
+        if (etc0) { etc0.value = custom; etc0.hidden = false; }
+      }
+    }
+    var w = load(K_WINDOW);
+    if (w && WINDOWS.indexOf(w) >= 0) win = w;
+    syncWindow();
+
+    if (sel) {
+      sel.addEventListener("change", function(){
+        var etc = $("clPurposeEtc");
+        if (sel.value === "__custom") {
+          if (etc) { etc.hidden = false; try { etc.focus(); } catch (e) {} }
+        } else {
+          if (etc) etc.hidden = true;
+          save(K_PURPOSE, sel.value);
+        }
+      });
+    }
+    var etc = $("clPurposeEtc");
+    if (etc) {
+      etc.addEventListener("input", function(){
+        save(K_PURPOSE, "__custom");
+        save(K_CUSTOM, etc.value);
+      });
+    }
+    var wbox = $("clWindow");
+    if (wbox) {
+      wbox.addEventListener("click", function(e){
+        var b = e.target && e.target.closest ? e.target.closest("[data-cl-win]") : null;
+        if (!b) return;
+        var v = b.getAttribute("data-cl-win");
+        if (WINDOWS.indexOf(v) < 0) return;
+        win = v;
+        save(K_WINDOW, win);
+        syncWindow();
+      });
+    }
+
+    var add = $("clAddBtn");
+    if (add) add.addEventListener("click", function(){
+      var r = addItem(($("clName") || {}).value, ($("clPhone") || {}).value, ($("clMemo") || {}).value);
+      if (r.code === "ok") {
+        err("");
+        if ($("clName")) $("clName").value = "";
+        if ($("clPhone")) $("clPhone").value = "";
+        if ($("clMemo")) $("clMemo").value = "";
+        render();
+        flash(add, "✅ 담았습니다 · 다음 분 입력", "＋ 명단에 담기");
+        try { if ($("clName")) $("clName").focus(); } catch (e) {}
+      } else {
+        err(r.why);
+      }
+    });
+    var phone = $("clPhone");
+    if (phone) phone.addEventListener("keydown", function(e){
+      if (e.key === "Enter") { e.preventDefault(); if (add) add.click(); }
+    });
+    var nameIn = $("clName");
+    if (nameIn) nameIn.addEventListener("keydown", function(e){
+      if (e.key === "Enter") { e.preventDefault(); if (phone) phone.focus(); }
+    });
+
+    var bulkBtn = $("clBulkBtn");
+    if (bulkBtn) bulkBtn.addEventListener("click", function(){
+      var ta = $("clBulk");
+      var r = parseBulk(ta ? ta.value : "");
+      if (!r.rows.length) {
+        err(r.skipped ? "전화번호가 있는 줄이 없습니다. (예: 홍길동, 010-1234-5678)" : "붙여넣을 명단을 확인해 주세요.");
+        return;
+      }
+      var added = 0, dup = 0, full = 0, bad = 0, why = "";
+      for (var i = 0; i < r.rows.length; i++) {
+        var res = addItem(r.rows[i].name, r.rows[i].phone, r.rows[i].memo);
+        if (res.code === "ok") added++;
+        else if (res.code === "dup") dup++;
+        else if (res.code === "full") full++;
+        else { bad++; if (!why) why = res.why; }
+      }
+      var msg = added ? "✅ " + added + "건을 담았습니다." : "담은 건이 없습니다.";
+      if (dup) msg += " · 중복 " + dup + "건 건너뜀";
+      if (r.skipped) msg += " · 전화번호 없음 " + r.skipped + "줄 건너뜀";
+      if (full) msg += " · 최대 " + MAX + "건이라 " + full + "건은 담지 못함";
+      if (bad) msg += " · " + bad + "건 확인 필요" + (why ? " (" + why + ")" : "");
+      err(msg);
+      if (added) { if (ta) ta.value = ""; render(); }
+    });
+
+    var list = $("clList");
+    if (list) list.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-cl-del]") : null;
+      if (!b) return;
+      var id = b.getAttribute("data-cl-del");
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].id === id) { items.splice(i, 1); break; }
+      }
+      drop(PFX + id);
+      render();
+      err("");
+    });
+
+    var clr = $("clClear");
+    if (clr) clr.addEventListener("click", function(){
+      if (!items.length) return;
+      if (!clearArmed) {
+        clearArmed = 1;
+        clr.textContent = "정말 전체 삭제 · 한 번 더";
+        clr.classList.add("arm");
+        clearTimeout(clearTimer);
+        clearTimer = setTimeout(function(){ clearArmed = 0; clr.textContent = "전체 비우기"; clr.classList.remove("arm"); }, 4000);
+        return;
+      }
+      clearArmed = 0;
+      clearTimeout(clearTimer);
+      for (var i = 0; i < items.length; i++) drop(PFX + items[i].id);
+      items = [];
+      render();
+      err("");
+    });
+
+    var cp = $("clCopy");
+    if (cp) cp.addEventListener("click", doCopy);
+    var csv = $("clCsv");
+    if (csv) csv.addEventListener("click", downloadCsv);
+
+    var ov = $("clOv");
+    if (ov) ov.addEventListener("click", function(e){ if (e.target === ov) closeSheet(); });
+    var c1 = $("clSheetClose");
+    if (c1) c1.addEventListener("click", closeSheet);
+    var c2 = $("clSheetClose2");
+    if (c2) c2.addEventListener("click", closeSheet);
+    var sc = $("clSheetCopy");
+    if (sc) sc.addEventListener("click", function(){
+      var ta = $("clSheetTa");
+      if (!ta) return;
+      try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      if (legacyCopy(ta.value)) flash(sc, "✅ 복사됨", "📋 다시 복사");
+      else flash(sc, "길게 눌러 복사해 주세요", "📋 다시 복사");
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape") return;
+      var o = $("clOv");
+      if (o && !o.hidden) closeSheet();
+    });
+
+    render();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+/* ===== CALL:LIST:END ===== */
+
+</script>
+<script>
+/* ===== 🔮 생년월일 차량 색 · 출고 길일 + 시승·출고 감사 소개 연계 (LUCKY:START) =====
+   · 생년 간지(오행)으로 행운 차량 색·차종 힌트, 날짜 간지로 이번 주 출고·계약 길일 3선
+   · 지인 소개 모달(#rfModal)에 시승·출고 감사 문구 2종을 덧붙여 ?ref= 링크로 이어 준다
+   · 계산은 모두 이 화면에서 한다. 서버로 보내는 값은 없다. */
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var HEAVEN = ["갑","을","병","정","무","기","경","신","임","계"];
+  var HEAVEN_ELEM = ["목","목","화","화","토","토","금","금","수","수"];
+  var ZHI = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+  var ZODIAC = ["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+  var DAY_LABEL = ["일","월","화","수","목","금","토"];
+  var COLORS = {
+    "화이트":"#EDEDE7", "실버":"#C9CDD1", "블랙":"#1C1F22", "네이비":"#23334F",
+    "그린":"#2F6B5A", "샴페인골드":"#C8B586", "레드로즈":"#9E3B36"
+  };
+  var ELEM = {
+    "목":{ ico:"🌳", body:"SUV · 왜건", colors:["그린","실버"], han:"木", line:"나무처럼 뻗는 기운 — 넓은 트렁크와 확장성" },
+    "화":{ ico:"🔥", body:"세단 · 쿠페", colors:["레드로즈","샴페인골드"], han:"火", line:"불의 기운 — 존재감 있는 색이 사람을 부릅니다" },
+    "토":{ ico:"⛰️", body:"SUV · 픽업", colors:["샴페인골드","화이트"], han:"土", line:"흙의 기운 — 묵직한 차체와 안정감" },
+    "금":{ ico:"⚔️", body:"세단 · 수입", colors:["화이트","실버"], han:"金", line:"쇠의 기운 — 결단과 깔끔한 무채색" },
+    "수":{ ico:"💧", body:"하이브리드 · 전기", colors:["블랙","네이비"], han:"水", line:"물의 기운 — 유연하고 조용한 주행" }
+  };
+  var GEN = { "목":"화", "화":"토", "토":"금", "금":"수", "수":"목" };        /* 상생: 나 → 자식 */
+  var CONTROL = { "목":"토", "토":"수", "수":"화", "화":"금", "금":"목" };    /* 극: 나 → 누르는 대상 */
+  var ANCHOR = Date.UTC(2026, 11, 16);   /* 2026-12-16 = 甲子日 */
+
+  function toast(msg){
+    var t = $("#toast");
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove("on"); }, 1900);
+  }
+  function copy(text, okMsg){
+    var done = function(){ toast(okMsg || "복사했어요. 붙여넣으세요."); };
+    var fb = function(){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:-1000px;left:-1000px;opacity:0";
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+        document.execCommand("copy"); document.body.removeChild(ta); done();
+      }catch(e){ toast("길게 눌러 직접 복사해 주세요."); }
+    };
+    fb();
+  }
+
+  function dayGanji(d){
+    var diff = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - ANCHOR) / 86400000);
+    return { g: ((diff % 10) + 10) % 10, z: ((diff % 12) + 12) % 12 };
+  }
+  function motherOf(el){
+    for(var k in GEN){ if(GEN[k] === el) return k; }
+    return null;
+  }
+  function controllerOf(el){
+    for(var k in CONTROL){ if(CONTROL[k] === el) return k; }
+    return null;
+  }
+  function fmtDate(d){
+    var mm = ("0" + (d.getMonth() + 1)).slice(-2);
+    var dd = ("0" + d.getDate()).slice(-2);
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+  }
+  function isoDate(d){
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+
+  function calc(birth){
+    var y = parseInt((birth || "").slice(0, 4), 10);
+    if(!y || isNaN(y)) return null;
+    var gi = ((y - 4) % 10 + 10) % 10;
+    var zi = ((y - 4) % 12 + 12) % 12;
+    var el = HEAVEN_ELEM[gi];
+    var zodiac = ZODIAC[zi];
+    var mother = motherOf(el);
+    var ctrl = controllerOf(el);
+    var colors = [ELEM[el].colors[0], ELEM[el].colors[1], ELEM[mother] ? ELEM[mother].colors[0] : ELEM[el].colors[0]];
+    var avoid = ELEM[ctrl] ? ELEM[ctrl].colors[0] : "샴페인골드";
+
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var pool = [];
+    for(var i = 0; i < 8; i++){
+      var d = new Date(today.getTime() + i * 86400000);
+      var gj = dayGanji(d);
+      var dayEl = HEAVEN_ELEM[gj.g];
+      var score = 0, why = "";
+      if(GEN[dayEl] === el){ score = 3; why = "오늘 기운이 내 오행을 살립니다 — 계약·출고 모두 좋습니다."; }
+      else if(dayEl === el){ score = 2; why = "같은 기운으로 힘이 실립니다 — 조건을 확정하기 좋은 날."; }
+      else if(GEN[el] === dayEl){ score = 1; why = "내 기운이 밖으로 나가는 날 — 무리한 조건은 피하세요."; }
+      else if(CONTROL[el] === dayEl){ score = 1; why = "내가 누르는 날 — 가격 협상이 잘 풀립니다."; }
+      else { score = -1; why = "기운이 나를 누르는 날 — 계약은 다음 날로."; }
+      if((gj.z + 6) % 12 === zi){
+        score -= 4;
+        why = zodiac + "띠와 부딪히는 날(충일) — 출고·계약은 피하세요.";
+      }
+      pool.push({ d: d, gj: gj, score: score, why: why, dayEl: dayEl,
+        gan: HEAVEN[gj.g], zhi: ZHI[gj.z], label: DAY_LABEL[d.getDay()] });
+    }
+    var good = pool.filter(function(x){ return x.score >= 2; }).sort(function(a, b){
+      if(b.score !== a.score) return b.score - a.score;
+      return a.d - b.d;
+    });
+    if(good.length < 3){
+      var rest = pool.filter(function(x){ return good.indexOf(x) < 0; }).sort(function(a, b){ return b.score - a.score || (a.d - b.d); });
+      good = good.concat(rest).slice(0, 3);
+    }
+    good = good.slice(0, 3).sort(function(a, b){ return a.d - b.d; });
+
+    return {
+      y: y, gi: gi, zi: zi, el: el, zodiac: zodiac,
+      gan: HEAVEN[gi], zhi: ZHI[zi], mother: mother, ctrl: ctrl,
+      colors: colors, avoid: avoid, body: ELEM[el].body, line: ELEM[el].line, ico: ELEM[el].ico,
+      days: good
+    };
+  }
+
+  function summaryText(r, birth){
+    var t = "[행운 차량 색 · 출고 길일]\n";
+    t += "생년월일 " + birth + " · " + r.gan + r.el + "년 · " + r.zodiac + "띠 (" + r.el + " 기운)\n";
+    t += "행운 색: " + r.colors.join(", ") + "\n";
+    t += "피할 색: " + r.avoid + "\n";
+    t += "어울리는 차종: " + r.body + "\n";
+    t += "[이번 주 출고·계약 길일]\n";
+    r.days.forEach(function(x, i){
+      t += (i + 1) + ". " + fmtDate(x.d) + "(" + x.label + ") " + x.gan + x.zhi + "일 — " + x.why + "\n";
+    });
+    t += "\n재미로 보는 참고용입니다. 실제 출고일은 판매점·등록 일정으로 정하세요.\nOO모터스 홍길동 과장 010-0000-0000 (샘플)";
+    return t;
+  }
+
+  function render(r, birth){
+    var out = $("#luckOut");
+    if(!out) return;
+    var sw = r.colors.map(function(c){
+      return '<span class="sw"><i style="background:' + (COLORS[c] || "#ccc") + '"></i>' + c + '</span>';
+    }).join("");
+    var rows = r.days.map(function(x, i){
+      var tag = x.score >= 3 ? '<span class="tag o">출고 적기</span>' : (x.score >= 2 ? '<span class="tag c">계약 적기</span>' : '<span class="tag">조정 가능</span>');
+      return '<div class="day' + (i === 0 ? ' best' : '') + '">'
+        + '<span class="no">' + (i + 1) + '</span>'
+        + '<span class="dt"><b>' + fmtDate(x.d) + ' (' + x.label + ') · ' + x.gan + x.zhi + '일</b>'
+        + '<small>' + x.why + '</small></span>' + tag + '</div>';
+    }).join("");
+
+    out.hidden = false;
+    out.innerHTML =
+      '<div class="taste-hero"><div class="ico">🎨</div><div class="b">'
+      + '<div class="k">행운의 차량 색 · ' + r.gan + r.el + '년 ' + r.zodiac + '띠</div>'
+      + '<div class="v">' + r.colors[0] + ' <em>·</em> ' + r.colors[1] + '</div></div></div>'
+      + '<div class="swatch-row">' + sw + '</div>'
+      + '<div class="why">'
+      + '<div><span class="n">1</span><span><b>오행</b> · ' + r.el + '(' + ELEM[r.el].han + ') — ' + r.line + '</span></div>'
+      + '<div><span class="n">2</span><span><b>차종 힌트</b> · ' + r.body + '</span></div>'
+      + '<div><span class="n">3</span><span><b>피할 색</b> · ' + r.avoid + ' (나를 누르는 ' + (r.ctrl || "") + ' 기운 색)</span></div>'
+      + '</div>'
+      + '<div class="sec-t">이번 주 출고·계약 길일 3선</div>'
+      + '<div class="days">' + rows + '</div>'
+      + '<div class="lucky-cta"><b>🤝 시승·출고 감사 인사 → 지인 소개</b>'
+      + '<span>길일이 정해졌으면, 시승·출고 뒤 감사 인사 한 통이 다음 손님을 부릅니다. 문구를 복사해 보내고, 손님이 앱에서 자기 소개 코드를 만들게 하세요.</span>'
+      + '<div class="acts2">'
+      + '<button class="btn ghost sm" type="button" id="luckThanks">📋 감사 인사 복사</button>'
+      + '<button class="btn gold sm" type="button" id="luckRef">🤝 소개 링크 만들기</button>'
+      + '</div>'
+      + '<div class="acts2"><button class="btn em sm" type="button" id="luckCopy" style="grid-column:1 / -1">🔮 행운 색 · 길일 요약 복사</button></div>'
+      + '</div>'
+      + '<p class="lucky-note">출고일은 판매점·등록 일정과 본인 사정이 먼저입니다. 간지·오행은 상담의 대화 소재로만 쓰고, 조건·성능 이야기로 바로 이어가세요.</p>';
+
+    if($("#luckCopy")) $("#luckCopy").addEventListener("click", function(){
+      copy(summaryText(r, birth), "요약을 복사했어요. 상담 메모에 붙여넣으세요.");
+    });
+    if($("#luckThanks")) $("#luckThanks").addEventListener("click", function(){
+      copy(thanksText(r), "감사 인사 문구를 복사했어요. 손님께 보내세요.");
+    });
+    if($("#luckRef")) $("#luckRef").addEventListener("click", function(){
+      var btn = $("#rfOpen");
+      if(btn) btn.click();
+      if(!$("#rfName").value){
+        toast("성함 · 전화 뒤 4자리를 넣으면 소개 링크와 시승·출고 감사 문구가 나옵니다.");
+      } else {
+        toast("소개 링크와 시승·출고 감사 문구 2종이 열렸어요.");
+      }
+    });
+  }
+
+  function thanksText(r){
+    var u = location.origin + location.pathname.replace(/index\.html$/, "");
+    var day = r && r.days && r.days.length ? fmtDate(r.days[0].d) + "(" + r.days[0].label + ")" : "이번 주";
+    return "안녕하세요, OO모터스 홍길동 과장입니다.\n"
+      + "시승·출고 함께해 주셔서 감사합니다. 차 잘 맞으시는지 궁금합니다.\n"
+      + (r ? "생년월일로 뽑은 행운 색은 " + r.colors.join(" · ") + ", 다음 계약 길일은 " + day + "였습니다 :)\n" : "")
+      + "혹시 주변에 차 알아보시는 분이 계시면 제 앱 링크만 전해 주세요.\n"
+      + "앱 위쪽 ‘지인 소개하고 혜택 받기’에서 성함과 전화 뒤 4자리를 넣으면 소개 코드와 카톡 문구가 바로 만들어집니다.\n"
+      + u + "\n"
+      + "소개로 계약이 되면 시승·출고 감사 혜택(정비 쿠폰 등, 사전 약정 범위)을 드립니다. 010-0000-0000";
+  }
+
+  /* ---------- 지인 소개 모달: 시승·출고 감사 문구 2종 덧붙이기 ---------- */
+  function refState(){
+    var name = "", tel4 = "";
+    try{
+      name = (localStorage.getItem("tg_ref_name") || "").replace(/\s+/g, "");
+      tel4 = (localStorage.getItem("tg_ref_tel4") || "").replace(/\D/g, "").slice(0, 4);
+    }catch(e){}
+    return { name: name, tel4: tel4, code: (name && tel4) ? name + tel4 : "" };
+  }
+  function extraMsgs(){
+    var R = refState();
+    var c = R.code;
+    var u = location.origin + location.pathname.replace(/index\.html$/, "") + (c ? "?ref=" + encodeURIComponent(c) : "");
+    return [
+      { h: "④ 시승 후기", t: "안녕하세요! 오늘 OO모터스에서 시승하고 왔어요.\n"
+        + "생년월일로 차 색까지 골라 주는데 제 취향에 딱 맞았습니다 :)\n"
+        + "차 알아보시는 분 있으면 제 소개 코드로 들어가면 시승 예약이 빨라요.\n" + u + "\n(소개 코드 " + (c || "—") + " · " + (R.name || "성함") + " 소개)" },
+      { h: "⑤ 출고 감사", t: "차 받았습니다! OO모터스 홍길동 과장님이 끝까지 챙겨 주셨어요.\n"
+        + "출고일도 생년월일로 길일 잡아 주고, 인수 전 점검표까지 같이 봤습니다.\n"
+        + "주변에 차 사실 분 있으면 제 소개 코드로 보내 주세요. 감사 혜택도 있다고 합니다.\n" + u + "\n(소개 코드 " + (c || "—") + " · " + (R.name || "성함") + " 소개)" }
+    ];
+  }
+  function renderExtras(){
+    var box = $("#rfExtra");
+    if(!box) return;
+    var ms = extraMsgs();
+    box.innerHTML = '<div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:4px 0 2px">'
+      + '<b style="font-size:12.5px;color:#8A6A12">🤝 시승 · 출고 감사</b>'
+      + '<span style="font-size:10.5px;color:#6B7A72">후기 문구 2종 · 내 소개 링크 포함</span></div>'
+      + ms.map(function(m, i){
+        return '<div class="rf-msg"><div class="h"><b>' + m.h + '</b><button type="button" data-x="' + i + '">복사</button></div>'
+          + '<p>' + m.t.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</p></div>';
+      }).join("");
+    $$("#rfExtra [data-x]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var m = extraMsgs()[parseInt(b.getAttribute("data-x"), 10)];
+        copy(m.t, "문구를 복사했어요.");
+      });
+    });
+  }
+
+  function boot(){
+    var birthEl = $("#luckBirth");
+    if(!birthEl) return;
+    try{
+      var saved = localStorage.getItem("AUTO_LUCK_BIRTH");
+      if(saved) birthEl.value = saved;
+    }catch(e){}
+
+    var run = function(){
+      var r = calc(birthEl.value);
+      if(r) render(r, birthEl.value);
+    };
+    if($("#luckGo")) $("#luckGo").addEventListener("click", function(){
+      var r = calc(birthEl.value);
+      if(!r){ toast("생년월일을 먼저 넣어 주세요."); return; }
+      render(r, birthEl.value);
+      try{ localStorage.setItem("AUTO_LUCK_BIRTH", birthEl.value); }catch(e){}
+      toast("행운 색과 이번 주 길일을 뽑았습니다.");
+    });
+    birthEl.addEventListener("change", function(){
+      try{ localStorage.setItem("AUTO_LUCK_BIRTH", birthEl.value); }catch(e){}
+      run();
+    });
+
+    /* 지인 소개 모달 안에 감사 문구 블록 */
+    var modal = $("#rfModal");
+    if(modal){
+      var note = $(".rf-note", modal);
+      var box = document.createElement("div");
+      box.className = "rf-msgs";
+      box.id = "rfExtra";
+      if(note && note.parentNode) note.parentNode.insertBefore(box, note);
+      else $(".sheet", modal).appendChild(box);
+      renderExtras();
+      ["#rfName", "#rfTel"].forEach(function(sel){
+        var el = $(sel);
+        if(el) el.addEventListener("input", function(){ setTimeout(renderExtras, 0); });
+      });
+      var openBtn = $("#rfOpen");
+      if(openBtn) openBtn.addEventListener("click", function(){ setTimeout(renderExtras, 0); });
+    }
+
+    /* 저장된 생일이 있으면 첫 화면에서 바로 보여 준다 */
+    run();
+  }
+
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+/* ===== LUCKY:END ===== */
+</script>
+
+<!-- ⚖️ ⑤ 법정 고지 · 개인정보 처리 안내 -->
+<section class="wpg-legal" id="wpgLegal" aria-label="법정 고지 및 개인정보 처리 안내">
+  <div class="in">
+    <h2>⚖️ 법정 고지 · 개인정보 처리 안내</h2>
+    <h3>1. 이 페이지의 성격과 면책</h3>
+    <ul>
+      <li>이 페이지는 <b>자동차 영업사원용 앱 제작을 소개하는 시연 샘플</b>입니다. 등장하는 차량·가격·주행거리·성능점검·보험이력은 모두 예시 값이며 실제 매물 정보가 아닙니다.</li>
+      <li>표시·광고의 최종 확인 책임은 판매자(사업자)에게 있으며, 실제 거래 조건은 시승과 성능·상태점검기록부, 보험이력 확인 후 확정됩니다.</li>
+      <li>사주·MBTI·혈액형 기반의 차량 색·길일 안내는 <b>참고·재미 목적</b>이며 차량 성능이나 거래 조건과 무관합니다.</li>
+    </ul>
+    <h3>2. 개인정보 처리 (수집 항목·목적·보유기간·거부권)</h3>
+    <ul>
+      <li>이름·연락처·전화 명단 등 입력값은 <b>서버로 전송되지 않고</b> 이 기기(브라우저)에만 저장됩니다. 보유기간은 이용자가 [기록 지우기] 또는 브라우저 기록 삭제로 지울 때까지이며, 저장을 거부해도 앱 이용에 제한이 없습니다.</li>
+    </ul>
+    <h3>3. 저작권 · 열람 기준</h3>
+    <ul>
+      <li>이 페이지의 문구·화면·계산 로직은 <b>안왕섭(왕교수)</b>가 제작한 것으로, 무단 복제·배포·재판매를 금합니다.</li>
+      <li>열람 화면에는 접속시각이 표시된 <b>워터마크</b>가 남으며, 복사·인쇄·소스 열람이 제한됩니다.</li>
+    </ul>
+    <p class="meta">
+      제작·문의 : 안왕섭(왕교수) · wangpro 홍보제작소 · <a href="tel:0616842220">061-684-2220</a><br>
+      이 안내는 2026-12-17 기준이며, 관련 법령·정책이 바뀌면 갱신합니다.<br>
+      <span class="robotsline">검색 노출 차단(noindex) · 고객 확인 전용</span>
+    </p>
+  </div>
+</section>
+
+<script id="wpgSecScript">
+(function(){
+  'use strict';
+  var KEY='wpg_consent_v1';
+
+  /* ── ② 동적 워터마크 — 1분마다 접속시각 갱신 · 밝은/어두운 배경 2겹 ── */
+  function pad(n){return (n<10?'0':'')+n;}
+  function stamp(){
+    var d=new Date();
+    return 'wangpro 안내 · 고객 확인 전용 · '
+      + d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '
+      + pad(d.getHours())+':'+pad(d.getMinutes()) + ' · 무단 수집·복제·유포 금지';
+  }
+  function wmLayer(t, color, op){
+    var svg="<svg xmlns='http://www.w3.org/2000/svg' width='560' height='200'>"
+      + "<text x='10' y='124' transform='rotate(-26 280 100)' font-family='sans-serif'"
+      + " font-size='13' font-weight='800' fill='"+color+"' fill-opacity='"+op+"'>"+t+"</text></svg>";
+    return "url(\"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)+"\")";
+  }
+  function wmPaint(){
+    var el=document.getElementById('wpgWM'); if(!el) return;
+    var t=stamp().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* 밝은 구간에는 진한 글자, 어두운 구간에는 흰 글자 — 두 겹을 겹쳐 어디서나 보이게 */
+    el.style.backgroundImage = wmLayer(t,'#ffffff','0.44') + ',' + wmLayer(t,'#0A2E27','0.26');
+  }
+  wmPaint();
+  setInterval(wmPaint, 60000);
+  window.__wpgStamp = stamp;
+
+  /* ── ① 게이트 해제 ── */
+  function unlock(){
+    try{ sessionStorage.setItem(KEY, new Date().toISOString()); }catch(e){}
+    document.documentElement.classList.remove('wpgLock');
+    var gate=document.getElementById('wpgGate');
+    if(gate){
+      gate.style.display='none';
+      gate.setAttribute('aria-hidden','true');
+      setTimeout(function(){ if(gate && gate.parentNode) gate.parentNode.removeChild(gate); }, 400);
+    }
+    wmPaint();
+    window.scrollTo(0,0);
+  }
+  if(!window.__wpgOn){
+    var gate=document.getElementById('wpgGate'),
+        cb=document.getElementById('wpgAgree'),
+        btn=document.getElementById('wpgEnter'),
+        err=document.getElementById('wpgErr');
+    if(btn){
+      btn.addEventListener('click', function(){
+        if(!cb || !cb.checked){ if(err) err.textContent='열람 목적 동의에 체크해 주세요. (필수)'; if(cb) cb.focus(); return; }
+        if(err) err.textContent='';
+        unlock();
+      });
+    }
+    if(cb){ cb.addEventListener('change', function(){ if(cb.checked && err) err.textContent=''; }); }
+  }
+
+  /* ── ③ 복사·우클릭·드래그·선택·인쇄·개발자도구 차단 ── */
+  function inField(t){
+    try{ return !!(t && t.closest && t.closest('input,textarea,select,option,[contenteditable="true"]')); }catch(e){ return false; }
+  }
+  function no(e){ e.preventDefault(); e.stopPropagation(); return false; }
+
+  /* 앱 자체 '복사' 버튼(execCommand)은 허용 — 호출 순간에만 선택 허용 클래스를 켠다 */
+  try{
+    var _ec=document.execCommand;
+    if(typeof _ec==='function'){
+      document.execCommand=function(cmd){
+        var c=String(cmd||'').toLowerCase();
+        if(c==='copy'||c==='cut'){
+          window.__wpgAllow=1;
+          document.documentElement.classList.add('wpgCopy');
+          try{ return _ec.apply(document, arguments); }
+          finally{
+            window.__wpgAllow=0;
+            setTimeout(function(){ document.documentElement.classList.remove('wpgCopy'); },30);
+          }
+        }
+        return _ec.apply(document, arguments);
+      };
+    }
+  }catch(e){}
+
+  document.addEventListener('contextmenu', no, true);
+  document.addEventListener('selectstart', function(e){ if(inField(e.target)) return; if(window.__wpgAllow) return; no(e); }, true);
+  document.addEventListener('dragstart', no, true);
+  document.addEventListener('copy', function(e){ if(inField(e.target) || window.__wpgAllow || document.documentElement.classList.contains('wpgCopy')) return; no(e); }, true);
+  document.addEventListener('cut', function(e){ if(inField(e.target) || window.__wpgAllow || document.documentElement.classList.contains('wpgCopy')) return; no(e); }, true);
+
+  document.addEventListener('keydown', function(e){
+    var k=(e.key||'').toLowerCase(), mod=(e.ctrlKey||e.metaKey);
+    if(inField(e.target) && mod && (k==='a'||k==='c'||k==='x'||k==='v')) return;
+    var hit=false;
+    if(e.key==='F12' || e.keyCode===123) hit=true;
+    if(mod && !e.shiftKey && (k==='u'||k==='s'||k==='p'||k==='a')) hit=true;
+    if(mod && e.shiftKey && (k==='i'||k==='j'||k==='c'||k==='k')) hit=true;
+    if(hit){ no(e); }
+  }, true);
+
+  window.addEventListener('beforeprint', function(){ document.documentElement.classList.add('wpgLock'); });
+  window.addEventListener('afterprint', function(){ if(!document.getElementById('wpgGate')) document.documentElement.classList.remove('wpgLock'); });
+})();
+</script>
 </body>
 </html>
