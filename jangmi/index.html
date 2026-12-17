@@ -10114,8 +10114,17 @@ window.JMADM = (function(){
   }
   /* 대기열 등록 — 영상이 연결된 매물만 들어간다 */
   function vEnqueue(itOrKey, title, reason, yt, tt){
-    var key = String(itOrKey || ""), it = vFindAdmin(key) || null;
-    if (it) key = vKeyOf(it);
+    var key = "", it = null;
+    if (itOrKey && typeof itOrKey === "object"){
+      it = itOrKey;
+      key = vKeyOf(it);
+      if (it.id){ var live = vFindAdmin(it.id); if (live) it = live; }
+    } else {
+      key = String(itOrKey || "");
+      it = vFindAdmin(key);
+      if (it) key = vKeyOf(it);
+    }
+    if (!key || key === "[object Object]") return null;
     var rec = vGet(key);
     if (it && !rec && (it.ytUrl || it.ttUrl)){
       rec = { key: key, title: it.title || "", ytUrl: it.ytUrl || "", ttUrl: it.ttUrl || "", status: it.videoPrivacyStatus || "public" };
