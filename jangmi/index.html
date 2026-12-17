@@ -6550,7 +6550,8 @@ function jsxOpen(mode, idx) {
   var bNote = document.getElementById("jsxBrowseNote");
   if (bNote) bNote.style.display = browse ? "block" : "none";
   var bMan = document.getElementById("jsxManual");
-  if (bMan) bMan.style.display = browse ? "block" : "none";
+  var noListings = !(typeof LISTINGS !== "undefined" && LISTINGS && LISTINGS.length);
+  if (bMan) bMan.style.display = (browse || noListings) ? "block" : "none";
   if (!pool.length) return;
   if (mode === "one") {
     var it = pool[idx] || pool[0];
