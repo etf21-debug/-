@@ -9754,6 +9754,17 @@ var PRESALE_BANNERS = [
   .jmadm-x{ border:0; background:rgba(255,255,255,.12); color:#fff; width:30px; height:30px; border-radius:9px;
     font-size:14px; font-weight:900; cursor:pointer; flex:0 0 auto; }
   .jmadm-tabs{ display:flex; flex-wrap:wrap; gap:6px; row-gap:6px; padding:9px 10px 8px; overflow-x:auto; background:#F6F1E4; }
+  /* ⏰ 오전 09:00~10:30 '오늘의 첫 업무' 배너 (2026-12-18 사용자 지시 — 매일 메시지 대신 관리자 화면 상단 배너) */
+  .jmadm-daily{ padding:10px 12px 9px; background:linear-gradient(135deg,#3A2A06,#7A5A12);
+    color:#FFF6DA; border-bottom:1px solid rgba(212,175,55,.6); }
+  .jmadm-daily[hidden]{ display:none !important; }
+  .jmadm-daily-t{ font-size:10.5px; font-weight:900; color:#FFE28A; letter-spacing:-.2px; }
+  .jmadm-daily-b{ font-size:12px; font-weight:800; line-height:1.55; margin:3px 0 8px; }
+  .jmadm-daily-b b{ color:#FFE28A; font-weight:900; }
+  .jmadm-daily-a{ display:flex; gap:6px; }
+  .jmadm-daily-a button{ flex:1 1 auto; border:1px solid rgba(255,246,218,.45); background:rgba(255,246,218,.12);
+    color:#FFF6DA; border-radius:9px; padding:8px 9px; font-size:11px; font-weight:900; cursor:pointer; min-height:36px; }
+  .jmadm-daily-a button#jmadmDailyMute{ background:#FFE28A; color:#3A2A06; border-color:#FFE28A; }
   .jmadm-tab{ flex:0 0 auto; border:1px solid #E0D8C6; background:#FFFDF8; color:#4B5248; border-radius:10px 10px 0 0;
     padding:8px 9px; font-size:11px; font-weight:900; cursor:pointer; white-space:nowrap; }
   .jmadm-tab.on{ background:#0D3B34; color:#F3E3A9; border-color:#0D3B34; }
@@ -9933,6 +9944,8 @@ var PRESALE_BANNERS = [
   .jmco-badge{ margin-left:auto; border-radius:999px; padding:2px 8px; font-size:9.5px; font-weight:900; white-space:nowrap; }
   .jmco-badge.ok{ background:#14513F; color:#F5E7AE; }
   .jmco-badge.wait{ background:#F3E3B8; color:#7A5310; }
+  .jmco-badge.rej{ background:#FDECEA; color:#A32B1B; }
+  .jmco-sum span.rej{ background:#FDECEA; border-color:#F3C0B8; color:#A32B1B; }
   .jmco-meta{ font-size:10.5px; font-weight:700; color:#5A6156; line-height:1.55; word-break:break-all; }
   .jmco-memo{ font-size:10.5px; font-weight:700; color:#7A7568; background:#F7F4EB; border:1px dashed #E0D8C6;
     border-radius:8px; padding:5px 7px; margin-top:4px; line-height:1.5; }
@@ -10429,7 +10442,7 @@ window.JMADM = (function(){
       status: "wait", consentDate: "", memo: "신기동" },
     { name: "신기이편한공인중개사사무소", ceo: "박일순", regNo: "46130-2024-00007",
       tel: "061-683-5051 · 010-4651-4893", addr: "전라남도 여수시 신기북3길 45-17",
-      status: "wait", consentDate: "", memo: "박일순 실장" },
+      status: "reject", consentDate: "", memo: "박일순 실장 · 2026-12-18 공동중개 거절 → 매물 등록·삭제 알림 대상 제외" },
     { name: "여수카카오공인중개사사무소", ceo: "육미진", regNo: "46130-2023-00006",
       tel: "061-685-0010 · 010-3066-8574", addr: "전라남도 여수시 쌍봉로 32 (학동)",
       status: "wait", consentDate: "", memo: "사업자 839-14-02136" },
@@ -10439,6 +10452,10 @@ window.JMADM = (function(){
   ];
   var CO = { items: [], edit: null, confirm: null };
 
+  function coNormStatus(v){
+    v = String(v || "").trim();
+    return (v === "done" || v === "reject") ? v : "wait";
+  }
   function coNorm(it){
     it = it || {};
     return {
@@ -10448,7 +10465,7 @@ window.JMADM = (function(){
       regNo: String(it.regNo || "").trim(),
       tel: String(it.tel || "").trim(),
       addr: String(it.addr || "").trim(),
-      status: (String(it.status || "wait") === "done") ? "done" : "wait",
+      status: coNormStatus(it.status),
       consentDate: String(it.consentDate || "").trim(),
       memo: String(it.memo || "").trim()
     };
@@ -10466,6 +10483,7 @@ window.JMADM = (function(){
     }
     CO.items = list.filter(function(x){ return x && String(x.name || "").trim(); }).map(coNorm);
     coMigrate();
+    coRejectMigrate();
   }
   /* 2026-12-17 사용자 지시 — 장미·골드리치·24부동산 3곳은 공동중개 동의 완료로 올린다(한 번만) */
   var CO_MIG_KEY = "24jangmi_co_migrated_20261217";
@@ -10490,6 +10508,21 @@ window.JMADM = (function(){
     if (changed) coPersist();
     try { localStorage.setItem(CO_MIG_KEY, "1"); } catch (e){}
   }
+  /* 2026-12-18 사용자 지시 — 신기이편한(박일순)은 공동중개 거절 상태로 명단에 반영하고 알림 대상에서 제외한다(한 번만) */
+  var CO_REJ_KEY = "24jangmi_co_reject_20261218";
+  function coRejectMigrate(){
+    var done = false;
+    try { done = localStorage.getItem(CO_REJ_KEY) === "1"; } catch (e){ done = false; }
+    if (done) return;
+    var changed = false;
+    CO.items.forEach(function(o){
+      if (norm(o.name).indexOf(norm("신기이편한")) === 0 && o.status !== "reject"){
+        o.status = "reject"; o.consentDate = ""; changed = true;
+      }
+    });
+    if (changed) coPersist();
+    try { localStorage.setItem(CO_REJ_KEY, "1"); } catch (e){}
+  }
   function coPersist(){
     var data = JSON.stringify({ v: 1, app: "24jangmi-co-offices", updated: Date.now(), items: CO.items });
     try { localStorage.setItem(CO_KEY, data); return true; }
@@ -10500,6 +10533,9 @@ window.JMADM = (function(){
     return null;
   }
   function coByStatus(s){ return CO.items.filter(function(x){ return x.status === s; }); }
+  /* 상태 표기 — done(동의 완료) · wait(확인 대기) · reject(거절 / 제외) */
+  function coLabel(s){ return s === "done" ? "동의 완료" : (s === "reject" ? "거절 / 제외" : "확인 대기"); }
+  function coCls(s){ return s === "done" ? "ok" : (s === "reject" ? "rej" : "wait"); }
   function coCount(){ return CO.items.length; }
 
   function coHtml(){
@@ -10524,7 +10560,7 @@ window.JMADM = (function(){
       '</div>' +
       '<div class="jmadm-row">' +
         '<div class="jmadm-f"><label for="coStatus">공동중개 동의</label><select id="coStatus">' +
-          '<option value="wait">확인 대기</option><option value="done">동의 완료</option></select></div>' +
+          '<option value="wait">확인 대기</option><option value="done">동의 완료</option><option value="reject">거절 / 제외</option></select></div>' +
         '<div class="jmadm-f"><label for="coDate">동의일</label><input id="coDate" type="date"></div>' +
       '</div>' +
       '<div class="jmadm-row">' +
@@ -10549,6 +10585,7 @@ window.JMADM = (function(){
     if (sum){
       sum.innerHTML = '<span class="ok">동의 완료 ' + coByStatus("done").length + '</span>' +
                       '<span class="wait">확인 대기 ' + coByStatus("wait").length + '</span>' +
+                      '<span class="rej">거절 / 제외 ' + coByStatus("reject").length + '</span>' +
                       '<span>전체 ' + coCount() + '</span>';
     }
     if (!CO.items.length){
@@ -10560,7 +10597,7 @@ window.JMADM = (function(){
       var done = o.status === "done";
       h += '<div class="jmco-item' + (CO.edit === o.id ? " editing" : "") + '" data-cid="' + escAttr(o.id) + '">' +
         '<div class="jmco-top"><b>' + esc(o.name) + '</b>' +
-          '<span class="jmco-badge ' + (done ? "ok" : "wait") + '">' + (done ? "동의 완료" : "확인 대기") + '</span></div>' +
+          '<span class="jmco-badge ' + coCls(o.status) + '">' + coLabel(o.status) + '</span></div>' +
         '<div class="jmco-meta">' + (o.ceo ? "대표 " + esc(o.ceo) : "대표 미기재") +
           (o.regNo ? " · 등록번호 " + esc(o.regNo) : "") + '</div>' +
         (o.tel ? '<div class="jmco-meta">☎ ' + esc(o.tel) + '</div>' : '') +
@@ -10569,7 +10606,7 @@ window.JMADM = (function(){
         (o.memo ? '<div class="jmco-memo">' + esc(o.memo) + '</div>' : '') +
         '<div class="jmco-acts">' +
           '<button type="button" class="pri" data-cact="toggle" data-cid="' + escAttr(o.id) + '">' +
-            (done ? "↩ 확인 대기로" : "✅ 동의 완료로") + '</button>' +
+            (o.status === "wait" ? "✅ 동의 완료로" : "↩ 확인 대기로") + '</button>' +
           '<button type="button" data-cact="edit" data-cid="' + escAttr(o.id) + '">✏️ 수정</button>' +
           (CO.confirm === o.id
             ? '<button type="button" class="del" data-cact="del-yes" data-cid="' + escAttr(o.id) + '">정말 삭제</button>' +
@@ -10599,7 +10636,7 @@ window.JMADM = (function(){
     var dup = null;
     CO.items.forEach(function(o){ if (o.id !== CO.edit && norm(o.name) === norm(name)) dup = o; });
     if (dup){ coMsg("같은 상호가 이미 명단에 있습니다 — 수정으로 바꿔 주세요.", true); return; }
-    var status = val("coStatus") === "done" ? "done" : "wait";
+    var status = val("coStatus") === "reject" ? "reject" : (val("coStatus") === "done" ? "done" : "wait");
     var date = val("coDate");
     if (status === "done" && !date) date = todayInput();
     if (status !== "done") date = "";
@@ -10633,7 +10670,7 @@ window.JMADM = (function(){
   }
   function coToggle(id){
     var o = coFind(id); if (!o) return;
-    if (o.status === "done"){ o.status = "wait"; o.consentDate = ""; coMsg("↩ " + o.name + " → 확인 대기"); }
+    if (o.status === "done" || o.status === "reject"){ o.status = "wait"; o.consentDate = ""; coMsg("↩ " + o.name + " → 확인 대기"); }
     else { o.status = "done"; o.consentDate = o.consentDate || todayInput(); coMsg("✅ " + o.name + " → 동의 완료 (" + o.consentDate + ")"); }
     coPersist(); paintCo(); paintCoOptions();
   }
@@ -10653,7 +10690,7 @@ window.JMADM = (function(){
     var cur = sel.value || "";
     var h = '<option value="">직접 입력 (24부동산중개법인(주))</option>';
     CO.items.forEach(function(o){
-      h += '<option value="' + escAttr(o.id) + '">' + esc(o.name) + ' · ' + (o.status === "done" ? "동의 완료" : "확인 대기") + '</option>';
+      h += '<option value="' + escAttr(o.id) + '">' + esc(o.name) + ' · ' + coLabel(o.status) + '</option>';
     });
     sel.innerHTML = h;
     if (cur && coFind(cur)) sel.value = cur;
@@ -10668,7 +10705,7 @@ window.JMADM = (function(){
       if (o.consentDate && /^\d{4}-\d{2}-\d{2}$/.test(o.consentDate)) $("admDate").value = o.consentDate;
       toast("🤝 " + o.name + " · 공동중개 동의 완료로 채웠습니다");
     } else {
-      toast("🤝 " + o.name + " · 동의 확인 대기 — 동의를 받은 뒤 체크하세요");
+      toast(o.status === "reject" ? ("⛔ " + o.name + " · 공동중개 거절·제외 사무소입니다") : ("🤝 " + o.name + " · 동의 확인 대기 — 동의를 받은 뒤 체크하세요"));
     }
     paintGuard();
   }
@@ -10746,6 +10783,40 @@ window.JMADM = (function(){
                         function(){ VIS.busy = false; jmvPaint(null); });
   }
 
+  /* ══════════ ⏰ 오늘의 첫 업무 배너 (오전 09:00 ~ 10:30) ══════════
+     · 2026-12-18 사용자 지시 : 하위 앱 관리자에게 매일 메시지를 보내면 부담이 되니,
+       관리자 화면에 들어오면 그 시간대에만 자동으로 배너가 뜨게 한다.
+     · 닫기 = 이번 화면에서만 숨김 / 오늘 하루 다시 보지 않기 = 오늘 날짜를 저장해 하루 종일 숨김 */
+  var DAILY_KEY = "24jangmi_daily_firsttask_hide_v1";
+  function dailyToday(){
+    var d = new Date();
+    return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  }
+  function dailyHiddenToday(){
+    var v = "";
+    try { v = localStorage.getItem(DAILY_KEY) || ""; } catch (e){ v = ""; }
+    return v === dailyToday();
+  }
+  function dailyInWindow(){
+    var now = new Date();
+    var m = now.getHours() * 60 + now.getMinutes();
+    return m >= 9 * 60 && m <= 10 * 60 + 30;
+  }
+  function dailyBannerHtml(){
+    return '<div class="jmadm-daily" id="jmadmDailyBanner" hidden>' +
+      '<div class="jmadm-daily-t">⏰ 오늘의 첫 업무</div>' +
+      '<div class="jmadm-daily-b">손님 문의·모니터링이 몰리기 전에 어제 <b>계약완료·거래중지</b> 매물을 먼저 <b>비공개(삭제)</b> 처리해 주세요!</div>' +
+      '<div class="jmadm-daily-a">' +
+        '<button type="button" id="jmadmDailyClose">닫기</button>' +
+        '<button type="button" id="jmadmDailyMute">오늘 하루 다시 보지 않기</button>' +
+      '</div></div>';
+  }
+  function dailyBannerCheck(){
+    var box = $("jmadmDailyBanner");
+    if (!box) return;
+    box.hidden = !(dailyInWindow() && !dailyHiddenToday());
+  }
+
   function build(){
     ov = document.createElement("div");
     ov.className = "jmadm-ov";
@@ -10753,7 +10824,7 @@ window.JMADM = (function(){
     ov.setAttribute("role", "dialog");
     ov.setAttribute("aria-modal", "true");
     ov.setAttribute("aria-label", "관리자 매물 등록·관리");
-    ov.innerHTML = '<div class="jmadm-card">' + headHtml() + tabsHtml() + '<div class="jmadm-body">' +
+    ov.innerHTML = '<div class="jmadm-card">' + headHtml() + dailyBannerHtml() + tabsHtml() + '<div class="jmadm-body">' +
       '<div class="jmadm-view" id="jmadmViewForm">' + formHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewList" hidden>' + listHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewSync" hidden>' + syncHtml() + '</div>' +
@@ -10768,6 +10839,16 @@ window.JMADM = (function(){
     ov.addEventListener("click", function(e){ if (e.target === ov) close(); });
     if ($("jmvRefresh")) $("jmvRefresh").addEventListener("click", function(){ paintVisit(); });
     $("jmadmClose").addEventListener("click", close);
+
+    /* ⏰ 오늘의 첫 업무 배너 — 닫기(이번 화면만) / 오늘 하루 다시 보지 않기(날짜 저장) */
+    if ($("jmadmDailyClose")) $("jmadmDailyClose").addEventListener("click", function(){
+      var b = $("jmadmDailyBanner"); if (b) b.hidden = true;
+    });
+    if ($("jmadmDailyMute")) $("jmadmDailyMute").addEventListener("click", function(){
+      try { localStorage.setItem(DAILY_KEY, dailyToday()); } catch (e){}
+      var b = $("jmadmDailyBanner"); if (b) b.hidden = true;
+      toast("오늘은 이 알림을 다시 띄우지 않습니다");
+    });
 
     /* 🤝 공동중개 탭 */
     $("admCoSave").addEventListener("click", coSave);
@@ -11599,6 +11680,7 @@ window.JMADM = (function(){
     merge();
     ov.hidden = false;
     document.documentElement.classList.add("jmadm-lock");
+    dailyBannerCheck();          /* ⏰ 오전 09:00~10:30 이면 첫 업무 배너를 띄운다 */
     showTab(A.tab);
     paintHead();
     paintList();
