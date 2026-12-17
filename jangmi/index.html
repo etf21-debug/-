@@ -12741,5 +12741,178 @@ window.JMADM = (function(){
 </script>
 <!-- ══════════ 💎 장미 R-Point 컨트롤러 (RPOINT:JS:END) ══════════ -->
 
+<!-- ══════════ 📊 익명 방문통계 → 구글시트 DB (JMDB:START) ══════════
+     · 개인정보 없음: 시각(서버가 KST로 기록)·앱구분·기기·유입경로(호스트만)·이벤트·매물명만 전송합니다.
+       IP·이름·전화번호·쿠키 ID·검색어·주소 전체는 보내지 않습니다.
+     · 전송이 막히거나 늦어도 화면은 그대로입니다(sendBeacon → fetch keepalive, 응답은 무시).
+     · 기록지: 구글시트 '장미부동산 익명 방문통계 DB' (탭 방문로그 / 일별요약)
+     · 끝 -->
+<script>
+(function(){
+  "use strict";
+  var EP = "https://script.google.com/macros/s/AKfycbz4H-qc9wZ6t7paGvLveF8VxDheH30n1JOfAQF1pWlRjA31ljWvsSbyYgXz6yIfzddo/exec";
+  var SHEET = "https://docs.google.com/spreadsheets/d/1g95_3hfo6uvuU98vw8ITDgrc2MgCZYj7frTYtcls4HQ/edit";
+  var SSK = "JM_DB_SESSION_V1";
+
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function isMobile(){
+    try { if (window.matchMedia && !window.matchMedia("(pointer:fine)").matches) return true; } catch(e){}
+    if (window.innerWidth && window.innerWidth > 820) return false;
+    return /Android|iPhone|iPad|iPod|Mobile|SamsungBrowser|Opera Mini/i.test(navigator.userAgent || "");
+  }
+  /* 유입경로 — 호스트 이름만(utm_source/utm_medium 이 있으면 그것만). 주소 전체는 보내지 않음 */
+  function readRef(){
+    try {
+      var q = new URLSearchParams(location.search || "");
+      var u = (q.get("utm_source") || "").trim(), m = (q.get("utm_medium") || "").trim();
+      if (u || m) return ("utm:" + u + (m ? "/" + m : "")).slice(0, 80);
+    } catch(e){}
+    try {
+      if (document.referrer){
+        var h = new URL(document.referrer).hostname.replace(/^www\./, "");
+        var mine = location.hostname.replace(/^www\./, "");
+        if (h && h !== mine) return h.slice(0, 80);
+      }
+    } catch(e){}
+    return "직접";
+  }
+  var REF = readRef();
+
+  function send(ev, prop){
+    var rec = {
+      event: ev, app: "웹",
+      device: isMobile() ? "모바일" : "PC",
+      ref: REF,
+      prop: String(prop || "").replace(/\s+/g, " ").trim().slice(0, 60)
+    };
+    try {
+      var body = JSON.stringify(rec);
+      if (navigator.sendBeacon){
+        try {
+          if (navigator.sendBeacon(EP, new Blob([body], { type: "text/plain;charset=utf-8" }))) return;
+        } catch(e){}
+      }
+      fetch(EP, { method: "POST", mode: "no-cors", keepalive: true,
+                  headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body })
+        .catch(function(){});
+    } catch(e){}
+  }
+
+  /* 방문 — 같은 브라우저·같은 세션에서 1회만 (새로고침·코드 해제 후 다시 열어도 중복 없음) */
+  try {
+    if (sessionStorage.getItem(SSK) !== "1"){ sessionStorage.setItem(SSK, "1"); send("방문", ""); }
+  } catch(e){ send("방문", ""); }
+
+  /* ── 기존 기능은 그대로 두고 호출만 덧붙이는 갈고리 ── */
+  function wrap(name, after){
+    var f = window[name];
+    if (typeof f !== "function" || f.__jmdb) return;
+    var w = function(){
+      var r = f.apply(this, arguments);
+      try { after.apply(this, arguments); } catch(e){}
+      return r;
+    };
+    w.__jmdb = 1;
+    try { window[name] = w; } catch(e){}
+  }
+
+  /* ① 입장코드 해제 — 고객 코드만 (관리자 코드 292500 제외) */
+  try {
+    if (window.JM_SEC && typeof window.JM_SEC.enter === "function" && !window.JM_SEC.enter.__jmdb){
+      var enter0 = window.JM_SEC.enter;
+      var enter1 = function(code){
+        var r = enter0.apply(this, arguments);
+        try {
+          if (r && r.ok && String(code).replace(/\D/g, "") !== "292500") send("입장코드해제", "");
+        } catch(e){}
+        return r;
+      };
+      enter1.__jmdb = 1;
+      window.JM_SEC.enter = enter1;
+    }
+  } catch(e){}
+
+  /* ② 매물 조회 — 고객이 매물 카드를 눌렀을 때 (관리자 화면 제외, 문의·전화 버튼은 따로 기록) */
+  function cardName(card){
+    var i = parseInt(card.getAttribute("data-jm-idx"), 10);
+    try {
+      var it = card.classList.contains("bcard")
+        ? ((typeof TODAY_BARGAINS !== "undefined" && TODAY_BARGAINS[i]) ? TODAY_BARGAINS[i] : null)
+        : ((typeof LISTINGS !== "undefined" && LISTINGS[i]) ? LISTINGS[i] : null);
+      if (it) return it.title + " · " + it.dong + " (" + it.type + " " + it.price + ")";
+    } catch(e){}
+    return "매물카드";
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (document.body.classList.contains("jm-admin")) return;
+    var card = t.closest(".lcard, .bcard");
+    if (!card) return;
+    if (t.closest("button, a")) return;
+    send("매물조회", cardName(card));
+  }, true);
+
+  /* ③ 매물 문의 클릭 */
+  wrap("inquireItem", function(text){ send("문의클릭", text || ""); });
+
+  /* ④ 쇼츠 제작 — 쇼츠 화면이 실제로 열렸을 때만 */
+  wrap("jsxOpen", function(mode, idx){
+    var m = document.getElementById("jsxModal");
+    if (!m || m.style.display !== "block") return;
+    var prop = "";
+    try {
+      if (mode === "one" && typeof LISTINGS !== "undefined" && LISTINGS[idx | 0]){
+        prop = LISTINGS[idx | 0].title + " · " + LISTINGS[idx | 0].dong;
+      }
+    } catch(e){}
+    send("쇼츠제작", prop);
+  });
+
+  /* ── ⚙️ 관리자 화면에 📊 방문통계 시트 바로가기 ── */
+  var SHEET_CSS = "display:flex;align-items:center;justify-content:center;border-radius:11px;" +
+    "padding:11px 8px;font-size:12.5px;font-weight:900;text-decoration:none;" +
+    "background:#F0DC9A;color:#0B2A24;border:1px solid #D4AF37;letter-spacing:-.2px";
+  function sheetLink(cls){
+    var a = document.createElement("a");
+    a.className = cls;
+    a.href = SHEET;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "📊 방문통계 시트";
+    a.setAttribute("aria-label", "장미부동산 익명 방문통계 시트 열기");
+    a.style.cssText = SHEET_CSS + (cls === "jmadm-sheet" ? ";flex:1" : ";flex:1;margin-right:7px");
+    return a;
+  }
+  function hookPanel(){
+    var foot2 = document.querySelector(".jmadm-foot2");
+    if (foot2 && !foot2.querySelector(".jmadm-sheet")){
+      var lock = foot2.querySelector("#jmAdmLockBtn");
+      foot2.insertBefore(sheetLink("jmadm-sheet"), lock || null);
+    }
+    var vfoot = document.querySelector(".jmv-foot");
+    if (vfoot && !vfoot.querySelector(".jmv-sheet")) vfoot.appendChild(sheetLink("jmv-sheet"));
+  }
+  /* 관리자 패널·방문자 현황 창은 나중에 그려지므로, 그려질 때 한 번씩 붙인다 */
+  try {
+    var mo = new MutationObserver(function(){ try { hookPanel(); } catch(e){} });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(hookPanel, 400);
+  } catch(e){}
+  if (typeof window.jmAdminVisitors === "function" && !window.jmAdminVisitors.__jmdb){
+    var vis0 = window.jmAdminVisitors;
+    var vis1 = function(){
+      var r = vis0.apply(this, arguments);
+      setTimeout(hookPanel, 60);
+      return r;
+    };
+    vis1.__jmdb = 1;
+    window.jmAdminVisitors = vis1;
+  }
+
+  window.JMDB = { send: send, endpoint: EP, sheet: SHEET, ref: function(){ return REF; } };
+})();
+</script>
+<!-- ══════════ 📊 익명 방문통계 (JMDB:END) ══════════ -->
 </body>
 </html>
