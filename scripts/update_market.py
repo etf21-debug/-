@@ -211,6 +211,101 @@ def fetch_fear(now: dt.datetime) -> dict | None:
         return None
 
 
+# ============ 🔥 오늘의 등락률 상위 종목 (미국 10 · 한국 10) ============
+# 참고용 시세 현황입니다. 투자 권유가 아니며, 상승률 내림차순 정렬입니다.
+YF_SCREENER_US = ("https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved"
+                  "?scrIds=day_gainers&count=25")
+NAVER_MOVERS_BASE = "https://m.stock.naver.com/api/stocks/marketValue/"
+
+
+def _arrow_text(pct: float) -> tuple[str, str]:
+    if pct > 0:
+        return "▲ " + "{:+.2f}%".format(pct), "up"
+    if pct < 0:
+        return "▼ " + "{:.2f}%".format(pct), "down"
+    return "– 0.00%", "flat"
+
+
+def movers_us(now: dt.datetime) -> dict:
+    d = http_json(YF_SCREENER_US)
+    qs = d["finance"]["result"][0]["quotes"]
+    rows, asof = [], None
+    for q in qs:
+        pct = q.get("regularMarketChangePercent")
+        price = q.get("regularMarketPrice")
+        sym = q.get("symbol")
+        if pct is None or price is None or not sym:
+            continue
+        rmt = q.get("regularMarketTime")
+        if rmt:
+            when = dt.datetime.fromtimestamp(rmt, ZoneInfo("America/New_York"))
+            if asof is None or when > asof:
+                asof = when
+        chg_text, trend = _arrow_text(float(pct))
+        rows.append({
+            "symbol": sym,
+            "name": (q.get("shortName") or q.get("longName") or sym).strip(),
+            "price": round(float(price), 2),
+            "priceText": "$" + "{:,.2f}".format(float(price)),
+            "changePct": round(float(pct), 2),
+            "changeText": chg_text, "trend": trend,
+            "url": "https://finance.yahoo.com/quote/" + urllib.parse.quote(sym) + "/",
+            "marketState": q.get("marketState") or "",
+        })
+    rows.sort(key=lambda r: -r["changePct"])
+    rows = rows[:10]
+    for i, r in enumerate(rows, 1):
+        r["rank"] = i
+    state = "open" if (rows and rows[0].get("marketState") == "REGULAR") else "closed"
+    label = label_of(asof, state) if asof is not None else "—"
+    return {"state": state, "label": label, "items": rows, "source": "Yahoo Finance Day Gainers"}
+
+
+def movers_kr(now: dt.datetime) -> dict:
+    rows, seen, asof_txt, state_open = [], set(), None, False
+    for cat in ("KOSPI", "KOSDAQ"):
+        d = http_json(NAVER_MOVERS_BASE + cat + "?page=1&pageSize=100",
+                      {"Referer": "https://m.stock.naver.com/"})
+        for s in d.get("stocks", []):
+            code = s.get("itemCode")
+            if not code or code in seen:
+                continue
+            seen.add(code)
+            try:
+                pct = float(str(s.get("fluctuationsRatio", "")).replace(",", ""))
+            except Exception:  # noqa: BLE001
+                continue
+            price_txt = (s.get("closePrice") or "").strip()
+            lta = s.get("localTradedAt") or ""
+            if lta and (asof_txt is None or lta > asof_txt):
+                asof_txt = lta
+            if str(s.get("marketStatus") or "").upper() in ("OPEN", "REGULAR"):
+                state_open = True
+            chg_text, trend = _arrow_text(pct)
+            rows.append({
+                "symbol": s.get("reutersCode") or code,
+                "code": code,
+                "name": (s.get("stockName") or code).strip(),
+                "priceText": (price_txt + "원") if price_txt else "-",
+                "changePct": round(pct, 2),
+                "changeText": chg_text, "trend": trend,
+                "url": "https://finance.naver.com/item/main.naver?code=" + str(code),
+            })
+    rows.sort(key=lambda r: -r["changePct"])
+    rows = rows[:10]
+    for i, r in enumerate(rows, 1):
+        r["rank"] = i
+    label = "—"
+    if asof_txt:
+        try:
+            when = dt.datetime.fromisoformat(asof_txt).astimezone(KST)
+            label = label_of(when, "open" if state_open else "closed")
+        except Exception:  # noqa: BLE001
+            label = asof_txt[:16]
+    return {"state": "open" if state_open else "closed", "label": label, "items": rows,
+            "source": "Naver Finance (KOSPI·KOSDAQ 시가총액 상위 100종목)"}
+
+
 def build(root: str) -> dict:
     now = dt.datetime.now(dt.timezone.utc)
     now_kst = now.astimezone(KST)
@@ -261,6 +356,24 @@ def build(root: str) -> dict:
 
     fear = fetch_fear(now) or old.get("fearGreed")
 
+    # 🔥 오늘의 등락률 상위 종목 (미국 10 · 한국 10) — 실패하면 직전 값을 그대로 남긴다
+    old_movers = old.get("movers") or {}
+    movers = {"note": "참고용 시세 현황 · 투자 권유 아님"}
+    try:
+        movers["us"] = movers_us(now)
+        print("ok movers us", len(movers["us"]["items"]), file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print("FAIL movers us", e, file=sys.stderr)
+        movers["us"] = old_movers.get("us") or {"state": "closed", "label": "—", "items": []}
+        movers["us"]["stale"] = True
+    try:
+        movers["kr"] = movers_kr(now)
+        print("ok movers kr", len(movers["kr"]["items"]), file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print("FAIL movers kr", e, file=sys.stderr)
+        movers["kr"] = old_movers.get("kr") or {"state": "closed", "label": "—", "items": []}
+        movers["kr"]["stale"] = True
+
     doc = {
         "schema": 1,
         "updated_at_kst": now_kst.isoformat(timespec="seconds"),
@@ -278,7 +391,8 @@ def build(root: str) -> dict:
         "fearGreed": fear,
         "tiles": tiles,
         "staleKeys": stale,
-        "source": "Yahoo Finance (지수·환율·금리·VIX) · CNN Fear & Greed",
+        "movers": movers,
+        "source": "Yahoo Finance (지수·환율·금리·VIX) · CNN Fear & Greed · 네이버 금융(한국 등락률)",
         "note": "교육·참고용 시세입니다. 투자 권유가 아니며 지연·오류가 있을 수 있습니다.",
     }
     return doc
