@@ -1,4 +1,4 @@
-/* wangpro 복리 연구소 — '오늘의 시장 온도' + 📉 인버스 ETF 시세 실시간 갱신 (2026-12-18)
+/* wangpro 복리 연구소 — '오늘의 시장 온도' + 📊 레버리지 vs 인버스 ETF 시세 실시간 갱신 (2026-12-18)
  *
  * 1) 페이지를 열면 곧바로 market-data.json 을 받아 카드를 최신 값으로 바꾼다.
  * 2) 그다음 60초마다 조용히 다시 받아 온다(화면이 보일 때만).
@@ -37,9 +37,9 @@
       "</div>";
   }
 
-  /* 📉 인버스 ETF 시세 카드 (지수가 내리면 오르는 구조) */
-  function invItemHTML(t) {
-    return '<button type="button" class="ivq-i" data-sym="' + esc(t.symbol) + '" data-idx="' + esc(t.idx || "") +
+  /* 📊 레버리지 vs 인버스 ETF 시세 카드 (지수가 오르면 레버리지 · 내리면 인버스) */
+  function etfItemHTML(t) {
+    return '<button type="button" class="ivq-i" data-sym="' + esc(t.symbol) + '" data-name="' + esc(t.name) + '" data-idx="' + esc(t.idx || "") +
       '" data-lev="' + esc(t.lev == null ? "" : t.lev) + '">' +
       '<span class="ivq-h"><b class="ivq-t">' + esc(t.name) + '</b><i class="ivq-lv">' + esc(t.levText || "") + '</i></span>' +
       '<span class="ivq-d">' + esc(t.idxName || t.desc || "") + '</span>' +
@@ -48,16 +48,25 @@
       '<span class="ivq-go">계산 →</span></button>';
   }
 
-  function renderInverse(d) {
-    var box = $("ivqGrid");
-    if (!box) return false;
+  function renderEtfQuotes(d) {
+    var levBox = $("ivqGridLev"), invBox = $("ivqGridInv");
+    var ok = false, any = false, stamp = "";
+    var lv = d && d.leverage;
+    if (levBox && lv && lv.items && lv.items.length) {
+      levBox.innerHTML = lv.items.map(etfItemHTML).join("");
+      ok = true; any = true; stamp = lv.asofText || stamp;
+    }
     var inv = d && d.inverse;
-    if (!inv || !inv.items || !inv.items.length) return false;
-    box.innerHTML = inv.items.map(invItemHTML).join("");
+    if (invBox && inv && inv.items && inv.items.length) {
+      invBox.innerHTML = inv.items.map(etfItemHTML).join("");
+      ok = true; any = true; stamp = inv.asofText || stamp;
+    }
+    if (!any) return false;
     var asof = $("ivqAsOf");
-    if (asof) asof.textContent = (d.updated_at_kst_text || inv.asofText || "") + " 기준";
-    return true;
+    if (asof) asof.textContent = (d.updated_at_kst_text || stamp || "") + " 기준";
+    return ok;
   }
+  var renderInverse = renderEtfQuotes;  /* 이전 이름 호환 */
 
   function setLive(kind, text) {
     var dot = $("mkLiveDot"), el = $("mkLiveText");
@@ -78,7 +87,7 @@
     }
     var grid = $("mkGrid");
     if (grid) grid.innerHTML = d.tiles.map(tileHTML).join("");
-    renderInverse(d);
+    renderEtfQuotes(d);
     return true;
   }
 
@@ -152,7 +161,7 @@
     if (btn) btn.addEventListener("click", function (e) { e.preventDefault(); fails = 0; fetchData(); });
   }
 
-  window.MarketPulse = { refresh: fetchData, render: render, renderInverse: renderInverse };
+  window.MarketPulse = { refresh: fetchData, render: render, renderEtfQuotes: renderEtfQuotes, renderInverse: renderEtfQuotes };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);

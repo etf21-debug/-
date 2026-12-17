@@ -1722,11 +1722,11 @@ body.adm-open{overflow:hidden}
 @media (prefers-color-scheme:dark){.wpl-card{border-color:#E7C766;box-shadow:0 14px 32px -20px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.09)}}
 </style>
 <style id="ivq-css">
-/* ===== 📉 인버스 ETF 시세 카드 (2026-12-18 복원) ===== */
+/* ===== 📊 레버리지 vs 인버스 ETF 시세 카드 (2026-12-18 통합) ===== */
 .ivq-card{margin:0 0 14px}
 .ivq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 7px}
 .ivq-title{font-size:14px;font-weight:900;letter-spacing:-.02em;color:var(--text);line-height:1.3}
-.ivq-title span{font-size:10.5px;font-weight:800;color:var(--text-muted);margin-left:4px}
+.ivq-title span{font-size:10.5px;font-weight:800;color:var(--text-muted);margin-left:4px;white-space:nowrap}
 .ivq-sub{font-size:11px;font-weight:700;color:var(--text-muted);line-height:1.5;margin:3px 0 0;word-break:keep-all}
 .ivq-asof{font-size:10.5px;font-weight:800;color:var(--gold)}
 .ivq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -1744,6 +1744,14 @@ body.adm-open{overflow:hidden}
 .ivq-go{font-size:9.8px;font-weight:900;color:var(--primary);margin-top:2px}
 .ivq-foot{margin:8px 0 0;font-size:10.3px;line-height:1.55;font-weight:600;color:var(--text-muted);word-break:keep-all}
 .ivq-foot b{color:var(--text);font-weight:900}
+/* 📊 레버리지 vs 인버스 전환 탭 */
+.ivq-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 9px;padding:4px;background:var(--surface-2);border:1px solid var(--border);border-radius:12px}
+.ivq-tab{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:8px 6px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text-muted);font-family:inherit;font-size:11.8px;font-weight:900;letter-spacing:-.02em;line-height:1.2;cursor:pointer;white-space:nowrap}
+.ivq-tab[aria-selected="true"][data-tab="lev"]{color:#0B241E;background:linear-gradient(135deg,#FFE9A8,#D4AF37);border-color:rgba(212,175,55,.9);box-shadow:0 3px 10px rgba(212,175,55,.28)}
+.ivq-tab[aria-selected="true"][data-tab="inv"]{color:#FFF4F0;background:linear-gradient(135deg,#E06D5A,#C24E38);border-color:rgba(224,109,90,.9);box-shadow:0 3px 10px rgba(224,109,90,.28)}
+.ivq-tab:active{transform:scale(.985)}
+.ivq-grid[hidden]{display:none}
+.ivq-i[data-lev="2"] .ivq-lv,.ivq-i[data-lev="3"] .ivq-lv{color:#06251F;background:linear-gradient(135deg,#B7F5E4,#4FD1A5)}
 </style>
 </head>
 <body>
@@ -2125,22 +2133,40 @@ body.adm-open{overflow:hidden}
   </section>
 
 
-  <!-- 📉 인버스 ETF 시세 (지수가 내리면 오르는 구조) — 시세는 market-data.json · 30분 자동 갱신 -->
+  <!-- 📊 레버리지 vs 인버스 ETF 시세 (지수가 오르면 레버리지 · 내리면 인버스) — 시세는 market-data.json · 30분 자동 갱신 -->
   <section class="card ivq-card" id="inverseQuotes" aria-labelledby="ivqTitle">
     <div class="ivq-head">
       <div style="min-width:0">
-        <div class="ivq-title" id="ivqTitle">📉 인버스 ETF 시세 <span>미국 · 한국(-3·-2·-1배)</span></div>
-        <p class="ivq-sub">지수가 내리면 오르는 구조 — 종목을 누르면 그 지수·인버스 배율로 계산기가 세팅됩니다. (참고용 · 투자 권유 아님)</p>
+        <div class="ivq-title" id="ivqTitle">📊 레버리지 vs 인버스 ETF 시세 <span>미국 · 한국(+2·+3 / -1·-2·-3배)</span></div>
+        <p class="ivq-sub">지수가 오르면 레버리지, 내리면 인버스 — 탭을 골라 종목을 누르면 그 지수·배율로 계산기가 세팅됩니다. (참고용 · 투자 권유 아님)</p>
       </div>
       <span class="ivq-asof" id="ivqAsOf">불러오는 중…</span>
     </div>
-    <div class="ivq-grid" id="ivqGrid">
-      <div class="ivq-i"><span class="ivq-h"><b class="ivq-t">SQQQ</b><i class="ivq-lv">-3배</i></span><span class="ivq-d">나스닥100</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></div>
-      <div class="ivq-i"><span class="ivq-h"><b class="ivq-t">SOXS</b><i class="ivq-lv">-3배</i></span><span class="ivq-d">반도체</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></div>
-      <div class="ivq-i"><span class="ivq-h"><b class="ivq-t">SPXS</b><i class="ivq-lv">-3배</i></span><span class="ivq-d">S&P500</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></div>
-      <div class="ivq-i"><span class="ivq-h"><b class="ivq-t">KODEX 인버스</b><i class="ivq-lv">-1배</i></span><span class="ivq-d">한국(근사)</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></div>
+    <div class="ivq-tabs" role="tablist" aria-label="레버리지 · 인버스 ETF 전환">
+      <button type="button" class="ivq-tab" id="ivqTabLev" role="tab" aria-selected="true" aria-controls="ivqGridLev" data-tab="lev" onclick="ivqTab('lev')">📈 레버리지 (+2·+3배)</button>
+      <button type="button" class="ivq-tab" id="ivqTabInv" role="tab" aria-selected="false" aria-controls="ivqGridInv" data-tab="inv" onclick="ivqTab('inv')">📉 인버스 (-1·-2·-3배)</button>
     </div>
-    <p class="ivq-foot">※ 여러 날 쌓이면 <b>음의 복리(변동성 손실)</b>로 지수와 정확히 반대가 되지 않습니다. 하루에 지수가 크게 오르면 -3배는 그날 크게 잃으니 <b>장기 적립용이 아닙니다</b>. 시세는 참고용이며 지연·오류가 있을 수 있습니다.</p>
+    <div class="ivq-grid" id="ivqGridLev" role="tabpanel" aria-labelledby="ivqTabLev">
+      <button type="button" class="ivq-i" data-sym="TQQQ" data-name="TQQQ" data-idx="IXIC" data-lev="3"><span class="ivq-h"><b class="ivq-t">TQQQ</b><i class="ivq-lv">+3배</i></span><span class="ivq-d">나스닥100</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="SOXL" data-name="SOXL" data-idx="SOX" data-lev="3"><span class="ivq-h"><b class="ivq-t">SOXL</b><i class="ivq-lv">+3배</i></span><span class="ivq-d">반도체</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="UPRO" data-name="UPRO" data-idx="GSPC" data-lev="3"><span class="ivq-h"><b class="ivq-t">UPRO</b><i class="ivq-lv">+3배</i></span><span class="ivq-d">S&P500</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="QLD" data-name="QLD" data-idx="IXIC" data-lev="2"><span class="ivq-h"><b class="ivq-t">QLD</b><i class="ivq-lv">+2배</i></span><span class="ivq-d">나스닥100</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="SSO" data-name="SSO" data-idx="GSPC" data-lev="2"><span class="ivq-h"><b class="ivq-t">SSO</b><i class="ivq-lv">+2배</i></span><span class="ivq-d">S&P500</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="YINN" data-name="YINN" data-idx="HSCE" data-lev="3"><span class="ivq-h"><b class="ivq-t">YINN</b><i class="ivq-lv">+3배</i></span><span class="ivq-d">중국 H지수</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="GDXU" data-name="GDXU" data-idx="GDX" data-lev="3"><span class="ivq-h"><b class="ivq-t">GDXU</b><i class="ivq-lv">+3배</i></span><span class="ivq-d">금광</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="122630.KS" data-name="KODEX 레버리지" data-idx="EWY" data-lev="2"><span class="ivq-h"><b class="ivq-t">KODEX 레버리지</b><i class="ivq-lv">+2배</i></span><span class="ivq-d">한국(근사)</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+    </div>
+    <div class="ivq-grid" id="ivqGridInv" role="tabpanel" aria-labelledby="ivqTabInv" hidden>
+      <button type="button" class="ivq-i" data-sym="SQQQ" data-name="SQQQ" data-idx="IXIC" data-lev="-3"><span class="ivq-h"><b class="ivq-t">SQQQ</b><i class="ivq-lv">-3배</i></span><span class="ivq-d">나스닥100</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="SOXS" data-name="SOXS" data-idx="SOX" data-lev="-3"><span class="ivq-h"><b class="ivq-t">SOXS</b><i class="ivq-lv">-3배</i></span><span class="ivq-d">반도체</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="SPXS" data-name="SPXS" data-idx="GSPC" data-lev="-3"><span class="ivq-h"><b class="ivq-t">SPXS</b><i class="ivq-lv">-3배</i></span><span class="ivq-d">S&P500</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="PSQ" data-name="PSQ" data-idx="IXIC" data-lev="-1"><span class="ivq-h"><b class="ivq-t">PSQ</b><i class="ivq-lv">-1배</i></span><span class="ivq-d">나스닥100</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="SH" data-name="SH" data-idx="GSPC" data-lev="-1"><span class="ivq-h"><b class="ivq-t">SH</b><i class="ivq-lv">-1배</i></span><span class="ivq-d">S&P500</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="YANG" data-name="YANG" data-idx="HSCE" data-lev="-3"><span class="ivq-h"><b class="ivq-t">YANG</b><i class="ivq-lv">-3배</i></span><span class="ivq-d">중국 H지수</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="114800.KS" data-name="KODEX 인버스" data-idx="EWY" data-lev="-1"><span class="ivq-h"><b class="ivq-t">KODEX 인버스</b><i class="ivq-lv">-1배</i></span><span class="ivq-d">한국(근사)</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+      <button type="button" class="ivq-i" data-sym="252670.KS" data-name="KODEX 200선물인버스2X" data-idx="EWY" data-lev="-2"><span class="ivq-h"><b class="ivq-t">KODEX 200선물인버스2X</b><i class="ivq-lv">-2배</i></span><span class="ivq-d">한국(근사)</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></button>
+    </div>
+    <p class="ivq-foot">※ 레버리지는 지수가 오를 때 +2·+3배, 인버스는 내릴 때 -1·-2·-3배를 하루 수익률 기준으로 따릅니다. 여러 날 쌓이면 <b>음의 복리(변동성 손실)</b>로 지수 배율만큼 정확히 움직이지 않고, 하루에 지수가 크게 움직이면 -3배 쪽은 그날 크게 잃어 <b>장기 적립용이 아닙니다</b>. 시세는 참고용이며 지연·오류가 있을 수 있습니다.</p>
   </section>
 
   <div class="layout">
@@ -2832,23 +2858,34 @@ function selectIdx(idx) {
 }
 function selectInv(inv) { state.inv = inv; saveState(); syncUI(); runAll(); }
 
-/* 📉 인버스 ETF 시세 카드 → 계산기를 그 지수·인버스 배율로 세팅 */
+/* 📊 레버리지 vs 인버스 ETF 시세 카드 → 계산기를 그 지수·배율(+2·+3 / -1·-2·-3배)로 세팅 */
+function ivqTab(kind) {
+  kind = kind === "inv" ? "inv" : "lev";
+  var lb = document.getElementById("ivqTabLev"), ib = document.getElementById("ivqTabInv");
+  var lg = document.getElementById("ivqGridLev"), ig = document.getElementById("ivqGridInv");
+  if (lb) lb.setAttribute("aria-selected", kind === "lev" ? "true" : "false");
+  if (ib) ib.setAttribute("aria-selected", kind === "inv" ? "true" : "false");
+  if (lg) lg.hidden = kind !== "lev";
+  if (ig) ig.hidden = kind !== "inv";
+  window.__ivqTab = kind;
+}
 function ivqPick(el) {
   if (!el || !el.getAttribute) return;
   const idx = el.getAttribute("data-idx") || "";
   const lev = Number(el.getAttribute("data-lev"));
-  const sym = el.getAttribute("data-sym") || "";
+  const sym = el.getAttribute("data-name") || el.getAttribute("data-sym") || "";
   if (!idx || !IDX_META[idx] || !lev) return;
   state.idx = idx;
   state.divYield = IDX_META[idx].div;
   state.lev = String(lev);
-  state.dipTrigger = 40;
+  state.dipTrigger = (lev === 1) ? 20 : (lev === 2 ? 30 : 40);
   const minD = getFirstValidDate(idx);
   if (!state.startDate || state.startDate < minD) state.startDate = minD;
   saveState(); syncUI(); runAll();
   scrollToId("simSection");
   if (typeof showShareToast === "function") {
-    showShareToast(sym + " · " + IDX_META[idx].name + " 인버스 " + Math.abs(lev) + "배로 계산기를 세팅했어요");
+    const kindTxt = lev > 0 ? (" 레버리지 +" + lev + "배") : (" 인버스 " + lev + "배");
+    showShareToast(sym + " · " + IDX_META[idx].name + kindTxt + "로 계산기를 세팅했어요");
   }
 }
 document.addEventListener("click", function (e) {
@@ -5697,11 +5734,11 @@ document.addEventListener("keydown", function (e) {
 <script>
 /* inlined: market-snapshot.js */
 /* 자동 생성 — scripts/update_market.py (수정하지 마세요) */
-window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:37:48+09:00","updated_at_kst_text":"2026.12.18(금) 06:37 KST","updated_at_utc":"2026-12-17T21:37:48+00:00","headline":"2026.12.17(목) 장중 실시간","session":{"us":{"state":"open","label":"2026.12.17(목) 장중"},"kr":{"state":"closed","label":"2026.12.17(목) 종가"},"status":"미국 정규장 진행 중","note":"미국 장중에는 30분마다 자동 갱신 · 한국시간 23:30~06:00"},"fearGreed":{"score":32.0,"rating":"fear","label":"공포","prevClose":22.6,"prevWeek":24.5,"quoteAt":"2026-12-17T21:20:01+00:00","asOfDate":"2026-12-17"},"tiles":[{"key":"sp500","name":"S&P 500","symbol":"^GSPC","value":7196.6,"text":"7,196.60","change":3.191,"changeText":"▲ +3.19%","trend":"up","note":"52주 범위 58% · 1개월 -2.0%","pos52":57.6,"chg1m":-1.96,"quoteAt":"2026-12-17T16:20:00-05:00","dateLabel":"2026.12.17(목) 장중","state":"open"},{"key":"ndx","name":"나스닥 100","symbol":"^NDX","value":27406.295,"text":"27,406.29","change":4.394,"changeText":"▲ +4.39%","trend":"up","note":"52주 범위 54% · 1개월 +1.5%","pos52":53.6,"chg1m":1.5,"quoteAt":"2026-12-17T16:37:46-05:00","dateLabel":"2026.12.17(목) 장중","state":"open"},{"key":"kospi","name":"코스피","symbol":"^KS11","value":5153.66,"text":"5,153.66","change":2.261,"changeText":"▲ +2.26%","trend":"up","note":"52주 범위 22% · 1개월 +3.7%","pos52":21.8,"chg1m":3.73,"quoteAt":"2026-12-17T20:05:40+09:00","dateLabel":"2026.12.17(목) 종가","state":"closed"},{"key":"fx","name":"원/달러","symbol":"KRW=X","value":1339.71,"text":"1,339.71원","change":-1.099,"changeText":"▼ -1.10%","trend":"down","note":"달러 약세면 원화 자산에 유리","pos52":11.2,"chg1m":0.5,"quoteAt":"2026-12-18T06:37:49+09:00","dateLabel":"2026.12.18(금) 장중","state":"open"},{"key":"tnx","name":"미 10년물","symbol":"^TNX","value":4.971,"text":"4.971%","change":0.076,"changeText":"▲ +0.076%p","trend":"up","note":"금리↓ → 장기채(TLT) 순풍","pos52":72.1,"chg1m":-2.59,"quoteAt":"2026-12-17T14:59:55-05:00","dateLabel":"2026.12.17(목) 종가","state":"closed"},{"key":"vix","name":"VIX 공포지수","symbol":"^VIX","value":20.38,"text":"20.38","change":-14.262,"changeText":"▼ -14.26%","trend":"down","note":"20 넘으면 변동성 큰 구간","pos52":26.3,"chg1m":-17.02,"quoteAt":"2026-12-17T16:15:01-05:00","dateLabel":"2026.12.17(목) 종가","state":"closed"}],"staleKeys":[],"movers":{"note":"참고용 시세 현황 · 투자 권유 아님","us":{"state":"closed","label":"2026.12.17(목) 종가","items":[{"symbol":"AGLT","name":"Agility Robotics, Inc.","price":12.73,"priceText":"$12.73","changePct":23.83,"changeText":"▲ +23.83%","trend":"up","url":"https://finance.yahoo.com/quote/AGLT/","marketState":"POST","rank":1},{"symbol":"BMNR","name":"BitMine Immersion Technologies,","price":12.51,"priceText":"$12.51","changePct":17.35,"changeText":"▲ +17.35%","trend":"up","url":"https://finance.yahoo.com/quote/BMNR/","marketState":"POST","rank":2},{"symbol":"GLXY","name":"Galaxy Digital Inc.","price":10.48,"priceText":"$10.48","changePct":16.19,"changeText":"▲ +16.19%","trend":"up","url":"https://finance.yahoo.com/quote/GLXY/","marketState":"POST","rank":3},{"symbol":"CRDO","name":"Credo Technology Group Holding","price":107.14,"priceText":"$107.14","changePct":15.66,"changeText":"▲ +15.66%","trend":"up","url":"https://finance.yahoo.com/quote/CRDO/","marketState":"POST","rank":4},{"symbol":"ALAB","name":"Astera Labs, Inc.","price":237.81,"priceText":"$237.81","changePct":14.66,"changeText":"▲ +14.66%","trend":"up","url":"https://finance.yahoo.com/quote/ALAB/","marketState":"POST","rank":5},{"symbol":"PENG","name":"Penguin Solutions, Inc.","price":43.29,"priceText":"$43.29","changePct":14.07,"changeText":"▲ +14.07%","trend":"up","url":"https://finance.yahoo.com/quote/PENG/","marketState":"POST","rank":6},{"symbol":"KMX","name":"CarMax Inc","price":56.29,"priceText":"$56.29","changePct":13.9,"changeText":"▲ +13.90%","trend":"up","url":"https://finance.yahoo.com/quote/KMX/","marketState":"POST","rank":7},{"symbol":"SITM","name":"SiTime Corporation","price":176.8,"priceText":"$176.80","changePct":13.89,"changeText":"▲ +13.89%","trend":"up","url":"https://finance.yahoo.com/quote/SITM/","marketState":"POST","rank":8},{"symbol":"INFQ","name":"Infleqtion, Inc.","price":9.95,"priceText":"$9.95","changePct":13.84,"changeText":"▲ +13.84%","trend":"up","url":"https://finance.yahoo.com/quote/INFQ/","marketState":"POST","rank":9},{"symbol":"MXL","name":"MaxLinear, Inc","price":54.82,"priceText":"$54.82","changePct":13.62,"changeText":"▲ +13.62%","trend":"up","url":"https://finance.yahoo.com/quote/MXL/","marketState":"POST","rank":10}],"source":"Yahoo Finance Day Gainers"},"kr":{"state":"closed","label":"2026.12.17(목) 종가","items":[{"symbol":"053800","code":"053800","name":"안랩","priceText":"318,500원","changePct":30.0,"changeText":"▲ +30.00%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=053800","rank":1},{"symbol":"095610","code":"095610","name":"테스","priceText":"102,100원","changePct":15.37,"changeText":"▲ +15.37%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=095610","rank":2},{"symbol":"115180","code":"115180","name":"큐리언트","priceText":"21,150원","changePct":14.26,"changeText":"▲ +14.26%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=115180","rank":3},{"symbol":"092870","code":"092870","name":"엑시콘","priceText":"71,700원","changePct":12.74,"changeText":"▲ +12.74%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=092870","rank":4},{"symbol":"240810","code":"240810","name":"원익IPS","priceText":"79,400원","changePct":11.52,"changeText":"▲ +11.52%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=240810","rank":5},{"symbol":"319660","code":"319660","name":"피에스케이","priceText":"94,600원","changePct":11.43,"changeText":"▲ +11.43%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=319660","rank":6},{"symbol":"347850","code":"347850","name":"디앤디파마텍","priceText":"37,250원","changePct":9.88,"changeText":"▲ +9.88%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=347850","rank":7},{"symbol":"440110","code":"440110","name":"파두","priceText":"33,650원","changePct":9.79,"changeText":"▲ +9.79%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=440110","rank":8},{"symbol":"140410","code":"140410","name":"메지온","priceText":"66,100원","changePct":9.62,"changeText":"▲ +9.62%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=140410","rank":9},{"symbol":"000150","code":"000150","name":"두산","priceText":"638,000원","changePct":9.43,"changeText":"▲ +9.43%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=000150","rank":10}],"source":"Naver Finance (KOSPI·KOSDAQ 시가총액 상위 100종목)"}},"portfolio":{"asof":"2026-12-17T16:00:00-05:00","asofText":"2026.12.17(목) 16:00 ET(미국)","items":[{"symbol":"TQQQ","label":"나스닥 100 3배 레버리지 ETF","price":51.51,"priceText":"$51.51","changePct":13.33,"changeText":"▲ +13.33%","trend":"up","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"YINN","label":"중국 대형주(FTSE China 50) 3배 레버리지 ETF","price":18.03,"priceText":"$18.03","changePct":1.98,"changeText":"▲ +1.98%","trend":"up","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"GDXU","label":"금광주지수 3배 레버리지 ETF","price":53.83,"priceText":"$53.83","changePct":6.17,"changeText":"▲ +6.17%","trend":"up","quoteAt":"2026-12-17T16:00:00-05:00"}],"note":"왕교수 장기 적립 포트폴리오(TQQQ · YINN · GDXU) 참고 시세 · 학습용 모의 기록 · 투자 권유 아님"},"inverse":{"asof":"2026-12-17T16:00:01-05:00","asofText":"2026.12.17(목) 16:00 ET","items":[{"symbol":"SQQQ","name":"SQQQ","desc":"나스닥100 -3배","lev":-3,"levText":"-3배","idx":"IXIC","idxName":"나스닥100","market":"us","currency":"USD","price":41.35,"priceText":"$41.35","changePct":-13.24,"changeText":"▼ -13.24%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:01-05:00"},{"symbol":"SOXS","name":"SOXS","desc":"반도체 -3배","lev":-3,"levText":"-3배","idx":"SOX","idxName":"반도체","market":"us","currency":"USD","price":32.29,"priceText":"$32.29","changePct":-26.53,"changeText":"▼ -26.53%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"SPXS","name":"SPXS","desc":"S&P500 -3배","lev":-3,"levText":"-3배","idx":"GSPC","idxName":"S&P500","market":"us","currency":"USD","price":28.51,"priceText":"$28.51","changePct":-9.89,"changeText":"▼ -9.89%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"PSQ","name":"PSQ","desc":"나스닥100 -1배","lev":-1,"levText":"-1배","idx":"IXIC","idxName":"나스닥100","market":"us","currency":"USD","price":27.2,"priceText":"$27.20","changePct":-4.39,"changeText":"▼ -4.39%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"SH","name":"SH","desc":"S&P500 -1배","lev":-1,"levText":"-1배","idx":"GSPC","idxName":"S&P500","market":"us","currency":"USD","price":34.5,"priceText":"$34.50","changePct":-3.28,"changeText":"▼ -3.28%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"YANG","name":"YANG","desc":"중국 -3배","lev":-3,"levText":"-3배","idx":"HSCE","idxName":"중국 H지수","market":"us","currency":"USD","price":41.67,"priceText":"$41.67","changePct":-2.0,"changeText":"▼ -2.00%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"114800.KS","name":"KODEX 인버스","desc":"코스피200 -1배","lev":-1,"levText":"-1배","idx":"EWY","idxName":"한국(근사)","market":"kr","currency":"KRW","price":1282.0,"priceText":"1,282원","changePct":-2.51,"changeText":"▼ -2.51%","trend":"down","state":"","quoteAt":"2026-12-17T15:30:05+09:00"},{"symbol":"252670.KS","name":"KODEX 200선물인버스2X","desc":"코스피200 -2배","lev":-2,"levText":"-2배","idx":"EWY","idxName":"한국(근사)","market":"kr","currency":"KRW","price":110.0,"priceText":"110원","changePct":-4.35,"changeText":"▼ -4.35%","trend":"down","state":"","quoteAt":"2026-12-17T15:30:27+09:00"}],"note":"인버스 ETF는 지수가 내릴 때 오르는 구조입니다. 하루 수익률의 -1·-2·-3배를 따르며, 여러 날 쌓이면 음의 복리(변동성 손실)로 지수와 정확히 반대가 되지 않습니다. 참고용 시세 · 투자 권유 아님"},"source":"Yahoo Finance (지수·환율·금리·VIX) · CNN Fear & Greed · 네이버 금융(한국 등락률)","note":"교육·참고용 시세입니다. 투자 권유가 아니며 지연·오류가 있을 수 있습니다."};
+window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00","updated_at_kst_text":"2026.12.18(금) 07:06 KST","updated_at_utc":"2026-12-17T22:06:24+00:00","headline":"2026.12.17(목) 장중 실시간","session":{"us":{"state":"open","label":"2026.12.17(목) 장중"},"kr":{"state":"closed","label":"2026.12.17(목) 종가"},"status":"미국 정규장 진행 중","note":"미국 장중에는 30분마다 자동 갱신 · 한국시간 23:30~06:00"},"fearGreed":{"score":32.0,"rating":"fear","label":"공포","prevClose":22.6,"prevWeek":24.5,"quoteAt":"2026-12-17T21:49:03+00:00","asOfDate":"2026-12-17"},"tiles":[{"key":"sp500","name":"S&P 500","symbol":"^GSPC","value":7196.6,"text":"7,196.60","change":3.191,"changeText":"▲ +3.19%","trend":"up","note":"52주 범위 58% · 1개월 -2.0%","pos52":57.6,"chg1m":-1.96,"quoteAt":"2026-12-17T17:04:54-05:00","dateLabel":"2026.12.17(목) 장중","state":"open"},{"key":"ndx","name":"나스닥 100","symbol":"^NDX","value":27406.295,"text":"27,406.29","change":4.394,"changeText":"▲ +4.39%","trend":"up","note":"52주 범위 54% · 1개월 +1.5%","pos52":53.6,"chg1m":1.5,"quoteAt":"2026-12-17T17:06:21-05:00","dateLabel":"2026.12.17(목) 장중","state":"open"},{"key":"kospi","name":"코스피","symbol":"^KS11","value":5153.66,"text":"5,153.66","change":2.261,"changeText":"▲ +2.26%","trend":"up","note":"52주 범위 22% · 1개월 +3.7%","pos52":21.8,"chg1m":3.73,"quoteAt":"2026-12-17T20:05:40+09:00","dateLabel":"2026.12.17(목) 종가","state":"closed"},{"key":"fx","name":"원/달러","symbol":"KRW=X","value":1340.23,"text":"1,340.23원","change":-1.0608,"changeText":"▼ -1.06%","trend":"down","note":"달러 약세면 원화 자산에 유리","pos52":11.3,"chg1m":0.54,"quoteAt":"2026-12-18T07:05:55+09:00","dateLabel":"2026.12.18(금) 장중","state":"open"},{"key":"tnx","name":"미 10년물","symbol":"^TNX","value":4.971,"text":"4.971%","change":0.076,"changeText":"▲ +0.076%p","trend":"up","note":"금리↓ → 장기채(TLT) 순풍","pos52":72.1,"chg1m":-2.59,"quoteAt":"2026-12-17T14:59:55-05:00","dateLabel":"2026.12.17(목) 종가","state":"closed"},{"key":"vix","name":"VIX 공포지수","symbol":"^VIX","value":20.38,"text":"20.38","change":-14.262,"changeText":"▼ -14.26%","trend":"down","note":"20 넘으면 변동성 큰 구간","pos52":26.3,"chg1m":-17.02,"quoteAt":"2026-12-17T16:15:01-05:00","dateLabel":"2026.12.17(목) 종가","state":"closed"}],"staleKeys":[],"movers":{"note":"참고용 시세 현황 · 투자 권유 아님","us":{"state":"closed","label":"2026.12.17(목) 종가","items":[{"symbol":"AGLT","name":"Agility Robotics, Inc.","price":12.73,"priceText":"$12.73","changePct":23.83,"changeText":"▲ +23.83%","trend":"up","url":"https://finance.yahoo.com/quote/AGLT/","marketState":"POST","rank":1},{"symbol":"BMNR","name":"BitMine Immersion Technologies,","price":12.51,"priceText":"$12.51","changePct":17.35,"changeText":"▲ +17.35%","trend":"up","url":"https://finance.yahoo.com/quote/BMNR/","marketState":"POST","rank":2},{"symbol":"GLXY","name":"Galaxy Digital Inc.","price":10.48,"priceText":"$10.48","changePct":16.19,"changeText":"▲ +16.19%","trend":"up","url":"https://finance.yahoo.com/quote/GLXY/","marketState":"POST","rank":3},{"symbol":"CRDO","name":"Credo Technology Group Holding","price":107.14,"priceText":"$107.14","changePct":15.66,"changeText":"▲ +15.66%","trend":"up","url":"https://finance.yahoo.com/quote/CRDO/","marketState":"POST","rank":4},{"symbol":"ALAB","name":"Astera Labs, Inc.","price":237.81,"priceText":"$237.81","changePct":14.66,"changeText":"▲ +14.66%","trend":"up","url":"https://finance.yahoo.com/quote/ALAB/","marketState":"POST","rank":5},{"symbol":"PENG","name":"Penguin Solutions, Inc.","price":43.29,"priceText":"$43.29","changePct":14.07,"changeText":"▲ +14.07%","trend":"up","url":"https://finance.yahoo.com/quote/PENG/","marketState":"POST","rank":6},{"symbol":"KMX","name":"CarMax Inc","price":56.29,"priceText":"$56.29","changePct":13.9,"changeText":"▲ +13.90%","trend":"up","url":"https://finance.yahoo.com/quote/KMX/","marketState":"POST","rank":7},{"symbol":"SITM","name":"SiTime Corporation","price":176.8,"priceText":"$176.80","changePct":13.89,"changeText":"▲ +13.89%","trend":"up","url":"https://finance.yahoo.com/quote/SITM/","marketState":"POST","rank":8},{"symbol":"INFQ","name":"Infleqtion, Inc.","price":9.95,"priceText":"$9.95","changePct":13.84,"changeText":"▲ +13.84%","trend":"up","url":"https://finance.yahoo.com/quote/INFQ/","marketState":"POST","rank":9},{"symbol":"MXL","name":"MaxLinear, Inc","price":54.82,"priceText":"$54.82","changePct":13.62,"changeText":"▲ +13.62%","trend":"up","url":"https://finance.yahoo.com/quote/MXL/","marketState":"POST","rank":10}],"source":"Yahoo Finance Day Gainers"},"kr":{"state":"closed","label":"2026.12.17(목) 종가","items":[{"symbol":"053800","code":"053800","name":"안랩","priceText":"318,500원","changePct":30.0,"changeText":"▲ +30.00%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=053800","rank":1},{"symbol":"095610","code":"095610","name":"테스","priceText":"102,100원","changePct":15.37,"changeText":"▲ +15.37%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=095610","rank":2},{"symbol":"115180","code":"115180","name":"큐리언트","priceText":"21,150원","changePct":14.26,"changeText":"▲ +14.26%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=115180","rank":3},{"symbol":"092870","code":"092870","name":"엑시콘","priceText":"71,700원","changePct":12.74,"changeText":"▲ +12.74%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=092870","rank":4},{"symbol":"240810","code":"240810","name":"원익IPS","priceText":"79,400원","changePct":11.52,"changeText":"▲ +11.52%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=240810","rank":5},{"symbol":"319660","code":"319660","name":"피에스케이","priceText":"94,600원","changePct":11.43,"changeText":"▲ +11.43%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=319660","rank":6},{"symbol":"347850","code":"347850","name":"디앤디파마텍","priceText":"37,250원","changePct":9.88,"changeText":"▲ +9.88%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=347850","rank":7},{"symbol":"440110","code":"440110","name":"파두","priceText":"33,650원","changePct":9.79,"changeText":"▲ +9.79%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=440110","rank":8},{"symbol":"140410","code":"140410","name":"메지온","priceText":"66,100원","changePct":9.62,"changeText":"▲ +9.62%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=140410","rank":9},{"symbol":"000150","code":"000150","name":"두산","priceText":"638,000원","changePct":9.43,"changeText":"▲ +9.43%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=000150","rank":10}],"source":"Naver Finance (KOSPI·KOSDAQ 시가총액 상위 100종목)"}},"portfolio":{"asof":"2026-12-17T16:00:00-05:00","asofText":"2026.12.17(목) 16:00 ET(미국)","items":[{"symbol":"TQQQ","label":"나스닥 100 3배 레버리지 ETF","price":51.51,"priceText":"$51.51","changePct":13.33,"changeText":"▲ +13.33%","trend":"up","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"YINN","label":"중국 대형주(FTSE China 50) 3배 레버리지 ETF","price":18.03,"priceText":"$18.03","changePct":1.98,"changeText":"▲ +1.98%","trend":"up","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"GDXU","label":"금광주지수 3배 레버리지 ETF","price":53.83,"priceText":"$53.83","changePct":6.17,"changeText":"▲ +6.17%","trend":"up","quoteAt":"2026-12-17T16:00:00-05:00"}],"note":"왕교수 장기 적립 포트폴리오(TQQQ · YINN · GDXU) 참고 시세 · 학습용 모의 기록 · 투자 권유 아님"},"leverage":{"asof":"2026-12-17T16:00:00-05:00","asofText":"2026.12.17(목) 16:00 ET","items":[{"symbol":"TQQQ","name":"TQQQ","desc":"나스닥100 +3배","lev":3,"levText":"+3배","idx":"IXIC","idxName":"나스닥100","market":"us","currency":"USD","price":51.51,"priceText":"$51.51","changePct":13.33,"changeText":"▲ +13.33%","trend":"up","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"SOXL","name":"SOXL","desc":"반도체 +3배","lev":3,"levText":"+3배","idx":"SOX","idxName":"반도체","market":"us","currency":"USD","price":45.1,"priceText":"$45.10","changePct":25.42,"changeText":"▲ +25.42%","trend":"up","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"UPRO","name":"UPRO","desc":"S&P500 +3배","lev":3,"levText":"+3배","idx":"GSPC","idxName":"S&P500","market":"us","currency":"USD","price":116.11,"priceText":"$116.11","changePct":9.89,"changeText":"▲ +9.89%","trend":"up","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"QLD","name":"QLD","desc":"나스닥100 +2배","lev":2,"levText":"+2배","idx":"IXIC","idxName":"나스닥100","market":"us","currency":"USD","price":74.78,"priceText":"$74.78","changePct":8.93,"changeText":"▲ +8.93%","trend":"up","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"SSO","name":"SSO","desc":"S&P500 +2배","lev":2,"levText":"+2배","idx":"GSPC","idxName":"S&P500","market":"us","currency":"USD","price":60.14,"priceText":"$60.14","changePct":6.58,"changeText":"▲ +6.58%","trend":"up","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"YINN","name":"YINN","desc":"중국 H지수 +3배","lev":3,"levText":"+3배","idx":"HSCE","idxName":"중국 H지수","market":"us","currency":"USD","price":18.03,"priceText":"$18.03","changePct":1.98,"changeText":"▲ +1.98%","trend":"up","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"GDXU","name":"GDXU","desc":"금광 +3배","lev":3,"levText":"+3배","idx":"GDX","idxName":"금광","market":"us","currency":"USD","price":53.83,"priceText":"$53.83","changePct":6.17,"changeText":"▲ +6.17%","trend":"up","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"122630.KS","name":"KODEX 레버리지","desc":"코스피200 +2배","lev":2,"levText":"+2배","idx":"EWY","idxName":"한국(근사)","market":"kr","currency":"KRW","price":53670.0,"priceText":"53,670원","changePct":4.77,"changeText":"▲ +4.77%","trend":"up","state":"","quoteAt":"2026-12-17T15:30:01+09:00"}],"note":"레버리지 ETF는 지수가 오를 때 하루 수익률의 +2·+3배를 따릅니다. 여러 날 쌓이면 변동성 손실(음의 복리)로 지수의 배율만큼 정확히 오르지 않으며, 하루에 지수가 크게 내리면 그날 크게 잃습니다. 참고용 시세 · 투자 권유 아님"},"inverse":{"asof":"2026-12-17T16:00:01-05:00","asofText":"2026.12.17(목) 16:00 ET","items":[{"symbol":"SQQQ","name":"SQQQ","desc":"나스닥100 -3배","lev":-3,"levText":"-3배","idx":"IXIC","idxName":"나스닥100","market":"us","currency":"USD","price":41.35,"priceText":"$41.35","changePct":-13.24,"changeText":"▼ -13.24%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:01-05:00"},{"symbol":"SOXS","name":"SOXS","desc":"반도체 -3배","lev":-3,"levText":"-3배","idx":"SOX","idxName":"반도체","market":"us","currency":"USD","price":32.29,"priceText":"$32.29","changePct":-26.53,"changeText":"▼ -26.53%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"SPXS","name":"SPXS","desc":"S&P500 -3배","lev":-3,"levText":"-3배","idx":"GSPC","idxName":"S&P500","market":"us","currency":"USD","price":28.51,"priceText":"$28.51","changePct":-9.89,"changeText":"▼ -9.89%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"PSQ","name":"PSQ","desc":"나스닥100 -1배","lev":-1,"levText":"-1배","idx":"IXIC","idxName":"나스닥100","market":"us","currency":"USD","price":27.2,"priceText":"$27.20","changePct":-4.39,"changeText":"▼ -4.39%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"SH","name":"SH","desc":"S&P500 -1배","lev":-1,"levText":"-1배","idx":"GSPC","idxName":"S&P500","market":"us","currency":"USD","price":34.5,"priceText":"$34.50","changePct":-3.28,"changeText":"▼ -3.28%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"YANG","name":"YANG","desc":"중국 -3배","lev":-3,"levText":"-3배","idx":"HSCE","idxName":"중국 H지수","market":"us","currency":"USD","price":41.67,"priceText":"$41.67","changePct":-2.0,"changeText":"▼ -2.00%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"114800.KS","name":"KODEX 인버스","desc":"코스피200 -1배","lev":-1,"levText":"-1배","idx":"EWY","idxName":"한국(근사)","market":"kr","currency":"KRW","price":1282.0,"priceText":"1,282원","changePct":-2.51,"changeText":"▼ -2.51%","trend":"down","state":"","quoteAt":"2026-12-17T15:30:05+09:00"},{"symbol":"252670.KS","name":"KODEX 200선물인버스2X","desc":"코스피200 -2배","lev":-2,"levText":"-2배","idx":"EWY","idxName":"한국(근사)","market":"kr","currency":"KRW","price":110.0,"priceText":"110원","changePct":-4.35,"changeText":"▼ -4.35%","trend":"down","state":"","quoteAt":"2026-12-17T15:30:27+09:00"}],"note":"인버스 ETF는 지수가 내릴 때 오르는 구조입니다. 하루 수익률의 -1·-2·-3배를 따르며, 여러 날 쌓이면 음의 복리(변동성 손실)로 지수와 정확히 반대가 되지 않습니다. 참고용 시세 · 투자 권유 아님"},"source":"Yahoo Finance (지수·환율·금리·VIX) · CNN Fear & Greed · 네이버 금융(한국 등락률)","note":"교육·참고용 시세입니다. 투자 권유가 아니며 지연·오류가 있을 수 있습니다."};
 
 </script>
 <script>
-/* wangpro 복리 연구소 — '오늘의 시장 온도' + 📉 인버스 ETF 시세 실시간 갱신 (2026-12-18)
+/* wangpro 복리 연구소 — '오늘의 시장 온도' + 📊 레버리지 vs 인버스 ETF 시세 실시간 갱신 (2026-12-18)
  *
  * 1) 페이지를 열면 곧바로 market-data.json 을 받아 카드를 최신 값으로 바꾼다.
  * 2) 그다음 60초마다 조용히 다시 받아 온다(화면이 보일 때만).
@@ -5740,9 +5777,9 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:37:48+09:00
       "</div>";
   }
 
-  /* 📉 인버스 ETF 시세 카드 (지수가 내리면 오르는 구조) */
-  function invItemHTML(t) {
-    return '<button type="button" class="ivq-i" data-sym="' + esc(t.symbol) + '" data-idx="' + esc(t.idx || "") +
+  /* 📊 레버리지 vs 인버스 ETF 시세 카드 (지수가 오르면 레버리지 · 내리면 인버스) */
+  function etfItemHTML(t) {
+    return '<button type="button" class="ivq-i" data-sym="' + esc(t.symbol) + '" data-name="' + esc(t.name) + '" data-idx="' + esc(t.idx || "") +
       '" data-lev="' + esc(t.lev == null ? "" : t.lev) + '">' +
       '<span class="ivq-h"><b class="ivq-t">' + esc(t.name) + '</b><i class="ivq-lv">' + esc(t.levText || "") + '</i></span>' +
       '<span class="ivq-d">' + esc(t.idxName || t.desc || "") + '</span>' +
@@ -5751,16 +5788,25 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:37:48+09:00
       '<span class="ivq-go">계산 →</span></button>';
   }
 
-  function renderInverse(d) {
-    var box = $("ivqGrid");
-    if (!box) return false;
+  function renderEtfQuotes(d) {
+    var levBox = $("ivqGridLev"), invBox = $("ivqGridInv");
+    var ok = false, any = false, stamp = "";
+    var lv = d && d.leverage;
+    if (levBox && lv && lv.items && lv.items.length) {
+      levBox.innerHTML = lv.items.map(etfItemHTML).join("");
+      ok = true; any = true; stamp = lv.asofText || stamp;
+    }
     var inv = d && d.inverse;
-    if (!inv || !inv.items || !inv.items.length) return false;
-    box.innerHTML = inv.items.map(invItemHTML).join("");
+    if (invBox && inv && inv.items && inv.items.length) {
+      invBox.innerHTML = inv.items.map(etfItemHTML).join("");
+      ok = true; any = true; stamp = inv.asofText || stamp;
+    }
+    if (!any) return false;
     var asof = $("ivqAsOf");
-    if (asof) asof.textContent = (d.updated_at_kst_text || inv.asofText || "") + " 기준";
-    return true;
+    if (asof) asof.textContent = (d.updated_at_kst_text || stamp || "") + " 기준";
+    return ok;
   }
+  var renderInverse = renderEtfQuotes;  /* 이전 이름 호환 */
 
   function setLive(kind, text) {
     var dot = $("mkLiveDot"), el = $("mkLiveText");
@@ -5781,7 +5827,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:37:48+09:00
     }
     var grid = $("mkGrid");
     if (grid) grid.innerHTML = d.tiles.map(tileHTML).join("");
-    renderInverse(d);
+    renderEtfQuotes(d);
     return true;
   }
 
@@ -5855,7 +5901,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:37:48+09:00
     if (btn) btn.addEventListener("click", function (e) { e.preventDefault(); fails = 0; fetchData(); });
   }
 
-  window.MarketPulse = { refresh: fetchData, render: render, renderInverse: renderInverse };
+  window.MarketPulse = { refresh: fetchData, render: render, renderEtfQuotes: renderEtfQuotes, renderInverse: renderEtfQuotes };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);

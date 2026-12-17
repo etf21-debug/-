@@ -357,9 +357,21 @@ def portfolio_quotes(now: dt.datetime) -> dict:
 
 
 
-# ============ 📉 인버스 ETF 시세 (지수가 내리면 오르는 구조) ============
-# 지수·ETF 인버스 상품의 최신 시세를 함께 실어 보낸다. 페이지는 이 값으로
-# '인버스 ETF 시세' 카드를 그리고, 종목을 누르면 계산기를 그 지수·인버스 배율로 세팅한다.
+# ============ 📊 레버리지 vs 인버스 ETF 시세 ============
+# 레버리지(지수가 오르면 더 오르는 구조)와 인버스(지수가 내리면 오르는 구조) 상품의
+# 최신 시세를 함께 실어 보낸다. 페이지는 이 값으로 '레버리지 vs 인버스 ETF 시세' 카드를
+# 그리고, 종목을 누르면 계산기를 그 지수·배율(+2·+3 / -1·-2·-3배)로 세팅한다.
+LEVERAGE_SPECS = [
+    dict(symbol="TQQQ", name="TQQQ", desc="나스닥100 +3배", lev=3, levText="+3배", idx="IXIC", idxName="나스닥100", market="us"),
+    dict(symbol="SOXL", name="SOXL", desc="반도체 +3배", lev=3, levText="+3배", idx="SOX", idxName="반도체", market="us"),
+    dict(symbol="UPRO", name="UPRO", desc="S&P500 +3배", lev=3, levText="+3배", idx="GSPC", idxName="S&P500", market="us"),
+    dict(symbol="QLD", name="QLD", desc="나스닥100 +2배", lev=2, levText="+2배", idx="IXIC", idxName="나스닥100", market="us"),
+    dict(symbol="SSO", name="SSO", desc="S&P500 +2배", lev=2, levText="+2배", idx="GSPC", idxName="S&P500", market="us"),
+    dict(symbol="YINN", name="YINN", desc="중국 H지수 +3배", lev=3, levText="+3배", idx="HSCE", idxName="중국 H지수", market="us"),
+    dict(symbol="GDXU", name="GDXU", desc="금광 +3배", lev=3, levText="+3배", idx="GDX", idxName="금광", market="us"),
+    dict(symbol="122630.KS", name="KODEX 레버리지", desc="코스피200 +2배", lev=2, levText="+2배", idx="EWY", idxName="한국(근사)", market="kr"),
+]
+
 INVERSE_SPECS = [
     dict(symbol="SQQQ", name="SQQQ", desc="나스닥100 -3배", lev=-3, levText="-3배", idx="IXIC", idxName="나스닥100", market="us"),
     dict(symbol="SOXS", name="SOXS", desc="반도체 -3배", lev=-3, levText="-3배", idx="SOX", idxName="반도체", market="us"),
@@ -372,13 +384,13 @@ INVERSE_SPECS = [
 ]
 
 
-def inverse_quotes(now: dt.datetime) -> dict:
+def etf_quotes(specs: list[dict], kind: str, note: str, now: dt.datetime) -> dict:
     items, asof_us = [], None
-    for sp in INVERSE_SPECS:
+    for sp in specs:
         try:
             res = fetch_chart(sp["symbol"], rng="5d")
         except Exception as e:  # noqa: BLE001
-            print("FAIL inverse", sp["symbol"], e, file=sys.stderr)
+            print("FAIL", kind, sp["symbol"], e, file=sys.stderr)
             continue
         meta = res["meta"]
         price = meta.get("regularMarketPrice")
@@ -387,7 +399,7 @@ def inverse_quotes(now: dt.datetime) -> dict:
             closes = [c for c in q.get("close", []) if c is not None]
             price = closes[-1] if closes else None
         if price is None:
-            print("FAIL inverse (no price)", sp["symbol"], file=sys.stderr)
+            print("FAIL", kind, "(no price)", sp["symbol"], file=sys.stderr)
             continue
         prev = meta.get("chartPreviousClose")
         chg = meta.get("regularMarketChangePercent")
@@ -422,8 +434,22 @@ def inverse_quotes(now: dt.datetime) -> dict:
             asof_us.year, asof_us.month, asof_us.day, weekday_ko(asof_us.date()),
             asof_us.hour, asof_us.minute)) if asof_us else "—",
         "items": items,
-        "note": "인버스 ETF는 지수가 내릴 때 오르는 구조입니다. 하루 수익률의 -1·-2·-3배를 따르며, 여러 날 쌓이면 음의 복리(변동성 손실)로 지수와 정확히 반대가 되지 않습니다. 참고용 시세 · 투자 권유 아님",
+        "note": note,
     }
+
+
+def leverage_quotes(now: dt.datetime) -> dict:
+    return etf_quotes(
+        LEVERAGE_SPECS, "leverage",
+        "레버리지 ETF는 지수가 오를 때 하루 수익률의 +2·+3배를 따릅니다. 여러 날 쌓이면 변동성 손실(음의 복리)로 지수의 배율만큼 정확히 오르지 않으며, 하루에 지수가 크게 내리면 그날 크게 잃습니다. 참고용 시세 · 투자 권유 아님",
+        now)
+
+
+def inverse_quotes(now: dt.datetime) -> dict:
+    return etf_quotes(
+        INVERSE_SPECS, "inverse",
+        "인버스 ETF는 지수가 내릴 때 오르는 구조입니다. 하루 수익률의 -1·-2·-3배를 따르며, 여러 날 쌓이면 음의 복리(변동성 손실)로 지수와 정확히 반대가 되지 않습니다. 참고용 시세 · 투자 권유 아님",
+        now)
 
 def build(root: str) -> dict:
     now = dt.datetime.now(dt.timezone.utc)
@@ -502,6 +528,15 @@ def build(root: str) -> dict:
         portfolio = old.get("portfolio") or {"items": []}
         portfolio["stale"] = True
 
+    # 📈 레버리지 ETF 시세 — 실패하면 직전 값을 남긴다
+    try:
+        leverage = leverage_quotes(now)
+        print("ok leverage", [(i["symbol"], i["changeText"]) for i in leverage["items"]], file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print("FAIL leverage", e, file=sys.stderr)
+        leverage = old.get("leverage") or {"items": []}
+        leverage["stale"] = True
+
     # 📉 인버스 ETF 시세 — 실패하면 직전 값을 남긴다
     try:
         inverse = inverse_quotes(now)
@@ -530,6 +565,7 @@ def build(root: str) -> dict:
         "staleKeys": stale,
         "movers": movers,
         "portfolio": portfolio,
+        "leverage": leverage,
         "inverse": inverse,
         "source": "Yahoo Finance (지수·환율·금리·VIX) · CNN Fear & Greed · 네이버 금융(한국 등락률)",
         "note": "교육·참고용 시세입니다. 투자 권유가 아니며 지연·오류가 있을 수 있습니다.",
