@@ -1923,6 +1923,33 @@ var JM_SEC = (function(){
 
 </head>
 <body>
+<!-- ══════════ 🏢 0. 사무소 표준 설정 · OFFICE_CONFIG (표준 원본 / 2026-12-17) ══════════
+     ▶ 앞으로 다른 부동산 앱도 이 블록 하나만 바꾸면 같은 구조로 동작합니다.
+     ▶ 사무소 정보·연락처·테마·방문통계(구글시트 DB) 주소를 이곳에서만 관리합니다.
+     ▶ 방문통계 시트는 본사가 따로 관리합니다 — 시트 주소는 고객·타사 화면에 노출하지 않습니다.
+     ▶ 이 파일의 다른 기능(매물·문의·쇼츠·R-Point·방문통계 전송)은 이 값을 읽어서 그대로 동작합니다.
+     ═════════════════════════════════════════════════════════════════════════════════ -->
+<script id="office-config">
+window.OFFICE_CONFIG = {
+  officeName: "장미공인중개사사무소",
+  shortName: "장미부동산",
+  repName: "유옥",
+  regNo: "46130-2022-00047",
+  tel: "061-684-2220",
+  mobile: "010-4605-2925",
+  addr: "전라남도 여수시 학동북4길 7, B동 203호",
+  siteRoot: "https://wangpro.kr/jangmi/",
+  themePrimary: "#0D3B34",
+  themeAccent: "#D4AF37",
+  customerCode: "2925",
+  adminCode: "292500",
+  isHq: true,
+  visitorEndpoint: "https://script.google.com/macros/s/AKfycbz4H-qc9wZ6t7paGvLveF8VxDheH30n1JOfAQF1pWlRjA31ljWvsSbyYgXz6yIfzddo/exec",
+  visitorSheetUrl: "https://docs.google.com/spreadsheets/d/1g95_3hfo6uvuU98vw8ITDgrc2MgCZYj7frTYtcls4HQ/edit",
+  visitorSheetName: "장미부동산 익명 방문통계 DB",
+  visitorSummary: true
+};
+</script>
 <!-- ① 🛡️ 1단계 : 열람 목적 동의 게이트 (동의 전에는 이 화면만 보입니다 · 코드 입력 없음) -->
 <div id="jmGate" role="dialog" aria-modal="true" aria-labelledby="jmGateTitle">
   <div class="jmg-card">
@@ -12750,8 +12777,9 @@ window.JMADM = (function(){
 <script>
 (function(){
   "use strict";
-  var EP = "https://script.google.com/macros/s/AKfycbz4H-qc9wZ6t7paGvLveF8VxDheH30n1JOfAQF1pWlRjA31ljWvsSbyYgXz6yIfzddo/exec";
-  var SHEET = "https://docs.google.com/spreadsheets/d/1g95_3hfo6uvuU98vw8ITDgrc2MgCZYj7frTYtcls4HQ/edit";
+  var CFG = window.OFFICE_CONFIG || {};
+  var EP = CFG.visitorEndpoint || "https://script.google.com/macros/s/AKfycbz4H-qc9wZ6t7paGvLveF8VxDheH30n1JOfAQF1pWlRjA31ljWvsSbyYgXz6yIfzddo/exec";
+  var SHEET = CFG.visitorSheetUrl || "https://docs.google.com/spreadsheets/d/1g95_3hfo6uvuU98vw8ITDgrc2MgCZYj7frTYtcls4HQ/edit";
   var SSK = "JM_DB_SESSION_V1";
 
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
