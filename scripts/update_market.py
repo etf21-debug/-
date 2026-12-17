@@ -356,6 +356,75 @@ def portfolio_quotes(now: dt.datetime) -> dict:
     }
 
 
+
+# ============ 📉 인버스 ETF 시세 (지수가 내리면 오르는 구조) ============
+# 지수·ETF 인버스 상품의 최신 시세를 함께 실어 보낸다. 페이지는 이 값으로
+# '인버스 ETF 시세' 카드를 그리고, 종목을 누르면 계산기를 그 지수·인버스 배율로 세팅한다.
+INVERSE_SPECS = [
+    dict(symbol="SQQQ", name="SQQQ", desc="나스닥100 -3배", lev=-3, levText="-3배", idx="IXIC", idxName="나스닥100", market="us"),
+    dict(symbol="SOXS", name="SOXS", desc="반도체 -3배", lev=-3, levText="-3배", idx="SOX", idxName="반도체", market="us"),
+    dict(symbol="SPXS", name="SPXS", desc="S&P500 -3배", lev=-3, levText="-3배", idx="GSPC", idxName="S&P500", market="us"),
+    dict(symbol="PSQ", name="PSQ", desc="나스닥100 -1배", lev=-1, levText="-1배", idx="IXIC", idxName="나스닥100", market="us"),
+    dict(symbol="SH", name="SH", desc="S&P500 -1배", lev=-1, levText="-1배", idx="GSPC", idxName="S&P500", market="us"),
+    dict(symbol="YANG", name="YANG", desc="중국 -3배", lev=-3, levText="-3배", idx="HSCE", idxName="중국 H지수", market="us"),
+    dict(symbol="114800.KS", name="KODEX 인버스", desc="코스피200 -1배", lev=-1, levText="-1배", idx="EWY", idxName="한국(근사)", market="kr"),
+    dict(symbol="252670.KS", name="KODEX 200선물인버스2X", desc="코스피200 -2배", lev=-2, levText="-2배", idx="EWY", idxName="한국(근사)", market="kr"),
+]
+
+
+def inverse_quotes(now: dt.datetime) -> dict:
+    items, asof_us = [], None
+    for sp in INVERSE_SPECS:
+        try:
+            res = fetch_chart(sp["symbol"], rng="5d")
+        except Exception as e:  # noqa: BLE001
+            print("FAIL inverse", sp["symbol"], e, file=sys.stderr)
+            continue
+        meta = res["meta"]
+        price = meta.get("regularMarketPrice")
+        if price is None:
+            q = res["indicators"]["quote"][0]
+            closes = [c for c in q.get("close", []) if c is not None]
+            price = closes[-1] if closes else None
+        if price is None:
+            print("FAIL inverse (no price)", sp["symbol"], file=sys.stderr)
+            continue
+        prev = meta.get("chartPreviousClose")
+        chg = meta.get("regularMarketChangePercent")
+        if chg is None and prev and prev > 0:
+            chg = (price / prev - 1) * 100
+        cur = meta.get("currency") or "USD"
+        if cur == "KRW":
+            price_text = "{:,.0f}원".format(float(price))
+        else:
+            price_text = "${:,.2f}".format(float(price))
+        chg_text, trend = _arrow_text(float(chg)) if chg is not None else ("– 0.00%", "flat")
+        tz = ZoneInfo("Asia/Seoul") if sp.get("market") == "kr" else ZoneInfo("America/New_York")
+        rmt = meta.get("regularMarketTime")
+        when = dt.datetime.fromtimestamp(rmt, tz) if rmt else now.astimezone(tz)
+        if sp.get("market") == "us" and (asof_us is None or when > asof_us):
+            asof_us = when
+        items.append({
+            "symbol": sp["symbol"], "name": sp["name"], "desc": sp["desc"],
+            "lev": sp["lev"], "levText": sp["levText"],
+            "idx": sp["idx"], "idxName": sp["idxName"], "market": sp["market"],
+            "currency": cur,
+            "price": round(float(price), 2), "priceText": price_text,
+            "changePct": None if chg is None else round(float(chg), 2),
+            "changeText": chg_text, "trend": trend,
+            "state": meta.get("marketState") or "",
+            "quoteAt": when.isoformat(),
+        })
+        time.sleep(0.4)
+    return {
+        "asof": asof_us.isoformat() if asof_us else None,
+        "asofText": ("%d.%02d.%02d(%s) %02d:%02d ET" % (
+            asof_us.year, asof_us.month, asof_us.day, weekday_ko(asof_us.date()),
+            asof_us.hour, asof_us.minute)) if asof_us else "—",
+        "items": items,
+        "note": "인버스 ETF는 지수가 내릴 때 오르는 구조입니다. 하루 수익률의 -1·-2·-3배를 따르며, 여러 날 쌓이면 음의 복리(변동성 손실)로 지수와 정확히 반대가 되지 않습니다. 참고용 시세 · 투자 권유 아님",
+    }
+
 def build(root: str) -> dict:
     now = dt.datetime.now(dt.timezone.utc)
     now_kst = now.astimezone(KST)
@@ -433,6 +502,15 @@ def build(root: str) -> dict:
         portfolio = old.get("portfolio") or {"items": []}
         portfolio["stale"] = True
 
+    # 📉 인버스 ETF 시세 — 실패하면 직전 값을 남긴다
+    try:
+        inverse = inverse_quotes(now)
+        print("ok inverse", [(i["symbol"], i["changeText"]) for i in inverse["items"]], file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print("FAIL inverse", e, file=sys.stderr)
+        inverse = old.get("inverse") or {"items": []}
+        inverse["stale"] = True
+
     doc = {
         "schema": 1,
         "updated_at_kst": now_kst.isoformat(timespec="seconds"),
@@ -452,6 +530,7 @@ def build(root: str) -> dict:
         "staleKeys": stale,
         "movers": movers,
         "portfolio": portfolio,
+        "inverse": inverse,
         "source": "Yahoo Finance (지수·환율·금리·VIX) · CNN Fear & Greed · 네이버 금융(한국 등락률)",
         "note": "교육·참고용 시세입니다. 투자 권유가 아니며 지연·오류가 있을 수 있습니다.",
     }
