@@ -917,9 +917,54 @@
        코드가 없으면 복호화되지 않고, 잘못된 코드는 해시 비교에서 먼저 걸러집니다.
      ══════════════════════════════════════════════════════════════════════════════ -->
 <style>
-  /* ── 잠금 상태 : 게이트 말고는 아무것도 그리지 않는다 ── */
+  /* ── 1단계(첫 화면) : 동의 전에는 동의 게이트만 ── */
   html.jm-locked body > *:not(#jmGate){ display:none !important; }
   html.jm-locked body{ overflow:hidden !important; }
+
+  /* ── 2단계(동의 후) : 페이지는 그대로 보이고, 매물 상세만 잠긴다 ── */
+  html.jm-browse body{ overflow:auto; }
+  html.jm-browse #jmGate{ display:none !important; }
+
+  /* ── 2단계 매물 잠금 안내 · 잠금 카드(누르면 입장코드 모달) ── */
+  .jm-lockwrap{ grid-column:1/-1; }
+  .jm-lockpanel{ background:linear-gradient(165deg,#0F4438,#0D3B34 55%,#082923); border:1px solid rgba(212,175,55,.42);
+    border-radius:16px; padding:20px 16px 16px; text-align:center; color:#F6EFDC; box-shadow:0 14px 32px rgba(6,26,22,.22); }
+  .jm-lockpanel b{ display:block; font-size:15.5px; font-weight:900; letter-spacing:-.4px; color:#FFF0BE; }
+  .jm-lockpanel p{ margin:9px 0 0; font-size:11.5px; line-height:1.72; font-weight:600; color:#E5DFCE; }
+  .jm-lockpanel p b{ display:inline; font-weight:900; color:#FFE9A8; }
+  .jm-lockgo{ width:100%; margin-top:14px; border:0; border-radius:13px; padding:14px 10px; cursor:pointer;
+    font-size:14px; font-weight:900; letter-spacing:-.3px; color:#0B2A24;
+    background:linear-gradient(180deg,#F0DC9A,#D4AF37); box-shadow:0 8px 20px rgba(169,130,44,.34); }
+  .jm-lockgo:active{ transform:translateY(1px); }
+  .jm-locktel{ display:block; margin-top:10px; font-size:10.5px; font-weight:700; color:#C9C1AA; }
+  .jm-locktel a{ color:#F0DC9A; font-weight:900; text-decoration:none; }
+  .jm-lockgrid{ display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px; }
+  .jm-lockcard{ position:relative; display:block; width:100%; text-align:left; cursor:pointer; padding:14px;
+    background:#fff; border:1px solid #E7E0D1; border-radius:14px; overflow:hidden; }
+  .jm-lockcard:active{ transform:translateY(1px); }
+  .jm-lockcard i{ display:block; height:11px; border-radius:99px; margin-bottom:9px;
+    background:linear-gradient(90deg,#EAE4D6,#F5F1E7,#EAE4D6); }
+  .jm-lockcard i:nth-child(1){ width:44%; height:16px; }
+  .jm-lockcard i:nth-child(2){ width:72%; }
+  .jm-lockcard i:nth-child(3){ width:58%; margin-bottom:0; }
+  .jm-lockcard em{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-style:normal;
+    font-size:11.5px; font-weight:900; color:#0D3B34; background:rgba(255,253,248,.66); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+  .jm-emptycall{ display:inline-block; margin-top:12px; padding:11px 18px; border-radius:12px; text-decoration:none;
+    font-size:13px; font-weight:900; color:#0B2A24; background:linear-gradient(180deg,#F0DC9A,#D4AF37); box-shadow:0 6px 16px rgba(169,130,44,.28); }
+
+  /* 코드 입력 후 매물 영역으로 이동할 때 상단 고정 헤더에 가리지 않게 */
+  #listingSec,#listingGrid,#bargainGrid{ scroll-margin-top:74px; }
+
+  /* ── 🔑 입장코드 모달 (매물을 눌렀을 때만) ── */
+  html.jm-codemod body{ overflow:hidden !important; }
+  #jmCodeModal{ position:fixed; inset:0; z-index:10090; overflow:auto; -webkit-overflow-scrolling:touch;
+    display:flex; align-items:center; justify-content:center; padding:20px 16px calc(20px + env(safe-area-inset-bottom));
+    background:radial-gradient(120% 80% at 50% 0%, rgba(20,80,69,.95) 0%, rgba(8,41,35,.96) 60%, rgba(3,20,17,.97) 100%); }
+  #jmCodeModal[hidden]{ display:none !important; }
+  .jmcm-card{ position:relative; }
+  .jmcm-x{ position:absolute; top:9px; right:9px; width:32px; height:32px; border:0; border-radius:99px; cursor:pointer;
+    background:#F1EBDD; color:#5F5B51; font-size:13px; font-weight:900; line-height:1; }
+  .jmcm-x:active{ transform:translateY(1px); }
 
   /* ── ④ 복사·드래그·길게 누르기 방지 ── */
   body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
@@ -978,6 +1023,7 @@
   #jmWM{ position:fixed; inset:0; z-index:9999; pointer-events:none; user-select:none;
     background-repeat:repeat; opacity:.62; display:none; }
   html.jm-open #jmWM{ display:block; }
+  html.jm-browse #jmWM{ display:block; }   /* 1단계 둘러보기부터 워터마크 유지 */
 
   /* ── 열람 중 안내 띠 ── */
   .jm-secbar{ margin:0; padding:7px 12px; background:linear-gradient(180deg,#0D3B34,#123F36);
@@ -985,7 +1031,14 @@
     border-bottom:1px solid rgba(212,175,55,.45); font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif; }
   .jm-secbar b{ color:#FFF0BE; font-weight:900; }
   .jm-lockmini{ border:0; background:rgba(212,175,55,.16); color:#F0DC9A; font-size:12px; font-weight:900;
-    border-radius:10px; padding:7px 9px; margin-left:8px; cursor:pointer; }
+    border-radius:10px; padding:7px 9px; margin-left:8px; cursor:pointer; flex:0 0 auto; }
+  /* 헤더에 🔑/🔒 버튼이 붙을 때만 : 좁은 화면에서 겹치지 않게 */
+  .topbar-in{ flex-wrap:nowrap; }
+  @media (max-width:430px){
+    .topbar-in.jm-haskey{ gap:7px; padding-right:6px; }
+    .topbar-in.jm-haskey .top-call{ font-size:11.5px; padding:7px 10px; letter-spacing:-.3px; }
+    .topbar-in.jm-haskey .jm-lockmini{ margin-left:0; padding:6px 7px; font-size:12px; }
+  }
 
   /* ── ② 한 번에 10건 제한 + 더보기 ── */
   .jm-pager{ margin:14px 0 4px; display:flex; flex-direction:column; align-items:center; gap:7px; }
@@ -1144,6 +1197,7 @@ var JM_SEC = (function(){
     boot = o;
   })();
   if (boot) document.documentElement.className += " jm-open";
+  else if (sess(CONSENT_KEY)) document.documentElement.className += " jm-browse";
   else document.documentElement.className += " jm-locked";
 
   /* ── 공개 API ── */
@@ -1240,34 +1294,56 @@ var JM_SEC = (function(){
 
 </head>
 <body>
-<!-- ① 🛡️ 입장코드 + 열람 목적 동의 게이트 (잠금 상태에서는 이 화면만 보입니다) -->
+<!-- ① 🛡️ 1단계 : 열람 목적 동의 게이트 (동의 전에는 이 화면만 보입니다 · 코드 입력 없음) -->
 <div id="jmGate" role="dialog" aria-modal="true" aria-labelledby="jmGateTitle">
   <div class="jmg-card">
     <div class="jmg-brand">
       <span class="jmg-mark" aria-hidden="true">🏢</span>
       <span><b>24부동산중개법인(주)</b><i>여수 아파트 매물 · 고객 확인 전용</i></span>
     </div>
-    <h1 id="jmGateTitle">🔒 고객 확인 전용 매물판</h1>
+    <h1 id="jmGateTitle">👀 24부동산 매물판</h1>
     <p class="jmg-desc">
-      상담 담당자가 문자로 안내한 <b>입장코드</b>를 넣고, 아래 <b>열람 목적 동의</b>에 체크해 주세요.
-      코드와 동의가 모두 확인되어야 매물이 열립니다.
+      여수 아파트 매매·전세·분양권 매물판입니다. 아래 <b>열람 목적 동의</b>에 체크하면 바로 둘러보실 수 있습니다.<br>
+      매물 상세(단지·동·호수·가격·문의)는 상담 담당자가 문자로 안내한 <b>입장코드</b>를 넣으면 열립니다.
     </p>
-    <label class="jmg-lbl" for="jmCode">입장코드 (숫자 4~8자리)</label>
-    <input id="jmCode" class="jmg-code" type="password" inputmode="numeric" autocomplete="off"
-           maxlength="8" placeholder="" aria-describedby="jmGateErr">
     <label class="jmg-agree" for="jmAgree">
       <input type="checkbox" id="jmAgree">
       <span>본 자료는 <b>24부동산중개법인(주) 고객의 실거주·매수 상담 확인 전용</b>이며, 매물 확인 외 목적의 열람·무단 수집·복제·외부 유포를 금지함에 동의합니다.</span>
     </label>
-    <button type="button" id="jmEnter" class="jmg-go">🔓 매물 확인하기</button>
+    <button type="button" id="jmEnter" class="jmg-go">👀 동의하고 둘러보기</button>
     <p id="jmGateErr" class="jmg-err" role="alert"></p>
-    <div class="jmg-trywrap"><span>오답</span><div class="jmg-tries" id="jmTries" aria-hidden="true"></div><span>5회 시 잠금</span></div>
     <p class="jmg-note">
-      · 코드는 상담 담당자(대표 공인중개사 박성아)가 문자로 안내합니다. <a href="tel:0616823456">061-682-3456</a> · <a href="tel:01056810459">010-5681-0459</a><br>
-      · 열람 화면에는 접속시각이 워터마크로 표시되고, 복사·인쇄·소스 열람이 제한됩니다.
+      · 둘러보기 화면부터 접속시각 워터마크와 복사·인쇄 제한이 적용됩니다.<br>
+      · 입장코드는 상담 담당자(대표 공인중개사 박성아)가 문자로 안내합니다. <a href="tel:0616823456">061-682-3456</a> · <a href="tel:01056810459">010-5681-0459</a>
     </p>
   </div>
 </div>
+
+<!-- ② 🛡️ 2단계 : 입장코드 모달 (매물을 눌렀을 때만 뜨고, 한 번 넣으면 이 창을 닫을 때까지 유지) -->
+<div id="jmCodeModal" hidden role="dialog" aria-modal="true" aria-labelledby="jmCodeTitle">
+  <div class="jmg-card jmcm-card">
+    <button type="button" class="jmcm-x" id="jmCodeClose" aria-label="닫기">✕</button>
+    <div class="jmg-brand">
+      <span class="jmg-mark" aria-hidden="true">🔑</span>
+      <span><b>24부동산중개법인(주)</b><i>매물 상세 확인 · 입장코드</i></span>
+    </div>
+    <h1 id="jmCodeTitle">🔒 매물 상세는 입장코드로</h1>
+    <p class="jmg-desc">
+      상담 담당자가 문자로 안내한 <b>입장코드</b>를 넣어 주세요. 한 번 넣으면 <b>이 창을 닫을 때까지</b> 다른 매물을 눌러도 다시 묻지 않습니다.
+    </p>
+    <label class="jmg-lbl" for="jmCode">입장코드 (숫자 4~8자리)</label>
+    <input id="jmCode" class="jmg-code" type="password" inputmode="numeric" autocomplete="off"
+           maxlength="8" placeholder="" aria-describedby="jmCodeErr">
+    <button type="button" id="jmCodeGo" class="jmg-go">🔓 매물 확인하기</button>
+    <p id="jmCodeErr" class="jmg-err" role="alert"></p>
+    <div class="jmg-trywrap"><span>오답</span><div class="jmg-tries" id="jmTries" aria-hidden="true"></div><span>5회 시 잠금</span></div>
+    <p class="jmg-note">
+      · 코드가 없으시면 <a href="tel:0616823456">061-682-3456</a> 으로 전화 주세요.<br>
+      · 닫기를 눌러도 둘러보기는 그대로이고, 매물 상세만 열리지 않습니다.
+    </p>
+  </div>
+</div>
+
 <!-- ③ 워터마크 레이어 (잠금 해제 뒤 채워집니다) -->
 <div id="jmWM" aria-hidden="true"></div>
 
@@ -2443,8 +2519,35 @@ function paintPager(total, shown, maxPage){
 }
 function jmMore(){ jmPage++; render(); }
 
+/* 🛡️ 2단계 : 입장코드 입력 전에는 매물 카드를 그리지 않는다.
+   매물 영역을 누르면 입장코드 모달이 뜨고, 코드를 한 번 넣으면 세션 동안 풀린다. */
+function jmLockUiHtml(){
+  var rows = "";
+  for (var i = 0; i < 3; i++) {
+    rows += '<button class="jm-lockcard" type="button" onclick="jmAskCode(\'listing\')" aria-label="입장코드를 넣고 매물 보기">' +
+            '<i></i><i></i><i></i><em>🔒 입장코드 넣고 보기</em></button>';
+  }
+  return '<div class="jm-lockwrap">' +
+    '<div class="jm-lockpanel">' +
+      '<b>🔒 매물 상세는 입장코드로 열립니다</b>' +
+      '<p>지금은 <b>둘러보기</b> 화면입니다. 단지명·동·호수·가격·문의는 상담 담당자가 문자로 안내한 <b>입장코드</b>를 넣으면 바로 보입니다. 한 번 넣으면 창을 닫을 때까지 다시 묻지 않습니다.</p>' +
+      '<button class="jm-lockgo" type="button" onclick="jmAskCode(\'listing\')">🔑 입장코드 넣고 매물 보기</button>' +
+      '<span class="jm-locktel">코드가 없으시면 <a href="tel:0616823456">061-682-3456</a> 대표 공인중개사 박성아</span>' +
+    '</div>' +
+    '<div class="jm-lockgrid">' + rows + '</div>' +
+  '</div>';
+}
+
 function render(){
   const grid = document.getElementById("listingGrid");
+  /* 🛡️ 입장코드 인증 전 : 매물 상세 대신 잠금 안내(누르면 코드 모달)를 그린다 */
+  if(typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()){
+    const lockCnt = document.getElementById("countLabel");
+    if(lockCnt) lockCnt.textContent = "🔒 코드 입력 후 확인";
+    grid.innerHTML = jmLockUiHtml();
+    paintPager(0, 0, 1);
+    return;
+  }
   const q = qText.trim().toLowerCase();
   let pool = publicPool().filter(item => passesBase(item, q) && sajuPass(item));
   if(SAJU.elem) pool = pool.slice().sort((a, b) => sajuScore(b) - sajuScore(a));
@@ -2469,7 +2572,10 @@ function render(){
       const alt = LISTINGS.filter(item => passesBase(item, q)).length;
       msg = `<div class="empty">‘${SAJU.elem}’ 사주 필터에 맞는 매물이 지금 없습니다.<br>${alt ? `사주 필터만 빼면 같은 조건에서 <b>${alt}건</b>이 있습니다. ` : ""}사주 패널의 ✕를 누르거나 아래 폼으로 희망 조건을 남겨주세요.</div>`;
     }
-    if(!publicPool().length){ msg = `<div class="empty"><b>지금은 공개 중인 매물이 없습니다.</b><br>표시·광고 법령에 따라 <b>의뢰 관계와 법정 필수항목이 확인된 매물만</b> 게시합니다.<br>확인이 끝난 매물부터 차례로 올라갑니다. 원하시는 단지·평형을 아래 폼에 남겨 주시면 확인 후 바로 안내해 드립니다.</div>`; }
+    if(!publicPool().length){ const heldN = (typeof LISTINGS_HELD !== "undefined" && LISTINGS_HELD) ? LISTINGS_HELD.length : 0;
+      msg = `<div class="empty"><b>지금은 공개 중인 매물이 없습니다.</b><br>표시·광고 법령에 따라 <b>의뢰 관계와 법정 필수항목이 확인된 매물만</b> 게시합니다.<br>확인이 끝난 매물부터 차례로 올라갑니다. 원하시는 단지·평형을 아래 폼에 남겨 주시면 확인 후 바로 안내해 드립니다.` +
+        (heldN ? `<br><br>🔒 보유 매물 <b>${heldN}건</b>은 의뢰·필수항목 확인 후 공개됩니다 — 전화 주시면 바로 안내해 드립니다.` : "") +
+        `<br><a class="jm-emptycall" href="tel:0616823456">📞 061-682-3456 대표 공인중개사 박성아</a></div>`; }
     paintPager(0, 0, 1);
     grid.innerHTML = msg;
     return;
@@ -5015,6 +5121,7 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
   var gate = document.getElementById("jmGate");
   var wm   = document.getElementById("jmWM");
   var open = (typeof JM_SEC !== "undefined") && JM_SEC.isOpen();
+  var consented = (typeof JM_SEC !== "undefined") && !!JM_SEC.consentAt();
 
   function p2(n){ return (n < 10 ? "0" : "") + n; }
   function stamp(d){
@@ -5071,7 +5178,8 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
 
   /* ── ③ 동적 워터마크 (접속시각 갱신) ── */
   function wmText(){
-    return "24부동산중개법인(주) 고객 확인 전용 · 코드 **** · 접속시각 " + stamp() + " · 무단 복제 금지";
+    return "24부동산중개법인(주) 고객 확인 전용 · " + (open ? "코드 ****" : "미입장(둘러보기)") +
+           " · 접속시각 " + stamp() + " · 무단 복제 금지";
   }
   function paintWM(){
     if (!wm) return;
@@ -5118,83 +5226,175 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
         if (confirm("잠그고 입장코드 화면으로 돌아갈까요?")) JM_SEC.lock();
       });
       call.parentNode.appendChild(lk);
+      var tin = document.querySelector("header.topbar .topbar-in");
+      if (tin) tin.classList.add("jm-haskey");
+    }
+    paintWM();
+    setInterval(paintWM, 60000);
+
+    /* 코드 입력 직후 : 매물 영역으로 이동 */
+    var go = null;
+    try { go = sessionStorage.getItem("jm_goto"); sessionStorage.removeItem("jm_goto"); } catch (e){}
+    if (go){
+      setTimeout(function(){
+        var sec = document.getElementById("listingSec") || document.getElementById("listingGrid");
+        if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 280);
+    }
+  }
+
+  /* ── 1단계 통과 : 둘러보기 (매물 상세만 잠김) ── */
+  function afterConsent(){
+    document.documentElement.classList.remove("jm-locked");
+    document.documentElement.classList.add("jm-browse");
+    if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
+
+    var bar = document.createElement("div");
+    bar.className = "jm-secbar";
+    bar.innerHTML = "👀 <b>둘러보기 중</b> · 매물 상세는 <b>입장코드</b>로 열람 · 무단 복제·유포 금지";
+    var top = document.querySelector("header.topbar");
+    if (top && top.parentNode) top.parentNode.insertBefore(bar, top.nextSibling);
+    else document.body.insertBefore(bar, document.body.firstChild);
+
+    var call = document.querySelector("header.topbar .top-call");
+    if (call){
+      var key = document.createElement("button");
+      key.type = "button";
+      key.className = "jm-lockmini";
+      key.title = "입장코드 넣고 매물 보기";
+      key.textContent = "🔑";
+      key.addEventListener("click", function(){ openCodeModal("listing"); });
+      call.parentNode.appendChild(key);
+      var tin2 = document.querySelector("header.topbar .topbar-in");
+      if (tin2) tin2.classList.add("jm-haskey");
     }
     paintWM();
     setInterval(paintWM, 60000);
   }
 
-  /* ── 잠금 상태 : 게이트 처리 ── */
-  function bindGate(){
-    var codeEl = document.getElementById("jmCode");
+  /* ── 1단계 : 열람 목적 동의 게이트 (코드 없음) ── */
+  function bindConsentGate(){
     var agreeEl = document.getElementById("jmAgree");
     var btn = document.getElementById("jmEnter");
     var err = document.getElementById("jmGateErr");
-    var tries = document.getElementById("jmTries");
-    var timer = null;
-
-    function paintTries(){
-      if (!tries) return;
-      var n = JM_SEC.fails() % 5;
-      var last = JM_SEC.fails() > 0 && n === 0 ? 5 : n;
-      var html = "";
-      for (var i = 0; i < 5; i++) html += '<span class="jmg-dot' + (i < last ? " on" : "") + '"></span>';
-      tries.innerHTML = html;
-    }
-    function countdown(){
-      var left = JM_SEC.waitLeft();
-      if (left > 0){
-        btn.disabled = true;
-        codeEl.disabled = true;
-        err.textContent = "시도 횟수가 많아 잠시 잠겼습니다 · " + Math.floor(left / 60) + "분 " + p2(left % 60) + "초 뒤 다시 시도해 주세요.";
-        clearTimeout(timer);
-        timer = setTimeout(countdown, 1000);
-      } else {
-        btn.disabled = false;
-        codeEl.disabled = false;
-        if (/잠시 잠겼습니다/.test(err.textContent)) err.textContent = "";
-      }
-    }
+    if (!btn) return;
     function submit(){
-      var code = (codeEl.value || "").replace(/\D/g, "");
-      err.textContent = "";
-      codeEl.classList.remove("bad");
-      if (JM_SEC.waitLeft() > 0){ countdown(); return; }
-      if (code.length < 4){ codeEl.classList.add("bad"); err.textContent = "입장코드(숫자 4자리 이상)를 넣어 주세요."; codeEl.focus(); return; }
-      if (!agreeEl.checked){ err.textContent = "열람 목적 동의에 체크해 주세요."; agreeEl.focus(); return; }
-      var r = JM_SEC.enter(code);
-      if (r.ok){
-        JM_SEC.setConsent(stamp());
-        JM_SEC.resetFails();
-        btn.disabled = true;
-        btn.textContent = "🔓 확인되었습니다 · 여는 중…";
-        err.textContent = "";
-        setTimeout(function(){ location.reload(); }, 220);
+      if (err) err.textContent = "";
+      if (!agreeEl || !agreeEl.checked){
+        if (err) err.textContent = "열람 목적 동의에 체크해 주세요.";
+        if (agreeEl && agreeEl.focus) agreeEl.focus();
         return;
       }
-      var f = JM_SEC.fail();
-      codeEl.classList.add("bad");
-      paintTries();
-      if (f.wait > 0){
-        countdown();
-        return;
-      }
-      err.textContent = "입장코드가 맞지 않습니다. 문자로 받은 4자리를 다시 확인해 주세요. (" + f.n + "회)";
-      codeEl.value = "";
-      codeEl.focus();
+      JM_SEC.setConsent(stamp());
+      btn.disabled = true;
+      btn.textContent = "👀 여는 중…";
+      afterConsent();
     }
     btn.addEventListener("click", submit);
-    codeEl.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); submit(); } });
-    codeEl.addEventListener("input", function(){
-      codeEl.value = (codeEl.value || "").replace(/\D/g, "").slice(0, 8);
-      codeEl.classList.remove("bad");
-    });
-    paintTries();
-    countdown();
-    setTimeout(function(){ try { codeEl.focus(); } catch (e){} }, 260);
+    if (agreeEl) agreeEl.addEventListener("change", function(){ if (agreeEl.checked && err) err.textContent = ""; });
+    setTimeout(function(){ try { btn.focus(); } catch (e){} }, 240);
   }
 
+  /* ── 2단계 : 입장코드 모달 (매물을 눌렀을 때만 · 오답 5회 잠금) ── */
+  var pendingGo = "", codeEl = null, codeBtn = null, codeErr = null, triesEl = null, cdTimer = null;
+
+  function modalEls(){
+    codeEl  = document.getElementById("jmCode");
+    codeBtn = document.getElementById("jmCodeGo");
+    codeErr = document.getElementById("jmCodeErr");
+    triesEl = document.getElementById("jmTries");
+  }
+  function paintTries(){
+    if (!triesEl) return;
+    var n = JM_SEC.fails() % 5;
+    var last = (JM_SEC.fails() > 0 && n === 0) ? 5 : n;
+    var html = "";
+    for (var i = 0; i < 5; i++) html += '<span class="jmg-dot' + (i < last ? " on" : "") + '"></span>';
+    triesEl.innerHTML = html;
+  }
+  function countdown(){
+    if (!codeBtn || !codeEl || !codeErr) return;
+    var left = JM_SEC.waitLeft();
+    if (left > 0){
+      codeBtn.disabled = true;
+      codeEl.disabled = true;
+      codeErr.textContent = "시도 횟수가 많아 잠시 잠겼습니다 · " + Math.floor(left / 60) + "분 " + p2(left % 60) + "초 뒤 다시 시도해 주세요.";
+      clearTimeout(cdTimer);
+      cdTimer = setTimeout(countdown, 1000);
+    } else {
+      codeBtn.disabled = false;
+      codeEl.disabled = false;
+      if (/잠시 잠겼습니다/.test(codeErr.textContent)) codeErr.textContent = "";
+    }
+  }
+  function submitCode(){
+    if (!codeEl || !codeErr) return;
+    var code = (codeEl.value || "").replace(/\D/g, "");
+    codeErr.textContent = "";
+    codeEl.classList.remove("bad");
+    if (JM_SEC.waitLeft() > 0){ countdown(); return; }
+    if (code.length < 4){ codeEl.classList.add("bad"); codeErr.textContent = "입장코드(숫자 4자리 이상)를 넣어 주세요."; codeEl.focus(); return; }
+    var r = JM_SEC.enter(code);
+    if (r.ok){
+      JM_SEC.setConsent(JM_SEC.consentAt() || stamp());
+      JM_SEC.resetFails();
+      try { if (pendingGo) sessionStorage.setItem("jm_goto", pendingGo); } catch (e){}
+      codeBtn.disabled = true;
+      codeBtn.textContent = "🔓 확인되었습니다 · 여는 중…";
+      codeErr.textContent = "";
+      setTimeout(function(){ location.reload(); }, 220);
+      return;
+    }
+    var f = JM_SEC.fail();
+    codeEl.classList.add("bad");
+    paintTries();
+    if (f.wait > 0){ countdown(); return; }
+    codeErr.textContent = "입장코드가 맞지 않습니다. 문자로 받은 숫자를 다시 확인해 주세요. (" + f.n + "회)";
+    codeEl.value = "";
+    codeEl.focus();
+  }
+  function openCodeModal(target){
+    var modal = document.getElementById("jmCodeModal");
+    if (!modal) return;
+    modalEls();
+    if (target) pendingGo = target;
+    document.documentElement.classList.add("jm-codemod");
+    modal.hidden = false;
+    paintTries();
+    countdown();
+    setTimeout(function(){ try { codeEl.focus(); } catch (e){} }, 150);
+  }
+  function closeCodeModal(){
+    var modal = document.getElementById("jmCodeModal");
+    if (!modal) return;
+    modal.hidden = true;
+    document.documentElement.classList.remove("jm-codemod");
+    if (cdTimer) clearTimeout(cdTimer);
+  }
+  window.jmAskCode = function(target){ openCodeModal(target || ""); };
+
+  function bindModal(){
+    var modal = document.getElementById("jmCodeModal");
+    if (!modal) return;
+    modalEls();
+    var x = document.getElementById("jmCodeClose");
+    if (x) x.addEventListener("click", closeCodeModal);
+    if (codeBtn) codeBtn.addEventListener("click", submitCode);
+    if (codeEl){
+      codeEl.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); submitCode(); } });
+      codeEl.addEventListener("input", function(){
+        codeEl.value = (codeEl.value || "").replace(/\D/g, "").slice(0, 8);
+        codeEl.classList.remove("bad");
+      });
+    }
+    modal.addEventListener("click", function(e){ if (e.target === modal) closeCodeModal(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !modal.hidden) closeCodeModal(); });
+  }
+
+  bindModal();
   if (open) afterOpen();
-  else if (gate) bindGate();
+  else if (consented) afterConsent();
+  else if (gate) bindConsentGate();
 })();
 </script>
 <!-- 🛡️ JM-SEC: controller end -->
