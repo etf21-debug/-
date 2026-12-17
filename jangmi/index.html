@@ -2000,6 +2000,118 @@ var JM_SEC = (function(){
   </div>
 </div>
 <!-- 👀 방문자 카운팅 배너 (VIS:END) -->
+<!-- ══════════ 💎 장미 R-Point (RPOINT:START) — 비환전형 활동 포인트 · 등급 · 예상 순위 ══════════ -->
+<style>
+  /* 💎 장미 R-Point — 도화 팔레트(#0f3d2e · #c9a653) */
+  .rp-wrap{padding-top:7px}
+  .rp-bar{display:flex;align-items:center;gap:8px;width:100%;text-align:left;cursor:pointer;font-family:inherit;
+    padding:8px 12px;border-radius:12px;border:1px solid #c9a653;
+    background:linear-gradient(120deg,#0f3d2e 0%,#1a5c4c 58%,#0f3d2e 100%);
+    color:#F4EFE1;font-size:11.5px;font-weight:800;letter-spacing:-.2px;
+    box-shadow:0 8px 18px -14px rgba(15,61,46,.95)}
+  .rp-bar:active{transform:translateY(1px)}
+  .rp-ico{flex:0 0 auto;font-size:14px;line-height:1}
+  .rp-main{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rp-main b{color:#F0D68A;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+  .rp-main i{font-style:normal;color:rgba(244,239,225,.5);margin:0 4px}
+  .rp-main span{color:#F4EFE1}
+  #rpRank{flex:0 0 auto;font-size:10px;font-weight:900;color:#0f3d2e;background:#E8CE86;
+    border-radius:999px;padding:3px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rp-go{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#F0D68A;white-space:nowrap}
+  @media(max-width:370px){.rp-bar{font-size:10.5px;padding:7px 10px;gap:6px}.rp-go{display:none}}
+  /* 토스트 */
+  .rp-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    z-index:10045;pointer-events:none;max-width:88vw;text-align:center;opacity:0;transition:opacity .2s,transform .2s;
+    background:linear-gradient(120deg,#0f3d2e,#1a5c4c);color:#F4EFE1;border:1px solid #c9a653;border-radius:13px;
+    padding:10px 15px;box-shadow:0 14px 30px -16px rgba(3,20,15,.9);font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif}
+  .rp-toast.on{opacity:1;transform:translate(-50%,0)}
+  .rp-toast b{display:block;color:#F0D68A;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.35}
+  .rp-toast span{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#D6E3DA;line-height:1.4}
+  /* 모달 */
+  .rp-ov{position:fixed;inset:0;z-index:10040;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(5,22,19,.76);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:0;overscroll-behavior:contain}
+  .rp-ov[hidden]{display:none}
+  .rp-card{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:#FBF8F1;border:1px solid #c9a653;border-bottom:0;border-radius:16px 16px 0 0;
+    padding:0 0 calc(18px + env(safe-area-inset-bottom))}
+  .rp-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:10px;padding:14px 16px 12px;
+    background:linear-gradient(120deg,#0f3d2e 0%,#1a5c4c 60%,#0f3d2e 100%);color:#F4EFE1;
+    border-bottom:1px solid rgba(201,166,83,.35)}
+  .rp-head h3{margin:0;font-size:15px;font-weight:900;letter-spacing:-.3px;color:#fff}
+  .rp-head p{margin:3px 0 0;font-size:10.5px;font-weight:700;color:#D9C88F;line-height:1.45}
+  .rp-x{margin-left:auto;flex:0 0 auto;width:29px;height:29px;border-radius:50%;border:1px solid rgba(201,166,83,.6);
+    background:rgba(255,255,255,.08);color:#F0D68A;font-size:14px;font-weight:900;line-height:1;cursor:pointer}
+  .rp-body{padding:13px 16px 0}
+  .rp-hero{border:1px solid #E2D5B4;border-radius:14px;background:#fff;padding:13px 14px;
+    box-shadow:0 10px 24px -22px rgba(15,61,46,.8)}
+  .rp-hero .rp-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .rp-hero .rp-big{font-size:24px;font-weight:900;color:#0f3d2e;letter-spacing:-.8px;font-variant-numeric:tabular-nums;line-height:1.1}
+  .rp-hero .rp-big small{font-size:13px;font-weight:900;color:#8A7A46;margin-left:2px}
+  .rp-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:900;color:#4B3B0C;
+    background:linear-gradient(120deg,#F3E3B4,#E8CE86);border:1px solid #c9a653;border-radius:999px;padding:3px 9px}
+  .rp-chip.rank{background:#0f3d2e;color:#F0D68A;border-color:#0f3d2e}
+  .rp-hero .rp-sub{margin:7px 0 0;font-size:11px;font-weight:700;color:#5E6A62;line-height:1.55}
+  .rp-prog{position:relative;height:7px;border-radius:999px;background:#EDE7D6;margin:10px 0 5px;overflow:hidden}
+  .rp-prog i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;
+    background:linear-gradient(90deg,#0f3d2e,#2c7a66 60%,#c9a653)}
+  .rp-h4{display:flex;align-items:center;gap:6px;margin:16px 0 7px;font-size:12px;font-weight:900;color:#0f3d2e;letter-spacing:-.2px}
+  .rp-h4 em{margin-left:auto;font-style:normal;font-size:10px;font-weight:800;color:#8A8477}
+  .rp-rows{border:1px solid #E4DCC8;border-radius:12px;background:#fff;overflow:hidden}
+  .rp-row{display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid #F0EADA;font-size:11.5px;font-weight:700;color:#2C3A33}
+  .rp-row:first-child{border-top:0}
+  .rp-row .rp-ri{flex:0 0 auto;font-size:12px;line-height:1}
+  .rp-row .rp-rn{flex:1 1 auto;min-width:0;line-height:1.4}
+  .rp-row .rp-rn b{display:block;font-size:11.5px;font-weight:900;color:#1B241F}
+  .rp-row .rp-rn span{display:block;font-size:10px;font-weight:700;color:#8A8477;margin-top:1px}
+  .rp-row .rp-rp{flex:0 0 auto;font-size:11px;font-weight:900;color:#0f3d2e;font-variant-numeric:tabular-nums;text-align:right}
+  .rp-row .rp-rp em{display:block;font-style:normal;font-size:9.5px;font-weight:800;color:#A08A48;margin-top:1px}
+  .rp-row.done .rp-rp{color:#A8433C}
+  .rp-mini{height:4px;border-radius:999px;background:#EDE7D6;margin-top:5px;overflow:hidden}
+  .rp-mini i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0f3d2e,#c9a653)}
+  .rp-log{max-height:172px;overflow-y:auto}
+  .rp-li{display:flex;align-items:center;gap:8px;padding:7px 12px;border-top:1px dashed #F0EADA;font-size:11px;font-weight:700;color:#3A4A42}
+  .rp-li:first-child{border-top:0}
+  .rp-li .rp-lt{flex:0 0 auto;font-size:10px;font-weight:900;color:#8A8477;font-variant-numeric:tabular-nums}
+  .rp-li .rp-lm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rp-li .rp-lp{flex:0 0 auto;font-size:11px;font-weight:900;color:#0f3d2e}
+  .rp-empty{padding:16px 12px;text-align:center;font-size:11px;font-weight:700;color:#8A8477;line-height:1.6}
+  .rp-tbl{width:100%;border-collapse:collapse;border:1px solid #E4DCC8;border-radius:12px;overflow:hidden;background:#fff}
+  .rp-tbl th,.rp-tbl td{padding:7px 9px;font-size:10.5px;font-weight:700;color:#3A4A42;text-align:left;border-top:1px solid #F0EADA}
+  .rp-tbl thead th{border-top:0;background:#F3EEE0;color:#6B6A60;font-size:9.5px;font-weight:900;letter-spacing:.2px}
+  .rp-tbl td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:900;color:#0f3d2e}
+  .rp-tbl tr.now td{background:#0f3d2e;color:#F0D68A;font-weight:900}
+  .rp-tbl tr.now td.n{color:#F0D68A}
+  .rp-fine{margin:12px 0 0;padding:10px 12px;border-radius:11px;background:#F5F0E2;border:1px solid #E4DCC8;
+    font-size:10px;font-weight:700;color:#6B6A60;line-height:1.6}
+  .rp-fine b{color:#4B3B0C}
+  .rp-close{display:block;width:100%;margin:13px 0 0;padding:12px;border-radius:12px;border:1px solid #0f3d2e;
+    background:#0f3d2e;color:#F0D68A;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+</style>
+<div class="wrap rp-wrap">
+  <button class="rp-bar" id="rpBar" type="button" aria-haspopup="dialog" aria-controls="rpOv"
+          aria-label="장미 R-Point — 내 포인트·등급·예상 순위 자세히 보기">
+    <span class="rp-ico" aria-hidden="true">💎</span>
+    <span class="rp-main"><b id="rpPts">0 P</b><i>·</i><span id="rpGrade">🌱 새싹</span></span>
+    <b id="rpRank">상위 95%</b>
+    <span class="rp-go">내 등급 ›</span>
+  </button>
+</div>
+
+<div class="rp-ov" id="rpOv" role="dialog" aria-modal="true" aria-labelledby="rpTitle" hidden>
+  <div class="rp-card" role="document">
+    <div class="rp-head">
+      <div>
+        <h3 id="rpTitle">💎 장미 R-Point</h3>
+        <p>비환전형 활동 포인트 · 등급 · 실시간 예상 순위</p>
+      </div>
+      <button class="rp-x" id="rpClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="rp-body" id="rpBody"><!-- 실시간 렌더 --></div>
+  </div>
+</div>
+
+<div class="rp-toast" id="rpToast" role="status" aria-live="polite"></div>
+<!-- ══════════ 💎 장미 R-Point (RPOINT:END) ══════════ -->
 <!-- ⚖️ 표시·광고 법령 안내 (LAW:START) -->
 <div class="wrap">
   <p class="law-strip">⚖️ <b>표시·광고 법령 안내</b> — 의뢰 관계가 확인된 매물만 게시하며, 모든 매물에 <b>관리비(세부내역)·사용승인일·주차·방/욕실·입주가능일</b>과 출처 중개사무소·확인일을 함께 표시합니다. 현재 공개 매물 <b id="lawPublicCount">0</b>건.</p>
@@ -11582,6 +11694,348 @@ window.JMADM = (function(){
 })();
 </script>
 <!-- JMADM:END -->
+
+<!-- ══════════ 💎 장미 R-Point 컨트롤러 (RPOINT:JS:START) — 적립·등급·예상 순위·상담 연동 ══════════ -->
+<script>
+/* ===== 💎 장미 R-Point =====
+   비환전형 활동 포인트(현금·상품권·중개보수 할인으로 환전되지 않음).
+   · 저장 : 이 브라우저 localStorage `jangmi_rpoint_v1` (서버 전송 없음 · 개인정보 수집 없음)
+   · 한도 : 매물 검색·필터 10P × 5회(1일 50P) / AI 사주·오행 30P × 2회 / 상세·보고서 50P × 3회(매물당 1일 1회) / 쇼츠 제작·공유 100P × 2회
+   · 순위 : 누적 방문자 규모 × 포인트 구간 분포로 계산한 '예상' 값. 타인 이름·연락처는 표시하지 않습니다. */
+(function(){
+  "use strict";
+
+  var K = "jangmi_rpoint_v1";
+  var DEF = {
+    search: { p: 10,  max: 5, ico: "🔎", name: "매물 실시간 검색·필터", note: "검색어·지역·평형·정렬 바꿀 때마다" },
+    saju:   { p: 30,  max: 2, ico: "🔮", name: "AI 사주·오행 매물 풀이", note: "취향·성향 풀이를 실행할 때마다" },
+    detail: { p: 50,  max: 3, ico: "📄", name: "매물 상세·보고서 열람", note: "매물마다 하루 1회" },
+    shorts: { p: 100, max: 2, ico: "🎬", name: "매물 쇼츠 제작·공유", note: "쇼츠 만들기·문구 복사·영상 저장" }
+  };
+  var ORDER = ["search", "saju", "detail", "shorts"];
+  var GRADES = [
+    { min: 700, ico: "💎", name: "VIP",  note: "신규 매물·급매 최우선 안내" },
+    { min: 300, ico: "🥇", name: "골드", note: "신규 급매 우선 안내" },
+    { min: 100, ico: "🥈", name: "실버", note: "맞춤 매물 추천 강화" },
+    { min: 0,   ico: "🌱", name: "새싹", note: "첫 적립을 시작해 보세요" }
+  ];
+  /* 구간별 예상 순위(참여자 규모 대비 상위 %) */
+  var BANDS = [
+    { min: 1000, pct: 3 },  { min: 700, pct: 5 },  { min: 500, pct: 10 }, { min: 300, pct: 18 },
+    { min: 200, pct: 30 },  { min: 100, pct: 45 }, { min: 50, pct: 65 },  { min: 10, pct: 80 },
+    { min: 0,    pct: 95 }
+  ];
+
+  function $(id){ return document.getElementById(id); }
+  function p2(n){ return (n < 10 ? "0" : "") + n; }
+  function today(){
+    var d = new Date();
+    return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  }
+  function hhmm(t){
+    var d = new Date(t || Date.now());
+    return p2(d.getHours()) + ":" + p2(d.getMinutes());
+  }
+  function fmt(n){ return Number(n || 0).toLocaleString("ko-KR"); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function blank(){
+    return { v: 1, d: today(), p: 0, c: {}, k: {}, log: [] };
+  }
+  function load(){
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) { o = null; }
+    if (!o || typeof o !== "object" || o.v !== 1) o = blank();
+    if (o.d !== today()){                       /* 날짜가 바뀌면 한도·매물 키만 초기화(누적 P·기록은 유지) */
+      var keepP = o.p, keepLog = o.log;
+      o = blank();
+      o.p = keepP || 0;
+      o.log = Array.isArray(keepLog) ? keepLog : [];
+    }
+    o.p = Math.max(0, Math.round(Number(o.p) || 0));
+    o.c = (o.c && typeof o.c === "object") ? o.c : {};
+    o.k = (o.k && typeof o.k === "object") ? o.k : {};
+    o.log = Array.isArray(o.log) ? o.log : [];
+    ORDER.forEach(function (t) { o.c[t] = Math.max(0, Math.round(Number(o.c[t]) || 0)); });
+    return o;
+  }
+  function save(o){
+    try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {}
+  }
+  function gradeOf(p){
+    for (var i = 0; i < GRADES.length; i++) if (p >= GRADES[i].min) return GRADES[i];
+    return GRADES[GRADES.length - 1];
+  }
+  function nextOf(p){
+    var g = gradeOf(p), i = GRADES.indexOf(g);
+    return i > 0 ? GRADES[i - 1] : null;
+  }
+  function bandOf(p){
+    for (var i = 0; i < BANDS.length; i++) if (p >= BANDS[i].min) return BANDS[i].pct;
+    return 95;
+  }
+  /* 참여자 규모 추정 — 사이트의 실시간 누적 방문자 수를 쓰고, 없으면 50명 기준 */
+  function pool(){
+    var n = 0;
+    try {
+      var st = (window.JMVISIT && window.JMVISIT.state) ? window.JMVISIT.state() : null;
+      if (st && isFinite(st.total)) n = Number(st.total) || 0;
+    } catch (e) {}
+    return Math.max(n, 50);
+  }
+  function rankOf(p){
+    return Math.max(1, Math.round(pool() * bandOf(p) / 100));
+  }
+
+  /* ---------- 토스트 ---------- */
+  var tEl = null, tT = 0;
+  function toast(main, sub){
+    tEl = tEl || $("rpToast");
+    if (!tEl) return;
+    tEl.innerHTML = "<b>" + esc(main) + "</b>" + (sub ? "<span>" + esc(sub) + "</span>" : "");
+    tEl.classList.add("on");
+    clearTimeout(tT);
+    tT = setTimeout(function () { tEl.classList.remove("on"); }, 2800);
+  }
+  var capAt = {}, CAP_GAP = 25000;
+  function capToast(kind){
+    var now = Date.now();
+    if (capAt[kind] && now - capAt[kind] < CAP_GAP) return;
+    capAt[kind] = now;
+    var d = DEF[kind], s = load();
+    toast("오늘 적립 한도에 도달했어요", d.ico + " " + d.name + " " + s.c[kind] + "/" + d.max + "회 · 내일 다시 적립됩니다");
+  }
+
+  /* ---------- 적립 ---------- */
+  function add(kind, id){
+    var d = DEF[kind];
+    if (!d) return 0;
+    var s = load();
+    var used = s.c[kind] || 0;
+    if (used >= d.max){ capToast(kind); return 0; }
+    var kk = "";
+    if (kind === "detail" && id){
+      kk = "d:" + id;
+      if (s.k[kk]){ toast("이미 오늘 확인한 매물입니다", "매물마다 하루 1회 적립 · 현재 " + fmt(s.p) + " P"); return 0; }
+    }
+    if (kk) s.k[kk] = 1;
+    s.c[kind] = used + 1;
+    s.p += d.p;
+    s.log.unshift({ t: Date.now(), k: kind, p: d.p });
+    s.log = s.log.slice(0, 20);
+    save(s);
+    paint();
+    toast("💎 +" + d.p + " P 적립 · 현재 " + fmt(s.p) + " P", d.ico + " " + d.name + " · 오늘 " + (used + 1) + "/" + d.max + "회");
+    return d.p;
+  }
+
+  /* ---------- 표시 바 ---------- */
+  function paint(){
+    var s = load(), g = gradeOf(s.p), pct = bandOf(s.p);
+    var a = $("rpPts"), b = $("rpGrade"), c = $("rpRank");
+    if (a) a.textContent = fmt(s.p) + " P";
+    if (b) b.textContent = g.ico + " " + g.name;
+    if (c) c.textContent = "상위 " + pct + "%";
+    var nob = $("rpBar");
+    if (nob) nob.setAttribute("aria-label",
+      "장미 R-Point — 현재 " + fmt(s.p) + " 포인트, " + g.name + " 등급, 상위 " + pct + "퍼센트. 눌러서 자세히 보기");
+    if (!ovHidden()) renderModal(s);
+  }
+  function ovHidden(){
+    var ov = $("rpOv");
+    return !ov || ov.hidden;
+  }
+
+  /* ---------- 모달 ---------- */
+  function renderModal(s){
+    var body = $("rpBody");
+    if (!body) return;
+    s = s || load();
+    var g = gradeOf(s.p), nx = nextOf(s.p), pct = bandOf(s.p), poolN = pool(), rk = rankOf(s.p);
+    var span = nx ? (nx.min - s.p) : 0;
+    var prevMin = g.min, nextMin = nx ? nx.min : g.min + 1;
+    var prog = nx ? Math.max(3, Math.min(100, Math.round((s.p - prevMin) / Math.max(1, nextMin - prevMin) * 100))) : 100;
+
+    var h = "";
+    /* ① 현재 상태 */
+    h += '<div class="rp-hero">' +
+      '<div class="rp-line"><b class="rp-big">' + fmt(s.p) + '<small>P</small></b>' +
+        '<span class="rp-chip">' + g.ico + " " + g.name + '</span>' +
+        '<span class="rp-chip rank">상위 ' + pct + '%</span></div>' +
+      '<div class="rp-prog"><i style="width:' + prog + '%"></i></div>' +
+      '<p class="rp-sub">' + (nx
+        ? "다음 등급 <b>" + nx.ico + " " + nx.name + "</b>까지 <b>" + fmt(span) + " P</b> 남았습니다 · " + nx.note
+        : "최고 등급입니다 · " + g.note) + '</p>' +
+      '<p class="rp-sub">예상 <b>' + fmt(rk) + "위</b> / 참여자 " + fmt(poolN) + "명 기준 · " + g.note + "</p>" +
+      '<p class="rp-sub" style="color:#8A8477">포인트는 사이트를 쓰면서 저절로 쌓입니다 — 매물을 검색하고, 풀이를 보고, 보고서를 열고, 쇼츠를 만들면 적립됩니다.</p>' +
+    "</div>";
+
+    /* ② 오늘 적립 현황 */
+    h += '<div class="rp-h4">' + "📊 오늘 적립 현황" + "<em>" + s.d + " 기준</em></div>";
+    h += '<div class="rp-rows">';
+    ORDER.forEach(function (kind) {
+      var d = DEF[kind], used = s.c[kind] || 0, left = Math.max(0, d.max - used);
+      var w = Math.round(used / d.max * 100);
+      h += '<div class="rp-row' + (left ? "" : " done") + '">' +
+        '<span class="rp-ri">' + d.ico + '</span>' +
+        '<span class="rp-rn"><b>' + d.name + '</b><span>' + d.note + '</span>' +
+          '<span class="rp-mini"><i style="width:' + w + '%"></i></span></span>' +
+        '<span class="rp-rp">+' + d.p + ' P<em>' + used + "/" + d.max + (left ? " · " + left + "회 남음" : " · 한도") + '</em></span>' +
+      '</div>';
+    });
+    h += "</div>";
+
+    /* ③ 최근 적립 내역 */
+    h += '<div class="rp-h4">' + "🧾 최근 적립 내역" + "<em>이 브라우저 저장</em></div>";
+    h += '<div class="rp-rows"><div class="rp-log">';
+    if (!s.log.length){
+      h += '<div class="rp-empty">아직 적립 내역이 없습니다.<br>매물을 검색하거나 보고서를 열어 첫 10 P를 받아 보세요.</div>';
+    } else {
+      s.log.forEach(function (it) {
+        var d = DEF[it.k];
+        if (!d) return;
+        h += '<div class="rp-li"><span class="rp-lt">' + hhmm(it.t) + '</span>' +
+          '<span class="rp-lm">' + d.ico + " " + d.name + '</span>' +
+          '<span class="rp-lp">+' + it.p + ' P</span></div>';
+      });
+    }
+    h += "</div></div>";
+
+    /* ④ 구간별 예상 순위 */
+    h += '<div class="rp-h4">' + "🏅 구간별 예상 순위" + "<em>참여자 " + fmt(poolN) + "명 기준</em></div>";
+    h += '<table class="rp-tbl"><thead><tr><th>포인트 구간</th><th>등급</th><th style="text-align:right">상위</th><th style="text-align:right">예상 순위</th></tr></thead><tbody>';
+    var rows = [
+      { lo: 1000, hi: null }, { lo: 700, hi: 999 }, { lo: 500, hi: 699 }, { lo: 300, hi: 499 },
+      { lo: 200, hi: 299 }, { lo: 100, hi: 199 }, { lo: 50, hi: 99 }, { lo: 10, hi: 49 }, { lo: 0, hi: 9 }
+    ];
+    rows.forEach(function (r) {
+      var pctRow = bandOf(r.lo);
+      var now = s.p >= r.lo && (r.hi == null || s.p <= r.hi);
+      var gRow = gradeOf(r.lo);
+      var label = r.hi == null ? (fmt(r.lo) + " P 이상") : (fmt(r.lo) + " ~ " + fmt(r.hi) + " P");
+      h += '<tr' + (now ? ' class="now"' : "") + '><td>' + label + '</td>' +
+        '<td>' + gRow.ico + " " + gRow.name + '</td>' +
+        '<td class="n" style="text-align:right">상위 ' + pctRow + '%</td>' +
+        '<td class="n" style="text-align:right">' + fmt(Math.max(1, Math.round(poolN * pctRow / 100))) + '위</td></tr>';
+    });
+    h += "</tbody></table>";
+
+    /* ⑤ 고지 */
+    h += '<p class="rp-fine">' +
+      '<b>💎 본 포인트는 현금·상품권·중개보수 할인으로 환전되지 않는 순수 앱 활동 등급 지표입니다.</b><br>' +
+      "· 다른 방문자의 이름·연락처·적립 내역은 수집·표시하지 않습니다(구간별 예상 순위만 표시).<br>" +
+      "· 예상 순위는 누적 방문자 규모와 포인트 구간 분포로 계산한 참고값이며, 실제 참여자 수에 따라 달라질 수 있습니다.<br>" +
+      "· 포인트는 <b>이 브라우저에만</b> 저장됩니다. 브라우저 기록·저장 공간을 지우면 함께 초기화됩니다.<br>" +
+      "· 상담·방문예약 접수 시 입력하신 등급·포인트가 담당자(유옥 대표 061-684-2220)에게 함께 전달됩니다." +
+    "</p>";
+    h += '<button class="rp-close" id="rpOk" type="button">확인</button>';
+
+    body.innerHTML = h;
+    var ok = $("rpOk");
+    if (ok) ok.addEventListener("click", close);
+  }
+  var prevOv = "";
+  function open(){
+    var ov = $("rpOv");
+    if (!ov || !ov.hidden) return;
+    renderModal(load());
+    prevOv = document.body.style.overflow || "";
+    ov.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function close(){
+    var ov = $("rpOv");
+    if (!ov || ov.hidden) return;
+    ov.hidden = true;
+    document.body.style.overflow = prevOv || "";   /* 다른 모달이 열려 있었으면 그 상태로 되돌림 */
+  }
+
+  /* ---------- 적립 연결(기존 기능 그대로 두고 호출만 덧붙임) ---------- */
+  function wrap(name, after){
+    var f = window[name];
+    if (typeof f !== "function" || f.__rp) return;
+    var w = function () {
+      var r = f.apply(this, arguments);
+      try { after.apply(this, arguments); } catch (e) {}
+      return r;
+    };
+    w.__rp = 1;
+    try { window[name] = w; } catch (e) {}
+  }
+
+  /* AI 사주·오행(취향·성향) 풀이 실행 */
+  wrap("pickSet", function (mode, sel) { if (mode && sel) add("saju"); });
+  /* 매물 상세 보고서 열람 — 매물당 하루 1회 */
+  wrap("rptOpen", function (key) {
+    var ov = $("rptOv");
+    if (!ov || ov.hidden) return;
+    add("detail", key || "");
+  });
+  /* 매물 쇼츠 제작·문구 복사·영상 저장 */
+  wrap("jsxOpen", function () {
+    var m = $("jsxModal");
+    if (!m || m.style.display !== "block") return;
+    add("shorts");
+  });
+  wrap("jsxCopy", function () { add("shorts"); });
+  wrap("jsxFinish", function (blob) { if (blob) add("shorts"); });
+
+  /* 실시간 검색·필터 */
+  var lastF = 0, qT = 0;
+  function filtNow(){
+    var now = Date.now();
+    if (now - lastF < 2500) return;
+    lastF = now;
+    add("search");
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#areaChips .chip, #typeChips .chip, #quickTags .qt, #tradeOnlyChip, #jmcFeatChips [data-feat]")) filtNow();
+  }, false);
+  var sortEl = $("jmcSort");
+  if (sortEl) sortEl.addEventListener("change", filtNow);
+  var qEl = $("qInput");
+  if (qEl) qEl.addEventListener("input", function () {
+    clearTimeout(qT);
+    var v = String(qEl.value || "").trim();
+    if (v.length < 1) return;
+    qT = setTimeout(filtNow, 1600);
+  });
+
+  /* 상담·방문예약 접수에 현재 등급·포인트를 함께 전달(담당자가 충성 고객 여부 바로 확인) */
+  var form = $("applyForm");
+  if (form) form.addEventListener("submit", function () {
+    var sum = $("f-summary");
+    if (!sum) return;
+    var v = String(sum.value || "");
+    if (!v || v.indexOf("[장미 R-Point]") >= 0) return;
+    var s = load(), g = gradeOf(s.p);
+    sum.value = v + " ｜ [장미 R-Point] " + g.ico + " " + fmt(s.p) + " P · " + g.name + " · 상위 " + bandOf(s.p) + "%";
+  }, false);
+
+  /* ---------- 시작 ---------- */
+  var bar = $("rpBar");
+  if (bar) bar.addEventListener("click", open);
+  var cl = $("rpClose");
+  if (cl) cl.addEventListener("click", close);
+  var ov = $("rpOv");
+  if (ov) ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ovHidden()) close(); });
+
+  try { paint(); } catch (e) {}
+  window.RPOINT = {
+    state: load,
+    add: add,
+    grade: function (p) { var g = gradeOf(p == null ? load().p : p); return { ico: g.ico, name: g.name, pct: bandOf(p == null ? load().p : p) }; },
+    open: open,
+    close: close,
+    reset: function () { save(blank()); paint(); }
+  };
+})();
+</script>
+<!-- ══════════ 💎 장미 R-Point 컨트롤러 (RPOINT:JS:END) ══════════ -->
 
 </body>
 </html>
