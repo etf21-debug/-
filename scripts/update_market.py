@@ -398,6 +398,61 @@ def build(root: str) -> dict:
     return doc
 
 
+# ============ index.html 인라인 스냅샷 ============
+# etf21/index.html 은 market-snapshot.js 를 <script> 안에 그대로 심어 둔다(통신이 막힌
+# 앱·미니앱에서도 화면이 뜨도록). 자동 갱신 때 이 줄도 함께 바꿔 준다.
+SNAP_MARKER = "/* inlined: market-snapshot.js */"
+SNAP_PREFIX = "window.MARKET_SNAPSHOT = "
+
+
+def snapshot_line(doc: dict) -> str:
+    return SNAP_PREFIX + json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + ";"
+
+
+def read_inline_line(path: str) -> str | None:
+    """HTML 안에 심어 둔 window.MARKET_SNAPSHOT 줄을 꺼낸다(없으면 None)."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            lines = f.readlines()
+    except OSError:
+        return None
+    for i, ln in enumerate(lines):
+        if ln.startswith(SNAP_PREFIX):
+            return ln.rstrip("\r\n")
+        _ = i
+    return None
+
+
+def replace_inline(path: str, line: str) -> bool:
+    """마커(/* inlined: market-snapshot.js */) 뒤의 스냅샷 줄만 바꾼다.
+
+    같은 파일의 다른 코드는 건드리지 않는다. 바뀌면 True.
+    """
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding="utf-8") as f:
+        lines = f.readlines()
+    marker_at = None
+    for i, ln in enumerate(lines):
+        if SNAP_MARKER in ln:
+            marker_at = i
+            break
+    if marker_at is None:
+        print("skip inline (마커 없음)", path, file=sys.stderr)
+        return False
+    for j in range(marker_at + 1, min(marker_at + 20, len(lines))):
+        if lines[j].startswith(SNAP_PREFIX):
+            if lines[j].rstrip("\r\n") == line:
+                return False
+            lines[j] = line + "\n"
+            with open(path, "w", encoding="utf-8") as f:
+                f.writelines(lines)
+            print("inlined", path, file=sys.stderr)
+            return True
+    print("skip inline (스냅샷 줄 없음)", path, file=sys.stderr)
+    return False
+
+
 def write_outputs(doc: dict, root: str, extra_dirs: list[str]) -> None:
     body = json.dumps(doc, ensure_ascii=False, indent=1)
     targets = [os.path.join(root, "etf21")]
@@ -422,10 +477,30 @@ def main() -> int:
                     help="저장소 루트 (etf21/ 이 있는 곳)")
     ap.add_argument("--extra-dir", action="append", default=[],
                     help="같은 파일을 함께 쓸 추가 폴더 (예: 미니앱 폴더)")
+    ap.add_argument("--no-inline", action="store_true",
+                    help="etf21/index.html 인라인 스냅샷은 건드리지 않는다")
+    ap.add_argument("--inline-html", action="append", default=[],
+                    help="같은 스냅샷을 심을 추가 HTML (예: gh-pages 체크아웃의 etf21/index.html)")
+    ap.add_argument("--copy-inline-from", default=None,
+                    help="시세를 새로 받지 않고, 이 HTML 의 스냅샷 줄을 --inline-html 들에 그대로 복사")
     args = ap.parse_args()
+
+    # gh-pages 쪽 HTML 은 시세를 새로 받지 않고 main 의 스냅샷 줄만 옮긴다.
+    if args.copy_inline_from:
+        line = read_inline_line(args.copy_inline_from)
+        if line is None:
+            print("FAIL inline 원본에 스냅샷 줄이 없음:", args.copy_inline_from, file=sys.stderr)
+            return 1
+        for p in args.inline_html:
+            replace_inline(p, line)
+        return 0
 
     doc = build(args.root)
     write_outputs(doc, args.root, args.extra_dir)
+    if not args.no_inline:
+        replace_inline(os.path.join(args.root, "etf21", "index.html"), snapshot_line(doc))
+    for p in args.inline_html:
+        replace_inline(p, snapshot_line(doc))
     print(doc["updated_at_kst_text"], "|", doc["headline"], "|",
           (doc.get("fearGreed") or {}).get("score"), (doc.get("fearGreed") or {}).get("label"))
     return 0
