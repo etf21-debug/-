@@ -1693,6 +1693,14 @@ body.adm-open{overflow:hidden}
   .adm-badge.done2{color:#CFEAE0;background:rgba(100,207,188,.18);border-color:rgba(100,207,188,.5)}
   .adm-save{background:#3A341F;color:#F6E3AB;border-color:rgba(212,175,55,.5)}
 }
+/* ---------- 🎯 지금 대결 참가하기 (샴페인 골드 CTA) + 순위 보너스 안내 ---------- */
+.btl-cta{display:block;width:100%;margin:11px 0 0;border:1px solid #FFE9A8;border-radius:13px;padding:13px 12px;font-family:inherit;font-size:15px;font-weight:900;letter-spacing:-.02em;color-scheme:only dark;color:#0B241E;-webkit-text-fill-color:#0B241E;background-color:#F5D576;background-image:linear-gradient(135deg,#FFE9A8 0%,#F7CD4E 45%,#D4AF37 100%);box-shadow:0 10px 22px -10px rgba(212,175,55,.95),inset 0 1px 0 rgba(255,255,255,.6);cursor:pointer;forced-color-adjust:none;text-align:center;line-height:1.25}
+.btl-cta:active{transform:translateY(1px)}
+.btl-cta small{display:block;font-size:10.5px;font-weight:800;color:#4B3B0C;margin-top:3px}
+.btl-form{border-radius:14px;transition:box-shadow .25s ease}
+.btl-form.hl{box-shadow:0 0 0 3px rgba(212,175,55,.65)}
+.btl-bonus{margin:0 0 2px;padding:8px 10px;border-radius:10px;border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.10);font-size:10.5px;font-weight:800;color:var(--text-muted);line-height:1.55}
+.btl-bonus b{color:var(--primary)}
 </style>
 </head>
 <body>
@@ -1822,6 +1830,9 @@ body.adm-open{overflow:hidden}
       </div>
     </div>
 
+    <!-- 🎯 지금 대결 참가하기 — 눈에 띄는 샴페인 골드 버튼 -->
+    <button type="button" class="btl-cta" id="btlCtaBtn" onclick="btlFocusForm()">🎯 지금 대결 참가하기<small>닉네임 · 종목 · 기간 선택 → 참가 +30 P · 순위 보너스 최대 +100 P</small></button>
+
     <!-- 🇰🇷 국내 대결(KORU 고정 기준) vs 🇺🇸 미국 대결(TQQQ 고정 기준) -->
     <div class="btl-seg" role="tablist" aria-label="국내·미국 대결 선택">
       <button type="button" class="btl-segbtn on" role="tab" aria-selected="true" id="btlSegKr" data-btl-seg="kr">
@@ -1856,6 +1867,7 @@ body.adm-open{overflow:hidden}
       <p class="btl-seghint" id="btlSegHint"></p>
       <button type="submit" class="btl-join" id="btlJoinBtn">🎯 대결 참가 (+30 P)</button>
       <p class="btl-msg" id="btlMsg" role="status" aria-live="polite"></p>
+      <p class="btl-bonus">🏆 <b>순위 보너스</b> — 참가 +30 P 와 별도로 1위 <b>+100 P</b> · 2위 <b>+70 P</b> · 3위 <b>+50 P</b> · 4~5위 <b>+30 P</b> (기간별 하루 1회 · 현금·경품 환전 불가 · 학습 활동 기록용)</p>
     </form>
 
     <div class="btl-tabs" role="tablist" aria-label="대결 기간별 순위">
@@ -6806,6 +6818,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
     }
     o.p = Math.max(0, Math.round(Number(o.p) || 0));
     o.c = (o.c && typeof o.c === "object") ? o.c : {};
+    o.b = (o.b && typeof o.b === "object") ? o.b : {};
     o.log = Array.isArray(o.log) ? o.log : [];
     EP_ORDER.forEach(function (k) { o.c[k] = Math.max(0, Math.round(Number(o.c[k]) || 0)); });
     if (rolled) epSave(o);
@@ -6861,6 +6874,26 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
     epPaint();
     epToast("📈 +" + d.p + " P 적립 · 현재 " + fmt(s.p) + " P", d.ico + " " + d.name + " · 오늘 " + (used + 1) + "/" + d.max + "회");
     return d.p;
+  }
+
+  /* ---------- 🏆 대결 순위 보너스 (기간별 1일 1회 · 비환전 학습 포인트) ---------- */
+  var EP_RANK_BONUS = { 1: 100, 2: 70, 3: 50, 4: 30, 5: 30 };
+  function epRankBonusPts(rank){ return EP_RANK_BONUS[rank] || 0; }
+  function epAddRankBonus(period, rank){
+    var pts = epRankBonusPts(rank);
+    if (!pts) return { added: 0, reason: "none", pts: 0 };
+    var s = epLoad();
+    var key = "rb:" + period;
+    if (s.b && s.b[key]) return { added: 0, reason: "limit", pts: pts };
+    if (!s.b) s.b = {};
+    s.b[key] = 1;
+    s.p += pts;
+    s.log.unshift({ t: Date.now(), k: "rankbonus", p: pts, note: BTL_PERIODS[period] ? (BTL_PERIODS[period].short + " " + rank + "위 보너스") : ("대결 " + rank + "위 보너스") });
+    s.log = s.log.slice(0, 20);
+    epSave(s);
+    epPaint();
+    epToast("🏆 " + rank + "위 보너스 +" + pts + " P 적립! · 현재 " + fmt(s.p) + " P", "현금·경품 환전 불가 · 학습 활동 기록용 · 기간별 하루 1회");
+    return { added: pts, reason: "ok", pts: pts };
   }
 
   /* ---------- 상단 요약 바 ---------- */
@@ -6940,6 +6973,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
     } else {
       s.log.forEach(function (it) {
         var d = EP_DEF[it.k];
+        if (!d && it.k === "rankbonus") d = { ico: "🏆", name: it.note || "대결 순위 보너스" };
         if (!d) return;
         h += '<div class="ep-li"><span class="ep-lt">' + stampOf(it.t) + '</span>' +
           '<span class="ep-lm">' + d.ico + " " + d.name + '</span>' +
@@ -6970,7 +7004,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
     /* ⑥ 고지 — 환전 불가 명시 */
     h += '<p class="ep-fine">' +
       '<b>※ 본 포인트는 현금·경품·상품권 등으로 환전 불가 · 학습 활동 기록용 지표입니다.</b><br>' +
-      "· E-Point는 복리 연구소의 학습 활동(시뮬레이션 실행·쇼츠 제작·등락률 확인·모의 종목 대결 참가)을 기록하는 비환전형 지표이며, 금전적 가치나 투자 수익을 제공하지 않습니다.<br>" +
+      "· E-Point는 복리 연구소의 학습 활동(시뮬레이션 실행·쇼츠 제작·등락률 확인·모의 종목 대결 참가)과 <b>대결 순위 보너스(1위 +100 P · 2위 +70 P · 3위 +50 P · 4~5위 +30 P · 기간별 하루 1회)</b>를 기록하는 비환전형 지표이며, 금전적 가치나 투자 수익을 제공하지 않습니다.<br>" +
       "· 예상 상위 %는 참여자 규모(" + fmt(EP_POOL) + "명)와 포인트 구간 분포로 계산한 참고값이며, 실제 이용자 수에 따라 달라질 수 있습니다.<br>" +
       "· 포인트·내역은 <b>이 브라우저에만</b> 저장됩니다. 브라우저 기록·저장 공간을 지우면 함께 초기화됩니다.<br>" +
       "· 다른 방문자의 이름·연락처는 수집·표시하지 않습니다." +
@@ -7790,9 +7824,22 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
       btlTab = period;
       btlSeg = seg;
       btlRender();
+
+      /* 🏆 등수에 따른 비환전 학습 포인트 보너스 — 기간별 하루 1회 */
+      var rankedNow = btlRanked(period, seg);
+      var meRow = null;
+      rankedNow.forEach(function (r) { if (r.mine && r.p && r.p.id === rec.id) meRow = r; });
+      var rankNo = meRow ? meRow.rank : 0;
+      var bonus = { added: 0, reason: "none", pts: 0 };
+      if (rankNo >= 1) bonus = epAddRankBonus(period, rankNo);
+      var rankTxt = rankNo >= 1 ? ("🏆 현재 <b>" + rankNo + "위</b>") : "";
+      var bonusTxt = "";
+      if (bonus.added > 0) bonusTxt = " · 순위 보너스 <b>+" + bonus.added + " P</b> 적립!";
+      else if (bonus.reason === "limit") bonusTxt = " · 오늘 " + BTL_PERIODS[period].short + " 순위 보너스는 이미 받았어요 (기간별 하루 1회)";
+      else if (rankNo > 5) bonusTxt = " · 5위 안에 들면 순위 보너스(+100 ~ +30 P)가 적립돼요";
       if (msg) msg.innerHTML = "🎯 참가 완료! <b>" + esc(nick) + "</b> · " + esc(btlDisplayName(rec)) + " · " +
         (seg === "kr" ? "🇰🇷 국내 대결" : "🇺🇸 미국 대결") + " · " + BTL_PERIODS[period].label + " 기준 " + fmtRet(q.ret) +
-        (added ? " · +" + added + " P 적립" : " · 오늘 대결 적립 한도(3회) 도달");
+        (added ? " · 참가 +" + added + " P" : " · 오늘 참가 적립 한도(3회) 도달") + " · " + rankTxt + bonusTxt;
     });
   }
   var btlPeriodEl = $("btlPeriod");
@@ -7836,6 +7883,22 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T05:27:50+09:00
       epToast("내 참가 기록을 지웠어요", "누적 포인트(P)는 그대로 남습니다");
     });
   }
+
+  /* ---------- 🎯 지금 대결 참가하기 CTA ---------- */
+  window.btlFocusForm = function () {
+    var f = $("btlForm");
+    if (!f) return;
+    try { f.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { try { f.scrollIntoView(); } catch (e2) {} }
+    f.classList.add("hl");
+    setTimeout(function () { f.classList.remove("hl"); }, 2400);
+    setTimeout(function () {
+      var nick = $("btlNick"), stock = $("btlStock");
+      if (nick && !String(nick.value || "").trim()) { try { nick.focus(); } catch (e) {} }
+      else if (stock) { try { stock.focus(); } catch (e) {} }
+    }, 380);
+    var msg = $("btlMsg");
+    if (msg && !msg.textContent) msg.textContent = "닉네임 → 기간 → 종목을 고르고 ‘🎯 대결 참가 (+30 P)’ 를 누르면 바로 순위에 올라갑니다.";
+  };
 
   /* ---------- 최초 표시 · 시세 갱신 ---------- */
   function btlInit(){
