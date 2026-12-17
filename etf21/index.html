@@ -8285,6 +8285,11 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
   function btlPfSave(o){ try { localStorage.setItem(BTL_PFK, JSON.stringify(o)); } catch (e) {} }
   var btlPf = btlPfLoad();
 
+  function btlItemSeg(it){
+    if (it.kind === "mover") return it.market === "kr" ? "kr" : "us";
+    if (it.kind === "custom") return null;
+    return (typeof spMarketOfSim === "function" && spMarketOfSim(it.sym) === "kr") ? "kr" : "us";
+  }
   window.btlPfAdd = function () {
     var msgEl = $("btlPfMsg");
     var arr = btlPf[btlSeg] || (btlPf[btlSeg] = []);
@@ -8295,6 +8300,11 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
     var codeRaw = String(($("btlCode") || {}).value || "").trim();
     var it = codeRaw ? btlResolveCustom(codeRaw, btlSeg) : btlOptMap[($("btlStock") || {}).value];
     if (!it) { if (msgEl) msgEl.textContent = "담을 종목이 없어요 — 목록에서 고르거나 종목 코드를 입력해 주세요."; return; }
+    var itSeg = btlItemSeg(it);
+    if (itSeg && itSeg !== btlSeg) {
+      if (msgEl) msgEl.textContent = "이 종목은 " + (itSeg === "kr" ? "🇰🇷 국내" : "🇺🇸 미국") + " 종목이에요 — " + (itSeg === "kr" ? "🇰🇷 국내" : "🇺🇸 미국") + " 탭에서 담아 주세요.";
+      return;
+    }
     var key = it.kind + "|" + (it.sym || it.ticker);
     if (arr.some(function (x) { return (x.kind + "|" + (x.sym || x.ticker)) === key; })) {
       if (msgEl) msgEl.textContent = "이미 포트폴리오에 담긴 종목이에요.";
@@ -8474,6 +8484,11 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
 
       var it = codeRaw ? btlResolveCustom(codeRaw, btlSeg) : (sel ? btlOptMap[sel.value] : null);
       if (!it) { if (msg) msg.textContent = "종목을 선택하거나 종목 코드를 입력해 주세요. (여러 종목은 ➕ 포트폴리오에 추가)"; return; }
+      var itSegS = btlItemSeg(it);
+      if (itSegS && itSegS !== seg) {
+        if (msg) msg.textContent = "이 종목은 " + (itSegS === "kr" ? "🇰🇷 국내" : "🇺🇸 미국") + " 종목이에요 — " + (itSegS === "kr" ? "🇰🇷 국내 탭" : "🇺🇸 미국 탭") + "에서 참가해 주세요.";
+        return;
+      }
 
       var rec = {
         id: "e" + Date.now() + Math.floor(Math.random() * 1000),
