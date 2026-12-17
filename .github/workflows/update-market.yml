@@ -1,0 +1,76 @@
+name: 시장 시세 자동 업데이트
+
+on:
+  schedule:
+    - cron: "0,30 0-6 * * 1-5"
+    - cron: "0,30 14-21 * * 1-5"
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-market
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 시장 온도 시세 수집 (etf21/market-data.json)
+        run: python3 scripts/update_market.py
+
+      - name: 주역운세 지표 갱신
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ "$(date -u +%M)" != "00" ]; then
+            exit 0
+          fi
+          cd stock-fortune && python3 fetch_market.py
+
+      - name: 차트 OHLCV 갱신
+        continue-on-error: true
+        if: >-
+          github.event_name == 'workflow_dispatch' ||
+          github.event.schedule == '30 22 * * 1-5'
+        run: cd stock-fortune && python3 fetch_ohlcv.py
+
+      - name: main 브랜치에 커밋
+        run: |
+          git config user.name "etf21 시세봇"
+          git config user.email "etf21-debug@users.noreply.github.com"
+          git add etf21/market-data.json etf21/market-snapshot.js stock-fortune/market.json stock-fortune/data-ohlcv.js
+          if ! git diff --cached --quiet; then
+            git commit -m "data: 시장 시세 자동 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST')"
+            git push origin HEAD:main
+          fi
+
+      - name: gh-pages 브랜치에도 반영
+        run: |
+          git fetch --depth=1 origin gh-pages
+          rm -rf /tmp/pages
+          git worktree add --detach /tmp/pages FETCH_HEAD
+          for f in etf21/market-data.json etf21/market-snapshot.js stock-fortune/market.json stock-fortune/data-ohlcv.js; do
+            if [ -f "$f" ]; then
+              mkdir -p "/tmp/pages/$(dirname "$f")"
+              cp "$f" "/tmp/pages/$f"
+            fi
+          done
+          cd /tmp/pages
+          git config user.name "etf21 시세봇"
+          git config user.email "etf21-debug@users.noreply.github.com"
+          git add -A etf21 stock-fortune
+          if ! git diff --cached --quiet; then
+            git commit -m "data: 시장 시세 자동 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST')"
+            git push origin HEAD:gh-pages
+          fi
