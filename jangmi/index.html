@@ -9647,6 +9647,7 @@ var PRESALE_BANNERS = [
   .jmco-badge.ok{ background:#14513F; color:#F5E7AE; }
   .jmco-badge.wait{ background:#F3E3B8; color:#7A5310; }
   .jmco-meta{ font-size:10.5px; font-weight:700; color:#5A6156; line-height:1.55; word-break:break-all; }
+  .jmco-meta a{ color:#14513F; font-weight:900; text-decoration:underline; text-underline-offset:2px; }
   .jmco-memo{ font-size:10.5px; font-weight:700; color:#7A7568; background:#F7F4EB; border:1px dashed #E0D8C6;
     border-radius:8px; padding:5px 7px; margin-top:4px; line-height:1.5; }
   .jmco-acts{ display:flex; gap:6px; margin-top:7px; flex-wrap:wrap; }
@@ -10124,21 +10125,26 @@ window.JMADM = (function(){
   var CO_KEY = "jangmi_co_offices_v1";
   var CO_SEED = [
     { name: "장미공인중개사사무소", ceo: "유옥", regNo: "46130-2022-00047",
-      tel: "061-684-2220 · 010-4605-2925", addr: "전남광주통합특별시 여수시 학동 391 상가 B동 203호",
+      tel: "061-684-2220 · 010-4605-2925", email: "casok@naver.com",
+      addr: "전남광주통합특별시 여수시 학동 391 상가 B동 203호",
       status: "done", consentDate: "2026-12-17", memo: "자체 의뢰(대표 사무소) · 사업자 866-07-00791" },
     { name: "24부동산중개법인(주)", ceo: "박성아", regNo: "46130-2019-00030",
-      tel: "061-682-3456 · 010-5681-0459", addr: "전남광주통합특별시 여수시 웅남2길 6 (웅천동 1681-6)",
+      tel: "061-682-3456 · 010-5681-0459", email: "licj7300@naver.com",
+      addr: "전남광주통합특별시 여수시 웅남2길 6 (웅천동 1681-6)",
       status: "done", consentDate: "2026-12-17",
       memo: "매물 문의 061-682-3457 · 네이버부동산 게시 매물 미확인(2026-12-17) · 당근부동산 132건 공개" },
     { name: "골드리치공인중개사사무소", ceo: "김태경", regNo: "가4110-593",
-      tel: "061-691-1111 · 010-2767-3525", addr: "전남광주통합특별시 여수시 소라면 죽림중앙로 10 1층",
+      tel: "061-691-1111 · 010-2767-3525", email: "cciko119@naver.com",
+      addr: "전남광주통합특별시 여수시 소라면 죽림중앙로 10 1층",
       status: "done", consentDate: "2026-12-17", memo: "죽림지구 · 사업자 417-02-20722" },
     { name: "명품여운공인중개사사무소", ceo: "염창열", regNo: "46130-2018-00037",
       tel: "061-662-9977 · 010-6460-1523", addr: "전남 여수시 신기북3길 50 (신기동 37-8)",
       status: "wait", consentDate: "", memo: "신기동" },
     { name: "신기이편한공인중개사사무소", ceo: "박일순", regNo: "46130-2024-00007",
-      tel: "061-683-5051 · 010-4651-4893", addr: "전라남도 여수시 신기북3길 45-17",
-      status: "wait", consentDate: "", memo: "박일순 실장" },
+      tel: "061-683-5051 · 010-4651-4893", email: "mwgog@hanmail.net",
+      addr: "전라남도 여수시 신기북3길 45-17",
+      status: "wait", consentDate: "",
+      memo: "박일순 실장(대표) · 2026-12-17 법규검수 보고서·공동중개 동의 요청 메일(mwgog@hanmail.net) 발송" },
     { name: "여수카카오공인중개사사무소", ceo: "육미진", regNo: "46130-2023-00006",
       tel: "061-685-0010 · 010-3066-8574", addr: "전라남도 여수시 쌍봉로 32 (학동)",
       status: "wait", consentDate: "", memo: "사업자 839-14-02136" },
@@ -10156,6 +10162,7 @@ window.JMADM = (function(){
       ceo: String(it.ceo || "").trim(),
       regNo: String(it.regNo || "").trim(),
       tel: String(it.tel || "").trim(),
+      email: String(it.email || "").trim(),
       addr: String(it.addr || "").trim(),
       status: (String(it.status || "wait") === "done") ? "done" : "wait",
       consentDate: String(it.consentDate || "").trim(),
@@ -10175,6 +10182,7 @@ window.JMADM = (function(){
     }
     CO.items = list.filter(function(x){ return x && String(x.name || "").trim(); }).map(coNorm);
     coMigrate();
+    coSyncSeed();
   }
   /* 2026-12-17 사용자 지시 — 장미·골드리치·24부동산 3곳은 공동중개 동의 완료로 올린다(한 번만) */
   var CO_MIG_KEY = "jangmi_co_migrated_20261217";
@@ -10192,12 +10200,37 @@ window.JMADM = (function(){
     var hasJm = CO.items.some(function(o){ return norm(o.name).indexOf("장미공인중개사") === 0; });
     if (!hasJm){
       CO.items.unshift(coNorm({ name: "장미공인중개사사무소", ceo: "유옥", regNo: "46130-2022-00047",
-        tel: "061-684-2220 · 010-4605-2925", addr: "전남광주통합특별시 여수시 학동 391 상가 B동 203호",
+        tel: "061-684-2220 · 010-4605-2925", email: "casok@naver.com",
+        addr: "전남광주통합특별시 여수시 학동 391 상가 B동 203호",
         status: "done", consentDate: "2026-12-17", memo: "자체 의뢰(대표 사무소) · 사업자 866-07-00791" }));
       changed = true;
     }
     if (changed) coPersist();
     try { localStorage.setItem(CO_MIG_KEY, "1"); } catch (e){}
+  }
+  /* 2026-12-17 사용자 지시 — 이미 명단을 쓰던 브라우저(localStorage)에도 빠진 이메일·연락처와
+     새로 확인된 기본 사무소를 한 번만 채워 넣는다(사용자가 고친 값은 덮어쓰지 않는다). */
+  var CO_SYNC_KEY = "jangmi_co_synced_v2";
+  function coFill(o, src){
+    var changed = false;
+    ["ceo", "regNo", "tel", "email", "addr"].forEach(function(k){
+      if (!String(o[k] || "").trim() && String(src[k] || "").trim()){ o[k] = src[k]; changed = true; }
+    });
+    return changed;
+  }
+  function coSyncSeed(){
+    var synced = false;
+    try { synced = localStorage.getItem(CO_SYNC_KEY) === "1"; } catch (e){ synced = false; }
+    if (synced) return;
+    var changed = false;
+    CO_SEED.forEach(function(src){
+      var nm = norm(src.name), at = -1;
+      for (var i = 0; i < CO.items.length; i++){ if (norm(CO.items[i].name) === nm){ at = i; break; } }
+      if (at < 0){ CO.items.push(coNorm(src)); changed = true; return; }
+      if (coFill(CO.items[at], src)) changed = true;
+    });
+    if (changed) coPersist();
+    try { localStorage.setItem(CO_SYNC_KEY, "1"); } catch (e){}
   }
   function coPersist(){
     var data = JSON.stringify({ v: 1, app: "jangmi-co-offices", updated: Date.now(), items: CO.items });
@@ -10227,6 +10260,7 @@ window.JMADM = (function(){
       '</div>' +
       '<div class="jmadm-row">' +
         '<div class="jmadm-f"><label for="coTel">전화번호</label><input id="coTel" placeholder="061-682-3456 · 010-5681-0459" autocomplete="off"></div>' +
+        '<div class="jmadm-f"><label for="coMail">이메일</label><input id="coMail" type="email" inputmode="email" placeholder="예: office@naver.com" autocomplete="off"></div>' +
       '</div>' +
       '<div class="jmadm-row">' +
         '<div class="jmadm-f"><label for="coAddr">소재지 (주소)</label><input id="coAddr" placeholder="전남광주통합특별시 여수시 웅남2길 6" autocomplete="off"></div>' +
@@ -10250,9 +10284,9 @@ window.JMADM = (function(){
   }
 
   function paintCo(){
+    var cnt = $("jmadmCoCnt"); if (cnt) cnt.textContent = coCount();   /* 탭 카운트는 탭을 열기 전에도 채운다 */
     var box = $("admCoItems");
     if (!box) return;
-    var cnt = $("jmadmCoCnt"); if (cnt) cnt.textContent = coCount();
     var tot = $("admCoTotal"); if (tot) tot.textContent = coCount();
     var sum = $("admCoSum");
     if (sum){
@@ -10273,6 +10307,7 @@ window.JMADM = (function(){
         '<div class="jmco-meta">' + (o.ceo ? "대표 " + esc(o.ceo) : "대표 미기재") +
           (o.regNo ? " · 등록번호 " + esc(o.regNo) : "") + '</div>' +
         (o.tel ? '<div class="jmco-meta">☎ ' + esc(o.tel) + '</div>' : '') +
+        (o.email ? '<div class="jmco-meta">✉️ <a href="mailto:' + escAttr(o.email) + '">' + esc(o.email) + '</a></div>' : '') +
         (o.addr ? '<div class="jmco-meta">📍 ' + esc(o.addr) + '</div>' : '') +
         '<div class="jmco-meta">동의일 ' + (o.consentDate ? esc(o.consentDate) : "미기재") + '</div>' +
         (o.memo ? '<div class="jmco-memo">' + esc(o.memo) + '</div>' : '') +
@@ -10295,7 +10330,7 @@ window.JMADM = (function(){
     m.style.color = bad ? "#A32B1B" : "#14532D";
   }
   function coResetForm(){
-    ["coName", "coCeo", "coRegNo", "coTel", "coAddr", "coMemo"].forEach(function(id){ var e = $(id); if (e) e.value = ""; });
+    ["coName", "coCeo", "coRegNo", "coTel", "coMail", "coAddr", "coMemo"].forEach(function(id){ var e = $(id); if (e) e.value = ""; });
     if ($("coStatus")) $("coStatus").value = "wait";
     if ($("coDate")) $("coDate").value = "";
     CO.edit = null;
@@ -10316,12 +10351,13 @@ window.JMADM = (function(){
       var o = coFind(CO.edit);
       if (o){
         o.name = name; o.ceo = val("coCeo"); o.regNo = val("coRegNo"); o.tel = val("coTel");
+        o.email = val("coMail");
         o.addr = val("coAddr"); o.status = status; o.consentDate = date; o.memo = val("coMemo");
       }
       coMsg("✏️ " + name + " 정보를 수정했습니다.");
     } else {
       CO.items.unshift(coNorm({ name: name, ceo: val("coCeo"), regNo: val("coRegNo"), tel: val("coTel"),
-        addr: val("coAddr"), status: status, consentDate: date, memo: val("coMemo") }));
+        email: val("coMail"), addr: val("coAddr"), status: status, consentDate: date, memo: val("coMemo") }));
       coMsg("➕ " + name + " 을(를) 명단에 추가했습니다.");
     }
     coPersist();
@@ -10333,7 +10369,8 @@ window.JMADM = (function(){
     var o = coFind(id); if (!o) return;
     CO.edit = id;
     $("coName").value = o.name; $("coCeo").value = o.ceo; $("coRegNo").value = o.regNo;
-    $("coTel").value = o.tel; $("coAddr").value = o.addr; $("coStatus").value = o.status;
+    $("coTel").value = o.tel; if ($("coMail")) $("coMail").value = o.email || "";
+    $("coAddr").value = o.addr; $("coStatus").value = o.status;
     $("coDate").value = o.consentDate; $("coMemo").value = o.memo;
     var b = $("admCoSave"); if (b) b.textContent = "💾 수정 저장";
     coMsg("✏️ " + o.name + " 수정 중 — 고친 뒤 [💾 수정 저장]을 누르세요.");
@@ -11510,6 +11547,7 @@ window.JMADM = (function(){
     paintHead();
     paintList();
     paintJson();
+    paintCo();
     paintApps();
   }
   function close(){
