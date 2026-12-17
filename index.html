@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="umiLock">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="naver-site-verification" content="818de018dd77dd8edeac9519ba607a024d1f93ee" />
@@ -1036,40 +1036,8 @@ html body input,html body textarea,html body select,html body option,
 html body [contenteditable="true"]{-webkit-user-select:text !important;-moz-user-select:text !important;
   -ms-user-select:text !important;user-select:text !important}
 html body img,html body video{-webkit-user-drag:none;user-drag:none}
-/* ① 게이트 */
-#umiGate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
-  padding:18px;overflow:auto;-webkit-overflow-scrolling:touch;
-  background:radial-gradient(120% 80% at 50% 0%,#17564A 0%,#0C3630 45%,#06211C 100%)}
-#umiGate .umig{width:100%;max-width:430px;background:rgba(255,255,255,.055);
-  border:1px solid rgba(212,175,55,.34);border-radius:20px;padding:22px 20px 18px;
-  color:#F3F1E7;box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(2px);
-  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-  line-height:1.6;word-break:keep-all}
-#umiGate .umig-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-#umiGate .umig-brand .m{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:19px;
-  background:linear-gradient(145deg,#F4E1A9,#D9B94A);color:#2A2306}
-#umiGate .umig-brand b{display:block;font-size:14.5px;color:#fff;letter-spacing:-.01em}
-#umiGate .umig-brand i{display:block;font-style:normal;font-size:11.5px;color:#B9C8BE;font-weight:700}
-#umiGate h1{margin:0 0 10px;font-size:19px;line-height:1.42;color:#fff;letter-spacing:-.03em}
-#umiGate h1 em{font-style:normal;color:#F4E1A9}
-#umiGate .umig-desc{margin:0 0 14px;font-size:13px;color:#DCE7E0;font-weight:700;
-  background:rgba(212,175,55,.10);border-left:3px solid #D4AF37;border-radius:8px;padding:10px 12px}
-#umiGate .umig-lbl{display:flex;gap:9px;align-items:flex-start;margin:0 0 14px;font-size:12.5px;
-  color:#EDF3EF;font-weight:700;cursor:pointer;background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:11px 12px}
-#umiGate .umig-lbl input{width:17px;height:17px;margin:2px 0 0;accent-color:#D4AF37;flex:0 0 auto}
-#umiGate .umig-lbl b{color:#F4E1A9}
-#umiGate button{width:100%;border:0;border-radius:12px;padding:14px 16px;cursor:pointer;
-  font-size:15.5px;font-weight:900;letter-spacing:-.01em;color:#1F1A05;
-  background:linear-gradient(145deg,#F4E1A9,#D4AF37 60%,#B8912B);
-  box-shadow:0 10px 22px rgba(212,175,55,.28);font-family:inherit}
-#umiGate button:active{transform:translateY(1px)}
-#umiGate #umiErr{margin:10px 0 0;min-height:1px;font-size:12px;font-weight:800;color:#FFC9C2}
-#umiGate .umig-note{margin:14px 0 0;font-size:11.4px;line-height:1.75;color:#B9C8BE}
-#umiGate .umig-note a{color:#F0DC9A;text-decoration:underline}
-#umiGate .umig-seal{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
-#umiGate .umig-seal span{font-size:10.6px;font-weight:800;color:#CBDAD3;border:1px solid rgba(212,175,55,.30);
-  border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.05)}
+/* ① 첫 화면 동의 게이트 제거(2026-12-17) — 광고 클릭 시 본문·예약 폼이 바로 열리도록
+   #umiGate 모달·동의 체크·잠금(umiLock) 로직을 삭제. 아래 복사/인쇄 차단은 그대로 유지. */
 /* ④ 상단 법정 표기 */
 .bizbar{background:#06211C;border-bottom:1px solid rgba(212,175,55,.22)}
 .bizbar .wrap{padding:7px 18px;color:#CBDAD3;font-size:11.4px;line-height:1.55;letter-spacing:-.01em;
@@ -1087,39 +1055,8 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
 본 안내는 여수 소제지구 우미린 분양 상담 확인 전용입니다. 자바스크립트를 켜 주세요.
 상담 : 유옥 대표 010-4605-2925 · 장미부동산 061-684-2220</div></noscript>
 
-<!-- 🛡️ ① 필수 열람 목적 동의 게이트 (동의 전에는 이 화면만 보입니다) -->
-<div id="umiGate" role="dialog" aria-modal="true" aria-labelledby="umiGateTitle">
-  <div class="umig">
-    <div class="umig-brand">
-      <span class="m" aria-hidden="true">🌹</span>
-      <span><b>장미공인중개사사무소</b><i>대표 개업공인중개사 유옥 · ☎ 061-684-2220</i></span>
-    </div>
-    <h1 id="umiGateTitle">🏡 여수 소제지구 중흥S-클래스 <em>우미린</em><br>고객 확인 전용 안내</h1>
-    <p class="umig-desc">본 안내는 <b>여수 소제지구 우미린 분양 상담 확인 전용</b>이며, 무단 수집·복제·외부 유포를 금합니다.</p>
-    <label class="umig-lbl" for="umiAgree">
-      <input type="checkbox" id="umiAgree">
-      <span>위 내용을 확인했고, <b>분양 상담·열람 목적</b>에 동의합니다. <b>(필수)</b></span>
-    </label>
-    <button type="button" id="umiEnter">👀 동의하고 안내 보기</button>
-    <p id="umiErr" role="alert"></p>
-    <div class="umig-seal">
-      <span>🔒 복사·인쇄 차단</span><span>🚫 무단 수집·유포 금지</span>
-    </div>
-    <p class="umig-note">
-      · 열람 화면에는 복사·인쇄·소스 열람이 제한됩니다.<br>
-      · 상담 : 유옥 대표 <a href="tel:01046052925">010-4605-2925</a> · <a href="tel:0616842220">061-684-2220</a>
-    </p>
-  </div>
-</div>
-<script>
-try{
-  if(sessionStorage.getItem('umi_consent_v1')){
-    window.__umiOn=1;
-    document.documentElement.classList.remove('umiLock');
-    var _g=document.getElementById('umiGate'); if(_g){_g.style.display='none';}
-  }
-}catch(e){}
-</script>
+<!-- 🛡️ 첫 화면 동의 게이트는 2026-12-17 제거됨 (광고 클릭 즉시 본문·예약 폼 열림).
+     복사·우클릭·드래그·인쇄·개발자도구 차단과 법정 표기는 그대로 유지됩니다. -->
 
 <div class="topbar">
   <div class="wrap">
@@ -2934,35 +2871,6 @@ window.setTime = function (v) {
 <script id="umiSecScript">
 (function(){
   'use strict';
-  var KEY='umi_consent_v1';
-
-  /* ── 게이트 해제 ── */
-  function unlock(){
-    try{ sessionStorage.setItem(KEY, new Date().toISOString()); }catch(e){}
-    document.documentElement.classList.remove('umiLock');
-    var gate=document.getElementById('umiGate');
-    if(gate){
-      gate.style.display='none';
-      gate.setAttribute('aria-hidden','true');
-      setTimeout(function(){ if(gate && gate.parentNode) gate.parentNode.removeChild(gate); }, 400);
-    }
-    window.scrollTo(0,0);
-  }
-  if(!window.__umiOn){
-    var gate=document.getElementById('umiGate'),
-        cb=document.getElementById('umiAgree'),
-        btn=document.getElementById('umiEnter'),
-        err=document.getElementById('umiErr');
-    if(btn){
-      btn.addEventListener('click', function(){
-        if(!cb || !cb.checked){ if(err) err.textContent='열람 목적 동의에 체크해 주세요. (필수)'; if(cb) cb.focus(); return; }
-        if(err) err.textContent='';
-        unlock();
-      });
-    }
-    if(cb){ cb.addEventListener('change', function(){ if(cb.checked && err) err.textContent=''; }); }
-  }
-
   /* ── 복사·우클릭·드래그·인쇄·개발자도구 차단 ── */
   function inField(t){
     try{ return !!(t && t.closest && t.closest('input,textarea,select,option,[contenteditable="true"]')); }catch(e){ return false; }
@@ -2986,7 +2894,7 @@ window.setTime = function (v) {
   }, true);
 
   window.addEventListener('beforeprint', function(){ document.documentElement.classList.add('umiLock'); });
-  window.addEventListener('afterprint', function(){ if(!document.getElementById('umiGate')) document.documentElement.classList.remove('umiLock'); });
+  window.addEventListener('afterprint', function(){ document.documentElement.classList.remove('umiLock'); });
 })();
 </script>
 </body>
