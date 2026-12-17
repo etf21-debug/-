@@ -820,6 +820,84 @@
   .featured.feat-top-card .featured-btns{position:relative;z-index:3}
   .featured.feat-top-card .featured-btns .btn{padding:8px 11px;font-size:12.5px}
 
+  /* ⓪ 🏷️ 최상단 고정 분양 배너 (PRESALE) — 딥 에메랄드 + 샴페인 골드
+     · 항목 1개 = 배너 1장 / 2개 이상 = 가로 슬라이드(스와이프)·점(dot) 이동으로 자동 전환
+     · 스크롤해서 배너가 화면 위로 사라지면 상단에 슬림 바가 남습니다(본문 가림 최소) */
+  .psb{padding:10px 0 2px}
+  .psb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
+  .psb-track::-webkit-scrollbar{display:none}
+  .psb-track.psb-single{display:block;overflow:visible}
+  .psb-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center}
+  .psb-card{position:relative;overflow:hidden;border-radius:16px;padding:12px 13px 11px;
+    background:linear-gradient(158deg,#0B332C 0%,#12453B 52%,#0A2E27 100%);
+    border:1.5px solid rgba(212,175,55,.5);color:#F2F1E8;
+    box-shadow:0 16px 34px -22px rgba(8,41,35,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+  .psb-card:before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 88% -20%,rgba(212,175,55,.2),transparent 62%)}
+  .psb-head{position:relative;display:flex;align-items:center;gap:6px}
+  .psb-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+    background:linear-gradient(135deg,#F5E3AB,#D4AF37 62%,#A9822C);color:#08231D;
+    font-size:10.5px;font-weight:900;letter-spacing:-.1px;padding:3px 9px;border-radius:999px}
+  .psb-spot{flex:1 1 auto;min-width:0;font-size:10px;font-weight:900;color:#F2CE7B;text-align:right;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .psb-title{position:relative;margin:6px 0 3px;font-size:15.5px;line-height:1.3;font-weight:900;
+    letter-spacing:-.45px;color:#FFF7E2}
+  .psb-sum{position:relative;margin:0;font-size:11.6px;line-height:1.45;font-weight:700;color:#D3E2D9}
+  .psb-chips{position:relative;display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .psb-chip{max-width:100%;font-size:10.6px;font-weight:800;letter-spacing:-.2px;color:#FFF4D6;
+    background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.42);border-radius:8px;
+    padding:3px 8px;white-space:nowrap}
+  .psb-acts{position:relative;display:flex;gap:6px;margin-top:9px}
+  .psb-go{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    background:linear-gradient(135deg,#F5E3AB,#D4AF37 58%,#A9822C);color:#08231D;
+    font-size:13px;font-weight:900;letter-spacing:-.2px;padding:10px 10px;border-radius:11px;
+    box-shadow:0 8px 18px -12px rgba(212,175,55,.9)}
+  .psb-go:active{transform:translateY(1px)}
+  .psb-tel{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#EAF3EC;
+    font-size:11.4px;font-weight:900;padding:9px 10px;border-radius:11px}
+  .psb-sub{position:relative;display:flex;gap:6px;margin-top:6px}
+  .psb-inq{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    background:rgba(255,255,255,.05);border:1px dashed rgba(212,175,55,.45);color:#F6E4B4;
+    font-size:11px;font-weight:800;padding:8px 8px;border-radius:10px;font-family:inherit;cursor:pointer}
+  .psb-note{position:relative;margin:8px 1px 0;font-size:9.6px;line-height:1.45;font-weight:600;color:#9DB4A9}
+  .psb-dots{display:flex;gap:5px;justify-content:center;margin-top:6px}
+  .psb-dots[hidden]{display:none}
+  .psb-dot{width:6px;height:6px;padding:0;border:0;border-radius:999px;
+    background:rgba(8,41,35,.22);cursor:pointer}
+  .psb-dot[aria-current="true"]{width:16px;background:var(--gold-500)}
+  /* 스크롤 시 상단(헤더 바로 아래)에 남는 슬림 바 */
+  .psb-slim{display:none;position:fixed;left:0;right:0;top:var(--psb-top,78px);z-index:39;
+    align-items:center;gap:7px;padding:6px 12px;
+    background:linear-gradient(135deg,#0A2E27,#12453B);border-bottom:1px solid rgba(212,175,55,.55);
+    box-shadow:0 8px 20px -14px rgba(3,20,16,.9)}
+  body.psb-stuck .psb-slim{display:flex}
+  .psb-slim-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:7px;color:#FFF3D2}
+  .psb-slim-badge{flex:0 0 auto;background:linear-gradient(135deg,#F5E3AB,#D4AF37);color:#08231D;
+    font-size:9.5px;font-weight:900;padding:2px 7px;border-radius:999px}
+  .psb-slim-txt{display:block;min-width:0}
+  .psb-slim-txt b{display:block;font-size:11.6px;font-weight:900;letter-spacing:-.3px;color:#FFF7E2;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .psb-slim-txt i{display:block;font-style:normal;font-size:9.6px;font-weight:700;color:#E8CE86;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .psb-slim-go{flex:0 0 auto;white-space:nowrap;color:#08231D;
+    background:linear-gradient(135deg,#F5E3AB,#D4AF37 60%,#A9822C);
+    font-size:11px;font-weight:900;padding:7px 10px;border-radius:999px}
+  /* 넓은 화면 : 카드는 가운데 760px, 슬림 바 내용도 같은 폭에 맞춘다 */
+  .psb-slim{padding-left:max(12px,calc((100vw - 760px)/2));padding-right:max(12px,calc((100vw - 760px)/2))}
+  @media(min-width:760px){
+    .psb{padding:14px 0 4px}
+    .psb-card{max-width:760px;margin:0 auto;padding:15px 18px 14px}
+    .psb-title{font-size:18px;margin:7px 0 4px}
+    .psb-sum{font-size:12.6px}
+    .psb-chip{font-size:11.4px;padding:4px 10px}
+    .psb-go{font-size:14px;padding:11px 12px;flex:0 1 auto}
+    .psb-acts{justify-content:flex-start}
+    .psb-sub{max-width:440px}
+    .psb-note{font-size:10.6px}
+  }
+
   /* Listing Grid */
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1820,6 +1898,25 @@ var JM_SEC = (function(){
   </div>
 </header>
 
+<!-- 🏷️ 분양 배너 (PRESALE:START) — 페이지 최상단 고정
+     · 다른 분양 단지 추가/교체 : 페이지 맨 아래 PRESALE_BANNERS 배열만 고치면 됩니다.
+       (항목 1개 = 단일 배너 / 2개 이상 = 가로 슬라이드 + 점 이동으로 자동 전환)
+     · 스크롤해서 배너가 화면 위로 사라지면 헤더 아래에 슬림 바가 남습니다. -->
+<div class="wrap">
+  <section class="psb" id="featured" aria-label="분양 안내 배너">
+    <div class="psb-track" id="psbTrack" role="group" aria-label="분양 단지 안내"></div>
+    <div class="psb-dots" id="psbDots" hidden></div>
+  </section>
+</div>
+<div class="psb-slim" id="psbSlim">
+  <a class="psb-slim-main" id="psbSlimMain" href="#featured">
+    <span class="psb-slim-badge" id="psbSlimBadge">🏷️ 분양 안내</span>
+    <span class="psb-slim-txt"><b id="psbSlimTitle">분양 안내</b><i id="psbSlimCond"></i></span>
+  </a>
+  <a class="psb-slim-go" id="psbSlimGo" href="https://wangpro.kr/">분양 보기</a>
+</div>
+<!-- 🏷️ 분양 배너 (PRESALE:END) -->
+
 <!-- 👀 방문자 카운팅 배너 (VIS:START) — 실제 방문 집계(무료 JSON 카운터 API), 세션당 1회 증가 -->
 <div class="wrap vis-wrap">
   <div class="vis-bar" id="visBar" role="status" aria-live="polite">
@@ -1840,22 +1937,7 @@ var JM_SEC = (function(){
 <h1 class="sr-only">여수 아파트 매물 실시간 확인 · 웅천·소호·학동·죽림 매매·전세·분양권 — 장미공인중개사무소</h1>
 
 <div class="wrap">
-  <!-- ① 1번째(최상단): 소제지구 중흥S-클래스 우미린 분양·전매 — 카드 전체를 누르면 https://wangpro.kr/ 로 이동 -->
-  <section class="section feat-top" id="featured">
-    <div class="featured feat-top-card">
-      <a class="feat-hit" href="https://wangpro.kr/" aria-label="여수 소제지구 중흥S-클래스 우미린 분양·전매 안내 사이트로 이동"></a>
-      <div>
-        <span class="tag">🔥 대표 집중 매칭 · 분양권·전매</span>
-        <h3>여수 소제지구 중흥S-클래스 우미린 (84㎡ · 109㎡ · 135㎡)</h3>
-        <p class="desc">분양가상한제 · 계약금 1,000만 원 입주 시까지 · 중도금 무이자 · 2027.5. 전매 제한 해제 후 매도·매수 매칭 예약 접수 중</p>
-      </div>
-      <div class="featured-btns">
-        <a class="btn btn-gold" href="https://wangpro.kr/">🏠 분양 사이트 · 방문예약</a>
-        <button class="btn" type="button" style="background:var(--navy-900);color:#fff" onclick="inquireItem('[소제지구] 중흥S-클래스 우미린 분양·전매 상담')">📋 상담 접수</button>
-        <a class="btn" style="background:#fff;color:var(--navy-900);border:1.5px solid var(--gold-400)" href="tel:01046052925">📞 바로 통화</a>
-      </div>
-    </div>
-  </section>
+  <!-- ① 최상단 분양 배너는 헤더 바로 아래에 있습니다(#featured · PRESALE_BANNERS 로 단지 교체) -->
 
   <!-- ② 2번째: ✨ 취향·성향 맞춤 매물 -->
   <!-- SAJU:PANEL:START ✨ 취향·성향 맞춤 매물 추천 (사주·타로·별자리·MBTI·혈액형) -->
@@ -2826,7 +2908,7 @@ let REAL_TRADES = (function(){ var d = (typeof JM_SEC !== "undefined") ? JM_SEC.
   return (d && d.t) ? d.t : {}; })();
 let REAL_JEONSE = (function(){ var d = (typeof JM_SEC !== "undefined") ? JM_SEC.data() : null;
   return (d && d.j) ? d.j : {}; })();
-const REAL_TRADE_MISS = {"여수 소제 중흥S-클래스 우미린":"분양권 전매 매칭 접수 단계 — 국토부 매매·분양권 실거래 신고 없음(2027.5 전매 해제 예정)","금호어울림오션테라스":"연립(테라스) 준공 2023년 · 아파트 매매 실거래 없음 — 연립 실거래는 면적·구조가 달라 비교 보류","파르테논더테라스1차":"연립(테라스) 단지 — 국토부 아파트 매매 실거래 미신고, 비교 보류","여수브리온오션프랑테라스":"연립(테라스) 단지 — 국토부 아파트 매매 실거래 미신고, 비교 보류"};
+const REAL_TRADE_MISS = {"여수 소제 중흥S-클래스 우미린":"분양권 전매 접수 단계 — 국토부 매매·분양권 실거래 신고 없음(2027.5 전매 해제 예정)","금호어울림오션테라스":"연립(테라스) 준공 2023년 · 아파트 매매 실거래 없음 — 연립 실거래는 면적·구조가 달라 비교 보류","파르테논더테라스1차":"연립(테라스) 단지 — 국토부 아파트 매매 실거래 미신고, 비교 보류","여수브리온오션프랑테라스":"연립(테라스) 단지 — 국토부 아파트 매매 실거래 미신고, 비교 보류"};
 
 /* ===== 📊 실거래가 vs 호가 비교 — 계산·렌더 (외부 요청 없이 화면 안에서만) ===== */
 var onlyTrade = false;
@@ -8779,6 +8861,169 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
 })();
 </script>
 <!-- 🛡️ JM-SEC: controller end -->
+
+<!-- 🏷️ 분양 배너 렌더러 (PRESALE) — 단지 추가/교체는 PRESALE_BANNERS 배열만 고치면 됩니다. -->
+<script>
+/* ══════════════════════════════════════════════════════════════════════════
+   PRESALE_BANNERS : 분양 배너 데이터
+   · 아래 형식 그대로 항목을 추가/교체하면 배너에 바로 반영됩니다.
+   · 항목 1개  → 단일 배너
+   · 항목 2개+ → 가로 슬라이드(스와이프) + 점(dot) 이동으로 자동 전환
+   · 필드 : badge 배지 / title 단지명 / summary 핵심 조건 한 줄 / chips 조건 칩(배열)
+             note 법정 유의사항 각주 / ctaText·ctaHref 자세히 보기 버튼 / tel·telText 상담 전화
+             inqText 상담 접수(문의 폼으로 이동) / slimCond 스크롤 시 슬림 바에 보일 한 줄
+   ══════════════════════════════════════════════════════════════════════════ */
+var PRESALE_BANNERS = [
+  {
+    id: "umilynn-soje-2026",
+    badge: "분양 안내",
+    title: "여수 소제지구 중흥S-클래스 우미린",
+    summary: "전용 84·109·135㎡ · 총 1,679세대 · 분양가상한제",
+    chips: ["1차 계약금 1,000만 원(총 계약금 5%)", "중도금 이자 0원*", "잔여 세대 선착순"],
+    note: "※ 중도금 무이자(대출 알선 시 · 보증수수료·인지대 계약자 부담) · 만 19세 이상 · 2026.4.24 입주자모집공고 기준",
+    ctaText: "분양 안내 보기 →",
+    ctaHref: "https://wangpro.kr/",
+    tel: "061-684-2220",
+    telText: "상담 061-684-2220",
+    inqText: "[소제지구] 중흥S-클래스 우미린 분양 상담",
+    slimCond: "1차 계약금 1,000만 원 · 중도금 0원*"
+  }
+];
+(function(){
+  "use strict";
+  var track = document.getElementById("psbTrack");
+  var sec = document.getElementById("featured");
+  var dots = document.getElementById("psbDots");
+  var slim = document.getElementById("psbSlim");
+  var slimBadge = document.getElementById("psbSlimBadge");
+  var slimTitle = document.getElementById("psbSlimTitle");
+  var slimCond = document.getElementById("psbSlimCond");
+  var slimGo = document.getElementById("psbSlimGo");
+  if (!track || !sec) return;
+
+  var list = (typeof PRESALE_BANNERS !== "undefined" && PRESALE_BANNERS ? PRESALE_BANNERS : [])
+             .filter(function(b){ return b && b.title; });
+  if (!list.length){
+    sec.style.display = "none";
+    if (slim) slim.style.display = "none";
+    return;
+  }
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  list.forEach(function(b, i){
+    var card = el("article", "psb-card");
+    if (b.id) card.setAttribute("data-psb-id", b.id);
+
+    var head = el("div", "psb-head");
+    head.appendChild(el("span", "psb-badge", "🏷️ " + (b.badge || "분양 안내")));
+    head.appendChild(el("span", "psb-spot", list.length > 1 ? (i + 1) + " / " + list.length : ""));
+    card.appendChild(head);
+
+    card.appendChild(el("h2", "psb-title", b.title));
+    if (b.summary) card.appendChild(el("p", "psb-sum", b.summary));
+
+    if (b.chips && b.chips.length){
+      var cw = el("div", "psb-chips");
+      b.chips.forEach(function(t){ if (t) cw.appendChild(el("span", "psb-chip", t)); });
+      card.appendChild(cw);
+    }
+
+    var acts = el("div", "psb-acts");
+    var go = el("a", "psb-go", b.ctaText || "자세히 보기");
+    go.href = b.ctaHref || "#";
+    acts.appendChild(go);
+    if (b.tel){
+      var tel = el("a", "psb-tel", "📞 " + (b.telText || b.tel));
+      tel.href = "tel:" + String(b.tel).replace(/[^0-9+]/g, "");
+      acts.appendChild(tel);
+    }
+    card.appendChild(acts);
+
+    if (b.inqText){
+      var sub = el("div", "psb-sub");
+      var inq = el("button", "psb-inq", "📋 상담 접수 · 문의 남기기");
+      inq.type = "button";
+      inq.addEventListener("click", function(){
+        if (typeof inquireItem === "function") inquireItem(b.inqText);
+      });
+      sub.appendChild(inq);
+      card.appendChild(sub);
+    }
+    if (b.note) card.appendChild(el("p", "psb-note", b.note));
+
+    var slide = el("div", "psb-slide");
+    slide.appendChild(card);
+    track.appendChild(slide);
+  });
+
+  function setSlim(b){
+    if (!b || !slim) return;
+    if (slimBadge) slimBadge.textContent = "🏷️ " + (b.badge || "분양 안내");
+    if (slimTitle) slimTitle.textContent = b.title;
+    if (slimCond) slimCond.textContent = b.slimCond || b.summary || "";
+    if (slimGo) slimGo.href = b.ctaHref || "#";
+  }
+  setSlim(list[0]);
+
+  if (list.length < 2){
+    track.classList.add("psb-single");
+    if (dots) dots.hidden = true;
+  } else {
+    if (dots) dots.hidden = false;
+    list.forEach(function(b, i){
+      var d = el("button", "psb-dot");
+      d.type = "button";
+      d.setAttribute("aria-label", (i + 1) + "번째 분양 단지 보기");
+      d.setAttribute("aria-current", i === 0 ? "true" : "false");
+      d.addEventListener("click", function(){
+        track.scrollTo({ left: track.clientWidth * i, behavior: "smooth" });
+      });
+      dots.appendChild(d);
+    });
+    var syncDots = function(){
+      var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      Array.prototype.forEach.call(dots.children, function(d, k){
+        d.setAttribute("aria-current", k === i ? "true" : "false");
+      });
+      setSlim(list[Math.min(i, list.length - 1)]);
+    };
+    var t = 0;
+    track.addEventListener("scroll", function(){
+      window.clearTimeout(t);
+      t = window.setTimeout(syncDots, 90);
+    }, { passive: true });
+  }
+
+  /* 헤더 높이만큼 아래에 슬림 바를 붙이고, 배너가 화면 위로 사라지면 슬림 바를 켠다 */
+  var topbar = document.querySelector("header.topbar");
+  var hh = 78;
+  function measure(){
+    hh = topbar ? Math.round(topbar.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty("--psb-top", hh + "px");
+  }
+  var tick = false;
+  function check(){
+    tick = false;
+    var r = sec.getBoundingClientRect();
+    var stuck = r.bottom < hh + 2;
+    document.body.classList.toggle("psb-stuck", stuck);
+    if (slim) slim.setAttribute("aria-hidden", stuck ? "false" : "true");
+  }
+  function onScroll(){
+    if (!tick){ tick = true; window.requestAnimationFrame(check); }
+  }
+  measure();
+  check();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function(){ measure(); onScroll(); }, { passive: true });
+})();
+</script>
 
 </body>
 </html>
