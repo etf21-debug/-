@@ -1036,9 +1036,6 @@ html body input,html body textarea,html body select,html body option,
 html body [contenteditable="true"]{-webkit-user-select:text !important;-moz-user-select:text !important;
   -ms-user-select:text !important;user-select:text !important}
 html body img,html body video{-webkit-user-drag:none;user-drag:none}
-/* ② 워터마크 */
-#umiWM{position:fixed;inset:0;z-index:2147482000;pointer-events:none;overflow:hidden;
-  background-repeat:repeat;background-position:0 0;opacity:1}
 /* ① 게이트 */
 #umiGate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
   padding:18px;overflow:auto;-webkit-overflow-scrolling:touch;
@@ -1106,16 +1103,14 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
     <button type="button" id="umiEnter">👀 동의하고 안내 보기</button>
     <p id="umiErr" role="alert"></p>
     <div class="umig-seal">
-      <span>🔒 복사·인쇄 차단</span><span>💧 접속시각 워터마크</span><span>🚫 무단 수집·유포 금지</span>
+      <span>🔒 복사·인쇄 차단</span><span>🚫 무단 수집·유포 금지</span>
     </div>
     <p class="umig-note">
-      · 열람 화면에는 <b>접속시각 워터마크</b>가 표시되고 복사·인쇄·소스 열람이 제한됩니다.<br>
+      · 열람 화면에는 복사·인쇄·소스 열람이 제한됩니다.<br>
       · 상담 : 유옥 대표 <a href="tel:01046052925">010-4605-2925</a> · <a href="tel:0616842220">061-684-2220</a>
     </p>
   </div>
 </div>
-<!-- 💧 ② 워터마크 레이어 -->
-<div id="umiWM" aria-hidden="true"></div>
 <script>
 try{
   if(sessionStorage.getItem('umi_consent_v1')){
@@ -2940,29 +2935,6 @@ window.setTime = function (v) {
 (function(){
   'use strict';
   var KEY='umi_consent_v1';
-
-  /* ── 동적 워터마크 ── */
-  function pad(n){return (n<10?'0':'')+n;}
-  function stamp(){
-    var d=new Date();
-    return '여수 소제지구 우미린 · 고객 확인 전용 · '
-      + d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '
-      + pad(d.getHours())+':'+pad(d.getMinutes()) + ' · 무단 수집·복제·유포 금지';
-  }
-  function wmLayer(t, color, op){
-    var svg="<svg xmlns='http://www.w3.org/2000/svg' width='470' height='200'>"
-      + "<text x='14' y='124' transform='rotate(-28 235 100)' font-family='sans-serif'"
-      + " font-size='14' font-weight='800' fill='"+color+"' fill-opacity='"+op+"'>"+t+"</text></svg>";
-    return "url(\"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)+"\")";
-  }
-  function wmPaint(){
-    var el=document.getElementById('umiWM'); if(!el) return;
-    var t=stamp().replace(/&/g,'&amp;').replace(/</g,'&lt;');
-    /* 밝은 구간에는 진한 글자, 어두운 구간에는 흰 글자 — 두 겹을 겹쳐 어디서나 보이게 */
-    el.style.backgroundImage = wmLayer(t,'#ffffff','0.45') + ',' + wmLayer(t,'#0A2E27','0.26');
-  }
-  wmPaint();
-  setInterval(wmPaint, 60000);
 
   /* ── 게이트 해제 ── */
   function unlock(){
