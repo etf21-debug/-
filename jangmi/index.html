@@ -10649,9 +10649,13 @@ window.JMADM = (function(){
     var cnt = $("jmadmCnt"); if (cnt) cnt.textContent = String(all.length);
     var info = $("admListInfo");
     if (info){
-      var b = baseData(), bj = 0, bg = 0;
-      b.a.concat(b.h).forEach(function(x){ if (orgOf(x) === "장미") bj++; if (orgOf(x) === "골드리치") bg++; });
-      info.innerHTML = "탑재 암호화 매물 <b>" + baseCount() + "건</b>(장미 <b>" + bj + "</b> · 골드리치 <b>" + bg + "</b>) · 직접 등록·보완 <b>" +
+      var b = baseData(), bj = 0, bg = 0, b24 = 0;
+      b.a.concat(b.h).forEach(function(x){
+        if (orgOf(x) === "장미") bj++; if (orgOf(x) === "골드리치") bg++;
+        if (orgOf(x) === "24부동산") b24++;
+      });
+      info.innerHTML = "탑재 암호화 매물 <b>" + baseCount() + "건</b>(장미 <b>" + bj + "</b> · 골드리치 <b>" + bg + "</b>" +
+        (b24 ? " · 24부동산 <b>" + b24 + "</b>" : "") + ") · <b style=\"color:#14513F\">공개 " + b.a.length + "</b> · <b>보류 " + b.h.length + "</b> · 직접 등록·보완 <b>" +
         A.items.length + "건</b> · 현재 목록 <b>" + all.length + "건</b>";
     }
     var f = $("admFilters");
