@@ -306,6 +306,56 @@ def movers_kr(now: dt.datetime) -> dict:
             "source": "Naver Finance (KOSPI·KOSDAQ 시가총액 상위 100종목)"}
 
 
+# ============ 👨‍🏫 왕교수 장기 적립 포트폴리오 (TQQQ · YINN · GDXU) ============
+# 🌱 장기 대결 고정 참가 — 2026-12-18 1회차 출발, 매월 18일 각 10만 원 적립(월 30만 원).
+# 페이지는 etf21/index.html 의 BTL_PORT(BASE_PRICES) 대비 현재가 변동률로 평가금액을 계산한다.
+PORTFOLIO_SPECS = [
+    dict(symbol="TQQQ", label="나스닥 100 3배 레버리지 ETF"),
+    dict(symbol="YINN", label="중국 대형주(FTSE China 50) 3배 레버리지 ETF"),
+    dict(symbol="GDXU", label="금광주지수 3배 레버리지 ETF"),
+]
+
+
+def portfolio_quotes(now: dt.datetime) -> dict:
+    items, asof = [], None
+    for sp in PORTFOLIO_SPECS:
+        res = fetch_chart(sp["symbol"], rng="5d")
+        meta = res["meta"]
+        price = meta.get("regularMarketPrice")
+        if price is None:
+            q = res["indicators"]["quote"][0]
+            closes = [c for c in q.get("close", []) if c is not None]
+            price = closes[-1] if closes else None
+        if price is None:
+            raise ValueError("no price for " + sp["symbol"])
+        prev_close = meta.get("chartPreviousClose")
+        chg = meta.get("regularMarketChangePercent")
+        if chg is None and prev_close and prev_close > 0:
+            chg = (price / prev_close - 1) * 100
+        rmt = meta.get("regularMarketTime")
+        when = (dt.datetime.fromtimestamp(rmt, ZoneInfo("America/New_York"))
+                if rmt else now.astimezone(ZoneInfo("America/New_York")))
+        if asof is None or when > asof:
+            asof = when
+        chg_text, trend = _arrow_text(float(chg)) if chg is not None else ("– 0.00%", "flat")
+        items.append({
+            "symbol": sp["symbol"], "label": sp["label"],
+            "price": round(float(price), 2),
+            "priceText": "$" + "{:,.2f}".format(float(price)),
+            "changePct": None if chg is None else round(float(chg), 2),
+            "changeText": chg_text, "trend": trend,
+            "quoteAt": when.isoformat(),
+        })
+        time.sleep(0.5)
+    return {
+        "asof": asof.isoformat() if asof else None,
+        "asofText": ("%d.%02d.%02d(%s) %02d:%02d ET(미국)" % (
+            asof.year, asof.month, asof.day, weekday_ko(asof.date()), asof.hour, asof.minute)) if asof else "—",
+        "items": items,
+        "note": "왕교수 장기 적립 포트폴리오(TQQQ · YINN · GDXU) 참고 시세 · 학습용 모의 기록 · 투자 권유 아님",
+    }
+
+
 def build(root: str) -> dict:
     now = dt.datetime.now(dt.timezone.utc)
     now_kst = now.astimezone(KST)
@@ -374,6 +424,15 @@ def build(root: str) -> dict:
         movers["kr"] = old_movers.get("kr") or {"state": "closed", "label": "—", "items": []}
         movers["kr"]["stale"] = True
 
+    # 👨‍🏫 왕교수 장기 적립 포트폴리오 시세 — 실패하면 직전 값을 남긴다
+    try:
+        portfolio = portfolio_quotes(now)
+        print("ok portfolio", [(i["symbol"], i["price"]) for i in portfolio["items"]], file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print("FAIL portfolio", e, file=sys.stderr)
+        portfolio = old.get("portfolio") or {"items": []}
+        portfolio["stale"] = True
+
     doc = {
         "schema": 1,
         "updated_at_kst": now_kst.isoformat(timespec="seconds"),
@@ -392,6 +451,7 @@ def build(root: str) -> dict:
         "tiles": tiles,
         "staleKeys": stale,
         "movers": movers,
+        "portfolio": portfolio,
         "source": "Yahoo Finance (지수·환율·금리·VIX) · CNN Fear & Greed · 네이버 금융(한국 등락률)",
         "note": "교육·참고용 시세입니다. 투자 권유가 아니며 지연·오류가 있을 수 있습니다.",
     }
