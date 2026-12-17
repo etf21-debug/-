@@ -2245,6 +2245,22 @@ window.OFFICE_CONFIG = {
 .phx-done{margin:10px 0 0;padding:11px;border-radius:12px;background:#0D3B34;color:#EAF2ED;font-size:12px;font-weight:800;line-height:1.6}
 .phx-done b{display:block;color:#FFE28A;font-size:13px;margin-bottom:3px}
 .phx-done button{width:100%;margin-top:9px;border:0;border-radius:11px;padding:12px;font-family:inherit;font-size:12.5px;font-weight:900;color:#0B2A24;background:#F0DC9A;cursor:pointer}
+/* 🎥 현장 동영상 탭 */
+.phx-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px;padding:4px;border-radius:13px;background:#F3EFE4;border:1px solid #E4DCC8}
+.phx-tab{border:0;background:transparent;border-radius:10px;padding:10px 6px;font-family:inherit;font-size:12.5px;font-weight:900;color:#5C6A63;cursor:pointer;line-height:1.25}
+.phx-tab em{display:block;margin-top:2px;font-style:normal;font-size:10px;font-weight:800;color:#8A8477}
+.phx-tab.on{background:linear-gradient(135deg,#0D3B34,#145045);color:#FFF0BE;box-shadow:0 6px 16px -10px rgba(8,41,35,.9)}
+.phx-tab.on em{color:#F0DC9A}
+.phx-vlock{margin:0 0 9px;font-size:10.5px;font-weight:800;color:#14532D;background:#EAF6EF;border:1px solid #BFE3CD;border-radius:9px;padding:7px 9px;line-height:1.5}
+.phx-vlock b{color:#0B6B4F}
+.phx-vprev{position:relative;margin:0 0 8px;border-radius:12px;overflow:hidden;background:#061F1B;border:1px solid rgba(212,175,55,.45)}
+.phx-vprev video{display:block;width:100%;max-height:240px;object-fit:contain;background:#061F1B}
+.phx-vprev[hidden]{display:none}
+.phx-vdel{position:absolute;right:7px;top:7px;border:0;border-radius:9px;background:rgba(4,17,15,.78);color:#fff;font-family:inherit;font-size:11px;font-weight:800;padding:6px 9px;cursor:pointer}
+.phx-vmeta{margin:0 0 8px;font-size:11.5px;font-weight:900;color:#0D3B34;line-height:1.6}
+.phx-vmeta b{color:#0B6B4F}
+.phx-vwarn{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#FFF3E6;border:1px solid #F0C79A;font-size:11px;font-weight:800;color:#8A4B12;line-height:1.55}
+.phx-vwarn[hidden]{display:none}
 @media (max-width:420px){
   .phx-thumbs{grid-template-columns:repeat(3,1fr)}
   .w3-btn{flex:1 1 100%}
@@ -2276,8 +2292,8 @@ window.OFFICE_CONFIG = {
   <button class="phx-open" type="button" id="phxOpen" aria-haspopup="dialog" aria-controls="phxOv">
     <span class="ic" aria-hidden="true">📸</span>
     <span class="tx">
-      <b>생생 현장 사진 올리기</b>
-      <i>직접 촬영한 현장 사진만 · +50 P · 바로 현장 쇼츠로</i>
+      <b>생생 현장 사진·동영상 올리기</b>
+      <i>직접 촬영 사진 +50 P · 동영상 +80 P · 바로 9:16 현장 쇼츠로</i>
     </span>
     <span class="go">올리기</span>
   </button>
@@ -2287,12 +2303,17 @@ window.OFFICE_CONFIG = {
   <div class="phx-card" role="document">
     <div class="phx-head">
       <div>
-        <h3 id="phxTitle">📸 생생 현장 사진 올리기</h3>
-        <p>직접 촬영한 현장 사진 → R-Point +50 P → 현장 쇼츠</p>
+        <h3 id="phxTitle">📸🎥 생생 현장 사진·동영상 올리기</h3>
+        <p>직접 촬영한 현장 사진 +50 P · 동영상 +80 P → 9:16 현장 쇼츠</p>
       </div>
       <button class="phx-x" type="button" id="phxClose" aria-label="닫기">✕</button>
     </div>
     <div class="phx-body">
+      <div class="phx-tabs" role="tablist" aria-label="현장 사진·동영상 선택">
+        <button type="button" class="phx-tab on" id="phxTabPhoto" role="tab" aria-selected="true" aria-controls="phxPanePhoto">📸 현장 사진<em>+50 P · 하루 3회</em></button>
+        <button type="button" class="phx-tab" id="phxTabVideo" role="tab" aria-selected="false" aria-controls="phxPaneVideo">🎥 현장 동영상<em>+80 P · 하루 2회</em></button>
+      </div>
+      <div id="phxPanePhoto">
       <p class="phx-rules">
         <b>AI 생성 이미지·인터넷 캡처는 제외되며, 직접 촬영한 현장 사진만 인정됩니다.</b><br>
         · 올리면 브라우저가 사진의 <b>촬영기기·촬영시각(EXIF)</b>을 자동으로 확인합니다.<br>
@@ -2325,6 +2346,47 @@ window.OFFICE_CONFIG = {
         <b>✅ 현장 사진 등록 완료 · +50 P</b>
         <span id="phxDoneSub">바로 9:16 현장 쇼츠로 만들 수 있어요.</span>
         <button type="button" id="phxShorts">🎬 올린 현장 사진으로 9:16 쇼츠 만들기</button>
+      </div>
+      </div>
+
+      <div id="phxPaneVideo" hidden>
+        <p class="phx-rules">
+          <b>직접 촬영한 현장 동영상만 인정됩니다. AI 생성·인터넷 캡처·타인 영상은 제외됩니다.</b><br>
+          · <b>15~60초 세로 영상(720×1280 이상)</b>을 권장합니다. 길면 쇼츠에는 앞부분부터 담깁니다.<br>
+          · <b>타인 얼굴·차량 번호판·현관 비밀번호</b> 등 개인정보가 크게 보이지 않게 확인해 주세요.
+        </p>
+        <div class="phx-pick">
+          <button type="button" id="phvCamBtn">📷 바로 촬영</button>
+          <button type="button" id="phvAlbumBtn">🎬 앨범에서 선택</button>
+        </div>
+        <input type="file" id="phvCam" accept="video/*" capture="environment" hidden>
+        <input type="file" id="phvFile" accept="video/*" hidden>
+        <p class="phx-vlock">🔒 영상은 <b>이 기기 안에서만</b> 처리됩니다 — 서버로 자동 저장되지 않습니다.</p>
+        <div class="phx-vprev" id="phvPrevWrap" hidden>
+          <video id="phvPrev" controls muted playsinline preload="metadata"></video>
+          <button type="button" class="phx-vdel" id="phvDel">✕ 다른 영상</button>
+        </div>
+        <p class="phx-vmeta" id="phvMeta">아직 올린 동영상이 없습니다. [📷 바로 촬영] 또는 [🎬 앨범에서 선택]을 눌러 주세요.</p>
+        <p class="phx-vwarn" id="phvWarn" hidden></p>
+        <label class="phx-f" for="phvListing"><span>어느 매물의 현장인가요? *</span>
+          <select id="phvListing"></select>
+        </label>
+        <label class="phx-f" for="phvDesc"><span>현장 한줄 설명 * (예: 84㎡ 거실 채광 좋음 · 3층 로얄층)</span>
+          <input id="phvDesc" type="text" maxlength="60" placeholder="현장에서 본 그대로 한 줄로 적어 주세요" autocomplete="off">
+        </label>
+        <label class="phx-chk"><input type="checkbox" id="phvShot"><span>위 동영상은 제가 <b>직접 촬영</b>한 현장 영상입니다. (AI 생성·인터넷 캡처·타인 영상 아님)</span></label>
+        <label class="phx-chk"><input type="checkbox" id="phvPriv"><span>얼굴·차량 번호판 등 <b>개인정보가 포함되지 않게</b> 확인했습니다.</span></label>
+        <p class="phx-msg" id="phvMsg"></p>
+        <button class="phx-submit" type="button" id="phvSubmit">🎥 등록하고 +80 P 받기</button>
+        <p class="phx-note">
+          · 동영상 소리는 쇼츠에 들어가지 않습니다 — 매물 설명은 쇼츠 화면의 <b>🔊 한국어 목소리</b>로 넣을 수 있습니다.<br>
+          · 하루 2회까지 적립됩니다. 올린 영상은 브라우저를 닫으면 사라집니다(쇼츠로 저장한 영상은 남습니다).
+        </p>
+        <div class="phx-done" id="phvDone" hidden>
+          <b>✅ 현장 동영상 등록 완료 · +80 P</b>
+          <span id="phvDoneSub">바로 9:16 현장 쇼츠로 만들 수 있어요.</span>
+          <button type="button" id="phvShorts">🎬 올린 현장 동영상으로 9:16 쇼츠 만들기</button>
+        </div>
       </div>
     </div>
   </div>
@@ -7573,6 +7635,8 @@ function jsxDraw(t) {
   }
   /* 📸 현장 실사 사진 배경(올린 사진이 있을 때만) */
   if (typeof jsxPhotoLayer === "function") { try { jsxPhotoLayer(ctx, t, sc); } catch (e) {} }
+  /* 🎥 현장 실사 동영상 프레임(올린 동영상이 있을 때만) */
+  if (typeof jsxVideoLayer === "function") { try { jsxVideoLayer(ctx, t, sc); } catch (e) {} }
 
   if (sc.type === "intro") jsxDrawIntro(ctx, t, sc);
   else if (sc.type === "item") jsxDrawItem(ctx, t, sc);
@@ -12662,7 +12726,7 @@ window.JMADM = (function(){
    비환전형 활동 포인트(현금·상품권·중개보수 할인으로 환전되지 않음).
    · 저장 : 이 브라우저 localStorage `jangmi_rpoint_v1` (서버 전송 없음 · 개인정보 수집 없음)
    · 한도 : 매물 검색·필터 10P × 5회(1일 50P) / AI 사주·오행 30P × 2회 / 상세·보고서 50P × 3회(매물당 1일 1회) / 쇼츠 제작·공유 100P × 2회
-           / 급매 3파전 투표 20P × 1회 / 현장 실사 사진 50P × 3회 / 3파전 적중 200P × 1회
+           / 급매 3파전 투표 20P × 1회 / 현장 실사 사진 50P × 3회 / 현장 실사 동영상 80P × 2회 / 3파전 적중 200P × 1회
    · 순위 : 누적 방문자 규모 × 포인트 구간 분포로 계산한 '예상' 값. 타인 이름·연락처는 표시하지 않습니다. */
 (function(){
   "use strict";
@@ -12675,9 +12739,10 @@ window.JMADM = (function(){
     shorts: { p: 100, max: 2, ico: "🎬", name: "매물 쇼츠 제작·공유", note: "쇼츠 만들기·문구 복사·영상 저장" },
     vote:   { p: 20,  max: 1, ico: "🎯", name: "급매 3파전 투표", note: "후보 1곳에 투표 (라운드 1회)" },
     photo:  { p: 50,  max: 3, ico: "📸", name: "현장 실사 사진 등록", note: "직접 촬영 사진 · 하루 3회" },
+    video:  { p: 80,  max: 2, ico: "🎥", name: "현장 실사 동영상 등록", note: "직접 촬영 동영상 · 하루 2회" },
     hit:    { p: 200, max: 1, ico: "🏆", name: "급매 3파전 적중 보너스", note: "우승 매물을 맞혔을 때" }
   };
-  var ORDER = ["search", "saju", "detail", "shorts", "vote", "photo", "hit"];
+  var ORDER = ["search", "saju", "detail", "shorts", "vote", "photo", "video", "hit"];
   var GRADES = [
     { min: 700, ico: "💎", name: "VIP",  note: "신규 매물·급매 최우선 안내" },
     { min: 300, ico: "🥇", name: "골드", note: "신규 급매 우선 안내" },
@@ -13662,7 +13727,7 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
   }
   window.jsxPhotoLayer = function(ctx, t, sc){
     try {
-      if (!PHX.shorts.active || !sc) return;
+      if (!PHX.shorts.active || !sc || window.PHV_ACTIVE) return;
       var set = null;
       if (sc.type === "item"){
         var k = "";
@@ -13750,6 +13815,320 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
     round: roundId,
     cands: cands,
     reset: function(){ save(blank()); sel = ""; render(); }
+  };
+})();
+</script>
+<script>
+/* ══════════ 🎥 현장 실사 동영상 → R-Point +80 P · 9:16 쇼츠 배경 (PHVID:START) ══════════
+   · 영상은 이 기기(브라우저) 안에서만 읽습니다 — 서버로 올리거나 자동 저장하지 않습니다.
+   · 올린 영상은 이 탭에서만 쓰이고, [🎬 영상 저장]으로 만든 쇼츠 결과물만 남습니다.
+   · 소리 없는 영상·자동재생 차단·MediaRecorder 미지원에서도 오류 없이 넘어갑니다. */
+(function () {
+  "use strict";
+  var DAY_MAX = 2, MAX_MB = 200, WARN_MB = 80;
+  var PHV = { url: "", w: 0, h: 0, dur: 0, size: 0, name: "", desc: "", listing: null,
+              active: false, pending: false, el: null, busy: false };
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function mb(b) { return (Number(b || 0) / 1048576).toFixed(1); }
+  function durTxt(d) {
+    d = Number(d);
+    if (!isFinite(d) || d <= 0) return "길이 확인 불가";
+    return (Math.round(d * 10) / 10).toFixed(1) + "초";
+  }
+  function setActive(on) { PHV.active = !!on; try { window.PHV_ACTIVE = PHV.active; } catch (e) {} }
+
+  /* ---------- 탭 ---------- */
+  function tab(which) {
+    var a = $("phxTabPhoto"), b = $("phxTabVideo"), p1 = $("phxPanePhoto"), p2 = $("phxPaneVideo");
+    if (!a || !b) return;
+    var v = (which === "video");
+    a.classList.toggle("on", !v); b.classList.toggle("on", v);
+    a.setAttribute("aria-selected", v ? "false" : "true");
+    b.setAttribute("aria-selected", v ? "true" : "false");
+    if (p1) p1.hidden = v;
+    if (p2) p2.hidden = !v;
+    if (v) { fill(); var m = $("phvMsg"); if (m) m.textContent = ""; }
+  }
+
+  /* ---------- 매물 목록 ---------- */
+  function pool() { try { return (typeof window.jsxPool === "function") ? window.jsxPool() : []; } catch (e) { return []; } }
+  function keyOf(it) { try { return (typeof window.jsxKey === "function") ? window.jsxKey(it) : (it.title + "|" + it.dong + "|" + it.price); } catch (e) { return ""; } }
+  function fill() {
+    var sel = $("phvListing");
+    if (!sel) return;
+    var p = pool(), cur = sel.value || "", h = "";
+    for (var i = 0; i < p.length; i++) {
+      h += '<option value="' + esc(keyOf(p[i])) + '" data-i="' + i + '">' + esc(p[i].title) + " · " + esc(p[i].area) + " · " + esc(p[i].price) + "</option>";
+    }
+    sel.innerHTML = h || '<option value="">매물 목록을 불러오는 중…</option>';
+    if (cur) { try { sel.value = cur; } catch (e) {} }
+  }
+
+  /* ---------- 메타데이터 표시 ---------- */
+  function meta(text, warn) {
+    var m = $("phvMeta"), w = $("phvWarn");
+    if (m) m.innerHTML = text || "";
+    if (w) { if (warn) { w.hidden = false; w.innerHTML = warn; } else { w.hidden = true; w.innerHTML = ""; } }
+  }
+  function paintMeta() {
+    if (!PHV.url) {
+      meta("아직 올린 동영상이 없습니다. [📷 바로 촬영] 또는 [🎬 앨범에서 선택]을 눌러 주세요.", "");
+      return;
+    }
+    var t = "🎥 <b>" + PHV.w + "×" + PHV.h + "</b> · " + durTxt(PHV.dur) + " · " + mb(PHV.size) + "MB";
+    var warn = [];
+    if (PHV.dur > 60) warn.push("⏱ 60초를 넘습니다 — 쇼츠는 15~60초를 권장합니다(지금 영상은 앞부분부터 담깁니다).");
+    if (PHV.w && PHV.h && Math.min(PHV.w, PHV.h) < 480) warn.push("🔎 해상도가 낮습니다 — 720×1280(세로) 이상을 권장합니다.");
+    if (PHV.w && PHV.h && PHV.w > PHV.h) warn.push("↔️ 가로 영상입니다 — 9:16 틀에는 가운데만 담기니 세로 촬영을 권장합니다.");
+    if (PHV.size > WARN_MB * 1048576) warn.push("💾 파일이 큽니다(" + mb(PHV.size) + "MB) — 처리·저장이 느릴 수 있습니다.");
+    meta(t, warn.join("<br>"));
+  }
+
+  /* ---------- 파일 읽기 ---------- */
+  function readVideo(file) {
+    return new Promise(function (resolve) {
+      if (!/^video\//i.test(file.type || "")) { resolve({ error: "동영상 파일만 올릴 수 있어요(mp4·mov·webm)." }); return; }
+      if (file.size > MAX_MB * 1048576) { resolve({ error: "동영상 1개는 " + MAX_MB + "MB까지 올릴 수 있어요." }); return; }
+      var url = "", done = false, guard = 0;
+      function fin(o) { if (done) return; done = true; try { clearTimeout(guard); } catch (e) {} resolve(o); }
+      try { url = URL.createObjectURL(file); } catch (e) { fin({ error: "파일을 열지 못했어요." }); return; }
+      var v = document.createElement("video");
+      v.preload = "metadata"; v.muted = true;
+      v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+      v.onloadedmetadata = function () {
+        var w = v.videoWidth || 0, h = v.videoHeight || 0, d = v.duration;
+        if (!isFinite(d) || d <= 0) {
+          /* 일부 webm·조각난 mp4는 길이가 바로 안 나온다 — 끝으로 이동해 한 번 더 읽는다 */
+          try {
+            v.onseeked = function () {
+              var d2 = v.duration;
+              fin({ url: url, w: w, h: h, dur: (isFinite(d2) && d2 > 0) ? d2 : 0, size: file.size, name: file.name || "video" });
+            };
+            v.currentTime = 1e6;
+          } catch (e) {
+            fin({ url: url, w: w, h: h, dur: 0, size: file.size, name: file.name || "video" });
+          }
+          return;
+        }
+        fin({ url: url, w: w, h: h, dur: d, size: file.size, name: file.name || "video" });
+      };
+      v.onerror = function () {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        fin({ error: "이 동영상은 브라우저에서 열 수 없어요 — mp4(H.264)로 다시 시도해 주세요." });
+      };
+      guard = setTimeout(function () { fin({ error: "동영상 정보를 읽지 못했어요 — 다른 파일로 다시 시도해 주세요." }); }, 15000);
+      try { v.src = url; v.load(); } catch (e) { fin({ error: "동영상을 열지 못했어요." }); }
+    });
+  }
+
+  function ensureEl() {
+    if (PHV.el) return PHV.el;
+    var v = document.createElement("video");
+    v.muted = true; v.loop = true; v.defaultMuted = true; v.autoplay = false;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+    v.style.cssText = "position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none";
+    try { document.body.appendChild(v); } catch (e) {}
+    PHV.el = v;
+    return v;
+  }
+
+  function addFile(list) {
+    var msg = $("phvMsg");
+    if (!list || !list.length) return;
+    var file = list[0];
+    PHV.busy = true;
+    if (msg) msg.textContent = "🎥 동영상을 확인하는 중…";
+    readVideo(file).then(function (r) {
+      PHV.busy = false;
+      if (r && r.error) { if (msg) msg.textContent = r.error; return; }
+      if (PHV.url) { try { URL.revokeObjectURL(PHV.url); } catch (e) {} }
+      PHV.url = r.url; PHV.w = r.w; PHV.h = r.h; PHV.dur = r.dur; PHV.size = r.size; PHV.name = r.name;
+      var pv = $("phvPrev"), wrap = $("phvPrevWrap");
+      if (pv) { pv.src = r.url; try { pv.load(); } catch (e) {} }
+      if (wrap) wrap.hidden = false;
+      if (msg) msg.textContent = "";
+      paintMeta();
+      var el = ensureEl();
+      try { el.src = r.url; el.load(); } catch (e) {}
+    });
+  }
+
+  function clearFile() {
+    if (PHV.url) { try { URL.revokeObjectURL(PHV.url); } catch (e) {} }
+    PHV.url = ""; PHV.w = 0; PHV.h = 0; PHV.dur = 0; PHV.size = 0; PHV.name = "";
+    setActive(false);
+    var pv = $("phvPrev");
+    if (pv) { try { pv.pause(); } catch (e) {} try { pv.removeAttribute("src"); pv.load(); } catch (e) {} }
+    var wrap = $("phvPrevWrap"); if (wrap) wrap.hidden = true;
+    var f1 = $("phvFile"), f2 = $("phvCam");
+    if (f1) f1.value = ""; if (f2) f2.value = "";
+    var d = $("phvDone"); if (d) d.hidden = true;
+    paintMeta();
+  }
+
+  /* ---------- 재생 ---------- */
+  function playVideo() {
+    if (!PHV.el || !PHV.url) return;
+    try { PHV.el.currentTime = 0; } catch (e) {}
+    try { var p = PHV.el.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  function stopVideo() { try { if (PHV.el) PHV.el.pause(); } catch (e) {} }
+
+  /* ---------- 등록 ---------- */
+  function submit() {
+    var msg = $("phvMsg");
+    function bad(t) { if (msg) msg.textContent = t; }
+    if (PHV.busy) { bad("동영상을 확인하는 중입니다 — 잠시만 기다려 주세요."); return; }
+    if (!PHV.url) { bad("현장 동영상을 1개 올려 주세요."); return; }
+    var sel = $("phvListing");
+    var idx = sel ? sel.selectedIndex : -1;
+    var p = pool();
+    var it = (idx >= 0) ? p[idx] : null;
+    if (!it) { bad("어느 매물의 현장 동영상인지 골라 주세요."); return; }
+    var desc = $("phvDesc") ? String($("phvDesc").value || "").trim() : "";
+    if (!desc) { bad("현장 한줄 설명을 적어 주세요. (예: 84㎡ 거실 채광 좋음)"); return; }
+    if (!$("phvShot") || !$("phvShot").checked) { bad("'직접 촬영' 확인에 체크해 주세요. (AI 생성·인터넷 캡처·타인 영상은 인정되지 않습니다)"); return; }
+    if (!$("phvPriv") || !$("phvPriv").checked) { bad("개인정보 미포함 확인에 체크해 주세요."); return; }
+
+    var got = 0;
+    try { got = (window.RPOINT && typeof window.RPOINT.add === "function") ? window.RPOINT.add("video") : 0; } catch (e) { got = 0; }
+    if (!got) { bad("오늘 현장 동영상 적립 한도(" + DAY_MAX + "회)에 도달했어요 · 내일 다시 올려 주세요."); return; }
+
+    PHV.desc = desc;
+    PHV.listing = it;
+    setActive(true);
+    PHV.pending = true;
+
+    var d = $("phvDone");
+    if (d) {
+      d.hidden = false;
+      var sub = $("phvDoneSub");
+      if (sub) sub.textContent = it.title + " · " + durTxt(PHV.dur) + " · " + desc;
+      try { d.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    }
+    if (msg) msg.textContent = "";
+    try { if (window.JMDB && window.JMDB.send) window.JMDB.send("현장동영상등록", it.title + " · " + durTxt(PHV.dur) + " · " + mb(PHV.size) + "MB"); } catch (e) {}
+  }
+
+  /* ---------- 9:16 쇼츠로 ---------- */
+  function makeShorts() {
+    var p = pool(), idx = -1, key = "";
+    var sel = $("phvListing");
+    var it = (sel && sel.selectedIndex >= 0) ? p[sel.selectedIndex] : null;
+    if (it) key = keyOf(it);
+    for (var i = 0; i < p.length; i++) { if (keyOf(p[i]) === key) { idx = i; break; } }
+    setActive(true);
+    PHV.pending = true;
+    var ov = $("phxOv");
+    if (ov) { ov.hidden = true; document.body.style.overflow = ""; }
+    try {
+      if (typeof window.jsxOpen === "function") {
+        window.jsxOpen(idx >= 0 ? "one" : "top", idx >= 0 ? idx : 0);
+        setTimeout(function () { try { window.jsxDraw(0.8); } catch (e) {} }, 160);
+        setTimeout(function () { playVideo(); try { window.jsxDraw(0.8); } catch (e) {} }, 340);
+        setTimeout(function () { try { window.jsxDraw(0.8); } catch (e) {} }, 950);
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- 쇼츠 캔버스에 동영상 프레임 깔기 ---------- */
+  window.jsxVideoLayer = function (ctx, t, sc) {
+    try {
+      if (!PHV.active) return;
+      var v = PHV.el;
+      if (!v || v.readyState < 2 || !v.videoWidth) return;
+      var W = 720, H = 1280;
+      var r = Math.max(W / v.videoWidth, H / v.videoHeight);
+      var dw = v.videoWidth * r, dh = v.videoHeight * r;
+      ctx.save();
+      ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, "rgba(4,17,15,.82)");
+      g.addColorStop(0.30, "rgba(4,17,15,.42)");
+      g.addColorStop(0.62, "rgba(4,17,15,.66)");
+      g.addColorStop(1, "rgba(4,17,15,.94)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      /* 현장 실사 영상 배지 */
+      ctx.font = "900 19px Pretendard, sans-serif";
+      var badge = "🎥 현장 실사 영상 · 직접 촬영";
+      var bw = ctx.measureText(badge).width + 34;
+      ctx.beginPath();
+      ctx.moveTo(46, 1160);
+      ctx.lineTo(46 + bw, 1160);
+      ctx.lineTo(46 + bw, 1204);
+      ctx.lineTo(46, 1204);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(212,175,55,.92)";
+      ctx.fill();
+      ctx.fillStyle = "#0B2A24";
+      ctx.textAlign = "center";
+      ctx.fillText(badge, 46 + bw / 2, 1191);
+      ctx.textAlign = "left";
+      ctx.restore();
+    } catch (e) {}
+  };
+
+  /* ---------- 기존 쇼츠 기능에 얹기 ---------- */
+  function wrapOpen() {
+    var cur = window.jsxOpen;
+    if (typeof cur !== "function") return;
+    window.jsxOpen = function () {
+      if (!PHV.pending) setActive(false);   /* 다른 경로로 열면 동영상 배경은 끈다 */
+      PHV.pending = false;
+      return cur.apply(this, arguments);
+    };
+  }
+  function wrapPlay() {
+    var names = ["jsxPreview", "jsxRecord"];
+    for (var i = 0; i < names.length; i++) (function (n) {
+      var f = window[n];
+      if (typeof f !== "function" || f.__phv) return;
+      var w = function () { if (PHV.active) playVideo(); return f.apply(this, arguments); };
+      w.__phv = 1;
+      try { window[n] = w; } catch (e) {}
+    })(names[i]);
+  }
+  function wrapClose() {
+    var cur = window.jsxClose;
+    if (typeof cur !== "function" || cur.__phv) return;
+    var w = function () { stopVideo(); return cur.apply(this, arguments); };
+    w.__phv = 1;
+    try { window.jsxClose = w; } catch (e) {}
+  }
+
+  /* ---------- 시작 ---------- */
+  function bind() {
+    var a = $("phxTabPhoto"), b = $("phxTabVideo");
+    if (a) a.addEventListener("click", function () { tab("photo"); });
+    if (b) b.addEventListener("click", function () { tab("video"); });
+    var cam = $("phvCamBtn"), alb = $("phvAlbumBtn");
+    if (cam) cam.addEventListener("click", function () { var f = $("phvCam"); if (f) { f.value = ""; f.click(); } });
+    if (alb) alb.addEventListener("click", function () { var f = $("phvFile"); if (f) { f.value = ""; f.click(); } });
+    var f1 = $("phvFile"), f2 = $("phvCam");
+    if (f1) f1.addEventListener("change", function () { addFile(this.files); });
+    if (f2) f2.addEventListener("change", function () { addFile(this.files); });
+    var del = $("phvDel");
+    if (del) del.addEventListener("click", clearFile);
+    var sb = $("phvSubmit");
+    if (sb) sb.addEventListener("click", submit);
+    var sh = $("phvShorts");
+    if (sh) sh.addEventListener("click", makeShorts);
+    /* 사진으로 쇼츠를 만들면 동영상 배경은 끈다 */
+    var ps = $("phxShorts");
+    if (ps) ps.addEventListener("click", function () { setActive(false); });
+    paintMeta();
+    wrapOpen(); wrapPlay(); wrapClose();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
+
+  window.PHVID = {
+    tab: tab,
+    state: function () { return { w: PHV.w, h: PHV.h, dur: PHV.dur, size: PHV.size, active: PHV.active, url: !!PHV.url }; },
+    clear: clearFile,
+    shorts: makeShorts
   };
 })();
 </script>
