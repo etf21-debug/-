@@ -11738,6 +11738,13 @@ window.JMADM = (function(){
     var d = new Date(t || Date.now());
     return p2(d.getHours()) + ":" + p2(d.getMinutes());
   }
+  /* 오늘이 아닌 기록은 날짜로 표시(하루 지난 내역이 섞여도 헷갈리지 않게) */
+  function stampOf(t){
+    var d = new Date(t || Date.now());
+    return d.toDateString() === new Date().toDateString()
+      ? hhmm(t)
+      : p2(d.getMonth() + 1) + "/" + p2(d.getDate());
+  }
   function fmt(n){ return Number(n || 0).toLocaleString("ko-KR"); }
   function esc(s){
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -11749,17 +11756,20 @@ window.JMADM = (function(){
     var o = null;
     try { o = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) { o = null; }
     if (!o || typeof o !== "object" || o.v !== 1) o = blank();
+    var rolled = false;
     if (o.d !== today()){                       /* 날짜가 바뀌면 한도·매물 키만 초기화(누적 P·기록은 유지) */
       var keepP = o.p, keepLog = o.log;
       o = blank();
       o.p = keepP || 0;
       o.log = Array.isArray(keepLog) ? keepLog : [];
+      rolled = true;
     }
     o.p = Math.max(0, Math.round(Number(o.p) || 0));
     o.c = (o.c && typeof o.c === "object") ? o.c : {};
     o.k = (o.k && typeof o.k === "object") ? o.k : {};
     o.log = Array.isArray(o.log) ? o.log : [];
     ORDER.forEach(function (t) { o.c[t] = Math.max(0, Math.round(Number(o.c[t]) || 0)); });
+    if (rolled) save(o);                        /* 날짜가 바뀐 기록은 바로 정리해 둔다 */
     return o;
   }
   function save(o){
@@ -11898,7 +11908,7 @@ window.JMADM = (function(){
       s.log.forEach(function (it) {
         var d = DEF[it.k];
         if (!d) return;
-        h += '<div class="rp-li"><span class="rp-lt">' + hhmm(it.t) + '</span>' +
+        h += '<div class="rp-li"><span class="rp-lt">' + stampOf(it.t) + '</span>' +
           '<span class="rp-lm">' + d.ico + " " + d.name + '</span>' +
           '<span class="rp-lp">+' + it.p + ' P</span></div>';
       });
