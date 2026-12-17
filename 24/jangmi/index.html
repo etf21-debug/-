@@ -1638,6 +1638,23 @@
   .jmcm-x{ position:absolute; top:9px; right:9px; width:32px; height:32px; border:0; border-radius:99px; cursor:pointer;
     background:#F1EBDD; color:#5F5B51; font-size:13px; font-weight:900; line-height:1; }
   .jmcm-x:active{ transform:translateY(1px); }
+  /* ── 🔑 고객 확인 코드 안내 (2026-12-17) : 코드를 화면에 보여 주고 한 번에 채운다 ── */
+  .jmcm-hint{ margin:0 0 14px; padding:12px 12px 11px; border-radius:14px;
+    background:linear-gradient(160deg,#0F4438,#0B3229 60%,#082923); border:1px solid rgba(212,175,55,.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07); }
+  .jmcm-hinttop{ display:flex; align-items:center; justify-content:center; gap:7px; margin:0;
+    font-size:13px; font-weight:900; letter-spacing:-.3px; color:#FFF0BE; }
+  .jmcm-hinttop b{ display:inline-block; padding:3px 11px 4px; border-radius:9px; font-size:17px; font-weight:900;
+    letter-spacing:2px; text-indent:2px; color:#0B2A24; background:linear-gradient(180deg,#F3E3A6,#D4AF37);
+    box-shadow:0 3px 10px rgba(169,130,44,.34); font-variant-numeric:tabular-nums; }
+  .jmcm-hintsub{ margin:7px 0 0; font-size:11px; line-height:1.6; font-weight:700; text-align:center; color:#E7E0CE; }
+  .jmcm-hintsub b{ color:#FFE9A8; font-weight:900; }
+  .jmcm-fill{ display:block; width:100%; margin-top:9px; border:1px solid rgba(212,175,55,.65); border-radius:11px;
+    padding:10px 8px; cursor:pointer; font-size:12.5px; font-weight:900; letter-spacing:-.2px;
+    color:#0B2A24; background:linear-gradient(180deg,#F7ECC9,#E7D08F); }
+  .jmcm-fill:active{ transform:translateY(1px); }
+  .jmg-code:placeholder-shown{ letter-spacing:normal; text-indent:0; font-size:13px; font-weight:800; }
+  .jmg-code::placeholder{ color:#A9A294; letter-spacing:normal; }
 
   /* ── ④ 복사·드래그·길게 누르기 방지 ── */
   body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
@@ -1978,9 +1995,14 @@ var JM_SEC = (function(){
     <p class="jmg-desc">
       상담 담당자가 문자로 안내한 <b>입장코드</b>를 넣어 주세요. 한 번 넣으면 <b>이 창을 닫을 때까지</b> 다른 매물을 눌러도 다시 묻지 않습니다.
     </p>
+    <div class="jmcm-hint">
+      <p class="jmcm-hinttop">🔑 고객 확인 코드 : <b>2925</b></p>
+      <p class="jmcm-hintsub">일반 고객 열람용 확인 코드는 <b>2925</b>입니다. 아래 칸에 그대로 넣으시면 매물 상세가 바로 열립니다.</p>
+      <button type="button" class="jmcm-fill" id="jmCodeFill">2925 자동 입력</button>
+    </div>
     <label class="jmg-lbl" for="jmCode">입장코드 (숫자 4~8자리)</label>
     <input id="jmCode" class="jmg-code" type="password" inputmode="numeric" autocomplete="off"
-           maxlength="8" placeholder="" aria-describedby="jmCodeErr">
+           maxlength="8" placeholder="확인 코드 2925 입력" aria-describedby="jmCodeErr">
     <button type="button" id="jmCodeGo" class="jmg-go">🔓 매물 확인하기</button>
     <p id="jmCodeErr" class="jmg-err" role="alert"></p>
     <div class="jmg-trywrap"><span>오답</span><div class="jmg-tries" id="jmTries" aria-hidden="true"></div><span>5회 시 잠금</span></div>
@@ -9304,6 +9326,15 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
     var x = document.getElementById("jmCodeClose");
     if (x) x.addEventListener("click", closeCodeModal);
     if (codeBtn) codeBtn.addEventListener("click", submitCode);
+    var fillBtn = document.getElementById("jmCodeFill");
+    if (fillBtn) fillBtn.addEventListener("click", function(){
+      if (!codeEl) return;
+      if (JM_SEC.waitLeft() > 0){ countdown(); return; }
+      codeEl.value = "2925";
+      codeEl.classList.remove("bad");
+      if (codeErr) codeErr.textContent = "";
+      try { codeEl.focus(); } catch (e){}
+    });
     if (codeEl){
       codeEl.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); submitCode(); } });
       codeEl.addEventListener("input", function(){
