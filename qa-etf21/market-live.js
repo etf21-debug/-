@@ -37,6 +37,28 @@
       "</div>";
   }
 
+  /* 📉 인버스 ETF 시세 카드 (지수가 내리면 오르는 구조) */
+  function invItemHTML(t) {
+    return '<button type="button" class="ivq-i" data-sym="' + esc(t.symbol) + '" data-idx="' + esc(t.idx || "") +
+      '" data-lev="' + esc(t.lev == null ? "" : t.lev) + '">' +
+      '<span class="ivq-h"><b class="ivq-t">' + esc(t.name) + '</b><i class="ivq-lv">' + esc(t.levText || "") + '</i></span>' +
+      '<span class="ivq-d">' + esc(t.idxName || t.desc || "") + '</span>' +
+      '<span class="ivq-b"><span class="ivq-v">' + esc(t.priceText) + '</span>' +
+      '<span class="ivq-c ' + trendCls(t.trend) + '">' + esc(t.changeText) + '</span></span>' +
+      '<span class="ivq-go">계산 →</span></button>';
+  }
+
+  function renderInverse(d) {
+    var box = $("ivqGrid");
+    if (!box) return false;
+    var inv = d && d.inverse;
+    if (!inv || !inv.items || !inv.items.length) return false;
+    box.innerHTML = inv.items.map(invItemHTML).join("");
+    var asof = $("ivqAsOf");
+    if (asof) asof.textContent = (d.updated_at_kst_text || inv.asofText || "") + " 기준";
+    return true;
+  }
+
   function setLive(kind, text) {
     var dot = $("mkLiveDot"), el = $("mkLiveText");
     if (dot) dot.className = "mk-live-dot" + (kind ? " " + kind : "");
@@ -56,6 +78,7 @@
     }
     var grid = $("mkGrid");
     if (grid) grid.innerHTML = d.tiles.map(tileHTML).join("");
+    renderInverse(d);
     return true;
   }
 
@@ -129,7 +152,7 @@
     if (btn) btn.addEventListener("click", function (e) { e.preventDefault(); fails = 0; fetchData(); });
   }
 
-  window.MarketPulse = { refresh: fetchData, render: render };
+  window.MarketPulse = { refresh: fetchData, render: render, renderInverse: renderInverse };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);

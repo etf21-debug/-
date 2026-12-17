@@ -1089,15 +1089,10 @@
 <meta name="apple-mobile-web-app-title" content="복리 연구소">
 
 <!-- ════════════════════════════════════════════════════════════════════════════
-     🛡️ SEC-GATE (2026-12-17) — wangpro 복리 연구소 · 학습용 보안 시스템
-     ① 입장코드 잠금(4자리) + 필수 면책 동의   ② 동적 워터마크(접속시각)
-     ③ 복사·우클릭·드래그·인쇄·개발자도구 차단
-     · 입장코드는 해시로만 저장합니다(코드 평문 없음). 담당자가 안내한 코드를 사용하세요.
+     🛡️ 열람 보호 (2026-12-18 입장코드 게이트 삭제 · 보호 장치는 유지)
+     ① 동적 워터마크(접속시각)   ② 복사·우클릭·드래그·인쇄·개발자도구 차단
      ════════════════════════════════════════════════════════════════════════════ -->
 <style>
-  html.sec-locked body > *:not(#secGate){ display:none !important; }
-  html.sec-locked body{ overflow:hidden !important; }
-  html.sec-open #secGate{ display:none !important; }
   body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
         -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
   body input, body textarea, body select{ -webkit-user-select:text; user-select:text; }
@@ -1109,139 +1104,10 @@
     background:linear-gradient(135deg,#FFF8E1,#FFF3CF); color:#0B2B26; font-size:12px; line-height:1.65; font-weight:600; }
   .edu-notice b{ font-weight:900; }
 
-  /* ① 잠금 게이트 */
-  #secGate{ position:fixed; inset:0; z-index:10080; overflow:auto; -webkit-overflow-scrolling:touch;
-    background:radial-gradient(120% 80% at 50% -10%, #145045 0%, #0D3B34 45%, #082923 100%);
-    display:flex; align-items:center; justify-content:center; padding:22px 16px calc(22px + env(safe-area-inset-bottom)); }
-  #secGate[hidden]{ display:none !important; }
-  .secg-card{ width:100%; max-width:400px; background:#FFFDF8; border:1px solid rgba(212,175,55,.55);
-    border-radius:20px; padding:22px 18px 18px; box-shadow:0 26px 70px rgba(3,14,12,.55), inset 0 1px 0 #fff;
-    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
-  .secg-brand{ display:flex; align-items:center; gap:9px; padding-bottom:12px; margin-bottom:14px; border-bottom:1px dashed #E4DCCB; }
-  .secg-mark{ width:34px; height:34px; border-radius:11px; display:grid; place-items:center; font-size:18px;
-    background:linear-gradient(150deg,#0D3B34,#145045); box-shadow:0 4px 12px rgba(13,59,52,.28); }
-  .secg-brand b{ display:block; font-size:13.5px; font-weight:900; color:#0D3B34; letter-spacing:-.3px; }
-  .secg-brand i{ display:block; font-style:normal; font-size:10.5px; font-weight:700; color:#8A8477; margin-top:1px; }
-  .secg-card h1{ margin:0 0 8px; font-size:19px; font-weight:900; letter-spacing:-.6px; color:#082923; }
-  .secg-desc{ margin:0 0 16px; font-size:12px; line-height:1.65; color:#5F5B51; font-weight:600; }
-  .secg-desc b{ color:#0D3B34; font-weight:900; }
-  .secg-lbl{ display:block; font-size:11px; font-weight:900; color:#0D3B34; letter-spacing:-.2px; margin:0 0 6px; }
-  .secg-code{ width:100%; text-align:center; letter-spacing:.85em; text-indent:.85em; font-size:26px; font-weight:900;
-    padding:12px 8px; border:2px solid #E4DCCB; border-radius:13px; background:#fff; color:#0D3B34; font-variant-numeric:tabular-nums; }
-  .secg-code:focus{ outline:none; border-color:#D4AF37; box-shadow:0 0 0 4px rgba(212,175,55,.16); }
-  .secg-code.bad{ border-color:#C85A53; box-shadow:0 0 0 4px rgba(200,90,83,.13); }
-
-  /* 🔑 입장 코드 안내 배지 + 자동 입력 (2026-12-17 · 코드 6386) */
-  .secg-hint{ margin:2px 0 15px; padding:12px 12px 11px; border-radius:14px;
-    background:linear-gradient(160deg,#0F4438,#0B3229 60%,#082923); border:1px solid rgba(212,175,55,.5);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.07); }
-  .secg-hinttop{ display:flex; align-items:center; justify-content:center; gap:7px; margin:0;
-    font-size:13px; font-weight:900; letter-spacing:-.3px; color:#FFF0BE; }
-  .secg-hinttop b{ display:inline-block; padding:3px 11px 4px; border-radius:9px; font-size:17px; font-weight:900;
-    letter-spacing:2px; text-indent:2px; color:#0B2A24; background:linear-gradient(180deg,#F3E3A6,#D4AF37);
-    box-shadow:0 3px 10px rgba(169,130,44,.34); font-variant-numeric:tabular-nums; }
-  .secg-hintsub{ margin:7px 0 0; font-size:11px; line-height:1.6; font-weight:700; text-align:center; color:#E7E0CE; }
-  .secg-hintsub b{ color:#FFE9A8; font-weight:900; }
-  .secg-fill{ display:block; width:100%; margin-top:9px; border:1px solid rgba(212,175,55,.65); border-radius:11px;
-    padding:10px 8px; cursor:pointer; font-size:12.5px; font-weight:900; letter-spacing:-.2px; color:#FFF0BE;
-    background:rgba(212,175,55,.18); font-family:inherit; }
-  .secg-fill:active{ transform:translateY(1px); }
-  .secg-agree{ display:flex; gap:9px; align-items:flex-start; margin:14px 0 4px; padding:11px 12px;
-    background:#FAF7F2; border:1px solid #EDE6D8; border-radius:12px; font-size:11.2px; line-height:1.6;
-    color:#4A473F; font-weight:700; cursor:pointer; }
-  .secg-agree input{ flex:0 0 auto; width:17px; height:17px; margin:1px 0 0; accent-color:#0D3B34; }
-  .secg-go{ width:100%; margin-top:14px; border:0; border-radius:13px; padding:14px 10px; cursor:pointer;
-    font-size:14.5px; font-weight:900; letter-spacing:-.3px; color:#0B2A24;
-    background:linear-gradient(180deg,#F0DC9A,#D4AF37); box-shadow:0 8px 20px rgba(169,130,44,.34); }
-  .secg-go:active{ transform:translateY(1px); }
-  .secg-go[disabled]{ filter:grayscale(.55); opacity:.72; cursor:default; }
-  .secg-err{ min-height:17px; margin:9px 0 0; font-size:11.5px; font-weight:900; color:#A8433C; text-align:center; line-height:1.5; }
-  .secg-note{ margin:12px 0 0; padding-top:11px; border-top:1px dashed #E4DCCB; font-size:10.5px; line-height:1.7; color:#8A8477; font-weight:600; }
-  .secg-trywrap{ display:flex; align-items:center; justify-content:center; gap:7px; margin:10px 0 0; font-size:10px; font-weight:800; color:#9C9486; }
-  .secg-tries{ display:flex; align-items:center; justify-content:center; gap:5px; }
-  .secg-dot{ width:7px; height:7px; border-radius:99px; background:#E4DCCB; }
-  .secg-dot.on{ background:#C85A53; }
-
-  /* ② 동적 워터마크 */
+  /* 동적 워터마크 — 게이트 없이 항상 표시 */
   #secWM{ position:fixed; inset:0; z-index:9999; pointer-events:none; user-select:none;
-    background-repeat:repeat; opacity:.62; display:none; }
-  html.sec-open #secWM{ display:block; }
-
-  /* 열람 중 안내 띠 */
-  .sec-banner{ margin:0; padding:7px 12px; background:linear-gradient(180deg,#0D3B34,#123F36); color:#E8CE86;
-    font-size:10.5px; font-weight:800; letter-spacing:-.2px; text-align:center; border-bottom:1px solid rgba(212,175,55,.45);
-    font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif; }
-  .sec-banner b{ color:#FFF0BE; font-weight:900; }
-  .sec-lockmini{ border:0; background:rgba(212,175,55,.16); color:#F0DC9A; font-size:11px; font-weight:900;
-    border-radius:9px; padding:4px 8px; margin-left:8px; cursor:pointer; }
+    background-repeat:repeat; opacity:.62; display:block; }
 </style>
-<script>
-/* 🛡️ SEC 코어 — head에서 즉시 실행되어 첫 화면 전에 잠금 여부를 결정 */
-var SEC = (function(){
-  "use strict";
-  /* 2026-12-17 : 입장코드 6386 (이전 2925는 차단 — 이 해시 하나만 통과) */
-  var CODE_HASH = "5816ea2947f3ea97";
-  var OPEN_KEY = "etf21_sec_open_2026";
-  var CONSENT_KEY = "etf21_sec_consent_2026";
-  var FAIL_KEY = "etf21_sec_fail_2026";
-  var UNTIL_KEY = "etf21_sec_until_2026";
-
-  function hash(str){
-    str = String(str || "");
-    var h1 = 0x811c9dc5 >>> 0, h2 = 0x1000193 >>> 0, i, c;
-    for (i = 0; i < str.length; i++){
-      c = str.charCodeAt(i);
-      h1 = (h1 ^ c) >>> 0; h1 = Math.imul(h1, 0x01000193) >>> 0;
-      h2 = (h2 ^ ((c + i) & 0xffffffff)) >>> 0;
-      h2 = (((h2 << 5) | (h2 >>> 27)) >>> 0); h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
-    }
-    for (i = 0; i < 8; i++){
-      h1 = (h1 ^ ((h2 + i) & 0xffffffff)) >>> 0;
-      h1 = (((h1 << 7) | (h1 >>> 25)) >>> 0); h1 = Math.imul(h1, 0x9e3779b1) >>> 0;
-      h2 = (h2 ^ h1) >>> 0;
-    }
-    return ("00000000" + h1.toString(16)).slice(-8) + ("00000000" + h2.toString(16)).slice(-8);
-  }
-  function ls(k, v){
-    try{ if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){}
-    return null;
-  }
-  function ss(k, v){
-    try{ if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); }catch(e){}
-    return null;
-  }
-  function p2(n){ return (n < 10 ? "0" : "") + n; }
-  function stamp(d){ d = d || new Date(); return d.getFullYear() + "-" + p2(d.getMonth()+1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()); }
-  function isOpen(){ return ss(OPEN_KEY) === "1"; }
-  function waitLeft(){ var until = parseInt(ls(UNTIL_KEY) || "0", 10), left = Math.ceil((until - Date.now()) / 1000); return left > 0 ? left : 0; }
-  function fails(){ return parseInt(ls(FAIL_KEY) || "0", 10); }
-  function resetFails(){ ls(FAIL_KEY, null); ls(UNTIL_KEY, null); }
-  function fail(){
-    var n = fails() + 1; ls(FAIL_KEY, String(n));
-    var wait = 0;
-    if (n >= 10) wait = 600; else if (n >= 7) wait = 300; else if (n >= 5) wait = 60;
-    if (wait) ls(UNTIL_KEY, String(Date.now() + wait * 1000));
-    return { n: n, wait: wait };
-  }
-  function enter(code, agree){
-    code = String(code || "").replace(/\D/g, "");
-    if (!agree) return { ok: false, reason: "agree" };
-    if (code.length !== 4) return { ok: false, reason: "len" };
-    if (waitLeft() > 0) return { ok: false, reason: "wait" };
-    if (hash(code) !== CODE_HASH){ var f = fail(); return { ok: false, reason: "code", n: f.n, wait: f.wait }; }
-    ss(OPEN_KEY, "1"); ss(CONSENT_KEY, stamp()); resetFails();
-    return { ok: true };
-  }
-  function lock(){ ss(OPEN_KEY, null); ss(CONSENT_KEY, null); location.reload(); }
-  function consentAt(){ return ss(CONSENT_KEY) || ""; }
-
-  var root = document.documentElement;
-  if (isOpen()) root.classList.add("sec-open"); else root.classList.add("sec-locked");
-
-  return { hash: hash, isOpen: isOpen, enter: enter, fail: fail, fails: fails, waitLeft: waitLeft,
-           resetFails: resetFails, consentAt: consentAt, lock: lock, stamp: stamp };
-})();
-</script>
 
 <style id="wpb-css">
 /* ===== 📣 상단 고정 우미린 분양 배너 (wangpro · 2026-12-18) ===== */
@@ -1824,42 +1690,64 @@ body.adm-open{overflow:hidden}
 @media (prefers-color-scheme:dark){.aia-add{background:#3A341F;color:#F6E3AB;border-color:rgba(212,175,55,.5)}}
 @media (min-width:560px){.aia-card{padding:16px 18px 14px}.aia-title{font-size:17px}}
 </style>
+<style id="wpl-css">
+/* ===== 🎓 왕교수 무료 강의 신청 배너 (2026-12-18 복원 · 세 번째 핵심 업무) ===== */
+.wpl-card{position:relative;display:block;overflow:hidden;margin:0 0 14px;padding:14px 15px 13px;border-radius:16px;
+  background:linear-gradient(135deg,#0B3B33 0%,#0F5248 52%,#146B5E 100%);
+  border:1.5px solid rgba(212,175,55,.62);
+  box-shadow:0 14px 30px -20px rgba(8,41,35,.8),inset 0 1px 0 rgba(255,255,255,.08);
+  color:#EAF6F2;color-scheme:only dark;forced-color-adjust:none}
+.wpl-card::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#D4AF37 0%,#FFCDBC 50%,#D4AF37 100%)}
+.wpl-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 7px}
+.wpl-badge{flex:0 0 auto;font-size:10.5px;font-weight:900;letter-spacing:-.01em;color:#0B241E;-webkit-text-fill-color:#0B241E;
+  background:linear-gradient(135deg,#FFE9A8,#D4AF37 70%,#B58B2A);border-radius:6px;padding:2.5px 7px}
+.wpl-no{font-size:10.6px;font-weight:800;letter-spacing:-.01em;color:#FFCDBC;-webkit-text-fill-color:#FFCDBC}
+.wpl-title{margin:0;font-size:17.5px;font-weight:900;line-height:1.25;letter-spacing:-.03em;color:#FFFFFF;-webkit-text-fill-color:#FFFFFF;word-break:keep-all}
+.wpl-sub{margin:5px 0 9px;font-size:11.6px;font-weight:700;line-height:1.55;color:#B9DCCF;-webkit-text-fill-color:#B9DCCF;word-break:keep-all}
+.wpl-sub b{color:#FFE9A8;-webkit-text-fill-color:#FFE9A8;font-weight:900}
+.wpl-tags{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 10px;padding:0;list-style:none}
+.wpl-tags li{font-size:10.4px;font-weight:800;line-height:1.2;padding:3px 8px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.38);color:#DCEBE2;-webkit-text-fill-color:#DCEBE2}
+.wpl-actions{display:grid;gap:7px}
+.wpl-btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:12px 10px;border-radius:11px;
+  font-size:13.4px;font-weight:900;letter-spacing:-.02em;line-height:1.2;text-align:center;text-decoration:none;
+  border:1px solid #FFE9A8;background-color:#F5D576;background-image:linear-gradient(135deg,#FFE9A8 0%,#F7CD4E 52%,#D4AF37 100%);
+  color:#0B241E;-webkit-text-fill-color:#0B241E;forced-color-adjust:none;
+  box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55)}
+.wpl-btn:active{transform:scale(.995);filter:brightness(.97)}
+.wpl-btn.call{background:rgba(255,255,255,.07);background-image:none;border:1.5px solid rgba(212,175,55,.68);
+  color:#FFE9A8;-webkit-text-fill-color:#FFE9A8;box-shadow:none}
+.wpl-fine{margin:8px 0 0;font-size:10.3px;font-weight:700;line-height:1.5;color:#9FD9C6;-webkit-text-fill-color:#9FD9C6;word-break:keep-all}
+@media (min-width:520px){.wpl-actions{grid-template-columns:1.3fr 1fr}.wpl-title{font-size:19px}}
+@media (prefers-color-scheme:dark){.wpl-card{border-color:#E7C766;box-shadow:0 14px 32px -20px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.09)}}
+</style>
+<style id="ivq-css">
+/* ===== 📉 인버스 ETF 시세 카드 (2026-12-18 복원) ===== */
+.ivq-card{margin:0 0 14px}
+.ivq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 7px}
+.ivq-title{font-size:14px;font-weight:900;letter-spacing:-.02em;color:var(--text);line-height:1.3}
+.ivq-title span{font-size:10.5px;font-weight:800;color:var(--text-muted);margin-left:4px}
+.ivq-sub{font-size:11px;font-weight:700;color:var(--text-muted);line-height:1.5;margin:3px 0 0;word-break:keep-all}
+.ivq-asof{font-size:10.5px;font-weight:800;color:var(--gold)}
+.ivq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (min-width:600px){.ivq-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ivq-i{display:grid;gap:1px;text-align:left;font-family:inherit;cursor:pointer;
+  background:var(--surface-2);border:1px solid rgba(212,175,55,.4);border-radius:11px;padding:8px 9px;min-width:0;color:var(--text)}
+.ivq-i:active{transform:scale(.99)}
+.ivq-h{display:flex;align-items:center;gap:4px;min-width:0}
+.ivq-t{font-size:11.6px;font-weight:900;letter-spacing:-.02em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ivq-lv{flex:0 0 auto;font-size:9.6px;font-weight:900;color:#0B241E;background:linear-gradient(135deg,#FFE9A8,#D4AF37);border-radius:5px;padding:1px 5px}
+.ivq-d{font-size:9.8px;font-weight:700;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ivq-b{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:2px}
+.ivq-v{font-size:13px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ivq-c{font-size:10.4px;font-weight:800;font-variant-numeric:tabular-nums}
+.ivq-go{font-size:9.8px;font-weight:900;color:var(--primary);margin-top:2px}
+.ivq-foot{margin:8px 0 0;font-size:10.3px;line-height:1.55;font-weight:600;color:var(--text-muted);word-break:keep-all}
+.ivq-foot b{color:var(--text);font-weight:900}
+</style>
 </head>
 <body>
-<!-- ① 🛡️ 입장코드 + 면책 동의 게이트 (잠금 상태에서는 이 화면만 보입니다) -->
-<div id="secGate" role="dialog" aria-modal="true" aria-labelledby="secGateTitle">
-  <div class="secg-card">
-    <div class="secg-brand">
-      <span class="secg-mark" aria-hidden="true">📈</span>
-      <span><b>wangpro 복리 연구소</b><i>학습용 수치 시뮬레이션</i></span>
-    </div>
-    <h1 id="secGateTitle">🔒 학습용 시뮬레이터 입장 확인</h1>
-    <p class="secg-desc">
-      이 화면은 <b>복리·적립의 수치 관계를 공부하기 위한 학습 도구</b>입니다.
-      <b>4자리 입장코드</b>를 넣고 아래 <b>면책 동의</b>에 체크해 주세요. 코드와 동의가 모두 확인되어야 열립니다.
-    </p>
-    <div class="secg-hint">
-      <p class="secg-hinttop">🔑 입장 코드 : <b>6386</b></p>
-      <p class="secg-hintsub">방문자 안내용 코드는 <b>6386</b>입니다. 아래 버튼을 누르면 자동으로 입력되고, <b>면책 동의</b>에 체크한 뒤 <b>확인하고 입장</b>을 누르면 바로 열립니다.</p>
-      <button type="button" class="secg-fill" id="secAutoFill">6386 자동 입력</button>
-    </div>
-    <label class="secg-lbl" for="secCode">입장코드 (숫자 4자리)</label>
-    <input id="secCode" class="secg-code" type="password" inputmode="numeric" autocomplete="off"
-           maxlength="4" placeholder="" aria-describedby="secErr">
-    <label class="secg-agree" for="secAgree">
-      <input type="checkbox" id="secAgree">
-      <span>본 계산기는 단순 복리·수치 시뮬레이션 학습 도구이며 투자 자문·권유·원금 보장이 아니며, 무단 복제·수집을 금지함에 동의합니다</span>
-    </label>
-    <button type="button" id="secEnter" class="secg-go">🔓 확인하고 입장</button>
-    <p id="secErr" class="secg-err" role="alert"></p>
-    <div class="secg-trywrap"><span>오답</span><div class="secg-tries" id="secTries" aria-hidden="true"></div><span>5회 시 잠금</span></div>
-    <p class="secg-note">
-      · 입장 코드는 <b>6386</b>이며, 위의 <b>6386 자동 입력</b> 버튼으로 한 번에 넣을 수 있습니다.<br>
-      · 열람 화면에는 접속시각이 워터마크로 표시되고, 복사·우클릭·인쇄가 제한됩니다.
-    </p>
-  </div>
-</div>
-<!-- ② 워터마크 레이어 (잠금 해제 뒤 채워집니다) -->
+<!-- ② 워터마크 레이어 (접속시각이 계속 갱신됩니다) -->
 <div id="secWM" aria-hidden="true"></div>
 <!-- 📣 상단 고정 분양 배너 — 여수 소제 중흥S-클래스 우미린 (2026-12-18) -->
 <a class="wpb" id="wpbUmi" href="https://wangpro.kr/" target="_blank" rel="noopener" aria-label="여수 소제 중흥S-클래스 우미린 분양 — 30초 잔여세대 확인 (새 창 열림)"><span class="wpb-in"><span class="wpb-main"><span class="wpb-badge"><span class="wpb-dot" aria-hidden="true"></span>🔥 2026 최우선 핵심 · 여수 소제</span><span class="wpb-title">여수 소제 중흥S-클래스 우미린 <span class="wpb-q">— 왜 지금 문의가 몰릴까?</span></span></span><span class="wpb-cta">30초 잔여세대 확인<span class="wpb-arr" aria-hidden="true">›</span></span><span class="wpb-bene">분양가상한제 · 계약금 <b>1,000만 원</b>(입주 시까지) · 중도금 <b>전액 무이자</b></span></span><span class="wpb-shine" aria-hidden="true"></span></a>
@@ -1933,6 +1821,24 @@ body.adm-open{overflow:hidden}
     <button type="button" class="qb" onclick="openEtfMapModal('map')"><span class="qb-ico">🗺️</span><span>ETF 구조 맵</span></button>
     <button type="button" class="qb qb-gold" onclick="openSamsungGuideModal()" aria-haspopup="dialog" aria-controls="samsungGuideModal"><span class="qb-ico">🏦</span><span>삼성증권 계좌개설</span><small class="qb-sub">비대면 5단계</small></button>
   </nav>
+
+  <!-- 🎓 왕교수 무료 주식·재테크 강의 신청 — 세 번째 핵심 업무 (2026-12-18 복원) -->
+  <section class="wpl-card" id="lectureSection" aria-labelledby="wplTitle">
+    <div class="wpl-top">
+      <span class="wpl-badge">🎓 세 번째 핵심 업무</span>
+      <span class="wpl-no">개인 · 단체 · 기관 · 학교 · 아파트 문화센터</span>
+    </div>
+    <h2 class="wpl-title" id="wplTitle">왕교수 무료 주식·재테크 강의 신청</h2>
+    <p class="wpl-sub">계산기로 확인한 복리를 <b>강의실에서</b> 함께 봅니다. 일정만 맞으면 찾아가는 <b>무료 특강</b>도 가능 — 2027년 3월 정규 강의를 준비하고 있어요.</p>
+    <ul class="wpl-tags">
+      <li>주식 적립·복리</li><li>레버리지·인버스 변동성</li><li>ISA·연금저축 절세</li><li>부동산 청약·분양</li>
+    </ul>
+    <div class="wpl-actions">
+      <a class="wpl-btn" href="https://forms.gle/tSDnLa1L9hhQfvbJA" target="_blank" rel="noopener">🎓 무료 강의 신청 (신청서 30초)</a>
+      <a class="wpl-btn call" href="tel:061-684-2220">📞 061-684-2220</a>
+    </div>
+    <p class="wpl-fine">접수는 담당자(왕교수 · 투자권유대행인 TS 0406)가 확인 후 연락드립니다. 특정 종목·상품의 매수·매도 권유가 아닙니다.</p>
+  </section>
 
   <!-- ☯️ 주역으로 풀어보는 나의 주식운세 + 🔮 타로 · 🧠 MBTI 바로가기 — 배너 카드 (2026-12-18) -->
   <div class="wpf-card">
@@ -2184,7 +2090,7 @@ body.adm-open{overflow:hidden}
   <div class="step-head" id="simSection">
     <span class="sh-no">1</span>
     <div style="min-width:0;">
-      <div class="sh-t">주요 시장 지표 + 레버리지 수치 시뮬레이터</div>
+      <div class="sh-t">주요 시장 지표 + 레버리지·인버스 수치 시뮬레이터</div>
       <div class="sh-d">지수·종목과 배율, 기간, 납입금을 고르면 과거 데이터로 단순 계산한 수치가 아래에 표시됩니다. (학습용 · 투자 권유 아님)</div>
     </div>
   </div>
@@ -2218,6 +2124,25 @@ body.adm-open{overflow:hidden}
       <div class="mk-foot">날짜는 연준·BLS 공식 발표 일정 기준(2026-12-13 확인)입니다. 발표 일정은 시장 변동성과 관련된 참고 정보일 뿐, 매매 권유가 아닙니다.</div>
     </details>
     <div class="mk-foot" style="margin-top:8px;">🔄 한국·미국 장중에는 30분마다 새 시세를 자동으로 받아 두고, 이 화면은 열 때마다 · 60초마다 다시 받아옵니다. (장 마감 뒤에는 최근 종가 기준)</div>
+  </section>
+
+
+  <!-- 📉 인버스 ETF 시세 (지수가 내리면 오르는 구조) — 시세는 market-data.json · 30분 자동 갱신 -->
+  <section class="card ivq-card" id="inverseQuotes" aria-labelledby="ivqTitle">
+    <div class="ivq-head">
+      <div style="min-width:0">
+        <div class="ivq-title" id="ivqTitle">📉 인버스 ETF 시세 <span>미국 · 한국(-3·-2·-1배)</span></div>
+        <p class="ivq-sub">지수가 내리면 오르는 구조 — 종목을 누르면 그 지수·인버스 배율로 계산기가 세팅됩니다. (참고용 · 투자 권유 아님)</p>
+      </div>
+      <span class="ivq-asof" id="ivqAsOf">불러오는 중…</span>
+    </div>
+    <div class="ivq-grid" id="ivqGrid">
+      <div class="ivq-i"><span class="ivq-h"><b class="ivq-t">SQQQ</b><i class="ivq-lv">-3배</i></span><span class="ivq-d">나스닥100</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></div>
+      <div class="ivq-i"><span class="ivq-h"><b class="ivq-t">SOXS</b><i class="ivq-lv">-3배</i></span><span class="ivq-d">반도체</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></div>
+      <div class="ivq-i"><span class="ivq-h"><b class="ivq-t">SPXS</b><i class="ivq-lv">-3배</i></span><span class="ivq-d">S&P500</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></div>
+      <div class="ivq-i"><span class="ivq-h"><b class="ivq-t">KODEX 인버스</b><i class="ivq-lv">-1배</i></span><span class="ivq-d">한국(근사)</span><span class="ivq-b"><span class="ivq-v">–</span><span class="ivq-c mk-flat">–</span></span><span class="ivq-go">계산 →</span></div>
+    </div>
+    <p class="ivq-foot">※ 여러 날 쌓이면 <b>음의 복리(변동성 손실)</b>로 지수와 정확히 반대가 되지 않습니다. 하루에 지수가 크게 오르면 -3배는 그날 크게 잃으니 <b>장기 적립용이 아닙니다</b>. 시세는 참고용이며 지연·오류가 있을 수 있습니다.</p>
   </section>
 
   <div class="layout">
@@ -2263,12 +2188,15 @@ body.adm-open{overflow:hidden}
       </div>
 
       <div class="field">
-        <div class="label"><span>레버리지</span></div>
+        <div class="label"><span>레버리지 · 인버스</span></div>
         <select id="levSelect" onchange="onLevChange()">
           <option value="1" selected>1배 (원지수)</option>
           <option value="2">2배 (지수 2배 가정)</option>
           <option value="3">3배 (지수 3배 가정)</option>
           <option value="all">모두 비교 (1배·2배·3배)</option>
+          <option value="-1">📉 인버스 1배 (지수 -1배 가정)</option>
+          <option value="-2">📉 인버스 2배 (지수 -2배 가정)</option>
+          <option value="-3">📉 인버스 3배 (지수 -3배 가정)</option>
         </select>
       </div>
 
@@ -2658,15 +2586,15 @@ const FED_RATE = {
   2020:0.37,2021:0.08,2022:1.68,2023:5.02,2024:5.14,2025:4.33,2026:4.00
 };
 const IDX_META = {
-  IXIC: { name: "나스닥", desc: "나스닥 100 (QQQ·QLD·TQQQ)", div: 0.8, etfs: { 1: "QQQ", 2: "QLD", 3: "TQQQ" } },
-  GSPC: { name: "S&P500", desc: "S&P 500 (SPY·SSO·UPRO)", div: 1.5, etfs: { 1: "SPY", 2: "SSO", 3: "UPRO" } },
-  DJI:  { name: "다우존스", desc: "다우 30 (DIA·DDM·UDOW)", div: 2.0, etfs: { 1: "DIA", 2: "DDM", 3: "UDOW" } },
-  SOX:  { name: "반도체", desc: "반도체 (SOXX·USD·SOXL)", div: 0.9, etfs: { 1: "SOXX", 2: "USD", 3: "SOXL" } },
-  GDX:  { name: "금광주", desc: "금광 지수 (GDX·NUGT·GDXU)", div: 0.6, etfs: { 1: "GDX", 2: "NUGT", 3: "GDXU" } },
-  HSCE: { name: "중국 H지수", desc: "항셍 H지수 (FXI·XPP·YINN)", div: 2.5, etfs: { 1: "H지수", 2: "XPP", 3: "YINN" } },
-  EWY:  { name: "한국 지수", desc: "MSCI 한국 (EWY·한국2배·KORU)", div: 1.8, etfs: { 1: "EWY", 2: "한국2배", 3: "KORU" } },
+  IXIC: { name: "나스닥", desc: "나스닥 100 (QQQ·QLD·TQQQ · 인버스 PSQ·QID·SQQQ)", div: 0.8, etfs: { 1: "QQQ", 2: "QLD", 3: "TQQQ" }, inv: { 1: "PSQ", 2: "QID", 3: "SQQQ" } },
+  GSPC: { name: "S&P500", desc: "S&P 500 (SPY·SSO·UPRO · 인버스 SH·SDS·SPXU)", div: 1.5, etfs: { 1: "SPY", 2: "SSO", 3: "UPRO" }, inv: { 1: "SH", 2: "SDS", 3: "SPXU" } },
+  DJI:  { name: "다우존스", desc: "다우 30 (DIA·DDM·UDOW · 인버스 DOG·DXD·SDOW)", div: 2.0, etfs: { 1: "DIA", 2: "DDM", 3: "UDOW" }, inv: { 1: "DOG", 2: "DXD", 3: "SDOW" } },
+  SOX:  { name: "반도체", desc: "반도체 (SOXX·USD·SOXL · 인버스 SSG·SOXS)", div: 0.9, etfs: { 1: "SOXX", 2: "USD", 3: "SOXL" }, inv: { 1: "—", 2: "SSG", 3: "SOXS" } },
+  GDX:  { name: "금광주", desc: "금광 지수 (GDX·NUGT·GDXU · 인버스 DGZ·DZZ·JDST)", div: 0.6, etfs: { 1: "GDX", 2: "NUGT", 3: "GDXU" }, inv: { 1: "DGZ", 2: "DZZ", 3: "JDST" } },
+  HSCE: { name: "중국 H지수", desc: "항셍 H지수 (FXI·XPP·YINN · 인버스 YANG)", div: 2.5, etfs: { 1: "H지수", 2: "XPP", 3: "YINN" }, inv: { 1: "—", 2: "—", 3: "YANG" } },
+  EWY:  { name: "한국 지수", desc: "MSCI 한국 (EWY·한국2배·KORU · 인버스 KODEX 인버스로 근사)", div: 1.8, etfs: { 1: "EWY", 2: "한국2배", 3: "KORU" }, inv: { 1: "KODEX 인버스", 2: "인버스2X", 3: "—" } },
   // 🇺🇸 미국채 20년+ — TLT는 분배금 포함 조정 종가라 div는 0(이중 계상 방지). 2배 UBT·3배 TMF는 가정 계산
-  TLT:  { name: "미국채 20년+", desc: "미국채 20년+ (TLT·UBT·TMF, 분배금 포함 조정 종가)", div: 0, etfs: { 1: "TLT", 2: "UBT", 3: "TMF" } },
+  TLT:  { name: "미국채 20년+", desc: "미국채 20년+ (TLT·UBT·TMF · 인버스 TBF·TBT·TMV)", div: 0, etfs: { 1: "TLT", 2: "UBT", 3: "TMF" }, inv: { 1: "TBF", 2: "TBT", 3: "TMV" } },
 
   // 🇺🇸 나스닥100 대표 종목 — 종가·수익률은 배당·분할 조정 종가(총수익) 기준이라 div는 0으로 둔다(이중 계상 방지)
   NVDA:  { name: "엔비디아", ticker: "NVDA", type: "stock", desc: "나스닥100 대표 종목 · 엔비디아 (NVDA, 조정 종가)", div: 0, etfs: { 1: "NVDA", 2: "NVDA 2배", 3: "NVDA 3배" } },
@@ -2849,10 +2777,14 @@ function syncUI() {
   const etfs = IDX_META[state.idx].etfs;
   const stockSel = isStockIdx(state.idx);
   const levSel = document.getElementById("levSelect");
+  const invEtfs = IDX_META[state.idx].inv || {};
   levSel.options[0].textContent = stockSel ? `${etfs[1]} (원주식, 1배)` : `${etfs[1]} (1배 원지수)`;
   levSel.options[1].textContent = stockSel ? `${etfs[1]} 2배 (가정)` : `${etfs[2]} (2배 레버리지 가정)`;
   levSel.options[2].textContent = stockSel ? `${etfs[1]} 3배 (가정)` : `${etfs[3]} (3배 레버리지 가정)`;
   levSel.options[3].textContent = stockSel ? `모두 비교 (${etfs[1]} 1·2·3배)` : `모두 비교 (${etfs[1]}·${etfs[2]}·${etfs[3]})`;
+  levSel.options[4].textContent = stockSel ? `${etfs[1]} 인버스 1배 (가정)` : `📉 인버스 1배 · ${invEtfs[1] || "—"} (지수 -1배 가정)`;
+  levSel.options[5].textContent = stockSel ? `${etfs[1]} 인버스 2배 (가정)` : `📉 인버스 2배 · ${invEtfs[2] || "—"} (지수 -2배 가정)`;
+  levSel.options[6].textContent = stockSel ? `${etfs[1]} 인버스 3배 (가정)` : `📉 인버스 3배 · ${invEtfs[3] || "—"} (지수 -3배 가정)`;
   levSel.value = state.lev;
   document.getElementById("startDate").value = state.startDate;
   document.getElementById("endDate").value = state.endDate;
@@ -2901,6 +2833,30 @@ function selectIdx(idx) {
   saveState(); syncUI(); runAll();
 }
 function selectInv(inv) { state.inv = inv; saveState(); syncUI(); runAll(); }
+
+/* 📉 인버스 ETF 시세 카드 → 계산기를 그 지수·인버스 배율로 세팅 */
+function ivqPick(el) {
+  if (!el || !el.getAttribute) return;
+  const idx = el.getAttribute("data-idx") || "";
+  const lev = Number(el.getAttribute("data-lev"));
+  const sym = el.getAttribute("data-sym") || "";
+  if (!idx || !IDX_META[idx] || !lev) return;
+  state.idx = idx;
+  state.divYield = IDX_META[idx].div;
+  state.lev = String(lev);
+  state.dipTrigger = 40;
+  const minD = getFirstValidDate(idx);
+  if (!state.startDate || state.startDate < minD) state.startDate = minD;
+  saveState(); syncUI(); runAll();
+  scrollToId("simSection");
+  if (typeof showShareToast === "function") {
+    showShareToast(sym + " · " + IDX_META[idx].name + " 인버스 " + Math.abs(lev) + "배로 계산기를 세팅했어요");
+  }
+}
+document.addEventListener("click", function (e) {
+  const b = (e.target && e.target.closest) ? e.target.closest(".ivq-i") : null;
+  if (b && b.getAttribute("data-idx")) ivqPick(b);
+});
 function selectBbt(bbt) { state.bbt = bbt; saveState(); syncUI(); runAll(); }
 function setCmpMode(m) { state.cmpMode = m; saveState(); syncUI(); renderCompare(); }
 function setAmt(id, v) { document.getElementById(id).value = v; onInputChange(); }
@@ -2937,8 +2893,9 @@ function renderQuickAmts() {
 
 function onLevChange() {
   state.lev = document.getElementById("levSelect").value;
-  if (state.lev === "1") state.dipTrigger = 20;
-  else if (state.lev === "2") state.dipTrigger = 30;
+  const lv = Number(state.lev);
+  if (lv === 1) state.dipTrigger = 20;
+  else if (lv === 2) state.dipTrigger = 30;
   else state.dipTrigger = 40;
   saveState(); syncUI(); runAll();
 }
@@ -2970,32 +2927,65 @@ function onInputChange() {
 
 function isStockIdx(key) { return IDX_META[key].type === "stock"; }
 
+// 📉 인버스(-1·-2·-3배) 를 함께 다루는 공통 표기
+function isInvLev(lev) { return Number(lev) < 0; }
+// "1배" · "3배" · "인버스 3배"
+function levTag(lev) {
+  const n = Number(lev);
+  if (n < 0) return `인버스 ${Math.abs(n)}배`;
+  return `${n}배`;
+}
+// 그 지수·배율의 대표 티커 (인버스는 inv 표에서)
+function levTicker(key, lev) {
+  const m = IDX_META[key];
+  const n = Number(lev);
+  if (n < 0) return (m.inv && m.inv[Math.abs(n)]) || "인버스";
+  return m.etfs[n];
+}
+
 // 차트 범례·비교표에 쓰는 배율별 이름
 function levLongLabel(key, lev) {
   const m = IDX_META[key];
-  if (isStockIdx(key)) return lev === 1 ? `${m.ticker} (원주식)` : `${m.ticker} ${lev}배 (가정)`;
-  return `${m.etfs[lev]} (${lev}배)`;
+  const n = Number(lev);
+  if (isStockIdx(key)) {
+    if (n === 1) return `${m.ticker} (원주식)`;
+    return n < 0 ? `${m.ticker} 인버스 ${Math.abs(n)}배 (가정)` : `${m.ticker} ${n}배 (가정)`;
+  }
+  return n < 0 ? `${levTicker(key, n)} (지수 -${Math.abs(n)}배)` : `${levTicker(key, n)} (${n}배)`;
 }
 
 // 같은 배율 비교표 줄 이름 (종목명 + 배율)
 function levCompareLabel(key, lev) {
   const m = IDX_META[key];
-  if (isStockIdx(key)) return lev === 1 ? `${m.ticker} (${m.name} 원주식)` : `${m.ticker} ${lev}배 (${m.name}, 가정)`;
-  return `${m.etfs[lev]} (${m.name} ${lev}배)`;
+  const n = Number(lev);
+  if (isStockIdx(key)) {
+    if (n === 1) return `${m.ticker} (${m.name} 원주식)`;
+    return n < 0 ? `${m.ticker} 인버스 ${Math.abs(n)}배 (${m.name}, 가정)` : `${m.ticker} ${n}배 (${m.name}, 가정)`;
+  }
+  return n < 0 ? `${levTicker(key, n)} (${m.name} 인버스 ${Math.abs(n)}배)` : `${levTicker(key, n)} (${m.name} ${n}배)`;
 }
 
 // 전체 지수·종목 비교표 줄 이름
 function idxCompareLabel(key, lev) {
   const m = IDX_META[key];
-  if (isStockIdx(key)) return lev === 1 ? `${m.ticker} (${m.name})` : `${m.ticker} ${lev}배 (${m.name})`;
-  return `${m.etfs[lev]} (${m.name} ${lev}배)`;
+  const n = Number(lev);
+  if (isStockIdx(key)) {
+    if (n === 1) return `${m.ticker} (${m.name})`;
+    return n < 0 ? `${m.ticker} 인버스 ${Math.abs(n)}배 (${m.name})` : `${m.ticker} ${n}배 (${m.name})`;
+  }
+  return n < 0 ? `${levTicker(key, n)} (${m.name} 인버스 ${Math.abs(n)}배)` : `${levTicker(key, n)} (${m.name} ${n}배)`;
 }
 
 // 쇼츠·제목용 이름
 function displayName(key, lev) {
   const m = IDX_META[key];
-  if (isStockIdx(key)) return lev === 1 ? `${m.name}(${m.ticker})` : `${m.name}(${m.ticker}) ${lev}배`;
-  return m.etfs[lev];
+  const n = Number(lev);
+  if (isStockIdx(key)) {
+    if (n === 1) return `${m.name}(${m.ticker})`;
+    return n < 0 ? `${m.name}(${m.ticker}) 인버스 ${Math.abs(n)}배` : `${m.name}(${m.ticker}) ${n}배`;
+  }
+  if (n < 0) return `${m.name} 인버스 ${Math.abs(n)}배`;
+  return m.etfs[n];
 }
 
 function getFirstValidDate(idxKey) {
@@ -3046,7 +3036,8 @@ function calcXIRR(cashflows, endDateStr, finalVal) {
 function simulate(idxKey, levNum, startDate, endDate, opts={}) {
   const dates = DATA.dates;
   const prices = DATA.series[idxKey];
-  const useDiv = opts.useDiv ?? state.useDiv;
+  // 📉 인버스 가정 계산에는 분배금 재투자를 넣지 않는다(숏·인버스 상품의 배당 구조가 다름)
+  const useDiv = (Number(levNum) < 0) ? false : (opts.useDiv ?? state.useDiv);
   const divYield = (opts.divYield ?? state.divYield) / 100;
   const divFreq = opts.divFreq ?? state.divFreq;
   const inv = opts.inv ?? state.inv;
@@ -3218,7 +3209,7 @@ function renderShortsCta() {
   const meta = IDX_META[state.idx];
   const levTxt = state.lev === "all"
     ? "1·2·3배 모두비교"
-    : (state.lev === "1" ? `${displayName(state.idx, 1)} (1배)` : `${displayName(state.idx, Number(state.lev))} (${state.lev}배 가정)`);
+    : (state.lev === "1" ? `${displayName(state.idx, 1)} (1배)` : `${displayName(state.idx, Number(state.lev))} (${levTag(state.lev)} 가정)`);
   const freq = state.dcaFreq === "monthly" ? "매월" : (state.dcaFreq === "daily" ? "매일" : "매년");
   const plan = state.inv === "lump"
     ? `거치 ${fmtExactWon(state.initAmount)}`
@@ -5432,7 +5423,7 @@ document.addEventListener('keydown', function (e) {
     <div class="emm-head">
       <div>
         <strong id="etfMapHeadTitle">🗺️ 한눈에 보는 미국 ETF 맵</strong>
-        <small>1배 · 2배 · 3배 · 인버스 구조 안내 · 티커를 누르면 계산기로 연결</small>
+        <small>1배 · 2배 · 3배 · 📉 인버스(-1·-2·-3배) 계산 · 티커를 누르면 계산기로 연결</small>
       </div>
       <button type="button" class="emm-close" onclick="closeEtfMapModal()">✕ 닫기</button>
     </div>
@@ -5455,8 +5446,9 @@ document.addEventListener('keydown', function (e) {
           <strong>중국</strong> FXI·XPP·YINN은 이 계산기의 ‘중국 H지수(HSCE)’ 데이터로 근사해 계산합니다.
         </div>
         <div class="emm-note hidden" data-edir-note="inv">
-          <strong>인버스(하락)는 계산하지 않습니다.</strong> 인버스 상품은 장기 적립 시 음의 복리(변동성 손실) 위험이 커서, 이 계산기에서는 상승 1·2·3배만 계산해요. 아래 티커는 구조를 이해하기 위한 교육용 맵입니다.<br>
-          <strong>한국·중국</strong> 인버스는 상품 구조가 달라 이 맵에서 다루지 않아요.
+          <strong>인버스(하락)도 계산합니다.</strong> 지수의 하루 수익률에 <b>-1 · -2 · -3배</b>를 곱해 굴리는 가정 계산이에요. <b>‘계산 →’</b> 티커를 누르면 그 지수·인버스 배율로 계산기가 세팅됩니다.<br>
+          <strong>꼭 기억하세요</strong> — 인버스는 여러 날 쌓이면 <b>음의 복리(변동성 손실)</b>로 지수와 정확히 반대가 되지 않고, 하루에 지수가 크게 오르면 -3배는 그날 크게 잃습니다. 장기 적립용이 아니라 단기 위험 관리·구조 학습용입니다.<br>
+          <strong>한국</strong>은 KODEX 인버스·KODEX 200선물인버스2X를 MSCI 한국(EWY)으로 근사하고, <strong>중국</strong>은 H지수(FTSE China 50) 기준(FXP·YANG)으로 계산해요.
         </div>
       </div>
 
@@ -5522,7 +5514,7 @@ document.addEventListener('keydown', function (e) {
 
       <div class="emm-disclaimer">
         <b>ETF는 원금 손실이 가능한 상품이며, 과거 수익률이 미래 수익률을 보장하지 않습니다. 모든 투자 결정과 그 결과의 책임은 투자자 본인에게 있습니다.</b><br>
-        이 맵은 상품 구조를 공부하기 위한 교육·참고용 자료이며, 특정 상품의 매수·매도 권유가 아닙니다. 실시간 시세가 아닌 과거 일간 종가 시뮬레이션만 제공합니다.
+        이 맵은 상품 구조를 공부하기 위한 교육·참고용 자료이며, 특정 상품의 매수·매도 권유가 아닙니다. 계산은 과거 일간 종가를 굴린 시뮬레이션이고, 인버스 ETF의 현재 시세는 시뮬레이터 안 <b>📉 인버스 ETF 시세</b> 카드에서 참고용으로 보여 줍니다.
       </div>
     </div>
     <div class="emm-foot">
@@ -5572,23 +5564,29 @@ var ETF_MAP_LONG_ROWS = [
 ];
 var ETF_MAP_INV_ROWS = [
   { label: "🇺🇸 S&P500", sub: "지수가 내리면 오르는 구조", cells: [
-    { t: "SH", lv: "-1배" }, { t: "SDS", lv: "-2배" }, { t: "SPXU", lv: "-3배" }
+    { t: "SH", lv: "-1배", idx: "GSPC", lev: -1 }, { t: "SDS", lv: "-2배", idx: "GSPC", lev: -2 }, { t: "SPXU", lv: "-3배", idx: "GSPC", lev: -3 }
   ] },
   { label: "💻 나스닥100", sub: "지수가 내리면 오르는 구조", cells: [
-    { t: "PSQ", lv: "-1배" }, { t: "QID", lv: "-2배" }, { t: "SQQQ", lv: "-3배" }
+    { t: "PSQ", lv: "-1배", idx: "IXIC", lev: -1 }, { t: "QID", lv: "-2배", idx: "IXIC", lev: -2 }, { t: "SQQQ", lv: "-3배", idx: "IXIC", lev: -3 }
   ] },
   { label: "🔌 미국 반도체", sub: "지수가 내리면 오르는 구조", cells: [
-    { t: "", lv: "-1배" }, { t: "SSG", lv: "-2배" }, { t: "SOXS", lv: "-3배" }
+    { t: "", lv: "-1배" }, { t: "SSG", lv: "-2배", idx: "SOX", lev: -2 }, { t: "SOXS", lv: "-3배", idx: "SOX", lev: -3 }
   ] },
   { label: "🏦 미국 장기채 20년+", sub: "금리가 오르면 오르는 구조", cells: [
-    { t: "TBF", lv: "-1배" }, { t: "TBT", lv: "-2배" }, { t: "TMV", lv: "-3배" }
+    { t: "TBF", lv: "-1배", idx: "TLT", lev: -1 }, { t: "TBT", lv: "-2배", idx: "TLT", lev: -2 }, { t: "TMV", lv: "-3배", idx: "TLT", lev: -3 }
   ] },
   { label: "🥇 금 · 금광주", sub: "금이 내리면 오르는 구조", cells: [
-    { t: "DGZ", lv: "-1배" }, { t: "DZZ", lv: "-2배" }, { t: "JDST", lv: "-3배" }
+    { t: "DGZ", lv: "-1배", idx: "GDX", lev: -1 }, { t: "DZZ", lv: "-2배", idx: "GDX", lev: -2 }, { t: "JDST", lv: "-3배", idx: "GDX", lev: -3 }
+  ] },
+  { label: "🇰🇷 한국", sub: "KODEX 인버스는 MSCI 한국(EWY)으로 근사", cells: [
+    { t: "KODEX 인버스", lv: "-1배", idx: "EWY", lev: -1 }, { t: "KODEX 200선물인버스2X", lv: "-2배", idx: "EWY", lev: -2 }, { t: "", lv: "-3배" }
+  ] },
+  { label: "🇨🇳 중국", sub: "H지수(FTSE China 50) 기준", cells: [
+    { t: "FXP", lv: "-2배", idx: "HSCE", lev: -2 }, { t: "YANG", lv: "-3배", idx: "HSCE", lev: -3 }, { t: "", lv: "-1배" }
   ] }
 ];
 var ETF_MAP_NOTICES = {
-  inv: "인버스·숏 ETF는 장기 적립 시 음의 복리(변동성 손실) 위험이 커서 이 계산기에서는 계산하지 않아요. 구조를 이해하는 교육용 맵으로만 안내합니다.",
+  inv: "인버스·숏 ETF는 지수의 하루 수익률에 -1 · -2 · -3배를 곱해 굴리는 가정 계산으로 봅니다. 여러 날 쌓이면 음의 복리(변동성 손실)로 지수와 정확히 반대가 되지 않고, 하루에 지수가 크게 오르면 그만큼 크게 잃습니다. 장기 적립용이 아닙니다.",
   gold: "금 현물(GLD·IAU·UGL)의 일간 가격 데이터는 이 계산기에 없어요. 같은 행의 금광주 3배(GDXU)를 누르면 금광주(GDX) 데이터로 체험할 수 있습니다.",
   schd: "SCHD(배당주 지수) 일간 데이터는 이 계산기에 없어요. 대신 S&P500을 고르고 ‘배당금 재투자 반영’ 스위치를 켜면 배당 복리 효과를 확인할 수 있습니다.",
   none: "이 칸에 해당하는 상품은 없거나 이 계산기에서 지원하지 않아요."
@@ -5686,7 +5684,7 @@ function etfMapPick(idx, lev, label) {
     if (!state.startDate || state.startDate < minD) state.startDate = minD;
     saveState(); syncUI(); runAll();
     closeEtfMapModal();
-    if (typeof showShareToast === "function") showShareToast(label + " · " + IDX_META[idx].name + " " + lev + "배로 계산기를 세팅했어요");
+    if (typeof showShareToast === "function") showShareToast(label + " · " + IDX_META[idx].name + " " + levTag(lev) + "로 계산기를 세팅했어요");
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
   } catch (err) { /* noop */ }
 }
@@ -5699,7 +5697,7 @@ document.addEventListener("keydown", function (e) {
 <script>
 /* inlined: market-snapshot.js */
 /* 자동 생성 — scripts/update_market.py (수정하지 마세요) */
-window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00","updated_at_kst_text":"2026.12.18(금) 06:10 KST","updated_at_utc":"2026-12-17T21:10:30+00:00","headline":"2026.12.17(목) 장중 실시간","session":{"us":{"state":"open","label":"2026.12.17(목) 장중"},"kr":{"state":"closed","label":"2026.12.17(목) 종가"},"status":"미국 정규장 진행 중","note":"미국 장중에는 30분마다 자동 갱신 · 한국시간 23:30~06:00"},"fearGreed":{"score":31.8,"rating":"fear","label":"공포","prevClose":22.6,"prevWeek":24.5,"quoteAt":"2026-12-17T20:59:59+00:00","asOfDate":"2026-12-17"},"tiles":[{"key":"sp500","name":"S&P 500","symbol":"^GSPC","value":7196.6,"text":"7,196.60","change":3.191,"changeText":"▲ +3.19%","trend":"up","note":"52주 범위 58% · 1개월 -2.0%","pos52":57.6,"chg1m":-1.96,"quoteAt":"2026-12-17T16:10:30-05:00","dateLabel":"2026.12.17(목) 장중","state":"open"},{"key":"ndx","name":"나스닥 100","symbol":"^NDX","value":27406.295,"text":"27,406.29","change":4.394,"changeText":"▲ +4.39%","trend":"up","note":"52주 범위 54% · 1개월 +1.5%","pos52":53.6,"chg1m":1.5,"quoteAt":"2026-12-17T16:10:30-05:00","dateLabel":"2026.12.17(목) 장중","state":"open"},{"key":"kospi","name":"코스피","symbol":"^KS11","value":5153.66,"text":"5,153.66","change":2.261,"changeText":"▲ +2.26%","trend":"up","note":"52주 범위 22% · 1개월 +3.7%","pos52":21.8,"chg1m":3.73,"quoteAt":"2026-12-17T20:05:40+09:00","dateLabel":"2026.12.17(목) 종가","state":"closed"},{"key":"fx","name":"원/달러","symbol":"KRW=X","value":1339.77,"text":"1,339.77원","change":-1.0948,"changeText":"▼ -1.09%","trend":"down","note":"달러 약세면 원화 자산에 유리","pos52":11.2,"chg1m":0.51,"quoteAt":"2026-12-18T06:10:29+09:00","dateLabel":"2026.12.18(금) 장중","state":"open"},{"key":"tnx","name":"미 10년물","symbol":"^TNX","value":4.971,"text":"4.971%","change":0.076,"changeText":"▲ +0.076%p","trend":"up","note":"금리↓ → 장기채(TLT) 순풍","pos52":72.1,"chg1m":-2.59,"quoteAt":"2026-12-17T14:59:55-05:00","dateLabel":"2026.12.17(목) 종가","state":"closed"},{"key":"vix","name":"VIX 공포지수","symbol":"^VIX","value":20.29,"text":"20.29","change":-14.634,"changeText":"▼ -14.63%","trend":"down","note":"20 넘으면 변동성 큰 구간","pos52":25.9,"chg1m":-17.39,"quoteAt":"2026-12-17T15:55:31-05:00","dateLabel":"2026.12.17(목) 장중","state":"open"}],"staleKeys":[],"movers":{"note":"참고용 시세 현황 · 투자 권유 아님","us":{"state":"closed","label":"2026.12.17(목) 종가","items":[{"symbol":"AGLT","name":"Agility Robotics, Inc.","price":12.73,"priceText":"$12.73","changePct":23.83,"changeText":"▲ +23.83%","trend":"up","url":"https://finance.yahoo.com/quote/AGLT/","marketState":"POST","rank":1},{"symbol":"BMNR","name":"BitMine Immersion Technologies,","price":12.54,"priceText":"$12.54","changePct":17.68,"changeText":"▲ +17.68%","trend":"up","url":"https://finance.yahoo.com/quote/BMNR/","marketState":"POST","rank":2},{"symbol":"GLXY","name":"Galaxy Digital Inc.","price":10.48,"priceText":"$10.48","changePct":16.19,"changeText":"▲ +16.19%","trend":"up","url":"https://finance.yahoo.com/quote/GLXY/","marketState":"POST","rank":3},{"symbol":"CRDO","name":"Credo Technology Group Holding","price":107.14,"priceText":"$107.14","changePct":15.66,"changeText":"▲ +15.66%","trend":"up","url":"https://finance.yahoo.com/quote/CRDO/","marketState":"POST","rank":4},{"symbol":"ALAB","name":"Astera Labs, Inc.","price":237.81,"priceText":"$237.81","changePct":14.66,"changeText":"▲ +14.66%","trend":"up","url":"https://finance.yahoo.com/quote/ALAB/","marketState":"POST","rank":5},{"symbol":"PENG","name":"Penguin Solutions, Inc.","price":43.29,"priceText":"$43.29","changePct":14.07,"changeText":"▲ +14.07%","trend":"up","url":"https://finance.yahoo.com/quote/PENG/","marketState":"POST","rank":6},{"symbol":"INFQ","name":"Infleqtion, Inc.","price":9.96,"priceText":"$9.96","changePct":13.96,"changeText":"▲ +13.96%","trend":"up","url":"https://finance.yahoo.com/quote/INFQ/","marketState":"POST","rank":7},{"symbol":"SITM","name":"SiTime Corporation","price":176.8,"priceText":"$176.80","changePct":13.89,"changeText":"▲ +13.89%","trend":"up","url":"https://finance.yahoo.com/quote/SITM/","marketState":"POST","rank":8},{"symbol":"KMX","name":"CarMax Inc","price":56.22,"priceText":"$56.22","changePct":13.77,"changeText":"▲ +13.77%","trend":"up","url":"https://finance.yahoo.com/quote/KMX/","marketState":"POST","rank":9},{"symbol":"MXL","name":"MaxLinear, Inc","price":54.82,"priceText":"$54.82","changePct":13.62,"changeText":"▲ +13.62%","trend":"up","url":"https://finance.yahoo.com/quote/MXL/","marketState":"POST","rank":10}],"source":"Yahoo Finance Day Gainers"},"kr":{"state":"closed","label":"2026.12.17(목) 종가","items":[{"symbol":"053800","code":"053800","name":"안랩","priceText":"318,500원","changePct":30.0,"changeText":"▲ +30.00%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=053800","rank":1},{"symbol":"095610","code":"095610","name":"테스","priceText":"102,100원","changePct":15.37,"changeText":"▲ +15.37%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=095610","rank":2},{"symbol":"115180","code":"115180","name":"큐리언트","priceText":"21,150원","changePct":14.26,"changeText":"▲ +14.26%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=115180","rank":3},{"symbol":"092870","code":"092870","name":"엑시콘","priceText":"71,700원","changePct":12.74,"changeText":"▲ +12.74%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=092870","rank":4},{"symbol":"240810","code":"240810","name":"원익IPS","priceText":"79,400원","changePct":11.52,"changeText":"▲ +11.52%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=240810","rank":5},{"symbol":"319660","code":"319660","name":"피에스케이","priceText":"94,600원","changePct":11.43,"changeText":"▲ +11.43%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=319660","rank":6},{"symbol":"347850","code":"347850","name":"디앤디파마텍","priceText":"37,250원","changePct":9.88,"changeText":"▲ +9.88%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=347850","rank":7},{"symbol":"440110","code":"440110","name":"파두","priceText":"33,650원","changePct":9.79,"changeText":"▲ +9.79%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=440110","rank":8},{"symbol":"140410","code":"140410","name":"메지온","priceText":"66,100원","changePct":9.62,"changeText":"▲ +9.62%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=140410","rank":9},{"symbol":"000150","code":"000150","name":"두산","priceText":"638,000원","changePct":9.43,"changeText":"▲ +9.43%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=000150","rank":10}],"source":"Naver Finance (KOSPI·KOSDAQ 시가총액 상위 100종목)"}},"portfolio":{"asof":"2026-12-17T16:00:00-05:00","asofText":"2026.12.17(목) 16:00 ET(미국)","items":[{"symbol":"TQQQ","label":"나스닥 100 3배 레버리지 ETF","price":51.51,"priceText":"$51.51","changePct":13.33,"changeText":"▲ +13.33%","trend":"up","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"YINN","label":"중국 대형주(FTSE China 50) 3배 레버리지 ETF","price":18.0,"priceText":"$18.00","changePct":1.81,"changeText":"▲ +1.81%","trend":"up","quoteAt":"2026-12-17T15:59:59-05:00"},{"symbol":"GDXU","label":"금광주지수 3배 레버리지 ETF","price":53.79,"priceText":"$53.79","changePct":6.09,"changeText":"▲ +6.09%","trend":"up","quoteAt":"2026-12-17T15:59:47-05:00"}],"note":"왕교수 장기 적립 포트폴리오(TQQQ · YINN · GDXU) 참고 시세 · 학습용 모의 기록 · 투자 권유 아님"},"source":"Yahoo Finance (지수·환율·금리·VIX) · CNN Fear & Greed · 네이버 금융(한국 등락률)","note":"교육·참고용 시세입니다. 투자 권유가 아니며 지연·오류가 있을 수 있습니다."};
+window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:37:48+09:00","updated_at_kst_text":"2026.12.18(금) 06:37 KST","updated_at_utc":"2026-12-17T21:37:48+00:00","headline":"2026.12.17(목) 장중 실시간","session":{"us":{"state":"open","label":"2026.12.17(목) 장중"},"kr":{"state":"closed","label":"2026.12.17(목) 종가"},"status":"미국 정규장 진행 중","note":"미국 장중에는 30분마다 자동 갱신 · 한국시간 23:30~06:00"},"fearGreed":{"score":32.0,"rating":"fear","label":"공포","prevClose":22.6,"prevWeek":24.5,"quoteAt":"2026-12-17T21:20:01+00:00","asOfDate":"2026-12-17"},"tiles":[{"key":"sp500","name":"S&P 500","symbol":"^GSPC","value":7196.6,"text":"7,196.60","change":3.191,"changeText":"▲ +3.19%","trend":"up","note":"52주 범위 58% · 1개월 -2.0%","pos52":57.6,"chg1m":-1.96,"quoteAt":"2026-12-17T16:20:00-05:00","dateLabel":"2026.12.17(목) 장중","state":"open"},{"key":"ndx","name":"나스닥 100","symbol":"^NDX","value":27406.295,"text":"27,406.29","change":4.394,"changeText":"▲ +4.39%","trend":"up","note":"52주 범위 54% · 1개월 +1.5%","pos52":53.6,"chg1m":1.5,"quoteAt":"2026-12-17T16:37:46-05:00","dateLabel":"2026.12.17(목) 장중","state":"open"},{"key":"kospi","name":"코스피","symbol":"^KS11","value":5153.66,"text":"5,153.66","change":2.261,"changeText":"▲ +2.26%","trend":"up","note":"52주 범위 22% · 1개월 +3.7%","pos52":21.8,"chg1m":3.73,"quoteAt":"2026-12-17T20:05:40+09:00","dateLabel":"2026.12.17(목) 종가","state":"closed"},{"key":"fx","name":"원/달러","symbol":"KRW=X","value":1339.71,"text":"1,339.71원","change":-1.099,"changeText":"▼ -1.10%","trend":"down","note":"달러 약세면 원화 자산에 유리","pos52":11.2,"chg1m":0.5,"quoteAt":"2026-12-18T06:37:49+09:00","dateLabel":"2026.12.18(금) 장중","state":"open"},{"key":"tnx","name":"미 10년물","symbol":"^TNX","value":4.971,"text":"4.971%","change":0.076,"changeText":"▲ +0.076%p","trend":"up","note":"금리↓ → 장기채(TLT) 순풍","pos52":72.1,"chg1m":-2.59,"quoteAt":"2026-12-17T14:59:55-05:00","dateLabel":"2026.12.17(목) 종가","state":"closed"},{"key":"vix","name":"VIX 공포지수","symbol":"^VIX","value":20.38,"text":"20.38","change":-14.262,"changeText":"▼ -14.26%","trend":"down","note":"20 넘으면 변동성 큰 구간","pos52":26.3,"chg1m":-17.02,"quoteAt":"2026-12-17T16:15:01-05:00","dateLabel":"2026.12.17(목) 종가","state":"closed"}],"staleKeys":[],"movers":{"note":"참고용 시세 현황 · 투자 권유 아님","us":{"state":"closed","label":"2026.12.17(목) 종가","items":[{"symbol":"AGLT","name":"Agility Robotics, Inc.","price":12.73,"priceText":"$12.73","changePct":23.83,"changeText":"▲ +23.83%","trend":"up","url":"https://finance.yahoo.com/quote/AGLT/","marketState":"POST","rank":1},{"symbol":"BMNR","name":"BitMine Immersion Technologies,","price":12.51,"priceText":"$12.51","changePct":17.35,"changeText":"▲ +17.35%","trend":"up","url":"https://finance.yahoo.com/quote/BMNR/","marketState":"POST","rank":2},{"symbol":"GLXY","name":"Galaxy Digital Inc.","price":10.48,"priceText":"$10.48","changePct":16.19,"changeText":"▲ +16.19%","trend":"up","url":"https://finance.yahoo.com/quote/GLXY/","marketState":"POST","rank":3},{"symbol":"CRDO","name":"Credo Technology Group Holding","price":107.14,"priceText":"$107.14","changePct":15.66,"changeText":"▲ +15.66%","trend":"up","url":"https://finance.yahoo.com/quote/CRDO/","marketState":"POST","rank":4},{"symbol":"ALAB","name":"Astera Labs, Inc.","price":237.81,"priceText":"$237.81","changePct":14.66,"changeText":"▲ +14.66%","trend":"up","url":"https://finance.yahoo.com/quote/ALAB/","marketState":"POST","rank":5},{"symbol":"PENG","name":"Penguin Solutions, Inc.","price":43.29,"priceText":"$43.29","changePct":14.07,"changeText":"▲ +14.07%","trend":"up","url":"https://finance.yahoo.com/quote/PENG/","marketState":"POST","rank":6},{"symbol":"KMX","name":"CarMax Inc","price":56.29,"priceText":"$56.29","changePct":13.9,"changeText":"▲ +13.90%","trend":"up","url":"https://finance.yahoo.com/quote/KMX/","marketState":"POST","rank":7},{"symbol":"SITM","name":"SiTime Corporation","price":176.8,"priceText":"$176.80","changePct":13.89,"changeText":"▲ +13.89%","trend":"up","url":"https://finance.yahoo.com/quote/SITM/","marketState":"POST","rank":8},{"symbol":"INFQ","name":"Infleqtion, Inc.","price":9.95,"priceText":"$9.95","changePct":13.84,"changeText":"▲ +13.84%","trend":"up","url":"https://finance.yahoo.com/quote/INFQ/","marketState":"POST","rank":9},{"symbol":"MXL","name":"MaxLinear, Inc","price":54.82,"priceText":"$54.82","changePct":13.62,"changeText":"▲ +13.62%","trend":"up","url":"https://finance.yahoo.com/quote/MXL/","marketState":"POST","rank":10}],"source":"Yahoo Finance Day Gainers"},"kr":{"state":"closed","label":"2026.12.17(목) 종가","items":[{"symbol":"053800","code":"053800","name":"안랩","priceText":"318,500원","changePct":30.0,"changeText":"▲ +30.00%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=053800","rank":1},{"symbol":"095610","code":"095610","name":"테스","priceText":"102,100원","changePct":15.37,"changeText":"▲ +15.37%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=095610","rank":2},{"symbol":"115180","code":"115180","name":"큐리언트","priceText":"21,150원","changePct":14.26,"changeText":"▲ +14.26%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=115180","rank":3},{"symbol":"092870","code":"092870","name":"엑시콘","priceText":"71,700원","changePct":12.74,"changeText":"▲ +12.74%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=092870","rank":4},{"symbol":"240810","code":"240810","name":"원익IPS","priceText":"79,400원","changePct":11.52,"changeText":"▲ +11.52%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=240810","rank":5},{"symbol":"319660","code":"319660","name":"피에스케이","priceText":"94,600원","changePct":11.43,"changeText":"▲ +11.43%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=319660","rank":6},{"symbol":"347850","code":"347850","name":"디앤디파마텍","priceText":"37,250원","changePct":9.88,"changeText":"▲ +9.88%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=347850","rank":7},{"symbol":"440110","code":"440110","name":"파두","priceText":"33,650원","changePct":9.79,"changeText":"▲ +9.79%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=440110","rank":8},{"symbol":"140410","code":"140410","name":"메지온","priceText":"66,100원","changePct":9.62,"changeText":"▲ +9.62%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=140410","rank":9},{"symbol":"000150","code":"000150","name":"두산","priceText":"638,000원","changePct":9.43,"changeText":"▲ +9.43%","trend":"up","url":"https://finance.naver.com/item/main.naver?code=000150","rank":10}],"source":"Naver Finance (KOSPI·KOSDAQ 시가총액 상위 100종목)"}},"portfolio":{"asof":"2026-12-17T16:00:00-05:00","asofText":"2026.12.17(목) 16:00 ET(미국)","items":[{"symbol":"TQQQ","label":"나스닥 100 3배 레버리지 ETF","price":51.51,"priceText":"$51.51","changePct":13.33,"changeText":"▲ +13.33%","trend":"up","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"YINN","label":"중국 대형주(FTSE China 50) 3배 레버리지 ETF","price":18.03,"priceText":"$18.03","changePct":1.98,"changeText":"▲ +1.98%","trend":"up","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"GDXU","label":"금광주지수 3배 레버리지 ETF","price":53.83,"priceText":"$53.83","changePct":6.17,"changeText":"▲ +6.17%","trend":"up","quoteAt":"2026-12-17T16:00:00-05:00"}],"note":"왕교수 장기 적립 포트폴리오(TQQQ · YINN · GDXU) 참고 시세 · 학습용 모의 기록 · 투자 권유 아님"},"inverse":{"asof":"2026-12-17T16:00:01-05:00","asofText":"2026.12.17(목) 16:00 ET","items":[{"symbol":"SQQQ","name":"SQQQ","desc":"나스닥100 -3배","lev":-3,"levText":"-3배","idx":"IXIC","idxName":"나스닥100","market":"us","currency":"USD","price":41.35,"priceText":"$41.35","changePct":-13.24,"changeText":"▼ -13.24%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:01-05:00"},{"symbol":"SOXS","name":"SOXS","desc":"반도체 -3배","lev":-3,"levText":"-3배","idx":"SOX","idxName":"반도체","market":"us","currency":"USD","price":32.29,"priceText":"$32.29","changePct":-26.53,"changeText":"▼ -26.53%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"SPXS","name":"SPXS","desc":"S&P500 -3배","lev":-3,"levText":"-3배","idx":"GSPC","idxName":"S&P500","market":"us","currency":"USD","price":28.51,"priceText":"$28.51","changePct":-9.89,"changeText":"▼ -9.89%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"PSQ","name":"PSQ","desc":"나스닥100 -1배","lev":-1,"levText":"-1배","idx":"IXIC","idxName":"나스닥100","market":"us","currency":"USD","price":27.2,"priceText":"$27.20","changePct":-4.39,"changeText":"▼ -4.39%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"SH","name":"SH","desc":"S&P500 -1배","lev":-1,"levText":"-1배","idx":"GSPC","idxName":"S&P500","market":"us","currency":"USD","price":34.5,"priceText":"$34.50","changePct":-3.28,"changeText":"▼ -3.28%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"YANG","name":"YANG","desc":"중국 -3배","lev":-3,"levText":"-3배","idx":"HSCE","idxName":"중국 H지수","market":"us","currency":"USD","price":41.67,"priceText":"$41.67","changePct":-2.0,"changeText":"▼ -2.00%","trend":"down","state":"","quoteAt":"2026-12-17T16:00:00-05:00"},{"symbol":"114800.KS","name":"KODEX 인버스","desc":"코스피200 -1배","lev":-1,"levText":"-1배","idx":"EWY","idxName":"한국(근사)","market":"kr","currency":"KRW","price":1282.0,"priceText":"1,282원","changePct":-2.51,"changeText":"▼ -2.51%","trend":"down","state":"","quoteAt":"2026-12-17T15:30:05+09:00"},{"symbol":"252670.KS","name":"KODEX 200선물인버스2X","desc":"코스피200 -2배","lev":-2,"levText":"-2배","idx":"EWY","idxName":"한국(근사)","market":"kr","currency":"KRW","price":110.0,"priceText":"110원","changePct":-4.35,"changeText":"▼ -4.35%","trend":"down","state":"","quoteAt":"2026-12-17T15:30:27+09:00"}],"note":"인버스 ETF는 지수가 내릴 때 오르는 구조입니다. 하루 수익률의 -1·-2·-3배를 따르며, 여러 날 쌓이면 음의 복리(변동성 손실)로 지수와 정확히 반대가 되지 않습니다. 참고용 시세 · 투자 권유 아님"},"source":"Yahoo Finance (지수·환율·금리·VIX) · CNN Fear & Greed · 네이버 금융(한국 등락률)","note":"교육·참고용 시세입니다. 투자 권유가 아니며 지연·오류가 있을 수 있습니다."};
 
 </script>
 <script>
@@ -5847,13 +5845,11 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
 
 </script>
 
-<!-- ══════════ 🛡️ SEC 컨트롤러 (게이트·워터마크·복사방지) ══════════ -->
+<!-- ══════════ 🛡️ 열람 보호 컨트롤러 (복사·인쇄 차단 · 동적 워터마크) ══════════ -->
 <script>
 (function(){
   "use strict";
-  var gate = document.getElementById("secGate");
   var wm = document.getElementById("secWM");
-  var open = (typeof SEC !== "undefined") && SEC.isOpen();
 
   function p2(n){ return (n < 10 ? "0" : "") + n; }
   function stamp(d){ d = d || new Date(); return d.getFullYear() + "-" + p2(d.getMonth()+1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()); }
@@ -5911,7 +5907,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
 
   /* ── 동적 워터마크 (접속시각 갱신) ── */
   function wmText(){
-    return "wangpro 복리 연구소 · 학습용 열람 · 코드 **** · 접속시각 " + stamp() + " · 무단 복제·수집 금지";
+    return "wangpro 복리 연구소 · 학습용 열람 · 접속시각 " + stamp() + " · 무단 복제·수집 금지";
   }
   function paintWM(){
     if (!wm) return;
@@ -5934,100 +5930,8 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T06:10:30+09:00
     wm.style.backgroundImage = "url(" + cv.toDataURL("image/png") + ")";
   }
 
-  /* ── 잠금 해제 상태 : 게이트 제거 + 열람 띠 + 워터마크 ── */
-  function afterOpen(){
-    if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
-    var bar = document.createElement("div");
-    bar.className = "sec-banner";
-    bar.innerHTML = "🛡️ <b>학습용 열람 중</b> · 면책 동의 " + (SEC.consentAt() || stamp()) +
-                    " · 무단 복제·수집 금지 · 복사·인쇄 차단 <button type='button' class='sec-lockmini' id='secLockBtn'>🔒 잠금</button>";
-    document.body.insertBefore(bar, document.body.firstChild);
-    var lb = document.getElementById("secLockBtn");
-    if (lb) lb.addEventListener("click", function(){ if (confirm("잠그고 입장코드 화면으로 돌아갈까요?")) SEC.lock(); });
-    paintWM();
-    setInterval(paintWM, 60000);
-  }
-
-  /* ── 잠금 상태 : 게이트 처리 ── */
-  function bindGate(){
-    var codeEl = document.getElementById("secCode");
-    var agreeEl = document.getElementById("secAgree");
-    var btn = document.getElementById("secEnter");
-    var err = document.getElementById("secErr");
-    var tries = document.getElementById("secTries");
-    var timer = null;
-
-    function paintTries(){
-      if (!tries) return;
-      var n = SEC.fails() % 5;
-      var last = SEC.fails() > 0 && n === 0 ? 5 : n;
-      var html = "";
-      for (var i = 0; i < 5; i++) html += '<span class="secg-dot' + (i < last ? " on" : "") + '"></span>';
-      tries.innerHTML = html;
-    }
-    function countdown(){
-      var left = SEC.waitLeft();
-      if (left > 0){
-        btn.disabled = true; codeEl.disabled = true;
-        err.textContent = "시도 횟수가 많아 잠시 잠겼습니다 · " + Math.floor(left / 60) + "분 " + p2(left % 60) + "초 뒤 다시 시도해 주세요.";
-        clearTimeout(timer);
-        timer = setTimeout(countdown, 1000);
-      } else {
-        btn.disabled = false; codeEl.disabled = false;
-        if (/잠시 잠겼습니다/.test(err.textContent)) err.textContent = "";
-      }
-    }
-    function submit(){
-      var code = (codeEl.value || "").replace(/\D/g, "");
-      err.textContent = "";
-      codeEl.classList.remove("bad");
-      if (SEC.waitLeft() > 0){ countdown(); return; }
-      if (code.length !== 4){ codeEl.classList.add("bad"); err.textContent = "4자리 입장코드를 넣어 주세요."; codeEl.focus(); return; }
-      if (!agreeEl.checked){ err.textContent = "면책 동의에 체크해 주세요."; agreeEl.focus(); return; }
-      var r = SEC.enter(code, agreeEl.checked);
-      if (r.ok){
-        btn.disabled = true;
-        btn.textContent = "🔓 확인되었습니다 · 여는 중…";
-        err.textContent = "";
-        setTimeout(function(){ location.reload(); }, 220);
-        return;
-      }
-      codeEl.classList.add("bad");
-      paintTries();
-      if (r.reason === "wait"){ countdown(); return; }
-      if (r.reason === "code"){
-        if (r.wait > 0){ countdown(); return; }
-        err.textContent = "입장코드가 맞지 않습니다. 안내받은 4자리를 다시 확인해 주세요. (" + r.n + "회)";
-      } else {
-        err.textContent = "입장 확인에 실패했습니다. 다시 시도해 주세요.";
-      }
-      codeEl.value = "";
-      codeEl.focus();
-    }
-    var fillBtn = document.getElementById("secAutoFill");
-    if (fillBtn) fillBtn.addEventListener("click", function(){
-      if (!codeEl) return;
-      if (SEC.waitLeft() > 0){ countdown(); return; }
-      codeEl.value = "6386";
-      codeEl.classList.remove("bad");
-      err.textContent = "";
-      paintTries();
-      if (agreeEl && !agreeEl.checked){ try { agreeEl.focus(); } catch (e){} }
-      else { try { codeEl.focus(); } catch (e){} }
-    });
-    btn.addEventListener("click", submit);
-    codeEl.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); submit(); } });
-    codeEl.addEventListener("input", function(){
-      codeEl.value = (codeEl.value || "").replace(/\D/g, "").slice(0, 4);
-      codeEl.classList.remove("bad");
-    });
-    paintTries();
-    countdown();
-    setTimeout(function(){ try { codeEl.focus(); } catch (e){} }, 260);
-  }
-
-  if (open) afterOpen();
-  else if (gate) bindGate();
+  paintWM();
+  setInterval(paintWM, 60000);
 })();
 </script>
 
