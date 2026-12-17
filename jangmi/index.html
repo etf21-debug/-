@@ -15294,6 +15294,22 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
     return h + "</div>";
   }
 
+  /* 선택한 매물(드롭다운은 순번 키 'i:0' 형식 — 매물 데이터에 id가 없어도 동작) */
+  function pickedItem(){
+    try {
+      var pool = (typeof window.publicPool === "function") ? window.publicPool() : [];
+      if (!S.pick || !pool.length) return null;
+      var k = String(S.pick);
+      if (k.indexOf("i:") === 0) return pool[parseInt(k.slice(2), 10)] || null;
+      for (var i = 0; i < pool.length; i++) if (String(pool[i].id) === k) return pool[i];
+    } catch(e){}
+    return null;
+  }
+  function pickedSpec(){
+    var it = pickedItem();
+    return it ? String(it.spec || "") : "";
+  }
+
   /* ── 1단계 ── */
   function step1(){
     return '<div class="vip-step">' +
@@ -15353,9 +15369,9 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
     } catch(e){ picks = []; }
     var opt = '<option value="">매물을 고르면 자동으로 채워집니다</option>';
     picks.forEach(function(it, i){
-      var k = it.id || String(i);
-      opt += '<option value="' + esc(k) + '"' + (S.pick === String(k) ? " selected" : "") + '>' +
-             esc(String(it.title || "매물") + " · " + String(it.dong || "") + " · " + String(it.type || "") + " " + String(it.price || "")) +
+      var k = "i:" + i;
+      opt += '<option value="' + esc(k) + '"' + (S.pick === k ? " selected" : "") + '>' +
+             esc(String(it.title || "매물") + " · " + String(it.area || "") + " · " + String(it.type || "") + " " + String(it.price || "")) +
              "</option>";
     });
     var locked = picks.length === 0;
@@ -15445,12 +15461,7 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
         r.sajuNums = (sj.nums || []).slice(0, 4);
         r.sajuColors = sj.colors || [];
         if (dirGood) sajuScore += 8;
-        var specTxt = "";
-        try {
-          if (S.pick && typeof window.publicPool === "function"){
-            window.publicPool().forEach(function(it){ if (String(it.id) === String(S.pick)) specTxt = String(it.spec || ""); });
-          }
-        } catch(e){}
+        var specTxt = pickedSpec();
         if (dirGood && specTxt && specTxt.indexOf(dirGood.slice(0, 2)) >= 0) { sajuScore += 8; sajuBits.push("매물 방향이 용신 방향과 맞음"); }
         if (r.sajuFloor && specTxt && specTxt.indexOf(r.sajuFloor.split(" ")[0]) >= 0) { sajuScore += 5; sajuBits.push("추천 층수대와 일치"); }
         if (propsN >= 2) sajuScore -= 2;
@@ -16009,7 +16020,8 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
   }
   function openCalc(){
     var price = num(S.price);
-    var key = S.pick || "";
+    var key = "";
+    try { var it = pickedItem(); if (it && typeof window.jmcId === "function") key = window.jmcId(it); } catch(e){}
     try {
       if (typeof window.jmcOpenCash === "function") { window.jmcOpenCash(key); }
       else {
@@ -16140,17 +16152,13 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
         if (!t) return;
         if (t.id === "vipPick"){
           S.pick = t.value;
-          try {
-            var pool = (typeof window.publicPool === "function") ? window.publicPool() : [];
-            pool.forEach(function(it){
-              if (String(it.id) === String(S.pick)){
-                S.title = it.title || "";
-                S.region = it.area || S.region;
-                S.price = (function(){ try { var v = window.rtPrice ? window.rtPrice(it) : null; return v ? String(v) : ""; } catch(e){ return ""; } })();
-                S.excl = (function(){ try { var a = window.rtArea ? window.rtArea(it) : null; return a ? String(a) : ""; } catch(e){ return ""; } })();
-              }
-            });
-          } catch(e){}
+          var it0 = pickedItem();
+          if (it0){
+            S.title = it0.title || "";
+            S.region = it0.area || "";
+            S.price = (function(){ try { var v = window.rtPrice ? window.rtPrice(it0) : null; return v ? String(v) : ""; } catch(e){ return ""; } })();
+            S.excl = (function(){ try { var a = window.rtArea ? window.rtArea(it0) : null; return a ? String(a) : ""; } catch(e){ return ""; } })();
+          }
           render();
         }
         if (t.id === "vipConsent"){ S.consent = !!t.checked; paintMeter(); }
