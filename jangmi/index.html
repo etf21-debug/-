@@ -1579,6 +1579,24 @@
   #jsxFloatClear:active{transform:translateY(1px)}
   body.jsx-float-on .psb-slim{top:calc(var(--psb-top,62px) + 58px)}
   /* JSX:FLOAT:END */
+  /* 📚 부동산 상식·가이드 쇼츠 (JSX:EDU) */
+  .jsx-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
+  .jsx-tab{border:1px solid rgba(212,175,55,.4);background:#0A2A24;color:#B9CCC4;border-radius:11px;padding:10px 6px;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.3px;cursor:pointer;line-height:1.3}
+  .jsx-tab.on{background:linear-gradient(135deg,#0D3B34,#155A4C 70%,#0D3B34);color:#FFE28A;border-color:rgba(212,175,55,.9);box-shadow:0 6px 16px -10px rgba(212,175,55,.8)}
+  .jsx-edu-list{display:flex;flex-direction:column;gap:6px}
+  .jsx-edu-item{display:flex;align-items:center;gap:8px;text-align:left;width:100%;padding:9px 10px;border-radius:11px;border:1px solid rgba(212,175,55,.28);background:rgba(255,255,255,.04);color:#EAF2ED;font-family:inherit;cursor:pointer}
+  .jsx-edu-item .no{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#0A302B;background:linear-gradient(180deg,#F5E7B4,#E8CE86)}
+  .jsx-edu-item .tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .jsx-edu-item .tt{font-size:12.5px;font-weight:900;line-height:1.3;letter-spacing:-.3px;color:#EAF2ED}
+  .jsx-edu-item .sb{font-size:10.5px;font-weight:700;color:#93A9A1;line-height:1.35}
+  .jsx-edu-item .go{flex:0 0 auto;font-size:11px;font-weight:900;color:#FFE28A}
+  .jsx-edu-item.on{background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(212,175,55,.07));border-color:rgba(212,175,55,.85)}
+  .jsx-edu-note{margin:8px 0 0;font-size:11px;line-height:1.55;color:#B9CCC4}
+  .jsx-mini.on{background:linear-gradient(135deg,#0D3B34,#155A4C 70%,#0D3B34);color:#FFE28A;border-color:rgba(212,175,55,.9)}
+  #jsxOwnNote{font-size:10.5px;color:#93A9A1;line-height:1.5;margin:0 0 6px}
+  .jsx-cta-edu{border-color:rgba(232,206,134,.9);background:linear-gradient(135deg,#0B2E29 0%,#1B4A3E 55%,#0B2E29 100%);color:#FFE28A}
+  .jsx-cta-edu .jsx-cta-sub{color:#D9C89A}
+
   /* 매물 특징 시트 */
   #jsxDetail{display:none;position:fixed;inset:0;z-index:140;background:rgba(4,17,15,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   #jsxDetail .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:#0B2E29;border-top:1.5px solid rgba(212,175,55,.6);border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));color:#EAF2ED;box-shadow:0 -12px 40px rgba(0,0,0,.5);max-width:560px;margin:0 auto}
@@ -3631,6 +3649,7 @@ window.OFFICE_CONFIG = {
       <span class="sec-count">눌러서 바로 계산</span>
     </div>
     <button type="button" class="jsx-cta" onclick="jsxOpen('top')">🎬 매물 쇼츠 영상 만들기 <span class="jsx-cta-sub" id="jsxCtaSub">9:16 세로 · 매물 1~4개 선택 · 한국어 목소리</span></button>
+    <button type="button" class="jsx-cta jsx-cta-edu" onclick="jsxOpen('edu')">📚 부동산 상식·가이드 쇼츠 만들기 <span class="jsx-cta-sub" id="jsxCtaEduSub">임대차·계약서·집 고르기·보증금·분양 — 매물 없이도 1분</span></button>
     <div class="tool-cards">
       <button class="tool-card" type="button" data-tool="rent"><em>🏬</em><b>상가·원룸 수익률</b><i>보증금·월세로 표면·실질 수익률</i></button>
       <button class="tool-card" type="button" data-tool="land"><em>🌳</em><b>토지·임야 평단가</b><i>㎡·평 단가와 용도지역 건폐·용적률</i></button>
@@ -4115,18 +4134,24 @@ window.OFFICE_CONFIG = {
 <div id="jsxModal" style="display:none;position:fixed;inset:0;z-index:130;background:rgba(4,17,15,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow-y:auto;padding:14px 12px calc(20px + env(safe-area-inset-bottom));">
   <div style="max-width:460px;margin:0 auto;background:#0B2E29;border:1px solid rgba(212,175,55,.5);border-radius:18px;padding:14px;color:#EAF2ED;box-shadow:0 24px 60px rgba(0,0,0,.5);">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;">
-      <strong style="font-size:15px;color:#FFE28A;letter-spacing:-.2px;">🎬 매물 쇼츠 영상 만들기 <span style="font-weight:800;font-size:11.5px;color:#B9CCC4;">매물 1~4개 · 목소리</span></strong>
+      <strong style="font-size:15px;color:#FFE28A;letter-spacing:-.2px;"><span id="jsxModalTitle">🎬 매물 쇼츠 영상 만들기</span> <span id="jsxModalSub" style="font-weight:800;font-size:11.5px;color:#B9CCC4;">매물 1~4개 · 목소리</span></strong>
       <button type="button" onclick="jsxClose()" style="border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 11px;font-weight:800;font-size:12.5px;cursor:pointer;">✕ 닫기</button>
+    </div>
+    <div id="jsxTabs" class="jsx-tabs" role="tablist" aria-label="쇼츠 제작 모드">
+      <button type="button" class="jsx-tab on" id="jsxTabListing" role="tab" aria-selected="true" data-jsx-tab="listing" onclick="jsxTab('listing')">🏡 매물 쇼츠</button>
+      <button type="button" class="jsx-tab" id="jsxTabEdu" role="tab" aria-selected="false" data-jsx-tab="edu" onclick="jsxTab('edu')">📚 부동산 상식·가이드 쇼츠</button>
     </div>
 
     <div id="jsxCaption" style="font-size:12.5px;color:#B9CCC4;line-height:1.55;margin-bottom:9px;"></div>
-    <div class="jsx-pickbox">
+    <div class="jsx-pickbox" id="jsxPickBox">
       <div class="jsx-pickhead">
         <span>🎬 매물 선택</span>
         <span class="cnt" id="jsxPickCnt">선택 0/4개</span>
         <button type="button" class="jsx-mini" onclick="jsxPickTop()">🔥 급매 TOP 4 자동 선택</button>
         <button type="button" class="jsx-mini" onclick="jsxPickClear()">선택 해제</button>
+        <button type="button" class="jsx-mini" id="jsxPickOwn" aria-pressed="false" onclick="jsxOwnToggle()">🏢 자체 매물만</button>
       </div>
+      <div id="jsxOwnNote"></div>
       <input id="jsxPickQ" class="jsx-q" type="search" placeholder="단지·지역·가격으로 찾기 (예: 웅천, 84, 3억)" oninput="jsxPickRender()">
       <div class="jsx-list" id="jsxPickList"></div>
       <label class="jsx-voice"><input type="checkbox" id="jsxVoice" checked onchange="jsxVoiceToggle(this.checked)"> 🔊 한국어 목소리로 매물 설명 <small>(저장한 영상에도 들어갑니다)</small></label>
@@ -4154,12 +4179,21 @@ window.OFFICE_CONFIG = {
     </div>
     <!-- JSX:BROWSE:END -->
 
+    <!-- 📚 부동산 기초 상식·실전 가이드 쇼츠 (JSX:EDU) -->
+    <div id="jsxPaneEdu" style="display:none;">
+      <div class="jsx-pickbox">
+        <div class="jsx-pickhead"><span>📚 부동산 기초 상식 · 실전 가이드</span><span class="cnt" id="jsxEduCnt">5개 주제</span></div>
+        <div class="jsx-edu-list" id="jsxEduList"></div>
+        <div class="jsx-edu-note" id="jsxEduNote">매물을 1건도 담지 않아도 바로 만들 수 있어요. 주제를 고르면 큰 글씨 카드뉴스 6장면 + 한국어 음성 + 유튜브 제목·설명까지 자동으로 준비됩니다.</div>
+      </div>
+      <label class="jsx-voice" style="margin:-2px 0 9px 2px;"><input type="checkbox" id="jsxVoiceEdu" checked onchange="jsxVoiceToggle(this.checked)"> 🔊 한국어 목소리로 상식 설명 <small>(저장한 영상에도 들어갑니다)</small></label>
+    </div>
     <div style="display:flex;justify-content:center;background:#061F1B;border-radius:14px;padding:8px;margin-bottom:10px;">
       <canvas id="jsxCanvas" width="540" height="960" style="width:100%;max-width:252px;aspect-ratio:9/16;border-radius:10px;background:#04201B;box-shadow:0 8px 22px rgba(0,0,0,.45);"></canvas>
     </div>
     <div id="jsxTimeline" class="jsx-timeline"></div>
 
-    <div style="display:grid;grid-template-columns:82px 1fr 1fr;gap:7px;margin-bottom:8px;">
+    <div id="jsxCtrlRow" style="display:grid;grid-template-columns:82px 1fr 1fr;gap:7px;margin-bottom:8px;">
       <select id="jsxDur" aria-label="영상 길이" style="padding:9px 6px;border-radius:10px;border:1px solid rgba(212,175,55,.4);background:#0E3A33;color:#EAF2ED;font-size:13px;font-weight:800;">
         <option value="15">15초</option>
         <option value="30" selected>30초</option>
@@ -4195,7 +4229,8 @@ window.OFFICE_CONFIG = {
 
     <textarea id="jsxCopyBox" readonly rows="6" style="display:none;width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid rgba(212,175,55,.4);background:#061F1B;color:#EAF2ED;font-size:11.5px;line-height:1.55;font-family:inherit;resize:vertical;"></textarea>
 
-    <p style="font-size:11.5px;color:#93A9A1;margin:10px 0 0;line-height:1.6;">※ 9:16 세로 영상입니다. 휴대폰에 저장한 뒤 유튜브 쇼츠·틱톡·당근에 올리면 됩니다. 🔊 목소리를 켜면 매물 설명이 한국어 음성으로 나오고 저장한 영상에도 함께 들어갑니다. 하단에 장미공인중개사사무소 법정 표기(등록번호)와 연락처, 그리고 <b>「제작일 기준 · 최신/거래완료 여부는 장미앱 확인 · 무단 재배포 시 책임 없음」</b> 안내가 작은 반투명 글씨로 함께 들어갑니다.</p>
+    <p id="jsxEduNote2" style="display:none;font-size:11.5px;color:#B9CCC4;margin:10px 0 0;line-height:1.6;">📚 <b style="color:#FFE28A">부동산 상식 쇼츠</b>는 매물 없이도 만드는 일반 정보 영상입니다. 하단에 사무소명·연락처와 <b>「본 영상은 일반 부동산 기초 상식 안내용입니다」</b> 면책 문구가 함께 들어갑니다.</p>
+    <p id="jsxNoteListing" style="font-size:11.5px;color:#93A9A1;margin:10px 0 0;line-height:1.6;">※ 9:16 세로 영상입니다. 휴대폰에 저장한 뒤 유튜브 쇼츠·틱톡·당근에 올리면 됩니다. 🔊 목소리를 켜면 매물 설명이 한국어 음성으로 나오고 저장한 영상에도 함께 들어갑니다. 하단에 장미공인중개사사무소 법정 표기(등록번호)와 연락처, 그리고 <b>「제작일 기준 · 최신/거래완료 여부는 장미앱 확인 · 무단 재배포 시 책임 없음」</b> 안내가 작은 반투명 글씨로 함께 들어갑니다.</p>
   </div>
 </div>
 <!-- JSX:MODAL:END -->
@@ -9156,6 +9191,7 @@ function jsxPickRender() {
   var pool = jsxPool(), html = "";
   for (var i = 0; i < pool.length; i++) {
     var it = pool[i];
+    if (jsxState.ownOnly && !jsxIsOwnOffice(it)) continue;
     var hay = (it.title + " " + it.area + " " + it.dong + " " + it.price + " " + it.type + " " + it.spec).toLowerCase();
     if (s && hay.indexOf(s) < 0) continue;
     var on = jsxPickHas(jsxKey(it));
@@ -9165,12 +9201,13 @@ function jsxPickRender() {
       '<span class="tp">' + jsxEsc(it.type) + "</span>" +
       '<span class="pr">' + jsxEsc(it.price) + "</span></label>";
   }
-  box.innerHTML = html || '<div style="padding:8px 4px;font-size:11.5px;color:#93A9A1;">검색 결과가 없어요.</div>';
+  box.innerHTML = html || '<div style="padding:8px 4px;font-size:11.5px;color:#93A9A1;">' + (jsxState.ownOnly ? jsxEsc(jsxEduShort()) + " 자체 매물이 없어요. [🏢 자체 매물만]을 다시 누르면 전체 매물이 보입니다." : "검색 결과가 없어요.") + '</div>';
 }
 function jsxPickSync() {
   var n = jsxState.pick.length;
   var cnt = document.getElementById("jsxPickCnt");
   if (cnt) cnt.textContent = "선택 " + n + "/" + JSX_MAX + "개";
+  try { jsxOwnUI(); } catch (e) {}
   jsxPickRender();
   var pickBtns = document.querySelectorAll("[data-jsx-pick]");
   for (var i = 0; i < pickBtns.length; i++) {
@@ -9218,8 +9255,10 @@ function jsxApplySelection() {
 }
 function jsxVoiceToggle(on) {
   jsxState.voiceOn = !!on;
+  try { var v1 = document.getElementById("jsxVoice"), v2 = document.getElementById("jsxVoiceEdu"); if (v1) v1.checked = !!on; if (v2) v2.checked = !!on; } catch (e) {}
   if (document.getElementById("jsxModal") && document.getElementById("jsxModal").style.display === "block") {
     jsxVoiceStop();
+    if (jsxState.tab === "edu" && on) jsxEduEnsureVoice(function () { if (jsxState.tab === "edu" && document.getElementById("jsxModal").style.display === "block") { jsxPrepare(); jsxDraw(Math.min(jsxState.dur * 0.35, 1.2)); jsxTimelineText(); } });
     jsxPrepare();
     jsxTimelineText();
     jsxSetStatus(on ? "목소리를 켰어요. [▶️ 미리보기]에서 음성까지 확인할 수 있어요." : "목소리를 껐어요. 화면 자막만 들어간 영상이 만들어집니다.");
@@ -9285,21 +9324,24 @@ function jsxVidOpenAdmin() {
 function jsxOpen(mode, idx) {
   var pool = jsxPool();
   var browse = jsxBrowsing();
+  var wantEdu = (mode === "edu");
   var bNote = document.getElementById("jsxBrowseNote");
   if (bNote) bNote.style.display = browse ? "block" : "none";
   var bMan = document.getElementById("jsxManual");
   var noListings = !(typeof LISTINGS !== "undefined" && LISTINGS && LISTINGS.length);
   if (bMan) bMan.style.display = (browse || noListings) ? "block" : "none";
-  if (!pool.length) return;
-  if (mode === "one") {
+  if (!pool.length && !wantEdu) return;
+  jsxState.tab = wantEdu ? "edu" : "listing";
+  if (wantEdu && !jsxState.eduId) jsxState.eduId = JSX_EDU[0].id;
+  if (!wantEdu && mode === "one") {
     var it = pool[idx] || pool[0];
     jsxPickSet([jsxKey(it)]);
     jsxState.mode = "one";
-  } else {
+  } else if (!wantEdu) {
     jsxState.mode = "top";
     if (!jsxState.pick.length) { jsxPickSet(jsxTopKeys()); }
     else { jsxPickSync(); }
-  }
+  } else { jsxState.mode = "edu"; }
   jsxState.recording = false;
   var cap = document.getElementById("jsxCaption");
   if (cap) {
@@ -9310,6 +9352,7 @@ function jsxOpen(mode, idx) {
         "<b>✏️ 내 매물 직접 입력</b>에 단지·가격을 적어 주세요. <b>등록·공개된 매물</b>도 함께 고를 수 있습니다.";
     }
   }
+  if (jsxState.tab === "edu") jsxEduCaption();
   var dl = document.getElementById("jsxDl");
   if (dl) { dl.style.display = "none"; dl.removeAttribute("href"); }
   jsxState.blobs = null; jsxState.blobName = ""; jsxState.blobType = ""; jsxState.ytShareFallback = false;
@@ -9322,10 +9365,12 @@ function jsxOpen(mode, idx) {
   jsxFloatSync();
   jsxPickRender();
   jsxVidFill();
+  jsxEduTabUI();
+  if (jsxState.tab === "edu") jsxEduEnsureVoice(function () { if (jsxState.tab === "edu" && document.getElementById("jsxModal").style.display === "block") { jsxPrepare(); jsxDraw(Math.min(jsxState.dur * 0.35, 1.2)); jsxTimelineText(); } });
   jsxPrepare();
   jsxDraw(Math.min(jsxState.dur * 0.35, 1.2));
   jsxTimelineText();
-  jsxSetStatus("매물을 고른 뒤 [▶️ 미리보기]로 목소리까지 확인하고 [🎬 영상 저장]을 누르면 세로 영상 파일이 만들어집니다.");
+  jsxSetStatus(jsxState.tab === "edu" ? "📚 주제를 고른 뒤 [▶️ 미리보기]로 목소리까지 확인하고 [🎬 영상 저장]을 누르면 720×1280 세로 영상이 만들어집니다." : "매물을 고른 뒤 [▶️ 미리보기]로 목소리까지 확인하고 [🎬 영상 저장]을 누르면 세로 영상 파일이 만들어집니다.");
 }
 
 function jsxClose() {
@@ -9423,6 +9468,7 @@ function jsxPriceSay(it) {
 }
 
 function jsxPrepare() {
+  if (jsxState.tab === "edu") { try { jsxEduPrepare(); } catch (e) { jsxState.scenes = []; jsxState.dur = 0; } return; }
   var sel = document.getElementById("jsxDur");
   var want = sel ? (Number(sel.value) || 30) : 30;
   var items = jsxState.items || [];
@@ -9900,6 +9946,9 @@ function jsxDrawOutro(ctx, t, sc) {
 function jsxDraw(t) {
   var canvas = document.getElementById("jsxCanvas");
   if (!canvas) return;
+  if (jsxState.tab === "edu") { jsxEduDraw(t, canvas); return; }
+  if (canvas.width !== 540) canvas.width = 540;
+  if (canvas.height !== 960) canvas.height = 960;
   var ctx = canvas.getContext("2d");
   ctx.setTransform(0.75, 0, 0, 0.75, 0, 0);
   ctx.clearRect(0, 0, 720, 1280);
@@ -9934,6 +9983,7 @@ function jsxHasVoiceScene() {
 function jsxTimelineText() {
   var el = document.getElementById("jsxTimeline");
   if (!el) return;
+  if (jsxState.tab === "edu") { jsxEduTimelineText(el); return; }
   var n = jsxState.items.length;
   if (!n) { el.textContent = "매물을 1개 이상 선택해 주세요."; return; }
   var sec = Math.round(jsxState.dur);
@@ -9947,7 +9997,7 @@ function jsxTimelineText() {
 }
 function jsxPreview() {
   if (jsxState.recording) return;
-  if (!jsxState.items.length) { jsxSetStatus("매물을 1개 이상 선택해 주세요."); return; }
+  if (jsxState.tab !== "edu" && !jsxState.items.length) { jsxSetStatus("매물을 1개 이상 선택해 주세요."); return; }
   jsxStop(); jsxVoiceStop();
   var go = function () {
     jsxPrepare();
@@ -9981,7 +10031,7 @@ function jsxFinish(blob, ext, withVoice) {
   jsxState.rec = null;
   if (jsxState.url) { try { URL.revokeObjectURL(jsxState.url); } catch (e) {} }
   jsxState.url = URL.createObjectURL(blob);
-  var name = "jangmi_" + jsxState.items.length + "건_" + Math.round(jsxState.dur) + "s_" + (withVoice ? "voice_" : "") + jsxStamp() + "." + ext;
+  var name = (jsxState.tab === "edu" ? ("부동산상식_" + jsxEduPreset().id + "_") : ("jangmi_" + jsxState.items.length + "건_")) + Math.round(jsxState.dur) + "s_" + (withVoice ? "voice_" : "") + jsxStamp() + "." + ext;
   jsxState.blobs = blob; jsxState.blobName = name;
   jsxState.blobType = blob.type || (ext === "mp4" ? "video/mp4" : "video/webm");
   jsxState.ytShareFallback = false;
@@ -10002,7 +10052,7 @@ function jsxRecord() {
   if (jsxState.recording) return;
   var canvas = document.getElementById("jsxCanvas");
   if (!canvas) return;
-  if (!jsxState.items.length) { jsxSetStatus("매물을 1개 이상 선택해 주세요."); return; }
+  if (jsxState.tab !== "edu" && !jsxState.items.length) { jsxSetStatus("매물을 1개 이상 선택해 주세요."); return; }
   if (!canvas.captureStream || typeof MediaRecorder === "undefined") {
     jsxSetStatus("이 브라우저는 영상 녹화를 지원하지 않아요. [▶️ 미리보기]로 재생한 뒤 휴대폰 화면 녹화를 이용해 주세요.");
     jsxPreview();
@@ -10118,6 +10168,7 @@ function jsxVoiceFor(it) {
   return e;
 }
 function jsxVoiceUrl(f) {
+  if (/^data:/.test(String(f || ""))) return f;
   var m = jsxVoiceMap();
   return f + (m && m.v ? ("?v=" + encodeURIComponent(m.v)) : "");
 }
@@ -10154,6 +10205,7 @@ function jsxWire(el) {
   } catch (e) { jsxV.audioOk = false; return false; }
 }
 function jsxVoiceLoad(cb) {
+  if (jsxState.tab === "edu") { jsxEduVoiceLoad(cb); return; }
   var files = [], seen = {}, n = jsxState.items.length, i;
   function add(e) { if (e && e.f && !seen[e.f]) { seen[e.f] = 1; files.push(e.f); } }
   add(jsxVoiceEntry("common", "intro" + n) || jsxVoiceEntry("common", "intro4"));
@@ -10193,7 +10245,7 @@ function jsxVoiceSchedule(t0) {
     var d1 = Math.max(0, (t0 + sc.start - now) * 1000);
     var d2 = Math.max(0, (t0 + sc.end - 0.06 - now) * 1000);
     jsxV.timers.push(setTimeout(function () {
-      try { el.pause(); el.currentTime = sc.aud.s; var p = el.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+      try { el.pause(); el.currentTime = (sc.aud.s || 0); var p = el.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
     }, d1));
     jsxV.timers.push(setTimeout(function () { try { el.pause(); } catch (e) {} }, d2));
   })(scs[i]);
@@ -10271,6 +10323,7 @@ function jsxSafe(v, alt) {
   return s;
 }
 function jsxCopyText(kind) {
+  if (jsxState.tab === "edu") return jsxEduCopyText(kind);
   var list = jsxState.items || [];
   var n = list.length;
   var L = [];
@@ -11013,6 +11066,582 @@ document.addEventListener("keydown", function (e) {
   else init();
 })();
 /* ===== CALL:LIST:END ===== */
+
+
+
+
+/* ===== 📚 JSX:EDU:START 부동산 기초 상식·실전 가이드 쇼츠 (2026-12-19) ===== */
+var JSX_EDU = [{"id": "lease-terms", "no": "01", "icon": "🏠", "badge": "부동산 용어", "title": "임대차·임대인·임차인 1분 구분법", "short": "임대차 용어 구분", "hook": "집주인·세입자, 전세와 월세 차이까지 한 번에 정리", "keywords": ["임대인 = 집주인", "임차인 = 세입자", "전세", "월세"], "tags": ["#부동산기초상식", "#임대차", "#임대인", "#임차인", "#전세", "#월세", "#부동산용어"], "cover_say": "임대차, 임대인, 임차인. 헷갈리기 쉬운 부동산 용어, 1분이면 정리됩니다.", "slides": [{"chip": "① 임대인", "head": "임대인은\n집주인입니다", "point": "돈을 받고 집을 빌려주는 사람", "bullets": ["등기부등본 갑구의 ‘소유자’와 같은지 확인", "계약서 ‘임대인’ 칸 = 집주인 이름", "신분증·등기부등본으로 본인 확인"], "say": "첫째, 임대인은 집주인입니다. 돈을 받고 집을 빌려주는 사람이에요. 등기부등본 갑구의 소유자와 같은 사람인지 꼭 확인하세요."}, {"chip": "② 임차인", "head": "임차인은\n세입자입니다", "point": "돈을 내고 집을 빌려 쓰는 사람", "bullets": ["계약서 ‘임차인’ 칸에 내 이름", "보증금·월세를 내는 사람", "전입신고·확정일자도 내 몫"], "say": "둘째, 임차인은 세입자입니다. 돈을 내고 집을 빌려 쓰는 사람이죠. 계약서 임차인 칸에 내 이름을 쓰고, 전입신고와 확정일자도 내 몫입니다."}, {"chip": "③ 전세", "head": "전세는\n월세가 0원", "point": "보증금만 맡기고 사는 계약", "bullets": ["목돈은 크지만 매달 월세 없음", "보증금이 클수록 집주인 변제 능력 확인", "등기부등본 을구의 근저당 확인"], "say": "셋째, 전세는 보증금만 맡기고 월세 없이 사는 계약입니다. 목돈이 크지만 매달 나가는 월세는 없어요. 보증금이 클수록 집주인의 변제 능력을 꼭 확인해야 합니다."}, {"chip": "④ 월세", "head": "월세는\n보증금 + 매달 임대료", "point": "보증금 일부를 월세로 나눈 계약", "bullets": ["보증금이 낮을수록 월세는 높아요", "관리비 별도인지 반드시 확인", "계약서에 월세·납부일 기재"], "say": "넷째, 월세는 보증금에 매달 내는 임대료를 더한 계약입니다. 보증금이 낮을수록 월세는 높아지고, 관리비가 따로인지도 꼭 확인하세요."}], "outro": {"head": "임대차는\n계약서로 확인!", "sub": "임대인·임차인·전세·월세, 이제 헷갈리지 마세요", "bullets": ["등기부등본 갑구·을구 확인", "계약금은 계좌이체·영수증 보관", "전입신고·확정일자는 이사 당일"], "say": "임대차는 말이 아니라 계약서로 확인합니다. 계약 전 궁금한 점은 공인중개사와 상담하세요."}}, {"id": "contract-check", "no": "02", "icon": "📝", "badge": "계약서 작성", "title": "계약서 작성 전 꼭 확인할 5가지", "short": "계약서 확인 5가지", "hook": "도장 찍기 전, 딱 5가지만 확인하세요", "keywords": ["등기부등본 갑구·을구", "신분증 대조", "특약 문구", "계좌이체 영수증"], "tags": ["#부동산기초상식", "#계약서작성", "#등기부등본", "#전세계약", "#월세계약", "#특약"], "cover_say": "집 계약서에 도장을 찍기 전, 딱 다섯 가지만 확인하세요.", "slides": [{"chip": "① 등기부등본", "head": "갑구·을구를\n확인하세요", "point": "갑구 = 소유자 · 을구 = 근저당·압류", "bullets": ["갑구: 이 집 주인이 누구인지", "을구: 근저당·압류 등 빚이 있는지", "열람일이 계약일에 가까울수록 좋아요"], "say": "하나, 등기부등본 갑구와 을구를 확인하세요. 갑구는 소유자가 누구인지, 을구는 근저당이나 압류 같은 빚이 있는지 보여줍니다."}, {"chip": "② 신분증 대조", "head": "실제 소유자와\n신분증을 대조", "point": "임대인 이름 = 등기부 소유자", "bullets": ["대리인이면 위임장·인감증명서", "신분증과 계약서 이름 철자까지", "신분증 사진을 남겨 두면 안전"], "say": "둘, 실제 소유자의 신분증과 계약 상대를 대조하세요. 대리인이라면 위임장과 인감증명서가 필요합니다."}, {"chip": "③ 특약 문구", "head": "구두 약속은\n특약에 적어야 효력", "point": "날짜와 금액으로 구체적으로", "bullets": ["수리·입주일·계약 해제 조건", "특약은 계약서 빈칸에 직접 적고 서명", "‘대충’ ‘나중에’ 같은 표현은 금지"], "say": "셋, 특약 문구를 꼼꼼히 보세요. 수리, 입주일, 계약 해제 조건 같은 구두 약속은 특약에 날짜와 금액으로 적어야 힘이 있습니다."}, {"chip": "④ 계좌이체 ⑤ 중개보수", "head": "영수증을 남기고\n요율도 확인", "point": "현금 대신 계좌이체 · 입금자명 = 내 이름", "bullets": ["계약금 이체 내역·영수증 보관", "⑤ 중개보수 요율·한도 미리 확인", "모든 돈은 통장 흔적을 남기세요"], "say": "넷, 계약금은 현금 말고 계좌이체로 보내고 영수증을 남기세요. 다섯, 중개보수 요율과 한도도 계약 전에 확인하세요."}], "outro": {"head": "계약서 한 줄이\n보증금을 지킵니다", "sub": "도장 찍기 전 5가지, 다시 한 번 확인하세요", "bullets": ["등기부등본 갑구·을구", "실제 소유자 신분증 대조", "특약·계좌이체 영수증·중개보수"], "say": "계약서 한 줄이 소중한 보증금을 지킵니다. 계약 전 확인, 부동산 기초 상식이었습니다."}}, {"id": "house-pick", "no": "03", "icon": "🔍", "badge": "집 고르기", "title": "후회 없는 집 고르는 5가지 기준", "short": "집 고르는 5가지", "hook": "맘에 든다고 바로 계약? 직접 확인할 5가지", "keywords": ["채광·향", "누수·결로", "수압·배수", "주차·동선·관리비"], "tags": ["#부동산기초상식", "#집보는법", "#방구하기", "#임대차", "#원룸", "#아파트"], "cover_say": "맘에 드는 집, 바로 계약하기 전에 다섯 가지만 확인해 보세요.", "slides": [{"chip": "① 채광·향", "head": "낮에 한 번,\n해 질 때 한 번", "point": "채광과 향이 집의 첫인상", "bullets": ["남향·동향이 겨울에 유리해요", "앞 건물이 가리는지 확인", "해 질 무렵 다시 보면 확실해요"], "say": "하나, 채광과 향입니다. 낮에 한 번, 해 질 무렵 한 번 직접 가 보세요. 앞 건물이 가리는지도 확인하세요."}, {"chip": "② 누수·결로", "head": "천장·창가·\n화장실 모서리", "point": "곰팡이·벽지 들뜸·페인트 부풀음", "bullets": ["천장 얼룩, 창가 결로 흔적", "화장실·베란다 곰팡이", "비 오는 날 보면 더 정확해요"], "say": "둘, 누수와 결로 흔적입니다. 천장과 창가, 화장실 모서리의 곰팡이와 벽지 들뜸을 살펴보세요. 비 오는 날 보면 더 정확합니다."}, {"chip": "③ 수압·배수", "head": "수도꼭지와\n변기를 꼭 확인", "point": "수압과 배수는 살아 보기 전엔 모릅니다", "bullets": ["샤워기 수압·온수 온도", "변기 물 잘 내려가는지", "하수구 냄새 확인"], "say": "셋, 수압과 배수입니다. 수도꼭지와 샤워기를 틀어 보고 변기 물이 잘 내려가는지, 하수구 냄새는 없는지 확인하세요."}, {"chip": "④ 주차·동선 ⑤ 관리비", "head": "실제 관리비\n고지서까지 확인", "point": "주차·동선·관리비가 매일의 만족도를 바꿉니다", "bullets": ["퇴근 시간에 주차 자리 있는지", "엘리베이터·등하굣길 소음", "⑤ 관리비 실제 고지서 확인"], "say": "넷, 주차와 동선입니다. 퇴근 시간에도 주차가 되는지, 엘리베이터와 등하굣길 소음은 어떤지 보세요. 다섯, 실제 관리비 고지서도 꼭 확인하세요."}], "outro": {"head": "직접 보고\n확인해야 실수 없어요", "sub": "체크리스트로 한 번에 확인하세요", "bullets": ["채광·향 · 누수·결로", "수압·배수", "주차·동선 · 실제 관리비"], "say": "직접 보고 확인해야 실수하지 않습니다. 부동산 기초 상식이었습니다."}}, {"id": "deposit-order", "no": "04", "icon": "🔒", "badge": "보증금 지키기", "title": "전입신고·확정일자, 보증금 지키는 순서", "short": "전입신고·확정일자", "hook": "이사 당일, 순서만 지키면 보증금이 지켜집니다", "keywords": ["전입신고", "확정일자", "대항력", "우선변제권"], "tags": ["#부동산기초상식", "#전입신고", "#확정일자", "#보증금", "#대항력", "#우선변제권", "#전세"], "cover_say": "이사 당일, 보증금을 지키는 순서가 따로 있습니다.", "slides": [{"chip": "① 이사 당일 전입신고", "head": "전입신고는\n이사 당일에 바로", "point": "주민센터 또는 정부24에서 신청", "bullets": ["전입신고 + 실제 입주 → 다음 날 0시 대항력", "대항력 = 집주인이 바뀌어도 계약 유지", "주소를 실제 사는 곳으로"], "say": "하나, 이사 당일 전입신고입니다. 주민센터나 정부24에서 바로 하세요. 전입신고하고 실제로 살기 시작하면 다음 날 0시부터 대항력이 생겨, 집주인이 바뀌어도 계약을 지킬 수 있습니다."}, {"chip": "② 확정일자", "head": "확정일자도\n같은 날 함께", "point": "우선변제권 → 집이 경매돼도 보증금 먼저", "bullets": ["전입신고와 같은 날 받기", "주민센터 방문 또는 정부24 신청", "확정일자 날짜·도장 확인"], "say": "둘, 확정일자입니다. 전입신고와 같은 날 함께 받으세요. 나중에 집이 경매로 넘어가도 보증금을 먼저 돌려받는 우선변제권이 생깁니다."}, {"chip": "③ 서류 보관", "head": "계약서·영수증\n끝까지 보관", "point": "보증금을 돌려받을 때까지 보관하세요", "bullets": ["임대차계약서 원본", "계약금·잔금 이체 영수증", "전입신고·확정일자 확인서"], "say": "셋, 전입신고 주소가 실제로 사는 곳과 같아야 합니다. 임대차계약서와 영수증은 보증금을 돌려받을 때까지 잘 보관하세요."}, {"chip": "④ 계약 만료 2개월 전", "head": "미리 알리고\n주소 이전까지 확인", "point": "보증금 반환은 준비가 절반", "bullets": ["만료 2개월 전 ‘이사 간다’ 통보", "이사 후 주소 이전·열쇠 반납 확인", "미반환 시 내용증명·법률구조"], "say": "넷, 계약이 끝나기 두 달 전에는 이사 간다고 미리 알리고, 이사 후에는 주소 이전과 열쇠 반납까지 확인하세요."}], "outro": {"head": "이사 당일\n전입신고·확정일자·영수증", "sub": "세 가지를 꼭 챙기세요", "bullets": ["전입신고 = 대항력", "확정일자 = 우선변제권", "계약서·영수증 보관"], "say": "이사 당일, 전입신고, 확정일자, 영수증. 세 가지를 꼭 챙기세요. 부동산 기초 상식이었습니다."}}, {"id": "sale-payment", "no": "05", "icon": "🏢", "badge": "분양·청약", "title": "분양권·아파트 계약금·중도금·잔금 쉽게 알기", "short": "계약금·중도금·잔금", "hook": "분양가 3억이면 언제 얼마를 낼까?", "keywords": ["계약금 10%", "중도금 60%", "잔금 30%", "분양가상한제"], "tags": ["#부동산기초상식", "#분양권", "#아파트분양", "#계약금", "#중도금", "#잔금", "#분양가상한제"], "cover_say": "아파트 분양, 계약금, 중도금, 잔금이 헷갈리시나요?", "slides": [{"chip": "① 계약금", "head": "계약금은\n계약할 때 내는 첫 돈", "point": "보통 분양가의 10%", "bullets": ["계약을 지키게 하는 약속 돈", "보통 계약 후 1~2주 안에 납부", "입주까지 나눠 내는 경우도 있어요"], "say": "하나, 계약금은 계약할 때 내는 첫 돈입니다. 보통 분양가의 10% 정도로, 계약을 지키게 하는 약속 돈이에요."}, {"chip": "② 중도금", "head": "중도금은\n짓는 동안 내는 돈", "point": "보통 분양가의 60% · 중도금 대출", "bullets": ["공정에 맞춰 여러 번 나눠 납부", "중도금 대출로 납부", "무이자 지원 여부 꼭 확인"], "say": "둘, 중도금은 집을 짓는 동안 나누어 내는 돈입니다. 보통 분양가의 60%를 중도금 대출로 내고, 무이자 여부를 꼭 확인하세요."}, {"chip": "③ 잔금", "head": "잔금은\n열쇠 받을 때 내는 돈", "point": "보통 분양가의 30% · 입주일에 납부", "bullets": ["잔금 완납 후 열쇠·입주", "소유권 이전 등기 신청", "대출 실행일·납부일 미리 확인"], "say": "셋, 잔금은 열쇠를 받을 때 내는 마지막 돈입니다. 보통 30%를 입주일에 내고, 잔금을 내면 소유권 이전을 신청합니다."}, {"chip": "④ 분양가상한제", "head": "분양가상한제,\n조건까지 확인", "point": "분양가를 일정 기준으로 제한하는 제도", "bullets": ["청약 자격·거주의무 확인", "전매 가능 시점은 단지마다 달라요", "분양권은 프리미엄이 붙기도"], "say": "넷, 분양가상한제는 분양가를 일정 기준으로 제한하는 제도입니다. 청약 자격과 거주의무, 전매 가능 시점은 단지마다 달라요."}], "outro": {"head": "계약금 → 중도금 → 잔금\n흐름을 기억하세요", "sub": "보통 1·6·3 비율로 기억하면 쉬워요", "bullets": ["계약금 10% · 계약할 때", "중도금 60% · 짓는 동안", "잔금 30% · 입주할 때"], "say": "계약금, 중도금, 잔금의 흐름을 기억하세요. 부동산 기초 상식이었습니다."}}];
+var JSX_EDU_DISCLAIMER = "본 영상은 일반 부동산 기초 상식 안내용입니다";
+
+function jsxEduPreset(id) {
+  var k = id || jsxState.eduId || "";
+  for (var i = 0; i < JSX_EDU.length; i++) if (JSX_EDU[i].id === k) return JSX_EDU[i];
+  return JSX_EDU[0];
+}
+function jsxEduShort() {
+  try { return (window.OFFICE_CONFIG && (window.OFFICE_CONFIG.shortName || window.OFFICE_CONFIG.officeName)) || "장미부동산"; }
+  catch (e) { return "장미부동산"; }
+}
+function jsxEduVoiceData() {
+  var m = jsxVoiceMap();
+  return (m && m.edu && m.edu.items) ? m.edu.items : null;
+}
+function jsxEduVoiceArr(p) {
+  var it = jsxEduVoiceData(); if (!it) return null;
+  var a = it[(p || jsxEduPreset()).id];
+  return (a && a.length) ? a : null;
+}
+/* 사이트: 상식 탭을 처음 열 때만 edu-voice.js 지연 로드 · 미니앱: voice-map.js 에 이미 들어 있음 */
+function jsxEduFlush(ok) {
+  var a = jsxV.eduPending || []; jsxV.eduPending = [];
+  for (var i = 0; i < a.length; i++) { try { a[i](ok); } catch (e) {} }
+}
+function jsxEduEnsureVoice(cb) {
+  var m = jsxVoiceMap();
+  if (m && m.edu && m.edu.items) { if (cb) cb(true); return; }
+  if (typeof document === "undefined") { if (cb) cb(false); return; }
+  if (!jsxV.eduPending) jsxV.eduPending = [];
+  if (cb) jsxV.eduPending.push(cb);
+  if (jsxV.eduLoading) return;
+  jsxV.eduLoading = true;
+  var s = document.createElement("script");
+  s.src = "edu-voice.js?v=20261219";
+  s.async = true;
+  s.onload = function () { jsxV.eduLoading = false; var mm = jsxVoiceMap(); jsxEduFlush(!!(mm && mm.edu && mm.edu.items)); };
+  s.onerror = function () { jsxV.eduLoading = false; jsxEduFlush(false); };
+  try { (document.head || document.documentElement).appendChild(s); } catch (e) { jsxV.eduLoading = false; jsxEduFlush(false); return; }
+  setTimeout(function () {
+    if (!jsxV.eduLoading) return;
+    var mm = jsxVoiceMap();
+    if (mm && mm.edu && mm.edu.items) { jsxV.eduLoading = false; jsxEduFlush(true); }
+  }, 6000);
+}
+function jsxEduVoiceLoad(cb) {
+  jsxEduEnsureVoice(function (ok) {
+    var arr = jsxEduVoiceArr();
+    if (!ok || !arr) { cb(false); return; }
+    jsxAudioCtx();
+    var left = arr.length, done = false, fin = function () { if (done) return; done = true; cb(true); };
+    var guard = setTimeout(fin, 6000);
+    for (var i = 0; i < arr.length; i++) (function (e) {
+      var el = jsxAudioEl(e.f);
+      jsxWire(el);
+      function tick() { if (--left === 0) { clearTimeout(guard); fin(); } }
+      if (el.readyState >= 1) { tick(); return; }
+      var h = function () { el.removeEventListener("loadedmetadata", h); el.removeEventListener("error", h); tick(); };
+      el.addEventListener("loadedmetadata", h);
+      el.addEventListener("error", h);
+      try { el.load(); } catch (er) {}
+    })(arr[i]);
+  });
+}
+
+/* ---------- 장면 구성 : 표지 + 슬라이드 4 + 마무리 ---------- */
+function jsxEduPrepare() {
+  var p = jsxEduPreset();
+  var parts = [{ type: "eduCover" }];
+  for (var i = 0; i < p.slides.length; i++) parts.push({ type: "eduSlide", idx: i, slide: p.slides[i] });
+  parts.push({ type: "eduOutro" });
+  var arr = (jsxState.voiceOn && jsxEduVoiceArr(p)) ? jsxEduVoiceArr(p) : null;
+  var sc = [], t = 0;
+  for (var k = 0; k < parts.length; k++) {
+    var pt = parts[k], aud = arr ? (arr[k] || null) : null, d;
+    if (aud) d = Math.max(2.4, aud.d + 0.7);
+    else if (pt.type === "eduCover") d = 2.8;
+    else if (pt.type === "eduOutro") d = 3.2;
+    else d = 4.4;
+    pt.start = t; pt.end = t + d; pt.aud = aud; pt.no = k;
+    sc.push(pt); t += d;
+  }
+  jsxState.scenes = sc;
+  jsxState.dur = Math.round(t * 10) / 10;
+}
+
+/* ---------- 글자 도우미 ---------- */
+function jsxEduT(ctx, text, x, y, size, weight, color, align, maxW) {
+  var w = weight || 700, s = size;
+  ctx.font = w + " " + s + "px Pretendard, sans-serif";
+  if (maxW) { while (s > 13 && ctx.measureText(text).width > maxW) { s -= 1; ctx.font = w + " " + s + "px Pretendard, sans-serif"; } }
+  ctx.fillStyle = color; ctx.textAlign = align || "left";
+  ctx.fillText(text, x, y); ctx.textAlign = "left";
+}
+function jsxEduFitHead(ctx, text, maxW, baseSize, maxLines, weight) {
+  weight = weight || 900;
+  var parts = String(text || "").split("\n"), size = baseSize;
+  for (; size >= 30; size -= 2) {
+    ctx.font = weight + " " + size + "px Pretendard, sans-serif";
+    var ok = true, lines = [];
+    for (var i = 0; i < parts.length && ok; i++) {
+      if (ctx.measureText(parts[i]).width <= maxW) lines.push(parts[i]);
+      else if (parts.length === 1 && maxLines >= 2) {
+        var w = jsxWrap(ctx, parts[i], maxW, maxLines);
+        if (w.length > maxLines) ok = false; else lines = lines.concat(w);
+      } else ok = false;
+    }
+    if (ok && lines.length <= maxLines) return { lines: lines, size: size };
+  }
+  ctx.font = weight + " 30px Pretendard, sans-serif";
+  var out = [];
+  for (var j = 0; j < parts.length && out.length < maxLines; j++) out = out.concat(jsxWrap(ctx, parts[j], maxW, maxLines - out.length));
+  return { lines: out, size: 30 };
+}
+
+/* ---------- 배경 ---------- */
+function jsxEduBg(ctx, t) {
+  var g = ctx.createLinearGradient(0, 0, 0, 1280);
+  g.addColorStop(0, "#041512"); g.addColorStop(0.3, "#0D3B34"); g.addColorStop(0.62, "#0A322C"); g.addColorStop(1, "#04100E");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 720, 1280);
+  var g1 = ctx.createRadialGradient(640, 90, 8, 640, 90, 560);
+  g1.addColorStop(0, "rgba(212,175,55,.24)"); g1.addColorStop(1, "rgba(212,175,55,0)");
+  ctx.fillStyle = g1; ctx.fillRect(0, 0, 720, 1280);
+  var g2 = ctx.createRadialGradient(60, 1150, 8, 60, 1150, 500);
+  g2.addColorStop(0, "rgba(200,90,83,.22)"); g2.addColorStop(1, "rgba(200,90,83,0)");
+  ctx.fillStyle = g2; ctx.fillRect(0, 0, 720, 1280);
+  ctx.save();
+  var tt = t || 0, drift = tt * 5;
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 5; c++) {
+    var x = 60 + c * 150 + ((r % 2) ? 75 : 0), y = 110 + r * 132 + ((drift + r * 9) % 24);
+    ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fillStyle = "rgba(232,206,134,.10)"; ctx.fill();
+  }
+  var sx = (tt * 110) % 1000 - 180;
+  var sg = ctx.createLinearGradient(sx, 0, sx + 180, 0);
+  sg.addColorStop(0, "rgba(212,175,55,0)"); sg.addColorStop(0.5, "rgba(212,175,55,.10)"); sg.addColorStop(1, "rgba(212,175,55,0)");
+  ctx.fillStyle = sg; ctx.fillRect(sx, 0, 180, 1280);
+  ctx.restore();
+}
+
+/* ---------- 공통 크롬 : 사무소명 · 연락처 · 면책 · 진행바 ---------- */
+function jsxEduChrome(ctx, t, P) {
+  ctx.strokeStyle = "rgba(212,175,55,.45)"; ctx.lineWidth = 2;
+  jsxRound(ctx, 20, 20, 680, 1240, 26); ctx.stroke();
+  ctx.strokeStyle = "rgba(240,220,154,.6)"; ctx.lineWidth = 3;
+  var cs = [[30, 30, 1, 1], [690, 30, -1, 1], [30, 1250, 1, -1], [690, 1250, -1, -1]];
+  for (var i = 0; i < cs.length; i++) {
+    var p = cs[i];
+    ctx.beginPath(); ctx.moveTo(p[0] + p[2] * 34, p[1]); ctx.lineTo(p[0], p[1]); ctx.lineTo(p[0], p[1] + p[3] * 34); ctx.stroke();
+  }
+  /* 상단 브랜드 칩 */
+  ctx.font = "900 24px Pretendard, sans-serif";
+  var chip = "📚 부동산 기초 상식";
+  var cw = ctx.measureText(chip).width + 44;
+  jsxRound(ctx, 46, 52, cw, 50, 25);
+  ctx.fillStyle = "rgba(212,175,55,.16)"; ctx.fill();
+  ctx.strokeStyle = "rgba(212,175,55,.75)"; ctx.lineWidth = 1.5; ctx.stroke();
+  jsxText(ctx, chip, 46 + cw / 2, 85, "900 24px Pretendard, sans-serif", "#FFE28A", "center");
+  if (P && P.badge) {
+    ctx.font = "800 22px Pretendard, sans-serif";
+    var bw = Math.min(330, ctx.measureText(P.badge).width + 40);
+    jsxRound(ctx, 674 - bw, 52, bw, 50, 25);
+    ctx.fillStyle = "rgba(8,41,35,.78)"; ctx.fill();
+    ctx.strokeStyle = "rgba(212,175,55,.55)"; ctx.lineWidth = 1.5; ctx.stroke();
+    jsxEduT(ctx, P.badge, 674 - bw / 2, 85, 22, 800, "#E8CE86", "center", bw - 22);
+  }
+  /* 하단 사무소 · 연락처 · 면책 */
+  ctx.strokeStyle = "rgba(212,175,55,.25)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(56, 1062); ctx.lineTo(664, 1062); ctx.stroke();
+  jsxEduT(ctx, JSX_LEGAL1, 360, 1096, 19, 600, "rgba(214,227,218,.82)", "center", 616);
+  jsxEduT(ctx, JSX_LEGAL2, 360, 1130, 21, 800, "rgba(240,220,154,.96)", "center", 616);
+  jsxEduT(ctx, "📌 " + JSX_EDU_DISCLAIMER, 360, 1170, 20, 800, "#FFE28A", "center", 616);
+  jsxEduT(ctx, "※ 실제 계약 조건은 계약서·공인중개사 등 전문가 확인 필수 · " + JSX_SITE, 360, 1202, 15, 600, "rgba(214,227,218,.56)", "center", 616);
+  var pct = jsxClamp((t || 0) / (jsxState.dur || 30));
+  ctx.fillStyle = "rgba(255,255,255,.10)"; ctx.fillRect(56, 1230, 608, 4);
+  ctx.fillStyle = "rgba(212,175,55,.92)"; ctx.fillRect(56, 1230, 608 * pct, 4);
+}
+
+/* ---------- 장면 : 표지 ---------- */
+function jsxEduDrawCover(ctx, t, sc, P) {
+  var loc = jsxClamp((t - sc.start) / Math.max(0.01, sc.end - sc.start));
+  var e0 = jsxEase(loc / 0.16), e1 = jsxEase((loc - 0.10) / 0.22);
+
+  ctx.save(); ctx.globalAlpha = e0; ctx.translate(0, (1 - e0) * 22);
+  jsxText(ctx, "오늘의 부동산 기초 상식", 360, 178, "800 26px Pretendard, sans-serif", "rgba(232,206,134,.95)", "center");
+  var fit = jsxEduFitHead(ctx, P.title, 616, 68, 2, 900);
+  var lh = Math.round(fit.size * 1.18);
+  var totalH = fit.lines.length * lh, ty = 300 - (totalH - lh) / 2;
+  for (var i = 0; i < fit.lines.length; i++) jsxText(ctx, fit.lines[i], 360, ty + i * lh, "900 " + fit.size + "px Pretendard, sans-serif", "#FFFFFF", "center");
+  ctx.strokeStyle = "rgba(212,175,55,.6)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(250, ty + totalH + 8); ctx.lineTo(470, ty + totalH + 8); ctx.stroke();
+  ctx.restore();
+
+  if (e1 > 0) {
+    ctx.save(); ctx.globalAlpha = e1; ctx.translate(0, (1 - e1) * 16);
+    jsxEduT(ctx, P.hook || "", 360, ty + totalH + 62, 28, 800, "#E8CE86", "center", 600);
+    ctx.restore();
+  }
+
+  var kws = P.keywords || [], gx = 66, gy = 596, cwid = 288, chh = 80, gap = 14;
+  for (var k = 0; k < kws.length && k < 4; k++) {
+    var ek = jsxEase((loc - 0.24 - k * 0.07) / 0.22);
+    if (ek <= 0) continue;
+    var col = k % 2, row = Math.floor(k / 2);
+    var x = gx + col * (cwid + gap), y = gy + row * (chh + gap);
+    ctx.save(); ctx.globalAlpha = ek; ctx.translate(0, (1 - ek) * 16);
+    jsxRound(ctx, x, y, cwid, chh, 16);
+    var kg = ctx.createLinearGradient(x, y, x + cwid, y + chh);
+    kg.addColorStop(0, "rgba(212,175,55,.20)"); kg.addColorStop(1, "rgba(255,255,255,.04)");
+    ctx.fillStyle = kg; ctx.fill();
+    ctx.strokeStyle = "rgba(212,175,55,.55)"; ctx.lineWidth = 1.5; ctx.stroke();
+    jsxEduT(ctx, kws[k], x + cwid / 2, y + 52, 30, 900, "#FFFFFF", "center", cwid - 28);
+    ctx.restore();
+  }
+
+  var e3 = jsxEase((loc - 0.42) / 0.25);
+  if (e3 > 0) {
+    ctx.save(); ctx.globalAlpha = e3;
+    jsxEduT(ctx, jsxEduShort() + " · " + jsxToday(), 360, 1008, 24, 800, "rgba(240,220,154,.92)", "center", 600);
+    ctx.restore();
+  }
+}
+
+/* ---------- 장면 : 슬라이드 (큰 글씨 카드뉴스) ---------- */
+function jsxEduDrawSlide(ctx, t, sc, P, s) {
+  var loc = jsxClamp((t - sc.start) / Math.max(0.01, sc.end - sc.start));
+  var e1 = jsxEase(loc / 0.16), e2 = jsxEase((loc - 0.10) / 0.20);
+
+  ctx.save(); ctx.globalAlpha = e1; ctx.translate(0, (1 - e1) * 16);
+  ctx.font = "900 26px Pretendard, sans-serif";
+  var step = "STEP " + (sc.idx + 1) + " / " + P.slides.length;
+  var sw = ctx.measureText(step).width + 48;
+  var sg = ctx.createLinearGradient(46, 0, 46 + sw, 0); sg.addColorStop(0, "#E06D5A"); sg.addColorStop(1, "#C85A53");
+  jsxRound(ctx, 46, 128, sw, 52, 26); ctx.fillStyle = sg; ctx.fill();
+  jsxText(ctx, step, 46 + sw / 2, 163, "900 26px Pretendard, sans-serif", "#fff", "center");
+  var chip = s.chip || P.badge || "";
+  if (chip) {
+    ctx.font = "800 23px Pretendard, sans-serif";
+    var cw = Math.min(380, ctx.measureText(chip).width + 40);
+    jsxRound(ctx, 674 - cw, 128, cw, 52, 26); ctx.fillStyle = "rgba(8,41,35,.78)"; ctx.fill();
+    ctx.strokeStyle = "rgba(212,175,55,.6)"; ctx.lineWidth = 1.5; ctx.stroke();
+    jsxEduT(ctx, chip, 674 - cw / 2, 163, 23, 800, "#F0DC9A", "center", cw - 24);
+  }
+  ctx.restore();
+
+  var fit = jsxEduFitHead(ctx, s.head || "", 616, 64, 2, 900);
+  var lh = Math.round(fit.size * 1.18), y0 = 296;
+  for (var i = 0; i < fit.lines.length; i++) {
+    var ei = jsxEase((loc - 0.04 - i * 0.05) / 0.18);
+    ctx.save(); ctx.globalAlpha = ei; ctx.translate((1 - ei) * 26, 0);
+    jsxText(ctx, fit.lines[i], 46, y0 + i * lh, "900 " + fit.size + "px Pretendard, sans-serif", "#FFFFFF", "left");
+    ctx.restore();
+  }
+  var yAfter = y0 + fit.lines.length * lh;
+
+  var py = yAfter + 22, ph = 118;
+  if (e2 > 0) {
+    ctx.save(); ctx.globalAlpha = e2; ctx.translate(0, (1 - e2) * 18);
+    jsxRound(ctx, 46, py, 628, ph, 20);
+    var pg = ctx.createLinearGradient(46, py, 46, py + ph);
+    pg.addColorStop(0, "rgba(212,175,55,.26)"); pg.addColorStop(1, "rgba(212,175,55,.08)");
+    ctx.fillStyle = pg; ctx.fill();
+    ctx.strokeStyle = "rgba(212,175,55,.82)"; ctx.lineWidth = 2; ctx.stroke();
+    jsxEduT(ctx, "핵심", 78, py + 36, 21, 800, "rgba(240,220,154,.95)", "left");
+    jsxEduT(ctx, s.point || "", 360, py + 82, 35, 900, "#FFE28A", "center", 580);
+    ctx.restore();
+  }
+
+  var by = py + ph + 34, bs = s.bullets || [];
+  for (var k = 0; k < bs.length; k++) {
+    var eb = jsxEase((loc - 0.22 - k * 0.09) / 0.22);
+    if (eb <= 0) { by += 80; continue; }
+    ctx.save(); ctx.globalAlpha = eb; ctx.translate((1 - eb) * 20, 0);
+    ctx.beginPath(); ctx.arc(72, by + 2, 21, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(212,175,55,.2)"; ctx.fill();
+    ctx.strokeStyle = "rgba(212,175,55,.85)"; ctx.lineWidth = 2; ctx.stroke();
+    jsxText(ctx, "✓", 72, by + 11, "900 24px Pretendard, sans-serif", "#FFE28A", "center");
+    ctx.font = "700 29px Pretendard, sans-serif";
+    var bl = jsxWrap(ctx, bs[k], 520, 2);
+    for (var m = 0; m < bl.length; m++) jsxEduT(ctx, bl[m], 106, by + 12 + m * 36, 29, 700, "rgba(234,242,237,.96)", "left", 520);
+    ctx.restore();
+    by += (bl.length > 1 ? 82 : 52);
+  }
+
+  var n = P.slides.length, dw = 16, gapd = 12, total = n * dw + (n - 1) * gapd, dx = (720 - total) / 2;
+  for (var q = 0; q < n; q++) {
+    ctx.beginPath(); ctx.arc(dx + q * (dw + gapd) + dw / 2, 1036, q === sc.idx ? 8 : 5, 0, Math.PI * 2);
+    ctx.fillStyle = q === sc.idx ? "#FFE28A" : "rgba(255,255,255,.28)"; ctx.fill();
+  }
+}
+
+/* ---------- 장면 : 마무리 ---------- */
+function jsxEduDrawOutro(ctx, t, sc, P) {
+  var o = P.outro || {};
+  var loc = jsxClamp((t - sc.start) / Math.max(0.01, sc.end - sc.start));
+  var e0 = jsxEase(loc / 0.16), e1 = jsxEase((loc - 0.12) / 0.22);
+
+  ctx.save(); ctx.globalAlpha = e0; ctx.translate(0, (1 - e0) * 20);
+  ctx.font = "900 26px Pretendard, sans-serif";
+  var b = "📌 오늘의 핵심 정리";
+  var bw = ctx.measureText(b).width + 52;
+  jsxRound(ctx, (720 - bw) / 2, 126, bw, 54, 27);
+  ctx.fillStyle = "rgba(212,175,55,.18)"; ctx.fill();
+  ctx.strokeStyle = "rgba(212,175,55,.8)"; ctx.lineWidth = 1.5; ctx.stroke();
+  jsxText(ctx, b, 360, 162, "900 26px Pretendard, sans-serif", "#FFE28A", "center");
+
+  var fit = jsxEduFitHead(ctx, o.head || "", 616, 56, 2, 900);
+  var lh = Math.round(fit.size * 1.18), y0 = 262;
+  for (var i = 0; i < fit.lines.length; i++) jsxText(ctx, fit.lines[i], 360, y0 + i * lh, "900 " + fit.size + "px Pretendard, sans-serif", "#FFFFFF", "center");
+  var ySub = y0 + fit.lines.length * lh + 12;
+  if (o.sub) jsxEduT(ctx, o.sub, 360, ySub, 26, 800, "#E8CE86", "center", 600);
+  ctx.restore();
+
+  var by = ySub + 34, bs = o.bullets || [];
+  for (var k = 0; k < bs.length; k++) {
+    var ek = jsxEase((loc - 0.2 - k * 0.08) / 0.22);
+    if (ek <= 0) { by += 82; continue; }
+    ctx.save(); ctx.globalAlpha = ek; ctx.translate((1 - ek) * 20, 0);
+    jsxRound(ctx, 46, by, 628, 66, 16);
+    ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fill();
+    ctx.strokeStyle = "rgba(212,175,55,.34)"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(84, by + 33, 16, 0, Math.PI * 2); ctx.fillStyle = "rgba(212,175,55,.92)"; ctx.fill();
+    jsxText(ctx, String(k + 1), 84, by + 41, "900 20px Pretendard, sans-serif", "#0A302B", "center");
+    jsxEduT(ctx, bs[k], 112, by + 43, 29, 800, "#FFFFFF", "left", 540);
+    ctx.restore();
+    by += 82;
+  }
+
+  if (e1 > 0) {
+    ctx.save(); ctx.globalAlpha = e1; ctx.translate(0, (1 - e1) * 16);
+    var cy = 800;
+    jsxRound(ctx, 46, cy, 628, 132, 20);
+    var cg = ctx.createLinearGradient(46, cy, 674, cy + 132);
+    cg.addColorStop(0, "rgba(200,90,83,.30)"); cg.addColorStop(1, "rgba(200,90,83,.12)");
+    ctx.fillStyle = cg; ctx.fill();
+    ctx.strokeStyle = "rgba(226,150,138,.6)"; ctx.lineWidth = 1.5; ctx.stroke();
+    jsxEduT(ctx, "궁금한 점은 " + jsxEduShort() + "에 물어보세요", 360, cy + 50, 30, 900, "#FFFFFF", "center", 580);
+    jsxEduT(ctx, JSX_LEGAL2, 360, cy + 100, 32, 900, "#FFE28A", "center", 580);
+    jsxEduT(ctx, "🏢 " + JSX_UMI, 360, 968, 21, 700, "rgba(214,227,218,.8)", "center", 600);
+    jsxEduT(ctx, "매물·정보 더 보기 · " + JSX_SITE, 360, 1010, 21, 700, "rgba(240,220,154,.92)", "center", 600);
+    ctx.restore();
+  }
+}
+
+/* ---------- 프레임 (720×1280) ---------- */
+function jsxEduDraw(t, canvas) {
+  if (canvas.width !== 720) canvas.width = 720;
+  if (canvas.height !== 1280) canvas.height = 1280;
+  var ctx = canvas.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, 720, 1280);
+  ctx.textBaseline = "alphabetic";
+  var scenes = jsxState.scenes;
+  if (!scenes.length) return;
+  var sc = scenes[scenes.length - 1];
+  for (var i = 0; i < scenes.length; i++) { if (t < scenes[i].end) { sc = scenes[i]; break; } }
+  var P = jsxEduPreset();
+  jsxEduBg(ctx, t);
+  if (sc.type === "eduCover") jsxEduDrawCover(ctx, t, sc, P);
+  else if (sc.type === "eduSlide") jsxEduDrawSlide(ctx, t, sc, P, sc.slide || P.slides[sc.idx] || {});
+  else jsxEduDrawOutro(ctx, t, sc, P);
+  jsxEduChrome(ctx, t, P);
+}
+
+/* ---------- 탭 · 목록 · 문구 ---------- */
+function jsxEduCaption() {
+  var cap = document.getElementById("jsxCaption");
+  if (!cap) return;
+  cap.innerHTML = "📚 <b style='color:#FFE28A'>매물 없이도 바로 만드는 부동산 기초 상식 쇼츠</b> — 주제 5가지 중 하나를 고르면 큰 글씨 카드뉴스 6장면(표지+4+마무리)과 " +
+    "<b style='color:#FFE28A'>🔊 한국어 목소리</b>, 유튜브 제목·설명·해시태그까지 자동으로 준비됩니다.";
+}
+function jsxEduListRender() {
+  var box = document.getElementById("jsxEduList"); if (!box) return;
+  var p = jsxEduPreset(), h = "";
+  for (var i = 0; i < JSX_EDU.length; i++) {
+    var e = JSX_EDU[i], on = (e.id === p.id);
+    h += '<button type="button" class="jsx-edu-item' + (on ? " on" : "") + '" data-jsx-edu="' + jsxAttr(e.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+      '<span class="no">' + jsxEsc(e.no) + '</span>' +
+      '<span class="tx"><span class="tt">' + jsxEsc(e.title) + '</span><span class="sb">' + jsxEsc(e.hook) + '</span></span>' +
+      '<span class="go">' + (on ? "✓ 선택" : "🎬") + '</span></button>';
+  }
+  box.innerHTML = h;
+  var cnt = document.getElementById("jsxEduCnt"); if (cnt) cnt.textContent = JSX_EDU.length + "개 주제";
+  var note = document.getElementById("jsxEduNote");
+  if (note) note.innerHTML = "🎬 <b style='color:#FFE28A'>" + jsxEsc(p.title) + "</b> — " + jsxEsc(p.hook) + " (표지+슬라이드 4장+마무리 = 6장면)";
+}
+function jsxIsOwnOffice(it) {
+  try {
+    var cfg = window.OFFICE_CONFIG || {};
+    var nm = String(cfg.officeName || "").trim(), sn = String(cfg.shortName || "").trim();
+    var off = String((it && it.office) || "").trim();
+    var isHq = (nm.indexOf("장미") >= 0) || (sn.indexOf("장미") >= 0);
+    if (nm && off && off.indexOf(nm) >= 0) return true;
+    if (isHq && it && it.own === true && (!off || off.indexOf("장미") >= 0)) return true;
+    return false;
+  } catch (e) { return false; }
+}
+function jsxOwnCount() {
+  var p = jsxPool(), n = 0;
+  for (var i = 0; i < p.length; i++) if (jsxIsOwnOffice(p[i])) n++;
+  return n;
+}
+function jsxOwnUI() {
+  var b = document.getElementById("jsxPickOwn");
+  if (b) {
+    b.className = "jsx-mini" + (jsxState.ownOnly ? " on" : "");
+    b.setAttribute("aria-pressed", jsxState.ownOnly ? "true" : "false");
+    b.textContent = "🏢 " + jsxEduShort() + " 자체 매물만" + (jsxState.ownOnly ? " ✓" : "");
+  }
+  var n = document.getElementById("jsxOwnNote");
+  if (n) {
+    var c = jsxOwnCount();
+    n.textContent = jsxState.ownOnly
+      ? ("🏢 " + jsxEduShort() + "이(가) 직접 등록·확인한 자체 매물만 보여 드립니다." + (c ? (" 지금 " + c + "건") : " — 지금은 자체 매물이 없어 전체 목록에서 골라 주세요."))
+      : ("🏡 " + jsxEduShort() + " 자체 매물(" + c + "건)만 빠르게 골라 담으려면 [🏢 " + jsxEduShort() + " 자체 매물만] 버튼을 누르세요.");
+  }
+}
+function jsxOwnToggle() {
+  jsxState.ownOnly = !jsxState.ownOnly;
+  jsxOwnUI();
+  jsxPickRender();
+  if (jsxState.ownOnly) jsxSetStatus(jsxOwnCount() ? ("🏢 " + jsxEduShort() + " 자체 매물만 보고 있습니다. 담을 매물을 체크하세요.") : (jsxEduShort() + " 자체 등록 매물이 아직 없어요. [🏢 자체 매물만]을 다시 누르면 전체 매물이 보입니다."));
+}
+function jsxEduTabUI() {
+  var edu = (jsxState.tab === "edu"), el;
+  var t1 = document.getElementById("jsxTabListing"), t2 = document.getElementById("jsxTabEdu");
+  if (t1) { t1.className = "jsx-tab" + (edu ? "" : " on"); t1.setAttribute("aria-selected", edu ? "false" : "true"); }
+  if (t2) { t2.className = "jsx-tab" + (edu ? " on" : ""); t2.setAttribute("aria-selected", edu ? "true" : "false"); }
+  if ((el = document.getElementById("jsxPickBox"))) el.style.display = edu ? "none" : "";
+  if ((el = document.getElementById("jsxPaneEdu"))) el.style.display = edu ? "" : "none";
+  if (edu) {
+    if ((el = document.getElementById("jsxBrowseNote"))) el.style.display = "none";
+    if ((el = document.getElementById("jsxManual"))) el.style.display = "none";
+    if ((el = document.getElementById("jsxVid"))) el.style.display = "none";
+  }
+  var row = document.getElementById("jsxCtrlRow");
+  if (row) row.style.gridTemplateColumns = edu ? "1fr 1fr" : "82px 1fr 1fr";
+  var durEl = document.getElementById("jsxDur");
+  if (durEl) durEl.style.display = edu ? "none" : "";
+  var v1 = document.getElementById("jsxVoice"), v2 = document.getElementById("jsxVoiceEdu");
+  if (v1) { v1.checked = !!jsxState.voiceOn; v1.parentNode.style.display = edu ? "none" : ""; }
+  if (v2) v2.checked = !!jsxState.voiceOn;
+  var n1 = document.getElementById("jsxNoteListing"), n2 = document.getElementById("jsxEduNote2");
+  if (n1) n1.style.display = edu ? "none" : "";
+  if (n2) n2.style.display = edu ? "block" : "none";
+  var tt = document.getElementById("jsxModalTitle"), ts = document.getElementById("jsxModalSub");
+  if (tt) tt.textContent = edu ? "📚 부동산 상식·가이드 쇼츠 만들기" : "🎬 매물 쇼츠 영상 만들기";
+  if (ts) ts.textContent = edu ? "매물 없이 · 6장면 · 목소리" : "매물 1~4개 · 목소리";
+  if (edu) { jsxEduListRender(); jsxOwnUI(); }
+}
+function jsxEduResetBlob() {
+  if (!jsxState.blobs) return;
+  var dl = document.getElementById("jsxDl");
+  if (dl) { dl.style.display = "none"; dl.removeAttribute("href"); }
+  jsxState.blobs = null; jsxState.blobName = ""; jsxState.blobType = ""; jsxState.ytShareFallback = false;
+}
+function jsxTab(name) {
+  if (jsxState.recording) return;
+  var next = (name === "edu") ? "edu" : "listing";
+  if (jsxState.tab === next) return;
+  jsxStop(); jsxVoiceStop();
+  jsxState.tab = next;
+  if (next === "edu" && !jsxState.eduId) jsxState.eduId = JSX_EDU[0].id;
+  jsxEduResetBlob();
+  var box = document.getElementById("jsxCopyBox"); if (box) box.style.display = "none";
+  jsxEduTabUI();
+  if (next === "edu") {
+    jsxEduCaption();
+    jsxEduEnsureVoice(function () { if (jsxState.tab === "edu" && document.getElementById("jsxModal").style.display === "block") { jsxPrepare(); jsxDraw(Math.min(jsxState.dur * 0.35, 1.2)); jsxTimelineText(); } });
+  } else {
+    if (!jsxState.pick.length) { try { jsxPickSet(jsxTopKeys()); } catch (e) {} }
+    var bNote = document.getElementById("jsxBrowseNote"), browse = jsxBrowsing(), noListings = !(typeof LISTINGS !== "undefined" && LISTINGS && LISTINGS.length);
+    if (bNote) bNote.style.display = browse ? "block" : "none";
+    var bMan = document.getElementById("jsxManual");
+    if (bMan) bMan.style.display = (browse || noListings) ? "block" : "none";
+    try { if (typeof jsxVidFill === "function") jsxVidFill(); } catch (e) {}
+    var cap = document.getElementById("jsxCaption");
+    if (cap) cap.innerHTML = "원하는 매물을 <b style='color:#FFE28A'>1~4개</b> 체크하면 그 매물들로 세로 쇼츠를 만듭니다. <b style='color:#FFE28A'>🔊 목소리</b>가 켜져 있으면 매물 설명을 한국어 음성으로 읽어 주고, 저장한 영상에도 그 목소리가 함께 들어갑니다.";
+  }
+  jsxPrepare();
+  jsxDraw(Math.min(jsxState.dur * 0.35, 1.2));
+  jsxTimelineText();
+  jsxSetStatus(next === "edu" ? "📚 주제를 고른 뒤 [▶️ 미리보기]로 목소리까지 확인하고 [🎬 영상 저장]을 누르면 720×1280 세로 영상이 만들어집니다." : "매물을 고른 뒤 [▶️ 미리보기]로 목소리까지 확인하고 [🎬 영상 저장]을 누르면 세로 영상 파일이 만들어집니다.");
+}
+function jsxEduPick(id) {
+  var p = jsxEduPreset(id); if (!p) return;
+  if (jsxState.recording) return;
+  jsxState.eduId = p.id;
+  jsxStop(); jsxVoiceStop();
+  jsxEduResetBlob();
+  if (jsxState.tab !== "edu") { jsxState.tab = "edu"; jsxEduTabUI(); jsxEduCaption(); }
+  jsxEduListRender();
+  jsxEduEnsureVoice(function () { if (jsxState.tab === "edu" && document.getElementById("jsxModal").style.display === "block") { jsxPrepare(); jsxDraw(Math.min(jsxState.dur * 0.35, 1.2)); jsxTimelineText(); } });
+  jsxPrepare();
+  jsxDraw(Math.min(jsxState.dur * 0.35, 1.2));
+  jsxTimelineText();
+  jsxSetStatus("📚 ‘" + p.title + "’ 주제를 골랐어요. [▶️ 미리보기]로 목소리까지 확인하고 [🎬 영상 저장]을 누르세요.");
+}
+function jsxEduTimelineText(el) {
+  var p = jsxEduPreset();
+  var sec = Math.round(jsxState.dur);
+  var withVoice = jsxState.voiceOn && jsxHasVoiceScene();
+  el.innerHTML = (withVoice ? "🎙️ 목소리 포함 약 " : "🔇 목소리 없이 ") + "<b style='color:#FFE28A'>" + sec + "초</b> · 📚 " + jsxEsc(p.short) + " · " + jsxState.scenes.length + "장면" +
+    (jsxState.voiceOn && !withVoice ? " · <span style='color:#E0968A'>음성 준비 중</span>" : "");
+}
+function jsxEduCopyText(kind) {
+  var p = jsxEduPreset(), L = [], i, j, s;
+  var tags = p.tags || [];
+  if (kind === "yt") {
+    L.push("📚 " + p.title + " | 부동산 기초 상식 #shorts");
+    L.push("");
+    L.push(p.hook || "");
+    L.push("");
+    L.push("🔎 영상 순서");
+    for (i = 0; i < p.slides.length; i++) {
+      s = p.slides[i];
+      L.push((i + 1) + ". " + String(s.head || "").replace(/\n/g, " ") + " — " + String(s.point || ""));
+      for (j = 0; j < s.bullets.length; j++) L.push("   · " + s.bullets[j]);
+    }
+    L.push("");
+    L.push("📍 " + JSX_LEGAL1);
+    L.push("📞 " + JSX_LEGAL2);
+    L.push("🏠 매물·정보 더 보기: https://" + JSX_SITE);
+    L.push("🏢 " + JSX_UMI);
+    L.push("");
+    L.push("※ " + JSX_EDU_DISCLAIMER + ". 실제 계약 조건은 계약서와 공인중개사 등 전문가 확인이 필요합니다.");
+    L.push("");
+    L.push(tags.concat(["#여수부동산", "#shorts"]).join(" "));
+  } else if (kind === "tt") {
+    L.push("📚 " + p.title);
+    L.push("");
+    L.push(p.hook || "");
+    for (i = 0; i < p.slides.length; i++) L.push("· " + String(p.slides[i].head || "").replace(/\n/g, " ") + " — " + String(p.slides[i].point || ""));
+    L.push("");
+    L.push(JSX_LEGAL2);
+    L.push("");
+    L.push(tags.slice(0, 6).join(" ") + " #shorts");
+  } else {
+    L.push("[부동산 기초 상식] " + p.title);
+    L.push("");
+    L.push(p.hook || "");
+    L.push("");
+    for (i = 0; i < p.slides.length; i++) {
+      s = p.slides[i];
+      L.push((i + 1) + ". " + String(s.head || "").replace(/\n/g, " "));
+      for (j = 0; j < s.bullets.length; j++) L.push("   · " + s.bullets[j]);
+    }
+    L.push("");
+    L.push(JSX_LEGAL1 + " · " + JSX_LEGAL2);
+    L.push("궁금하시면 댓글이나 채팅 주세요. 다음 편에 다뤄 드릴게요.");
+    L.push("");
+    L.push("※ " + JSX_EDU_DISCLAIMER + ".");
+    L.push(tags.join(" "));
+  }
+  return L.join("\n");
+}
+(function jsxEduInit() {
+  try {
+    if (!jsxState.tab) jsxState.tab = "listing";
+    if (!jsxState.eduId) jsxState.eduId = JSX_EDU[0].id;
+    if (typeof jsxState.ownOnly === "undefined") jsxState.ownOnly = false;
+  } catch (e) {}
+  try {
+    document.addEventListener("click", function (e) {
+      var el = e.target; if (!el || !el.closest) return;
+      var ed = el.closest("[data-jsx-edu]");
+      if (ed) { e.preventDefault(); jsxEduPick(ed.getAttribute("data-jsx-edu")); }
+    });
+  } catch (e) {}
+})();
+/* ===== 📚 JSX:EDU:END ===== */
 /* ===== JSX:END ===== */
 </script>
 <!-- 매물 쇼츠 한국어 목소리 목차(자동 생성: voice-map.js) -->
