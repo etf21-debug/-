@@ -2345,6 +2345,139 @@ window.OFFICE_CONFIG = {
   <a class="psb-slim-go" id="psbSlimGo" href="https://wangpro.kr/">분양 보기</a>
 </div>
 <!-- 🏷️ 분양 배너 (PRESALE:END) -->
+<div class="wrap">
+<!-- ══════════ 🤖 AGI 실시간 매물 찾기 (AGI-FINDER:START) — 2026-12-19 사용자 지시 : 분양 배너 아래 · 오늘의 매물 쇼츠 갤러리 위 ══════════ -->
+<style>
+  /* 🤖 AGI 실시간 매물 찾기 — 딥 에메랄드 × 샴페인 골드 (agi-*) */
+  .agi-sec{padding:16px 0 0}
+  .agi-card{position:relative;overflow:hidden;border-radius:20px;border:1px solid rgba(212,175,55,.48);
+    background:linear-gradient(158deg,#082923 0%,#0D3B34 56%,#145045 100%);color:#F4EFE1;
+    padding:15px 14px 14px;box-shadow:0 18px 36px -24px rgba(8,41,35,.9)}
+  .agi-card::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 8% -10%,rgba(232,206,134,.22),transparent 46%)}
+  .agi-head{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .agi-kicker{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.08em;
+    color:#0D3B34;background:linear-gradient(135deg,#F0DC9A,#D4AF37);border-radius:999px;padding:3px 9px}
+  .agi-title{margin:7px 0 0;font-size:18px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:#fff}
+  .agi-title b{color:#F0D68A}
+  .agi-sub{position:relative;margin:5px 0 11px;font-size:12px;font-weight:600;line-height:1.5;color:#CFE0D6}
+  .agi-sub b{color:#F0D68A;font-weight:900}
+  .agi-cnt{flex:0 0 auto;text-align:right;font-size:10.5px;font-weight:800;color:#F0D68A;line-height:1.35;font-variant-numeric:tabular-nums}
+  .agi-cnt b{display:block;font-size:13px;font-weight:900}
+  .agi-cnt i{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:rgba(244,239,225,.6)}
+  .agi-form{position:relative;display:flex;gap:6px;align-items:stretch}
+  .agi-input{flex:1 1 auto;min-width:0;min-height:48px;padding:11px 12px;border-radius:12px;
+    border:1px solid rgba(212,175,55,.5);background:#06201B;color:#F4EFE1;font-family:inherit;
+    font-size:13.5px;font-weight:700;letter-spacing:-.01em;outline:none}
+  .agi-input::placeholder{color:rgba(244,239,225,.45);font-weight:600}
+  .agi-input:focus{border-color:#F0DC9A;box-shadow:0 0 0 2px rgba(232,206,134,.22)}
+  .agi-go{flex:0 0 auto;min-height:48px;padding:0 12px;border:0;border-radius:12px;cursor:pointer;font-family:inherit;
+    font-size:12.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;color:#0A302B;
+    background:linear-gradient(135deg,#F5E7B4,#E8CE86 45%,#D4AF37);box-shadow:0 8px 18px -12px rgba(0,0,0,.8)}
+  .agi-go:active{transform:translateY(1px)}
+  .agi-chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .agi-chip{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:7px 10px;border-radius:999px;
+    border:1px solid rgba(212,175,55,.42);background:rgba(255,255,255,.06);color:#F4EFE1;font-family:inherit;
+    font-size:11px;font-weight:800;letter-spacing:-.02em;cursor:pointer;line-height:1.2;-webkit-tap-highlight-color:transparent}
+  .agi-chip:active,.agi-chip.on{background:rgba(232,206,134,.24);border-color:#E8CE86;color:#FFE9A8}
+  .agi-live{position:relative;margin:9px 0 0;font-size:10px;font-weight:700;line-height:1.45;color:rgba(244,239,225,.6)}
+  .agi-live b{color:#F0D68A}
+  @media(max-width:400px){ .agi-go{font-size:11.5px;padding:0 10px} .agi-input{font-size:13px;padding:11px 10px} }
+  /* ── 결과 영역 ── */
+  .agi-results{position:relative;margin-top:11px}
+  .agi-results[hidden]{display:none!important}
+  .agi-sum{display:block;margin:0 0 7px;font-size:11.5px;font-weight:800;line-height:1.5;color:#FFE9A8;overflow-wrap:anywhere}
+  .agi-sum b{color:#fff}
+  .agi-tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+  .agi-tag{display:inline-flex;align-items:center;font-size:10px;font-weight:900;letter-spacing:-.02em;line-height:1.4;
+    color:#0A302B;background:linear-gradient(180deg,#F5E7B4,#E8CE86);border:1px solid #D4AF37;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .agi-note{margin:0 0 8px;padding:8px 10px;border-radius:10px;border:1px dashed rgba(212,175,55,.5);
+    background:rgba(255,247,224,.08);font-size:11px;font-weight:700;line-height:1.55;color:#F0DC9A;overflow-wrap:anywhere}
+  .agi-note[hidden]{display:none!important}
+  .agi-list{display:grid;grid-template-columns:1fr;gap:8px}
+  .agi-item{position:relative;display:block;width:100%;text-align:left;padding:11px 12px 10px;border-radius:14px;
+    border:1px solid rgba(212,175,55,.36);background:linear-gradient(165deg,#06201B 0%,#0A2C26 100%);color:#F4EFE1;
+    cursor:pointer;font-family:inherit;transition:border-color .12s,transform .12s;-webkit-tap-highlight-color:transparent}
+  .agi-item:active{transform:translateY(1px);border-color:#E8CE86}
+  .agi-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:5px}
+  .agi-btype{display:inline-flex;align-items:center;font-size:10px;font-weight:900;line-height:1.4;border-radius:999px;
+    padding:2px 8px;color:#0A302B;background:#E8CE86;white-space:nowrap}
+  .agi-barea{display:inline-flex;align-items:center;font-size:10px;font-weight:800;line-height:1.4;border-radius:999px;
+    padding:2px 8px;color:#CFE0D6;background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.28);white-space:nowrap}
+  .agi-score{margin-left:auto;font-size:10.5px;font-weight:900;color:#FFE9A8;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .agi-it{display:block;font-size:14.5px;font-weight:900;line-height:1.35;letter-spacing:-.015em;color:#fff;overflow-wrap:anywhere}
+  .agi-ip{display:block;margin-top:3px;font-size:16px;font-weight:900;color:#FFE28A;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .agi-is{display:block;margin-top:3px;font-size:11px;font-weight:700;line-height:1.5;color:#CFE0D6;overflow-wrap:anywhere}
+  .agi-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}
+  .agi-jm{display:inline-flex;align-items:center;font-size:10px;font-weight:900;letter-spacing:-.2px;line-height:1.5;
+    color:#0A302B;background:linear-gradient(180deg,#F5E7B4,#E8CE86);border:1px solid #D4AF37;border-radius:6px;padding:1px 6px;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .agi-date{font-size:10px;font-weight:700;color:rgba(244,239,225,.6);white-space:nowrap}
+  .agi-open{margin-left:auto;font-size:10.5px;font-weight:900;color:#F0D68A;white-space:nowrap}
+  .agi-hits{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .agi-hit{display:inline-flex;font-size:9.5px;font-weight:800;line-height:1.45;color:#CFE0D6;background:rgba(232,206,134,.12);
+    border:1px solid rgba(212,175,55,.28);border-radius:6px;padding:1px 6px;white-space:nowrap}
+  .agi-hit.warn{color:#FFE0D8;background:rgba(168,67,60,.35);border-color:rgba(200,90,83,.7)}
+  .agi-more{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:8px;border-radius:12px;
+    border:1px dashed rgba(212,175,55,.55);background:rgba(255,255,255,.05);color:#F0DC9A;font-family:inherit;
+    font-size:12px;font-weight:900;cursor:pointer}
+  .agi-more[hidden]{display:none!important}
+  .agi-cta{margin-top:10px;padding:11px 12px;border-radius:14px;border:1px solid rgba(212,175,55,.5);
+    background:linear-gradient(135deg,rgba(232,206,134,.16),rgba(13,59,52,.5));text-align:center}
+  .agi-cta p{margin:0 0 8px;font-size:12px;font-weight:800;line-height:1.45;color:#F4EFE1}
+  .agi-cta p b{color:#FFE28A}
+  .agi-ctabtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 12px;border:0;
+    border-radius:12px;background:linear-gradient(135deg,#F5E7B4,#E8CE86 45%,#D4AF37);color:#0A302B;font-family:inherit;
+    font-size:13.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 8px 18px -12px rgba(0,0,0,.8)}
+  .agi-ctabtn:active{transform:translateY(1px)}
+  .agi-ctasm{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:8px;padding:6px 4px;font-size:11px;
+    font-weight:900;color:#F0D68A;text-decoration:underline;text-underline-offset:2px}
+  .agi-flash{animation:agiFlash 1.4s ease}
+  @keyframes agiFlash{0%{box-shadow:0 0 0 0 rgba(232,206,134,.85)}100%{box-shadow:0 0 0 10px rgba(232,206,134,0)}}
+  @media(max-width:360px){ .agi-title{font-size:16.5px} }
+</style>
+
+<section class="section agi-sec" id="agiFinderBanner" aria-labelledby="agiTitle">
+  <div class="agi-card">
+    <div class="agi-head">
+      <div>
+        <span class="agi-kicker">🤖 AGI REAL-TIME FINDER</span>
+        <h2 class="agi-title" id="agiTitle">🤖 AGI <b>실시간 매물 찾기</b></h2>
+      </div>
+      <span class="agi-cnt"><b id="agiPoolCount">132건</b><i>공개 매물 실시간 분석</i></span>
+    </div>
+    <p class="agi-sub">원하는 조건을 <b>한 줄로</b> 적어 보세요. 지역·거래유형·예산·특징을 AGI가 바로 분석해 <b>적합도 순</b>으로 찾아 드립니다.</p>
+    <div class="agi-form">
+      <input class="agi-input" id="agiInput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" maxlength="80"
+        placeholder="예) 죽림 4억대 분양권, 웅천 전세 3억 이하, 원룸 월세 40 이하" aria-label="AGI 매물 찾기 조건 입력">
+      <button class="agi-go" type="button" id="agiGo">🔍 AGI 매물 찾기</button>
+    </div>
+    <div class="agi-chips" id="agiChips" role="group" aria-label="원터치 빠른 조건">
+      <button type="button" class="agi-chip" data-agi-q="죽림 분양권 4~5억">🏢 죽림 분양권 4~5억</button>
+      <button type="button" class="agi-chip" data-agi-q="웅천 아파트">🌊 웅천 아파트</button>
+      <button type="button" class="agi-chip" data-agi-q="전세 3억 이하">🏠 전세 3억 이하</button>
+      <button type="button" class="agi-chip" data-agi-q="소액 월세 원룸">💼 소액 월세·원룸</button>
+      <button type="button" class="agi-chip" data-agi-q="급매 마피 우선">⚡ 급매·마피 우선</button>
+    </div>
+    <p class="agi-live" id="agiLive">⚡ 입력하는 즉시 공개 매물 <b id="agiLiveN">132</b>건에서 조건에 맞는 매물을 찾습니다.</p>
+
+    <div class="agi-results" id="agiResults" hidden aria-live="polite">
+      <div class="agi-sum" id="agiSummary"></div>
+      <div class="agi-tags" id="agiTags"></div>
+      <div class="agi-note" id="agiNote" hidden></div>
+      <div class="agi-list" id="agiList"></div>
+      <button type="button" class="agi-more" id="agiMore" hidden>더보기</button>
+      <div class="agi-cta" id="agiCta">
+        <p>원하는 조건의 매물이 <b>더 필요하신가요?</b></p>
+        <button type="button" class="agi-ctabtn" id="agiCtaBtn">💬 이 조건 그대로 빠른 문의하기</button>
+        <a class="agi-ctasm" id="agiCtaSms" href="sms:01046052925">📱 문자로 바로 문의하기</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ══════════ 🤖 AGI 실시간 매물 찾기 (AGI-FINDER:END) ══════════ -->
+</div>
+
 
 <!-- ══════════ 🗳️ 최상단 배치 (2026-12-19 00:51 사용자 지시 '맘에 들어요 배치를 상단으로') — 📺 오늘의 매물 쇼츠 갤러리 → 📋 무료 종합분석 의뢰 ══════════ -->
 <div class="wrap">
@@ -22691,6 +22824,576 @@ window.JMNC = (function(){
 })();
 </script>
 <!-- ══════════ 🤝 비공동중개 관리 · 요청 (JMNC:END) ══════════ -->
+
+<!-- ══════════ 🤖 AGI 실시간 매물 찾기 (AGI-FINDER:JS:START — 2026-12-19)
+     · 공개 매물 publicPool() 132건 대상 — 지역·거래유형·예산(한국어 금액)·평형·방·특징 분석 → 적합도 순
+     · 고객 화면 원칙 : 매물번호(jmCodeOf)만 표시 · 타 중개사 출처/원본 메모 비노출
+     · 카드 클릭 → window.jsxDetail(it) → 기존 JM-NDA 1회 비밀유지·접속기록 보관 동의 모달이 그대로 감쌉니다 ══════════ -->
+<script id="agiFinderJs">
+(function(){
+  "use strict";
+  var PAGE = 6;
+  var st = { q:"", res:[], shown:0, timer:0, P:null, minPen:0 };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function pool(){ try { return (typeof publicPool === "function") ? publicPool() : []; } catch(e){ return []; } }
+  function codeOf(it){ try { return (typeof jmCodeOf === "function") ? jmCodeOf(it) : ""; } catch(e){ return ""; } }
+  function num(v){ var n = parseFloat(String(v == null ? "" : v).replace(/,/g, "")); return isFinite(n) ? n : 0; }
+
+  /* ── 금액 (만원 단위) ── */
+  function unitMan(u){ return u === "억" ? 10000 : (u === "천" ? 1000 : 1); }
+  function qual(v, span, q){
+    if (q === "대") return { min: v, max: v + span - 1 };
+    if (q === "이하" || q === "까지") return { min: 0, max: v };
+    if (q === "미만") return { min: 0, max: v - 1 };
+    if (q === "이상" || q === "부터") return { min: v, max: Infinity };
+    return { min: 0, max: v };
+  }
+  function fmtMan(m){
+    if (!isFinite(m)) return "";
+    m = Math.round(m);
+    if (m >= 10000){ var e = Math.floor(m / 10000), r = m % 10000; return e + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만" : ""); }
+    return m.toLocaleString("ko-KR") + "만";
+  }
+  function fmtCond(c){
+    if (!c) return "";
+    if (c.min > 0 && isFinite(c.max)) return fmtMan(c.min) + "~" + fmtMan(c.max) + "원";
+    if (c.min > 0) return fmtMan(c.min) + "원 이상";
+    return fmtMan(c.max) + "원 이하";
+  }
+
+  /* ── 한국어 금액 표현 파싱 : 4억대 · 4~5억 · 3억 이하 · 5천 이하 · 월 40 · 보증금 5천 ── */
+  function parseMoney(text){
+    var out = { text: " " + text + " ", price:null, monthly:null, deposit:null, labels:[], small:false };
+    var m;
+    function setPrice(c, label){ if (!out.price){ out.price = c; out.labels.push(label); } }
+    function setMonthly(c, label){ if (!out.monthly){ out.monthly = c; out.labels.push(label); } }
+    function setDeposit(c, label){ if (!out.deposit){ out.deposit = c; out.labels.push(label); } }
+
+    /* 1) 범위 : 4~5억 · 4억~5억 · 4억~5억 5천 */
+    var rxRange = /(\d+(?:\.\d+)?)\s*(억|천|만)?\s*(?:~|-|–|에서)\s*(\d+(?:\.\d+)?)\s*(억|천|만)\s*(?:(\d[\d,]*(?:\.\d+)?)\s*만\s*원?)?/;
+    m = out.text.match(rxRange);
+    if (m){
+      var hi = num(m[3]) * unitMan(m[4]) + (m[5] ? num(m[5]) : 0);
+      var lo = num(m[1]) * unitMan(m[2] || m[4]);
+      var rc = { min: lo, max: hi };
+      setPrice(rc, fmtCond(rc));
+      out.text = out.text.replace(m[0], " ");
+    }
+
+    /* 2) 월세 : 월 40 · 월세 40 이하 · 월세 40만원대 */
+    var rxMon = /(?:월세|월)\s*(\d{1,3}(?:\.\d+)?)\s*(만원|만)?\s*(대|이하|미만|이상|부터|까지)?/;
+    m = out.text.match(rxMon);
+    if (m){
+      var mc = qual(num(m[1]), 10, m[3] || "이하");
+      setMonthly(mc, "월 " + fmtCond(mc));
+      out.text = out.text.replace(m[0], " ");
+    }
+
+    /* 3) 보증금 : 보증금 5천 이하 · 보증금 500 */
+    var rxDep = /보증금\s*(\d+(?:\.\d+)?)\s*(억|천|만)?\s*(?:(\d[\d,]*(?:\.\d+)?)\s*만\s*원?)?\s*(대|이하|미만|이상|부터|까지)?/;
+    m = out.text.match(rxDep);
+    if (m){
+      var du = m[2] || "만";
+      var dv = num(m[1]) * unitMan(du) + (m[3] ? num(m[3]) : 0);
+      var dc = qual(dv, unitMan(du), m[4] || "이하");
+      setDeposit(dc, "보증금 " + fmtCond(dc));
+      out.text = out.text.replace(m[0], " ");
+    }
+
+    /* 4) 일반 금액 : 4억대 · 3억 이하 · 4억 3,658만원 · 5천 이하 · 500만원 이하 */
+    if (!out.price){
+      var rxEok = /(\d+(?:\.\d+)?)\s*억(?:\s*(\d[\d,]*(?:\.\d+)?)\s*(천)?\s*만\s*원?)?\s*(대|이하|미만|이상|부터|까지)?/;
+      m = out.text.match(rxEok);
+      if (m){
+        var ev = num(m[1]) * 10000 + (m[2] ? (m[3] ? num(m[2]) * 1000 : num(m[2])) : 0);
+        var esp = m[2] ? (m[3] ? 1000 : 10) : 10000;
+        var ec = qual(ev, esp, m[4] || "이하");
+        setPrice(ec, fmtCond(ec));
+        out.text = out.text.replace(m[0], " ");
+      } else {
+        var rxCheon = /(\d+(?:\.\d+)?)\s*천\s*만?\s*원?\s*(대|이하|미만|이상|부터|까지)?/;
+        m = out.text.match(rxCheon);
+        if (m){
+          var cc = qual(num(m[1]) * 1000, 1000, m[2] || "이하");
+          setPrice(cc, fmtCond(cc));
+          out.text = out.text.replace(m[0], " ");
+        } else {
+          var rxMan = /(\d[\d,]*(?:\.\d+)?)\s*만\s*원?\s*(대|이하|미만|이상|부터|까지)?/;
+          m = out.text.match(rxMan);
+          if (m){
+            var mc2 = qual(num(m[1]), 10, m[2] || "이하");
+            setPrice(mc2, fmtCond(mc2));
+            out.text = out.text.replace(m[0], " ");
+          }
+        }
+      }
+    }
+    if (/소액/.test(text)){ out.small = true; out.labels.push("소액 월세(보증금 1천·월 50 이하)"); }
+    return out;
+  }
+
+  /* ── 매물 필드 해석 ── */
+  function baseRegion(a){
+    var f = String(a == null ? "" : a).trim().split(/\s+/)[0] || "";
+    return (f.length >= 3) ? f.replace(/(동|읍|면)$/, "") : f;
+  }
+  function dealOf(it){
+    var p = String(it.price || ""), ty = String(it.type || "");
+    if (ty === "분양권") return "분양권";
+    if (/전세/.test(p)) return "전세";
+    if (/월\s*\d|월세/.test(p)) return "월세";
+    if (/매매/.test(p)) return "매매";
+    return ty || "기타";
+  }
+  function parseWon(s){
+    s = String(s || "");
+    var m = s.match(/(\d+(?:\.\d+)?)\s*억(?:\s*(\d[\d,]*(?:\.\d+)?)\s*만)?/);
+    if (m) return num(m[1]) * 10000 + (m[2] ? num(m[2]) : 0);
+    m = s.match(/(\d[\d,]*(?:\.\d+)?)\s*만/);
+    if (m) return num(m[1]);
+    return 0;
+  }
+  function moneyOf(it){
+    var p = String(it.price || "");
+    var o = { total:0, deposit:0, monthly:0 };
+    if (/보증금/.test(p) && /월/.test(p)){
+      var a = p.split("/");
+      o.deposit = parseWon(a[0] || p);
+      o.monthly = parseWon(a[1] || p);
+      o.total = o.deposit;
+      return o;
+    }
+    o.total = parseWon(p);
+    return o;
+  }
+  function specParts(it){
+    var s = String(it.spec || "");
+    var o = { excl:0, gong:0, dir:"", floor:"" };
+    var m = s.match(/전용\s*([\d.]+)\s*㎡/); if (m) o.excl = parseFloat(m[1]) || 0;
+    m = s.match(/공급\s*([\d.]+)\s*㎡/); if (m) o.gong = parseFloat(m[1]) || 0;
+    m = s.match(/(남동향|남서향|남향|북동향|북서향|동향|서향|북향)/); if (m) o.dir = m[1];
+    m = s.match(/·\s*([^·]+?층)\s*·/); if (m) o.floor = m[1].trim();
+    else { m = s.match(/·\s*([^·]+?층)\s*$/); if (m) o.floor = m[1].trim(); }
+    return o;
+  }
+
+  /* 오늘의 급매(ＴＯＤＡＹ＿ＢＡＲＧＡＩＮＳ) 여부 */
+  var BARGSET = null;
+  function bkey(it){ return [it.title, it.dong, it.type, it.price].join("|"); }
+  function bargSet(){
+    if (BARGSET) return BARGSET;
+    var s = {};
+    try {
+      if (typeof TODAY_BARGAINS !== "undefined" && TODAY_BARGAINS){
+        for (var i = 0; i < TODAY_BARGAINS.length; i++){
+          var b = TODAY_BARGAINS[i];
+          if (b && !(typeof jmBlockedFromCustomer === "function" && jmBlockedFromCustomer(b))) s[bkey(b)] = 1;
+        }
+      }
+    } catch(e){}
+    BARGSET = s; return s;
+  }
+
+  function dateTs(s){
+    var m = String(s || "").match(/(\d{2,4})[.\-](\d{1,2})[.\-](\d{1,2})/);
+    if (!m) return 0;
+    var y = parseInt(m[1], 10); if (y < 100) y += 2000;
+    return Date.UTC(y, parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+  }
+  function dateScore(s){
+    var t = dateTs(s); if (!t) return 0;
+    var days = (Date.now() - t) / 86400000;
+    if (days < -1) return 0;
+    if (days <= 7) return 8;
+    if (days <= 30) return 5;
+    if (days <= 60) return 2;
+    return 0;
+  }
+
+  function featuresOf(it){
+    var sp = specParts(it), ty = String(it.type || ""), tr = String(it.title || ""), mv = String(it.move || "");
+    var t = [tr, it.spec || "", it.reason || "", mv, it.room || "", it.fee || "", it.park || "", ty].join(" ");
+    var yr = parseInt(String(it.approve || "").slice(0, 4), 10) || 0;
+    var f = {};
+    f["급매"] = !!bargSet()[bkey(it)];
+    f["마피"] = /마이너스\s*프리미엄|마피/.test(String(it.reason || "") + " " + tr);
+    f["테라스"] = /테라스/.test(tr + " " + String(it.reason || ""));
+    f["풀옵션"] = /풀옵션|풀\s*옵션/.test(t);
+    f["남향"] = sp.dir === "남향";
+    f["남향계열"] = /^(남향|남동향|남서향)$/.test(sp.dir);
+    f["신축"] = (yr >= 2020) || ty === "분양권" || /신축/.test(t);
+    f["오션뷰"] = /오션뷰|시티뷰|바다\s*뷰|조망/.test(t);
+    f["역세권"] = /역세권|터미널|정류장|버스/.test(t);
+    f["리모델링"] = /리모델링|올수리/.test(t);
+    f["즉시입주"] = /즉시\s*입주/.test(mv + " " + t);
+    f["엘리베이터"] = /엘베|엘리베이터/.test(t);
+    f["학군"] = /초등|중학교|고등학교|유치원|초중학교|초교/.test(tr);
+    f["아파트"] = (ty === "아파트" || ty === "분양권");
+    f["오피스텔"] = /오피스텔/.test(ty);
+    f["단독"] = /단독|다가구|전원|상가주택/.test(ty);
+    f["원룸"] = /원룸/.test(tr) || (/원룸/.test(ty) && sp.excl > 0 && sp.excl <= 40 && !/투룸|쓰리룸/.test(tr));
+    f["투룸"] = /투룸/.test(tr) || (/원룸\/투룸/.test(ty) && sp.excl > 40 && sp.excl <= 72);
+    f["쓰리룸"] = /쓰리룸/.test(tr) || (sp.excl > 72 && /원룸\/투룸\/쓰리룸/.test(ty));
+    f["저층"] = /저층|저\(/.test(sp.floor);
+    f["고층"] = /고층/.test(sp.floor);
+    f["중층"] = /중층|중\(/.test(sp.floor);
+    return f;
+  }
+
+  var FEATS = [
+    { k:"급매", rx:/급매/ },
+    { k:"마피", rx:/마피|마이너스\s*프리미엄/ },
+    { k:"테라스", rx:/테라스/ },
+    { k:"풀옵션", rx:/풀옵션|풀\s*옵션/ },
+    { k:"남향", rx:/남향/ },
+    { k:"신축", rx:/신축/ },
+    { k:"오션뷰", rx:/오션뷰|시티뷰|바다\s*뷰/ },
+    { k:"역세권", rx:/역세권|터미널|정류장/ },
+    { k:"리모델링", rx:/리모델링|올수리|올\s*수리/ },
+    { k:"즉시입주", rx:/즉시\s*입주|즉시입주/ },
+    { k:"엘리베이터", rx:/엘베|엘리베이터/ },
+    { k:"학군", rx:/학군|초등학교|학교|초교/ },
+    { k:"아파트", rx:/아파트/ },
+    { k:"오피스텔", rx:/오피스텔/ },
+    { k:"단독", rx:/단독주택|다가구|단독/ },
+    { k:"원룸", rx:/원룸|원\s*룸/ },
+    { k:"투룸", rx:/투룸/ },
+    { k:"쓰리룸", rx:/쓰리룸|3\s*룸/ },
+    { k:"저층", rx:/저층/ },
+    { k:"고층", rx:/고층/ },
+    { k:"중층", rx:/중층/ }
+  ];
+  function featHas(f, k){
+    if (k === "남향") return !!f["남향계열"];
+    return !!f[k];
+  }
+  function featLabel(k){ return k === "마피" ? "마피(마이너스 프리미엄)" : k; }
+  function featScore(f, k){
+    if (k === "급매") return 25;
+    if (k === "마피") return 30;
+    if (k === "남향") return f["남향"] ? 12 : 6;
+    if (k === "테라스") return 14;
+    if (k === "풀옵션") return 10;
+    if (k === "신축" || k === "오션뷰") return 8;
+    return 6;
+  }
+
+  var FAIL_W = { "지역":50, "거래유형":45, "단지명":40, "예산":25, "월세":25, "보증금":25, "소액":22, "평형":20, "방수":15 };
+  function failWeight(x){ return FAIL_W[x] || 8; }
+
+  /* ── 자연어 조건 파싱 ── */
+  function parseQuery(raw){
+    var text = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
+    var P = { raw:text, regions:[], deals:[], feats:[], prefer:false, small:false,
+              price:null, monthly:null, deposit:null, size:null, rooms:0, tokens:[], labels:[] };
+    if (!text) return P;
+
+    var money = parseMoney(text);
+    P.price = money.price; P.monthly = money.monthly; P.deposit = money.deposit; P.small = money.small;
+    P.labels = money.labels.slice();
+
+    /* 지역 — 공개 매물 지역명에서 추출 */
+    var rmap = {};
+    pool().forEach(function(it){ var b = baseRegion(it.area); if (b.length >= 2) rmap[b] = 1; });
+    Object.keys(rmap).sort(function(a, b){ return b.length - a.length; }).forEach(function(k){
+      if (text.indexOf(k) >= 0){
+        var dup = P.regions.some(function(x){ return x.indexOf(k) >= 0; });
+        if (!dup) P.regions.push(k);
+      }
+    });
+
+    /* 거래유형 */
+    if (/분양권|입주권/.test(text)) P.deals.push("분양권");
+    if (/매매|매수/.test(text)) P.deals.push("매매");
+    if (/전세/.test(text)) P.deals.push("전세");
+    if (/월세|월\s*\d/.test(text)) P.deals.push("월세");
+
+    /* 특징 */
+    FEATS.forEach(function(ft){ if (ft.rx.test(text) && P.feats.indexOf(ft.k) < 0) P.feats.push(ft.k); });
+    P.prefer = /우선|위주|먼저/.test(text);
+
+    /* 평형 : 84㎡ · 24평 · 죽림 84 분양권 */
+    var sz = text.match(/(\d{2,3}(?:\.\d+)?)\s*(㎡|m2|m²|제곱|평형|평|형)/i);
+    if (sz){
+      var sn = parseFloat(sz[1]);
+      P.size = /평/.test(sz[2]) ? Math.round(sn * 3.3058 * 10) / 10 : sn;
+    } else {
+      var sm = String(money.text).match(/(?:^|\s)(\d{2,3})(?:\s|$)/);
+      if (sm){ var n2 = parseInt(sm[1], 10); if (n2 >= 40 && n2 <= 200) P.size = n2; }
+    }
+
+    /* 방 수 */
+    var rm = text.match(/방\s*([1-5])\s*(?:개|이상)?/);
+    if (rm) P.rooms = parseInt(rm[1], 10);
+
+    /* 단지명 토큰 (실제 매물 제목에 있는 것만) */
+    var clean = String(money.text || "").replace(/여수시?|전남/g, " ");
+    P.regions.forEach(function(r){ clean = clean.split(r).join(" "); });
+    clean = clean.replace(/아파트|분양권|입주권|매매|매수|전세|월세|원룸|투룸|쓰리룸|테라스|남향|신축|급매|마피|풀옵션|역세권|오션뷰|리모델링|즉시입주|엘리베이터|엘베|단독주택|단독|다가구|오피스텔|소액|우선|위주|먼저|이하|미만|이상|정도|안팎|전용|공급|평형|평|형|개|짜리|매물|집|방/g, " ");
+    var toks = clean.split(/[\s,.·/()\-~]+/).map(function(t){ return t.replace(/\s+/g, "").toLowerCase(); }).filter(function(t){ return t.length >= 2; });
+    var titles = pool().map(function(it){ return String(it.title || "").replace(/\s+/g, "").toLowerCase(); });
+    P.tokens = toks.filter(function(t){ return titles.some(function(x){ return x.indexOf(t) >= 0; }); });
+    return P;
+  }
+
+  /* ── 적합도 평가 ── */
+  function evaluate(it, P){
+    var fails = [], hits = [], score = 55;
+    var deal = dealOf(it), money = moneyOf(it), sp = specParts(it), f = featuresOf(it);
+    var areaBase = baseRegion(it.area);
+    var hay = String(it.area || "") + " " + String(it.title || "") + " " + String(it.dong || "");
+
+    if (P.regions.length){
+      var okR = P.regions.some(function(r){ return areaBase.indexOf(r) >= 0 || hay.indexOf(r) >= 0; });
+      if (!okR) fails.push("지역"); else score += 16;
+    }
+    if (P.deals.length){
+      if (P.deals.indexOf(deal) >= 0) score += 14; else fails.push("거래유형");
+    }
+    if (P.price){
+      var applies = true, pv = 0;
+      if (deal === "월세"){
+        if (P.deals.indexOf("월세") >= 0 || P.monthly || P.deposit) pv = money.deposit;
+        else applies = false;
+      } else pv = money.total;
+      if (!applies || !pv || pv < P.price.min || pv > P.price.max){
+        fails.push("예산");
+        /* 예산이 조금 다른 후보는 가까울수록 위로 */
+        if (applies && pv){
+          if (pv < P.price.min) score += 4;
+          else { var over = (pv - P.price.max) / Math.max(1, P.price.max); score += over <= 0.05 ? 20 : (over <= 0.15 ? 14 : (over <= 0.3 ? 8 : (over <= 0.6 ? 3 : 0))); }
+        }
+      } else score += 14;
+    }
+    if (P.monthly){
+      if (deal !== "월세" || !money.monthly || money.monthly < P.monthly.min || money.monthly > P.monthly.max) fails.push("월세");
+      else score += 14;
+    }
+    if (P.deposit){
+      if (deal !== "월세" || !money.deposit || money.deposit < P.deposit.min || money.deposit > P.deposit.max) fails.push("보증금");
+      else score += 12;
+    }
+    if (P.small){
+      if (deal !== "월세" || money.deposit > 1000 || money.monthly > 50) fails.push("소액");
+      else score += 12;
+    }
+    if (P.size){
+      var ex = sp.excl || 0;
+      if (!ex) fails.push("평형");
+      else {
+        var d = Math.abs(ex - P.size);
+        if (d > 8) fails.push("평형"); else score += (d <= 3 ? 14 : 7);
+      }
+    }
+    if (P.rooms){
+      var rn = parseInt(String(it.room || ""), 10) || 0;
+      if (rn < P.rooms) fails.push("방수"); else score += 6;
+    }
+    if (P.tokens.length){
+      var fl = String(it.title || "").replace(/\s+/g, "").toLowerCase();
+      var all = P.tokens.every(function(t){ return fl.indexOf(t) >= 0; });
+      if (!all) fails.push("단지명"); else score += 16;
+    }
+    P.feats.forEach(function(fk){
+      if (featHas(f, fk)){
+        hits.push(fk === "남향" ? (sp.dir || "남향") : featLabel(fk));
+        score += featScore(f, fk);
+      } else if (!P.prefer){
+        fails.push(featLabel(fk));
+      }
+    });
+    try { if (bargSet()[bkey(it)]) score += 4; } catch(e){}
+    score += dateScore(it.date);
+    var pen = 0; fails.forEach(function(x){ pen += failWeight(x); });
+    return { it:it, deal:deal, f:f, sp:sp, fails:fails, hits:hits, score:score, ts:dateTs(it.date), pen:pen };
+  }
+
+  /* ── 렌더 ── */
+  function cardHtml(r, pos, sc){
+    var it = r.it, code = codeOf(it);
+    var hits = [];
+    if (r.fails.length) hits.push('<span class="agi-hit warn">⚠ ' + esc(r.fails.join(" · ")) + ' 조건 다름</span>');
+    var seen = {};
+    r.hits.forEach(function(h){
+      if (h && !seen[h] && hits.length < 5){ seen[h] = 1; hits.push('<span class="agi-hit">✔ ' + esc(h) + '</span>'); }
+    });
+    var loc = esc(it.area || "") + (it.dong ? " · " + esc(it.dong) : "");
+    var tbadge = (it.type && it.type !== r.deal) ? '<span class="agi-barea">' + esc(it.type) + '</span>' : "";
+    return '<article class="agi-item" role="button" tabindex="0" data-agi-pos="' + pos + '"'
+      + ' aria-label="' + esc((it.title || "매물") + " " + (it.price || "") + " 상세 보기") + '">'
+      + '<div class="agi-top"><span class="agi-btype">' + esc(r.deal) + '</span>' + tbadge
+      + '<span class="agi-barea">' + loc + '</span>'
+      + '<span class="agi-score">적합도 ' + sc + '%</span></div>'
+      + '<b class="agi-it">' + esc(it.title || "매물") + '</b>'
+      + '<span class="agi-ip">' + esc(it.price || "가격 문의") + '</span>'
+      + '<span class="agi-is">' + esc(it.spec || "") + '</span>'
+      + '<div class="agi-foot">'
+      + (code ? '<span class="agi-jm">매물번호 ' + esc(code) + '</span>' : '')
+      + '<span class="agi-date">' + esc(it.date || "-") + ' 확인</span>'
+      + '<span class="agi-open">상세보기 ▸</span></div>'
+      + (hits.length ? '<div class="agi-hits">' + hits.join("") + '</div>' : '')
+      + '</article>';
+  }
+
+  function smsHref(q){
+    var cfg = window.OFFICE_CONFIG || {};
+    var mob = String(cfg.mobile || "").replace(/[^0-9]/g, "") || "01046052925";
+    var name = cfg.shortName || cfg.officeName || "부동산";
+    var body = "[" + name + "] AGI 매물찾기 문의 — " + (q || "조건 상담");
+    return "sms:" + mob + "?body=" + encodeURIComponent(body);
+  }
+
+  function hideResults(){
+    var box = $("agiResults"); if (box) box.hidden = true;
+    st.res = []; st.P = null; st.shown = 0;
+  }
+
+  function paint(){
+    var box = $("agiResults"); if (!box) return;
+    var P = st.P, res = st.res; if (!P) { hideResults(); return; }
+    box.hidden = false;
+    var nPool = pool().length;
+    var sum = $("agiSummary");
+    if (sum) sum.innerHTML = '<b>‘' + esc(st.q) + '’</b> · 공개 매물 ' + nPool + '건 분석 → <b>' + res.length + '건</b> 매칭';
+    var tg = [];
+    if (P.regions.length) tg.push("지역 " + P.regions.join("·"));
+    if (P.deals.length) tg.push("거래 " + P.deals.join("·"));
+    P.labels.forEach(function(l){ tg.push(l); });
+    if (P.size) tg.push("전용 " + P.size + "㎡ 안팎");
+    if (P.rooms) tg.push("방 " + P.rooms + "개 이상");
+    P.feats.forEach(function(k){ tg.push(featLabel(k) + (P.prefer ? " 우선" : "")); });
+    if (P.tokens.length) tg.push("단지 " + P.tokens.join(" "));
+    var tags = $("agiTags");
+    if (tags) tags.innerHTML = tg.map(function(t){ return '<span class="agi-tag">' + esc(t) + '</span>'; }).join("");
+
+    var note = $("agiNote");
+    if (note){
+      if (st.minPen > 0){
+        var why = {};
+        res.forEach(function(r){ r.fails.forEach(function(x){ why[x] = (why[x] || 0) + 1; }); });
+        note.hidden = false;
+        note.textContent = "⚠ 조건에 딱 맞는 매물이 없어 가장 가까운 후보를 보여 드립니다 (다른 조건: " + Object.keys(why).join(" · ") + "). 조건을 조금 넓혀 다시 찾아보세요.";
+      } else note.hidden = true;
+    }
+
+    var mx = res.length ? res[0].score : 0, mn = res.length ? res[res.length - 1].score : 0;
+    var html = "";
+    for (var i = 0; i < st.shown && i < res.length; i++){
+      var r = res[i];
+      var sc = r.pen > 0 ? Math.max(30, 72 - Math.round(r.pen * 0.8)) : (mx === mn ? 96 : Math.round(79 + 20 * (r.score - mn) / (mx - mn)));
+      html += cardHtml(r, i, sc);
+    }
+    var list = $("agiList"); if (list) list.innerHTML = html;
+
+    var more = $("agiMore");
+    if (more){
+      if (st.shown < res.length){ more.hidden = false; more.textContent = "더보기 (" + (res.length - st.shown) + "건 더)"; }
+      else more.hidden = true;
+    }
+    var sms = $("agiCtaSms"); if (sms) sms.href = smsHref(st.q);
+    var cta = $("agiCtaBtn"); if (cta && cta.getAttribute("data-busy") !== "1") cta.textContent = "💬 이 조건 그대로 빠른 문의하기";
+  }
+
+  function run(){
+    var input = $("agiInput"); if (!input) return;
+    var q = String(input.value || "").trim();
+    st.q = q;
+    if (!q){ hideResults(); return; }
+    var P = parseQuery(q);
+    var all = pool().map(function(it){ return evaluate(it, P); });
+    all.sort(function(a, b){
+      if (a.pen !== b.pen) return a.pen - b.pen;
+      if (b.score !== a.score) return b.score - a.score;
+      if (b.ts !== a.ts) return b.ts - a.ts;
+      return 0;
+    });
+    var minPen = all.length ? all[0].pen : 0;
+    var res = all.filter(function(x){ return x.pen === minPen; });
+    if (minPen > 0) res = res.slice(0, 12);   /* 조건이 조금 다른 후보는 가까운 상위 12건까지만 */
+    st.res = res; st.minPen = minPen; st.P = P; st.shown = Math.min(PAGE, res.length);
+    paint();
+  }
+
+  function openCard(pos){
+    var r = st.res[pos]; if (!r) return;
+    try {
+      if (typeof window.jsxDetail === "function"){ window.jsxDetail(r.it); return; }
+    } catch(e){}
+  }
+
+  function fillForm(){
+    var q = st.q || (($("agiInput") && $("agiInput").value) || "").trim();
+    var fi = $("f-item");
+    if (fi){
+      fi.value = "[AGI 매물찾기] " + (q || "원하는 조건 상담");
+      try { fi.classList.remove("agi-flash"); void fi.offsetWidth; fi.classList.add("agi-flash"); } catch(e){}
+    }
+    var sec = $("consult");
+    if (sec && sec.scrollIntoView){ try { sec.scrollIntoView({ behavior:"smooth", block:"start" }); } catch(e){ try { sec.scrollIntoView(); } catch(e2){} } }
+    setTimeout(function(){ if (fi) try { fi.focus({ preventScroll: true }); } catch(e){} }, 450);
+    var btn = $("agiCtaBtn");
+    if (btn){
+      btn.setAttribute("data-busy", "1");
+      btn.textContent = "✓ 아래 문의 입력란에 조건을 넣었습니다";
+      setTimeout(function(){ btn.removeAttribute("data-busy"); btn.textContent = "💬 이 조건 그대로 빠른 문의하기"; }, 2600);
+    }
+  }
+
+  function init(){
+    var input = $("agiInput"); if (!input) return;
+    var n = pool().length;
+    if ($("agiPoolCount")) $("agiPoolCount").textContent = n + "건";
+    if ($("agiLiveN")) $("agiLiveN").textContent = String(n);
+    var go = $("agiGo");
+    if (go) go.addEventListener("click", function(){ clearTimeout(st.timer); run(); });
+    input.addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); clearTimeout(st.timer); run(); }
+    });
+    input.addEventListener("input", function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#agiChips .agi-chip"), function(x){ x.classList.remove("on"); });
+      clearTimeout(st.timer);
+      if (!String(input.value || "").trim()){ hideResults(); return; }
+      st.timer = setTimeout(run, 320);
+    });
+    var chips = $("agiChips");
+    if (chips) chips.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-agi-q]") : null;
+      if (!b) return;
+      Array.prototype.forEach.call(document.querySelectorAll("#agiChips .agi-chip"), function(x){ x.classList.toggle("on", x === b); });
+      input.value = b.getAttribute("data-agi-q") || "";
+      clearTimeout(st.timer);
+      run();
+    });
+    var list = $("agiList");
+    if (list){
+      list.addEventListener("click", function(e){
+        var card = e.target && e.target.closest ? e.target.closest(".agi-item") : null;
+        if (!card) return;
+        if (e.target.closest("a,button")) return;
+        openCard(parseInt(card.getAttribute("data-agi-pos"), 10));
+      });
+      list.addEventListener("keydown", function(e){
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var card = e.target && e.target.closest ? e.target.closest(".agi-item") : null;
+        if (!card) return;
+        e.preventDefault();
+        openCard(parseInt(card.getAttribute("data-agi-pos"), 10));
+      });
+    }
+    var more = $("agiMore");
+    if (more) more.addEventListener("click", function(){ st.shown += PAGE; paint(); });
+    var cta = $("agiCtaBtn");
+    if (cta) cta.addEventListener("click", fillForm);
+    try { window.AGI_FINDER = { run: run, parse: parseQuery, last: function(){ return st.res; }, open: openCard }; } catch(e){}
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else setTimeout(init, 0);
+})();
+</script>
+<!-- ══════════ 🤖 AGI 실시간 매물 찾기 (AGI-FINDER:JS:END) ══════════ -->
 
 <!-- ══════════ 🔒 비밀유지·접속기록 보관 감사 (JM-NDA:START) — 2026-12-19 ══════════
      · 목록 · 전용관 · 투표는 그대로 바로 보이고, 매물 카드 상세 · 급매 분석 보고서 · 사진 확대를
