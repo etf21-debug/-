@@ -2700,6 +2700,7 @@ window.OFFICE_CONFIG = {
     var k = keyOf(it);
     return '<article class="hsz-item" data-hszkey="' + esc(k) + '" role="button" tabindex="0" aria-label="' + esc(String(it.title || "") + " " + String(it.dong || "") + " " + String(it.price || "") + " 상세 보기") + '">' +
       '<div class="hsz-itop"><span class="hsz-type">' + esc(it.type || "") + '</span>' +
+        (typeof jmCodeOf === "function" && jmCodeOf(it) ? '<span class="hsz-jmcode">매물번호 ' + esc(jmCodeOf(it)) + '</span>' : '') +
         '<span class="hsz-area">' + esc(it.area || "") + '</span>' +
         '<span class="hsz-date">' + esc(it.date || "") + ' 확인</span></div>' +
       '<h3 class="hsz-it">' + esc(it.title || "") + (it.dong ? ' <span>' + esc(it.dong) + '</span>' : '') + '</h3>' +
@@ -3448,7 +3449,8 @@ window.OFFICE_CONFIG = {
 <!-- ══════════ 🎯 급매 3파전 · 📸 현장 사진 (WAY3:END) ══════════ -->
 <!-- ⚖️ 표시·광고 법령 안내 (LAW:START) -->
 <div class="wrap">
-  <p class="law-strip">⚖️ <b>표시·광고 법령 안내</b> — 의뢰 관계가 확인된 매물만 게시하며, 모든 매물에 <b>관리비(세부내역)·사용승인일·주차·방/욕실·입주가능일</b>과 확인일을 함께 표시하며, 공동중개·자체 매물은 출처 중개사무소를, 비공동중개 매물은 출처 비공개로 확인일과 문의처만 표시합니다. 현재 공개 매물 <b id="lawPublicCount">0</b>건.</p>
+  <p class="law-strip">⚖️ <b>표시·광고 법령 안내</b> — 의뢰 관계가 확인된 매물만 게시하며, 모든 매물에 <b>관리비(세부내역)·사용승인일·주차·방/욕실·입주가능일</b>과 확인일을 함께 표시하며, 확인일과 매물번호를 함께 표시하며, 문의·상담은 이 앱의 중개사무소로 안내합니다. 현재 공개 매물 <b id="lawPublicCount">0</b>건.</p>
+  <p class="law-strip jm-law-nda" id="jmNdaTopNote">※ 본 시스템은 공인중개사의 내부 매물 정리 및 의뢰 고객 대상 비대면 1:1 확인용 비공개 자료이며, 일반 불특정 다수 대상 공개 광고·홍보 배포용이 아닙니다. 무단 캡처·복사·외부 유출·재배포를 엄격히 금지하며, 열람 시 접속 기록이 법적 분쟁 대비 증빙으로 보관됩니다.</p>
 </div>
 <script>(function(){function p(){var e=document.getElementById("lawPublicCount");if(e&&typeof publicPool==="function")e.textContent=publicPool().length;}setTimeout(p,0);setTimeout(p,400);})();</script>
 <!-- ⚖️ 표시·광고 법령 안내 (LAW:END) -->
@@ -3862,6 +3864,7 @@ window.OFFICE_CONFIG = {
     <div style="margin-top:6px;color:#A0A99E">※ 표시된 매물은 확인일 기준 정보이며, 거래 완료 여부 및 세부 조건은 전화 상담 시 최신 상태로 안내해 드립니다.</div>
     <div><button type="button" class="jmadm-foot-link" id="jmadmFootBtn" aria-label="공인중개사 관리자 모드">⚙️ 관리자</button></div>
   </div>
+<p class="jm-nda-disclaimer" id="jmNdaDisclaimer">※ 본 시스템은 공인중개사의 내부 매물 정리 및 의뢰 고객 대상 비대면 1:1 확인용 비공개 자료이며, 일반 불특정 다수 대상 공개 광고·홍보 배포용이 아닙니다. 무단 캡처·복사·외부 유출·재배포를 엄격히 금지하며, 열람 시 접속 기록이 법적 분쟁 대비 증빙으로 보관됩니다.</p>
 <div class="jm-together"><a id="jmTogetherBtn" class="jm-together-btn" href="https://wangpro.kr/together/" target="_blank" rel="noopener">🤝 여수 우리동네 이웃가게 보기 (서로 돕고 살아요) →</a></div>
 </footer>
 
@@ -4616,9 +4619,8 @@ function lawBoxHtml(item){
   return '<div class="lawbox">' + cells + '</div>' + note;
 }
 /* ══ 🤝 공동중개 / 비공동중개 출처 구분 (2026-12-19) ══
-   · 공동중개·자체(장미) 매물 : 고객 화면에 출처(게시 중개사무소·출처 암호·확인일)를 그대로 표시
-   · 비공동중개 매물(타 중개사무소 출처이면서 공동중개 미동의) : 고객 화면 어디에서도 타 중개사무소 이름·전화번호·출처 암호(①②③④)를
-     숨기고 확인일과 이 앱 사무소 문의 안내만 표시. 원 출처는 관리자 모드 [🤝 비공동중개 관리·요청]에서만 확인한다. */
+   · 2026-12-19 사용자 지시 : 고객 화면에서는 모든 매물의 게시출처(타 중개사무소명·출처 암호·공동중개 문구)를 표시하지 않는다.
+     고객 화면에는 매물번호·확인일과 이 앱 사무소 안내만 표시하고, 원 출처는 관리자 모드에서만 확인한다. */
 var JMCO_STORE_KEY = "jm_cobroker_consent_v1";
 function jmCoStoreRead(){ try { var o = JSON.parse(localStorage.getItem(JMCO_STORE_KEY) || "{}"); return (o && typeof o === "object") ? o : {}; } catch (e){ return {}; } }
 function jmCoStoreWrite(o){ try { localStorage.setItem(JMCO_STORE_KEY, JSON.stringify(o || {})); } catch (e){} }
@@ -4639,7 +4641,7 @@ function jmCoMark(it, on){
   jmCoStoreWrite(s);
   return true;
 }
-/* 데이터에 담긴 공동중개 동의 확인 여부 */
+/* 데이터에 담긴 공동중개 동의 여부 */
 function jmCoConsentInData(it){
   if (!it) return false;
   if (it.own === true) return true;                        /* 자체 의뢰(장미) 매물 */
@@ -4652,7 +4654,9 @@ function jmCoConsentInData(it){
   return false;
 }
 /* 고객 화면에 출처를 공개해도 되는 매물인지 — 공동중개·자체 매물이거나 관리자가 ✅ 공동중개 동의 완료로 표시한 매물 */
-function jmCoShowSrc(it){ return jmCoConsentInData(it) || jmCoApproved(it); }
+/* 🔒 2026-12-19 사용자 지시 : 고객 화면에서는 모든 매물의 게시출처(타 중개사무소명·출처 암호·공동중개 문구)를 표시하지 않는다.
+   원 출처 확인·공동중개 요청은 관리자 모드(🤝 비공동중개·공동물건 관리 · 매물 관리)에서만 한다. */
+function jmCoShowSrc(it){ return false; }
 function jmCoIsNon(it){ return !jmCoShowSrc(it); }
 
 /* ⛔ 신동아파밀리에공인중개사사무소(서은정 · 061-681-0303) 규칙 — 2026-12-19 사용자 지시
@@ -4690,19 +4694,57 @@ function jmBlockedFromCustomer(it){ return jmIsBlockedOffice(it); }
 /* 관리자 목록에서도 아예 빼야 하는 매물 — 차단 사무소의 단독 매물(수집·표시 불가). 공동 물건만 관리자 목록에 남는다 */
 function jmBlockedAdminHidden(it){ return jmIsBlockedOffice(it) && !jmIsJointListing(it); }
 
-function lawSrcHtml(item){
-  var _selfInner = "중개사무소 : 장미공인중개사사무소 (대표 유옥 · 등록번호 46130-2022-00047 · ☎ 061-684-2220)";
-  var _open = (typeof jmCoShowSrc === "function") ? jmCoShowSrc(item) : true;
-  if (_open){
-    var consent = item.own === true ? "자체 의뢰" : "공동중개 동의 확인";
-    var who = item.office ? ("게시 중개사무소 " + item.office) : "게시 중개사무소 미상";
-    return '<div class="lsrc">' + (item.src ? ("출처 " + item.src + " · ") : "") + who +
-      ' · 확인일 ' + (item.date || "미기재") + ' · ' + consent +
-      '<br>' + _selfInner + '</div>';
+/* 🏷️ 매물번호 (2026-12-19 사용자 지시) — 모든 매물에 고유 번호. 고객 화면에는 매물번호·확인일·이 앱 사무소만 표시하고
+   타 중개사무소 게시출처·출처 암호(①②③④)·공동중개 문구는 표시하지 않는다. 원 출처는 관리자 모드에서만 확인 */
+var JM_CODE_PREFIX = "JM";
+function jmCodeKey(it){
+  if (!it) return "";
+  try { if (it.oid) return "oid:" + String(it.oid); } catch (e){}
+  try { if (it.audit && it.audit.id) return "oid:" + String(it.audit.id); } catch (e){}
+  try { if (it.aud && it.aud.id) return "oid:" + String(it.aud.id); } catch (e){}
+  return "k:" + String(it.title || "") + "|" + String(it.dong || "") + "|" + String(it.type || "") + "|" + String(it.price || "");
+}
+var __JM_CODE_LIST = null, __JM_CODE_BYKEY = null;
+function __jmCodeInit(){
+  if (__JM_CODE_BYKEY) return;
+  __JM_CODE_BYKEY = {}; __JM_CODE_LIST = [];
+  var arr = [], i;
+  function push(x){ if (x && x.title) arr.push(x); }
+  try { if (typeof LISTINGS !== "undefined" && LISTINGS) for (i = 0; i < LISTINGS.length; i++) push(LISTINGS[i]); } catch (e){}
+  try { if (typeof LISTINGS_HELD !== "undefined" && LISTINGS_HELD) for (i = 0; i < LISTINGS_HELD.length; i++) push(LISTINGS_HELD[i]); } catch (e){}
+  try { if (typeof TODAY_BARGAINS !== "undefined" && TODAY_BARGAINS) for (i = 0; i < TODAY_BARGAINS.length; i++) push(TODAY_BARGAINS[i]); } catch (e){}
+  for (i = 0; i < arr.length; i++){
+    var it = arr[i], k = jmCodeKey(it);
+    if (!k || __JM_CODE_BYKEY[k]) continue;
+    var code = JM_CODE_PREFIX + "-" + ("000" + (__JM_CODE_LIST.length + 1)).slice(-3);
+    __JM_CODE_BYKEY[k] = code; __JM_CODE_LIST.push({ k: k, code: code });
+    try { if (!it.jmCode) it.jmCode = code; } catch (e){}
   }
-  /* 비공동중개 매물 — 타 중개사무소 이름·전화번호·출처 암호(①②③④) 숨김. 확인일과 이 앱 사무소 문의 안내만 표시 */
-  return '<div class="lsrc lsrc-private">확인일 ' + (item.date || "미기재") + ' · 비공동중개 매물 (출처 비공개)' +
-    '<br>문의 : ' + _selfInner + '</div>';
+}
+function jmCodeOf(it){
+  if (!it) return "";
+  try { if (it.jmCode) return String(it.jmCode); } catch (e){}
+  __jmCodeInit();
+  var k = jmCodeKey(it);
+  var c = (k && __JM_CODE_BYKEY[k]) ? __JM_CODE_BYKEY[k] : "";
+  if (c){ try { it.jmCode = c; } catch (e){} }
+  return c;
+}
+/* 이 앱(사무소) 안내 줄 — 고객 화면에는 타 중개사무소 출처 없이 이 앱 사무소만 표시 */
+function jmSelfOfficeLine(){
+  try {
+    var c = window.OFFICE_CONFIG || {};
+    var name = c.officeName || c.shortName || "";
+    var rep = c.repName ? ("대표 " + c.repName) : "";
+    var tel = c.tel ? ("☎ " + c.tel) : "";
+    var p = [name, rep, tel].filter(function(x){ return x; }).join(" · ");
+    if (p) return "중개사무소 : " + p;
+  } catch (e){}
+  return "중개사무소 : ";
+}
+function lawSrcHtml(item){
+  var _date = (item && item.date) ? item.date : "미기재";
+  return '<div class="lsrc lsrc-private">확인일 ' + _date + ' · ' + jmSelfOfficeLine() + '</div>';
 }
 
 
@@ -5700,7 +5742,7 @@ function cmpRender(){
   html += row("상담", function(it){
     var k = tasteEsc(cmpIdOf(it));
     var mk = tasteEsc(jmcId(it));
-    var label = "[" + it.area + "] " + it.title + " " + it.dong + " (" + it.type + " " + it.price + ")";
+    var label = (typeof jmCodeOf === "function" && jmCodeOf(it) ? "[매물번호 " + jmCodeOf(it) + "] " : "") + "[" + it.area + "] " + it.title + " " + it.dong + " (" + it.type + " " + it.price + ")";
     return '<div class="cmp-dbtn">'
       + '<button type="button" class="cmp-go2" data-rpt="' + k + '">📄 보고서</button>'
       + '<button type="button" data-cmp-inq="' + tasteEsc(label) + '">📋 문의</button>'
@@ -5832,7 +5874,7 @@ function rptHtml(it){
   h += '<p class="rpt-kick">' + tasteEsc(it.type) + ' · ' + tasteEsc(it.area) + '</p>';
   h += '<h1 id="rptDocTitle">' + tasteEsc(it.title) + ' ' + tasteEsc(it.dong) + '</h1>';
   h += '<div class="rpt-chips"><span>' + tasteEsc(it.area) + '</span><span>' + tasteEsc(it.type) + '</span>'
-    + '<span>확인일 ' + tasteEsc(it.date || "-") + '</span>' + ((it.src && (typeof jmCoShowSrc !== "function" || jmCoShowSrc(it))) ? '<span>출처 ' + tasteEsc(it.src) + '</span>' : "") + (typeof jmCoShowSrc === "function" ? (jmCoShowSrc(it) ? '' : '<span>비공동중개 · 출처 비공개</span>') : '') + '</div>';
+    + '<span>확인일 ' + tasteEsc(it.date || "-") + '</span>' + (typeof jmCodeOf === "function" && jmCodeOf(it) ? '<span>매물번호 ' + tasteEsc(jmCodeOf(it)) + '</span>' : '') + (typeof jmSelfOfficeLine === "function" ? '<span>' + tasteEsc(jmSelfOfficeLine()) + '</span>' : '') + '</div>';
   h += '<p class="rpt-price">' + tasteEsc(it.price) + '</p>';
   h += '<p class="rpt-pricesub">' + (m.perM != null ? "㎡당 약 " + m.perM.toLocaleString("ko-KR") + "만 원 · " : "")
     + "전용 " + (parts[0] || "-") + " 기준</p>";
@@ -6845,12 +6887,10 @@ function jmLgalHtml(item){
     }
     vp.innerHTML = h;
     if (ft){
-      var _openSrc = (typeof jmCoShowSrc !== "function") || jmCoShowSrc(item);
-      var who = (_openSrc && item.office) ? (" · " + jmPhotoEsc(item.office)) : "";
-      var consent = !_openSrc ? " · 비공동중개 매물 (출처 비공개)" : ((item.own === true) ? " · 자체 의뢰 매물"
-        : " · 공동중개 확인 매물");
+      var _selfLine = (typeof jmSelfOfficeLine === "function") ? (" · " + jmPhotoEsc(jmSelfOfficeLine())) : "";
+      var _codeLine = (typeof jmCodeOf === "function" && jmCodeOf(item)) ? (" · 매물번호 " + jmPhotoEsc(jmCodeOf(item))) : "";
       ft.innerHTML = '<b>' + jmPhotoEsc(item.title) + (item.dong ? " " + jmPhotoEsc(item.dong) : "") + '</b>' +
-        "사진 " + cur.length + "장" + who + consent + "<br>실제 매물 사진 · 무단 복제·배포 금지";
+        "사진 " + cur.length + "장" + _codeLine + _selfLine + "<br>실제 매물 사진 · 무단 복제·배포 금지";
     }
     ov.hidden = false;
     document.documentElement.classList.add("jmg-open");
@@ -6982,7 +7022,7 @@ function render(){
     return;
   }
   grid.innerHTML = shown.map(item => {
-    const label = `[${item.area}] ${item.title} ${item.dong} (${item.type} ${item.price})`;
+    const label = `${(typeof jmCodeOf === "function" && jmCodeOf(item)) ? "[매물번호 " + jmCodeOf(item) + "] " : ""}[${item.area}] ${item.title} ${item.dong} (${item.type} ${item.price})`;
     const pickTag = PICK.mode ? `<span class="b-saju">${pickBadge()}</span>` : "";
     return `
       <article class="lcard" data-jm-idx="${LISTINGS.indexOf(item)}"${(typeof jsxAttr === "function" ? ` data-jsx-card="${jsxAttr(jsxKey(item))}"` : "")}>
@@ -6992,6 +7032,7 @@ function render(){
             <div class="badges">
               <span class="b-type ${typeClass(item.type)}">${item.type}</span>
               <span class="b-area">${item.area}</span>
+              ${(typeof jmCodeOf === "function" && jmCodeOf(item)) ? `<span class="b-jmcode">매물번호 ${jmCodeOf(item)}</span>` : ""}
               ${pickTag}
             </div>
             <span class="b-date">${item.date} 확인</span>
@@ -7026,7 +7067,7 @@ function renderBargains(){
   if(!_bargains.length){ if(bsec) bsec.style.display = "none"; return; }
   if(bsec) bsec.style.display = "";
   grid.innerHTML = _bargains.map((b, i) => {
-    const label = `[오늘의 급매] [${b.area}] ${b.title} ${b.dong} (${b.type} ${b.price})`;
+    const label = `${(typeof jmCodeOf === "function" && jmCodeOf(b)) ? "[매물번호 " + jmCodeOf(b) + "] " : ""}[오늘의 급매] [${b.area}] ${b.title} ${b.dong} (${b.type} ${b.price})`;
     return `
       <article class="bcard" data-jm-idx="${i}">
         <div>
@@ -7034,7 +7075,7 @@ function renderBargains(){
             <span class="brank">🔥 급매 ${i + 1}</span>
             <span class="b-type ${typeClass(b.type)}">${b.type}</span>
           </div>
-          <h4>${(b.src && (typeof jmCoShowSrc !== "function" || jmCoShowSrc(b)))?`<span class="b-src">${b.src}</span>`:""}${b.title} · ${b.dong}</h4>
+          <h4>${(typeof jmCodeOf === "function" && jmCodeOf(b)) ? `<span class="b-jmcode">매물번호 ${jmCodeOf(b)}</span> ` : ""}${b.title} · ${b.dong}</h4>
           <div class="bprice">${b.price}</div>
           <div class="bspec">${b.spec}</div>
           <div class="breason">${b.reason}</div>
@@ -8033,7 +8074,7 @@ function jmcCloseCash(){
 function jmcAsk(){
   var label = "";
   if (JMC_CUR){
-    label = "[" + JMC_CUR.area + "] " + JMC_CUR.title + " " + JMC_CUR.dong + " (" + JMC_CUR.type + " " + JMC_CUR.price + ") · 실입주금 " + jmcWon(JMC_TOTALS.cash) + " · 월 " + jmcWon(JMC_TOTALS.month) + " 조건 상담";
+    label = (typeof jmCodeOf === "function" && jmCodeOf(JMC_CUR) ? "[매물번호 " + jmCodeOf(JMC_CUR) + "] " : "") + "[" + JMC_CUR.area + "] " + JMC_CUR.title + " " + JMC_CUR.dong + " (" + JMC_CUR.type + " " + JMC_CUR.price + ") · 실입주금 " + jmcWon(JMC_TOTALS.cash) + " · 월 " + jmcWon(JMC_TOTALS.month) + " 조건 상담";
   }
   jmcCloseCash();
   if (JMC_CUR && typeof prefillConsult === "function") {
@@ -10178,7 +10219,7 @@ function jsxDetail(it) {
   var t = document.getElementById("jsxDTitle");
   if (t) t.textContent = it.title;
   var sub = document.getElementById("jsxDSsub");
-  if (sub) sub.textContent = it.area + " · " + it.dong + (it.date ? " · " + it.date + " 확인" : "");
+  if (sub) sub.textContent = it.area + " · " + it.dong + (it.date ? " · " + it.date + " 확인" : "") + (typeof jmCodeOf === "function" && jmCodeOf(it) ? " · 매물번호 " + jmCodeOf(it) : "");
   var pr = document.getElementById("jsxDSprice");
   if (pr) pr.textContent = it.price;
   var ch = document.getElementById("jsxDSchips");
@@ -10206,7 +10247,7 @@ function jsxDetail(it) {
   var inq = document.getElementById("jsxDSinq");
   if (inq) inq.onclick = function () {
     jsxDetailClose();
-    var label = "[" + it.area + "] " + it.title + " " + it.dong + " (" + it.type + " " + it.price + ")";
+    var label = (typeof jmCodeOf === "function" && jmCodeOf(it) ? "[매물번호 " + jmCodeOf(it) + "] " : "") + "[" + it.area + "] " + it.title + " " + it.dong + " (" + it.type + " " + it.price + ")";
     try { inquireItem(label); } catch (e) {}
   };
   var d = document.getElementById("jsxDetail");
@@ -11750,8 +11791,8 @@ window.jmSha256 = (function(){
     rowUrl(body, "원본 링크", pick(item, ["url", "link", "href", "sourceUrl"]));
     row(body, "메모", pick(item, ["note", "memo", "remark"]));
     row(body, "공개 상태", lawPublic(item) ? "공개 (의뢰·필수항목 확인)" : "비공개 (확인 대기)");
-    row(body, "의뢰 관계", item.own === true ? "자체 의뢰" : (String(item.co || "").toUpperCase() === "Y" ? "공동중개 동의 확인" : "미확인 — 권리자 의뢰 확인 필요"));
-    row(body, "공동중개 동의 확인일", item.coDate || "");
+    row(body, "의뢰 관계", item.own === true ? "자체 의뢰" : (String(item.co || "").toUpperCase() === "Y" ? "공동중개 동의됨" : "미확인 — 권리자 의뢰 확인 필요"));
+    row(body, "공동중개 동의일", item.coDate || "");
     row(body, "관리비(세부내역)", item.fee || "");
     row(body, "사용승인일", item.approve || "");
     row(body, "주차", item.park || "");
@@ -12142,7 +12183,7 @@ function jmPaintHeld(){
   ol.innerHTML = arr.map(function(it, i){
     var miss = (typeof lawMissing === "function") ? lawMissing(it).join(" · ") : "";
     var consent = (it.own === true) ? "자체 의뢰"
-      : (String(it.co || "").toUpperCase() === "Y" ? "공동중개 동의 확인" : "의뢰 확인 전");
+      : (String(it.co || "").toUpperCase() === "Y" ? "공동중개 동의됨" : "의뢰 확인 전");
     return '<li><b>' + (i + 1) + '. ' + esc(it.title) + ' ' + esc(it.dong) + '</b>' +
       '<span class="lq-p">' + esc(it.type) + ' · ' + esc(it.price) + '</span>' +
       '<span class="lq-m">출처 ' + esc(it.src || "-") + ' · ' + esc(it.office || "중개사무소 미상") +
@@ -14369,7 +14410,7 @@ window.JMADM = (function(){
     var hs = [];
     if (aud.heldMissing) hs = hs.concat(aud.heldMissing);
     if (it.audit && it.audit.heldMissing) hs = hs.concat(it.audit.heldMissing);
-    return [it.title, it.dong, it.area, it.office, it.type, it.price, it.spec, it.oid, it.date,
+    return [it.title, it.dong, it.area, it.office, it.type, it.price, it.spec, it.oid, it.date, (typeof jmCodeOf === "function" ? jmCodeOf(it) : ""),
       e.org, ST[e.status] || "", c.v.join(" "), c.f.join(" "), hs.join(" ")].join(" ").toLowerCase();
   }
   function baseCardHtml(e){
@@ -16027,8 +16068,7 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
     } else {
       li.push("실거래 비교: 이 단지·평형은 최근 1년 국토교통부 실거래 신고가 없어 호가로만 비교했습니다.");
     }
-    var _openSrc = (typeof jmCoShowSrc !== "function") || jmCoShowSrc(it);
-    li.push("확인일 " + esc(w3Date(it.date)) + (_openSrc && it.office ? " · 출처 " + esc(it.office) : "") + (_openSrc ? " (공동중개 동의 확인)" : " (비공동중개 · 출처 비공개)"));
+    li.push((typeof jmCodeOf === "function" && jmCodeOf(it) ? "매물번호 " + esc(jmCodeOf(it)) + " · " : "") + "확인일 " + esc(w3Date(it.date)) + (typeof jmSelfOfficeLine === "function" ? " · " + esc(jmSelfOfficeLine()) : ""));
     li.push("핵심 공약: " + esc(pl.why));
 
     var btn;
@@ -21823,16 +21863,14 @@ window.JMNC = (function(){
     for (i = 0; i < ad.length; i++) push(ad[i]);
     return out;
   }
-  /* 비공동중개 매물 = 데이터상 공동중개 동의 확인이 없는 매물 (관리자 ✅ 완료로 표시한 매물은 목록에 남고 '동의 완료'로 표시)
+  /* 🔒 2026-12-19 사용자 지시 : 고객 화면은 모든 매물 출처 비노출 →
+     관리자 여기서만 전체 매물(공개 공동중개 포함)의 원 출처·연락처를 확인하고 공동중개를 요청한다.
      ⛔ 신동아파밀리에(서은정) 단독 매물은 수집·표시 불가로 목록에서도 뺀다 — 중개사 2곳 이상 공동 물건만 관리자 목록에 남는다 */
   function nonList(){
     var all = allItems(), out = [], i;
     for (i = 0; i < all.length; i++){
       var it = all[i];
       if (typeof jmBlockedAdminHidden === "function" && jmBlockedAdminHidden(it)) continue;
-      var open = (typeof jmCoConsentInData === "function") ? jmCoConsentInData(it) : false;
-      var blocked = (typeof jmIsBlockedOffice === "function") && jmIsBlockedOffice(it);
-      if (open && !blocked) continue;
       out.push(it);
     }
     return out;
@@ -21841,12 +21879,13 @@ window.JMNC = (function(){
   function approvedOf(it){ return (typeof jmCoApproved === "function") ? jmCoApproved(it) : false; }
   function recOf(it){ try { var s = jmCoStoreRead(); return s[keyOf(it)] || null; } catch (e){ return null; } }
   function counts(list){
-    var c = { all: list.length, src: 0, phone: 0, done: 0, blocked: 0 }, i;
+    var c = { all: list.length, src: 0, phone: 0, done: 0, open: 0, blocked: 0 }, i;
     for (i = 0; i < list.length; i++){
       var it = list[i];
       if (String(it.office || "").trim()) c.src++;
       if (phoneRaw(it)) c.phone++;
       if (approvedOf(it)) c.done++;
+      if (typeof jmCoConsentInData === "function" && jmCoConsentInData(it)) c.open++;
       if (typeof jmIsBlockedOffice === "function" && jmIsBlockedOffice(it)) c.blocked++;
     }
     return c;
@@ -21857,9 +21896,10 @@ window.JMNC = (function(){
       if (ST.f === "src" && !String(it.office || "").trim()) return false;
       if (ST.f === "phone" && !phoneRaw(it)) return false;
       if (ST.f === "done" && !approvedOf(it)) return false;
+      if (ST.f === "open" && !((typeof jmCoConsentInData === "function" && jmCoConsentInData(it)) || approvedOf(it))) return false;
       if (ST.f === "blocked" && !(typeof jmIsBlockedOffice === "function" && jmIsBlockedOffice(it))) return false;
       if (q){
-        var hay = norm([it.title, it.dong, it.area, it.office, it.src, it.price, it.type, it.spec].join(" "));
+        var hay = norm([it.title, it.dong, it.area, it.office, it.src, it.price, it.type, it.spec, (typeof jmCodeOf === "function" ? jmCodeOf(it) : "")].join(" "));
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
@@ -21870,11 +21910,13 @@ window.JMNC = (function(){
   }
   function itemHtml(it){
     var k = keyOf(it), ok = approvedOf(it), off = String(it.office || "").trim();
+    var dataOk = (typeof jmCoConsentInData === "function") ? !!jmCoConsentInData(it) : false;
     var blocked = (typeof jmIsBlockedOffice === "function") && jmIsBlockedOffice(it);
     var raw = phoneRaw(it), sms = smsHref(it), tel = telHref(it);
-    var srcTxt = it.src ? ("출처 암호 " + esc(it.src) + (LEGEND[String(it.src).trim()] ? " (" + LEGEND[String(it.src).trim()] + ")" : "")) : "출처 암호 없음";
-    var h = '<article class="jmnc-item' + (ok ? " done" : "") + '" data-nckey="' + esc(k) + '">' +
-      '<div class="jmnc-top"><span class="jmnc-badge' + (ok ? " done" : "") + '">' + (ok ? "✅ 공동중개 동의 완료" : "🔒 비공동중개") + '</span>' +
+    var code = (typeof jmCodeOf === "function") ? jmCodeOf(it) : "";
+    var srcTxt = (code ? ("매물번호 " + esc(code) + " · ") : "") + (it.src ? ("출처 암호 " + esc(it.src) + (LEGEND[String(it.src).trim()] ? " (" + LEGEND[String(it.src).trim()] + ")" : "")) : "출처 암호 없음");
+    var h = '<article class="jmnc-item' + ((ok || dataOk) ? " done" : "") + '" data-nckey="' + esc(k) + '">' +
+      '<div class="jmnc-top"><span class="jmnc-badge' + ((ok || dataOk) ? " done" : "") + '">' + (ok ? "✅ 공동중개 동의 완료" : (dataOk ? "🌐 공개 매물 · 동의 확인" : "🔒 비공동중개")) + '</span>' +
       (blocked ? '<span class="jmnc-badge">⛔ 신동아파밀리에(서은정) · 공동물건</span>' : '') +
         '<b class="jmnc-title">' + esc(it.title || "") + (it.dong ? " " + esc(it.dong) : "") + '</b>' +
         '<span class="jmnc-price">' + esc(it.type || "") + ' · ' + esc(it.price || "") + '</span></div>' +
@@ -21885,8 +21927,16 @@ window.JMNC = (function(){
       (blocked ? '<div class="jmnc-meta">⛔ 신동아파밀리에공인중개사사무소(서은정 · 061-681-0303) — 중개사 2곳 이상 공동 물건. 고객 화면 비노출, 관리자 모드에서만 확인·공동중개 요청합니다.</div>' : '');
     if (ok){
       var rc = recOf(it);
-      h += '<p class="jmnc-done">✅ ' + esc((rc && rc.at) || "관리자 확인") + ' · 고객 화면에 공동중개 출처가 공개됩니다.</p>' +
+      h += '<p class="jmnc-done">✅ ' + esc((rc && rc.at) || "관리자 확인") + ' · 관리자 확인 완료로 표시했습니다(고객 화면에는 출처 비노출 · 매물번호만 표시).</p>' +
         '<div class="jmnc-acts"><button type="button" class="jmnc-btn undo" data-ncact="undo" data-nckey="' + esc(k) + '">↩ 공동중개 동의 취소</button></div>';
+      return h + '</article>';
+    }
+    if (dataOk){
+      h += '<p class="jmnc-done">🌐 공동중개 동의가 확인된 공개 매물입니다. 여기 관리자 화면에서만 원 출처를 확인합니다.</p>';
+      if (sms || tel){
+        h += '<div class="jmnc-acts">' + (sms ? '<a class="jmnc-btn sms" href="' + esc(sms) + '">💬 공동중개 요청 문자</a>' : '') +
+          (tel ? '<a class="jmnc-btn tel" href="' + esc(tel) + '">📞 전화 걸기</a>' : '') + '</div>';
+      }
       return h + '</article>';
     }
     if (sms || tel){
@@ -21925,16 +21975,16 @@ window.JMNC = (function(){
     var maxPage = Math.max(1, Math.ceil(list.length / PAGE));
     if (ST.page > maxPage) ST.page = maxPage;
     var shown = list.slice(0, ST.page * PAGE);
-    var h = '<p class="jmnc-info">비공동중개(공동중개 미동의) 매물 <b>' + c.all + '건</b> · 원 출처 확인 <b>' + c.src + '</b> · 연락처 있음 <b>' + c.phone + '</b> · ✅ 동의 완료 <b>' + c.done + '</b>' +
-      (c.blocked ? ' · ⛔ 공동물건 <b>' + c.blocked + '</b>' : '') + '<br>고객 화면에는 이 매물들의 <b>원 중개사무소명·전화번호·출처 암호(①②③④)</b>가 보이지 않습니다. 여기 관리자 화면에서만 확인하고 공동중개를 요청하세요.<br>⛔ <b>신동아파밀리에공인중개사사무소(서은정 · 061-681-0303)</b> 단독 매물은 수집·표시하지 않으며, 중개사 2곳 이상 공동 물건만 이 목록에서 확인·관리합니다.</p>' +
+    var h = '<p class="jmnc-info">전체 매물 <b>' + c.all + '건</b> · 원 출처 확인 <b>' + c.src + '</b> · 연락처 있음 <b>' + c.phone + '</b> · 🌐 공개(동의 확인) <b>' + (c.open + c.done) + '</b>' +
+      (c.blocked ? ' · ⛔ 공동물건 <b>' + c.blocked + '</b>' : '') + '<br>고객 화면에는 모든 매물의 <b>원 중개사무소명·전화번호·출처 암호(①②③④)</b>가 보이지 않고 매물번호만 표시됩니다. 여기 관리자 화면에서만 원 출처를 확인하고 공동중개를 요청하세요. 검색창에 <b>매물번호(예: ' + esc(JM_CODE_PREFIX) + '-012)</b>를 넣으면 바로 찾습니다.<br>⛔ <b>신동아파밀리에공인중개사사무소(서은정 · 061-681-0303)</b> 단독 매물은 수집·표시하지 않으며, 중개사 2곳 이상 공동 물건만 이 목록에서 확인·관리합니다.</p>' +
       '<div class="jmnc-chips">' +
-        chipHtml("all", "전체", c.all) + chipHtml("src", "원 출처 있음", c.src) + chipHtml("phone", "요청 가능(연락처)", c.phone) + chipHtml("done", "✅ 동의 완료", c.done) +
+        chipHtml("all", "전체", c.all) + chipHtml("src", "원 출처 있음", c.src) + chipHtml("phone", "요청 가능(연락처)", c.phone) + chipHtml("open", "🌐 공개(동의 확인)", c.open + c.done) + chipHtml("done", "✅ 동의 완료", c.done) +
         (c.blocked ? chipHtml("blocked", "⛔ 신동아파밀리에 공동물건", c.blocked) : '') +
       '</div>' +
-      '<input class="jmnc-search" id="jmncSearch" type="search" inputmode="search" autocomplete="off" placeholder="🔎 단지 · 동 · 중개사무소 검색" aria-label="비공동중개 매물 검색" value="' + esc(ST.q) + '">' +
+      '<input class="jmnc-search" id="jmncSearch" type="search" inputmode="search" autocomplete="off" placeholder="🔎 매물번호(JM-012) · 단지 · 동 · 중개사무소 검색" aria-label="매물번호·비공동중개 매물 검색" value="' + esc(ST.q) + '">' +
       '<p class="jmnc-msg" id="jmncMsg">' + esc(ST.msg || "") + '</p>';
     if (!list.length){
-      h += '<div class="jmnc-empty">' + (listAll.length ? "조건에 맞는 비공동중개 매물이 없습니다." : "비공동중개 매물이 없습니다 — 모든 매물이 공동중개 동의 확인 상태입니다.") + '</div>';
+      h += '<div class="jmnc-empty">' + (listAll.length ? "조건에 맞는 비공동중개 매물이 없습니다." : "비공동중개 매물이 없습니다 — 모든 매물이 공동중개 동의 상태입니다.") + '</div>';
     } else {
       h += shown.map(itemHtml).join("");
       if (list.length > shown.length) h += '<button type="button" class="jmnc-more" data-ncact="more">＋ ' + Math.min(PAGE, list.length - shown.length) + '건 더 보기 (' + shown.length + ' / ' + list.length + '건)</button>';
@@ -21964,7 +22014,7 @@ window.JMNC = (function(){
       if (!it){ ST.msg = "매물을 찾지 못했습니다. 다시 열어 주세요."; paint(lastRoot); return; }
       var on = (act === "ok");
       if (typeof jmCoMark === "function") jmCoMark(it, on);
-      ST.msg = on ? ("✅ " + (it.title || "매물") + " " + (it.dong || "") + " — 공동중개 동의 완료. 고객 화면에도 출처가 공개됩니다.") : ("↩ " + (it.title || "매물") + " " + (it.dong || "") + " — 동의 완료 표시를 취소했습니다.");
+      ST.msg = on ? ("✅ " + (it.title || "매물") + " " + (it.dong || "") + " — 공동중개 동의 완료로 표시했습니다(고객 화면에는 출처 비노출 · 매물번호만 표시).") : ("↩ " + (it.title || "매물") + " " + (it.dong || "") + " — 동의 완료 표시를 취소했습니다.");
       refreshCustomer();
       paint(lastRoot);
       return;
@@ -22104,6 +22154,24 @@ window.JMNC = (function(){
   padding:9px 14px; border-radius:11px; border:1px solid rgba(212,175,55,.5); max-width:86vw; text-align:center;
   pointer-events:none; opacity:0; transition:opacity .18s; }
 .jmnda-toast.on{ opacity:1; }
+/* 🏷️ 매물번호 뱃지 + 고객 화면 출처 비노출 */
+.b-jmcode{ display:inline-flex; align-items:center; font-size:10px; font-weight:900; letter-spacing:-.2px; line-height:1.5;
+  color:#0A302B; background:linear-gradient(180deg,#F5E7B4,#E8CE86); border:1px solid #D4AF37; border-radius:6px;
+  padding:1px 6px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.hsz-jmcode{ display:inline-flex; align-items:center; font-size:9.5px; font-weight:900; letter-spacing:-.2px; line-height:1.5;
+  color:#0A302B; background:linear-gradient(180deg,#F5E7B4,#E8CE86); border:1px solid #D4AF37; border-radius:999px;
+  padding:1px 7px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+/* 🛡️ 비대면 1:1 확인·내부 매물정리용 면책 문구 */
+.jmnda-law{ margin:9px 0 0; padding:9px 11px; font-size:11px; font-weight:800; line-height:1.6; color:#5A4A1E;
+  background:#FFF7E0; border:1px dashed #D4AF37; border-radius:10px; letter-spacing:-.2px; word-break:keep-all; }
+.jm-nda-disclaimer{ margin:12px 0 0; padding:9px 12px; font-size:10.5px; font-weight:700; line-height:1.65; color:#B9C7BF;
+  background:rgba(255,255,255,.05); border:1px solid rgba(212,175,55,.28); border-radius:10px; word-break:keep-all; text-align:left; }
+.jm-law-nda{ color:#6B5A22 !important; font-weight:800; }
+/* 🛡️ 고객 화면 외부 공유·복사 버튼 숨김 (관리자 모드에서는 그대로 유지) */
+body:not(.jm-admin) .jsx-cta, body:not(.jm-admin) #jsxFloatGo, body:not(.jm-admin) .jsx-sbtn,
+body:not(.jm-admin) .jsx-pick, body:not(.jm-admin) #jsxDSadd, body:not(.jm-admin) #w3Share,
+body:not(.jm-admin) #rptCopy, body:not(.jm-admin) #rptText, body:not(.jm-admin) #jsxModal,
+body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !important; }
 /* 🤝 하단 상생앱 연결 버튼 — 본업 시선을 빼앗지 않는 작은 버튼 1개 */
 .jm-together{ display:flex; justify-content:center; margin-top:12px; }
 .jm-together-btn{ display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800; letter-spacing:-.2px; line-height:1.35;
@@ -22120,6 +22188,7 @@ window.JMNC = (function(){
   var LOG_KEY     = "wangpro_audit_log_v1";
   var LOG_MAX     = 500;
   var NOTICE = "본 매물 상세 정보는 고객 확인 전용 비공개 자료입니다. 어떠한 경우에도 무단 캡처·복사·외부 유출·재배포를 금지하며, 열람 시 접속 시각·기기 정보·열람 매물 내역이 향후 법적 분쟁 대비 증빙으로 보관됩니다.";
+  var LAW_NOTE = "※ 본 시스템은 공인중개사의 내부 매물 정리 및 의뢰 고객 대상 비대면 1:1 확인용 비공개 자료이며, 일반 불특정 다수 대상 공개 광고·홍보 배포용이 아닙니다. 무단 캡처·복사·외부 유출·재배포를 엄격히 금지하며, 열람 시 접속 기록이 법적 분쟁 대비 증빙으로 보관됩니다.";
   var ACT_LABEL = { detail: "매물 상세", report: "급매 분석 보고서", photo: "사진 확대" };
   var BADGE_TEXT = "🔒 비밀유지 · 열람기록 보관 중";
 
@@ -22274,6 +22343,7 @@ window.JMNC = (function(){
           '<small>고객 확인 전용 비공개 매물 · 열람 전 확인 (입장코드 없음)</small></div></div>' +
         '<div class="jmnda-bd">' +
           '<p class="jmnda-notice" id="jmNdaNotice">' + NOTICE + '</p>' +
+          '<p class="jmnda-law" id="jmNdaLaw">' + LAW_NOTE + '</p>' +
           '<ul class="jmnda-list">' +
             '<li><b>보관 항목</b> — 접속 시각 · 기기 정보(브라우저·화면 크기) · 접속 경로 · 열람한 매물과 동작</li>' +
             '<li><b>보관 목적</b> — 무단 캡처·유출·재배포 등 분쟁 시 법적 증빙 자료</li>' +
