@@ -2441,7 +2441,7 @@ window.OFFICE_CONFIG = {
     <span class="psb-slim-badge" id="psbSlimBadge">🏷️ 분양 안내</span>
     <span class="psb-slim-txt"><b id="psbSlimTitle">분양 안내</b><i id="psbSlimCond"></i></span>
   </a>
-  <a class="psb-slim-go" id="psbSlimGo" href="https://wangpro.kr/">분양 보기</a>
+  <a class="psb-slim-go" id="psbSlimGo" hidden></a>
 </div>
 <!-- 🏷️ 분양 배너 (PRESALE:END) -->
 
@@ -11840,22 +11840,8 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
              note 법정 유의사항 각주 / ctaText·ctaHref 자세히 보기 버튼 / tel·telText 상담 전화
              inqText 상담 접수(문의 폼으로 이동) / slimCond 스크롤 시 슬림 바에 보일 한 줄
    ══════════════════════════════════════════════════════════════════════════ */
-var PRESALE_BANNERS = [
-  {
-    id: "umilynn-soje-2026",
-    badge: "분양 안내",
-    title: "여수 소제지구 중흥S-클래스 우미린",
-    summary: "전용 84·109·135㎡ · 총 1,679세대 · 분양가상한제",
-    chips: ["1차 계약금 1,000만 원(총 계약금 5%)", "중도금 이자 0원*", "잔여 세대 선착순"],
-    note: "※ 중도금 무이자(대출 알선 시 · 보증수수료·인지대 계약자 부담) · 만 19세 이상 · 2026.4.24 입주자모집공고 기준",
-    ctaText: "분양 안내 보기 →",
-    ctaHref: "https://wangpro.kr/",
-    tel: "061-684-2220",
-    telText: "상담 061-684-2220",
-    inqText: "[소제지구] 중흥S-클래스 우미린 분양 상담",
-    slimCond: "1차 계약금 1,000만 원 · 중도금 0원*"
-  }
-];
+var PRESALE_BANNERS = [];
+/* 2026-12-18 : 중흥앱(https://wangpro.kr/)과 분리 — 장미부동산 매물판 상단 우미린 분양 배너 제거 */
 (function(){
   "use strict";
   var track = document.getElementById("psbTrack");
@@ -11934,7 +11920,7 @@ var PRESALE_BANNERS = [
     if (slimBadge) slimBadge.textContent = "🏷️ " + (b.badge || "분양 안내");
     if (slimTitle) slimTitle.textContent = b.title;
     if (slimCond) slimCond.textContent = b.slimCond || b.summary || "";
-    if (slimGo) slimGo.href = b.ctaHref || "#";
+    if (slimGo){ slimGo.hidden = false; slimGo.href = b.ctaHref || "#"; slimGo.textContent = b.ctaText || "자세히 보기"; }
   }
   setSlim(list[0]);
 
