@@ -2616,7 +2616,7 @@ body.adm-open{overflow:hidden}
             <button type="button" class="btn-dl" id="rcSimBtn" title="지금 계산 결과를 1080×1350 카드 이미지로 저장·공유">🖼 결과 카드</button>
             <button type="button" class="btn-dl wps-open-btn" id="shortsMakeBtn" onclick="wpsOpen()" aria-haspopup="dialog" aria-controls="wpsModal">🎬 쇼츠 만들기</button>
             <span class="out-plats" role="group" aria-label="쇼츠 올리기 — 제목·설명 복사 후 업로드 창 열기">
-              <a class="out-plat yt" id="outerPlatYt" href="https://m.youtube.com/" target="_blank" rel="noopener" onclick="return outerPlat('yt')" title="유튜브 제목·설명 복사 + 업로드 창 열기">📺 유튜브</a>
+              <a class="out-plat yt" id="outerPlatYt" href="https://m.youtube.com/" target="_blank" rel="noopener" onclick="return outerPlat('yt')" title="유튜브 쇼츠 올리기 — 영상이 있으면 공유 시트로 앱에 올리고, 없으면 영상 만들기 모달을 엽니다">📺 유튜브</a>
               <a class="out-plat tt" href="https://www.tiktok.com/creator-center/upload" target="_blank" rel="noopener" onclick="return outerPlat('tt')" title="틱톡 문구 복사 + 업로드 창 열기">🎵 틱톡</a>
               <a class="out-plat ig" href="https://www.instagram.com/" target="_blank" rel="noopener" onclick="return outerPlat('ig')" title="인스타 릴스 캡션 복사 + 인스타 열기">📸 인스타</a>
             </span>
@@ -6426,10 +6426,11 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
       <p class="wps-status" id="wpsStatus">미리보기로 확인한 뒤 ‘🎬 영상 만들기’를 눌러 주세요.</p>
 
       <div id="wpsResult" class="hidden">
-        <div class="wps-dlrow">
+        <div class="wps-dlrow" id="wpsDlRow">
+          <button type="button" class="wps-btn hidden" id="wpsShareBtn" onclick="wpsShareFile()">📱 갤러리 저장 · 공유하기</button>
           <a class="wps-btn gold" id="wpsDlLink" download href="#">⬇️ 영상 파일 저장</a>
-          <button type="button" class="wps-btn hidden" id="wpsShareBtn" onclick="wpsShareFile()">📤 공유 시트로 보내기</button>
         </div>
+        <p class="wps-savehint" id="wpsSaveHint">📱 <b>갤러리 저장</b> — <b>📱 갤러리 저장 · 공유하기</b>를 누르면 열리는 공유 시트에서 ‘사진’·‘갤러리’ 앱을 고르면 갤러리에 저장돼요. <b>⬇️ 영상 파일 저장</b>을 누르면 휴대폰 <b>내 파일 → 다운로드(Download)</b> 폴더에 저장되고, 갤러리 앱의 <b>‘최근 항목’</b> 또는 <b>‘Download’ 앨범</b>에서 바로 확인할 수 있어요. <i style="font-style:normal;font-weight:700;color:var(--text-muted)">(브라우저 보안상 웹페이지가 갤러리 폴더에 직접 저장할 수는 없습니다)</i></p>
         <div class="wps-copyrow">
           <button type="button" class="wps-chip" onclick="wpsCopy('title')">📋 제목 복사</button>
           <button type="button" class="wps-chip" onclick="wpsCopy('desc')">📋 설명 복사</button>
@@ -6440,7 +6441,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
           <a class="wps-plat tt" href="https://www.tiktok.com/creator-center/upload" target="_blank" rel="noopener" onclick="return wpsOnPlat('tt')">🎵 틱톡 보내기</a>
           <a class="wps-plat ig" href="https://www.instagram.com/" target="_blank" rel="noopener" onclick="return wpsOnPlat('ig')">📸 인스타(릴스)</a>
         </div>
-        <p class="wps-note">정적 웹페이지라 <b>계정에 자동 업로드되지는 않아요.</b> <b>영상 파일을 저장</b>하고, <b>설명을 붙여넣은 뒤</b> 열린 업로드 페이지에서 올려 주세요. (누르면 그 플랫폼용 제목·설명이 자동으로 복사됩니다)</p>
+        <p class="wps-note" id="wpsPlatNote">정적 웹페이지라 <b>계정에 자동 업로드되지는 않아요.</b> <b>영상 파일을 저장</b>하고, <b>설명을 붙여넣은 뒤</b> 열린 업로드 페이지에서 올려 주세요. (누르면 그 플랫폼용 제목·설명이 자동으로 복사됩니다)</p>
         <textarea id="wpsCopyBox" class="wps-copybox" readonly aria-label="복사할 제목·설명·해시태그"></textarea>
       </div>
     </div>
@@ -6462,6 +6463,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
   var wpsBusy = false;
   var wpsBlobUrl = "";
   var wpsFile = null;
+  var wpsFileKey = "";
   var wpsCache = null;
   var wpsTextCache = null;
   var wpsYtShareFallback = false;
@@ -6813,6 +6815,39 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     return ok;
   }
 
+  /* ---------- 플랫폼 버튼 상태 (1번 btsPlatSetup과 동일) ---------- */
+  function wpsStateSig(){
+    try {
+      return [state.idx, state.inv, state.initAmount, state.dcaInit, state.monthlyAmt, state.dcaFreq, state.dcaGrowth,
+        state.startDate, state.endDate, state.useDiv, state.lev, state.currency, state.useWithdraw, state.withdrawRate,
+        state.withdrawType, state.useDip, state.dipTrigger, state.dipAmount, wpsDur].join("|");
+    } catch (e) { return ""; }
+  }
+  function wpsDropFileIfStale(){
+    if (wpsFile && wpsFileKey !== wpsStateSig()){ wpsFile = null; wpsFileKey = ""; wpsYtShareFallback = false; return true; }
+    return false;
+  }
+  function wpsCanFileShare(){
+    try { return !!(wpsFile && navigator.canShare && navigator.canShare({ files: [wpsFile] })); } catch (e) { return false; }
+  }
+  function wpsYtUrl(){ return wpsIsMobile() ? "https://m.youtube.com/" : "https://studio.youtube.com/"; }
+  function wpsPlatSetup(){
+    var mob = wpsIsMobile(), can = wpsCanFileShare();
+    var yt = document.getElementById("wpsPlatYt"), note = document.getElementById("wpsPlatNote");
+    if (yt) {
+      yt.href = wpsYtUrl();
+      if (mob && can && !wpsYtShareFallback) yt.textContent = "📺 유튜브 — 공유 시트로 앱에 올리기";
+      else yt.textContent = mob ? "📺 유튜브 앱에서 올리기" : "📺 유튜브 쇼츠 올리기(스튜디오)";
+    }
+    if (note) {
+      note.innerHTML = mob
+        ? "정적 웹페이지라 <b>계정에 자동 업로드되지는 않아요.</b> <b>📺 유튜브</b>를 누르면 제목·설명·해시태그가 복사되고, " + (can && !wpsYtShareFallback
+            ? "<b>공유 시트</b>에서 <b>YouTube 앱</b>을 고르면 영상이 첨부된 채로 올라가요. (공유 시트가 안 뜨면 <b>📺 유튜브 앱에서 올리기</b> → YouTube 앱 ➕ → ‘동영상 올리기’)"
+            : "<b>📺 유튜브 앱에서 올리기</b>를 누르면 YouTube 앱이 열려요. ➕(만들기) → ‘동영상 올리기’에서 방금 만든 영상을 고르고(⬇️ 영상 파일 저장 → 내 파일 → Download), 복사된 제목·설명을 붙여넣으세요.")
+        : "정적 웹페이지라 <b>계정에 자동 업로드되지는 않아요.</b> <b>영상 파일을 저장</b>하고, <b>설명을 붙여넣은 뒤</b> 열린 업로드 페이지에서 올려 주세요. (누르면 그 플랫폼용 제목·설명·해시태그가 자동으로 복사됩니다)";
+    }
+  }
+
   /* ---------- 종목 선택 (모달 안에서 종목을 바꾸면 즉시 재계산) ---------- */
   function wpsSimKey(sym){
     if (!sym || typeof IDX_META === "undefined") return null;
@@ -6866,6 +6901,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     var D = wpsBuild();
     if (!D) return;
     wpsCache = D; wpsTextCache = wpsBuildTexts(D);
+    wpsDropFileIfStale();
     var res = document.getElementById("wpsResult");
     if (res) res.classList.add("hidden");
     document.getElementById("wpsStatus").textContent = "종목을 바꿔 다시 계산했어요 — " + D.headline + " 쇼츠를 확인하세요.";
@@ -6881,11 +6917,19 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
       return;
     }
     wpsCache = D; wpsTextCache = wpsBuildTexts(D);
+    wpsDropFileIfStale();
     wpsFillSelect();
     document.getElementById("wpsModal").classList.remove("hidden");
     document.body.classList.add("wps-open");
-    document.getElementById("wpsResult").classList.add("hidden");
-    document.getElementById("wpsStatus").textContent = "미리보기로 확인한 뒤 ‘🎬 영상 만들기’를 눌러 주세요.";
+    var res = document.getElementById("wpsResult"), st = document.getElementById("wpsStatus");
+    if (wpsFile) {
+      if (res) res.classList.remove("hidden");
+      if (st) st.textContent = "이미 만든 영상이 있어요 — ‘📱 갤러리 저장 · 공유하기’·‘📺 유튜브’로 바로 보내거나 ‘🎬 영상 만들기’로 다시 만들 수 있어요.";
+    } else {
+      if (res) res.classList.add("hidden");
+      if (st) st.textContent = "미리보기로 확인한 뒤 ‘🎬 영상 만들기’를 눌러 주세요.";
+    }
+    wpsPlatSetup();
     wpsUpdateCopyBox();
     wpsDraw(1);
   };
@@ -7041,15 +7085,22 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     var link = document.getElementById("wpsDlLink");
     link.href = wpsBlobUrl; link.download = fileName;
     try { wpsFile = new File([blob], fileName, { type: blob.type }); } catch (e) { wpsFile = null; }
+    wpsFileKey = wpsFile ? wpsStateSig() : "";
     wpsYtShareFallback = false;
-    var shareBtn = document.getElementById("wpsShareBtn");
-    try {
-      var canShare = !!(wpsFile && navigator.canShare && navigator.canShare({ files: [wpsFile] }));
-      if (shareBtn) shareBtn.classList.toggle("hidden", !canShare);
-    } catch (e) { if (shareBtn) shareBtn.classList.add("hidden"); }
+    var shareBtn = document.getElementById("wpsShareBtn"), row = document.getElementById("wpsDlRow"), dlLink = document.getElementById("wpsDlLink");
+    var canShare = wpsCanFileShare();
+    if (shareBtn) {
+      shareBtn.classList.toggle("hidden", !canShare);
+      shareBtn.textContent = "📱 갤러리 저장 · 공유하기";
+      shareBtn.classList.toggle("gold", canShare);
+    }
+    if (dlLink) dlLink.classList.toggle("gold", !canShare);
+    if (row) row.classList.toggle("single", !canShare);
+    wpsPlatSetup();
     document.getElementById("wpsResult").classList.remove("hidden");
     var status = document.getElementById("wpsStatus");
-    status.textContent = "🎉 " + durSec + "초 " + ext.toUpperCase() + " 완성 (" + (blob.size / 1048576).toFixed(1) + "MB) — 아래 ‘⬇️ 영상 파일 저장’을 눌러 저장하세요.";
+    status.textContent = "🎉 " + durSec + "초 " + ext.toUpperCase() + " 완성 (" + (blob.size / 1048576).toFixed(1) + "MB) — " +
+      (canShare ? "‘📱 갤러리 저장 · 공유하기’로 갤러리에 저장하거나 " : "") + "‘⬇️ 영상 파일 저장’(내 파일 → Download)으로 저장하세요.";
     if (ext !== "mp4") status.textContent += " (이 브라우저는 WebM 저장 · 크롬에서는 MP4로 저장됩니다)";
     wpsUpdateCopyBox();
     try { document.getElementById("wpsResult").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
@@ -7076,9 +7127,20 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
   };
 
   window.wpsShareFile = async function(){
-    if (!wpsFile || !navigator.share) return;
-    try { await navigator.share({ files: [wpsFile], title: (wpsTextCache && wpsTextCache.title) || "wangpro 복리 연구소 쇼츠" }); }
-    catch (e) {}
+    var st = document.getElementById("wpsStatus");
+    if (!wpsFile || !navigator.share) {
+      if (st) st.textContent = "이 브라우저는 공유 시트를 지원하지 않아요. ‘⬇️ 영상 파일 저장’으로 내 파일 → 다운로드(Download) 폴더에 저장해 주세요.";
+      return;
+    }
+    if (st) st.textContent = "📱 공유 시트를 여는 중... 열린 시트에서 ‘사진’·‘갤러리’ 앱을 고르면 갤러리에 저장돼요.";
+    try {
+      await navigator.share({ files: [wpsFile], title: (wpsTextCache && wpsTextCache.title) || "wangpro 복리 연구소 쇼츠" });
+      if (st) st.textContent = "📱 공유 완료 — 갤러리에 저장됐어요. (저장이 안 됐다면 ‘⬇️ 영상 파일 저장’ 후 내 파일 → 다운로드(Download) 폴더를 확인하세요)";
+    } catch (e) {
+      if (st) st.textContent = (e && e.name === "AbortError")
+        ? "공유를 취소했어요. ‘⬇️ 영상 파일 저장’을 누르면 내 파일 → 다운로드(Download) 폴더에 저장되고 갤러리 ‘최근 항목’·‘Download’ 앨범에서 볼 수 있어요."
+        : "공유 시트를 열지 못했어요. ‘⬇️ 영상 파일 저장’을 눌러 내 파일 → 다운로드(Download) 폴더에서 확인해 주세요.";
+    }
   };
 
   window.wpsCopy = function(kind){
@@ -7123,30 +7185,34 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     }
 
     if (plat === "yt") {
-      /* 모바일: 영상 파일 공유 시트 → YouTube 앱. 공유 시트 미지원·취소 후에는 모바일 유튜브(앱)로.
-         ※ www.youtube.com/upload 는 모바일에서도 studio.youtube.com(앱 다운로드 안내)으로 301 이동하므로 쓰지 않는다. */
-      if (mob && wpsFile && !wpsYtShareFallback && typeof navigator.share === "function" && navigator.canShare && navigator.canShare({ files: [wpsFile] })) {
-        if (st) st.textContent = (syncOk ? "📋 제목·설명이 복사되었습니다. " : "") + "공유 시트에서 YouTube 앱을 고르면 영상이 첨부된 채로 쇼츠 업로드로 넘어가요.";
+      /* 1번(btsOnPlat)과 동일: 모바일 + 영상 파일 공유 지원 → 같은 동기 턴 안에서 곧바로 navigator.share() 호출 (공유 시트 → YouTube 앱) */
+      if (mob && wpsFile && !wpsYtShareFallback && typeof navigator.share === "function" && wpsCanFileShare()) {
+        if (st) st.textContent = (syncOk ? "📋 제목·설명이 복사되었습니다. " : "") +
+          "공유 시트에서 YouTube 앱을 고르면 영상이 첨부된 채로 쇼츠 업로드로 넘어가요. 설명을 길게 눌러 붙여넣어 주세요.";
         try {
           var pr = navigator.share({ files: [wpsFile], title: T.title, text: T.desc });
           if (pr && pr.then) pr.then(function(){
             if (st) st.textContent = "📺 공유 시트로 보냈어요. YouTube 앱에서 제목·설명을 붙여넣고 올려 주세요.";
           }, function(err){
             wpsYtShareFallback = true;
+            wpsPlatSetup();
             if (st) st.textContent = (err && err.name === "AbortError")
-              ? "공유를 취소했어요. ‘📺 유튜브 쇼츠 보내기’를 한 번 더 누르면 YouTube 앱이 열려요. (⬇️ 영상 파일 저장 → YouTube 앱 ➕ → ‘동영상 올리기’)"
-              : "공유 시트를 열지 못했어요. ‘📺 유튜브 쇼츠 보내기’를 한 번 더 누르면 YouTube 앱이 열려요. (⬇️ 영상 파일 저장 → YouTube 앱 ➕ → ‘동영상 올리기’)";
+              ? "공유를 취소했어요. ‘📺 유튜브 앱에서 올리기’를 누르면 YouTube 앱이 열려요. (⬇️ 영상 파일 저장 → YouTube 앱 ➕ → ‘동영상 올리기’)"
+              : "공유 시트를 열지 못했어요. ‘📺 유튜브 앱에서 올리기’를 누르면 YouTube 앱이 열려요. (⬇️ 영상 파일 저장 → YouTube 앱 ➕ → ‘동영상 올리기’)";
           });
-        } catch (e) { wpsYtShareFallback = true; }
+        } catch (e) {
+          wpsYtShareFallback = true;
+          wpsPlatSetup();
+          if (st) st.textContent = "공유 시트를 열지 못했어요. ‘📺 유튜브 앱에서 올리기’를 한 번 더 누르면 YouTube 앱이 열려요.";
+        }
         if (!syncOk) asyncCopy();
         return false;
       }
+      /* 공유 시트 미지원·취소 후 다시 누름·PC → 열기 (모바일은 studio.youtube.com으로 가지 않는다) */
+      if (st) st.textContent = mob
+        ? "📺 YouTube 앱이 열려요. ➕(만들기) → ‘동영상 올리기’에서 방금 만든 영상을 고르고, 복사된 제목·설명을 붙여넣어 주세요." + (syncOk ? "" : " (복사가 막혔어요 — 아래 글상자를 길게 눌러 복사하세요)")
+        : "📋 제목·설명·해시태그를 복사했어요. 열린 YouTube 스튜디오에서 붙여넣고 올려 주세요. (정적 웹이라 자동 업로드는 안 됩니다)";
       if (!syncOk) asyncCopy();
-      if (mob) {
-        if (st) st.textContent = "📺 YouTube 앱이 열려요. ➕(만들기) → ‘동영상 올리기’에서 방금 만든 영상을 고르고, 복사된 제목·설명을 붙여넣어 주세요.";
-        return true;  /* 기본 링크(href): 모바일=m.youtube.com · PC=studio.youtube.com — 미니앱 화면에서도 <a href>로 열린다 */
-      }
-      if (st) st.textContent = "📺 유튜브 쇼츠 문구를 복사했어요. 열린 페이지에서 붙여넣고 업로드하세요.";
       return true;
     }
 
@@ -7157,6 +7223,71 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     }
     if (!syncOk) asyncCopy();
     if (st) st.textContent = (plat === "tt" ? "🎵 틱톡" : "📸 인스타(릴스)") + " 문구를 복사했어요. 열린 페이지에서 붙여넣고 업로드하세요.";
+    return true;
+  };
+
+  /* 결과 카드의 바깥 [📺 유튜브] 버튼 — 1번(btsOnPlat)과 같은 업로드 흐름:
+     · 영상(wpsFile)이 이미 있으면: 동기 복사 + 같은 턴에 navigator.share({files:[wpsFile]}) → YouTube 앱 공유 시트
+     · 아직 없으면: 빈 m.youtube.com 대신 🎬 쇼츠 만들기 모달을 열어 영상부터 만들게 안내 */
+  window.wpsOuterYt = function(){
+    var D = wpsBuild();
+    if (!D){
+      if (typeof showShareToast === "function") showShareToast("먼저 위에서 계산을 한 번 실행해 주세요.");
+      return false;
+    }
+    wpsCache = D; wpsTextCache = wpsBuildTexts(D);
+    var T = wpsTextCache;
+    wpsDropFileIfStale();
+    if (!wpsFile){
+      wpsOpen();
+      var st0 = document.getElementById("wpsStatus");
+      if (st0) st0.textContent = "아직 영상이 없어요 — 먼저 ‘🎬 영상 만들기 (저장)’을 누른 뒤 ‘📺 유튜브’를 누르면 영상이 첨부된 공유 시트로 YouTube 앱에 바로 올려요.";
+      if (typeof showShareToast === "function") showShareToast("먼저 ‘🎬 영상 만들기’로 영상을 만든 뒤 📺 유튜브를 누르면 공유 시트로 YouTube 앱에 올라가요.");
+      return false;
+    }
+    var text = T.yt || T.desc || "";
+    var box = document.getElementById("wpsCopyBox");
+    if (box) box.value = text;
+    var st = document.getElementById("wpsStatus");
+    var mob = wpsIsMobile();
+    var syncOk = false;
+    try { syncOk = wpsCopySync(text); } catch (e) { syncOk = false; }
+    function asyncCopy(){
+      wpsClip(text).then(function(ok){
+        if (!st || syncOk) return;
+        st.textContent = ok ? "📋 제목·설명이 복사되었습니다. 열린 화면(또는 공유 시트)에서 붙여넣기 해주세요." : "복사가 막혔어요. 아래 글상자를 길게 눌러 전체 선택 후 복사해 주세요.";
+      });
+    }
+    if (mob && !wpsYtShareFallback && typeof navigator.share === "function" && wpsCanFileShare()){
+      var fb = document.getElementById("outerCopyFallback");
+      if (fb && syncOk) fb.classList.add("hidden");
+      if (st) st.textContent = (syncOk ? "📋 제목·설명이 복사되었습니다. " : "") +
+        "공유 시트에서 YouTube 앱을 고르면 영상이 첨부된 채로 쇼츠 업로드로 넘어가요. 설명을 길게 눌러 붙여넣어 주세요.";
+      try {
+        var pr = navigator.share({ files: [wpsFile], title: T.title, text: T.desc });
+        if (pr && pr.then) pr.then(function(){
+          if (st) st.textContent = "📺 공유 시트로 보냈어요. YouTube 앱에서 제목·설명을 붙여넣고 올려 주세요.";
+        }, function(err){
+          wpsYtShareFallback = true;
+          var msg = (err && err.name === "AbortError")
+            ? "공유를 취소했어요. ‘📺 유튜브’를 한 번 더 누르면 YouTube 앱이 열려요. (⬇️ 영상 파일 저장 → YouTube 앱 ➕ → ‘동영상 올리기’)"
+            : "공유 시트를 열지 못했어요. ‘📺 유튜브’를 한 번 더 누르면 YouTube 앱이 열려요. (⬇️ 영상 파일 저장 → YouTube 앱 ➕ → ‘동영상 올리기’)";
+          if (st) st.textContent = msg;
+          if (typeof showShareToast === "function") showShareToast(msg);
+        });
+      } catch (e) { wpsYtShareFallback = true; }
+      if (!syncOk) asyncCopy();
+      return false; /* 기본 링크 이동 대신 공유 시트 */
+    }
+    /* 모바일 공유 미지원·취소 후 재클릭 또는 PC → 기본 링크(href)로 YouTube 앱·스튜디오 열기 */
+    if (st) st.textContent = (syncOk ? "📋 제목·설명이 복사되었습니다. " : "") + (mob
+      ? "📺 YouTube 앱이 열려요. ➕(만들기) → ‘동영상 올리기’에서 방금 만든 영상을 고르고, 복사된 제목·설명을 붙여넣어 주세요."
+      : "📋 제목·설명·해시태그를 복사했어요. 열린 YouTube 스튜디오에서 붙여넣고 올려 주세요. (정적 웹이라 자동 업로드는 안 됩니다)");
+    if (syncOk) {
+      var fb2 = document.getElementById("outerCopyFallback");
+      if (fb2) fb2.classList.add("hidden");
+      if (typeof showShareToast === "function") showShareToast("📺 유튜브 제목·설명을 복사했어요" + (mob ? " — YouTube 앱에서 올려 주세요." : " — 열린 업로드 창에 붙여넣으세요."));
+    } else asyncCopy();
     return true;
   };
 
@@ -10543,6 +10674,13 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     return Promise.resolve(legacy());
   }
   window.outerPlat = function (plat) {
+    /* 📺 유튜브: 2번(복리 연구소 쇼츠) 영상 파일을 1번(btsOnPlat)과 같은 공유 시트로 올린다.
+       영상이 아직 없으면 빈 m.youtube.com 대신 🎬 쇼츠 만들기 모달을 열어 안내한다. */
+    if (plat === "yt") {
+      if (typeof window.wpsOuterYt === "function") return window.wpsOuterYt();
+      if (typeof showShareToast === "function") showShareToast("먼저 위에서 계산을 한 번 실행해 주세요.");
+      return false;
+    }
     var T = null;
     try { T = (typeof window.wpsOuterTexts === "function") ? window.wpsOuterTexts() : null; } catch (e) { T = null; }
     if (!T) {
