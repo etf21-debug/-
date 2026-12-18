@@ -2230,7 +2230,7 @@ body.adm-open{overflow:hidden}
             <button type="button" class="wps-chip" onclick="btsCopy('tags')">📋 해시태그 복사</button>
           </div>
           <div class="wps-share3">
-            <a class="wps-plat yt" id="btsPlatYt" href="https://m.youtube.com/" target="_blank" rel="noopener" onclick="event.preventDefault(); return btsOnPlat('yt')">📺 유튜브 쇼츠 올리기</a>
+            <a class="wps-plat yt" id="btsPlatYt" href="https://m.youtube.com/" target="_blank" rel="noopener" onclick="return btsOnPlat('yt')">📺 유튜브 쇼츠 올리기</a>
             <a class="wps-plat tt" id="btsPlatTt" href="https://www.tiktok.com/creator-center/upload" target="_blank" rel="noopener" onclick="return btsOnPlat('tt')">🎵 틱톡</a>
             <a class="wps-plat ig" id="btsPlatIg" href="https://www.instagram.com/" target="_blank" rel="noopener" onclick="return btsOnPlat('ig')">📸 인스타(릴스)</a>
           </div>
@@ -2616,7 +2616,7 @@ body.adm-open{overflow:hidden}
             <button type="button" class="btn-dl" id="rcSimBtn" title="지금 계산 결과를 1080×1350 카드 이미지로 저장·공유">🖼 결과 카드</button>
             <button type="button" class="btn-dl wps-open-btn" id="shortsMakeBtn" onclick="wpsOpen()" aria-haspopup="dialog" aria-controls="wpsModal">🎬 쇼츠 만들기</button>
             <span class="out-plats" role="group" aria-label="쇼츠 올리기 — 제목·설명 복사 후 업로드 창 열기">
-              <a class="out-plat yt" id="outerPlatYt" href="https://m.youtube.com/" target="_blank" rel="noopener" onclick="event.preventDefault(); return outerPlat('yt')" title="유튜브 제목·설명 복사 + 업로드 창 열기">📺 유튜브</a>
+              <a class="out-plat yt" id="outerPlatYt" href="https://m.youtube.com/" target="_blank" rel="noopener" onclick="return outerPlat('yt')" title="유튜브 제목·설명 복사 + 업로드 창 열기">📺 유튜브</a>
               <a class="out-plat tt" href="https://www.tiktok.com/creator-center/upload" target="_blank" rel="noopener" onclick="return outerPlat('tt')" title="틱톡 문구 복사 + 업로드 창 열기">🎵 틱톡</a>
               <a class="out-plat ig" href="https://www.instagram.com/" target="_blank" rel="noopener" onclick="return outerPlat('ig')" title="인스타 릴스 캡션 복사 + 인스타 열기">📸 인스타</a>
             </span>
@@ -6436,7 +6436,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
           <button type="button" class="wps-chip" onclick="wpsCopy('tags')">📋 해시태그 복사</button>
         </div>
         <div class="wps-share3">
-          <a class="wps-plat yt" id="wpsPlatYt" href="https://m.youtube.com/" target="_blank" rel="noopener" onclick="event.preventDefault(); return wpsOnPlat('yt')">📺 유튜브 쇼츠 보내기</a>
+          <a class="wps-plat yt" id="wpsPlatYt" href="https://m.youtube.com/" target="_blank" rel="noopener" onclick="return wpsOnPlat('yt')">📺 유튜브 쇼츠 보내기</a>
           <a class="wps-plat tt" href="https://www.tiktok.com/creator-center/upload" target="_blank" rel="noopener" onclick="return wpsOnPlat('tt')">🎵 틱톡 보내기</a>
           <a class="wps-plat ig" href="https://www.instagram.com/" target="_blank" rel="noopener" onclick="return wpsOnPlat('ig')">📸 인스타(릴스)</a>
         </div>
@@ -7144,8 +7144,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
       if (!syncOk) asyncCopy();
       if (mob) {
         if (st) st.textContent = "📺 YouTube 앱이 열려요. ➕(만들기) → ‘동영상 올리기’에서 방금 만든 영상을 고르고, 복사된 제목·설명을 붙여넣어 주세요.";
-        try { window.open("https://m.youtube.com/", "_blank", "noopener"); } catch (e) {}
-        return false;
+        return true;  /* 기본 링크(href): 모바일=m.youtube.com · PC=studio.youtube.com — 미니앱 화면에서도 <a href>로 열린다 */
       }
       if (st) st.textContent = "📺 유튜브 쇼츠 문구를 복사했어요. 열린 페이지에서 붙여넣고 업로드하세요.";
       return true;
@@ -10069,13 +10068,14 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
         return false; /* 이번 클릭은 새 탭 대신 공유 시트 — 기본 링크 이동을 막는다 */
       }
 
-      /* 3) 공유 시트 미지원·취소 후 다시 누름·PC → 열기 (모바일은 절대 studio.youtube.com으로 가지 않는다) */
+      /* 3) 공유 시트 미지원·취소 후 다시 누름·PC → 열기 (모바일은 절대 studio.youtube.com으로 가지 않는다)
+            기본 링크 이동(return true)으로 연다 — href는 모바일=m.youtube.com · PC=studio.youtube.com이며
+            window.open과 달리 Pickle 미니앱 화면에서도 <a href>로 열린다. */
       if (st) st.textContent = mob
         ? "📺 YouTube 앱이 열려요. ➕(만들기) → ‘동영상 올리기’에서 방금 만든 영상을 고르고, 복사된 제목·설명을 붙여넣어 주세요." + (copiedSync ? "" : " (복사가 막혔어요 — 아래 글상자를 길게 눌러 복사하세요)")
         : "📋 제목·설명·해시태그를 복사했어요. 열린 YouTube 스튜디오에서 붙여넣고 올려 주세요. (정적 웹이라 자동 업로드는 안 됩니다)";
       if (!copiedSync) btsCopyAsync();
-      try { window.open(btsYtUrl(), "_blank", "noopener"); } catch (e) {}
-      return false;
+      return true;
     }
 
     /* 틱톡·인스타: 복사 후 새 탭으로 플랫폼 열기 (기본 링크 이동 그대로) */
@@ -10557,7 +10557,8 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
 
     if (plat === "yt") {
       /* 모바일에서 studio.youtube.com(앱 다운로드 안내)으로 가지 않도록: 같은 클릭 턴에 동기 복사 후
-         모바일은 모바일 유튜브(YouTube 앱), PC는 유튜브 스튜디오를 연다 */
+         기본 링크(href)로 연다 — 모바일=m.youtube.com(YouTube 앱) · PC=studio.youtube.com
+         (window.open과 달리 Pickle 미니앱 화면에서도 <a href>로 열린다) */
       var syncOk = false;
       try { syncOk = btsCopySync(text); } catch (e) { syncOk = false; }
       if (syncOk) {
@@ -10577,8 +10578,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
           }
         });
       }
-      try { window.open(btsYtUrl(), "_blank", "noopener"); } catch (e) {}
-      return false;
+      return true;
     }
 
     copyTextRobust(text).then(function (ok) {
