@@ -10807,7 +10807,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     if ($("goalRateTxt")) $("goalRateTxt").textContent = "연 " + R + "%";
 
     if ($("goalNeedV")) $("goalNeedV").innerHTML = "매월 <em>" + won(P) + "</em>";
-    if ($("goalNeedS")) $("goalNeedS").textContent = wonShort(T) + "원 목표 · " + Y + "년 · 연 " + R + "% 가정 → 12개월 × " + n + "개월 동안 넣으면 됩니다. (첫 달부터 같은 수익률을 매달 얻는다고 가정한 단순 산술)";
+    if ($("goalNeedS")) $("goalNeedS").textContent = wonShort(T) + " 목표 · " + Y + "년 · 연 " + R + "% 가정 → 매달 같은 금액을 " + n + "회 납입하면 됩니다. (첫 달부터 같은 수익률을 매달 얻는다고 가정한 단순 산술)";
 
     out.innerHTML =
       '<div class="tcalc-rows">' +
@@ -11186,25 +11186,30 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
       badge: "🏆 AI 지수 이겨라!",
       title: "현재 1위 " + top.nick,
       subtitle: (sub ? sub + " · " : "") + "이 브라우저 학습 기록 기준",
-      hero: { label: "1위 등락률", value: top.ret },
-      rows: rows.slice(1).map(function (r) { return { k: r.rank + "위 " + r.nick, v: r.ret + " · " + r.stock }; })
-        .concat([{ k: "1위 종목", v: top.stock }]),
+      hero: { label: "1위 " + top.nick + " (" + top.stock + ")", value: top.ret },
+      rows: rows.slice(1, 5).map(function (r) { return { k: r.rank + "위 " + r.nick + " (" + r.stock + ")", v: r.ret }; }),
       chart: { type: "bars", items: rows.map(function (r, i) { return { label: r.rank + "위", value: Math.abs(parseFloat(String(r.ret).replace(/[^0-9.\-]/g, "")) || 0), txt: r.ret, color: i === 0 ? "#FBBF24" : "#4FD1A5" }; }) },
       copy: "[AI 지수 이겨라!] " + (sub || "") + " · 1위 " + top.nick + " " + top.ret
     };
   }
 
+  function rcClean(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, "")
+      .replace(/\s{2,}/g, " ")
+      .replace(/^\s+|\s+$/g, "");
+  }
   function rcText(ctx, text, x, y, size, color, weight, align) {
     ctx.font = (weight || 700) + " " + size + "px Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
     ctx.fillStyle = color;
     ctx.textAlign = align || "left";
     ctx.textBaseline = "alphabetic";
-    ctx.fillText(text, x, y);
+    ctx.fillText(rcClean(text), x, y);
   }
   function rcWrap(ctx, text, x, y, maxW, size, color, weight, lineH, maxLines) {
     ctx.font = (weight || 700) + " " + size + "px Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
     ctx.fillStyle = color; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    var words = String(text).split(" ");
+    var words = rcClean(text).split(" ");
     var line = "", lines = [];
     for (var i = 0; i < words.length; i++) {
       var test = line ? line + " " + words[i] : words[i];
@@ -11217,9 +11222,10 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
   }
   function rcFit(ctx, text, maxW, size, weight) {
     var s = size;
+    var t = rcClean(text);
     do {
       ctx.font = (weight || 900) + " " + s + "px Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
-      if (ctx.measureText(text).width <= maxW) return s;
+      if (ctx.measureText(t).width <= maxW) return s;
       s -= 2;
     } while (s > 24);
     return s;
@@ -11241,18 +11247,6 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     var rg2 = ctx.createRadialGradient(W * 0.1, H * 0.95, 20, W * 0.1, H * 0.95, 700);
     rg2.addColorStop(0, "rgba(224,109,90,0.16)"); rg2.addColorStop(1, "rgba(224,109,90,0)");
     ctx.fillStyle = rg2; ctx.fillRect(0, 0, W, H);
-
-    /* 배경 장식 — 우상향 라인 */
-    ctx.save();
-    ctx.globalAlpha = 0.16;
-    ctx.strokeStyle = "#FFCDBC"; ctx.lineWidth = 3; ctx.lineJoin = "round";
-    ctx.beginPath();
-    for (var i = 0; i <= 40; i++) {
-      var x = 60 + i * 24, y = 1180 - i * 12 + Math.sin(i / 3.2) * 26;
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-    ctx.restore();
 
     /* 테두리 */
     ctx.strokeStyle = "rgba(212,175,55,0.55)"; ctx.lineWidth = 3;
@@ -11289,22 +11283,22 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     if (D.subtitle) { rcWrap(ctx, D.subtitle, 72, y, W - 144, 25, "#B7CFC8", 600, 36, 2); y += 36 * 2; }
 
     /* 히어로 */
-    y += 26;
-    var heroH = 186;
+    y += 22;
+    var heroH = 168;
     ctx.fillStyle = "rgba(255,255,255,0.055)";
     roundRect(ctx, 72, y, W - 144, heroH, 24); ctx.fill();
     ctx.strokeStyle = "rgba(212,175,55,0.35)"; ctx.lineWidth = 1.5;
     roundRect(ctx, 72, y, W - 144, heroH, 24); ctx.stroke();
-    rcText(ctx, D.hero.label, 104, y + 52, 25, "#D9C48A", 800);
+    rcText(ctx, D.hero.label, 104, y + 48, 25, "#D9C48A", 800);
     var hv = String(D.hero.value);
-    var hs = rcFit(ctx, hv, W - 208, 82, 900);
-    rcText(ctx, hv, 104, y + 142, hs, "#FBBF24", 900);
-    y += heroH + 26;
+    var hs = rcFit(ctx, hv, W - 208, 80, 900);
+    rcText(ctx, hv, 104, y + 132, hs, "#FBBF24", 900);
+    y += heroH + 22;
 
     /* 표 */
-    var rowH = 70, padR = 24;
+    var rowH = 64, padR = 24;
     var rows = D.rows || [];
-    var tblH = rows.length * rowH + 28;
+    var tblH = rows.length * rowH + 24;
     ctx.fillStyle = "rgba(255,255,255,0.045)";
     roundRect(ctx, 72, y, W - 144, tblH, 22); ctx.fill();
     ctx.strokeStyle = "rgba(255,255,255,0.09)"; ctx.lineWidth = 1.5;
@@ -11315,22 +11309,22 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
         ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(100, ry); ctx.lineTo(W - 100, ry); ctx.stroke();
       }
-      rcText(ctx, r.k, 104, ry + 46, 25, "#A9C4BD", 600);
-      var vSize = rcFit(ctx, String(r.v), W - 480, 28, 900);
-      rcText(ctx, String(r.v), W - 104 - padR, ry + 46, vSize, r.c || "#F3F9F7", 900, "right");
+      rcText(ctx, r.k, 104, ry + 42, 24, "#A9C4BD", 600);
+      var vSize = rcFit(ctx, String(r.v), W - 460, 27, 900);
+      rcText(ctx, String(r.v), W - 104 - padR, ry + 42, vSize, r.c || "#F3F9F7", 900, "right");
     });
-    y += tblH + 28;
+    y += tblH + 22;
 
     /* 그래프 */
     var ch = D.chart;
     if (ch) {
-      var areaH = H - 250 - y;
-      if (areaH > 150) {
-        var ax = 72, aw = W - 144, ah = Math.min(areaH, 250);
+      var areaH = (H - 236) - y;
+      if (areaH > 96) {
+        var ax = 72, aw = W - 144, ah = Math.min(areaH, 246);
         ctx.fillStyle = "rgba(0,0,0,0.18)";
         roundRect(ctx, ax, y, aw, ah, 20); ctx.fill();
-        rcChart(ctx, ch, ax + 26, y + 26, aw - 52, ah - 52, D);
-        y += ah + 20;
+        rcChart(ctx, ch, ax + 26, y + 22, aw - 52, ah - 44, D);
+        y += ah + 18;
       }
     }
 
@@ -11338,9 +11332,9 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     var fy = H - 118;
     ctx.strokeStyle = "rgba(212,175,55,0.3)"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(72, fy); ctx.lineTo(W - 72, fy); ctx.stroke();
-    rcText(ctx, "가상 학습 시뮬레이션 · 투자 권유 아님 · 과거 성과는 미래 수익을 보장하지 않습니다", 72, fy + 44, 21, "#9FBDB5", 700);
+    rcText(ctx, "가상 학습 시뮬레이션 · 투자 권유 아님", 72, fy + 44, 22, "#9FBDB5", 700);
     rcText(ctx, "wangpro.kr/etf21", W - 72, fy + 44, 22, "#D9C48A", 800, "right");
-    rcText(ctx, D.date || "", 72, fy + 78, 20, "#7E9A93", 600);
+    rcText(ctx, "과거 성과는 미래 수익을 보장하지 않습니다 · " + (D.date || ""), 72, fy + 76, 19, "#7E9A93", 600);
   }
 
   function rcChart(ctx, ch, x, y, w, h) {
@@ -11366,16 +11360,17 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     }
     if (ch.type === "bars" && ch.items && ch.items.length) {
       var mxv = Math.max.apply(null, ch.items.map(function (it) { return it.value; })) || 1;
-      var rowH2 = Math.min(56, h / ch.items.length);
+      var rowH2 = Math.min(58, h / ch.items.length);
+      var fs = Math.max(15, Math.min(24, rowH2 * 0.62));
       ch.items.forEach(function (it, i) {
         var by = y + i * rowH2;
-        rcText(ctx, it.label, x, by + rowH2 * 0.62, 24, "#A9C4BD", 700);
-        var bx = x + 110, bw = w - 230;
+        rcText(ctx, it.label, x, by + rowH2 * 0.64, fs, "#A9C4BD", 700);
+        var bx = x + 110, bw = w - 240;
         ctx.fillStyle = "rgba(255,255,255,0.08)";
-        roundRect(ctx, bx, by + rowH2 * 0.22, bw, rowH2 * 0.42, 8); ctx.fill();
+        roundRect(ctx, bx, by + rowH2 * 0.24, bw, rowH2 * 0.4, 8); ctx.fill();
         ctx.fillStyle = it.color;
-        roundRect(ctx, bx, by + rowH2 * 0.22, Math.max(4, bw * (it.value / mxv)), rowH2 * 0.42, 8); ctx.fill();
-        rcText(ctx, it.txt || (wonShort(it.value) + "원"), x + w, by + rowH2 * 0.62, 23, "#F3F9F7", 800, "right");
+        roundRect(ctx, bx, by + rowH2 * 0.24, Math.max(4, bw * (it.value / mxv)), rowH2 * 0.4, 8); ctx.fill();
+        rcText(ctx, it.txt || (wonShort(it.value) + "원"), x + w, by + rowH2 * 0.64, fs, "#F3F9F7", 800, "right");
       });
       return;
     }
