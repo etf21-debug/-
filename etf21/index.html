@@ -11094,7 +11094,9 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     if (!S || !S.primary) return null;
     var p = S.primary;
     var metaName = "지수", range = "", invTxt = "적립식";
-    try { if (window.IDX_META && IDX_META[state.idx]) metaName = IDX_META[state.idx].name; } catch (e) {}
+    try { if (IDX_META && IDX_META[state.idx]) metaName = IDX_META[state.idx].name; } catch (e) {
+      try { var dsc = ($("idxDesc") || {}).textContent || ""; metaName = dsc.split(" (")[0] || "지수"; } catch (e2) {}
+    }
     try { range = state.startDate + " ~ " + state.endDate; invTxt = state.inv === "lump" ? "거치식" : "적립식"; } catch (e) {}
     var pts = [];
     try {
@@ -11188,7 +11190,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
       subtitle: (sub ? sub + " · " : "") + "이 브라우저 학습 기록 기준",
       hero: { label: "1위 " + top.nick + " (" + top.stock + ")", value: top.ret },
       rows: rows.slice(1, 5).map(function (r) { return { k: r.rank + "위 " + r.nick + " (" + r.stock + ")", v: r.ret }; }),
-      chart: { type: "bars", items: rows.map(function (r, i) { return { label: r.rank + "위", value: Math.abs(parseFloat(String(r.ret).replace(/[^0-9.\-]/g, "")) || 0), txt: r.ret, color: i === 0 ? "#FBBF24" : "#4FD1A5" }; }) },
+      chart: { type: "bars", items: rows.slice(0, 3).map(function (r, i) { return { label: r.rank + "위", value: Math.abs(parseFloat(String(r.ret).replace(/[^0-9.\-]/g, "")) || 0), txt: r.ret, color: i === 0 ? "#FBBF24" : "#4FD1A5" }; }) },
       copy: "[AI 지수 이겨라!] " + (sub || "") + " · 1위 " + top.nick + " " + top.ret
     };
   }
@@ -11361,7 +11363,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     if (ch.type === "bars" && ch.items && ch.items.length) {
       var mxv = Math.max.apply(null, ch.items.map(function (it) { return it.value; })) || 1;
       var rowH2 = Math.min(58, h / ch.items.length);
-      var fs = Math.max(15, Math.min(24, rowH2 * 0.62));
+      var fs = Math.max(13, Math.min(24, rowH2 * 0.62));
       ch.items.forEach(function (it, i) {
         var by = y + i * rowH2;
         rcText(ctx, it.label, x, by + rowH2 * 0.64, fs, "#A9C4BD", 700);
