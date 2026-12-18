@@ -1733,6 +1733,8 @@
     padding:10px 8px; cursor:pointer; font-size:12.5px; font-weight:900; letter-spacing:-.2px;
     color:#0B2A24; background:linear-gradient(180deg,#F7ECC9,#E7D08F); }
   .jmcm-fill:active{ transform:translateY(1px); }
+  .jmcm-agree{ margin:2px 0 12px; }
+  .jmcm-card .jmg-desc{ margin-bottom:10px; }
   .jmg-code:placeholder-shown{ letter-spacing:normal; text-indent:0; font-size:13px; font-weight:800; }
   .jmg-code::placeholder{ color:#A9A294; letter-spacing:normal; }
 
@@ -1973,10 +1975,11 @@ var JM_SEC = (function(){
         boot = o;
       } else { sess(CODE_KEY, null); }
     }
-    /* 👀 2026-12-18 복구 : 열람 동의(둘러보기)만 한 고객에게도 공개 매물판 목록·사진 슬라이드를 보여 준다.
-       입장코드(6386)는 안내 화면에 공개된 고객 확인 번호라, 코드 입력 전에도 공개 매물만 복호화해 보여 주고
-       사진 크게 보기·매물 보고서 같은 상세만 클릭 시 입장코드 모달로 확인한다(입장 전 목록이 비어 '매물판 사라짐' 현상). */
-    if (!boot && sess(CONSENT_KEY)){
+    /* 🚪 2026-12-18 : 첫 화면 즉시 오픈 — 첫 방문에도 풀스크린 동의 게이트를 띄우지 않고
+       공개 매물(BROWSE_CODE=6386)을 바로 복호화해 목록·사진 슬라이드·필터·비교함·계산기를 보여 준다.
+       이용 동의 + 입장코드(6386)는 매물 카드 상세·사진 크게 보기·매물 보고서·주역/사주 궁합을 처음 누를 때
+       통합 확인 모달 한 화면에서 딱 한 번만 받는다(초기 진입 게이트 제거). */
+    if (!boot){
       var ub = unwrap(BROWSE_CODE);
       var ob = ub ? decrypt(ub.key) : null;
       if (ob){
@@ -1985,9 +1988,7 @@ var JM_SEC = (function(){
       }
     }
   })();
-  if (boot) document.documentElement.className += (curKey ? " jm-open" : " jm-browse");
-  else if (sess(CONSENT_KEY)) document.documentElement.className += " jm-browse";
-  else document.documentElement.className += " jm-locked";
+  document.documentElement.className += (curKey ? " jm-open" : " jm-browse");
 
   /* ── 공개 API ── */
   return {
@@ -2004,6 +2005,8 @@ var JM_SEC = (function(){
     isOpen: function(){ return !!curKey; },
     consentAt: function(){ return sess(CONSENT_KEY) || ""; },
     setConsent: function(ts){ sess(CONSENT_KEY, ts || ""); },
+    /* 세션 저장 키 접두어 — 24부동산은 '24jm_...' 처럼 사무소별로 분리 저장 */
+    storeKey: function(k){ return (String(CODE_KEY).indexOf("24") === 0 ? "24" : "") + k; },
     /* 코드 검증 → 성공 시 세션에 코드 저장(새로고침해도 열린 상태 유지) */
     enter: function(code){
       var u = unwrap(code);
@@ -2415,32 +2418,37 @@ window.OFFICE_CONFIG = {
   </div>
 </div>
 
-<!-- ② 🛡️ 2단계 : 입장코드 모달 (매물을 눌렀을 때만 뜨고, 한 번 넣으면 이 창을 닫을 때까지 유지) -->
+<!-- ② 🛡️ 통합 확인 모달 (2026-12-18) : 매물 카드 상세·사진 크게 보기·매물 보고서·주역/사주 궁합을 처음 누를 때
+     이용 동의 + 입장코드(6386)를 한 화면에서 딱 한 번만 확인한다. 확인 후에는 누른 매물/주역이 바로 열리고 모든 기능이 열린다. -->
 <div id="jmCodeModal" hidden role="dialog" aria-modal="true" aria-labelledby="jmCodeTitle">
   <div class="jmg-card jmcm-card">
     <button type="button" class="jmcm-x" id="jmCodeClose" aria-label="닫기">✕</button>
     <div class="jmg-brand">
       <span class="jmg-mark" aria-hidden="true">🔑</span>
-      <span><b>24부동산중개법인(주)</b><i>매물 상세 확인 · 입장코드</i></span>
+      <span><b>24부동산중개법인(주)</b><i>이용 동의 · 입장코드 한 번에 확인</i></span>
     </div>
-    <h1 id="jmCodeTitle">🔒 매물 상세는 입장코드로</h1>
+    <h1 id="jmCodeTitle">🔓 매물 상세 확인 · 한 번만 동의해 주세요</h1>
     <p class="jmg-desc">
-      상담 담당자가 문자로 안내한 <b>입장코드</b>를 넣어 주세요. 한 번 넣으면 <b>이 창을 닫을 때까지</b> 다른 매물을 눌러도 다시 묻지 않습니다.
+      아래 <b>이용 동의</b>에 체크하고 <b>입장코드</b>를 확인하면 <b>매물 상세·사진 크게 보기·매물 보고서·주역/사주 궁합</b>이 모두 열립니다. <b>한 번 확인하면 다시 묻지 않습니다.</b>
     </p>
+    <label class="jmg-agree jmcm-agree" for="jmCodeAgree">
+      <input type="checkbox" id="jmCodeAgree" checked>
+      <span>본 자료는 <b>24부동산 고객의 실거주·매수 상담 확인 전용</b>이며, 매물 확인 외 목적의 열람·무단 수집·복제·외부 유포를 금지함에 동의합니다.</span>
+    </label>
     <div class="jmcm-hint">
       <p class="jmcm-hinttop">🔑 고객 확인 코드 : <b>6386</b></p>
-      <p class="jmcm-hintsub">일반 고객 열람용 확인 코드는 <b>6386</b>입니다. 아래 칸에 그대로 넣으시면 매물 상세가 바로 열립니다.</p>
+      <p class="jmcm-hintsub">일반 고객 열람용 확인 코드는 <b>6386</b>입니다. 아래 칸에 이미 채워 두었으니 <b>동의하고 확인하기</b>만 누르시면 됩니다.</p>
       <button type="button" class="jmcm-fill" id="jmCodeFill">6386 자동 입력</button>
     </div>
     <label class="jmg-lbl" for="jmCode">입장코드 (숫자 4~8자리)</label>
-    <input id="jmCode" class="jmg-code" type="password" inputmode="numeric" autocomplete="off"
+    <input id="jmCode" class="jmg-code" type="password" inputmode="numeric" autocomplete="off" value="6386"
            maxlength="8" placeholder="확인 코드 6386 입력" aria-describedby="jmCodeErr">
-    <button type="button" id="jmCodeGo" class="jmg-go">🔓 매물 확인하기</button>
+    <button type="button" id="jmCodeGo" class="jmg-go">🔓 동의하고 매물 확인하기</button>
     <p id="jmCodeErr" class="jmg-err" role="alert"></p>
     <div class="jmg-trywrap"><span>오답</span><div class="jmg-tries" id="jmTries" aria-hidden="true"></div><span>5회 시 잠금</span></div>
     <p class="jmg-note">
       · 코드가 없으시면 <a href="tel:0616823456">061-682-3456</a> 으로 전화 주세요.<br>
-      · 닫기를 눌러도 둘러보기는 그대로이고, 매물 상세만 열리지 않습니다.
+      · 닫기를 눌러도 매물 목록·사진 슬라이드 둘러보기는 그대로이고, 상세만 열리지 않습니다.
     </p>
   </div>
 </div>
@@ -2650,8 +2658,8 @@ window.OFFICE_CONFIG = {
       <span class="sec-count" id="countLabel">확인 중</span>
     </div>
     <div class="jm-browse-note" id="jmBrowseNote" hidden>
-      👀 <b>둘러보기 중</b> — 매물 목록과 사진 슬라이드는 그대로 보시고, <b>사진 크게 보기·매물 보고서</b>는 입장코드로 열립니다.
-      <button type="button" onclick="jmAskCode('listing')">🔑 입장코드 넣고 상세 보기</button>
+      👀 <b>둘러보기 중</b> — 매물 목록·사진 슬라이드·필터·비교함·계산기는 바로 보시고, <b>매물 상세·사진 크게 보기·매물 보고서·주역 궁합</b>은 이용 동의와 입장코드를 한 번 확인하면 열립니다.
+      <button type="button" onclick="jmAskCode('listing')">🔓 이용 동의 + 입장코드로 상세 보기</button>
     </div>
     <div class="iching-match" id="ichingMatchNote" hidden></div>
     <div class="grid" id="listingGrid"></div>
@@ -4720,8 +4728,8 @@ function cmpClose(){
     var r = t.closest("[data-rpt]");
     if (r) {
       e.preventDefault();
-      /* 2026-12-18 : 둘러보기(입장 전)에서 매물 보고서를 누르면 입장코드 모달로 안내 */
-      if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()) { try { window.jmAskCode("listing"); } catch (err) {} return; }
+      /* 2026-12-18 : 둘러보기(입장 전)에서 매물 보고서를 누르면 통합 확인 모달 → 확인 후 이 보고서를 바로 연다 */
+      if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()) { try { window.jmAskCode("listing", {t:"rpt", k: r.getAttribute("data-rpt") || ""}); } catch (err) {} return; }
       rptOpen(r.getAttribute("data-rpt"));
     }
   }, true);
@@ -5823,12 +5831,15 @@ function jmLgalHtml(item){
     var slide = t.closest(".lgal-slide");
     if (slide){
       e.preventDefault();
-      /* 2026-12-18 : 둘러보기(입장 전)에서 사진을 누르면 크게 보기 대신 입장코드 모달을 띄운다
+      /* 2026-12-18 : 둘러보기(입장 전)에서 사진을 누르면 통합 확인 모달 → 확인 후 이 사진을 바로 크게 연다
          (카드 클릭 = 쇼츠 상세 시트가 뒤에 함께 열리지 않도록 전파를 막는다) */
       e.stopPropagation();
-      if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()) { try { window.jmAskCode("listing"); } catch (err) {} return; }
       var card = slide.closest(".lcard");
       var gi = card ? parseInt(card.getAttribute("data-jm-idx"), 10) : -1;
+      if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()) {
+        try { window.jmAskCode("listing", gi >= 0 ? {t:"photo", i: gi, s: slide.getAttribute("data-si")} : ""); } catch (err) {}
+        return;
+      }
       var it = (gi >= 0 && typeof LISTINGS !== "undefined") ? LISTINGS[gi] : null;
       if (it) open(it, slide.getAttribute("data-si"));
     }
@@ -5839,9 +5850,12 @@ function jmLgalHtml(item){
     if (!t || !t.classList || !t.classList.contains("lgal-slide")) return;
     e.preventDefault();
     e.stopPropagation();
-    if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()) { try { window.jmAskCode("listing"); } catch (err) {} return; }
     var card = t.closest(".lcard");
     var gi = card ? parseInt(card.getAttribute("data-jm-idx"), 10) : -1;
+    if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()) {
+      try { window.jmAskCode("listing", gi >= 0 ? {t:"photo", i: gi, s: t.getAttribute("data-si")} : ""); } catch (err) {}
+      return;
+    }
     var it = (gi >= 0 && typeof LISTINGS !== "undefined") ? LISTINGS[gi] : null;
     if (it) open(it, t.getAttribute("data-si"));
   }, true);
@@ -6647,6 +6661,8 @@ function ichingBackToForm(){
 function ichingOpen(){
   var mod = document.getElementById("ichingModal");
   if (!mod) return;
+  /* 2026-12-18 : 둘러보기(입장 전)에서 주역·사주 궁합을 누르면 통합 확인 모달 → 확인 후 이 창을 바로 연다 */
+  if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()) { try { window.jmAskCode("listing", {t:"iching"}); } catch (err) {} return; }
   var dl = document.getElementById("ichingDate");
   if (dl) dl.textContent = ichingTodayLabel();
   mod.hidden = false;
@@ -9164,9 +9180,9 @@ document.addEventListener("click", function (e) {
   var card = el.closest("[data-jsx-card]");
   if (card) {
     if (el.closest("a,button,input,select,textarea")) return;
-    /* 2026-12-18 : 둘러보기(입장 전)에서 매물을 누르면 상세 시트 대신 입장코드 모달을 띄운다 */
-    if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen() && typeof JM_SEC.data === "function") { e.preventDefault(); try { window.jmAskCode("listing"); } catch (err) {} return; }
+    /* 2026-12-18 : 둘러보기(입장 전)에서 매물을 누르면 통합 확인 모달 → 확인 후 이 매물 상세를 바로 연다 */
     var itc = jsxByKey(card.getAttribute("data-jsx-card"));
+    if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen() && typeof JM_SEC.data === "function") { e.preventDefault(); try { window.jmAskCode("listing", itc ? {t:"detail", k: jsxKey(itc)} : ""); } catch (err) {} return; }
     if (itc) { e.preventDefault(); jsxDetail(itc); }
   }
 });
@@ -10873,6 +10889,34 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
   var wm   = document.getElementById("jmWM");
   var open = (typeof JM_SEC !== "undefined") && JM_SEC.isOpen();
   var consented = (typeof JM_SEC !== "undefined") && !!JM_SEC.consentAt();
+  /* 2026-12-18 통합 확인 : 입장 성공 후 원래 누른 매물/사진/보고서/주역을 그대로 이어서 연다 */
+  var GOTO_KEY = (typeof JM_SEC !== "undefined" && JM_SEC.storeKey) ? JM_SEC.storeKey("jm_goto") : "jm_goto";
+  var PEND_KEY = (typeof JM_SEC !== "undefined" && JM_SEC.storeKey) ? JM_SEC.storeKey("jm_pending") : "jm_pending";
+  function replayPending(){
+    var raw = null;
+    try { raw = sessionStorage.getItem(PEND_KEY); if (raw) sessionStorage.removeItem(PEND_KEY); } catch (e){}
+    if (!raw) return;
+    function runReplay(){
+      setTimeout(function(){
+        try {
+          var a = JSON.parse(raw);
+          if (a.t === "detail" && typeof jsxByKey === "function" && typeof jsxDetail === "function"){
+            var it = jsxByKey(a.k);
+            if (it) jsxDetail(it);
+          } else if (a.t === "photo" && typeof window.jmGalOpen === "function" && typeof LISTINGS !== "undefined"){
+            var li = LISTINGS[parseInt(a.i, 10)];
+            if (li) window.jmGalOpen(li, parseInt(a.s, 10) || 0);
+          } else if (a.t === "rpt" && typeof rptOpen === "function"){
+            rptOpen(a.k);
+          } else if (a.t === "iching" && typeof ichingOpen === "function"){
+            ichingOpen();
+          }
+        } catch (e){}
+      }, 450);
+    }
+    if (document.readyState === "complete") runReplay();
+    else window.addEventListener("load", runReplay, { once: true });
+  }
 
   function p2(n){ return (n < 10 ? "0" : "") + n; }
   function stamp(d){
@@ -10982,10 +11026,11 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
     }
     paintWM();
     setInterval(paintWM, 60000);
+    replayPending();
 
     /* 코드 입력 직후 : 매물 영역으로 이동 */
     var go = null;
-    try { go = sessionStorage.getItem("24jm_goto"); sessionStorage.removeItem("24jm_goto"); } catch (e){}
+    try { go = sessionStorage.getItem(GOTO_KEY); sessionStorage.removeItem(GOTO_KEY); } catch (e){}
     if (go){
       setTimeout(function(){
         var sec = document.getElementById("listingSec");
@@ -11002,7 +11047,7 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
 
     var bar = document.createElement("div");
     bar.className = "jm-secbar";
-    bar.innerHTML = "👀 <b>둘러보기 중</b> · 매물 상세는 <b>입장코드</b>로 열람 · 무단 복제·유포 금지";
+    bar.innerHTML = "👀 <b>둘러보기 중</b> · 매물 상세는 <b>이용 동의 + 입장코드</b>로 열람 · 무단 복제·유포 금지";
     var top = document.querySelector("header.topbar");
     if (top && top.parentNode) top.parentNode.insertBefore(bar, top.nextSibling);
     else document.body.insertBefore(bar, document.body.firstChild);
@@ -11048,7 +11093,7 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
   }
 
   /* ── 2단계 : 입장코드 모달 (매물을 눌렀을 때만 · 오답 5회 잠금) ── */
-  var pendingGo = "", codeEl = null, codeBtn = null, codeErr = null, triesEl = null, cdTimer = null;
+  var pendingGo = "", pendingAct = "", codeEl = null, codeBtn = null, codeErr = null, triesEl = null, cdTimer = null;
 
   function modalEls(){
     codeEl  = document.getElementById("jmCode");
@@ -11081,16 +11126,23 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
   }
   function submitCode(){
     if (!codeEl || !codeErr) return;
+    var agreeEl = document.getElementById("jmCodeAgree");
     var code = (codeEl.value || "").replace(/\D/g, "");
     codeErr.textContent = "";
     codeEl.classList.remove("bad");
+    if (agreeEl && !agreeEl.checked){
+      codeErr.textContent = "이용 동의(무단 복제·유출 금지)에 체크해 주세요.";
+      try { agreeEl.focus(); } catch (e){}
+      return;
+    }
     if (JM_SEC.waitLeft() > 0){ countdown(); return; }
     if (code.length < 4){ codeEl.classList.add("bad"); codeErr.textContent = "입장코드(숫자 4자리 이상)를 넣어 주세요."; codeEl.focus(); return; }
     var r = JM_SEC.enter(code);
     if (r.ok){
       JM_SEC.setConsent(JM_SEC.consentAt() || stamp());
       JM_SEC.resetFails();
-      try { if (pendingGo) sessionStorage.setItem("24jm_goto", pendingGo); } catch (e){}
+      try { if (pendingGo) sessionStorage.setItem(GOTO_KEY, pendingGo);
+        if (pendingAct) sessionStorage.setItem(PEND_KEY, pendingAct); } catch (e){}
       codeBtn.disabled = true;
       codeBtn.textContent = "🔓 확인되었습니다 · 여는 중…";
       codeErr.textContent = "";
@@ -11105,11 +11157,20 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
     codeEl.value = "";
     codeEl.focus();
   }
-  function openCodeModal(target){
+  function openCodeModal(target, act){
     var modal = document.getElementById("jmCodeModal");
     if (!modal) return;
     modalEls();
     if (target) pendingGo = target;
+    pendingAct = act ? (typeof act === "string" ? act : JSON.stringify(act)) : "";
+    var agreeEl = document.getElementById("jmCodeAgree");
+    if (agreeEl) agreeEl.checked = true;              /* 이용 동의 기본 체크 */
+    if (codeErr) codeErr.textContent = "";
+    if (codeEl){
+      codeEl.classList.remove("bad");
+      if (!codeEl.value) codeEl.value = "6386";       /* 확인 코드 자동 입력 */
+    }
+    if (codeBtn) codeBtn.textContent = "🔓 동의하고 매물 확인하기";
     document.documentElement.classList.add("jm-codemod");
     modal.hidden = false;
     paintTries();
@@ -11123,7 +11184,7 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
     document.documentElement.classList.remove("jm-codemod");
     if (cdTimer) clearTimeout(cdTimer);
   }
-  window.jmAskCode = function(target){ openCodeModal(target || ""); };
+  window.jmAskCode = function(target, act){ openCodeModal(target || "", act); };
 
   function bindModal(){
     var modal = document.getElementById("jmCodeModal");
@@ -11154,8 +11215,7 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
 
   bindModal();
   if (open) afterOpen();
-  else if (consented) afterConsent();
-  else if (gate) bindConsentGate();
+  else afterConsent();   /* 🚪 2026-12-18 : 첫 화면 즉시 오픈 — 첫 방문에도 게이트 없이 둘러보기로 시작 */
 })();
 </script>
 <!-- 🛡️ JM-SEC: controller end -->
