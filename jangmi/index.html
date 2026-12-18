@@ -695,6 +695,7 @@
     }
     body.rpt-print #rptSheet{max-width:none!important;width:auto!important;box-shadow:none!important;border-radius:0!important;background:#fff!important}
     body.rpt-print .rpt-act{display:none!important}
+    body.rpt-print .ds-wrap, body.rpt-print .ds-thumbs, body.rpt-print .ds-hint, body.rpt-print .ds-none{display:none!important}
     body.rpt-print .rpt-doc{padding:0!important}
     body.rpt-print .rpt-doc h1{font-size:15pt;margin-bottom:1px}
     body.rpt-print .rpt-price{font-size:15pt;margin-bottom:2px}
@@ -930,6 +931,35 @@
   .lbtn-tel{background:#F5F0E6;color:var(--navy-950)}
   .empty{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted);font-weight:700}
 
+
+  /* ══════════ 👀 둘러보기 안내 + 📄 상세(매물 보고서) 모달 사진 슬라이드 (2026-12-18) ══════════ */
+  .jm-browse-note{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#FFFDF3;border:1px solid #E3C46E;
+    color:#5B4A14;font-size:11.5px;font-weight:700;line-height:1.55}
+  .jm-browse-note[hidden]{display:none !important}
+  .jm-browse-note button{border:1px solid #D4AF37;background:linear-gradient(135deg,#0D3B34,#155A4C);color:#FFE28A;
+    border-radius:9px;padding:5px 10px;margin-left:4px;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap}
+  .ds-wrap{position:relative;margin:0 0 8px;border-radius:14px;overflow:hidden;background:#0E3A32}
+  .ds-vp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .ds-vp::-webkit-scrollbar{display:none;height:0}
+  .ds-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;cursor:zoom-in}
+  .ds-slide img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#123F36}
+  .ds-ar{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;
+    background:rgba(6,26,22,.58);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;cursor:pointer;z-index:2}
+  .ds-ar.prev{left:8px}.ds-ar.next{right:8px}
+  .ds-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:4px;pointer-events:none}
+  .ds-dots i{width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,.5);transition:width .2s,background .2s}
+  .ds-dots i.on{width:14px;background:#F0DC9A}
+  .ds-cnt{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:99px;background:rgba(6,26,22,.64);color:#FFF3CF;
+    font-size:10.5px;font-weight:900;letter-spacing:.2px}
+  .ds-thumbs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ds-thumbs::-webkit-scrollbar{display:none;height:0}
+  .ds-thumbs button{flex:0 0 auto;width:58px;height:46px;padding:0;border-radius:8px;overflow:hidden;border:2px solid transparent;
+    background:#0D4B3F;cursor:pointer;opacity:.6}
+  .ds-thumbs button.on{border-color:#D4AF37;opacity:1}
+  .ds-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+  .ds-hint{margin:0 0 10px;font-size:10.5px;font-weight:700;color:#7A7568}
+  .ds-none{padding:18px 12px;margin:0 0 8px;border-radius:12px;background:#F7F2E7;border:1px dashed #D9CFB8;color:#7A7568;text-align:center;font-size:12px;font-weight:800}
+  .jmadm-ph.main{border-color:#D4AF37;box-shadow:0 0 0 2px rgba(212,175,55,.28)}
 
   /* ══════════ 📷 매물 카드 사진 슬라이드 (2026-12-18) ══════════ */
   .lgal{position:relative;margin:-15px -15px 11px;overflow:hidden;border-radius:14px 14px 0 0;background:#0E3A32}
@@ -1764,6 +1794,9 @@ var JM_SEC = (function(){
   "use strict";
 
   /* ── 입장코드 목록 : h=코드 해시, w=데이터 키 래핑(그 코드로만 풀림) ── */
+  /* 👀 2026-12-18 복구 : 열람 동의만 한 둘러보기 고객에게 공개 매물판을 보여 주는 고객 확인 코드(안내 화면 공개 번호).
+     입장코드를 바꾸면 이 값도 함께 바꾼다. */
+  var BROWSE_CODE = "6386";
   var ENTRY = [{h:"5816ea2947f3ea97", w:"ArkmJ+5bkC5qzw1ZlrWJgg=="},
                {h:"4a8e9e06bc26ee39", w:"za/Vi3Tx6CUFm1qCVIkGiA=="}];
   /* ── 매물 암호문 ── */
@@ -1894,16 +1927,28 @@ var JM_SEC = (function(){
   /* ── 페이지 시작 시 : 저장된 코드가 있으면 미리 복호화 ── */
   (function bootOnce(){
     var code = sess(CODE_KEY);
-    if (!code) return;
-    var u = unwrap(code);
-    if (!u) { sess(CODE_KEY, null); return; }
-    var o = decrypt(u.key);
-    if (!o) { sess(CODE_KEY, null); return; }
-    curKey = u.key;
-    if (DEMO_ON) o.a = o.a.concat(DEMO);
-    boot = o;
+    if (code){
+      var u = unwrap(code);
+      var o = u ? decrypt(u.key) : null;
+      if (o){
+        curKey = u.key;
+        if (DEMO_ON) o.a = o.a.concat(DEMO);
+        boot = o;
+      } else { sess(CODE_KEY, null); }
+    }
+    /* 👀 2026-12-18 복구 : 열람 동의(둘러보기)만 한 고객에게도 공개 매물판 목록·사진 슬라이드를 보여 준다.
+       입장코드(6386)는 안내 화면에 공개된 고객 확인 번호라, 코드 입력 전에도 공개 매물만 복호화해 보여 주고
+       사진 크게 보기·매물 보고서 같은 상세만 클릭 시 입장코드 모달로 확인한다(입장 전 목록이 비어 '매물판 사라짐' 현상). */
+    if (!boot && sess(CONSENT_KEY)){
+      var ub = unwrap(BROWSE_CODE);
+      var ob = ub ? decrypt(ub.key) : null;
+      if (ob){
+        if (DEMO_ON) ob.a = ob.a.concat(DEMO);
+        boot = ob;
+      }
+    }
   })();
-  if (boot) document.documentElement.className += " jm-open";
+  if (boot) document.documentElement.className += (curKey ? " jm-open" : " jm-browse");
   else if (sess(CONSENT_KEY)) document.documentElement.className += " jm-browse";
   else document.documentElement.className += " jm-locked";
 
@@ -2320,8 +2365,8 @@ window.OFFICE_CONFIG = {
     </div>
     <h1 id="jmGateTitle">👀 장미부동산 매물판</h1>
     <p class="jmg-desc">
-      여수 아파트 매매·전세·분양권 매물판입니다. 아래 <b>열람 목적 동의</b>에 체크하면 바로 둘러보실 수 있습니다.<br>
-      매물 상세(단지·동·호수·가격·문의)는 상담 담당자가 문자로 안내한 <b>입장코드</b>를 넣으면 열립니다.
+      여수 아파트 매매·전세·분양권 매물판입니다. 아래 <b>열람 목적 동의</b>에 체크하면 <b>매물 목록과 사진</b>을 바로 둘러보실 수 있습니다.<br>
+      <b>사진 크게 보기·매물 보고서</b> 등 매물 상세는 상담 담당자가 문자로 안내한 <b>입장코드</b>를 넣으면 열립니다.
     </p>
     <label class="jmg-agree" for="jmAgree">
       <input type="checkbox" id="jmAgree">
@@ -3181,6 +3226,10 @@ window.OFFICE_CONFIG = {
       <h2>📌 여수 추천 확인 매물</h2>
       <span class="sec-count" id="countLabel">확인 중</span>
     </div>
+    <div class="jm-browse-note" id="jmBrowseNote" hidden>
+      👀 <b>둘러보기 중</b> — 매물 목록과 사진 슬라이드는 그대로 보시고, <b>사진 크게 보기·매물 보고서</b>는 입장코드로 열립니다.
+      <button type="button" onclick="jmAskCode('listing')">🔑 입장코드 넣고 상세 보기</button>
+    </div>
     <div class="iching-match" id="ichingMatchNote" hidden></div>
     <div class="grid" id="listingGrid"></div>
     <div class="jm-pager" id="jmPager"></div>
@@ -3774,6 +3823,7 @@ window.OFFICE_CONFIG = {
       </div>
       <button type="button" onclick="jsxDetailClose()" style="border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 11px;font-weight:800;font-size:12.5px;cursor:pointer;">✕</button>
     </div>
+    <div id="jsxDSphotos"></div>
     <div class="bigprice" id="jsxDSprice"></div>
     <div class="chips2" id="jsxDSchips"></div>
     <div id="jsxDSfeat" style="font-size:13px;line-height:1.7;color:#EAF2ED"></div>
@@ -5244,14 +5294,20 @@ function cmpClose(){
     var c = t.closest("[data-cmp]");
     if (c) { e.preventDefault(); cmpToggle(c.getAttribute("data-cmp")); return; }
     var r = t.closest("[data-rpt]");
-    if (r) { e.preventDefault(); rptOpen(r.getAttribute("data-rpt")); }
+    if (r) {
+      e.preventDefault();
+      /* 2026-12-18 : 둘러보기(입장 전)에서 매물 보고서를 누르면 입장코드 모달로 안내 */
+      if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()) { try { window.jmAskCode("listing"); } catch (err) {} return; }
+      rptOpen(r.getAttribute("data-rpt"));
+    }
   }, true);
   document.addEventListener("keydown", function(e){
     if (e.key !== "Escape") return;
     var ov = document.getElementById("cmpOv");
     if (ov && !ov.hidden) cmpClose();
     var rv = document.getElementById("rptOv");
-    if (rv && !rv.hidden) rptClose();
+    var gv = document.getElementById("jmGalOv");
+    if (rv && !rv.hidden && !(gv && !gv.hidden)) rptClose();
   });
   cmpSyncUI();
 })();
@@ -5376,7 +5432,81 @@ function rptHtml(it){
     + ' 층·향·수리 상태·권리관계에 따라 실제 조건이 달라질 수 있습니다. 시세 자료는 국토교통부 실거래가 공개시스템 공개 자료를 단지·면적별 중앙값으로 정리한 것입니다.'
     + ' 장미공인중개사사무소 개설등록번호 46130-2022-00047 · 대표 유옥.</p>';
 
-  return h;
+  return rptPhotoHtml(it) + h;
+}
+/* ══════════ 📄 상세(매물 보고서) 모달 사진 슬라이드 (2026-12-18) — 좌우 화살표·스와이프·점·1/N·썸네일·라이트박스 ══════════ */
+function rptPhotoHtml(it){
+  var ps = (typeof jmPhotoList === "function") ? jmPhotoList(it) : [];
+  var n = ps.length, k, slides = "", dots = "", thumbs = "";
+  if (!n) return '<div class="ds-none">📷 현장 사진 준비 중 · 사진 요청은 061-684-2220</div>';
+  for (k = 0; k < n; k++){
+    slides += '<div class="ds-slide" data-ds-si="' + k + '" role="button" tabindex="0" aria-label="' + (k + 1) + '번째 사진 크게 보기">' +
+      '<img src="' + jmPhotoEsc(ps[k]) + '" alt="' + jmPhotoEsc(it.title) + ' 매물 사진 ' + (k + 1) + '"></div>';
+    dots += '<i' + (k ? '' : ' class="on"') + '></i>';
+  }
+  if (n > 1){
+    for (k = 0; k < n; k++){
+      thumbs += '<button type="button" class="' + (k ? '' : 'on') + '" data-ds-thumb="' + k + '" aria-label="사진 ' + (k + 1) + ' 보기"><img src="' + jmPhotoEsc(ps[k]) + '" alt=""></button>';
+    }
+  }
+  return '<div class="ds-wrap" data-ds>' +
+    '<div class="ds-vp" data-ds-vp>' + slides + '</div>' +
+    (n > 1 ? '<button type="button" class="ds-ar prev" data-ds-nav="-1" aria-label="이전 사진">◀</button>' +
+             '<button type="button" class="ds-ar next" data-ds-nav="1" aria-label="다음 사진">▶</button>' +
+             '<div class="ds-dots" data-ds-dots>' + dots + '</div>' : '') +
+    '<span class="ds-cnt" data-ds-cnt>' + (n > 1 ? ('📷 1 / ' + n) : '📷 사진 1장') + '</span>' +
+    '</div>' +
+    (n > 1 ? '<div class="ds-thumbs" aria-label="사진 목록">' + thumbs + '</div>' : '') +
+    '<p class="ds-hint">사진을 누르면 전체 화면 크게 보기 · 좌우로 넘겨 보세요</p>';
+}
+function bindRptSlider(it, root){
+  root = root || document.getElementById("rptDoc") || document;
+  var wrap = (root.querySelector) ? root.querySelector(".ds-wrap") : null;
+  if (!wrap) return;
+  var vp = wrap.querySelector("[data-ds-vp]");
+  if (!vp) return;
+  var n = vp.children.length;
+  var dots = wrap.querySelectorAll("[data-ds-dots] i");
+  var cnt = wrap.querySelector("[data-ds-cnt]");
+  var thumbs = (root.querySelectorAll) ? root.querySelectorAll(".ds-thumbs button") : [];
+  function cur(){ return Math.max(0, Math.min(n - 1, Math.round(vp.scrollLeft / (vp.clientWidth || 1)))); }
+  function paint(i){
+    if (cnt) cnt.textContent = n > 1 ? ('📷 ' + (i + 1) + ' / ' + n) : '📷 사진 1장';
+    for (var k = 0; k < dots.length; k++) dots[k].className = (k === i) ? "on" : "";
+    for (var j = 0; j < thumbs.length; j++) thumbs[j].classList.toggle("on", j === i);
+    if (thumbs[i] && thumbs[i].scrollIntoView){ try { thumbs[i].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (e) {} }
+  }
+  function go(i){
+    if (i < 0) i = 0; if (i > n - 1) i = n - 1;
+    try { vp.scrollTo({ left: i * vp.clientWidth, behavior: "smooth" }); } catch (e) { vp.scrollLeft = i * vp.clientWidth; }
+    paint(i);
+  }
+  vp.addEventListener("scroll", function(){ paint(cur()); }, { passive: true });
+  wrap.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var nav = t.closest("[data-ds-nav]");
+    if (nav){ e.preventDefault(); go(cur() + (parseInt(nav.getAttribute("data-ds-nav"), 10) || 1)); return; }
+    var sl = t.closest(".ds-slide");
+    if (sl){
+      e.preventDefault();
+      var gi = parseInt(sl.getAttribute("data-ds-si"), 10) || 0;
+      if (typeof window.jmGalOpen === "function") window.jmGalOpen(it, gi);
+    }
+  });
+  for (var q = 0; q < thumbs.length; q++){
+    (function(idx){ thumbs[q].addEventListener("click", function(e){ e.preventDefault(); go(idx); }); })(parseInt(thumbs[q].getAttribute("data-ds-thumb"), 10) || 0);
+  }
+  vp.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var sl = e.target && e.target.closest ? e.target.closest(".ds-slide") : null;
+    if (!sl) return;
+    e.preventDefault();
+    var gi = parseInt(sl.getAttribute("data-ds-si"), 10) || 0;
+    if (typeof window.jmGalOpen === "function") window.jmGalOpen(it, gi);
+  });
+  paint(0);
+  setTimeout(function(){ try { vp.scrollLeft = 0; } catch (e) {} }, 30);
 }
 function rptCopyText(it){
   var m = cmpMetric(it);
@@ -5404,6 +5534,7 @@ function rptOpen(key){
   RPT_CUR = it;
   RPT_TEXT = rptCopyText(it);
   doc.innerHTML = rptHtml(it);
+  try { bindRptSlider(it); } catch (e) {}
   var cp = document.getElementById("rptCopy");
   if (cp) cp.textContent = "📋 카톡 전송용 요약 복사";
   rptHideText();
@@ -6196,7 +6327,7 @@ function jmLgalHtml(item){
         '<button class="lgal-ar next" type="button" data-nav="1" aria-label="다음 사진">▶</button>' +
         '<div class="lgal-dots" data-dots>' + dots + '</div>'
       : '') +
-    '<span class="lgal-badge" data-badge>' + (n > 1 ? ('1 / ' + n) : '사진 1장') + '</span>' +
+    '<span class="lgal-badge" data-badge>' + (n > 1 ? ('📷 1 / ' + n) : '📷 사진 1장') + '</span>' +
     '</div>';
 }
 (function(){
@@ -6286,6 +6417,10 @@ function jmLgalHtml(item){
     var slide = t.closest(".lgal-slide");
     if (slide){
       e.preventDefault();
+      /* 2026-12-18 : 둘러보기(입장 전)에서 사진을 누르면 크게 보기 대신 입장코드 모달을 띄운다
+         (카드 클릭 = 쇼츠 상세 시트가 뒤에 함께 열리지 않도록 전파를 막는다) */
+      e.stopPropagation();
+      if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()) { try { window.jmAskCode("listing"); } catch (err) {} return; }
       var card = slide.closest(".lcard");
       var gi = card ? parseInt(card.getAttribute("data-jm-idx"), 10) : -1;
       var it = (gi >= 0 && typeof LISTINGS !== "undefined") ? LISTINGS[gi] : null;
@@ -6297,6 +6432,8 @@ function jmLgalHtml(item){
     var t = e.target;
     if (!t || !t.classList || !t.classList.contains("lgal-slide")) return;
     e.preventDefault();
+    e.stopPropagation();
+    if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()) { try { window.jmAskCode("listing"); } catch (err) {} return; }
     var card = t.closest(".lcard");
     var gi = card ? parseInt(card.getAttribute("data-jm-idx"), 10) : -1;
     var it = (gi >= 0 && typeof LISTINGS !== "undefined") ? LISTINGS[gi] : null;
@@ -6320,14 +6457,18 @@ function jmLgalHtml(item){
 
 function render(){
   const grid = document.getElementById("listingGrid");
-  /* 🛡️ 입장코드 인증 전 : 매물 상세 대신 잠금 안내(누르면 코드 모달)를 그린다 */
-  if(typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()){
+  /* 🛡️ 입장코드 인증 전 : 공개 매물판 데이터가 아직 없을 때만 잠금 안내(누르면 코드 모달)를 그린다.
+     👀 2026-12-18 복구 : 열람 동의(둘러보기)만 한 고객에게도 입장 전 공개 매물 카드(사진 슬라이드 포함)를 보여 준다. */
+  const _jmDataReady = (typeof JM_SEC !== "undefined") && (JM_SEC.isOpen() || !!JM_SEC.data());
+  if(typeof JM_SEC !== "undefined" && !_jmDataReady){
     const lockCnt = document.getElementById("countLabel");
     if(lockCnt) lockCnt.textContent = "🔒 코드 입력 후 확인";
     grid.innerHTML = jmLockUiHtml();
     paintPager(0, 0, 1);
     return;
   }
+  const _bn = document.getElementById("jmBrowseNote");
+  if(_bn) _bn.hidden = (typeof JM_SEC !== "undefined" && JM_SEC.isOpen && JM_SEC.isOpen());
   const q = qText.trim().toLowerCase();
   let pool = publicPool().filter(item => passesBase(item, q) && pickPass(item));
   if(PICK.mode) pool = pool.slice().sort((a, b) => pickScore(b) - pickScore(a));
@@ -9516,6 +9657,12 @@ function jsxVoiceSchedule(t0) {
 function jsxDetail(it) {
   if (!it) return;
   jsxV.detailKey = jsxKey(it);
+  /* 2026-12-18 : 상세 모달 사진 슬라이드 (좌우 화살표·스와이프·점·1/N·썸네일·라이트박스) */
+  var phBox = document.getElementById("jsxDSphotos");
+  if (phBox){
+    try { phBox.innerHTML = rptPhotoHtml(it); bindRptSlider(it, phBox); }
+    catch (e) { phBox.innerHTML = ""; }
+  }
   var sp = jsxSpecInfo(it);
   var chips = [];
   if (sp.area) chips.push("전용 " + sp.area.replace(/,/g, ", ") + "㎡");
@@ -9562,6 +9709,8 @@ function jsxDetail(it) {
 function jsxDetailClose() {
   var d = document.getElementById("jsxDetail");
   if (d) d.style.display = "none";
+  var pb = document.getElementById("jsxDSphotos");
+  if (pb) pb.innerHTML = "";
   var m = document.getElementById("jsxModal");
   if (!m || m.style.display !== "block") document.body.style.overflow = "";
 }
@@ -9688,6 +9837,8 @@ document.addEventListener("click", function (e) {
   var card = el.closest("[data-jsx-card]");
   if (card) {
     if (el.closest("a,button,input,select,textarea")) return;
+    /* 2026-12-18 : 둘러보기(입장 전)에서 매물을 누르면 상세 시트 대신 입장코드 모달을 띄운다 */
+    if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen() && typeof JM_SEC.data === "function") { e.preventDefault(); try { window.jmAskCode("listing"); } catch (err) {} return; }
     var itc = jsxByKey(card.getAttribute("data-jsx-card"));
     if (itc) { e.preventDefault(); jsxDetail(itc); }
   }
@@ -11557,7 +11708,8 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
       JM_SEC.setConsent(stamp());
       btn.disabled = true;
       btn.textContent = "👀 여는 중…";
-      afterConsent();
+      /* 2026-12-18 복구 : 동의 직후 새로고침하면 공개 매물판(목록·사진 슬라이드)이 바로 열린다 */
+      location.reload();
     }
     btn.addEventListener("click", submit);
     if (agreeEl) agreeEl.addEventListener("change", function(){ if (agreeEl.checked && err) err.textContent = ""; });
@@ -13939,8 +14091,9 @@ window.JMADM = (function(){
       return;
     }
     box.innerHTML = ADMP.photos.map(function(src, i){
-      return '<div class="jmadm-ph"><img src="' + src + '" alt="사진 ' + (i + 1) + '"><span class="n">' + (i + 1) + '</span>' +
+      return '<div class="jmadm-ph' + (i === 0 ? ' main' : '') + '"><img src="' + src + '" alt="사진 ' + (i + 1) + '"><span class="n">' + (i === 0 ? '대표' : (i + 1)) + '</span>' +
         '<span class="b"><button type="button" data-pact="l" data-pi="' + i + '" aria-label="앞으로">◀</button>' +
+        (i > 0 ? '<button type="button" data-pact="m" data-pi="' + i + '" aria-label="대표 사진으로" title="대표 사진으로">★</button>' : '') +
         '<button type="button" data-pact="r" data-pi="' + i + '" aria-label="뒤로">▶</button>' +
         '<button type="button" data-pact="x" data-pi="' + i + '" aria-label="삭제">✕</button></span></div>';
     }).join("");
@@ -14009,6 +14162,7 @@ window.JMADM = (function(){
         var i = parseInt(t.getAttribute("data-pi"), 10), a = t.getAttribute("data-pact"), x;
         if (isNaN(i)) return;
         if (a === "x"){ ADMP.photos.splice(i, 1); }
+        else if (a === "m" && i > 0){ x = ADMP.photos[i]; ADMP.photos.splice(i, 1); ADMP.photos.unshift(x); admPhotoMsg("★ 대표 사진(첫 장)으로 올렸습니다.", true); }
         else if (a === "l" && i > 0){ x = ADMP.photos[i - 1]; ADMP.photos[i - 1] = ADMP.photos[i]; ADMP.photos[i] = x; }
         else if (a === "r" && i < ADMP.photos.length - 1){ x = ADMP.photos[i + 1]; ADMP.photos[i + 1] = ADMP.photos[i]; ADMP.photos[i] = x; }
         admPhotoRender();
