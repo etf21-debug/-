@@ -1493,6 +1493,26 @@
   .jsx-timeline{font-size:11.5px;font-weight:800;color:#B9CCC4;text-align:center;margin:0 0 8px}
   .lbtn.jsx-pick{grid-column:1/-1;background:#08261F;color:#B9CCC4;border:1px dashed rgba(212,175,55,.45);font-weight:800;font-size:12px}
   .lbtn.jsx-pick.on{background:linear-gradient(135deg,#0D3B34,#155A4C 70%,#0D3B34);color:#FFE28A;border-style:solid;border-color:rgba(212,175,55,.85)}
+  /* 🎬 쇼츠 담기 플로팅 바 (JSX:FLOAT:START) — 상단 중앙 알약형, 하단 플로팅 버튼과 겹치지 않음 */
+  #jsxFloatBar{
+    display:none;position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+    z-index:10045;align-items:center;gap:5px;max-width:calc(100vw - 16px);padding:5px 5px 5px 5px;
+    border-radius:999px;background:#0B2E29;border:1.5px solid rgba(212,175,55,.85);box-sizing:border-box;
+    box-shadow:0 12px 28px -10px rgba(0,0,0,.65),0 0 0 3px rgba(4,17,15,.35);
+  }
+  #jsxFloatGo{
+    display:inline-flex;align-items:center;gap:4px;white-space:nowrap;border:0;cursor:pointer;
+    border-radius:999px;padding:9px 13px;font-family:inherit;
+    background:linear-gradient(135deg,#E06D5A,#C85A53);color:#fff;font-size:12.5px;font-weight:900;letter-spacing:-.2px;
+  }
+  #jsxFloatGo:active{transform:translateY(1px)}
+  #jsxFloatGo #jsxFloatCnt{color:#FFE9B0;font-weight:900}
+  #jsxFloatClear{
+    border:1px solid rgba(212,175,55,.45);background:#0E3A33;color:#EAF2ED;cursor:pointer;
+    border-radius:999px;padding:8px 10px;font-family:inherit;font-size:11.5px;font-weight:800;white-space:nowrap;
+  }
+  #jsxFloatClear:active{transform:translateY(1px)}
+  /* JSX:FLOAT:END */
   /* 매물 특징 시트 */
   #jsxDetail{display:none;position:fixed;inset:0;z-index:140;background:rgba(4,17,15,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   #jsxDetail .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:#0B2E29;border-top:1.5px solid rgba(212,175,55,.6);border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));color:#EAF2ED;box-shadow:0 -12px 40px rgba(0,0,0,.5);max-width:560px;margin:0 auto}
@@ -2891,6 +2911,12 @@ body.jmf-player-on .jmf-fabwrap{transform:translateY(-58px)}
 <!-- JMC:MODALS:END -->
 
 <!-- JSX:MODAL:START 🎬 급매물 쇼츠 영상 만들기 -->
+<!-- 🎬 쇼츠 담기 플로팅 바 (JSX:FLOAT:START) -->
+<div id="jsxFloatBar">
+  <button type="button" id="jsxFloatGo" onclick="jsxOpen('float')">🎬 쇼츠 만들기 <span id="jsxFloatCnt">(0/4건)</span></button>
+  <button type="button" id="jsxFloatClear" onclick="jsxPickClear()" aria-label="담은 매물 비우기">비우기</button>
+</div>
+<!-- JSX:FLOAT:END -->
 <div id="jsxModal" style="display:none;position:fixed;inset:0;z-index:130;background:rgba(4,17,15,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow-y:auto;padding:14px 12px calc(20px + env(safe-area-inset-bottom));">
   <div style="max-width:460px;margin:0 auto;background:#0B2E29;border:1px solid rgba(212,175,55,.5);border-radius:18px;padding:14px;color:#EAF2ED;box-shadow:0 24px 60px rgba(0,0,0,.5);">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;">
@@ -6864,6 +6890,17 @@ function jsxPickSync() {
   var sub = document.getElementById("jsxCtaSub");
   if (sub) sub.textContent = n ? ("선택 " + n + "건 · 9:16 세로 · 목소리") : "9:16 세로 · 매물 1~4개 선택 · 한국어 목소리";
   jsxApplySelection();
+  jsxFloatSync();
+}
+function jsxFloatSync() {
+  var bar = document.getElementById("jsxFloatBar");
+  if (!bar) return;
+  var n = jsxState.pick.length;
+  var modal = document.getElementById("jsxModal");
+  var open = !!(modal && modal.style.display === "block");
+  var cnt = document.getElementById("jsxFloatCnt");
+  if (cnt) cnt.textContent = "(" + n + "/" + JSX_MAX + "건)";
+  bar.style.display = (n > 0 && !open) ? "flex" : "none";
 }
 function jsxApplySelection() {
   var items = [];
@@ -6915,6 +6952,7 @@ function jsxOpen(mode, idx) {
   var modal = document.getElementById("jsxModal");
   if (modal) modal.style.display = "block";
   document.body.style.overflow = "hidden";
+  jsxFloatSync();
   jsxPickRender();
   jsxPrepare();
   jsxDraw(Math.min(jsxState.dur * 0.35, 1.2));
@@ -6929,6 +6967,7 @@ function jsxClose() {
   var modal = document.getElementById("jsxModal");
   if (modal) modal.style.display = "none";
   document.body.style.overflow = "";
+  jsxFloatSync();
 }
 
 function jsxStop() {
@@ -9545,6 +9584,7 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
     if (f && title) f.value = title;
     var ov = $("phxOv"); if (ov) ov.hidden = true;
     var jsx = $("jsxModal"); if (jsx) jsx.style.display = "none";
+    try { if (typeof jsxFloatSync === "function") jsxFloatSync(); } catch(e){}
     var sec = $("consult");
     if (sec){
       try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e){ sec.scrollIntoView(); }
