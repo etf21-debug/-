@@ -1525,6 +1525,20 @@ body.sp-open{overflow:hidden}
 #btsModal.hidden{display:none!important}
 body.bts-open{overflow:hidden}
 #btsCanvas{width:auto;height:min(46vh,430px);max-width:100%;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.35);display:block}
+/* 🏇 경마 중계 목소리 · 대본 · 갤러리 저장 (2026-12-18) */
+.bts-voice-row{align-items:center}
+.bts-voice-seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface-2);flex:0 1 auto;max-width:100%}
+.bts-vbtn{border:0;background:transparent;padding:7px 10px;font-size:12px;font-weight:800;color:var(--text-muted);cursor:pointer;font-family:inherit;white-space:nowrap}
+.bts-vbtn.on{background:linear-gradient(180deg,#F0DC9A,#D4AF37);color:#08231D;font-weight:900}
+.bts-voice-note{flex:1 0 100%;margin:0;font-size:11px;font-weight:700;line-height:1.55;color:var(--text-muted)}
+.bts-script{margin:0;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);font-size:11.5px;line-height:1.65;color:var(--text);white-space:pre-wrap;max-height:112px;overflow-y:auto;word-break:keep-all}
+.bts-script b{color:#9A7414;font-weight:900}
+.bts-script i{font-style:normal;font-weight:800;color:var(--text-muted)}
+.wps-savehint{margin:6px 0 0;padding:9px 11px;border-radius:10px;border:1px dashed rgba(212,175,55,.65);background:rgba(212,175,55,.10);font-size:11.5px;line-height:1.62;color:var(--text);font-weight:700;word-break:keep-all}
+.wps-dlrow.single{grid-template-columns:1fr}
+.wps-plat.yt{position:relative}
+.wps-status{flex:0 0 auto}
+#btsModal .wps-body>*{flex-shrink:0}
 /* ---------- 📝 계좌개설 안내·문의 접수 폼 ---------- */
 .acq-card{border:1.5px solid #c9a653;border-radius:13px;padding:12px 13px;background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(15,82,72,.05))}
 .acq-h{font-weight:900;font-size:13.5px;color:var(--primary);margin:0 0 4px;display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline}
@@ -2180,6 +2194,16 @@ body.adm-open{overflow:hidden}
         <div class="wps-stage">
           <canvas id="btsCanvas" width="1080" height="1920" aria-label="대결 순위 쇼츠 미리보기"></canvas>
         </div>
+        <div class="wps-row bts-voice-row">
+          <span class="wps-lbl">🎙️ 중계 음성</span>
+          <div class="bts-voice-seg" role="group" aria-label="경마 중계 음성 선택">
+            <button type="button" class="bts-vbtn on" id="btsVoiceOn" data-bts-voice="race" aria-pressed="true" onclick="btsSetVoice('race')">🏇 경마 중계 (긴박)</button>
+            <button type="button" class="bts-vbtn" id="btsVoiceOff" data-bts-voice="mute" aria-pressed="false" onclick="btsSetVoice('mute')">🔇 무음</button>
+          </div>
+          <span class="bts-voice-note" id="btsVoiceState">🏇 경마 아나운서 스타일 중계 목소리 + 출발 벨·말발굽·팡파레 효과음이 미리보기에서 재생됩니다.</span>
+        </div>
+        <div class="bts-script" id="btsScript" aria-label="경마 중계 대본"></div>
+        <p class="bts-voice-note" id="btsVoiceLimit">💡 미리보기에서는 🎙️ 중계 목소리와 🔊 효과음이 함께 나오고, 저장한 영상 파일에는 🔊 출발 벨·말발굽·팡파레 효과음과 🏇 중계 자막이 들어갑니다. (브라우저 음성 합성 목소리는 영상 파일에 직접 녹음할 수 없어 미리보기 전용입니다)</p>
         <div class="wps-row">
           <span class="wps-lbl">영상 길이</span>
           <div class="wps-seg" role="group" aria-label="쇼츠 길이 선택">
@@ -2195,21 +2219,22 @@ body.adm-open{overflow:hidden}
         <p class="wps-status" id="btsStatus">미리보기로 확인한 뒤 ‘🎬 영상 만들기’를 눌러 주세요.</p>
 
         <div id="btsResult" class="hidden">
-          <div class="wps-dlrow">
+          <div class="wps-dlrow" id="btsDlRow">
+            <button type="button" class="wps-btn hidden" id="btsShareBtn" onclick="btsShareFile()">📱 갤러리 저장 · 공유하기</button>
             <a class="wps-btn gold" id="btsDlLink" download href="#">⬇️ 영상 파일 저장</a>
-            <button type="button" class="wps-btn hidden" id="btsShareBtn" onclick="btsShareFile()">📤 공유 시트로 보내기</button>
           </div>
+          <p class="wps-savehint" id="btsSaveHint">📱 <b>갤러리 저장</b> — <b>📱 갤러리 저장 · 공유하기</b>를 누르면 열리는 공유 시트에서 ‘사진’·‘갤러리’ 앱을 고르면 갤러리에 저장돼요. <b>⬇️ 영상 파일 저장</b>을 누르면 휴대폰 <b>내 파일 → 다운로드(Download)</b> 폴더에 저장되고, 갤러리 앱의 <b>‘최근 항목’</b> 또는 <b>‘Download’ 앨범</b>에서 바로 확인할 수 있어요. <i style="font-style:normal;font-weight:700;color:var(--text-muted)">(브라우저 보안상 웹페이지가 갤러리 폴더에 직접 저장할 수는 없습니다)</i></p>
           <div class="wps-copyrow">
             <button type="button" class="wps-chip" onclick="btsCopy('title')">📋 제목 복사</button>
             <button type="button" class="wps-chip" onclick="btsCopy('desc')">📋 설명 복사</button>
             <button type="button" class="wps-chip" onclick="btsCopy('tags')">📋 해시태그 복사</button>
           </div>
           <div class="wps-share3">
-            <a class="wps-plat yt" href="https://studio.youtube.com/" target="_blank" rel="noopener" onclick="return btsOnPlat('yt')">📺 유튜브 쇼츠 올리기</a>
-            <a class="wps-plat tt" href="https://www.tiktok.com/creator-center/upload" target="_blank" rel="noopener" onclick="return btsOnPlat('tt')">🎵 틱톡</a>
-            <a class="wps-plat ig" href="https://www.instagram.com/" target="_blank" rel="noopener" onclick="return btsOnPlat('ig')">📸 인스타(릴스)</a>
+            <a class="wps-plat yt" id="btsPlatYt" href="https://studio.youtube.com/" target="_blank" rel="noopener" onclick="return btsOnPlat('yt')">📺 유튜브 쇼츠 올리기</a>
+            <a class="wps-plat tt" id="btsPlatTt" href="https://www.tiktok.com/creator-center/upload" target="_blank" rel="noopener" onclick="return btsOnPlat('tt')">🎵 틱톡</a>
+            <a class="wps-plat ig" id="btsPlatIg" href="https://www.instagram.com/" target="_blank" rel="noopener" onclick="return btsOnPlat('ig')">📸 인스타(릴스)</a>
           </div>
-          <p class="wps-note">정적 웹페이지라 <b>계정에 자동 업로드되지는 않아요.</b> <b>영상 파일을 저장</b>하고, <b>설명을 붙여넣은 뒤</b> 열린 업로드 페이지에서 올려 주세요. (누르면 그 플랫폼용 제목·설명·해시태그가 자동으로 복사됩니다)</p>
+          <p class="wps-note" id="btsPlatNote">정적 웹페이지라 <b>계정에 자동 업로드되지는 않아요.</b> <b>영상 파일을 저장</b>하고, <b>설명을 붙여넣은 뒤</b> 열린 업로드 화면에서 올려 주세요. (누르면 그 플랫폼용 제목·설명·해시태그가 자동으로 복사됩니다)</p>
           <textarea id="btsCopyBox" class="wps-copybox" readonly aria-label="복사할 제목·설명·해시태그"></textarea>
         </div>
       </div>
@@ -9022,6 +9047,332 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
   var BTS_FONT = "'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif";
   var BTS_PAL = { bg0: "#031B17", bg1: "#0A332B", bg2: "#0F4A3E", gold: "#E7C35C", goldL: "#F6E3AB", cream: "#FFF8E4", sub: "#C3D8CF", dim: "#8FA9A0" };
 
+  /* ===== 🏇 경마 중계 목소리(TTS) + 경마 현장 효과음(Web Audio) + 대본 (2026-12-18) ===== */
+  var btsVoiceMode = "race", btsPreviewing = false, btsAudioHandle = null, btsActiveCues = null;
+  var btsVoiceTimers = [], btsVoiceList = [], btsYtShareFallback = false;
+  function btsEsc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function btsSayRet(v){
+    if (v == null || !isFinite(v)) return "기록 없음";
+    return (v >= 0 ? "플러스 " : "마이너스 ") + Math.abs(Number(v)).toFixed(2) + "퍼센트";
+  }
+  function btsIsMobile(){ try { return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ""); } catch (e) { return false; } }
+  function btsCopySync(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.setAttribute("aria-hidden", "true");
+    ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+    document.body.appendChild(ta);
+    var ok = false;
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); ok = !!(document.execCommand && document.execCommand("copy")); } catch (e) { ok = false; }
+    try { document.body.removeChild(ta); } catch (e) {}
+    return ok;
+  }
+
+  /* ---------- 🔊 Web Audio: 출발 게이트 벨 · 점점 빨라지는 말발굽 질주 · 북소리 롤 · 결승 팡파레 ---------- */
+  var BTSAudio = (function () {
+    var ctx = null, noiseBuf = null, hoofBuf = null;
+    function getCtx(){
+      if (ctx) return ctx;
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      try { ctx = new C(); } catch (e) { ctx = null; }
+      return ctx;
+    }
+    function getNoise(c){
+      if (noiseBuf) return noiseBuf;
+      var len = Math.floor(c.sampleRate * 1.2), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      noiseBuf = b; return b;
+    }
+    function getHoof(c){
+      if (hoofBuf) return hoofBuf;
+      var sr = c.sampleRate, len = Math.floor(sr * 0.18), b = c.createBuffer(1, len, sr), d = b.getChannelData(0);
+      [0, 0.052].forEach(function (off, k) {
+        var st = Math.floor(off * sr), n = Math.floor(sr * 0.085), a = k === 0 ? 1 : 0.72;
+        for (var i = 0; i < n && st + i < len; i++) {
+          var t = i / sr;
+          var env = Math.exp(-t * 60) * (1 - Math.exp(-t * 1700));
+          var nz = (Math.random() * 2 - 1) * 0.55;
+          var th = Math.sin(2 * Math.PI * (60 + 120 * Math.exp(-t * 28)) * t) * 0.9;
+          var ck = Math.sin(2 * Math.PI * 1250 * t) * Math.exp(-t * 230) * 0.3;
+          d[st + i] += a * env * (nz * 0.65 + th + ck);
+        }
+      });
+      var mx = 0; for (var i = 0; i < len; i++) mx = Math.max(mx, Math.abs(d[i]));
+      if (mx > 0) for (var j = 0; j < len; j++) d[j] *= 0.92 / mx;
+      hoofBuf = b; return b;
+    }
+    function bell(c, out, t, g, stops){
+      [[1175, 0.85], [1568, 1], [2349, 0.5], [3136, 0.26], [880, 0.4]].forEach(function (p) {
+        var o = c.createOscillator(); o.type = "sine"; o.frequency.value = p[0];
+        var gn = c.createGain();
+        gn.gain.setValueAtTime(0.0001, t);
+        gn.gain.exponentialRampToValueAtTime(g * p[1], t + 0.004);
+        gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+        o.connect(gn); gn.connect(out); o.start(t); o.stop(t + 0.85);
+        if (stops) stops.push(o);
+      });
+      var s = c.createBufferSource(); s.buffer = getNoise(c);
+      var bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1900; bp.Q.value = 0.9;
+      var ng = c.createGain();
+      ng.gain.setValueAtTime(0.0001, t); ng.gain.exponentialRampToValueAtTime(g * 0.55, t + 0.004); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+      s.connect(bp); bp.connect(ng); ng.connect(out); s.start(t, 0, 0.15);
+      if (stops) stops.push(s);
+    }
+    function whoosh(c, out, t, dur, g, stops){
+      var s = c.createBufferSource(); s.buffer = getNoise(c); s.loop = true;
+      var bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 1.3;
+      bp.frequency.setValueAtTime(320, t); bp.frequency.exponentialRampToValueAtTime(3600, t + dur);
+      var gn = c.createGain();
+      gn.gain.setValueAtTime(0.0001, t);
+      gn.gain.exponentialRampToValueAtTime(g, t + dur * 0.82);
+      gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(bp); bp.connect(gn); gn.connect(out); s.start(t); s.stop(t + dur + 0.05);
+      if (stops) stops.push(s);
+    }
+    function brass(c, out, t, freq, dur, g, stops){
+      var o = c.createOscillator(), o2 = c.createOscillator();
+      o.type = "sawtooth"; o.frequency.value = freq;
+      o2.type = "square"; o2.frequency.value = freq * 1.004;
+      var lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2500;
+      var mx = c.createGain(); mx.gain.value = 0.45;
+      var gn = c.createGain();
+      gn.gain.setValueAtTime(0.0001, t);
+      gn.gain.exponentialRampToValueAtTime(g, t + 0.02);
+      gn.gain.setValueAtTime(g, t + Math.max(0.03, dur - 0.1));
+      gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(mx); o2.connect(mx); mx.connect(lp); lp.connect(gn); gn.connect(out);
+      o.start(t); o2.start(t); o.stop(t + dur + 0.03); o2.stop(t + dur + 0.03);
+      if (stops) { stops.push(o); stops.push(o2); }
+    }
+    function fanfare(c, out, t, g, stops){
+      [[523.25, 0], [659.25, 0.115], [783.99, 0.23], [1046.5, 0.345]].forEach(function (n) {
+        brass(c, out, t + n[1], n[0], n[1] === 0.345 ? 0.16 : 0.14, g * 0.5, stops);
+      });
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f) { brass(c, out, t + 0.52, f, 0.62, g * 0.3, stops); });
+      bell(c, out, t + 0.52, g * 0.2, stops);
+    }
+    function drumroll(c, out, t0, t1, g, stops){
+      var t = t0, iv = 0.085, nz = getNoise(c);
+      while (t < t1) {
+        var pr = (t - t0) / Math.max(0.01, t1 - t0);
+        var s = c.createBufferSource(); s.buffer = nz;
+        var hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 1100;
+        var gn = c.createGain();
+        var gg = g * (0.45 + pr * 0.55);
+        gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(gg, t + 0.004); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+        s.connect(hp); hp.connect(gn); gn.connect(out); s.start(t, Math.random() * 0.4, 0.08);
+        stops.push(s);
+        t += iv; iv = Math.max(0.032, iv * 0.93);
+      }
+    }
+    function start(durSec, destNode){
+      var c = getCtx(); if (!c) return null;
+      if (c.state === "suspended") { try { c.resume(); } catch (e) {} }
+      var dur = Math.max(4, Number(durSec) || 15);
+      var t0 = c.currentTime + 0.07;
+      var out = c.createGain(); out.gain.value = 0.85;
+      out.connect(c.destination);
+      if (destNode) out.connect(destNode);
+      var stops = [];
+
+      /* 출발 게이트 벨 */
+      bell(c, out, t0, 0.42, stops);
+
+      /* 관중 함성 (옅은 노이즈 베드) */
+      var crowd = c.createBufferSource(); crowd.buffer = getNoise(c); crowd.loop = true; crowd.playbackRate.value = 0.7;
+      var clp = c.createBiquadFilter(); clp.type = "lowpass"; clp.frequency.value = 460;
+      var cgn = c.createGain(); cgn.gain.value = 0.055;
+      crowd.connect(clp); clp.connect(cgn); cgn.connect(out); crowd.start(t0); crowd.stop(t0 + dur + 0.1); stops.push(crowd);
+
+      /* 말발굽 질주 — 점점 빨라지고 커짐 */
+      var hoofEnd = t0 + dur - 0.12, tb = t0 + 0.15, hb = getHoof(c);
+      while (tb < hoofEnd) {
+        var pr = Math.max(0, Math.min(1, (tb - t0) / dur));
+        var src = c.createBufferSource(); src.buffer = hb;
+        src.playbackRate.value = 0.94 + Math.random() * 0.16 + pr * 0.1;
+        var hg = c.createGain(); hg.gain.value = (0.3 + pr * 0.34) * (0.93 + Math.random() * 0.14);
+        src.connect(hg); hg.connect(out); src.start(tb); stops.push(src);
+        var iv = 0.285 - (0.285 - 0.098) * Math.pow(pr, 1.15);
+        tb += iv * (0.95 + Math.random() * 0.1);
+      }
+
+      /* 막판 스퍼트 whoosh + 북소리 롤 + 결승 팡파레 */
+      var fin = t0 + dur - 1.2;
+      whoosh(c, out, fin, 1.15, 0.11, stops);
+      drumroll(c, out, fin + 0.05, t0 + dur - 0.32, 0.15, stops);
+      fanfare(c, out, fin, 0.3, stops);
+
+      return {
+        endAt: t0 + dur,
+        stop: function () {
+          stops.forEach(function (x) { try { x.stop(); } catch (e) {} try { x.disconnect(); } catch (e) {} });
+          try { out.gain.cancelScheduledValues(c.currentTime); } catch (e) {}
+          try { out.gain.value = 0; } catch (e) {}
+          try { out.disconnect(); } catch (e) {}
+        }
+      };
+    }
+    function createDest(){
+      var c = getCtx(); if (!c) return null;
+      try { return c.createMediaStreamDestination(); } catch (e) { return null; }
+    }
+    return { getCtx: getCtx, start: start, createDest: createDest };
+  })();
+
+  /* ---------- 🎙️ 경마 중계 TTS (window.speechSynthesis · ko-KR) ---------- */
+  function btsVoicesRefresh(){ try { if (window.speechSynthesis) btsVoiceList = speechSynthesis.getVoices() || []; } catch (e) { btsVoiceList = []; } }
+  try { if (window.speechSynthesis) { btsVoicesRefresh(); speechSynthesis.onvoiceschanged = btsVoicesRefresh; } } catch (e) {}
+  function btsKoVoice(){
+    if (!btsVoiceList || !btsVoiceList.length) btsVoicesRefresh();
+    var ko = (btsVoiceList || []).filter(function (v) { return /^ko(\b|-|_)/i.test(v.lang || "") || /korean|한국/i.test(v.name || ""); });
+    if (!ko.length) return null;
+    for (var i = 0; i < ko.length; i++) { if (/google/i.test(ko[i].name || "")) return ko[i]; }
+    for (var j = 0; j < ko.length; j++) { if (/samsung|삼성/i.test(ko[j].name || "")) return ko[j]; }
+    return ko[0];
+  }
+  function btsSpeechStop(){
+    btsVoiceTimers.forEach(function (t) { clearTimeout(t); }); btsVoiceTimers = [];
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  }
+  function btsSpeakCue(c, voice){
+    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return;
+    var u; try { u = new SpeechSynthesisUtterance(c.text); } catch (e) { return; }
+    u.lang = "ko-KR"; if (voice) { try { u.voice = voice; } catch (e) {} }
+    u.rate = Math.max(0.8, Math.min(1.8, c.rate || 1.35));
+    u.pitch = Math.max(0.8, Math.min(1.5, c.pitch || 1.25));
+    u.volume = 1;
+    var busy = false; try { busy = !!(speechSynthesis.speaking || speechSynthesis.pending); } catch (e) {}
+    if (busy) { try { speechSynthesis.cancel(); } catch (e) {} }
+    var go = function () { try { if (speechSynthesis.resume) speechSynthesis.resume(); speechSynthesis.speak(u); } catch (e) {} };
+    if (busy) btsVoiceTimers.push(setTimeout(go, 70)); else go();
+  }
+  function btsSpeechStart(cues, durMs){
+    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return false;
+    btsSpeechStop();
+    var voice = btsKoVoice();
+    cues.forEach(function (c) {
+      var ms = Math.round((c.at || 0) * durMs);
+      if (ms <= 0) btsSpeakCue(c, voice);
+      else btsVoiceTimers.push(setTimeout(function () { btsSpeakCue(c, voice); }, ms));
+    });
+    btsVoiceTimers.push(setTimeout(function () { try { speechSynthesis.cancel(); } catch (e) {} }, durMs + 3500));
+    return true;
+  }
+  function btsAudioStopAll(){
+    if (btsAudioHandle) { try { btsAudioHandle.stop(); } catch (e) {} btsAudioHandle = null; }
+    btsSpeechStop();
+  }
+
+  /* ---------- 📜 경마 중계 대본 자동 생성 — 현재 탭 1~5위 + 🤖 AI 기준 기준 ---------- */
+  function btsCuesBuild(D, durSec){
+    var kr = D.seg === "kr" ? "국내" : "미국";
+    var per = BTL_PERIODS[D.period];
+    var kind = per && per.type === "long" ? "장기" : "단기";
+    var rows = D.rows || [], n = rows.length;
+    var nk = function (i) { return i < n ? rows[i].p.nick : ""; };
+    var sn = function (i) { return i < n ? rows[i].name : ""; };
+    var rt = function (i) { return i < n ? btsSayRet(rows[i].ret) : ""; };
+    var pc = function (i) { return i < n ? fmtRet(rows[i].ret) : ""; };
+    var b = D.chart && D.chart.bench;
+    var bSay = b ? btsSayRet(b.ret) : "";
+    var gap = (n > 1) ? (rows[0].ret - rows[1].ret).toFixed(2) : "";
+    var benchBehind = !!(b && n && b.ret > rows[0].ret);
+    var raw = [];
+    function add(text, cap, rate, pitch) { raw.push({ text: text, cap: cap, rate: rate || 1.36, pitch: pitch || 1.25 }); }
+
+    if (durSec <= 15) {
+      add("출발! 오늘의 AI 지수 이겨라, " + kr + " " + kind + " 대결!", "🏁 출발! " + kr + " " + kind + " 대결", 1.44, 1.3);
+      if (n >= 2) add("선두는 " + nk(0) + ", " + sn(0) + "! 2위 " + nk(1) + "가 바짝 추격!", "🥇 " + nk(0) + " · 🥈 " + nk(1), 1.4, 1.27);
+      else if (n === 1) add("선두는 " + nk(0) + ", " + sn(0) + "! 단독 질주!", "🥇 " + nk(0) + " · " + sn(0), 1.38, 1.25);
+      if (b) add("AI 기준 " + D.bench + ", " + bSay + "!", "🤖 AI 기준 " + D.bench + " " + fmtRet(b.ret), 1.4, 1.27);
+      add("결승선 직전! 1위 " + nk(0) + ", " + rt(0) + "!", "🏇 결승선 직전! 1위 " + nk(0) + " " + pc(0), 1.5, 1.33);
+      add("최종 순위 확정! 가상 학습 시뮬레이션입니다!", "🏁 최종 순위 확정! 1위 " + nk(0), 1.36, 1.2);
+    } else {
+      add("출발! 오늘의 AI 지수 이겨라, " + kr + " " + kind + " 대결!", "🏁 출발! " + kr + " " + kind + " 대결", 1.4, 1.27);
+      add("선두는 " + nk(0) + "! " + sn(0) + ", " + rt(0) + "!", "🥇 " + nk(0) + " · " + sn(0) + " " + pc(0), 1.38, 1.25);
+      if (n >= 2) add("2위 " + nk(1) + ", " + sn(1) + "가 바짝 추격!", "🥈 " + nk(1) + " · " + sn(1), 1.38, 1.25);
+      if (n >= 3) add("3위 " + nk(2) + ", " + sn(2) + "도 치고 올라옵니다!", "🥉 " + nk(2) + " · " + sn(2), 1.4, 1.26);
+      if (n >= 5) add("4위 " + nk(3) + "에 5위 " + nk(4) + ", 승부는 아직 모릅니다!", "4위 " + nk(3) + " · 5위 " + nk(4), 1.38, 1.25);
+      else if (n >= 4) add("4위 " + nk(3) + ", " + sn(3) + "도 만만치 않습니다!", "4위 " + nk(3) + " · " + sn(3), 1.38, 1.25);
+      if (gap) add("후반전! 선두와 2위, " + gap + "퍼센트 포인트 차!", "🔥 선두와 2위 " + gap + "%p 차 접전!", 1.42, 1.28);
+      if (b) add("AI 기준 " + D.bench + ", " + bSay + "! " + (benchBehind ? "선두도 아직 넘지 못합니다!" : "선두가 앞섭니다!"), "🤖 AI 기준 " + D.bench + " " + fmtRet(b.ret), 1.42, 1.27);
+      add("결승선 직전! 1위 " + nk(0) + ", " + rt(0) + "!", "🏇 결승선 직전! 1위 " + nk(0) + " " + pc(0), 1.5, 1.33);
+      add("최종 순위 확정! 1위 " + nk(0) + "! 가상 학습 시뮬레이션입니다!", "🏁 최종 순위 확정! 1위 " + nk(0), 1.36, 1.2);
+    }
+
+    /* 발화 시간 추정 → 영상 길이에 맞춰 시작 시각 배치 */
+    var dur = Math.max(5, durSec), avail = dur - 0.3;
+    function estOf(c) { return c.text.replace(/\s/g, "").length / (5.4 * c.rate) + 0.2; }
+    var total = 0; raw.forEach(function (c) { c.est = estOf(c); total += c.est; });
+    if (total > avail) {
+      var f = Math.min(1.28, total / avail);
+      raw.forEach(function (c) { c.rate = Math.min(1.7, c.rate * f); c.est = estOf(c); });
+      total = 0; raw.forEach(function (c) { total += c.est; });
+    }
+    var slack = Math.max(0, avail - total), per = raw.length > 1 ? slack / raw.length : 0, acc = 0;
+    raw.forEach(function (c) { c.at = Math.min(0.97, acc / dur); acc += c.est + per; });
+    return raw;
+  }
+  function btsCueIdx(p){
+    var cues = btsActiveCues || [];
+    var idx = 0;
+    for (var i = 0; i < cues.length; i++) { if (p + 0.004 >= cues[i].at) idx = i; else break; }
+    return idx;
+  }
+  function btsRenderScript(){
+    var el = $("btsScript"); if (!el) return;
+    var cues = btsActiveCues || [];
+    if (!cues.length) { el.textContent = ""; return; }
+    var head = btsVoiceMode === "mute"
+      ? "🔇 무음 모드 — 아래 대본은 ‘🏇 경마 중계’를 켜면 목소리·자막으로 나옵니다. (" + btsDur + "초)"
+      : "📜 경마 중계 대본 (" + btsDur + "초) — 미리보기 목소리와 영상 자막에 이 순서로 나옵니다.";
+    var body = cues.map(function (c, i) { return "<b>" + (i + 1) + ".</b> " + btsEsc(c.text); }).join("\n");
+    el.innerHTML = "<i>" + btsEsc(head) + "</i>\n" + body;
+  }
+  function btsCuesSet(){
+    var D = btsEnsure();
+    if (!D) { btsActiveCues = null; btsRenderScript(); return null; }
+    btsActiveCues = btsCuesBuild(D, btsDur);
+    btsRenderScript();
+    return btsActiveCues;
+  }
+  function btsVoiceUi(){
+    var on = btsVoiceMode !== "mute";
+    var a = $("btsVoiceOn"), b = $("btsVoiceOff");
+    if (a) { a.classList.toggle("on", on); a.setAttribute("aria-pressed", on ? "true" : "false"); }
+    if (b) { b.classList.toggle("on", !on); b.setAttribute("aria-pressed", on ? "false" : "true"); }
+    var st = $("btsVoiceState");
+    if (st) st.textContent = on
+      ? "🏇 경마 아나운서 스타일 중계 목소리 + 출발 벨·말발굽·팡파레 효과음이 미리보기에서 재생됩니다." + (window.speechSynthesis ? "" : " (이 브라우저는 음성 합성 미지원 → 자막·효과음으로 재생)")
+      : "🔇 음성·효과음 없이 조용히 만듭니다. (영상에 중계 자막도 넣지 않아요)";
+  }
+  window.btsSetVoice = function (mode) {
+    btsVoiceMode = mode === "mute" ? "mute" : "race";
+    if (btsPreviewing) btsPreviewStop(null);
+    btsVoiceUi();
+    btsCuesSet();
+    btsDraw(1);
+  };
+
+  /* ---------- 📺 플랫폼 링크: PC=유튜브 스튜디오 / 모바일=youtube.com/upload (+공유 시트) ---------- */
+  function btsCanFileShare(){
+    try { return !!(btsFile && navigator.canShare && navigator.canShare({ files: [btsFile] })); } catch (e) { return false; }
+  }
+  function btsPlatSetup(){
+    var mob = btsIsMobile(), can = btsCanFileShare();
+    var yt = $("btsPlatYt"), note = $("btsPlatNote");
+    if (yt) {
+      yt.href = mob ? "https://www.youtube.com/upload" : "https://studio.youtube.com/";
+      if (mob && can) yt.textContent = btsYtShareFallback ? "📺 유튜브 업로드 페이지 열기" : "📺 유튜브 — 공유 시트로 앱에 올리기";
+      else yt.textContent = mob ? "📺 유튜브 업로드(모바일)" : "📺 유튜브 쇼츠 올리기(스튜디오)";
+    }
+    if (note) {
+      note.innerHTML = mob
+        ? "정적 웹페이지라 <b>계정에 자동 업로드되지는 않아요.</b> <b>📺 유튜브</b>를 누르면 제목·설명·해시태그가 복사되고, " + (can && !btsYtShareFallback ? "<b>공유 시트</b>에서 <b>YouTube 앱</b>을 고르면 영상이 첨부된 채로 올라가요. (공유 시트가 안 뜨면 <b>youtube.com/upload</b>로 이동해 ‘영상 선택’ 후 올리세요)" : "<b>youtube.com/upload</b>가 열려요. (‘영상 선택’으로 방금 저장한 파일을 고르고, 복사된 제목·설명을 붙여넣으세요)")
+        : "정적 웹페이지라 <b>계정에 자동 업로드되지는 않아요.</b> <b>영상 파일을 저장</b>하고, <b>설명을 붙여넣은 뒤</b> 열린 업로드 페이지에서 올려 주세요. (누르면 그 플랫폼용 제목·설명·해시태그가 자동으로 복사됩니다)";
+    }
+  }
+
   function btsBuild(){
     var rows = btlRanked(btlTab, btlSeg);
     if (!rows.length) return null;
@@ -9234,6 +9585,24 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
       }
     }
 
+    /* 🏇 경마 중계 자막 (음성 모드에서만) */
+    if (btsVoiceMode !== "mute" && btsActiveCues && btsActiveCues.length) {
+      var cue = btsActiveCues[btsCueIdx(p)];
+      if (cue && cue.cap) {
+        ctx.save();
+        ctx.fillStyle = "rgba(231,195,92,.16)";
+        btsRR(ctx, 60, 1562, 960, 82, 22); ctx.fill();
+        ctx.strokeStyle = "rgba(231,195,92,.66)"; ctx.lineWidth = 2.5;
+        btsRR(ctx, 60, 1562, 960, 82, 22); ctx.stroke();
+        ctx.fillStyle = "#F6E3AB";
+        ctx.textAlign = "center";
+        btsFitSize(ctx, cue.cap, 900, 34, 900);
+        ctx.fillText(cue.cap, W / 2, 1562 + 54);
+        ctx.restore();
+        ctx.textAlign = "left";
+      }
+    }
+
     /* 면책 문구 */
     ctx.fillStyle = "rgba(255,255,255,.06)";
     btsRR(ctx, 60, 1668, 960, 138, 20); ctx.fill();
@@ -9272,12 +9641,17 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     document.getElementById("btsResult").classList.add("hidden");
     var st = $("btsStatus");
     if (st) st.textContent = "미리보기로 확인한 뒤 ‘🎬 영상 만들기’를 눌러 주세요. (현재 탭 기준 · " + btsCache.segLabel + " " + btsCache.periodShort + ")";
+    btsVoiceUi();
+    btsCuesSet();
+    btsPlatSetup();
     m.classList.remove("hidden");
     document.body.classList.add("bts-open");
     btsDraw(1);
   };
   window.btsClose = function () {
+    if (btsPreviewing) btsPreviewStop(null);
     btsStopAnim();
+    btsAudioStopAll();
     var m = $("btsModal");
     if (m) m.classList.add("hidden");
     document.body.classList.remove("bts-open");
@@ -9286,27 +9660,51 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     btsDur = Number(sec) === 15 ? 15 : 30;
     var btns = document.querySelectorAll("#btsModal [data-bts-dur]");
     for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", Number(btns[i].getAttribute("data-bts-dur")) === btsDur);
+    if (btsPreviewing) btsPreviewStop(null);
+    btsCuesSet();
+    btsDraw(1);
   };
+  function btsPreviewStop(msg){
+    btsStopAnim();
+    btsAudioStopAll();
+    btsPreviewing = false;
+    var pb = $("btsPreviewBtn"); if (pb) pb.textContent = "▶ 미리보기";
+    var st = $("btsStatus"); if (st && msg) st.textContent = msg;
+  }
   window.btsPreview = function () {
     if (btsBusy) return;
     if (!btsEnsure()) return;
-    btsStopAnim();
+    if (btsPreviewing) { btsPreviewStop("⏹ 미리보기를 멈췄어요."); return; }
+    btsStopAnim(); btsAudioStopAll();
+    btsCuesSet();
     var st = $("btsStatus");
     var start = performance.now();
     var durMs = btsDur * 1000;
-    if (st) st.textContent = "▶ 미리보기 재생 중... (" + btsDur + "초)";
+    var pb = $("btsPreviewBtn"); if (pb) pb.textContent = "⏹ 정지";
+    btsPreviewing = true;
+    if (btsVoiceMode !== "mute") {
+      var speechOK = btsSpeechStart(btsActiveCues || [], durMs);
+      btsAudioHandle = BTSAudio.start(btsDur, null);
+      if (st) st.textContent = "▶ 미리보기 재생 중... (" + btsDur + "초) — " + (speechOK ? "🎙️ 경마 중계 목소리 + " : "") + "🔊 효과음" + (speechOK ? "" : " (이 브라우저는 음성 합성을 지원하지 않아요)");
+    } else if (st) st.textContent = "▶ 미리보기 재생 중... (" + btsDur + "초 · 🔇 무음)";
     function step(now) {
       var p = Math.min(1, (now - start) / durMs);
       btsDraw(p);
       if (p < 1) btsAnimId = requestAnimationFrame(step);
-      else { btsAnimId = 0; if (st) st.textContent = "✅ 미리보기 완료 · ‘🎬 영상 만들기’로 저장하세요."; }
+      else {
+        btsAnimId = 0; btsPreviewing = false;
+        if (pb) pb.textContent = "▶ 미리보기";
+        if (st) st.textContent = "✅ 미리보기 완료 · ‘🎬 영상 만들기’로 저장하세요." + (btsVoiceMode !== "mute" ? " (🎙️ 목소리는 미리보기 전용 · 저장 영상에는 🔊 효과음 + 🏇 중계 자막)" : "");
+      }
     }
     btsAnimId = requestAnimationFrame(step);
   };
   window.btsMake = async function () {
     if (btsBusy) return;
     if (!btsEnsure()) return;
+    if (btsPreviewing) btsPreviewStop(null);
     btsStopAnim();
+    btsAudioStopAll();
     btsBusy = true;
     var status = $("btsStatus");
     var makeBtn = $("btsMakeBtn"), prevBtn = $("btsPreviewBtn");
@@ -9318,8 +9716,67 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     if (makeBtn) makeBtn.disabled = false;
     if (prevBtn) prevBtn.disabled = false;
   };
+  /* ---------- 🎥 🔊 경마 효과음 오디오 트랙 포함 녹화 (MediaRecorder + Web Audio) ---------- */
+  async function btsRecordWithAudio(durSec, status) {
+    var canvas = $("btsCanvas");
+    if (typeof MediaRecorder === "undefined" || !canvas || !canvas.captureStream) return false;
+    var dest = BTSAudio.createDest();
+    if (!dest) return false;
+    var cands = [
+      "video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2",
+      "video/mp4;codecs=avc1.42E01E,opus", "video/mp4;codecs=avc1,opus",
+      "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus",
+      "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"
+    ];
+    var mime = "";
+    for (var m = 0; m < cands.length; m++) {
+      if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(cands[m])) { mime = cands[m]; break; }
+    }
+    if (!mime) return false;
+    var ext = mime.indexOf("mp4") >= 0 ? "mp4" : "webm";
+    var stream;
+    try { stream = canvas.captureStream(30); } catch (e) { return false; }
+    try { dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); }); } catch (e) {}
+    var hasAudio = false; try { hasAudio = stream.getAudioTracks().length > 0; } catch (e) {}
+    if (!hasAudio) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return false; }
+    var rec;
+    try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3200000, audioBitsPerSecond: 128000 }); }
+    catch (e) { try { rec = new MediaRecorder(stream, { mimeType: mime }); } catch (e2) { return false; } }
+    var chunks = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    var durMs = durSec * 1000;
+    var audioHandle = BTSAudio.start(durSec, dest);
+    var blob = await new Promise(function (resolve) {
+      var settled = false;
+      var done = function (b) { if (settled) return; settled = true; resolve(b); };
+      rec.onstop = function () { done(new Blob(chunks, { type: mime })); };
+      rec.onerror = function () { done(null); };
+      var t0 = performance.now();
+      try { rec.start(250); } catch (e) { done(null); return; }
+      (function step(now) {
+        var p = Math.min(1, (now - t0) / durMs);
+        btsDraw(p);
+        if (status) status.textContent = "🎥 🔊 경마 효과음 포함 녹화 중... " + Math.round(p * 100) + "% (" + durSec + "초 소요 · 화면을 닫지 마세요)";
+        if (p < 1) requestAnimationFrame(step);
+        else setTimeout(function () { if (rec.state === "recording") { try { rec.stop(); } catch (e) {} } }, 380);
+      })(performance.now());
+    });
+    try { if (audioHandle) audioHandle.stop(); } catch (e) {}
+    try { stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
+    if (!blob || !blob.size) return false;
+    btsFinish(blob, ext, durSec, { audio: true });
+    return true;
+  }
   async function btsRecord(durSec, status) {
     var canvas = $("btsCanvas");
+    btsCuesSet();
+    var wantVoice = btsVoiceMode !== "mute";
+    /* 0순위(중계 음성 모드): 🔊 경마 효과음을 오디오 트랙으로 포함해 녹화 */
+    if (wantVoice) {
+      var okAudio = false;
+      try { okAudio = await btsRecordWithAudio(durSec, status); } catch (e) { okAudio = false; }
+      if (okAudio) return;
+    }
     var fps = 15, EW = 540, EH = 960;
     var durMs = durSec * 1000;
     /* 1순위: WebCodecs → MP4 */
@@ -9366,7 +9823,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
           await encoder.flush();
           encoder.close();
           var mp4Blob = window.MP4Muxer.buildMp4(samples, avcCBytes, EW, EH, fps);
-          btsFinish(mp4Blob, "mp4", durSec);
+          btsFinish(mp4Blob, "mp4", durSec, { audio: false, fallbackAudio: wantVoice });
           return;
         }
         try { encoder.close(); } catch (e) {}
@@ -9401,28 +9858,38 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
         else setTimeout(function () { if (rec.state === "recording") rec.stop(); }, 200);
       })(performance.now());
     });
-    btsFinish(blob, ext, durSec);
+    btsFinish(blob, ext, durSec, { audio: false, fallbackAudio: wantVoice });
   }
-  function btsFinish(blob, ext, durSec) {
+  function btsFinish(blob, ext, durSec, info) {
     if (btsBlobUrl) URL.revokeObjectURL(btsBlobUrl);
     btsBlobUrl = URL.createObjectURL(blob);
     var dt = new Date();
     var stamp = dt.getFullYear() + p2(dt.getMonth() + 1) + p2(dt.getDate()) + "_" + p2(dt.getHours()) + p2(dt.getMinutes());
-    var fileName = "wangpro_battle_shorts_" + durSec + "s_" + stamp + "." + ext;
+    var fileName = "wangpro_battle_shorts_" + stamp + "." + ext;
     var link = $("btsDlLink");
     if (link) { link.href = btsBlobUrl; link.download = fileName; }
     try { btsFile = new File([blob], fileName, { type: blob.type }); } catch (e) { btsFile = null; }
-    var shareBtn = $("btsShareBtn");
-    try {
-      var canShare = !!(btsFile && navigator.canShare && navigator.canShare({ files: [btsFile] }));
-      if (shareBtn) shareBtn.classList.toggle("hidden", !canShare);
-    } catch (e) { if (shareBtn) shareBtn.classList.add("hidden"); }
+    btsYtShareFallback = false;
+    var shareBtn = $("btsShareBtn"), row = $("btsDlRow");
+    var canShare = btsCanFileShare();
+    if (shareBtn) {
+      shareBtn.classList.toggle("hidden", !canShare);
+      shareBtn.textContent = "📱 갤러리 저장 · 공유하기";
+      shareBtn.classList.toggle("gold", canShare);
+    }
+    if (link) link.classList.toggle("gold", !canShare);
+    if (row) row.classList.toggle("single", !canShare);
+    btsPlatSetup();
     var res = $("btsResult");
     if (res) res.classList.remove("hidden");
+    var audioOn = !!(info && info.audio);
     var status = $("btsStatus");
     if (status) {
-      status.textContent = "🎉 " + durSec + "초 " + ext.toUpperCase() + " 완성 (" + (blob.size / 1048576).toFixed(1) + "MB) — 아래 ‘⬇️ 영상 파일 저장’을 눌러 저장한 뒤 유튜브·틱톡·인스타 버튼으로 올려 주세요.";
+      status.textContent = "🎉 " + durSec + "초 " + ext.toUpperCase() + " 완성 (" + (blob.size / 1048576).toFixed(1) + "MB · " +
+        (audioOn ? "🔊 경마 효과음 포함 · 🎙️ 목소리는 미리보기 전용" : "🔇 무음") + ") — " +
+        (canShare ? "‘📱 갤러리 저장 · 공유하기’로 갤러리에 저장하거나 " : "") + "‘⬇️ 영상 파일 저장’(내 파일 → Download)으로 저장하세요.";
       if (ext !== "mp4") status.textContent += " (이 브라우저는 WebM 저장 · 크롬에서는 MP4로 저장됩니다)";
+      if (info && info.fallbackAudio) status.textContent += " ※ 이 브라우저에서는 오디오 트랙을 저장할 수 없어 무음으로 저장했어요.";
     }
     var box = $("btsCopyBox");
     if (box && btsTextCache) box.value = btsTextCache.desc;
@@ -9446,8 +9913,20 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     }, "image/png");
   };
   window.btsShareFile = async function () {
-    if (!btsFile || !navigator.share) return;
-    try { await navigator.share({ files: [btsFile], title: (btsTextCache && btsTextCache.title) || "왕교수 복리 연구소 AI 지수 이겨라 쇼츠" }); } catch (e) {}
+    var st = $("btsStatus");
+    if (!btsFile || !navigator.share) {
+      if (st) st.textContent = "이 브라우저는 공유 시트를 지원하지 않아요. ‘⬇️ 영상 파일 저장’으로 내 파일 → 다운로드(Download) 폴더에 저장해 주세요.";
+      return;
+    }
+    if (st) st.textContent = "📱 공유 시트를 여는 중... 열린 시트에서 ‘사진’·‘갤러리’ 앱을 고르면 갤러리에 저장돼요.";
+    try {
+      await navigator.share({ files: [btsFile], title: (btsTextCache && btsTextCache.title) || "왕교수 복리 연구소 AI 지수 이겨라 쇼츠" });
+      if (st) st.textContent = "📱 공유 완료 — 갤러리에 저장됐어요. (저장이 안 됐다면 ‘⬇️ 영상 파일 저장’ 후 내 파일 → 다운로드(Download) 폴더를 확인하세요)";
+    } catch (e) {
+      if (st) st.textContent = (e && e.name === "AbortError")
+        ? "공유를 취소했어요. ‘⬇️ 영상 파일 저장’을 누르면 내 파일 → 다운로드(Download) 폴더에 저장되고 갤러리 ‘최근 항목’·‘Download’ 앨범에서 볼 수 있어요."
+        : "공유 시트를 열지 못했어요. ‘⬇️ 영상 파일 저장’을 눌러 내 파일 → 다운로드(Download) 폴더에서 확인해 주세요.";
+    }
   };
   window.btsCopy = function (kind) {
     var T = btsTextCache || (btsCache && btsTexts(btsCache));
@@ -9476,12 +9955,53 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     var box = $("btsCopyBox");
     if (box) box.value = text;
     var nm = plat === "yt" ? "📺 유튜브 쇼츠" : (plat === "tt" ? "🎵 틱톡" : "📸 인스타(릴스)");
-    copyTextRobust(text).then(function (ok) {
-      var st = $("btsStatus");
-      if (st) st.textContent = ok
-        ? nm + " 제목·설명·해시태그를 복사했어요. 열린 업로드 페이지에서 붙여넣고 올려 주세요. (정적 웹이라 자동 업로드는 안 됩니다)"
-        : "복사가 막혔어요. 아래 글상자를 길게 눌러 전체 선택 후 복사해 주세요.";
-    });
+    var st = $("btsStatus");
+
+    /* 1) 복사는 같은 클릭 안에서 바로 시작 — 새 탭 이동·공유 시트와 겹쳐도 끊기지 않게 */
+    var copiedSync = null;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          var s2 = $("btsStatus");
+          if (s2) s2.textContent = "📋 제목·설명이 복사되었습니다. 열린 화면(또는 공유 시트 → YouTube)에서 붙여넣기 해주세요.";
+        }, function () {
+          var ok2 = btsCopySync(text);
+          var s2 = $("btsStatus");
+          if (s2) s2.textContent = ok2
+            ? "📋 제목·설명이 복사되었습니다. 열린 화면(또는 공유 시트 → YouTube)에서 붙여넣기 해주세요."
+            : "복사가 막혔어요. 아래 글상자를 길게 눌러 전체 선택 후 복사해 주세요.";
+        });
+      } else {
+        copiedSync = btsCopySync(text);
+      }
+    } catch (e) { copiedSync = btsCopySync(text); }
+    if (copiedSync !== null && st) st.textContent = copiedSync
+      ? "📋 제목·설명이 복사되었습니다. 열린 화면에서 붙여넣기 해주세요."
+      : "복사가 막혔어요. 아래 글상자를 길게 눌러 전체 선택 후 복사해 주세요.";
+
+    /* 2) 모바일 + 영상 파일 공유 지원: 공유 시트에서 YouTube 앱으로 영상 첨부해 바로 올리기 */
+    if (plat === "yt" && btsIsMobile() && btsFile && !btsYtShareFallback) {
+      var canShare = btsCanFileShare();
+      if (canShare) {
+        if (st) st.textContent = "📋 제목·설명이 복사되었습니다. 공유 시트에서 YouTube 앱을 고르면 영상이 첨부된 채로 쇼츠 업로드로 넘어가요. 설명을 길게 눌러 붙여넣어 주세요.";
+        try {
+          navigator.share({ files: [btsFile], title: T.title, text: T.desc }).then(function () {
+            var s2 = $("btsStatus");
+            if (s2) s2.textContent = "📺 공유 시트로 보냈어요. YouTube 앱에서 제목·설명을 붙여넣고 올려 주세요.";
+          }).catch(function (err) {
+            btsYtShareFallback = true;
+            btsPlatSetup();
+            var s2 = $("btsStatus");
+            if (s2) s2.textContent = (err && err.name === "AbortError")
+              ? "공유를 취소했어요. ‘📺 유튜브 업로드 페이지 열기’를 한 번 더 누르면 youtube.com/upload로 열려요."
+              : "공유 시트를 열지 못했어요. ‘📺 유튜브 업로드 페이지 열기’를 누르면 youtube.com/upload로 열려요.";
+          });
+        } catch (e) { btsYtShareFallback = true; btsPlatSetup(); }
+        return false; /* 이번 클릭은 새 탭 대신 공유 시트 */
+      }
+    }
+
+    if (st) st.textContent = "📋 제목·설명·해시태그를 복사하는 중... 열린 화면(또는 공유 시트 → YouTube)에서 붙여넣기 해주세요. (정적 웹이라 자동 업로드는 안 됩니다)";
     return true;
   };
   document.addEventListener("keydown", function (e) {
