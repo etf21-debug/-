@@ -1553,6 +1553,7 @@
   .vis-live i{width:5px;height:5px;border-radius:50%;background:#0D3B34;animation:visPulse 1.6s ease-in-out infinite}
   .vis-live.warn{background:#F3EFE4;color:#A8433C}
   .vis-live.warn i{background:#A8433C;animation:none}
+  .vis-live.off{background:#E4DFD0;color:#5B564C}
   @keyframes visPulse{0%,100%{opacity:.35}50%{opacity:1}}
   @media(prefers-reduced-motion:reduce){.vis-live i{animation:none}}
   @media(max-width:370px){.vis-bar{font-size:10.5px;padding:7px 10px;gap:6px}.vis-live{font-size:9.5px;padding:2px 7px}}
@@ -10219,8 +10220,20 @@ document.addEventListener("keydown", function (e) {
   var API = "https://abacus.jasoncameron.dev";
   var LSK = "JANGMI_VISIT_V1";
   var SSK = "JANGMI_VISIT_SESSION";
+  var NTK = "WANGPRO_NOTRACK";              /* localStorage "1" = 이 기기 접속은 집계에서 제외 */
+  var SRCK = "WANGPRO_SRC";                 /* sessionStorage — 이번 탭 세션의 유입경로 */
   var START = "2026-12-16";
+  var SRC_START = "2026-12-18";
   var TIMEOUT = 7000;
+  var CHANNELS = [
+    { id: "carrot", label: "당근",      ico: "🥕" },
+    { id: "band",   label: "밴드",      ico: "🟢" },
+    { id: "yt",     label: "유튜브",    ico: "▶️" },
+    { id: "pickle", label: "피클",      ico: "🥒" },
+    { id: "direct", label: "직접/기타", ico: "🔗" }
+  ];
+  var CHID = {};
+  for (var ci = 0; ci < CHANNELS.length; ci++) CHID[CHANNELS[ci].id] = CHANNELS[ci];
 
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
   function ymd(d){ d = d || new Date(); return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
@@ -10235,8 +10248,91 @@ document.addEventListener("keydown", function (e) {
   function writeCache(o){ try { localStorage.setItem(LSK, JSON.stringify(o)); } catch(e){} }
   function ssGet(k){ try { return sessionStorage.getItem(SSK + k); } catch(e){ return null; } }
   function ssSet(k, v){ try { if (v == null) sessionStorage.removeItem(SSK + k); else sessionStorage.setItem(SSK + k, v); } catch(e){} }
+  function ssRawGet(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
+  function ssRawSet(k, v){ try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch(e){} }
+
+  /* ── 🙈 내 접속 제외 (WANGPRO_NOTRACK) ──────────────────────────
+     · ?notrack=1 → 이 기기에서 제외 저장(hit 없이 get 조회만) · ?notrack=0 → 해제
+     · 방문자 현황 모달의 ‘내 접속 제외’ 토글도 같은 값을 바꿉니다
+     · navigator.webdriver === true (자동화·헤드리스 점검) 는 항상 자동 제외 */
+  function ntRead(){ try { return localStorage.getItem(NTK) === "1"; } catch(e){ return false; } }
+  function ntWrite(on){ try { if (on) localStorage.setItem(NTK, "1"); else localStorage.removeItem(NTK); } catch(e){} }
+  function isBot(){ try { return navigator.webdriver === true; } catch(e){ return false; } }
+
+  function applyNotrackParam(){
+    try {
+      var q = new URLSearchParams(location.search || "");
+      if (!q.has("notrack")) return;
+      var v = String(q.get("notrack") || "").trim().toLowerCase();
+      var on = !(v === "0" || v === "false" || v === "off" || v === "no");
+      ntWrite(on);
+      try {
+        if (window.history && history.replaceState){
+          q.delete("notrack");
+          var s = q.toString();
+          history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+        }
+      } catch(e){}
+    } catch(e){}
+  }
+  applyNotrackParam();          /* 다른 스크립트(익명 방문통계)보다 먼저 적용 */
+
+  /* ── 📊 유입경로 분류 : ?src= / ?utm_source= → document.referrer → direct ── */
+  function normSrc(v){
+    v = String(v || "").trim().toLowerCase();
+    if (!v) return "";
+    if (/daangn|karrot|carrot|당근/.test(v)) return "carrot";
+    if (/band|밴드/.test(v)) return "band";
+    if (v === "yt" || /youtube|youtu\.be|유튜브/.test(v)) return "yt";
+    if (/pickle|피클/.test(v)) return "pickle";
+    if (/^(direct|etc|other)$/.test(v) || /직접|기타/.test(v)) return "direct";
+    return "";
+  }
+  function hostSrc(host){
+    host = String(host || "").toLowerCase();
+    if (!host) return "";
+    if (/daangn|karrot/.test(host)) return "carrot";
+    if (/(^|\.)band\.us$|bandapp/.test(host)) return "band";
+    if (/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(host)) return "yt";
+    if (/pickle/.test(host)) return "pickle";
+    return "";
+  }
+  function refSrc(){
+    try {
+      if (!document.referrer) return "";
+      var h = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, "");
+      var mine = location.hostname.toLowerCase().replace(/^www\./, "");
+      if (!h || h === mine) return "";
+      return hostSrc(h) || "direct";
+    } catch(e){ return ""; }
+  }
+  function pickSrc(){
+    var q = "";
+    try {
+      var usp = new URLSearchParams(location.search || "");
+      q = normSrc(usp.get("src")) || normSrc(usp.get("utm_source"));
+    } catch(e){}
+    if (q){ ssRawSet(SRCK, q); return q; }
+    var r = refSrc();
+    if (r){ ssRawSet(SRCK, r); return r; }
+    var kept = ssRawGet(SRCK);
+    if (kept && CHID[kept]) return kept;
+    ssRawSet(SRCK, "direct");
+    return "direct";
+  }
 
   /* 한 번 호출 = 요청 1건. 404(아직 기록 없는 날짜 키)는 0으로 봅니다. */
+  var creating = {};
+  function ensureKey(key){                    /* /create?initializer=0 — 값은 올리지 않고 키만 만듦 */
+    if (creating[key]) return;
+    creating[key] = true;
+    try {
+      fetch(API + "/create/" + NS + "/" + encodeURIComponent(key) + "?initializer=0",
+            { method: "GET", cache: "no-store", credentials: "omit", mode: "cors" })
+        .catch(function(){}).then(function(){ setTimeout(function(){ delete creating[key]; }, 4000); });
+    } catch(e){ delete creating[key]; }
+  }
+
   function req(kind, key){
     var opt = { method: "GET", cache: "no-store", credentials: "omit", mode: "cors" };
     var ctl = null, tid = 0;
@@ -10246,7 +10342,10 @@ document.addEventListener("keydown", function (e) {
     }
     return fetch(API + "/" + kind + "/" + NS + "/" + key, opt).then(function(r){
       if (tid) clearTimeout(tid);
-      if (r.status === 404) return 0;
+      if (r.status === 404){
+        if (kind === "get") ensureKey(key);     /* 아직 없는 키는 0으로 만들어 다음부터 404 없이 조회 */
+        return 0;
+      }
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json().then(function(j){
         var v = (j && j.value != null) ? Number(j.value) : NaN;
@@ -10255,8 +10354,10 @@ document.addEventListener("keydown", function (e) {
       });
     }).then(function(v){ return v; }, function(e){ if (tid) clearTimeout(tid); throw e; });
   }
+  function soft(p){ return p.then(function(v){ return { ok: true, v: v }; }, function(){ return { ok: false, v: null }; }); }
 
-  var st = { total: null, today: null, mob: null, pc: null, at: 0, online: false, busy: false, err: "" };
+  var st = { total: null, today: null, mob: null, pc: null, at: 0, online: false, busy: false, err: "",
+             excluded: false, bot: false, src: "" };
   var cache = readCache();
 
   function fmt(n){ return (n == null) ? "–" : Number(n).toLocaleString("ko-KR"); }
@@ -10267,7 +10368,8 @@ document.addEventListener("keydown", function (e) {
     if (t) t.textContent = fmt(st.today);
     if (m) m.textContent = fmt(st.total);
     if (l){
-      if (st.busy){ l.className = "vis-live"; l.innerHTML = "<i></i>집계 중"; }
+      if (st.excluded){ l.className = "vis-live off"; l.innerHTML = "제외 중"; }
+      else if (st.busy){ l.className = "vis-live"; l.innerHTML = "<i></i>집계 중"; }
       else if (st.online){ l.className = "vis-live"; l.innerHTML = "<i></i>실시간"; }
       else { l.className = "vis-live warn"; l.innerHTML = "최근 집계"; }
     }
@@ -10323,16 +10425,28 @@ document.addEventListener("keydown", function (e) {
   }
 
   function boot(){
+    st.bot = isBot();
+    st.excluded = st.bot || ntRead();
+    st.src = pickSrc();
     paintCached();
-    var done = ssGet(":" + ymd()) === "1";
+    var k = ymd();
+    var done = ssGet(":" + k) === "1";
+    if (st.excluded){ refresh(); return; }   /* 제외 대상: hit 없이 조회만 */
     if (done){ refresh(); return; }
-    ssSet(":" + ymd(), "1");                /* 세션당 1회 — 중복 증가 방지 */
+    ssSet(":" + k, "1");                     /* 세션당 1회 — 중복 증가 방지 */
     st.busy = true; paint();
-    Promise.all([req("hit", "total"), req("hit", "day-" + ymd())]).then(function(a){
-      st.total = a[0]; st.today = a[1]; st.at = Date.now(); st.online = true; st.busy = false; st.err = "";
-      saveCache(); recordLocal(); paint();
-    }, function(e){
-      st.busy = false; st.online = false; st.err = (e && (e.message || e.name)) || "error";
+    Promise.all([
+      soft(req("hit", "total")),
+      soft(req("hit", "day-" + k)),
+      soft(req("hit", "src-" + st.src + "-total")),
+      soft(req("hit", "src-" + st.src + "-" + k))
+    ]).then(function(a){
+      if (a[0].ok) st.total = a[0].v;
+      if (a[1].ok) st.today = a[1].v;
+      st.at = Date.now(); st.busy = false;
+      st.online = !!(a[0].ok || a[1].ok || a[2].ok || a[3].ok);
+      st.err = st.online ? "" : "error";
+      if (st.online){ saveCache(); recordLocal(); }
       paint();
     });
   }
@@ -10361,8 +10475,8 @@ document.addEventListener("keydown", function (e) {
   /* 오늘 기기 구분(모바일/PC) — 각 기기에서 세션당 1회 증가시킨 카운터 */
   function devices(){
     var k = ymd();
-    function soft(key){ return req("get", key).then(function(v){ return v; }, function(){ return null; }); }
-    return Promise.all([soft("m-" + k), soft("p-" + k)]).then(function(a){
+    function softget(key){ return req("get", key).then(function(v){ return v; }, function(){ return null; }); }
+    return Promise.all([softget("m-" + k), softget("p-" + k)]).then(function(a){
       if (a[0] != null) st.mob = a[0];
       if (a[1] != null) st.pc = a[1];
       saveCache();
@@ -10370,8 +10484,9 @@ document.addEventListener("keydown", function (e) {
     });
   }
 
-  /* 이 브라우저의 오늘 기기 카운터도 세션당 1회 증가 */
+  /* 이 브라우저의 오늘 기기 카운터도 세션당 1회 증가 (제외 대상은 건너뜀) */
   function bootDevice(){
+    if (st.excluded) return;
     var k = ymd();
     if (ssGet(":dev:" + k) === "1") return;
     ssSet(":dev:" + k, "1");
@@ -10381,15 +10496,51 @@ document.addEventListener("keydown", function (e) {
     }, function(){});
   }
 
+  /* 📊 유입 경로별 오늘·누적 — 조회만 (5개 경로 × 2 = 10건), 15초 캐시 */
+  var srcCache = null, srcAt = 0;
+  function sources(force){
+    var k = ymd();
+    if (!force && srcCache && srcAt && (Date.now() - srcAt < 15000)) return Promise.resolve(srcCache);
+    var jobs = [];
+    CHANNELS.forEach(function(c){
+      jobs.push(soft(req("get", "src-" + c.id + "-" + k)));
+      jobs.push(soft(req("get", "src-" + c.id + "-total")));
+    });
+    return Promise.all(jobs).then(function(a){
+      var out = {}, okAny = false;
+      CHANNELS.forEach(function(c, i){
+        var t = a[i * 2], tot = a[i * 2 + 1];
+        out[c.id] = { today: t.ok ? t.v : null, total: tot.ok ? tot.v : null };
+        if (t.ok || tot.ok) okAny = true;
+      });
+      if (okAny){ srcCache = out; srcAt = Date.now(); }
+      return out;
+    });
+  }
+
   window.JMVISIT = {
     start: START,
+    srcStart: SRC_START,
+    channels: CHANNELS,
     state: function(){ return st; },
     cache: function(){ return readCache(); },
     refresh: refresh,
     week: week,
     devices: devices,
+    sources: sources,
     isMobile: isMobile,
-    ymd: ymd
+    ymd: ymd,
+    src: function(){ return st.src || ssRawGet(SRCK) || "direct"; },
+    notrack: function(){ return ntRead(); },
+    isBot: isBot,
+    excluded: function(){ return st.excluded; },
+    setNotrack: function(on){
+      ntWrite(!!on);
+      st.bot = isBot();
+      st.excluded = st.bot || ntRead();
+      paint();
+      return st.excluded;
+    }
   };
 
   var lastRef = 0;
@@ -10469,6 +10620,23 @@ document.addEventListener("keydown", function (e) {
   .jmv-foot button{flex:1;border:0;border-radius:11px;padding:11px 8px;font-size:12.5px;font-weight:900;cursor:pointer}
   .jmv-refresh{background:#F3EFE4;color:#0D3B34;border:1px solid var(--gold-400)!important}
   .jmv-lock{background:var(--navy-900);color:#F0DC9A}
+  /* ===== 📊 유입경로별 방문 · 내 접속 제외 (2026-12-18) ===== */
+  .jmv-src-tb{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}
+  .jmv-src-r{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid #F1ECE2;font-size:12px;font-weight:800;color:var(--ink)}
+  .jmv-src-r:last-child{border-bottom:0}
+  .jmv-src-r.hd{background:#F6F2E8;font-size:10.5px;color:var(--muted);font-weight:800;padding:6px 10px}
+  .jmv-src-r .n{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jmv-src-r .n em{font-style:normal;font-size:13px;line-height:1}
+  .jmv-src-r .t,.jmv-src-r .a{flex:0 0 52px;text-align:right;font-variant-numeric:tabular-nums}
+  .jmv-src-r .t{color:var(--ink)}
+  .jmv-src-r .a{color:var(--navy-900);font-weight:900}
+  .jmv-src-r.sum{background:#FBF7EC;color:var(--navy-900);font-weight:900}
+  .jmv-nt{display:flex;align-items:center;gap:9px;margin-top:12px;padding:9px 10px;border-radius:11px;background:#F6F3EA;border:1px solid #E7DEC8}
+  .jmv-nt-tx{flex:1 1 auto;min-width:0}
+  .jmv-nt-t{font-size:11.5px;font-weight:900;color:var(--navy-900)}
+  .jmv-nt-s{font-size:10px;font-weight:600;color:#7A7568;line-height:1.45;margin-top:1px}
+  .jmv-nt-btn{flex:0 0 auto;border:1px solid #C9A653;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:900;cursor:pointer;background:#0f3d2e;color:#F0D68A;white-space:nowrap}
+  .jmv-nt-btn.off{background:#fff;color:#0f3d2e}
 </style>
 <!-- ══════════ 🔑 SHA-256 (관리자 PIN 해시 비교용 · 외부 스크립트 없음) ══════════ -->
 <script>
@@ -10810,12 +10978,12 @@ window.jmSha256 = (function(){
   }
 
   /* ===== 👀 관리자 방문자 현황 ===== */
-  var visBox = null, visWeekEl = null, visMsgEl = null;
+  var visBox = null, visWeekEl = null, visMsgEl = null, visSrcBox = null;
   var WDAY = ["일", "월", "화", "수", "목", "금", "토"];
 
   function closeVisitors(){
     if (visBox && visBox.parentNode) visBox.parentNode.removeChild(visBox);
-    visBox = null; visWeekEl = null; visMsgEl = null;
+    visBox = null; visWeekEl = null; visMsgEl = null; visSrcBox = null;
   }
   function pad2(n){ return n < 10 ? "0" + n : "" + n; }
   function comma(n){ return (n == null) ? "–" : Number(n).toLocaleString("ko-KR"); }
@@ -10867,6 +11035,61 @@ window.jmSha256 = (function(){
     grid.appendChild(tToday.box); grid.appendChild(tTotal.box);
     body.appendChild(grid);
 
+    /* ── 📊 유입 경로별 방문 (오늘 · 누적) ── */
+    var secSrc = el("div", "jmv-sec");
+    var hSrc = el("div", "jmv-h");
+    hSrc.appendChild(el("span", null, "📊 유입 경로별 방문"));
+    hSrc.appendChild(el("em", null, "오늘 · 누적"));
+    secSrc.appendChild(hSrc);
+    var tb = el("div", "jmv-src-tb");
+    var hd = el("div", "jmv-src-r hd");
+    hd.appendChild(el("span", "n", "경로"));
+    hd.appendChild(el("span", "t", "오늘"));
+    hd.appendChild(el("span", "a", "누적"));
+    tb.appendChild(hd);
+    var chs = (window.JMVISIT && window.JMVISIT.channels) || [];
+    for (var si = 0; si < chs.length; si++){
+      var ch = chs[si];
+      var rr = el("div", "jmv-src-r");
+      rr.setAttribute("data-ch", ch.id);
+      var nn = el("span", "n");
+      nn.appendChild(el("em", null, ch.ico));
+      nn.appendChild(document.createTextNode(ch.label));
+      rr.appendChild(nn);
+      rr.appendChild(el("span", "t", "–"));
+      rr.appendChild(el("span", "a", "–"));
+      tb.appendChild(rr);
+    }
+    var sumRow = el("div", "jmv-src-r sum");
+    sumRow.appendChild(el("span", "n", "합계(기록분)"));
+    sumRow.appendChild(el("span", "t", "–"));
+    sumRow.appendChild(el("span", "a", "–"));
+    tb.appendChild(sumRow);
+    secSrc.appendChild(tb);
+    visSrcBox = tb;
+    var srcNote = el("p", "jmv-note", "");
+    srcNote.style.marginTop = "5px";
+    srcNote.innerHTML = "경로별 집계는 <b>2026.12.18</b>부터 시작했습니다 — 합계가 전체 방문보다 적으면 그 이전(경로 미기록) 방문입니다.";
+    secSrc.appendChild(srcNote);
+    body.appendChild(secSrc);
+
+    /* ── 🙈 내 접속 제외 토글 ── */
+    var ntBox = el("div", "jmv-nt");
+    var ntTx = el("div", "jmv-nt-tx");
+    ntTx.appendChild(el("div", "jmv-nt-t", "내 접속 제외"));
+    ntTx.appendChild(el("div", "jmv-nt-s", ""));
+    var ntBtn = el("button", "jmv-nt-btn", "내 접속 제외");
+    ntBtn.type = "button";
+    ntBtn.id = "visNtBtn";
+    ntBtn.addEventListener("click", function(){
+      if (!window.JMVISIT) return;
+      var ex = window.JMVISIT.setNotrack(!window.JMVISIT.excluded());
+      paintNotrack();
+      setMsg(ex ? "이 기기 접속은 이제부터 집계하지 않습니다(조회만)." : "이 기기 접속도 다시 집계합니다.");
+    });
+    ntBox.appendChild(ntTx); ntBox.appendChild(ntBtn);
+    body.appendChild(ntBox);
+
     var lineBox = el("div");
     var vDev = vRow(lineBox, "오늘 기기");
     var vAt = vRow(lineBox, "최근 집계");
@@ -10888,13 +11111,15 @@ window.jmSha256 = (function(){
 
     var note = el("div", "jmv-note");
     note.innerHTML = "오늘·누적·7일 숫자는 <b>모든 방문자</b>를 합친 서버 집계입니다(2026.12.16 집계 시작 · 같은 브라우저는 하루 1세션 1회만 증가).<br>" +
+      "유입 경로는 주소의 <b>?src=</b>(당근·밴드·유튜브·피클) 또는 주소를 누른 곳(리퍼러)으로 분류하며, 해당 없으면 ‘직접/기타’입니다. 경로별 집계는 2026.12.18부터입니다.<br>" +
+      "<b>내 접속 제외</b>를 켜거나 주소 끝에 <b>?notrack=1</b>로 들어오면 이 기기는 집계(hit)하지 않고 조회만 합니다(?notrack=0 해제 · 자동 점검 브라우저는 자동 제외).<br>" +
       "다른 방문자의 접속 시각·기기는 개인정보 보호를 위해 수집하지 않습니다 — ‘이 브라우저’ 줄만 이 기기 기록입니다.<br>" +
       "‘기타’는 기기 구분이 기록되지 않은 세션입니다(합계와 기기 합이 다를 때만 표시).";
     body.appendChild(note);
 
     var foot = el("div", "jmv-foot");
     var rf = el("button", "jmv-refresh", "🔄 새로고침"); rf.type = "button";
-    rf.addEventListener("click", loadVisitors);
+    rf.addEventListener("click", function(){ loadVisitors(true); });
     var lk = el("button", "jmv-lock", "🔒 관리자 잠금"); lk.type = "button";
     lk.addEventListener("click", function(){ lock(); });
     foot.appendChild(rf); foot.appendChild(lk);
@@ -10927,6 +11152,7 @@ window.jmSha256 = (function(){
     }
     if (rows[1]) rows[1].textContent = s.at ? hm(s.at) + (s.online ? "" : " (마지막 성공)") : "—";
     if (rows[2]) rows[2].textContent = browserLine();
+    paintNotrack();
   }
 
   function browserLine(){
@@ -10965,9 +11191,55 @@ window.jmSha256 = (function(){
     }
   }
 
-  function loadVisitors(){
+  /* 📊 유입 경로별 표 채우기 (오늘·누적) */
+  function renderSources(data){
+    if (!visSrcBox) return;
+    var chs = (window.JMVISIT && window.JMVISIT.channels) || [];
+    var sumT = 0, sumA = 0, okT = false, okA = false;
+    for (var i = 0; i < chs.length; i++){
+      var ch = chs[i], d = data ? data[ch.id] : null;
+      var row = visSrcBox.querySelector('.jmv-src-r[data-ch="' + ch.id + '"]');
+      if (!row) continue;
+      var tv = row.querySelector(".t"), av = row.querySelector(".a");
+      if (d && d.today != null){ if (tv) tv.textContent = comma(d.today); sumT += d.today; okT = true; }
+      else if (tv) tv.textContent = "–";
+      if (d && d.total != null){ if (av) av.textContent = comma(d.total); sumA += d.total; okA = true; }
+      else if (av) av.textContent = "–";
+    }
+    var sr = visSrcBox.querySelector(".jmv-src-r.sum");
+    if (sr){
+      var stv = sr.querySelector(".t"), sav = sr.querySelector(".a");
+      if (stv) stv.textContent = okT ? comma(sumT) : "–";
+      if (sav) sav.textContent = okA ? comma(sumA) : "–";
+    }
+  }
+
+  /* 🙈 내 접속 제외 상태 표시 */
+  function paintNotrack(){
+    if (!visBox || !window.JMVISIT) return;
+    var tEl = visBox.querySelector(".jmv-nt-t");
+    var sEl = visBox.querySelector(".jmv-nt-s");
+    var btn = visBox.querySelector(".jmv-nt-btn");
+    var bot = window.JMVISIT.isBot();
+    var ex = window.JMVISIT.excluded();
+    if (tEl) tEl.textContent = bot ? "내 접속 제외 · 자동 점검 브라우저" : (ex ? "내 접속 제외 · 제외 중" : "내 접속 제외 · 집계 중");
+    if (sEl) sEl.textContent = bot
+      ? "자동화(헤드리스) 브라우저로 감지되어 이 기기 접속은 집계하지 않습니다."
+      : (ex ? "이 브라우저에서는 방문 수가 늘지 않습니다(조회만). ?notrack=0 으로도 해제할 수 있습니다."
+            : "이 브라우저 접속도 방문 수에 포함됩니다. 켜면 이 기기에서는 집계하지 않습니다.");
+    if (btn){
+      btn.hidden = !!bot;
+      btn.className = "jmv-nt-btn" + (ex ? " off" : "");
+      btn.textContent = ex ? "제외 해제" : "내 접속 제외";
+    }
+  }
+
+  var visLoading = false;
+  function loadVisitors(force){
     if (!visBox) return;
     if (!window.JMVISIT){ setMsg("방문자 집계 스크립트를 불러오지 못했습니다."); return; }
+    if (visLoading && !force) return;
+    visLoading = true;
     setMsg("불러오는 중…");
     renderVisitors();
     window.JMVISIT.refresh().then(function(s){
@@ -10980,6 +11252,10 @@ window.jmSha256 = (function(){
       var anyFail = false;
       for (var i = 0; i < list.length; i++){ if (!list[i].ok) anyFail = true; }
       if (anyFail && visMsgEl && !visMsgEl.textContent) setMsg("일부 날짜는 서버 집계에 연결하지 못했습니다(–).");
+    });
+    window.JMVISIT.sources(!!force).then(function(data){
+      renderSources(data);
+      visLoading = false;
     });
   }
 
@@ -16536,6 +16812,7 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
   var REF = readRef();
 
   function send(ev, prop){
+    try { if (localStorage.getItem("WANGPRO_NOTRACK") === "1" || navigator.webdriver === true) return; } catch(e){}
     var rec = {
       event: ev, app: "웹",
       device: isMobile() ? "모바일" : "PC",
