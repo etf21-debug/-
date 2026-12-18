@@ -5437,7 +5437,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
 <!-- ══════════ 👀 방문자·유입경로 현황 (VIS:START) — abacus.jasoncameron.dev 무료 카운터
      · NS = wangpro-umilynn (중흥앱 전용) · 같은 브라우저는 하루 1세션 1회만 hit, 나머지는 get 조회만
      · 유입경로: ?src= / ?utm_source= → document.referrer → direct
-       (carrot 당근 · band 밴드 · yt 유튜브 · pickle 피클 · direct 직접/기타)
+       (carrot 당근 · band 밴드 · yt 유튜브 · pickle 피클 · meta 메타광고 · direct 직접/기타)
      · 내 접속 제외: ?notrack=1 로 접속하거나 모달의 ‘내 접속 제외’ 토글 → localStorage WANGPRO_NOTRACK="1"
        (?notrack=0 해제 · navigator.webdriver === true 자동 점검 브라우저는 자동 제외) ══════════ -->
 <script>
@@ -5458,6 +5458,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
     { id: "band",   label: "밴드",      ico: "🟢" },
     { id: "yt",     label: "유튜브",    ico: "▶️" },
     { id: "pickle", label: "피클",      ico: "🥒" },
+    { id: "meta",   label: "메타광고",  ico: "📘" },
     { id: "direct", label: "직접/기타", ico: "🔗" }
   ];
   var CHID = {};
@@ -5505,6 +5506,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
     if (/band|밴드/.test(v)) return "band";
     if (v === "yt" || /youtube|youtu\.be|유튜브/.test(v)) return "yt";
     if (/pickle|피클/.test(v)) return "pickle";
+    if (v === "ig" || /meta|facebook|fb|insta|인스타|메타/.test(v)) return "meta";
     if (/^(direct|etc|other)$/.test(v) || /직접|기타/.test(v)) return "direct";
     return "";
   }
@@ -5515,6 +5517,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
     if (/(^|\.)band\.us$|bandapp/.test(host)) return "band";
     if (/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(host)) return "yt";
     if (/pickle/.test(host)) return "pickle";
+    if (/(^|\.)facebook\.com$|(^|\.)instagram\.com$|(^|\.)fb\.com$/.test(host)) return "meta";
     return "";
   }
   function refSrc(){
@@ -5802,7 +5805,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
           '<p class="uvis-msg" id="uvisMsg"></p>' +
           '<div class="uvis-foot"><button type="button" class="uvis-refresh" id="uvisRefresh">🔄 새로고침</button>' +
             '<button type="button" class="uvis-close" id="uvisX2">닫기</button></div>' +
-          '<div class="uvis-note2">오늘·누적 숫자는 <b>모든 방문자</b>를 합친 서버 집계입니다(2026.12.18 집계 시작 · 같은 브라우저는 하루 1세션 1회만 증가). 유입 경로는 주소의 <b>?src=</b>(당근·밴드·유튜브·피클) 또는 주소를 누른 곳(리퍼러)으로 분류하며, 해당 없으면 ‘직접/기타’입니다. 다른 방문자의 접속 시각·기기·IP·연락처는 수집하지 않습니다.</div>' +
+          '<div class="uvis-note2">오늘·누적 숫자는 <b>모든 방문자</b>를 합친 서버 집계입니다(2026.12.18 집계 시작 · 같은 브라우저는 하루 1세션 1회만 증가). 유입 경로는 주소의 <b>?src=</b>(당근·밴드·유튜브·피클·메타광고) 또는 주소를 누른 곳(리퍼러)으로 분류하며, 해당 없으면 ‘직접/기타’입니다. 다른 방문자의 접속 시각·기기·IP·연락처는 수집하지 않습니다.</div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(modal);
