@@ -3045,6 +3045,7 @@ body.jmf-player-on .jmf-fabwrap{transform:translateY(-58px)}
     </details>
 
 </div>
+<div class="jm-together"><a id="jmTogetherBtn" class="jm-together-btn" href="https://wangpro.kr/together/" target="_blank" rel="noopener">🤝 여수 우리동네 이웃가게 보기 (서로 돕고 살아요) →</a></div>
 </footer>
 
 <div class="rt-ov" id="rtModal" hidden>
@@ -11841,6 +11842,633 @@ window.JMNC = (function(){
 })();
 </script>
 <!-- ══════════ 🤝 비공동중개 관리 · 요청 (JMNC:END) ══════════ -->
+
+<!-- ══════════ 🔒 비밀유지·접속기록 보관 감사 (JM-NDA:START) — 2026-12-19 ══════════
+     · 목록 · 전용관 · 투표는 그대로 바로 보이고, 매물 카드 상세 · 급매 분석 보고서 · 사진 확대를
+       처음 누를 때 1회 [🔒 비밀유지 및 접속기록 보관 확인] 모달(입장코드 없음!) → 동의 시각 저장 후 바로 열림
+     · 열람할 때마다 localStorage(wangpro_audit_log_v1 · 최근 500건)에 접속·열람 감사 기록 보관
+       + 기존 방문통계 엔드포인트가 있으면 event:"listing_view" 비동기 전송(실패해도 화면 무영향)
+     · 관리자 모드(5회 탭) 안에 📜 접속·열람 감사 기록 표 · 법적 증빙용 CSV/JSON 다운로드 · 기록 초기화
+     · 상세·보고서 모달 상단 배지 "🔒 비밀유지 · 열람기록 보관 중" · 인쇄 백지 · PrintScreen 차단
+     · 끝 -->
+<style id="jmNdaCss">
+@media print{ html:not(.jm-printok) body{ display:none !important; } #jmNdaOv, #jmNdaAuditOv, #jmNdaToast{ display:none !important; } }
+#jmNdaOv{ position:fixed; inset:0; z-index:10200; display:flex; align-items:center; justify-content:center; padding:14px;
+  background:rgba(3,14,12,.84); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
+#jmNdaOv[hidden]{ display:none !important; }
+.jmnda-card{ width:100%; max-width:480px; max-height:92vh; overflow-y:auto; background:#FBF8F1; border:1.5px solid #D4AF37;
+  border-radius:18px; box-shadow:0 22px 54px -18px rgba(3,20,17,.95); }
+.jmnda-hd{ display:flex; align-items:center; gap:10px; padding:14px 15px 12px;
+  background:linear-gradient(140deg,#0B3229,#0D3B34 58%,#16564A); color:#F6EFD8;
+  border-radius:16px 16px 0 0; border-bottom:1px solid rgba(212,175,55,.45); }
+.jmnda-lock{ font-size:22px; line-height:1; }
+.jmnda-hd b{ display:block; font-size:15px; font-weight:900; color:#FFF0BE; letter-spacing:-.3px; }
+.jmnda-hd small{ display:block; margin-top:2px; font-size:10.5px; font-weight:700; color:#CFE0D6; }
+.jmnda-bd{ padding:13px 15px 2px; }
+.jmnda-notice{ margin:0; padding:11px 12px; background:#FFF7E0; border:1px solid #E4CD8A; border-radius:12px;
+  font-size:13px; font-weight:800; line-height:1.66; color:#16302A; letter-spacing:-.2px; word-break:keep-all; }
+.jmnda-list{ margin:10px 0 0; padding:0; list-style:none; font-size:11.5px; font-weight:700; line-height:1.6; color:#4A4E48; }
+.jmnda-list li{ margin:3px 0; padding-left:12px; position:relative; }
+.jmnda-list li::before{ content:"•"; position:absolute; left:0; color:#B08A2E; }
+.jmnda-list b{ color:#0D3B34; }
+.jmnda-warn{ margin:9px 0 0; font-size:11px; font-weight:800; color:#A8433C; line-height:1.5; }
+.jmnda-ft{ display:flex; flex-direction:column; gap:7px; padding:12px 15px 15px; }
+.jmnda-ok{ border:0; cursor:pointer; font-family:inherit; font-weight:900; font-size:13.5px; line-height:1.35; min-height:50px;
+  padding:13px 12px; border-radius:12px; background:linear-gradient(180deg,#F5E7B4,#D4AF37); color:#0A302B;
+  box-shadow:0 8px 18px -12px rgba(8,41,35,.9); -webkit-tap-highlight-color:transparent; }
+.jmnda-no{ border:1.5px solid #DCCFAE; background:#fff; cursor:pointer; font-family:inherit; font-weight:800; font-size:12px;
+  min-height:44px; padding:10px 12px; border-radius:11px; color:#0D3B34; -webkit-tap-highlight-color:transparent; }
+.jmnda-badgewrap{ display:flex; padding:9px 14px 0; }
+.jmnda-badge{ display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:900; letter-spacing:-.2px;
+  line-height:1.3; color:#FFF0BE; background:rgba(11,50,41,.92); border:1px solid rgba(212,175,55,.6);
+  border-radius:999px; padding:4px 10px; white-space:nowrap; }
+.jmnda-galbadge{ margin-left:auto; margin-right:8px; }
+#jmNdaAuditOv{ position:fixed; inset:0; z-index:10201; display:flex; align-items:center; justify-content:center; padding:12px;
+  background:rgba(3,14,12,.86); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
+#jmNdaAuditOv[hidden]{ display:none !important; }
+.jmnda-aud-panel{ width:100%; max-width:600px; max-height:92vh; display:flex; flex-direction:column; background:#FBF8F1;
+  border:1.5px solid #D4AF37; border-radius:16px; overflow:hidden; box-shadow:0 22px 54px -18px rgba(3,20,17,.95); }
+.jmnda-aud-hd{ display:flex; align-items:center; gap:10px; padding:13px 14px 11px;
+  background:linear-gradient(140deg,#0B3229,#0D3B34 58%,#16564A); color:#F6EFD8; }
+.jmnda-aud-hd > div{ flex:1 1 auto; min-width:0; }
+.jmnda-aud-hd b{ display:block; font-size:14.5px; font-weight:900; color:#FFF0BE; letter-spacing:-.3px; }
+.jmnda-aud-hd small{ display:block; margin-top:2px; font-size:10.5px; font-weight:700; color:#CFE0D6; line-height:1.45; }
+.jmnda-aud-x{ flex:0 0 auto; width:32px; height:32px; border-radius:50%; border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.13); color:#fff; font-size:12px; font-weight:900; cursor:pointer; font-family:inherit; }
+.jmnda-aud-tools{ display:flex; flex-wrap:wrap; gap:6px; padding:10px 12px 8px; background:#F6F1E4; border-bottom:1px solid #E5DCC4; }
+.jmnda-tool{ flex:1 1 auto; min-height:42px; border:1.5px solid #DCCFAE; border-radius:10px; background:#fff; color:#0D3B34;
+  font-family:inherit; font-size:11.5px; font-weight:900; letter-spacing:-.2px; padding:8px 9px; cursor:pointer; }
+.jmnda-tool.gold{ background:linear-gradient(180deg,#F5E7B4,#D4AF37); border-color:#C9A227; color:#0A302B; }
+.jmnda-tool.red{ color:#A32B1B; border-color:#E3B4AC; }
+.jmnda-tool.armed{ background:#A32B1B; color:#fff; border-color:#A32B1B; }
+.jmnda-aud-tblwrap{ flex:1 1 auto; overflow:auto; background:#fff; -webkit-overflow-scrolling:touch; }
+.jmnda-aud-tbl{ width:100%; border-collapse:collapse; font-size:11px; }
+.jmnda-aud-tbl th{ position:sticky; top:0; background:#0D3B34; color:#FFEFC2; font-weight:900; text-align:left;
+  padding:7px 6px; font-size:10.5px; white-space:nowrap; z-index:1; }
+.jmnda-aud-tbl td{ border-bottom:1px solid #EDE6D4; padding:7px 6px; vertical-align:top; color:#28332E; font-weight:700;
+  line-height:1.45; word-break:break-word; }
+.jmnda-aud-tbl td small{ color:#7E7A6D; font-weight:600; font-size:9.5px; word-break:break-all; }
+.jmnda-c-ts, .jmnda-c-ct{ white-space:nowrap; font-variant-numeric:tabular-nums; font-size:10px; }
+.jmnda-c-ac{ white-space:nowrap; color:#0B6B4F; font-weight:900; }
+.jmnda-empty{ text-align:center; color:#7E7A6D !important; padding:26px 8px !important; }
+.jmnda-aud-note{ margin:0; padding:9px 12px calc(10px + env(safe-area-inset-bottom)); font-size:10px; font-weight:700;
+  color:#7E7A6D; line-height:1.55; background:#FBF8F1; border-top:1px solid #E5DCC4; }
+.jmnda-fab{ position:fixed; right:10px; bottom:calc(128px + env(safe-area-inset-bottom)); z-index:156;
+  border:1.5px solid rgba(212,175,55,.75); border-radius:999px; padding:9px 13px; font-family:inherit; font-size:12px;
+  font-weight:900; color:#FFEFC2; background:linear-gradient(135deg,#12564A,#0D3B34 60%,#0A2C26);
+  box-shadow:0 10px 24px -12px rgba(4,17,15,.8); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.jmnda-fab[hidden]{ display:none !important; }
+.jmnda-toast{ position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:10202;
+  background:rgba(8,41,35,.96); color:#F0DC9A; font:800 11.5px/1.45 Pretendard,-apple-system,'Malgun Gothic',sans-serif;
+  padding:9px 14px; border-radius:11px; border:1px solid rgba(212,175,55,.5); max-width:86vw; text-align:center;
+  pointer-events:none; opacity:0; transition:opacity .18s; }
+.jmnda-toast.on{ opacity:1; }
+/* 🤝 하단 상생앱 연결 버튼 — 본업 시선을 빼앗지 않는 작은 버튼 1개 */
+.jm-together{ display:flex; justify-content:center; margin-top:12px; }
+.jm-together-btn{ display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800; letter-spacing:-.2px; line-height:1.35;
+  color:#E8CE86; text-decoration:none; background:rgba(255,255,255,.06); border:1px solid rgba(212,175,55,.38);
+  border-radius:999px; padding:7px 12px; -webkit-tap-highlight-color:transparent; }
+.jm-together-btn:active{ background:rgba(255,255,255,.12); }
+</style>
+<script id="jmNdaJs">
+(function(){
+  "use strict";
+  if (window.JM_NDA) return;
+  var CONSENT_KEY = "wangpro_nda_consent_v1";
+  var CONSENT_SS  = "wangpro_nda_consent_sess_v1";
+  var LOG_KEY     = "wangpro_audit_log_v1";
+  var LOG_MAX     = 500;
+  var NOTICE = "본 매물 상세 정보는 고객 확인 전용 비공개 자료입니다. 어떠한 경우에도 무단 캡처·복사·외부 유출·재배포를 금지하며, 열람 시 접속 시각·기기 정보·열람 매물 내역이 향후 법적 분쟁 대비 증빙으로 보관됩니다.";
+  var ACT_LABEL = { detail: "매물 상세", report: "급매 분석 보고서", photo: "사진 확대" };
+  var BADGE_TEXT = "🔒 비밀유지 · 열람기록 보관 중";
+
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+  function ssGet(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
+  function ssSet(k, v){ try { sessionStorage.setItem(k, v); } catch(e){} }
+  function esc(v){ return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function kst(d){
+    d = d || new Date();
+    try {
+      var f = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+      var o = {};
+      f.formatToParts(d).forEach(function(p){ o[p.type] = p.value; });
+      if (o.year && o.hour) return o.year + "-" + o.month + "-" + o.day + " " + o.hour + ":" + o.minute + ":" + o.second + " KST";
+    } catch(e){}
+    var t = new Date(d.getTime() + 9 * 3600 * 1000);
+    return t.getUTCFullYear() + "-" + pad(t.getUTCMonth() + 1) + "-" + pad(t.getUTCDate()) + " " +
+      pad(t.getUTCHours()) + ":" + pad(t.getUTCMinutes()) + ":" + pad(t.getUTCSeconds()) + " KST";
+  }
+  function isAdmin(){ return !!(document.body && document.body.classList.contains("jm-admin")); }
+  function getConsent(){
+    var raw = ls(CONSENT_KEY) || ssGet(CONSENT_SS);
+    if (!raw) return null;
+    try { var c = JSON.parse(raw); return (c && c.ts_iso) ? c : null; } catch(e){ return null; }
+  }
+  function setConsent(){
+    var now = new Date();
+    var c = { ts_iso: now.toISOString(), ts_kst: kst(now), path: location.pathname };
+    var raw = JSON.stringify(c);
+    lsSet(CONSENT_KEY, raw); ssSet(CONSENT_SS, raw);
+    return c;
+  }
+  function uaShort(){ var u = String((navigator && navigator.userAgent) || ""); return u.length > 90 ? u.slice(0, 90) + "…" : u; }
+  function screenStr(){
+    try { return (window.screen ? (screen.width + "×" + screen.height) : "") + " / " + window.innerWidth + "×" + window.innerHeight; }
+    catch(e){ return ""; }
+  }
+  function refHost(){
+    try {
+      if (document.referrer){
+        var h = new URL(document.referrer).hostname.replace(/^www\./, "");
+        var m = location.hostname.replace(/^www\./, "");
+        if (h && h !== m) return h;
+      }
+    } catch(e){}
+    return "직접";
+  }
+  function keyOf(it){
+    if (!it) return "";
+    try { if (typeof cmpIdOf === "function") return String(cmpIdOf(it)); } catch(e){}
+    return String(it.title || "") + "|" + String(it.dong || "") + "|" + String(it.price || "");
+  }
+  function titleOf(it){
+    if (!it) return "";
+    var p = [];
+    if (it.area) p.push("[" + it.area + "]");
+    p.push(String(it.title || "매물"));
+    if (it.dong) p.push(String(it.dong));
+    if (it.type || it.price) p.push("(" + [it.type, it.price].filter(Boolean).join(" ") + ")");
+    return p.join(" ").replace(/\s+/g, " ").trim();
+  }
+  function readLog(){
+    try { var a = JSON.parse(ls(LOG_KEY) || "[]"); return (a instanceof Array) ? a : []; } catch(e){ return []; }
+  }
+  function writeLog(a){ lsSet(LOG_KEY, JSON.stringify(a)); }
+
+  /* ── 기존 구글시트 방문통계 엔드포인트로 열람 이벤트(비동기 · 실패해도 화면 무영향) ── */
+  function sendSheet(action, rec){
+    try {
+      var CFG = window.OFFICE_CONFIG || {};
+      if (!CFG.visitorEndpoint) return;
+      var prop = ((rec.item_title || "") + (rec.photo ? " · 사진 " + rec.photo : "")).slice(0, 60);
+      if (window.JMDB && typeof window.JMDB.send === "function"){ window.JMDB.send("listing_view", prop); return; }
+      if (ls("WANGPRO_NOTRACK") === "1" || navigator.webdriver === true) return;
+      var body = JSON.stringify({ event: "listing_view", app: "웹",
+        device: (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") ? "모바일" : "PC"),
+        ref: rec.ref || "직접", prop: prop, action: action });
+      if (navigator.sendBeacon){
+        try { if (navigator.sendBeacon(CFG.visitorEndpoint, new Blob([body], { type: "text/plain;charset=utf-8" }))) return; } catch(e){}
+      }
+      fetch(CFG.visitorEndpoint, { method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body }).catch(function(){});
+    } catch(e){}
+  }
+
+  function logView(action, it, extra){
+    try {
+      extra = extra || {};
+      var c = getConsent();
+      var now = new Date();
+      var rec = {
+        ts_kst: kst(now),
+        ts_iso: now.toISOString(),
+        action: action,
+        item_id: extra.item_id != null ? String(extra.item_id) : keyOf(it),
+        item_title: extra.item_title != null ? String(extra.item_title) : titleOf(it),
+        consent_ts: c ? c.ts_iso : "",
+        src: (it && it.src != null) ? String(it.src) : "",
+        ua_short: uaShort(),
+        screen: screenStr(),
+        path: location.pathname
+      };
+      rec.consent_kst = c ? (c.ts_kst || "") : "";
+      rec.ua_full = String((navigator && navigator.userAgent) || "").slice(0, 300);
+      rec.ref = refHost();
+      if (extra.photo != null) rec.photo = extra.photo;
+      var a = readLog();
+      a.push(rec);
+      if (a.length > LOG_MAX) a = a.slice(a.length - LOG_MAX);
+      writeLog(a);
+      sendSheet(action, rec);
+      return rec;
+    } catch(e){ return null; }
+  }
+
+  /* ── 토스트 ── */
+  var toastEl = null, toastT = 0;
+  function toast(msg){
+    try {
+      if (!toastEl || !toastEl.parentNode){
+        toastEl = document.createElement("div");
+        toastEl.id = "jmNdaToast";
+        toastEl.className = "jmnda-toast";
+        document.body.appendChild(toastEl);
+      }
+      toastEl.textContent = msg;
+      toastEl.className = "jmnda-toast on";
+      clearTimeout(toastT);
+      toastT = setTimeout(function(){ try { toastEl.className = "jmnda-toast"; } catch(e){} }, 2200);
+    } catch(e){}
+  }
+
+  /* ── 1) 비밀유지·접속기록 보관 동의 모달 (입장코드 없음) ── */
+  var ov = null, pending = null;
+
+  function buildModal(){
+    if (ov && ov.parentNode) return ov;
+    ov = document.getElementById("jmNdaOv");
+    if (!ov){
+      ov = document.createElement("div");
+      ov.id = "jmNdaOv";
+      ov.hidden = true;
+      ov.setAttribute("role", "dialog");
+      ov.setAttribute("aria-modal", "true");
+      ov.setAttribute("aria-labelledby", "jmNdaTitle");
+      ov.innerHTML = '<div class="jmnda-card" role="document">' +
+        '<div class="jmnda-hd"><span class="jmnda-lock" aria-hidden="true">🔒</span><div>' +
+          '<b id="jmNdaTitle">비밀유지 및 접속기록 보관 확인</b>' +
+          '<small>고객 확인 전용 비공개 매물 · 열람 전 확인 (입장코드 없음)</small></div></div>' +
+        '<div class="jmnda-bd">' +
+          '<p class="jmnda-notice" id="jmNdaNotice">' + NOTICE + '</p>' +
+          '<ul class="jmnda-list">' +
+            '<li><b>보관 항목</b> — 접속 시각 · 기기 정보(브라우저·화면 크기) · 접속 경로 · 열람한 매물과 동작</li>' +
+            '<li><b>보관 목적</b> — 무단 캡처·유출·재배포 등 분쟁 시 법적 증빙 자료</li>' +
+            '<li><b>보관 범위</b> — 이 기기에 최근 열람 기록 500건까지 보관</li>' +
+          '</ul>' +
+          '<p class="jmnda-warn">동의하지 않으면 매물 상세·급매 분석 보고서·사진 확대를 열람할 수 없습니다.</p>' +
+        '</div>' +
+        '<div class="jmnda-ft">' +
+          '<button type="button" class="jmnda-ok" id="jmNdaOk">✓ 위 비밀유지·접속기록 보관에 동의하고 열람</button>' +
+          '<button type="button" class="jmnda-no" id="jmNdaNo">닫기 (열람하지 않음)</button>' +
+        '</div>' +
+      '</div>';
+      document.body.appendChild(ov);
+      ov.addEventListener("click", function(e){ if (e.target === ov) closeModal(); });
+      var ok = document.getElementById("jmNdaOk");
+      if (ok) ok.addEventListener("click", function(e){ if (e.preventDefault) e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); consentAndRun(); });
+      var no = document.getElementById("jmNdaNo");
+      if (no) no.addEventListener("click", function(e){ if (e.preventDefault) e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); closeModal(); });
+    }
+    return ov;
+  }
+  function showGate(fn){
+    pending = fn || null;
+    var o = buildModal();
+    o.hidden = false;
+    try { document.documentElement.classList.add("jmnda-open"); } catch(e){}
+    var ok = document.getElementById("jmNdaOk");
+    if (ok && ok.focus){ try { ok.focus(); } catch(e){} }
+  }
+  function closeModal(){
+    pending = null;
+    if (ov) ov.hidden = true;
+    try { document.documentElement.classList.remove("jmnda-open"); } catch(e){}
+  }
+  function consentAndRun(){
+    setConsent();
+    var fn = pending; pending = null;
+    if (ov) ov.hidden = true;
+    try { document.documentElement.classList.remove("jmnda-open"); } catch(e){}
+    try { if (fn) fn(); } catch(e){}
+  }
+
+  /* ── 2) 모달 상단 배지 ── */
+  function addBadge(action){
+    var host = null;
+    if (action === "report") host = document.getElementById("rptSheet");
+    else host = document.querySelector("#jsxDetail .sheet") || document.getElementById("jsxDetail");
+    if (!host || host.querySelector(".jmnda-badge")) return;
+    var b = document.createElement("div");
+    b.className = "jmnda-badgewrap";
+    b.innerHTML = '<span class="jmnda-badge">' + BADGE_TEXT + '</span>';
+    host.insertBefore(b, host.firstChild);
+  }
+  function addGalBadge(){
+    var top = document.querySelector("#jmGalOv .jgv-top");
+    if (!top || top.querySelector(".jmnda-badge")) return;
+    var b = document.createElement("span");
+    b.className = "jmnda-badge jmnda-galbadge";
+    b.textContent = BADGE_TEXT;
+    var x = top.querySelector(".jgv-x");
+    if (x && x.parentNode === top) top.insertBefore(b, x); else top.appendChild(b);
+  }
+
+  /* ── 3) 열람 함수 감싸기: jsxDetail(매물 상세) · rptOpen(급매 분석 보고서) · jmGalOpen(사진 확대) ── */
+  function wrapOpener(name, action, metaFn){
+    var orig = window[name];
+    if (typeof orig !== "function" || orig.__jmNda) return false;
+    var w = function(){
+      var args = Array.prototype.slice.call(arguments);
+      var self = this;
+      var m = {};
+      try { m = metaFn.apply(null, args) || {}; } catch(e){ m = {}; }
+      var doOpen = function(){
+        var r = orig.apply(self, args);
+        try { logView(action, m.item, m.extra); } catch(e){}
+        try {
+          if (action === "report") addBadge("report");
+          else if (action === "detail") addBadge("detail");
+          else if (action === "photo") addGalBadge();
+        } catch(e){}
+        return r;
+      };
+      if (isAdmin() || getConsent()) return doOpen();
+      showGate(function(){ doOpen(); });
+      return undefined;
+    };
+    w.__jmNda = 1;
+    try { window[name] = w; return true; } catch(e){ return false; }
+  }
+  function hookAll(){
+    wrapOpener("jsxDetail", "detail", function(it){ return { item: it }; });
+    wrapOpener("rptOpen", "report", function(key){
+      var it = null;
+      try { if (typeof cmpFind === "function") it = cmpFind(key); } catch(e){}
+      if (!it){
+        var parts = String(key || "").split("|");
+        it = { title: parts[0] || "매물", dong: parts[1] || "", price: parts[2] || "" };
+      }
+      return { item: it, extra: { item_id: String(key || "") } };
+    });
+    wrapOpener("jmGalOpen", "photo", function(it, start){
+      var si = parseInt(start, 10) || 0;
+      return { item: it, extra: { photo: si + 1, item_id: (keyOf(it) || "photo") + "#photo" + (si + 1) } };
+    });
+  }
+  hookAll();
+
+  /* ── 4) 목록 카드 사진(.lgal-slide)은 내부 open() 을 직접 불러 window.jmGalOpen 을 우회하므로
+        window 캡처 단계에서 먼저 가로채 1회 동의 게이트를 건다 ── */
+  function handleCardPhoto(e, slide){
+    try {
+      var card = slide.closest(".lcard");
+      var idx = card ? parseInt(card.getAttribute("data-jm-idx"), 10) : -1;
+      var it = (idx >= 0 && typeof LISTINGS !== "undefined" && LISTINGS[idx]) ? LISTINGS[idx] : null;
+      var si = parseInt(slide.getAttribute("data-si"), 10) || 0;
+      var extra = { photo: si + 1, item_id: (keyOf(it) || "photo") + "#photo" + (si + 1) };
+      if (isAdmin() || getConsent()){
+        try { logView("photo", it, extra); } catch(err){}
+        return false;   /* 원래 사진 확대 동작을 그대로 진행 */
+      }
+      if (e && e.preventDefault) e.preventDefault();
+      if (e && e.stopPropagation) e.stopPropagation();
+      if (e && e.stopImmediatePropagation) e.stopImmediatePropagation();
+      showGate(function(){
+        try { if (it && typeof window.jmGalOpen === "function") window.jmGalOpen(it, si); } catch(err){}
+      });
+      return true;
+    } catch(err){ return false; }
+  }
+  window.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var slide = t.closest(".lgal-slide");
+    if (slide) handleCardPhoto(e, slide);
+  }, true);
+  window.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains("lgal-slide")) return;
+    handleCardPhoto(e, t);
+  }, true);
+
+  /* ── 5) PrintScreen 차단(고객 화면) ── */
+  function printScreenBlock(e){
+    if (e.key !== "PrintScreen" && e.code !== "PrintScreen") return;
+    if (isAdmin()) return;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("🔒 무단 화면 캡처 금지 — 비공개 매물 자료").catch(function(){}); } catch(err){}
+    toast("🔒 화면 캡처가 금지되어 있습니다");
+    try { if (e.preventDefault) e.preventDefault(); } catch(err){}
+  }
+  document.addEventListener("keydown", printScreenBlock, true);
+  document.addEventListener("keyup", printScreenBlock, true);
+
+  /* ── 6) 관리자 모드: 📜 접속·열람 감사 기록 (탭 + 플로팅 버튼) ── */
+  var audOv = null, fab = null;
+  var clearArmed = 0, clearTimer = null;
+
+  function actLabel(a){ return ACT_LABEL[a] || String(a || ""); }
+  function shortTs(s){ return String(s || "").replace(" KST", ""); }
+  function csvCell(v){ v = String(v == null ? "" : v); if (/[",\r\n]/.test(v)) v = '"' + v.replace(/"/g, '""') + '"'; return v; }
+  function stampName(){
+    var k = new Date(Date.now() + 9 * 3600 * 1000);
+    return k.getUTCFullYear() + "" + pad(k.getUTCMonth() + 1) + pad(k.getUTCDate()) + "_" + pad(k.getUTCHours()) + pad(k.getUTCMinutes()) + pad(k.getUTCSeconds());
+  }
+  function officeShort(){
+    try { return (window.OFFICE_CONFIG && (window.OFFICE_CONFIG.shortName || window.OFFICE_CONFIG.officeName)) || "장미부동산"; }
+    catch(e){ return "장미부동산"; }
+  }
+  function downloadFile(name, text, mime){
+    try {
+      var blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = name; a.rel = "noopener";
+      a.style.cssText = "position:fixed;left:-9999px;top:0";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch(e){} }, 2000);
+      return true;
+    } catch(e){ return false; }
+  }
+
+  function buildAudit(){
+    if (audOv && audOv.parentNode) return audOv;
+    audOv = document.getElementById("jmNdaAuditOv");
+    if (!audOv){
+      audOv = document.createElement("div");
+      audOv.id = "jmNdaAuditOv";
+      audOv.hidden = true;
+      audOv.setAttribute("role", "dialog");
+      audOv.setAttribute("aria-modal", "true");
+      audOv.setAttribute("aria-label", "접속·열람 감사 기록");
+      audOv.innerHTML = '<div class="jmnda-aud-panel" role="document">' +
+        '<div class="jmnda-aud-hd"><div><b>📜 접속·열람 감사 기록</b><small id="jmNdaAudSub">최근 열람 기록</small></div>' +
+          '<button type="button" class="jmnda-aud-x" id="jmNdaAudX" aria-label="닫기">✕</button></div>' +
+        '<div class="jmnda-aud-tools">' +
+          '<button type="button" id="jmNdaCsv" class="jmnda-tool gold">📥 법적 증빙용 CSV 다운로드</button>' +
+          '<button type="button" id="jmNdaJson" class="jmnda-tool">📥 JSON 다운로드</button>' +
+          '<button type="button" id="jmNdaClear" class="jmnda-tool red">🗑️ 기록 초기화</button>' +
+        '</div>' +
+        '<div class="jmnda-aud-tblwrap"><table class="jmnda-aud-tbl"><thead><tr>' +
+          '<th>시각 (KST)</th><th>매물</th><th>동작</th><th>동의시각</th>' +
+        '</tr></thead><tbody id="jmNdaAudBody"></tbody></table></div>' +
+        '<p class="jmnda-aud-note">※ 이 기기 브라우저(localStorage · 최대 500건)에 보관된 열람 기록입니다. CSV·JSON으로 내려받아 법적 분쟁 증빙으로 보관하세요.</p>' +
+      '</div>';
+      document.body.appendChild(audOv);
+      audOv.addEventListener("click", function(e){ if (e.target === audOv) closeAudit(); });
+      var x = document.getElementById("jmNdaAudX"); if (x) x.addEventListener("click", function(e){ if (e.preventDefault) e.preventDefault(); closeAudit(); });
+      var csv = document.getElementById("jmNdaCsv"); if (csv) csv.addEventListener("click", function(e){ if (e.preventDefault) e.preventDefault(); downloadCsv(); });
+      var json = document.getElementById("jmNdaJson"); if (json) json.addEventListener("click", function(e){ if (e.preventDefault) e.preventDefault(); downloadJson(); });
+      var clr = document.getElementById("jmNdaClear"); if (clr) clr.addEventListener("click", function(e){ if (e.preventDefault) e.preventDefault(); clearLog(); });
+    }
+    return audOv;
+  }
+  function renderAudit(){
+    var o = buildAudit();
+    var log = readLog();
+    var sub = document.getElementById("jmNdaAudSub");
+    var c = getConsent();
+    if (sub) sub.textContent = "총 " + log.length + "건 (최근 " + LOG_MAX + "건 보관)" + (c ? " · 비밀유지 동의 " + (c.ts_kst || c.ts_iso) : " · 아직 동의 기록 없음");
+    var body = document.getElementById("jmNdaAudBody");
+    if (!body) return;
+    if (!log.length){
+      body.innerHTML = '<tr><td colspan="4" class="jmnda-empty">아직 보관된 열람 기록이 없습니다.</td></tr>';
+    } else {
+      var h = "";
+      for (var i = log.length - 1; i >= 0; i--){
+        var r = log[i] || {};
+        var title = esc(r.item_title || "-");
+        if (r.item_id) title += '<br><small>' + esc(r.item_id) + '</small>';
+        if (r.photo) title += ' <small>· 사진 ' + esc(r.photo) + '</small>';
+        var ct = r.consent_kst ? shortTs(r.consent_kst) : (r.consent_ts ? shortTs(r.consent_ts) : "-");
+        h += '<tr><td class="jmnda-c-ts">' + esc(shortTs(r.ts_kst || "")) + '</td>' +
+             '<td class="jmnda-c-it">' + title + '</td>' +
+             '<td class="jmnda-c-ac">' + esc(actLabel(r.action)) + '</td>' +
+             '<td class="jmnda-c-ct">' + esc(ct) + '</td></tr>';
+      }
+      body.innerHTML = h;
+    }
+    updateTabCount();
+  }
+  function openAudit(){
+    buildAudit();
+    renderAudit();
+    audOv.hidden = false;
+  }
+  function closeAudit(){
+    if (audOv) audOv.hidden = true;
+    clearArmed = 0;
+  }
+  function downloadCsv(){
+    var log = readLog();
+    var head = ["시각(KST)", "시각(ISO)", "동작", "매물ID", "매물", "동의시각(ISO)", "동의시각(KST)", "출처", "기기(UA)", "화면", "경로", "유입경로", "사진번호"];
+    var rows = [head.map(csvCell).join(",")];
+    for (var i = 0; i < log.length; i++){
+      var r = log[i] || {};
+      rows.push([r.ts_kst, r.ts_iso, actLabel(r.action), r.item_id, r.item_title, r.consent_ts, r.consent_kst, r.src,
+        r.ua_full || r.ua_short, r.screen, r.path, r.ref, r.photo || ""].map(csvCell).join(","));
+    }
+    var name = officeShort() + "_열람감사기록_" + stampName() + ".csv";
+    var ok = downloadFile(name, "\ufeff" + rows.join("\r\n"), "text/csv;charset=utf-8");
+    toast(ok ? ("📥 법적 증빙용 CSV를 저장했습니다 (" + log.length + "건)") : "다운로드가 막혔습니다 — 화면을 캡처해 보관해 주세요");
+    return ok;
+  }
+  function downloadJson(){
+    var log = readLog();
+    var c = getConsent();
+    var out = { app: officeShort(), site: location.origin + location.pathname,
+      exported_at_iso: new Date().toISOString(), exported_at_kst: kst(), consent: c, count: log.length, log: log };
+    var name = officeShort() + "_열람감사기록_" + stampName() + ".json";
+    var ok = downloadFile(name, JSON.stringify(out, null, 2), "application/json;charset=utf-8");
+    toast(ok ? ("📥 JSON을 저장했습니다 (" + log.length + "건)") : "다운로드가 막혔습니다");
+    return ok;
+  }
+  function clearLog(){
+    var btn = document.getElementById("jmNdaClear");
+    if (!btn) return;
+    if (!clearArmed){
+      clearArmed = 1;
+      btn.textContent = "⚠️ 정말 초기화할까요? 한 번 더 누르세요";
+      btn.classList.add("armed");
+      clearTimeout(clearTimer);
+      clearTimer = setTimeout(function(){ clearArmed = 0; try { btn.textContent = "🗑️ 기록 초기화"; btn.classList.remove("armed"); } catch(e){} }, 4000);
+      return;
+    }
+    clearArmed = 0; clearTimeout(clearTimer);
+    try { localStorage.removeItem(LOG_KEY); } catch(e){}
+    btn.textContent = "🗑️ 기록 초기화"; btn.classList.remove("armed");
+    renderAudit();
+    toast("🗑️ 열람 감사 기록을 초기화했습니다");
+  }
+
+  function updateTabCount(){
+    var el = document.getElementById("jmNdaCnt");
+    if (el) el.textContent = String(readLog().length);
+    var sub = document.getElementById("jmNdaAudSub");
+    if (sub && audOv && !audOv.hidden){
+      var c = getConsent();
+      sub.textContent = "총 " + readLog().length + "건 (최근 " + LOG_MAX + "건 보관)" + (c ? " · 비밀유지 동의 " + (c.ts_kst || c.ts_iso) : " · 아직 동의 기록 없음");
+    }
+  }
+  function injectAdminTab(){
+    var tabs = document.querySelector(".jmadm-tabs");
+    if (!tabs) return false;
+    if (tabs.querySelector("[data-nda-audit]")){ updateTabCount(); return true; }
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "jmadm-tab";
+    b.setAttribute("data-nda-audit", "1");
+    b.setAttribute("aria-label", "접속·열람 감사 기록 열기");
+    b.innerHTML = '📜 접속·열람 감사 기록 <em id="jmNdaCnt">0</em>';
+    b.addEventListener("click", function(e){ if (e.preventDefault) e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); openAudit(); });
+    tabs.appendChild(b);
+    updateTabCount();
+    return true;
+  }
+  function syncAdminUI(){
+    try {
+      var adm = isAdmin();
+      if (adm){
+        if (document.querySelector(".jmadm-tabs")) injectAdminTab();
+        if (!fab || !fab.parentNode){
+          fab = document.createElement("button");
+          fab.id = "jmNdaFab";
+          fab.type = "button";
+          fab.className = "jmnda-fab";
+          fab.textContent = "📜 열람 감사 기록";
+          if (typeof window.JMADM === "undefined") fab.style.bottom = "calc(188px + env(safe-area-inset-bottom))";
+          fab.addEventListener("click", function(e){ if (e.preventDefault) e.preventDefault(); if (e.stopPropagation) e.stopPropagation(); openAudit(); });
+          document.body.appendChild(fab);
+        }
+        var panelOpen = !!document.querySelector(".jmadm-ov:not([hidden])");
+        if (fab) fab.hidden = panelOpen;
+        updateTabCount();
+      } else if (fab && fab.parentNode){
+        fab.parentNode.removeChild(fab); fab = null;
+      }
+    } catch(e){}
+  }
+  try {
+    var _pend = null;
+    var _sched = function(){ if (_pend) return; _pend = setTimeout(function(){ _pend = null; syncAdminUI(); }, 80); };
+    var mo = new MutationObserver(_sched);
+    mo.observe(document.body, { childList: true, subtree: true });
+    try {
+      var mo2 = new MutationObserver(_sched);
+      mo2.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    } catch(e){}
+    setTimeout(syncAdminUI, 250);
+  } catch(e){ setTimeout(syncAdminUI, 250); }
+
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    if (ov && !ov.hidden){ closeModal(); return; }
+    if (audOv && !audOv.hidden) closeAudit();
+  });
+
+  /* 노출 API (검증·관리용) */
+  window.JM_NDA = {
+    consent: getConsent,
+    hasConsent: function(){ return isAdmin() || !!getConsent(); },
+    log: readLog,
+    logView: logView,
+    openAudit: openAudit,
+    closeAudit: closeAudit,
+    clearLog: function(){ try { localStorage.removeItem(LOG_KEY); } catch(e){} renderAudit(); },
+    keys: { consent: CONSENT_KEY, log: LOG_KEY },
+    notice: NOTICE,
+    actLabel: actLabel,
+    __test: { showGate: showGate, consentAndRun: consentAndRun, syncAdminUI: syncAdminUI }
+  };
+  setTimeout(hookAll, 800);
+  setTimeout(syncAdminUI, 1200);
+})();
+</script>
+<!-- ══════════ 🔒 비밀유지·접속기록 보관 감사 (JM-NDA:END) ══════════ -->
 
 </body>
 </html>
