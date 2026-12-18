@@ -1781,20 +1781,7 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
     </div>
   </section>
 
-  <!-- ── 🏢 중흥 분양판 하위 그룹 (관리자 모드에서 관리 · SUBGROUP:START) ── -->
-  <section id="subgroups" class="sg-sec" aria-labelledby="sgSecTitle" hidden>
-    <div class="wrap">
-      <details class="sg-fold">
-        <summary class="sg-sum">
-          <span class="sg-sum-ic" aria-hidden="true">🏢</span>
-          <span class="sg-sum-tx"><b id="sgSecTitle">중흥 분양판 하위 그룹</b><small>파트너별 우미린 분양판 모음 · <span id="sgCount">0</span>개</small></span>
-          <span class="sg-caret" aria-hidden="true">▾</span>
-        </summary>
-        <div class="sg-cards" id="sgPublicList"></div>
-      </details>
-    </div>
-  </section>
-  <!-- ── 🏢 중흥 분양판 하위 그룹 (SUBGROUP:END) ── -->
+  <!-- 🏢 중흥 분양판 하위 그룹 : 일반 고객 화면에서 제거(2026-12-18) — 관리자 모드(🔑 PIN 확인) 패널 전용, 아래 UMADM 영역에서만 관리 -->
 </main>
 
 <footer>
@@ -3278,28 +3265,8 @@ window.setTime = function (v) {
 </script>
 <!-- ══════════ 🔑 중흥앱 관리자 모드 · 중흥 분양판 하위 그룹 관리 (UMADM:START) ══════════ -->
 <style>
-/* ══════════ 🏢 중흥 분양판 하위 그룹 (고객 화면 접이식 카드) ══════════ */
-.sg-sec{padding:26px 0 6px}
-.sg-fold{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:0 14px 30px -24px rgba(8,41,35,.4);overflow:hidden}
-.sg-sum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 16px;user-select:none}
-.sg-sum::-webkit-details-marker{display:none}
-.sg-sum-ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:linear-gradient(145deg,#0D3B34,#1C6355);color:#F3D878}
-.sg-sum-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
-.sg-sum-tx b{font-size:15px;font-weight:900;color:#143A31;letter-spacing:-.02em}
-.sg-sum-tx small{font-size:11.5px;font-weight:700;color:#7C8279}
-.sg-sum-tx small span{color:#8F6A12;font-weight:900}
-.sg-caret{flex:0 0 auto;font-size:14px;color:#8F6A12;transition:transform .2s}
-.sg-fold[open] .sg-caret{transform:rotate(180deg)}
-.sg-cards{display:grid;gap:9px;padding:0 12px 13px}
-.sgcard{border:1px solid #E7DEC8;border-radius:13px;padding:11px 12px;background:#FFFCF3}
-.sgcard-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.sgcard-top b{font-size:13.6px;font-weight:900;color:#143A31;letter-spacing:-.02em;line-height:1.35}
+/* ══════════ 🏢 중흥 분양판 하위 그룹 (관리자 모드 전용 목록 — 일반 고객 화면 미노출) ══════════ */
 .sgbadge{flex:0 0 auto;display:inline-block;font-size:10px;font-weight:900;color:#143A31;background:linear-gradient(145deg,#F7E2AE,#D4AF37);border-radius:999px;padding:2px 8px;letter-spacing:-.01em;white-space:nowrap}
-.sgcard-own{margin-top:3px;font-size:11.4px;font-weight:800;color:#4B5347}
-.sgcard-desc{margin:4px 0 0;font-size:11.8px;font-weight:600;color:#6B6A60;line-height:1.5;word-break:keep-all}
-.sgcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
-.sgcard-tel{font-size:11.2px;font-weight:800;color:#143A31;min-width:0;word-break:break-all}
-.sgcard-go{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:7px 12px;border-radius:999px;background:#0D3B34;color:#F3D878!important;font-size:12px;font-weight:900;text-decoration:none;white-space:nowrap}
 
 /* ══════════ 🔑 중흥앱 관리자 모드 (UMADM) ══════════ */
 .uadm-ov{position:fixed;inset:0;z-index:10080;background:rgba(8,25,21,.82);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);padding:10px;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center}
@@ -3387,12 +3354,12 @@ body.umi-admin .uadm-badge{display:inline-flex}
     <div class="uadm-head">
       <span class="uadm-kicker">🔑 관리자 모드 · 중흥앱</span>
       <h2 id="umiAdmTitle">중흥 분양판 하위 그룹 관리</h2>
-      <p>우미린 분양판(/ · /24/ · /lee/ · /kakao/ · /yeoun/ · /singi/ · /goldrich/ · /songhyun/)을 그룹으로 추가·수정·정렬·노출 관리합니다.</p>
+      <p>관리자 전용 목록입니다. 우미린 분양판(/ · /24/ · /lee/ · /kakao/ · /yeoun/ · /singi/ · /goldrich/ · /songhyun/)을 그룹으로 추가·수정·정렬·보관(숨김) 관리합니다. 일반 고객 화면에는 표시되지 않습니다.</p>
       <button type="button" class="uadm-x" id="umiAdmClose" aria-label="닫기">✕</button>
     </div>
     <div class="uadm-body">
       <div class="uadm-bar">
-        <span class="uadm-stat" id="umiSgStat">전체 0개 · 노출 0개</span>
+        <span class="uadm-stat" id="umiSgStat">전체 0개 · 표시 0개</span>
         <button type="button" class="uadm-btn sm" id="umiAdmLock">🔒 관리자 잠금</button>
       </div>
 
@@ -3405,7 +3372,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
           <label class="uadm-f"><span>배지</span><input id="umiSgBadge" maxlength="24" placeholder="예 : 제휴 · 대표 · 분양사무소" autocomplete="off"></label>
           <label class="uadm-f full"><span>한 줄 설명</span><input id="umiSgDesc" maxlength="160" placeholder="예 : 우미린 분양 상담·방문예약 전용 페이지" autocomplete="off"></label>
           <label class="uadm-f full"><span>연결 경로 또는 URL <em>*</em></span><input id="umiSgPath" maxlength="200" placeholder="예 : /24/ 또는 https://..." autocomplete="off"></label>
-          <label class="uadm-chk full"><input type="checkbox" id="umiSgVisible" checked> <span>고객 화면(하위 그룹 목록)에 노출</span></label>
+          <label class="uadm-chk full"><input type="checkbox" id="umiSgVisible" checked> <span>관리자 목록에 표시 (해제 시 숨김·보관)</span></label>
         </div>
         <p class="uadm-msg" id="umiSgMsg" role="status"></p>
         <div class="uadm-form-btns">
@@ -3422,7 +3389,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
         <input type="file" id="umiSgImportFile" accept=".json,application/json" hidden>
         <button type="button" class="uadm-btn danger" id="umiSgReset">♻️ 초기화</button>
       </div>
-      <p class="uadm-note">저장 위치 : 이 브라우저 localStorage(<b>wangpro_umilynn_subgroups_v1</b>) — 서버로 전송되지 않습니다. 노출 항목은 중흥앱 본문 하단 ‘중흥 분양판 하위 그룹’ 접이식 카드에 표시됩니다.</p>
+      <p class="uadm-note">저장 위치 : 이 브라우저 localStorage(<b>wangpro_umilynn_subgroups_v1</b>) — 서버로 전송되지 않습니다. 이 목록은 관리자 모드(PIN 확인 후 🔑 버튼 또는 푸터 상호 5회 탭)에서만 보이며, 일반 고객 화면에는 표시되지 않습니다. ‘숨김’으로 둔 항목은 삭제하지 않고 보관합니다.</p>
     </div>
   </div>
 </div>
@@ -3592,7 +3559,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
           '<span class="sgord">' + (i + 1) + '</span>' +
           (it.badge ? '<span class="sgbadge">' + esc(it.badge) + '</span>' : '') +
           '<b class="sgname">' + esc(it.name) + '</b>' +
-          '<span class="sgvis ' + (it.visible ? 'on' : 'off') + '">' + (it.visible ? '노출' : '숨김') + '</span>' +
+          '<span class="sgvis ' + (it.visible ? 'on' : 'off') + '">' + (it.visible ? '표시' : '숨김(보관)') + '</span>' +
         '</div>' +
         ((it.owner || it.contact) ? '<div class="sgmeta">' + (it.owner ? '👤 ' + esc(it.owner) : '') + (it.owner && it.contact ? ' · ' : '') + (it.contact ? '📞 ' + esc(it.contact) : '') + '</div>' : '') +
         (it.desc ? '<p class="sgdesc">' + esc(it.desc) + '</p>' : '') +
@@ -3600,7 +3567,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
         '<div class="sgbtns">' +
           '<button type="button" class="uadm-btn sm" data-act="up"' + (i === 0 ? ' disabled' : '') + ' aria-label="위로 이동">▲</button>' +
           '<button type="button" class="uadm-btn sm" data-act="down"' + (i === items.length - 1 ? ' disabled' : '') + ' aria-label="아래로 이동">▼</button>' +
-          '<button type="button" class="uadm-btn sm" data-act="toggle">' + (it.visible ? '🙈 숨김' : '👁 노출') + '</button>' +
+          '<button type="button" class="uadm-btn sm" data-act="toggle">' + (it.visible ? '🙈 숨김' : '👁 표시') + '</button>' +
           '<button type="button" class="uadm-btn sm" data-act="edit">✏️ 편집</button>' +
           '<button type="button" class="uadm-btn sm danger" data-act="del">🗑 삭제</button>' +
           '<a class="uadm-btn sm dark" data-act="open" href="' + esc(it.path) + '" target="_blank" rel="noopener">🔗 바로 열기</a>' +
@@ -3614,29 +3581,10 @@ body.umi-admin .uadm-badge{display:inline-flex}
     if (!el) return;
     var vis = 0;
     for (var i = 0; i < items.length; i++) if (items[i].visible) vis++;
-    el.innerHTML = '전체 <b>' + items.length + '</b>개 · 노출 <b>' + vis + '</b>개 · 숨김 <b>' + (items.length - vis) + '</b>개';
+    el.innerHTML = '전체 <b>' + items.length + '</b>개 · 표시 <b>' + vis + '</b>개 · 숨김(보관) <b>' + (items.length - vis) + '</b>개';
   }
-  function renderPublic(){
-    var box = $("sgPublicList"), sec = $("subgroups"), cnt = $("sgCount");
-    if (!box || !sec) return;
-    var vis = items.filter(function(x){ return x.visible; });
-    if (cnt) cnt.textContent = vis.length;
-    if (!vis.length){ sec.hidden = true; box.innerHTML = ""; return; }
-    sec.hidden = false;
-    box.innerHTML = vis.map(function(it){
-      var href = it.path;
-      return '<article class="sgcard">' +
-        '<div class="sgcard-top">' + (it.badge ? '<span class="sgbadge">' + esc(it.badge) + '</span>' : '') + '<b>' + esc(it.name) + '</b></div>' +
-        (it.owner ? '<div class="sgcard-own">👤 ' + esc(it.owner) + '</div>' : '') +
-        (it.desc ? '<p class="sgcard-desc">' + esc(it.desc) + '</p>' : '') +
-        '<div class="sgcard-foot">' +
-          (it.contact ? '<span class="sgcard-tel">📞 ' + esc(it.contact) + '</span>' : '<span></span>') +
-          '<a class="sgcard-go" href="' + esc(href) + '" target="_blank" rel="noopener">바로 열기 →</a>' +
-        '</div>' +
-      '</article>';
-    }).join("");
-  }
-  function renderAll(){ renderList(); renderStat(); renderPublic(); }
+  /* 고객 화면 노출(renderPublic)은 2026-12-18 제거 — 하위 그룹 목록은 관리자 모드 패널 전용 */
+  function renderAll(){ renderList(); renderStat(); }
 
   /* ── 폼 ── */
   function resetForm(){
@@ -3823,7 +3771,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
       } else if (act === "toggle"){
         it.visible = !it.visible;
         saveItems(); renderAll();
-        msg((it.visible ? "👁 ‘" : "🙈 ‘") + it.name + "’을(를) " + (it.visible ? "노출" : "숨김") + " 처리했습니다.");
+        msg((it.visible ? "👁 ‘" : "🙈 ‘") + it.name + "’을(를) " + (it.visible ? "표시" : "숨김(보관)") + " 처리했습니다.");
       } else if (act === "edit"){
         startEdit(it);
       } else if (act === "del"){
