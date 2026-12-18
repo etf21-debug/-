@@ -2539,6 +2539,113 @@ window.OFFICE_CONFIG = {
 <div class="wrap">
   <!-- ① 최상단 분양 배너는 헤더 바로 아래에 있습니다(#featured · PRESALE_BANNERS 로 단지 교체) -->
 
+<!-- ══════════ 🗳️ 오늘의 급매물 선택 선거 (WAY3:START · 2026-12-19) ══════════ -->
+<style>
+.w3-wrap{margin-top:10px}
+.w3{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 26px rgba(8,41,35,.07)}
+.w3-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.w3-kicker{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#E06D5A,#C85A53);color:#fff;font-size:11.5px;font-weight:900;padding:5px 11px;border-radius:999px;letter-spacing:-.2px}
+.w3-round{margin-left:auto;font-size:10.5px;font-weight:800;color:#8A8477;font-variant-numeric:tabular-nums}
+.w3 h2{margin:9px 0 3px;font-size:17px;font-weight:900;letter-spacing:-.4px;color:var(--navy-950)}
+.w3-sub{margin:0 0 10px;font-size:12px;font-weight:700;color:#5C6A63;line-height:1.55}
+.w3-sub b{color:var(--coral-deep)}
+.w3-list{display:grid;gap:8px}
+.w3-item{position:relative;display:block;width:100%;text-align:left;background:#FBF8F2;border:1.5px solid #E9E2D6;border-radius:14px;padding:10px 11px;cursor:pointer;font-family:inherit}
+.w3-item.on{border-color:var(--coral);background:#FFF7F4;box-shadow:0 0 0 3px rgba(200,90,83,.13)}
+.w3-itop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.w3-n{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--navy-900);color:#F0DC9A;font-size:11px;font-weight:900;display:grid;place-items:center}
+.w3-t{flex:1 1 auto;min-width:0;font-size:13px;font-weight:900;color:#12241E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w3-p{flex:0 0 auto;font-size:12.5px;font-weight:900;color:var(--coral-deep);font-variant-numeric:tabular-nums}
+.w3-meta{margin:3px 0 7px 26px;font-size:11px;font-weight:700;color:#6B6A60}
+.w3-bar{position:relative;height:9px;border-radius:99px;background:#EDE7DA;overflow:hidden;margin:0 0 4px 26px}
+.w3-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#D4AF37,#A9822C);transition:width .45s}
+.w3-item.mine .w3-bar i{background:linear-gradient(90deg,#E06D5A,#A8433C)}
+.w3-brow{display:flex;justify-content:space-between;gap:6px;margin-left:26px;font-size:10.5px;font-weight:800;color:#8A8477}
+.w3-brow b{color:#0D3B34}
+.w3-flag{display:inline-block;margin-left:5px;font-size:9.5px;font-weight:900;color:#0f3d2e;background:#DFF3EA;border-radius:6px;padding:1px 5px;vertical-align:1px}
+.w3-flag.done{background:#F3D9A0;color:#4B3B0C}
+.w3-act{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.w3-btn{flex:1 1 150px;border:0;border-radius:12px;padding:11px 10px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,#E06D5A,#C85A53);color:#fff}
+.w3-btn.ghost{background:#F3EFE4;color:#0D3B34;border:1px solid var(--gold-400)}
+.w3-btn[disabled]{opacity:.55;cursor:default;box-shadow:none}
+.w3-lock{display:flex;align-items:center;gap:9px;background:#F5F0E2;border:1px dashed #D8CDB2;border-radius:12px;padding:11px;font-size:11.5px;font-weight:800;color:#6B6A60;line-height:1.5}
+.w3-lock button{flex:0 0 auto;border:1px solid var(--navy-900);background:var(--navy-900);color:#F0DC9A;border-radius:10px;padding:8px 10px;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.w3-res{margin-top:10px;border-radius:13px;padding:11px 12px;background:#0D3B34;color:#EAF2ED;font-size:12px;font-weight:700;line-height:1.65}
+.w3-res b{color:#FFE28A}
+.w3-res a{color:#9BE3C4;text-decoration:underline}
+.w3-res .line{display:block;margin-top:4px;font-size:11px;color:#BFD5CB}
+.w3-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(240,220,154,.16);border:1px solid rgba(212,175,55,.45);color:#F0DC9A;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:900;margin-right:5px}
+.w3-msg{margin:8px 0 0;font-size:11px;font-weight:800;color:var(--coral-deep);line-height:1.5}
+.w3-fine{margin:9px 0 0;font-size:10px;font-weight:700;color:#8A8477;line-height:1.65}
+.w3-fine b{color:#5B4A12}
+
+/* 🗳️ 2026-12-19 선거형 급매 공약 배너 · 개표 현황 · 급매 분석 보고서 버튼 */
+.w3-board{border:1px solid #E4DCC8;background:linear-gradient(180deg,#FBF7EC,#F5EFDD);border-radius:13px;padding:9px 10px 8px;margin:0 0 10px}
+.w3-board-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 5px;font-size:11px;font-weight:900;color:#0D3B34;letter-spacing:-.2px}
+.w3-board-hd em{font-style:normal;font-size:9.5px;font-weight:800;color:#8A8477}
+.w3-brow2{display:flex;align-items:center;gap:6px;margin-top:5px}
+.w3-brow2 .sym{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#FFF3C4;background:#0D3B34;border-radius:6px;padding:2px 6px;letter-spacing:-.2px}
+.w3-brow2 .nm{flex:0 0 auto;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:800;color:#5C6A63}
+.w3-brow2 .bb{flex:1 1 auto;min-width:36px;position:relative;height:10px;border-radius:99px;background:#E6DEC9;overflow:hidden}
+.w3-brow2 .bb i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#D4AF37,#A9822C);transition:width .45s}
+.w3-brow2.me .bb i{background:linear-gradient(90deg,#E06D5A,#A8433C)}
+.w3-brow2.me .sym{background:linear-gradient(135deg,#E06D5A,#C85A53)}
+.w3-brow2 .pc{flex:0 0 auto;min-width:52px;text-align:right;font-size:10px;font-weight:900;color:#0D3B34;font-variant-numeric:tabular-nums}
+.w3-item{cursor:pointer}
+.w3-item.done{cursor:default}
+.w3-item.win{border-color:#D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.22)}
+.w3-itop{gap:5px}
+.w3-item .w3-n{width:22px;height:22px;font-size:11.5px;background:linear-gradient(135deg,#0D3B34,#145045);border:1px solid rgba(212,175,55,.6)}
+.w3-sym{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;background:linear-gradient(135deg,#0D3B34,#145045);color:#F0DC9A;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:2px 8px 2px 3px;font-size:10px;font-weight:900;letter-spacing:-.2px;white-space:nowrap}
+.w3-sym b{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#F0DC9A;color:#0D3B34;font-size:9.5px;font-weight:900}
+.w3-item .w3-t{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.32;word-break:keep-all}
+.w3-pledge{display:block;margin:6px 0 7px;padding:7px 9px 8px;border-radius:11px;border:1px solid #E4C45A;background:linear-gradient(135deg,#FFF7D9 0%,#F8E9AE 100%);color:#4B3B0C;line-height:1.45;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.w3-pledge .w3-pk{display:inline-block;margin-right:4px;font-size:10px;font-weight:900;color:#FFF3C4;background:linear-gradient(135deg,#0D3B34,#145045);border-radius:6px;padding:2px 7px;letter-spacing:-.2px;vertical-align:1px}
+.w3-pledge .w3-pv{font-size:11.5px;font-weight:900;letter-spacing:-.25px;color:#3E300A}
+.w3-pledge .w3-pw{display:block;margin-top:3px;font-size:10.5px;font-weight:800;color:#7A5C10;letter-spacing:-.2px}
+.w3-brow{flex-wrap:wrap;row-gap:2px}
+.w3-cta{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.w3-cta button{flex:1 1 0;min-width:0;min-height:42px;border-radius:11px;padding:9px 8px;font-family:inherit;font-size:12px;font-weight:900;line-height:1.25;cursor:pointer;letter-spacing:-.3px;white-space:normal}
+.w3-rbtn{border:1px solid var(--gold-400);background:#F3EFE4;color:#0D3B34}
+.w3-vbtn{border:0;background:linear-gradient(135deg,#E06D5A,#C85A53);color:#fff;box-shadow:0 8px 16px -10px rgba(200,90,83,.8)}
+.w3-vbtn.done,.w3-rbtn[disabled]{background:#EFE8D8;color:#6B6A60;border:1px solid #DDD3BD;box-shadow:none;cursor:default;opacity:.8}
+.w3-item.mine .w3-vbtn.done{background:#F3D9A0;color:#4B3B0C;border:1px solid #D4AF37;opacity:1}
+.w3rpt{margin:0 0 12px;padding:11px 12px 10px;border-radius:14px;border:1px solid #E4C45A;background:linear-gradient(160deg,#FFF9E3 0%,#F7E9B4 100%);color:#3E300A}
+.w3rpt-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:900;color:#0D3B34}
+.w3rpt-sym{display:inline-block;background:linear-gradient(135deg,#E06D5A,#C85A53);color:#fff;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:900}
+.w3rpt-hd i{font-style:normal;font-size:10.5px;font-weight:800;color:#7A5C10}
+.w3rpt-list{margin:7px 0 8px;padding:0 0 0 16px;font-size:11.5px;font-weight:700;line-height:1.62;color:#4B3B0C}
+.w3rpt-list li{margin:0 0 3px}
+.w3rpt-list b{color:#0D3B34}
+.w3rpt-vote{display:block;width:100%;min-height:46px;border:0;border-radius:12px;padding:12px 10px;font-family:inherit;font-size:13px;font-weight:900;color:#fff;background:linear-gradient(135deg,#E06D5A,#C85A53);cursor:pointer;box-shadow:0 10px 20px -12px rgba(200,90,83,.9)}
+.w3rpt-vote.done{background:#F3D9A0;color:#4B3B0C;border:1px solid #D4AF37;box-shadow:none;cursor:default}
+.w3rpt-fine{margin:7px 0 0;font-size:9.5px;font-weight:700;color:#7A5C10;line-height:1.55}
+@media (max-width:420px){ .w3-cta button{font-size:11.5px;padding:9px 6px} }
+</style>
+
+<div class="w3-wrap">
+  <section class="w3" id="w3Card" aria-labelledby="w3Title">
+    <div class="w3-top">
+      <span class="w3-kicker">🗳️ 오늘의 급매물 선택 선거</span>
+      <span class="w3-round" id="w3Round">–</span>
+    </div>
+    <h2 id="w3Title">먼저 팔릴 매물, 한 표로 골라 주세요</h2>
+    <p class="w3-sub" id="w3Sub">후보 3곳의 <b>급매 공약</b>을 읽고 가장 먼저 체결될 1곳에 투표 → <b>+20 P</b> · 적중하면 <b>+200 P</b> + 연승 뱃지</p>
+    <div class="w3-board" id="w3Board" aria-label="실시간 개표 현황"></div>
+    <div class="w3-list" id="w3List" role="group" aria-label="급매 3파전 후보 매물"></div>
+    <div class="w3-act" id="w3Act"></div>
+    <div class="w3-res" id="w3Res" hidden></div>
+    <p class="w3-msg" id="w3Msg"></p>
+    <p class="w3-fine">
+      <b>우승 기준</b> — 후보 3곳 중 한 곳이 <b>계약완료</b> 또는 <b>매물삭제(체결)</b>로 확정되는 순간, 그 매물이 우승입니다.
+      결과에는 <b>체결 일시 · 단지·면적</b>과 <b>국토교통부 실거래가 공개시스템(rt.molit.go.kr)</b> 확인 링크를 함께 표시합니다.
+      (실거래 신고는 계약일로부터 30일 이내에 반영됩니다.)<br>
+      각 후보의 <b>핵심 공약·급매 분석 보고서</b>는 등록된 매물 정보와 국토교통부 실거래 공개자료를 바탕으로 한 참고 자료입니다. 실제 조건·권리관계는 현장 확인과 계약 조건에 따라 달라질 수 있습니다.<br>
+      ※ R-Point는 <b>현금·상품권·중개보수 할인으로 환전되지 않는</b> 앱 활동 지표입니다. 투표는 이 브라우저에 저장되고 익명 참여 기록만 통계로 남습니다.
+    </p>
+  </section>
+</div>
+
   <!-- ② 2번째: ✨ 취향·성향 맞춤 매물 -->
   <!-- SAJU:PANEL:START ✨ 취향·성향 맞춤 매물 추천 (사주·타로·별자리·MBTI·혈액형) -->
   <section class="saju-panel taste-panel" id="sajuPanel" aria-labelledby="sajuTitle">
@@ -5230,7 +5337,7 @@ function rptOpen(key){
   if (!it || !ov || !doc) return;
   RPT_CUR = it;
   RPT_TEXT = rptCopyText(it);
-  doc.innerHTML = rptHtml(it);
+  doc.innerHTML = (typeof window.w3ReportBanner === "function" ? window.w3ReportBanner(it) : "") + rptHtml(it);
   try { bindRptSlider(it); } catch (e) {}
   var cp = document.getElementById("rptCopy");
   if (cp) cp.textContent = "📋 카톡 전송용 요약 복사";
@@ -15622,5 +15729,477 @@ window.JMADM = (function(){
   <div class="jgv-ft"></div>
 </div>
 
+<script>
+/* ══════════ 🎯 급매 3파전 · 📸 현장 실사 사진 (WAY3:JS:START) ══════════
+   · 저장 : 이 브라우저 localStorage `jangmi_3way_v1` (서버 전송 없음)
+   · 후보는 페이지에 배포된 W3_PUB(공개 매물 고유번호 oid)로 정해지고, 관리자 [🎯 급매 3파전] 탭의
+     [📋 반영 코드 복사] → 배포로 바뀝니다. 비어 있으면 공개 매물에서 자동으로 3곳을 고릅니다.
+   · 투표·적중 기록은 익명 이벤트로만 구글시트 통계에 남습니다(이름·연락처 없음). */
+/* 🎯 배포용 라운드 — 관리자 [🎯 급매 3파전] 탭 [📋 반영 코드 복사]로 나온 한 줄을 이 자리에 넣습니다 (평문 단지명 없음 · oid만) */
+var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2026-12-17 공개 매물 84㎡ 3곳" };
+(function(){
+  "use strict";
+  var K = "jangmi_3way_v1";
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function fmt(n){ return Number(n || 0).toLocaleString("ko-KR"); }
+  function p2(n){ return (n < 10 ? "0" : "") + n; }
+  function dstr(d){ d = d || new Date(); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }
+  function tstr(t){
+    var d = new Date(t || Date.now());
+    return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
+  }
+  function pool(){ try { return (typeof window.publicPool === "function") ? window.publicPool() : []; } catch (e) { return []; } }
+  function byOid(oid){
+    var p = pool();
+    for (var i = 0; i < p.length; i++){ if (String(p[i].oid || "") === String(oid)) return p[i]; }
+    return null;
+  }
+  function wonOf(p){
+    var s = String(p || "");
+    var m = s.match(/(\d+)\s*억/), mm = s.match(/억\s*([\d,]+)\s*만/), only = s.match(/([\d,]+)\s*만원/);
+    var v = 0;
+    if (m) v += (+m[1]) * 10000;
+    if (mm) v += (+mm[1].replace(/,/g, ""));
+    else if (!m && only) v += (+only[1].replace(/,/g, ""));
+    if (!v && only) v = +only[1].replace(/,/g, "");
+    return v;
+  }
+  function areaOf(it){
+    var m = String((it && it.spec) || "").match(/전용\s*([\d.]+)\s*㎡/);
+    return m ? (+m[1]) : null;
+  }
+  function dealOf(it){
+    var s = String((it && it.price) || "");
+    if (/분양/.test(s)) return "분양권";
+    if (/매매가/.test(s)) return "매매";
+    if (/전세/.test(s)) return "전세";
+    if (/보증금|월/.test(s)) return "월세";
+    return String((it && it.type) || "매물");
+  }
+
+  /* ---------- 저장 ---------- */
+  function blank(){ return { v: 1, round: "", vote: {}, tally: {}, hits: [], streak: 0, best: 0, awarded: {} }; }
+  function load(){
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) { o = null; }
+    if (!o || typeof o !== "object" || o.v !== 1) o = blank();
+    o.vote = (o.vote && typeof o.vote === "object") ? o.vote : {};
+    o.tally = (o.tally && typeof o.tally === "object") ? o.tally : {};
+    o.hits = Array.isArray(o.hits) ? o.hits : [];
+    o.awarded = (o.awarded && typeof o.awarded === "object") ? o.awarded : {};
+    o.streak = Math.max(0, Math.round(Number(o.streak) || 0));
+    o.best = Math.max(o.streak, Math.round(Number(o.best) || 0));
+    return o;
+  }
+  function save(o){ try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} }
+
+  /* ---------- 라운드 ---------- */
+  function pubRound(){ return String((W3_PUB && W3_PUB.r) || ""); }
+  function roundId(){ return pubRound() || ("auto-" + dstr()); }
+  /* 관리자 [🏆 이 매물 체결]로 이 기기에 확정된 결과가 있으면 먼저 보여준다(배포 전 확인용).
+     배포 후에는 W3_PUB.winner 로 모든 고객 화면에 같은 결과가 뜬다. */
+  function localWin(){
+    try {
+      var o = JSON.parse(localStorage.getItem("jangmi_3way_admin_v1") || "null");
+      if (o && o.winner && o.winner.oid && String(o.r || "") === roundId()) return o.winner;
+    } catch (e) {}
+    return null;
+  }
+  function winner(){ var w = localWin() || (W3_PUB && W3_PUB.winner) || null; return (w && w.oid) ? w : null; }
+  function cands(){
+    var pub = (W3_PUB && W3_PUB.c && W3_PUB.c.length) ? W3_PUB.c.slice(0, 3) : [];
+    var out = [], i;
+    for (i = 0; i < pub.length; i++){ if (byOid(pub[i])) out.push(String(pub[i])); }
+    if (out.length >= 3) return out.slice(0, 3);
+    /* 배포 후보가 없거나 매물판에서 내려가면 공개 매물에서 자동으로 고른다 */
+    var p = pool(), rows = [];
+    for (i = 0; i < p.length; i++){
+      var it = p[i], ex = areaOf(it), won = wonOf(it.price);
+      if (!ex || !won || won < 3000) continue;
+      if (dealOf(it) !== "매매") continue;
+      rows.push({ oid: String(it.oid || ""), ppm: won / ex });
+    }
+    rows.sort(function(a, b){ return a.ppm - b.ppm; });
+    for (i = 0; i < rows.length && out.length < 3; i++){ if (out.indexOf(rows[i].oid) < 0) out.push(rows[i].oid); }
+    if (out.length < 3){
+      for (i = 0; i < p.length && out.length < 3; i++){
+        var o = String(p[i].oid || "");
+        if (o && out.indexOf(o) < 0) out.push(o);
+      }
+    }
+    return out;
+  }
+  function badgeOf(streak){
+    if (streak >= 5) return { ico: "🥇", name: "5연승 시세 마스터" };
+    if (streak >= 3) return { ico: "🥈", name: "3연승 부동산 고수" };
+    if (streak >= 1) return { ico: "🥉", name: "1승 급매 감별사" };
+    return null;
+  }
+
+  /* ---------- AI 예상 체결 확률 (가격·급매·확인일 기준, 합 100%) ---------- */
+  function probs(items){
+    var raw = [], i, med = 0, ppms = [];
+    for (i = 0; i < items.length; i++){
+      var it = items[i].it, ex = areaOf(it), won = wonOf(it.price);
+      var ppm = (ex && won) ? won / ex : 0;
+      ppms.push(ppm);
+    }
+    var sorted = ppms.filter(function(v){ return v > 0; }).sort(function(a, b){ return a - b; });
+    med = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
+    for (i = 0; i < items.length; i++){
+      var it2 = items[i].it, ppm2 = ppms[i], sc = 30;
+      if (ppm2 && med) sc += Math.max(-16, Math.min(24, (med / ppm2 - 1) * 90));
+      var txt = String(it2.title || "") + " " + String(it2.spec || "") + " " + String(it2.memo || "");
+      if (/초급매/.test(txt)) sc += 7; else if (/급매/.test(txt)) sc += 4;
+      if (/즉시\s*입주|즉시입주/.test(txt)) sc += 6;
+      if (/리모델링|올수리|새로/.test(txt)) sc += 3;
+      if (/오션뷰|조망|남향|개방감/.test(txt)) sc += 3;
+      var mm = String(it2.date || "").match(/^(\d{2})\.(\d{2})\.(\d{2})$/);
+      if (mm){
+        var dd = new Date(2000 + (+mm[1]), (+mm[2]) - 1, (+mm[3]));
+        var days = Math.round((Date.now() - dd.getTime()) / 86400000);
+        if (days <= 30) sc += 5; else if (days > 180) sc -= 4;
+      }
+      raw.push(Math.max(6, Math.min(80, sc)));
+    }
+    var sum = raw.reduce(function(a, b){ return a + b; }, 0) || 1;
+    var out = raw.map(function(v){ return Math.max(8, Math.round(v / sum * 100)); });
+    var d = 100 - out.reduce(function(a, b){ return a + b; }, 0);
+    if (out.length) out[0] = Math.max(8, out[0] + d);
+    return out;
+  }
+
+  /* ---------- 🗳️ 선거 공약 · 급매 분석 보고서 도우미 (2026-12-19) ---------- */
+  function w3Ex(it){ var m = String((it && it.spec) || "").match(/전용\s*([\d.]+)\s*㎡/); return m ? m[1] : ""; }
+  function w3SpecP(it){ return String((it && it.spec) || "").split("·").map(function(x){ return String(x || "").trim(); }); }
+  function w3FloorDir(it){ var p = w3SpecP(it); return ((p[1] || "") + (p[2] ? " " + p[2] : "")).trim(); }
+  function w3PriceShort(it){ return String((it && it.price) || "").replace(/^\s*(매매가|분양가|전세|월세|보증금)\s*/, "").replace(/\s*원\s*$/, ""); }
+  function w3Desc(it){ try { return String(it.aud.original.desc || ""); } catch (e) { return ""; } }
+  function w3Date(s){ var m = String(s || "").match(/^(\d{2})\.(\d{2})\.(\d{2})$/); return m ? ("20" + m[1] + "-" + m[2] + "-" + m[3]) : String(s || ""); }
+  function w3Items(){ var ids = cands(), out = [], i; for (i = 0; i < ids.length; i++){ var x = byOid(ids[i]); if (x) out.push({ oid: ids[i], it: x }); } return out; }
+  function w3LowestIdx(items){
+    var bi = -1, bp = 0, i;
+    for (i = 0; i < items.length; i++){
+      var w = wonOf(items[i].it.price);
+      if (w && (!bp || w < bp)){ bp = w; bi = i; }
+    }
+    return bi;
+  }
+  function w3Feats(it){
+    var t = String(it.title || "") + " " + w3Desc(it), f = [];
+    if (/도배/.test(t)) f.push("최근 도배");
+    if (/중문/.test(t)) f.push("중문 설치");
+    if (/조망/.test(t)) f.push("조망권");
+    if (/개방감/.test(t)) f.push("개방감");
+    if (/4\s*Bay/i.test(t)) f.push("4Bay 구조");
+    if (/보조\s*주방/.test(t)) f.push("보조주방");
+    if (/붙박이/.test(t)) f.push("붙박이장");
+    if (/일조량|채광/.test(t)) f.push("일조량");
+    if (/주인\s*거주|관리\s*잘된/.test(t)) f.push("주인 거주 세대");
+    if (/어린이집|초등|중등|교육/.test(t)) f.push("교육시설 인근");
+    if (/국가산단|산단/.test(t)) f.push("국가산단 출퇴근");
+    return f;
+  }
+  function w3Pledge(it, i, items){
+    var ex = w3Ex(it), price = w3PriceShort(it), fd = w3FloorDir(it);
+    var mv = String((it && it.move) || "");
+    var mvTxt = /즉시\s*입주/.test(mv) ? (/협의/.test(mv) ? "즉시 입주 협의" : "즉시 입주 가능") : "";
+    var main = [];
+    if (ex) main.push("전용 " + ex + "㎡");
+    if (price) main.push(price);
+    if (fd) main.push(fd);
+    if (mvTxt) main.push(mvTxt);
+    var why = [];
+    if (i === w3LowestIdx(items)) why.push("3곳 중 최저 매매가");
+    var fs = w3Feats(it);
+    for (var k = 0; k < fs.length && why.length < 4; k++) why.push(fs[k]);
+    if (!why.length) why.push("확인일 기준 공개 매물");
+    return { main: main.join(" · "), why: why.join(" · ") };
+  }
+  function officeName(){ try { return (window.OFFICE_CONFIG && (window.OFFICE_CONFIG.shortName || window.OFFICE_CONFIG.officeName)) || "장미부동산"; } catch (e) { return "장미부동산"; } }
+  function siteHome(){ try { return (window.OFFICE_CONFIG && window.OFFICE_CONFIG.siteRoot) || "https://wangpro.kr/jangmi/"; } catch (e) { return "https://wangpro.kr/jangmi/"; } }
+
+  /* 🗳️ 매물 보고서 모달 상단에 붙는 '급매 분석 요약 + 이 매물에 투표하기' 배너 */
+  function w3ReportBanner(it){
+    if (!it) return "";
+    var ids = cands(), oid = String(it.oid || ""), idx = -1, i;
+    for (i = 0; i < ids.length; i++){ if (String(ids[i]) === oid) { idx = i; break; } }
+    if (idx < 0) return "";
+    var items = w3Items(), n = idx + 1;
+    var s = load(), r = roundId(), w = winner();
+    var mine = (s.vote && String(s.vote.round) === r) ? String(s.vote.oid) : "";
+    var pl = w3Pledge(it, idx, items);
+    var m = null; try { m = (typeof cmpMetric === "function") ? cmpMetric(it) : null; } catch (e) { m = null; }
+    var li = [];
+    li.push("가격: <b>" + esc(w3PriceShort(it) + (/원$/.test(String(it.price || "")) ? "원" : "")) + "</b> · 전용 " + esc(w3Ex(it) || "-") + "㎡" + (idx === w3LowestIdx(items) ? " — <b>후보 3곳 중 최저 매매가</b>" : ""));
+    var l2 = [];
+    if (w3FloorDir(it)) l2.push(esc(w3FloorDir(it)));
+    if (it.room) l2.push("방·욕실 " + esc(it.room));
+    if (it.move) l2.push(esc(it.move));
+    if (l2.length) li.push(l2.join(" · "));
+    var fs = w3Feats(it);
+    if (fs.length) li.push("특징: " + esc(fs.slice(0, 5).join(" · ")) + ' <span style="font-weight:700;color:#7A5C10">(매물 설명 기준)</span>');
+    var l4 = [];
+    if (it.fee) l4.push("관리비 " + esc(it.fee));
+    if (it.park) l4.push("주차 " + esc(it.park));
+    if (it.approve) l4.push("사용승인 " + esc(it.approve));
+    if (l4.length) li.push(l4.join(" · "));
+    if (m && m.med != null && m.diff != null){
+      li.push("실거래 비교: 동일 단지·평형 실거래 중앙 " + esc(typeof rtWon === "function" ? rtWon(m.med) : String(m.med)) + " 대비 " + (m.diff > 0 ? "+" : "") + m.diff.toFixed(1) + "% (" + (m.diff <= -2 ? "실거래 이하" : (m.diff >= 3 ? "프리미엄" : "근접")) + ")");
+    } else {
+      li.push("실거래 비교: 이 단지·평형은 최근 1년 국토교통부 실거래 신고가 없어 호가로만 비교했습니다.");
+    }
+    li.push("확인일 " + esc(w3Date(it.date)) + (it.office ? " · 출처 " + esc(it.office) : "") + (String(it.co || "").toUpperCase() === "Y" ? " (공동중개 동의 확인)" : ""));
+    li.push("핵심 공약: " + esc(pl.why));
+
+    var btn;
+    if (mine === oid) btn = '<button type="button" class="w3rpt-vote done" disabled>✓ 내 선택 (투표 완료) · ' + tstr(s.vote.at) + '</button>';
+    else if (mine) btn = '<button type="button" class="w3rpt-vote done" disabled>✓ 이번 라운드 투표 완료</button>';
+    else if (w) btn = "";
+    else btn = '<button type="button" class="w3rpt-vote" data-w3-vote="' + esc(oid) + '">🗳️ 이 매물에 투표하기</button>';
+
+    return '<div class="w3rpt" data-w3-oid="' + esc(oid) + '">' +
+      '<div class="w3rpt-hd"><span class="w3rpt-sym">기호 ' + n + '번</span> <b>📄 급매 분석 요약</b> <i>왜 이 가격·조건이 유리한지</i></div>' +
+      '<ul class="w3rpt-list">' + li.map(function(x){ return "<li>" + x + "</li>"; }).join("") + '</ul>' + btn +
+      '<p class="w3rpt-fine">※ 등록된 매물 정보와 국토교통부 실거래 공개자료를 바탕으로 한 참고 자료입니다. 실제 조건·권리관계는 현장 확인과 계약 조건에 따라 달라질 수 있습니다.</p>' +
+      '</div>';
+  }
+  window.w3ReportBanner = w3ReportBanner;
+
+  /* ---------- 그리기 ---------- */
+  var sel = "";
+  function boardHtml(items, s, mine){
+    var total = 0, votes = [], i;
+    for (i = 0; i < items.length; i++){ votes[i] = Number(s.tally[String(items[i].oid)] || 0); total += votes[i]; }
+    var h = '<div class="w3-board-hd"><span>🗳️ 실시간 개표 현황</span><em>' + (total ? ("내 기기 기준 " + total + "표") : "아직 투표 전 · 0표") + '</em></div>';
+    for (i = 0; i < items.length; i++){
+      var pct = total ? Math.round(votes[i] / total * 100) : 0;
+      var me = String(items[i].oid) === String(mine);
+      h += '<div class="w3-brow2' + (me ? " me" : "") + '"><span class="sym">기호 ' + (i + 1) + '번</span>' +
+        '<span class="nm">' + esc(items[i].it.area || "") + '</span>' +
+        '<span class="bb"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="pc">' + pct + '%' + (total ? (" · " + votes[i] + "표") : "") + '</span></div>';
+    }
+    return h;
+  }
+  function render(){
+    var box = $("w3List"), act = $("w3Act"), res = $("w3Res"), msg = $("w3Msg"), rd = $("w3Round"), sub = $("w3Sub"), board = $("w3Board");
+    if (!box) return;
+    var r = roundId(), s = load(), w = winner();
+    var ids = cands(), items = [], i;
+    for (i = 0; i < ids.length; i++){ var it = byOid(ids[i]); if (it) items.push({ oid: ids[i], it: it }); }
+    if (rd) rd.textContent = (pubRound() ? pubRound() : "자동 추천 " + dstr()) + (w ? " · 결과 발표" : " · 투표 진행");
+    if (msg && !w) msg.textContent = "";
+
+    /* 입장코드 전(공개 매물 0건) */
+    if (!items.length){
+      box.innerHTML = '<div class="w3-lock"><span>🔒 입장코드(6386)를 넣으면 오늘의 후보 3곳이 열립니다.</span>' +
+        '<button type="button" id="w3AskCode">🔑 입장코드</button></div>';
+      act.innerHTML = "";
+      if (board) board.innerHTML = "";
+      if (res) res.hidden = true;
+      var b = $("w3AskCode");
+      if (b) b.addEventListener("click", function(){ try { window.jmAskCode("listing"); } catch (e) {} });
+      return;
+    }
+
+    var pr = probs(items);
+    var mine = (s.vote && String(s.vote.round) === r) ? String(s.vote.oid) : "";
+    if (board) board.innerHTML = boardHtml(items, s, mine);
+    var totalV = 0;
+    for (i = 0; i < items.length; i++) totalV += Number(s.tally[String(items[i].oid)] || 0);
+
+    var h = "";
+    for (i = 0; i < items.length; i++){
+      var oid = items[i].oid, it2 = items[i].it, n = i + 1;
+      var voted = (String(oid) === mine);
+      var on = (String(oid) === String(sel));
+      var win = w && String(w.oid) === String(oid);
+      var votes = Number(s.tally[oid] || 0);
+      var vpct = totalV ? Math.round(votes / totalV * 100) : 0;
+      var pl = w3Pledge(it2, i, items);
+      var key = (typeof cmpIdOf === "function") ? cmpIdOf(it2) : "";
+      h += '<div class="w3-item' + (on ? " on" : "") + (voted ? " mine" : "") + (mine ? " done" : "") + (win ? " win" : "") + '" data-oid="' + esc(oid) + '" role="group" aria-label="기호 ' + n + '번 ' + esc(it2.title) + '">' +
+        '<span class="w3-itop"><span class="w3-n">' + n + '</span>' +
+          '<span class="w3-sym">기호 ' + n + '번</span>' +
+          '<span class="w3-t">' + esc(it2.title) + '</span>' +
+          '<span class="w3-p">' + esc(it2.price) + '</span></span>' +
+        '<span class="w3-meta">' + esc(it2.area) + " · " + esc(dealOf(it2)) + " · " +
+          esc(String(it2.spec || "").replace(/^.*?전용\s*/, "전용 ")) + (voted ? '<span class="w3-flag done">내 선택</span>' : (win ? '<span class="w3-flag done">🏆 우승</span>' : '')) + '</span>' +
+        '<span class="w3-pledge"><span class="w3-pk">🏷️ 기호 ' + n + '번 핵심 공약</span><span class="w3-pv">' + esc(pl.main) + '</span><span class="w3-pw">📣 ' + esc(pl.why) + '</span></span>' +
+        '<span class="w3-bar"><i style="width:' + pr[i] + '%"></i></span>' +
+        '<span class="w3-brow"><span>🤖 AI 예상 체결 <b>' + pr[i] + '%</b></span><span>🗳️ 득표 ' + (totalV ? (vpct + "% · 이 기기 " + votes + "표") : "아직 표 없음") + '</span></span>' +
+        '<span class="w3-cta">' +
+          '<button type="button" class="w3-rbtn" data-rpt="' + esc(key) + '">📄 급매 분석 보고서</button>' +
+          (voted ? '<button type="button" class="w3-vbtn done" disabled>✓ 내 선택 (투표 완료)</button>'
+            : (mine ? '<button type="button" class="w3-vbtn done" disabled>✓ 투표 완료</button>'
+            : (win ? '' : '<button type="button" class="w3-vbtn" data-w3-vote="' + esc(oid) + '">🗳️ 한 표 투표하기</button>'))) +
+        '</span>' +
+        '</div>';
+    }
+    box.innerHTML = h;
+
+    /* 액션 */
+    var actH = "";
+    if (w){
+      actH = '<button type="button" class="w3-btn ghost" id="w3Share">📤 결과 · 공유 문구 복사</button>';
+    } else if (mine){
+      var mn = 0; for (i = 0; i < items.length; i++){ if (String(items[i].oid) === mine) mn = i + 1; }
+      actH = '<button type="button" class="w3-btn" disabled>✓ 내 선택 · 기호 ' + mn + '번 투표 완료 · ' + tstr(s.vote.at) + '</button>' +
+             '<button type="button" class="w3-btn ghost" id="w3Share">📤 친구에게 공유 문구 복사</button>';
+    } else {
+      var sn = 0; for (i = 0; i < items.length; i++){ if (String(items[i].oid) === String(sel)) sn = i + 1; }
+      actH = '<button type="button" class="w3-btn" id="w3Vote">' + (sn ? ("🗳️ 선택한 기호 " + sn + "번에 한 표 투표 (+20 P)") : "🗳️ 후보를 고르고 한 표 투표 (+20 P)") + '</button>' +
+             '<button type="button" class="w3-btn ghost" id="w3Share">📤 공유 문구 복사</button>';
+    }
+    act.innerHTML = actH;
+
+    var vb = $("w3Vote");
+    if (vb) vb.addEventListener("click", function(){ doVote(r, ids, items); });
+    var sb = $("w3Share");
+    if (sb) sb.addEventListener("click", function(){ share(items, mine, w); });
+
+    var btns = box.querySelectorAll(".w3-item");
+    Array.prototype.forEach.call(btns, function(el){
+      el.addEventListener("click", function(e){
+        if (e.target && e.target.closest && e.target.closest("button, a")) return;
+        if (mine) return;
+        sel = el.getAttribute("data-oid");
+        render();
+        var m2 = $("w3Msg"); if (m2) m2.textContent = "";
+      });
+    });
+
+    /* 결과 */
+    if (res){
+      if (w){
+        var hit = mine && String(mine) === String(w.oid);
+        var bd = badgeOf(s.streak);
+        res.hidden = false;
+        var link = "https://rt.molit.go.kr/";
+        res.innerHTML = '<div><b>' + (hit ? "🎉 적중! " : "📣 이번 라운드 결과") + '</b>' +
+          (hit ? ("+" + fmt(200) + " P · 🔥 " + s.streak + "연승" + (bd ? (" · " + bd.ico + " " + bd.name) : "")) : (mine ? "아쉽게 빗나갔습니다 — 다음 라운드에 다시 도전!" : "다음 라운드에 참여해 보세요!")) + '</div>' +
+          '<span class="line">🏆 우승 매물 · <b>' + esc(w.cplx || "체결 매물") + '</b>' + (w.area ? (" · 전용 " + esc(w.area) + "㎡") : "") + '</span>' +
+          '<span class="line">🕒 체결 확정 ' + esc(w.at || "") + (w.note ? (" · " + esc(w.note)) : "") + '</span>' +
+          '<span class="line">근거자료 · <a href="' + link + '" target="_blank" rel="noopener">국토교통부 실거래가 공개시스템에서 확인</a> (실거래 신고는 계약일로부터 30일 이내 반영)</span>' +
+          '<span class="line">' + (s.best ? ("내 최고 기록 🔥 " + s.best + "연승") : "연승 기록은 적중할 때마다 쌓입니다") + ' · R-Point는 환전되지 않는 활동 지표입니다</span>';
+        settle(r, w, hit, s);
+      } else {
+        res.hidden = true;
+      }
+    }
+    if (sub && w){
+      sub.innerHTML = '이번 라운드 우승이 확정됐습니다 · 다음 라운드는 <b>공개 매물 3곳</b>이 새로 올라옵니다';
+    }
+  }
+
+  /* 적중 보너스 · 연승 정산(라운드당 1회) */
+  function settle(r, w, hit, s){
+    if (!r || !s || s.awarded[r]) return;
+    s.awarded[r] = 1;
+    if (hit){
+      s.streak = (Number(s.streak) || 0) + 1;
+      s.best = Math.max(Number(s.best) || 0, s.streak);
+      s.hits.push({ r: r, oid: String(w.oid), at: Date.now() });
+      if (s.hits.length > 50) s.hits = s.hits.slice(-50);
+      save(s);
+      try { if (window.RPOINT && typeof window.RPOINT.add === "function") window.RPOINT.add("hit"); } catch (e) {}
+      try { if (window.JMDB && window.JMDB.send) window.JMDB.send("급매3파전적중", String(s.streak) + "연승"); } catch (e) {}
+    } else {
+      s.streak = 0;
+      save(s);
+    }
+    setTimeout(function(){ try { render(); } catch (e) {} }, 650);
+  }
+
+  function doVote(r, ids, items){
+    var msg = $("w3Msg"), s = load();
+    if (s.vote && String(s.vote.round) === r){ if (msg) msg.textContent = "이번 라운드는 이미 투표하셨어요. 결과 발표를 기다려 주세요."; return; }
+    if (!sel){ if (msg) msg.textContent = "먼저 기호 1~3번 중 한 곳에 한 표를 던져 주세요."; return; }
+    var it = byOid(sel);
+    s.vote = { round: r, oid: String(sel), at: Date.now() };
+    s.tally[String(sel)] = (Number(s.tally[String(sel)]) || 0) + 1;
+    save(s);
+    try { if (window.RPOINT && typeof window.RPOINT.add === "function") window.RPOINT.add("vote"); } catch (e) {}
+    try { if (window.JMDB && window.JMDB.send) window.JMDB.send("급매3파전투표", (it ? (it.title + " · " + it.area) : String(sel))); } catch (e) {}
+    render();
+  }
+
+  function share(items, mine, w){
+    var lines = ["🗳️ 오늘의 급매물 선택 선거 · " + officeName(), ""];
+    var mi = 0;
+    for (var i = 0; i < items.length; i++){
+      var pl = w3Pledge(items[i].it, i, items);
+      if (String(items[i].oid) === String(mine)) mi = i + 1;
+      lines.push("기호 " + (i + 1) + "번) " + items[i].it.area + " · " + dealOf(items[i].it) + " " + items[i].it.price);
+      lines.push("   └ " + pl.main + " | " + pl.why);
+    }
+    lines.push("");
+    if (w) lines.push("🏆 이번 우승 — " + (w.cplx || "체결 매물"));
+    else if (mine) lines.push("내 선택 · 기호 " + mi + "번 " + ((byOid(mine) || {}).area || "") + " 매물");
+    lines.push("급매 공약을 읽고 먼저 팔릴 매물에 한 표 던져 주세요 👉 " + siteHome());
+    copy(lines.join("\n"));
+  }
+  function copy(text){
+    var msg = $("w3Msg");
+    function done(ok){
+      if (!msg) return;
+      if (ok){ msg.textContent = "📋 공유 문구를 복사했습니다 — 카톡·문자에 붙여넣으세요."; return; }
+      /* 카카오톡·인앱 브라우저처럼 복사가 막히는 화면: 문구를 그대로 보여 주고 길게 눌러 복사하게 한다 */
+      msg.innerHTML = '<textarea readonly rows="4" aria-label="공유 문구" style="width:100%;box-sizing:border-box;font:700 11px/1.5 Pretendard,-apple-system,sans-serif;color:#1B241F;background:#FBF8F2;border:1px solid #E4DCC8;border-radius:8px;padding:7px;margin-bottom:4px;-webkit-user-select:text;user-select:text">' + esc(text) + '</textarea>' +
+        '<span>복사가 막히는 화면입니다 — 위 문구를 길게 눌러 직접 복사해 주세요.</span>';
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+        return;
+      }
+    } catch (e) {}
+    fallback();
+    function fallback(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "readonly");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0";
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(!!ok);
+      } catch (e) { done(false); }
+    }
+  }
+
+  /* 🗳️ 2026-12-19 선거형 투표 — 카드·보고서의 [data-w3-vote] 버튼 공통 처리 */
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var vb = t.closest("[data-w3-vote]");
+    if (!vb) return;
+    e.preventDefault(); e.stopPropagation();
+    var oid = vb.getAttribute("data-w3-vote");
+    var r = roundId(), s = load(), msg = $("w3Msg");
+    if (s.vote && String(s.vote.round) === r){ if (msg) msg.textContent = "이번 라운드는 이미 투표하셨어요. 결과 발표를 기다려 주세요."; return; }
+    sel = oid;
+    doVote(r);
+    var box = vb.parentNode;
+    if (box && box.classList && box.classList.contains("w3rpt")){
+      var b2 = box.querySelector(".w3rpt-vote");
+      if (b2){ b2.textContent = "✓ 내 선택 (투표 완료) · " + tstr(load().vote.at); b2.disabled = true; b2.className = "w3rpt-vote done"; }
+    }
+  }, false);
+
+  /* ---------- 시작 (24·카카오 페이지: 급매 선거 투표 전용 부트스트랩) ---------- */
+  function w3Boot(){
+    try { render(); } catch (e) {}
+    setTimeout(function(){ try { render(); } catch (e) {} }, 700);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", w3Boot);
+  else w3Boot();
+  window.JMW3C = { render: render, state: load, probs: probs, round: roundId, cands: cands, reset: function(){ save(blank()); sel = ""; render(); } };
+})();
+</script>
 </body>
 </html>
