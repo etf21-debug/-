@@ -9738,7 +9738,8 @@ document.addEventListener("keydown", function (e) {
     cache = c;
   }
 
-  function refresh(){                       /* 조회만 — 다른 방문자 증가분까지 최신값 */
+  function refresh(force){                  /* 조회만 — 다른 방문자 증가분까지 최신값 (10초 안에는 건너뜀) */
+    if (!force && st.online && st.at && (Date.now() - st.at < 10000)) return Promise.resolve(st);
     st.busy = true; paint();
     return Promise.all([req("get", "total"), req("get", "day-" + ymd())]).then(function(a){
       st.total = a[0]; st.today = a[1]; st.at = Date.now(); st.online = true; st.busy = false; st.err = "";
@@ -9778,8 +9779,11 @@ document.addEventListener("keydown", function (e) {
     });
   }
 
-  /* 최근 7일 일별 값 — 조회만, 하루씩 차례로(서버에 부담 주지 않게) */
-  function week(){
+  /* 최근 7일 일별 값 — 조회만, 하루씩 차례로(서버에 부담 주지 않게) · 60초 캐시 */
+  var weekCache = null, weekAt = 0;
+  function week(force){
+    var kToday = ymd();
+    if (!force && weekCache && weekAt && weekCache.key === kToday && (Date.now() - weekAt < 60000)) return Promise.resolve(weekCache.list);
     var res = [], base = new Date();
     var startKey = String(START).replace(/-/g, "");
     for (var i = 6; i >= 0; i--){
@@ -9791,7 +9795,7 @@ document.addEventListener("keydown", function (e) {
     return new Promise(function(resolve){
       var i = 0;
       (function step(){
-        if (i >= res.length){ resolve(res); return; }
+        if (i >= res.length){ weekCache = { key: ymd(), list: res }; weekAt = Date.now(); resolve(res); return; }
         var cur = res[i++];
         if (cur.pre){ step(); return; }
         req("get", "day-" + cur.ymd).then(function(v){ cur.value = v; cur.ok = true; step(); },
@@ -9799,15 +9803,18 @@ document.addEventListener("keydown", function (e) {
       })();
     });
   }
-  /* 오늘 기기 구분(모바일/PC) — 각 기기에서 세션당 1회 증가시킨 카운터 */
-  function devices(){
+  /* 오늘 기기 구분(모바일/PC) — 각 기기에서 세션당 1회 증가시킨 카운터 · 20초 캐시 */
+  var devCache = null, devAt = 0;
+  function devices(force){
     var k = ymd();
+    if (!force && devCache && devAt && devCache.k === k && (Date.now() - devAt < 20000)) return Promise.resolve(devCache);
     function softget(key){ return req("get", key).then(function(v){ return v; }, function(){ return null; }); }
     return Promise.all([softget("m-" + k), softget("p-" + k)]).then(function(a){
       if (a[0] != null) st.mob = a[0];
       if (a[1] != null) st.pc = a[1];
       saveCache();
-      return { mob: a[0], pc: a[1] };
+      devCache = { k: k, mob: a[0], pc: a[1] }; devAt = Date.now();
+      return devCache;
     });
   }
 
@@ -9825,9 +9832,24 @@ document.addEventListener("keydown", function (e) {
 
   /* 📊 유입 경로별 오늘·누적 — 조회만 (5개 경로 × 2 = 10건), 15초 캐시 */
   var srcCache = null, srcAt = 0;
+  var SRCLSK = LSK + "_SRC";
+  function readSrcCache(){
+    try {
+      var o = JSON.parse(localStorage.getItem(SRCLSK) || "null");
+      if (o && o.day === ymd() && o.at && (Date.now() - o.at < 20000) && o.data) return o.data;
+    } catch(e){}
+    return null;
+  }
+  function writeSrcCache(data){
+    try { localStorage.setItem(SRCLSK, JSON.stringify({ at: Date.now(), day: ymd(), data: data })); } catch(e){}
+  }
   function sources(force){
     var k = ymd();
-    if (!force && srcCache && srcAt && (Date.now() - srcAt < 15000)) return Promise.resolve(srcCache);
+    if (!force && srcCache && srcAt && (Date.now() - srcAt < 20000)) return Promise.resolve(srcCache);
+    if (!force){
+      var c0 = readSrcCache();
+      if (c0){ srcCache = c0; srcAt = Date.now(); return Promise.resolve(c0); }
+    }
     var jobs = [];
     CHANNELS.forEach(function(c){
       jobs.push(soft(req("get", "src-" + c.id + "-" + k)));
@@ -9840,7 +9862,7 @@ document.addEventListener("keydown", function (e) {
         out[c.id] = { today: t.ok ? t.v : null, total: tot.ok ? tot.v : null };
         if (t.ok || tot.ok) okAny = true;
       });
-      if (okAny){ srcCache = out; srcAt = Date.now(); }
+      if (okAny){ srcCache = out; srcAt = Date.now(); writeSrcCache(out); }
       return out;
     });
   }
@@ -10573,12 +10595,12 @@ window.jmSha256 = (function(){
     visLoading = true;
     setMsg("불러오는 중…");
     renderVisitors();
-    window.JMVISIT.refresh().then(function(s){
+    window.JMVISIT.refresh(!!force).then(function(s){
       renderVisitors();
       setMsg(s.online ? "" : "지금은 서버 집계에 연결하지 못해 마지막으로 받은 값을 보여 줍니다.");
     });
-    window.JMVISIT.devices().then(function(){ renderVisitors(); });
-    window.JMVISIT.week().then(function(list){
+    window.JMVISIT.devices(!!force).then(function(){ renderVisitors(); });
+    window.JMVISIT.week(!!force).then(function(list){
       renderWeek(list);
       var anyFail = false;
       for (var i = 0; i < list.length; i++){ if (!list[i].ok) anyFail = true; }
