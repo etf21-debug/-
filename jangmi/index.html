@@ -2260,6 +2260,39 @@ window.OFFICE_CONFIG = {
   vipSheetUrl: "https://docs.google.com/spreadsheets/d/13HdhQviz2AIJ7JMyPYMI5UhPBrAY35buv-xh3ywzNp8/edit"
 };
 </script>
+<!-- 🧬 ?p= 파트너 런타임 오버라이드 부트스트랩 — OFFICE_CONFIG 즉시 반영 (2026-12-19 / WPSG) -->
+<script id="wp-partner-bootstrap">
+(function(){
+  try {
+    var q = new URLSearchParams(location.search || ""), raw = q.get("p");
+    if (!raw) return;
+    raw = raw.replace(/-/g, "+").replace(/_/g, "/");
+    while (raw.length % 4) raw += "=";
+    var bin = atob(raw), bytes = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var o = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+    if (!o || typeof o !== "object") return;
+    var office = String(o.office || "").trim();
+    var owner = String(o.owner || "").trim();
+    var role = String(o.role || "").trim();
+    var shortName = String(o.short || o.shortName || "").trim() || office;
+    o.name = (owner + " " + role).trim() || office;
+    o.shortName = shortName;
+    window.WANGPRO_PARTNER_OVERRIDE = o;
+    var OC = window.OFFICE_CONFIG;
+    if (OC && office){
+      OC.officeName = office;
+      OC.shortName = shortName;
+      if (owner) OC.repName = owner;
+      if (o.tel) OC.tel = o.tel;
+      if (o.mobile) OC.mobile = o.mobile;
+      if (o.regNo) OC.regNo = o.regNo;
+      if (o.addr) OC.addr = o.addr;
+    }
+  } catch (e) {}
+})();
+</script>
+
 <!-- 🔓 2026-12-19 : 입장코드 게이트·모달 삭제(즉시 오픈) -->
 <!-- ③ 화면 워터마크 레이어 제거(2026-12-19) · 저작권 식별자는 <head> 주석·meta 및 window.__WANGPRO_CODE_WM__ 에만 비노출로 존재 -->
 
@@ -12875,6 +12908,7 @@ window.JMADM = (function(){
       '<button type="button" class="jmadm-tab" data-tab="w3">🎯 급매 3파전 <em id="jmadmW3Cnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="crm">👤 고객관리 <em id="jmadmCrmCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="kj">🎤 노래방 검수 <em id="jmadmKjCnt">0</em></button>' +
+      '<button type="button" class="jmadm-tab" data-tab="sg">🧬 자그룹 생성</button>' +
       '<button type="button" class="jmadm-tab" data-tab="sync">📤 반영·영업자료</button>' +
       '</div>';
   }
@@ -13644,6 +13678,7 @@ window.JMADM = (function(){
       '<div class="jmadm-view" id="jmadmViewW3" hidden><div id="jmw3Root"></div></div>' +
       '<div class="jmadm-view" id="jmadmViewCrm" hidden><div id="jmcrmRoot"></div></div>' +
       '<div class="jmadm-view" id="jmadmViewKj" hidden><div id="jmkjRoot"></div></div>' +
+      '<div class="jmadm-view" id="jmadmViewSg" hidden></div>' +
       '</div>' +
       '<div class="jmadm-foot2">' +
         '<button type="button" id="jmAdmVis">👀 방문자 현황</button>' +
@@ -13898,6 +13933,7 @@ window.JMADM = (function(){
     if ($("jmadmViewW3")) $("jmadmViewW3").hidden = (A.tab !== "w3");
     if ($("jmadmViewCrm")) $("jmadmViewCrm").hidden = (A.tab !== "crm");
     if ($("jmadmViewKj")) $("jmadmViewKj").hidden = (A.tab !== "kj");
+    if ($("jmadmViewSg")) $("jmadmViewSg").hidden = (A.tab !== "sg");
     if (A.tab === "list") paintList();
     if (A.tab === "sync") paintJson();
     if (A.tab === "co"){ paintCo(); paintCoOptions(); }
@@ -13907,6 +13943,7 @@ window.JMADM = (function(){
     if (A.tab === "w3" && window.JMW3) window.JMW3.paint();
     if (A.tab === "crm" && window.JMCRM) window.JMCRM.paint();
     if (A.tab === "kj" && window.JMKJ) window.JMKJ.paint();
+    if (A.tab === "sg" && window.WANGPRO_SG) window.WANGPRO_SG.paint();
     if (A.tab === "form") paintGuard();
     try { ov.querySelector(".jmadm-card").scrollIntoView({ block: "start" }); } catch (e){}
   }
@@ -20289,5 +20326,1042 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
   <div class="jgv-ft"></div>
 </div>
 
+<!-- ══════════ 🧬 자그룹 앱 간편 생성·수정 + ?p= 파트너 런타임 오버라이드 (WPSG:START) ══════════ -->
+<script id="wpsgModule">
+/* ══════════════════════════════════════════════════════════════════════════
+   🧬 WANGPRO 자그룹 앱 간편 생성·수정 + ?p= 파트너 런타임 오버라이드 (WPSG:START)
+   · 모(母) 앱 관리자 모드에서 하위 자그룹 앱을 인적사항만 입력해 즉시 생성·수정
+   · ① ?p=<base64url(UTF-8 JSON)> 전용 링크   ② 독립 index.html 파일 다운로드
+   · 서버 전송 없음(localStorage 전용) · 2026-12-19
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  "use strict";
+  var APP = "jangmi";
+  var IS_JANGMI = APP === "jangmi";
+  var BASE_PATH = IS_JANGMI ? "/jangmi/" : "/";
+  var LIB_KEY = IS_JANGMI ? "wangpro_jangmi_sg_generator_v1" : "wangpro_umilynn_sg_generator_v1";
+  var PIN_SALT = IS_JANGMI ? "jangmi:adm:v1:" : "wangpro:umilynn:adm:v1:";
+  var PIN_SHA_OLD = IS_JANGMI
+    ? ("67117261" + "159a7cfc" + "2b24a10f" + "df19a05a" + "d06e6aa5" + "a10af39e" + "9e497228" + "55d488b3")
+    : ("7ccfec0d" + "089b74a0" + "f63b4777" + "45aea5f4" + "45a8f75c" + "76c92fa1" + "d3c3837b" + "fe964aa4");
+  var PIN_MIN = IS_JANGMI ? 4 : 6;
+  var PIN_MAX = 6;
+  var PIN_TXT = IS_JANGMI ? "4~6자리" : "6자리";
+  var ADMIN_SEL = IS_JANGMI ? ".jmadm-ov,.jmad-ov,.jmad-badge,.jmadm-toast" : ".uadm-ov,.uadm-badge";
+  var SEEDS = [{"slug": "24", "office": "24부동산중개법인(주)", "owner": "박성아", "role": "대표", "mobile": "010-5681-0459", "tel": "061-682-3456", "regNo": "46130-2019-00030", "biz": "216-81-50176", "addr": "전남 여수시 웅남2길 6(웅천동)", "theme": "emerald", "note": "/24/jangmi/ · 박성아 대표"}, {"slug": "kakao", "office": "여수카카오공인중개사사무소", "owner": "육미진", "role": "대표", "mobile": "010-3066-8574", "tel": "061-685-0010", "regNo": "46130-2023-00006", "biz": "839-14-02136", "addr": "전남 여수시 쌍봉로 32(학동)", "theme": "emerald", "note": "/kakao/jangmi/ · 육미진 대표"}];
+
+  var DEF = {
+    office: "장미공인중개사사무소", shortName: "장미부동산", owner: "유옥",
+    role: IS_JANGMI ? "대표" : "팀장", name: IS_JANGMI ? "유옥 대표" : "유옥 팀장",
+    mobile: "010-4605-2925", tel: "061-684-2220", regNo: "46130-2022-00047",
+    biz: "866-07-00791", addr: "전라남도 여수시 학동북4길 7, B동 203호"
+  };
+
+  /* ── 기본 도우미 ── */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function val(id){ var e = $(id); return e ? String(e.value == null ? "" : e.value).trim() : ""; }
+  function digits(s){ return String(s == null ? "" : s).replace(/\D/g, ""); }
+  function slugify(v){
+    return String(v == null ? "" : v).toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-+|-+$/g, "").slice(0, 24);
+  }
+  function fmtPhone(v){
+    var d = digits(v);
+    if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    if (d.length === 9) return d.slice(0, 2) + "-" + d.slice(2, 5) + "-" + d.slice(5);
+    return String(v == null ? "" : v).trim();
+  }
+  function deriveShort(office){
+    var s = String(office || "").trim();
+    var t = s.replace(/\s*공인중개사\s*사무소\s*$/, "").replace(/\(주\)/g, "").replace(/\s+/g, " ").trim();
+    return t || s;
+  }
+  function injectCss(id, css){
+    if (document.getElementById(id)) return;
+    var st = document.createElement("style");
+    st.id = id; st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  /* ── base64url (UTF-8) ── */
+  function b64enc(str){
+    var bin = "", i;
+    if (window.TextEncoder){
+      var b = new TextEncoder().encode(str);
+      for (i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+    } else {
+      bin = unescape(encodeURIComponent(str));
+    }
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64dec(s){
+    s = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), i;
+    if (window.TextDecoder && window.Uint8Array){
+      var arr = new Uint8Array(bin.length);
+      for (i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      try { return new TextDecoder("utf-8").decode(arr); } catch (e){}
+    }
+    try { return decodeURIComponent(escape(bin)); } catch (e){ return bin; }
+  }
+
+  /* ── SHA-256 (외부 스크립트 없음) ── */
+  var sha256 = (function(){
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    function rotr(x, n){ return ((x >>> n) | (x << (32 - n))) >>> 0; }
+    return function(str){
+      var bytes = [], i, c, c2, cp;
+      str = String(str == null ? "" : str);
+      for (i = 0; i < str.length; i++){
+        c = str.charCodeAt(i);
+        if (c < 0x80) bytes.push(c);
+        else if (c < 0x800) bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+        else if (c < 0xD800 || c >= 0xE000) bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+        else {
+          i++; c2 = str.charCodeAt(i);
+          cp = 0x10000 + ((c & 0x3FF) << 10) + (c2 & 0x3FF);
+          bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        }
+      }
+      var len = bytes.length, bitLen = len * 8;
+      var hi = Math.floor(bitLen / 4294967296), lo = (bitLen % 4294967296) >>> 0;
+      bytes.push(0x80);
+      while (bytes.length % 64 !== 56) bytes.push(0);
+      bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+      bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+      var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      var W = [], t, off, s0, s1, S0, S1, ch, mj, t1, t2, a, b, cc, d, e, f, g, h;
+      for (off = 0; off < bytes.length; off += 64){
+        for (t = 0; t < 16; t++){
+          W[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) |
+                  (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) >>> 0;
+        }
+        for (t = 16; t < 64; t++){
+          s0 = (rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3)) >>> 0;
+          s1 = (rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10)) >>> 0;
+          W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+        }
+        a = H[0]; b = H[1]; cc = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+        for (t = 0; t < 64; t++){
+          S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+          ch = ((e & f) ^ ((~e) & g)) >>> 0;
+          t1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+          mj = ((a & b) ^ (a & cc) ^ (b & cc)) >>> 0;
+          t2 = (S0 + mj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = cc; cc = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      var out = "";
+      for (i = 0; i < 8; i++) out += ("00000000" + H[i].toString(16)).slice(-8);
+      return out;
+    };
+  })();
+
+  /* ══════════════════════════════════════════════════════════════════════
+     1) ?p= 파트너 런타임 오버라이드
+     ══════════════════════════════════════════════════════════════════════ */
+  var OV = null, PAIRS = [];
+
+  function normalize(o){
+    o = o || {};
+    var office = String(o.office || "").trim();
+    var owner = String(o.owner || "").trim();
+    var role = String(o.role || "").trim();
+    var n = {
+      v: 1,
+      slug: slugify(o.slug || ""),
+      office: office,
+      shortName: String(o.short || o.shortName || "").trim() || office,
+      owner: owner,
+      role: role,
+      name: (owner + " " + role).trim() || office,
+      mobile: fmtPhone(o.mobile || ""),
+      tel: fmtPhone(o.tel || ""),
+      regNo: String(o.regNo || "").trim(),
+      biz: String(o.biz || "").trim(),
+      addr: String(o.addr || "").trim(),
+      theme: (o.theme === "navy" || o.theme === "midnight") ? "navy" : "emerald"
+    };
+    return n;
+  }
+
+  function parseOverride(){
+    try {
+      var q = new URLSearchParams(location.search || "");
+      var raw = q.get("p");
+      if (!raw) return null;
+      var o = JSON.parse(b64dec(raw));
+      if (!o || typeof o !== "object") return null;
+      return normalize(o);
+    } catch (e){ return null; }
+  }
+
+  function buildPairs(ov){
+    var D = ov._def || {};
+    var dOffice = D.office || "장미공인중개사사무소";
+    var dShort = D.short || "장미부동산";
+    var dOwner = D.owner || "유옥";
+    var dMobile = D.mobile || "010-4605-2925";
+    var dTel = D.tel || "061-684-2220";
+    var dReg = D.regNo || "46130-2022-00047";
+    var dBiz = D.biz || "866-07-00791";
+    var P = [];
+    function add(a, b){
+      a = String(a); b = String(b == null ? "" : b);
+      if (a && a !== b) P.push([a, b]);
+    }
+    add(dOwner + " 팀장", ov.name);
+    add(dOwner + " 대표", ov.name);
+    add(dOffice, ov.office);
+    add(dShort, ov.shortName);
+    add(dMobile, ov.mobile);
+    add(digits(dMobile), digits(ov.mobile));
+    if (ov.tel !== undefined){ add(dTel, ov.tel); add(digits(dTel), digits(ov.tel)); }
+    if (ov.regNo !== undefined) add(dReg, ov.regNo);
+    if (ov.biz !== undefined) add(dBiz, ov.biz);
+    if (ov.addr !== undefined){
+      add("전라남도 여수시 학동북4길 7, B동 203호", ov.addr);
+      add("전남 여수시 학동북4길 7, B동 203호", ov.addr);
+    }
+    add(dOwner, ov.owner);
+    return P;
+  }
+
+  function mapStr(s){
+    if (!s || !PAIRS.length) return s;
+    var t = s;
+    for (var i = 0; i < PAIRS.length; i++){
+      if (t.indexOf(PAIRS[i][0]) >= 0) t = t.split(PAIRS[i][0]).join(PAIRS[i][1]);
+    }
+    return t;
+  }
+
+  var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
+  function skipEl(el){
+    if (!el || el.nodeType !== 1) return false;
+    if (SKIP_TAGS[el.nodeName]) return true;
+    try { return !!(el.closest && el.closest(ADMIN_SEL)); } catch (e){ return false; }
+  }
+  function applyTextNode(node){
+    if (!node || node.nodeType !== 3) return;
+    var s = node.nodeValue;
+    if (!s) return;
+    var t = mapStr(s);
+    if (t !== s) node.nodeValue = t;
+  }
+  var TEXT_FILTER = {
+    acceptNode: function(node){
+      var el = node.parentNode;
+      if (!el || el.nodeType !== 1) return 2;
+      return skipEl(el) ? 2 : 1;
+    }
+  };
+  function applyTextRoot(root){
+    if (!root) return;
+    if (root.nodeType === 3){ applyTextNode(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    var w = document.createTreeWalker(root, 4, TEXT_FILTER, false), n;
+    while ((n = w.nextNode())) applyTextNode(n);
+  }
+
+  function mapDigits(numStr){
+    var d = digits(numStr);
+    if (!d) return numStr;
+    if (d === "01046052925") return digits(OV.mobile) || numStr;
+    if (d === "0616842220") return digits(OV.tel);
+    return numStr;
+  }
+  function mapHref(v){
+    if (!v) return v;
+    if (/^tel:/i.test(v)) return "tel:" + mapDigits(v.slice(4));
+    if (/^sms:/i.test(v)){
+      var q = v.indexOf("?"), num = q < 0 ? v.slice(4) : v.slice(4, q), rest = q < 0 ? "" : v.slice(q + 1);
+      var n = mapDigits(num);
+      if (rest){
+        rest = rest.split("&").map(function(kv){
+          var i = kv.indexOf("=");
+          if (i < 0) return kv;
+          var k = kv.slice(0, i), vv = kv.slice(i + 1);
+          if (k === "body" || k === "subject"){
+            try {
+              var plain = decodeURIComponent(vv.replace(/\+/g, " "));
+              var m = mapStr(plain);
+              if (m !== plain) return k + "=" + encodeURIComponent(m);
+            } catch (e){}
+          }
+          return kv;
+        }).join("&");
+        return "sms:" + n + "?" + rest;
+      }
+      return "sms:" + n;
+    }
+    return mapStr(v);
+  }
+  var ATTR_LIST = ["href", "aria-label", "title", "alt", "content", "placeholder"];
+  function applyAttrsOne(el){
+    if (!el || el.nodeType !== 1 || skipEl(el)) return;
+    for (var i = 0; i < ATTR_LIST.length; i++){
+      var a = ATTR_LIST[i], v = el.getAttribute ? el.getAttribute(a) : null;
+      if (v == null) continue;
+      var nv = (a === "href") ? mapHref(v) : mapStr(v);
+      if (nv !== v) el.setAttribute(a, nv);
+    }
+  }
+  var ATTR_SEL = "[href],[aria-label],[title],[alt],[content],[placeholder]";
+  function applyAttrs(root){
+    if (!root) return;
+    var list = [];
+    if (root.nodeType === 1){
+      if (root.matches && root.matches(ATTR_SEL)) list.push(root);
+      if (root.querySelectorAll) list = list.concat(Array.prototype.slice.call(root.querySelectorAll(ATTR_SEL)));
+    } else if (root.querySelectorAll){
+      list = Array.prototype.slice.call(root.querySelectorAll(ATTR_SEL));
+    }
+    for (var i = 0; i < list.length; i++) applyAttrsOne(list[i]);
+  }
+
+  function startObserver(){
+    if (!window.MutationObserver || OV.__mo) return;
+    var seen = false;
+    var mo = new MutationObserver(function(muts){
+      if (seen) return;
+      seen = true;
+      try {
+        for (var i = 0; i < muts.length; i++){
+          var m = muts[i];
+          if (m.type === "childList"){
+            for (var j = 0; j < m.addedNodes.length; j++){
+              var nd = m.addedNodes[j];
+              if (nd.nodeType === 3) applyTextNode(nd);
+              else if (nd.nodeType === 1 && !skipEl(nd)){ applyTextRoot(nd); applyAttrs(nd); themeNode(nd); }
+              else if (nd.nodeType === 1 && nd.nodeName === "STYLE") themeNode(nd);
+            }
+          } else if (m.type === "characterData"){
+            applyTextNode(m.target);
+          } else if (m.type === "attributes"){
+            applyAttrsOne(m.target);
+          }
+        }
+      } finally { seen = false; }
+    });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["href", "aria-label", "title", "alt", "content", "placeholder"] });
+    OV.__mo = mo;
+  }
+
+  /* ── 미드나잇 네이비 테마 (에메랄드 계열 색을 네이비 계열로 변환) ── */
+  function hsv2rgb(h, s, v){
+    var c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c, r = 0, g = 0, b = 0;
+    if (h < 60){ r = c; g = x; } else if (h < 120){ r = x; g = c; } else if (h < 180){ g = c; b = x; }
+    else if (h < 240){ g = x; b = c; } else if (h < 300){ r = x; b = c; } else { r = c; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+  }
+  function rgbToHsv(r, g, b){
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
+    if (d){
+      if (mx === r) h = ((g - b) / d) % 6;
+      else if (mx === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60; if (h < 0) h += 360;
+    }
+    return [h, mx === 0 ? 0 : d / mx, mx];
+  }
+  function hex2(n){ return (n < 16 ? "0" : "") + n.toString(16); }
+  function navyHex(hex){
+    var r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+    var hsv = rgbToHsv(r, g, b), h = hsv[0], sat = hsv[1], v = hsv[2];
+    if (h >= 158 && h <= 190 && sat >= 0.30 && v <= 0.62){
+      var c = hsv2rgb(220 + (h - 168) * 0.3, Math.min(0.86, sat * 0.92), v);
+      return "#" + hex2(c[0]) + hex2(c[1]) + hex2(c[2]);
+    }
+    return hex;
+  }
+  function mapColors(s){
+    if (!s) return s;
+    return String(s)
+      .replace(/#[0-9a-fA-F]{6}\b/g, navyHex)
+      .replace(/rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(\s*,[^)]*)?\)/g, function(m, r, g, b, rest){
+        var hsv = rgbToHsv(+r, +g, +b);
+        if (hsv[0] >= 158 && hsv[0] <= 190 && hsv[1] >= 0.30 && hsv[2] <= 0.62){
+          var c = hsv2rgb(220 + (hsv[0] - 168) * 0.3, Math.min(0.86, hsv[1] * 0.92), hsv[2]);
+          return "rgba(" + c[0] + "," + c[1] + "," + c[2] + (rest || ",1") + ")";
+        }
+        return m;
+      });
+  }
+  function themeNode(el){
+    if (!OV || OV.theme !== "navy" || !el || el.nodeType !== 1) return;
+    try {
+      if (el.nodeName === "STYLE"){
+        var t = el.textContent, nt = mapColors(t);
+        if (nt !== t) el.textContent = nt;
+        return;
+      }
+      var st = el.getAttribute && el.getAttribute("style");
+      if (st){ var ns = mapColors(st); if (ns !== st) el.setAttribute("style", ns); }
+      if (el.querySelectorAll){
+        var all = el.querySelectorAll("[style]");
+        for (var i = 0; i < all.length; i++){
+          var s2 = all[i].getAttribute("style");
+          if (s2){ var n2 = mapColors(s2); if (n2 !== s2) all[i].setAttribute("style", n2); }
+        }
+      }
+    } catch (e){}
+  }
+  function applyTheme(theme){
+    if (theme !== "navy") return;
+    try { document.documentElement.classList.add("wp-theme-navy"); } catch (e){}
+    try {
+      var sts = document.querySelectorAll("style");
+      for (var i = 0; i < sts.length; i++){
+        var t = sts[i].textContent;
+        if (!t) continue;
+        var nt = mapColors(t);
+        if (nt !== t) sts[i].textContent = nt;
+      }
+    } catch (e){}
+    try {
+      var all = document.querySelectorAll("[style]");
+      for (var j = 0; j < all.length; j++){
+        var st = all[j].getAttribute("style");
+        if (st){ var ns = mapColors(st); if (ns !== st) all[j].setAttribute("style", ns); }
+      }
+    } catch (e){}
+    injectCss("wpsgThemeVars",
+      "html.wp-theme-navy{--navy-950:#0A1730;--navy-900:#0F2444;--navy-800:#16325C;--navy-700:#16325C;--navy-600:#1E4077;--navy-500:#254B8A;--blue:#16325C;--blue-bg:#DCE3F0;--green:#1E4B8A;--green-bg:#DCE6F5}" +
+      "html.wp-theme-navy .topbar{background:rgba(8,16,36,.95)!important;border-bottom-color:rgba(212,175,55,.3)!important}" +
+      "html.wp-theme-navy .namebar{background:linear-gradient(100deg,#0F2444,#1E4077 78%,#16325C)!important}" +
+      "html.wp-theme-navy .hero-fast .fc{background:linear-gradient(145deg,#1F4A85,#0B1B33)!important}");
+    try {
+      var mt = document.querySelector('meta[name="theme-color"]');
+      if (mt) mt.setAttribute("content", "#0F2444");
+    } catch (e){}
+  }
+
+  function applyPartnerOverride(ov, embedded){
+    OV = ov;
+    window.WANGPRO_PARTNER_OVERRIDE = ov;
+    PAIRS = buildPairs(ov);
+    if (!embedded){
+      try { document.documentElement.classList.add("wp-partner-override"); } catch (e){}
+      injectCss("wpsgPartnerCss", "html.wp-partner-override .admkey,html.wp-partner-override .uadm-badge,html.wp-partner-override #umiAdmBtn,html.wp-partner-override #jmadmFootBtn,html.wp-partner-override .jmadmFootBtn,html.wp-partner-override .jmad-badge{display:none!important}");
+    }
+    applyTextRoot(document.documentElement);
+    applyAttrs(document.documentElement);
+    try { if (document.title) document.title = mapStr(document.title); } catch (e){}
+    applyTheme(ov.theme);
+    startObserver();
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     2) 🧬 자그룹 앱 간편 생성·수정기 (관리자 모드 전용)
+     ══════════════════════════════════════════════════════════════════════ */
+  var WPSG_CSS = "" +
+    ".wpsg{color:#1B241F;font-size:12px;line-height:1.5}" +
+    ".wpsg-card{border:1px solid #E1D7BE;border-radius:13px;padding:11px;background:#FBF7EE;margin-bottom:10px}" +
+    ".wpsg-head{display:flex;flex-direction:column;gap:2px;margin-bottom:9px}" +
+    ".wpsg-head b{font-size:13.5px;font-weight:900;color:#0D3B34}" +
+    ".wpsg-head span{font-size:11px;font-weight:700;color:#5F6A62;line-height:1.55;word-break:keep-all}" +
+    ".wpsg-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
+    ".wpsg-f{display:flex;flex-direction:column;gap:3px;min-width:0;grid-column:1/-1}" +
+    ".wpsg-f.half{grid-column:auto}" +
+    ".wpsg-f span{font-size:10.5px;font-weight:900;color:#4B5347}" +
+    ".wpsg-f em{font-style:normal;color:#C85A53}" +
+    ".wpsg-f input,.wpsg-f select,.wpsg-f textarea{width:100%;min-width:0;box-sizing:border-box;font-family:inherit;font-size:13px;font-weight:700;padding:9px 10px;border-radius:9px;border:1px solid #D6CCB4;background:#fff;color:#143A31}" +
+    ".wpsg-f textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;font-weight:700;resize:vertical;line-height:1.45}" +
+    ".wpsg-f input:focus,.wpsg-f select:focus,.wpsg-f textarea:focus{outline:none;border-color:#B8962B;box-shadow:0 0 0 3px rgba(212,175,55,.22)}" +
+    ".wpsg-h2{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:900;color:#0D3B34;margin-bottom:8px}" +
+    ".wpsg-h2btns{display:flex;gap:5px;flex-wrap:wrap}" +
+    ".wpsg-btn{font-family:inherit;font-size:12px;font-weight:900;border-radius:10px;padding:9px 11px;cursor:pointer;border:1px solid #C9B885;background:#fff;color:#143A31;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}" +
+    ".wpsg-btn.gold{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-color:#B8962B;color:#2A2306}" +
+    ".wpsg-btn.dark{background:#0D3B34;border-color:#0D3B34;color:#F3D878}" +
+    ".wpsg-btn.danger{background:#fff;border-color:#E0B4AE;color:#A8433C}" +
+    ".wpsg-btn.sm{padding:6px 9px;font-size:11px;border-radius:8px}" +
+    ".wpsg-btn:disabled{opacity:.4;cursor:default}" +
+    ".wpsg-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}" +
+    ".wpsg-msg{min-height:16px;margin:7px 0 0;font-size:11.2px;font-weight:800;color:#0f766e;word-break:keep-all}" +
+    ".wpsg-msg.err{color:#A8433C}" +
+    ".wpsg-list{display:grid;gap:7px}" +
+    ".wpsg-item{border:1px solid #E7DEC8;border-radius:11px;padding:9px 10px;background:#fff}" +
+    ".wpsg-itop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}" +
+    ".wpsg-badge{flex:0 0 auto;font-size:10px;font-weight:900;color:#143A31;background:linear-gradient(145deg,#F7E2AE,#D4AF37);border-radius:999px;padding:2px 8px}" +
+    ".wpsg-iname{flex:1 1 120px;min-width:0;font-size:12.8px;font-weight:900;color:#143A31;line-height:1.35}" +
+    ".wpsg-imeta{margin-top:3px;font-size:11px;font-weight:700;color:#5F6A62;line-height:1.5;word-break:keep-all}" +
+    ".wpsg-ipath{display:inline-block;margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;font-weight:800;color:#143A31;background:#F3EEE0;border:1px solid #E4DCC8;border-radius:7px;padding:2px 7px;max-width:100%;overflow-wrap:anywhere}" +
+    ".wpsg-ibtn{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}" +
+    ".wpsg-note{margin:4px 0 0;font-size:10.4px;font-weight:600;color:#7A7568;line-height:1.55;word-break:keep-all}" +
+    ".wpsg-note b{color:#0f3d2e}" +
+    "@media(max-width:430px){.wpsg-grid{grid-template-columns:1fr}.wpsg-f.half{grid-column:1/-1}}";
+
+  function markupHtml(){
+    return '' +
+'<div class="wpsg">' +
+  '<div class="wpsg-head"><b>🧬 자그룹 앱 간편 생성·수정</b>' +
+    '<span>인적사항만 입력하면 <b>전용 링크(?p=)</b>와 <b>독립 index.html</b>을 바로 만듭니다. 아래 기존 자그룹에서 [✏️ 불러와 수정]·[📋 복제]를 누르면 인적사항이 자동으로 채워집니다.</span></div>' +
+  '<div class="wpsg-card">' +
+    '<div class="wpsg-grid">' +
+      '<label class="wpsg-f half"><span>슬러그 / 폴더명 <em>*</em></span><input id="wpsgSlug" maxlength="24" placeholder="예 : hong" autocomplete="off" autocapitalize="off"></label>' +
+      '<label class="wpsg-f half"><span>상호 <em>*</em></span><input id="wpsgOffice" maxlength="60" placeholder="예 : 홍길동공인중개사사무소" autocomplete="off"></label>' +
+      '<label class="wpsg-f half"><span>담당자 성명 <em>*</em></span><input id="wpsgOwner" maxlength="30" placeholder="예 : 홍길동" autocomplete="off"></label>' +
+      '<label class="wpsg-f half"><span>직함</span><input id="wpsgRole" maxlength="20" placeholder="예 : 대표 · 실장 · 팀장" autocomplete="off"></label>' +
+      '<label class="wpsg-f half"><span>휴대폰 <em>*</em></span><input id="wpsgMobile" maxlength="20" inputmode="tel" placeholder="010-0000-0000" autocomplete="off"></label>' +
+      '<label class="wpsg-f half"><span>대표전화</span><input id="wpsgTel" maxlength="20" inputmode="tel" placeholder="061-000-0000" autocomplete="off"></label>' +
+      '<label class="wpsg-f half"><span>개설등록번호</span><input id="wpsgRegNo" maxlength="30" placeholder="46130-0000-00000" autocomplete="off"></label>' +
+      '<label class="wpsg-f half"><span>사업자등록번호 (선택)</span><input id="wpsgBiz" maxlength="20" placeholder="000-00-00000" autocomplete="off"></label>' +
+      '<label class="wpsg-f"><span>소재지(주소)</span><input id="wpsgAddr" maxlength="90" placeholder="전남 여수시 …" autocomplete="off"></label>' +
+      '<label class="wpsg-f half"><span>테마 색</span><select id="wpsgTheme"><option value="emerald">딥 에메랄드 (기본)</option><option value="navy">미드나잇 네이비</option></select></label>' +
+      '<label class="wpsg-f half"><span>자그룹 관리자 PIN (' + PIN_TXT + ')</span><input id="wpsgPin" maxlength="6" inputmode="numeric" placeholder="예 : 123400" autocomplete="off"></label>' +
+    '</div>' +
+    '<p class="wpsg-msg" id="wpsgMsg" role="status"></p>' +
+    '<div class="wpsg-btns">' +
+      '<button type="button" class="wpsg-btn gold" id="wpsgMake">🔗 전용 링크 만들기</button>' +
+      '<button type="button" class="wpsg-btn" id="wpsgCopyLink">📋 전용 링크 복사</button>' +
+      '<a class="wpsg-btn dark" id="wpsgPreview" href="#" target="_blank" rel="noopener">👀 새 창 미리보기</a>' +
+      '<button type="button" class="wpsg-btn" id="wpsgCopyMsg">💬 문자/카톡 안내문 복사</button>' +
+      '<button type="button" class="wpsg-btn gold" id="wpsgDl">⬇️ index.html 다운로드</button>' +
+      '<button type="button" class="wpsg-btn" id="wpsgSave">💾 목록에 저장</button>' +
+      '<button type="button" class="wpsg-btn" id="wpsgClear">➕ 새로 입력</button>' +
+    '</div>' +
+    '<label class="wpsg-f" style="margin-top:8px"><span>생성된 전용 링크 (?p=)</span><textarea id="wpsgLinkOut" rows="2" readonly placeholder="[🔗 전용 링크 만들기]를 누르면 여기에 링크가 표시됩니다"></textarea></label>' +
+    '<input type="hidden" id="wpsgEditSid" value="">' +
+  '</div>' +
+  '<div class="wpsg-card">' +
+    '<div class="wpsg-h2">🏢 기존 자그룹에서 불러와 수정·복제</div>' +
+    '<div class="wpsg-list" id="wpsgSeedList"></div>' +
+  '</div>' +
+  '<div class="wpsg-card">' +
+    '<div class="wpsg-h2">💾 내가 저장한 자그룹 목록' +
+      '<span class="wpsg-h2btns"><button type="button" class="wpsg-btn sm" id="wpsgBackup">📤 JSON 백업</button>' +
+      '<button type="button" class="wpsg-btn sm" id="wpsgRestoreBtn">📥 JSON 복원</button></span></div>' +
+    '<input type="file" id="wpsgRestoreFile" accept=".json,application/json" hidden>' +
+    '<div class="wpsg-list" id="wpsgLibList"></div>' +
+  '</div>' +
+  '<p class="wpsg-note">저장 위치 : 이 브라우저 localStorage(<b>' + LIB_KEY + '</b>) — 서버로 전송되지 않습니다. ‘전용 링크(?p=)’는 서버 배포 없이 즉시 열리고, ‘⬇️ index.html’은 wangpro.kr/{슬러그}/ 폴더에 올려 독립 주소로 쓸 수 있는 완성 파일입니다.</p>' +
+'</div>';
+  }
+
+  var bound = false, host = null;
+  var lastLink = "", lastFields = "";
+
+  function msg(text, isErr){
+    var el = $("wpsgMsg");
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "wpsg-msg" + (isErr ? " err" : "");
+  }
+
+  function readForm(){
+    var office = val("wpsgOffice");
+    var v = {
+      slug: slugify(val("wpsgSlug")),
+      office: office,
+      shortName: deriveShort(office),
+      owner: val("wpsgOwner"),
+      role: val("wpsgRole"),
+      mobile: fmtPhone(val("wpsgMobile")),
+      tel: fmtPhone(val("wpsgTel")),
+      regNo: val("wpsgRegNo"),
+      biz: val("wpsgBiz"),
+      addr: val("wpsgAddr"),
+      theme: val("wpsgTheme") === "navy" ? "navy" : "emerald",
+      pin: digits(val("wpsgPin"))
+    };
+    v.name = (v.owner + " " + v.role).trim() || v.office;
+    return v;
+  }
+  function validate(v, needPin){
+    if (!v.slug) return "슬러그/폴더명을 입력해 주세요 (영문 소문자·숫자·하이픈, 예 : hong).";
+    if (!/^[a-z0-9][a-z0-9-]{0,23}$/.test(v.slug)) return "슬러그는 영문 소문자·숫자·하이픈으로 2~24자 (예 : hong) 입력해 주세요.";
+    if (!v.office) return "상호를 입력해 주세요 (예 : 홍길동공인중개사사무소).";
+    if (!v.owner) return "담당자 성명을 입력해 주세요.";
+    if (digits(v.mobile).length < 9 || digits(v.mobile).length > 11) return "휴대폰 번호를 확인해 주세요 (예 : 010-0000-0000).";
+    if (v.tel && (digits(v.tel).length < 9 || digits(v.tel).length > 11)) return "대표전화 번호를 확인해 주세요 (예 : 061-000-0000).";
+    if (needPin){
+      if (!v.pin || v.pin.length < PIN_MIN || v.pin.length > PIN_MAX) return "자그룹 관리자 PIN은 숫자 " + PIN_TXT + "로 입력해 주세요.";
+    }
+    return "";
+  }
+  function formSig(v){
+    return [v.slug, v.office, v.owner, v.role, v.mobile, v.tel, v.regNo, v.biz, v.addr, v.theme].join("|");
+  }
+  function invalidateLink(){
+    var sig = formSig(readForm());
+    if (lastLink && sig !== lastFields){
+      lastLink = ""; lastFields = "";
+      if ($("wpsgLinkOut")) $("wpsgLinkOut").value = "";
+      if ($("wpsgPreview")) $("wpsgPreview").setAttribute("href", "#");
+    }
+  }
+
+  function payloadFor(v){
+    return {
+      v: 1, app: IS_JANGMI ? "j" : "u", slug: v.slug, office: v.office,
+      owner: v.owner, role: v.role, mobile: digits(v.mobile), tel: digits(v.tel),
+      regNo: v.regNo, biz: v.biz, addr: v.addr, theme: v.theme
+    };
+  }
+  function makeLink(silent){
+    var v = readForm();
+    var err = validate(v, false);
+    if (err){ msg(err, true); return ""; }
+    var url = location.origin + BASE_PATH + "?p=" + b64enc(JSON.stringify(payloadFor(v)));
+    lastLink = url; lastFields = formSig(v);
+    if ($("wpsgLinkOut")) $("wpsgLinkOut").value = url;
+    if ($("wpsgPreview")) $("wpsgPreview").setAttribute("href", url);
+    if (!silent){
+      msg("🔗 전용 링크를 만들었습니다 (" + url.length + "자) — [📋 복사]·[👀 미리보기]로 확인하세요.");
+    }
+    return url;
+  }
+  function copyText(txt, okMsg, failMsg){
+    function ok(){ msg(okMsg || "📋 복사했습니다."); }
+    function fallback(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var good = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (good) ok(); else msg(failMsg || "복사하지 못했습니다.", true);
+      } catch (e){ msg(failMsg || "복사하지 못했습니다.", true); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(ok).catch(fallback);
+      } else fallback();
+    } catch (e){ fallback(); }
+  }
+  function copyLink(){
+    var url = lastLink || makeLink(true);
+    if (!url) return;
+    copyText(url, "📋 전용 링크를 복사했습니다 : " + url.slice(0, 60) + "…", "복사하지 못했습니다. 링크 칸을 길게 눌러 복사해 주세요.");
+  }
+  function copyMsg(){
+    var v = readForm();
+    var err = validate(v, false);
+    if (err){ msg(err, true); return; }
+    var url = lastLink || makeLink(true);
+    if (!url) return;
+    var telLine = v.tel ? (" · 대표 " + v.tel) : "";
+    var txt;
+    if (IS_JANGMI){
+      txt = "[" + v.office + "] " + v.name + " 전용 매물·분양 안내 페이지입니다.\n" +
+        "▶ " + url + "\n" +
+        "여수 아파트 매매·전세·분양권 매물과 소제지구 중흥S-클래스 우미린 분양 상담을 한 곳에서 확인하실 수 있습니다.\n" +
+        "☎ " + v.name + " " + v.mobile + telLine;
+    } else {
+      txt = "[중흥S-클래스 우미린 분양] " + v.name + "(" + v.office + ") 전용 안내 페이지입니다.\n" +
+        "▶ " + url + "\n" +
+        "계약금 1,000만 원(입주까지) · 중도금 이자 0원* · 분양가 상한제 — 잔여 동·호와 분양가는 문자·전화로 바로 확인해 드립니다.\n" +
+        "☎ " + v.name + " " + v.mobile + telLine;
+    }
+    copyText(txt, "💬 문자/카톡 안내문을 복사했습니다 — 문자·카카오톡에 붙여넣어 보내세요.", "복사하지 못했습니다.");
+  }
+
+  function saveBlob(text, fname){
+    try {
+      var blob = new Blob([text], { type: "text/html;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try { a.remove(); URL.revokeObjectURL(url); } catch (e){} }, 900);
+      return true;
+    } catch (e){ return false; }
+  }
+
+  function makeStandalone(src, v){
+    var html = String(src || "");
+    if (!/^\s*<!doctype/i.test(html) && !/^\s*<html/i.test(html)) html = "<!DOCTYPE html>\n" + html;
+    var ov = normalize({
+      slug: v.slug, office: v.office, owner: v.owner, role: v.role,
+      mobile: v.mobile, tel: v.tel, regNo: v.regNo, biz: v.biz, addr: v.addr, theme: v.theme
+    });
+    var P = buildPairs(ov);
+    for (var i = 0; i < P.length; i++) html = html.split(P[i][0]).join(P[i][1]);
+    if (v.theme === "navy") html = mapColors(html);
+    var newHash = sha256(PIN_SALT + v.pin);
+    html = html.split(PIN_SHA_OLD).join(newHash);
+    if (IS_JANGMI){
+      /* songs 폴더는 본사 경로 유지(음원은 /jangmi/songs/ 에만 있음) */
+      html = html.split("https://wangpro.kr/jangmi/songs/").join("@@WPSG_SONGS@@");
+      html = html.split("https://wangpro.kr/jangmi/").join("https://wangpro.kr/" + v.slug + "/");
+      html = html.split("@@WPSG_SONGS@@").join("https://wangpro.kr/jangmi/songs/");
+      html = html.split('href="./manifest.json"').join('href="https://wangpro.kr/jangmi/manifest.json"');
+      html = html.split('href="./icon-192.png"').join('href="https://wangpro.kr/jangmi/icon-192.png"');
+      html = html.split('href="./icon-512.png"').join('href="https://wangpro.kr/jangmi/icon-512.png"');
+      html = html.split('href="./favicon.ico"').join('href="https://wangpro.kr/jangmi/favicon.ico"');
+      html = html.split('href="./apple-touch-icon.png"').join('href="https://wangpro.kr/jangmi/apple-touch-icon.png"');
+      html = html.split('src="voice-map.js"').join('src="https://wangpro.kr/jangmi/voice-map.js"');
+      html = html.split('"saju_jangmi_poster.jpg?v=20261215"').join('"https://wangpro.kr/jangmi/saju_jangmi_poster.jpg?v=20261215"');
+      html = html.split('yuok_jangmi_promo.mp4?v=20261215').join('https://wangpro.kr/jangmi/yuok_jangmi_promo.mp4?v=20261215');
+    } else {
+      html = html.split('<link rel="canonical" href="https://wangpro.kr/">').join('<link rel="canonical" href="https://wangpro.kr/' + v.slug + '/">');
+      html = html.split('<meta property="og:url" content="https://wangpro.kr/">').join('<meta property="og:url" content="https://wangpro.kr/' + v.slug + '/">');
+      html = html.split('var FEED_URL = "shorts-feed.json";').join('var FEED_URL = "https://wangpro.kr/shorts-feed.json";');
+      html = html.split('href="./manifest.json"').join('href="https://wangpro.kr/manifest.json"');
+      html = html.split('href="./icon-192.png"').join('href="https://wangpro.kr/icon-192.png"');
+      html = html.split('href="./icon-512.png"').join('href="https://wangpro.kr/icon-512.png"');
+      html = html.split('href="./favicon.ico"').join('href="https://wangpro.kr/favicon.ico"');
+      html = html.split('href="./apple-touch-icon.png"').join('href="https://wangpro.kr/apple-touch-icon.png"');
+      html = html.split('src="daiso_giftcard.jpg"').join('src="https://wangpro.kr/daiso_giftcard.jpg"');
+      html = html.split('src="official_layout_a3.jpg?v=20261214"').join('src="https://wangpro.kr/official_layout_a3.jpg?v=20261214"');
+      html = html.split('src="official_layout_a4.jpg?v=20261214"').join('src="https://wangpro.kr/official_layout_a4.jpg?v=20261214"');
+    }
+    /* 독립본 전용 : 동적 콘텐츠(쇼츠 제목 등)까지 이 사무소 정보로 치환 + 사진 경로 보정 */
+    var payload = payloadFor(v);
+    payload._def = { office: "장미공인중개사사무소", short: "장미부동산", owner: "유옥", mobile: "010-4605-2925", tel: "061-684-2220", regNo: "46130-2022-00047", biz: "866-07-00791", addr: "전라남도 여수시 학동북4길 7, B동 203호" };
+    var emb = '<script id="wpsgEmbedded">window.WANGPRO_PARTNER_OVERRIDE = ' + JSON.stringify(payload).replace(/</g, "\\u003c") + '; window.WANGPRO_PARTNER_OVERRIDE_FROM = "embedded";<\/script>\n';
+    var mi = html.indexOf('<script id="wpsgModule">');
+    if (mi >= 0) html = html.slice(0, mi) + emb + html.slice(mi);
+    if (IS_JANGMI){
+      var fix = '<script id="wpsgAssetFix">(function(){var B="https://wangpro.kr/jangmi/",t=0;function f(){var l=document.querySelectorAll(\'img[src^="photos/"]\');for(var i=0;i<l.length;i++){l[i].setAttribute("src",B+l[i].getAttribute("src"));}}function q(){if(t)return;t=setTimeout(function(){t=0;f();},120);}try{new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();setTimeout(f,800);})();<\/script>\n';
+      var bi = html.lastIndexOf("</body>");
+      if (bi >= 0) html = html.slice(0, bi) + fix + html.slice(bi);
+    }
+    var mark = '<meta name="wangpro-subgroup" content="' + esc(v.slug + " · " + v.office + " · " + v.name) + '">';
+    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function(m){ return m + "\n" + mark; });
+    return html;
+  }
+  function doDownload(){
+    var v = readForm();
+    var err = validate(v, true);
+    if (err){ msg(err, true); return; }
+    msg("⬇️ " + v.slug + "_index.html 파일을 준비하는 중…");
+    var target = location.origin + BASE_PATH;
+    var sep = target.indexOf("?") >= 0 ? "&" : "?";
+    fetch(target + sep + "sg_src=1&v=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function(src){
+        var html = makeStandalone(src, v);
+        if (!saveBlob(html, v.slug + "_index.html")) throw new Error("blob");
+        msg("⬇️ " + v.slug + "_index.html 다운로드 시작 (" + Math.round(html.length / 1024) + "KB) — wangpro.kr/" + v.slug + "/ 폴더에 index.html로 올리면 독립 주소가 됩니다.");
+      })
+      .catch(function(e){
+        try {
+          var html = makeStandalone("<!DOCTYPE html>\n" + document.documentElement.outerHTML, v);
+          if (saveBlob(html, v.slug + "_index.html")){ msg("⬇️ " + v.slug + "_index.html 다운로드 시작 (현재 화면 기준)."); return; }
+        } catch (e2){}
+        msg("파일을 만들지 못했습니다 (" + (e && e.message ? e.message : e) + ").", true);
+      });
+  }
+
+  /* ── 저장 목록(localStorage) ── */
+  function sanitizeItem(x){
+    if (!x || typeof x !== "object") return null;
+    var office = String(x.office || "").trim();
+    var item = {
+      sid: String(x.sid || ("sg-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 46656).toString(36))).slice(0, 48),
+      slug: slugify(x.slug || ""),
+      office: office,
+      owner: String(x.owner || "").trim().slice(0, 30),
+      role: String(x.role || "").trim().slice(0, 20),
+      mobile: fmtPhone(x.mobile || ""),
+      tel: fmtPhone(x.tel || ""),
+      regNo: String(x.regNo || "").trim().slice(0, 30),
+      biz: String(x.biz || "").trim().slice(0, 20),
+      addr: String(x.addr || "").trim().slice(0, 90),
+      theme: x.theme === "navy" ? "navy" : "emerald",
+      pin: digits(x.pin || "").slice(0, 6),
+      note: String(x.note || "").trim().slice(0, 40),
+      updated: String(x.updated || "").trim().slice(0, 24)
+    };
+    if (!item.slug || !item.office || !item.owner) return null;
+    return item;
+  }
+  function loadLib(){
+    try {
+      var o = JSON.parse(localStorage.getItem(LIB_KEY) || "null");
+      var arr = o && Array.isArray(o.items) ? o.items : [];
+      return arr.map(sanitizeItem).filter(Boolean);
+    } catch (e){ return []; }
+  }
+  function saveLibItems(arr){
+    try {
+      localStorage.setItem(LIB_KEY, JSON.stringify({ v: 1, app: "wangpro-" + APP + "-sg-generator", updated: new Date().toISOString(), items: arr }));
+      return true;
+    } catch (e){ return false; }
+  }
+  function todayStr(){
+    var d = new Date(), p = function(n){ return n < 10 ? "0" + n : "" + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function uniqueSlug(base){
+    var lib = loadLib(), used = {};
+    lib.forEach(function(x){ used[x.slug] = 1; });
+    SEEDS.forEach(function(x){ used[x.slug] = 1; });
+    var b = slugify(base).slice(0, 20) || "group";
+    if (!used[b]) return b;
+    for (var i = 2; i < 60; i++) if (!used[b + "-" + i]) return b + "-" + i;
+    return b + "-" + Date.now().toString(36).slice(-4);
+  }
+
+  function fillForm(v){
+    function set(id, x){ var e = $(id); if (e) e.value = x == null ? "" : x; }
+    set("wpsgSlug", v.slug || "");
+    set("wpsgOffice", v.office || "");
+    set("wpsgOwner", v.owner || "");
+    set("wpsgRole", v.role || "");
+    set("wpsgMobile", v.mobile || "");
+    set("wpsgTel", v.tel || "");
+    set("wpsgRegNo", v.regNo || "");
+    set("wpsgBiz", v.biz || "");
+    set("wpsgAddr", v.addr || "");
+    set("wpsgTheme", v.theme === "navy" ? "navy" : "emerald");
+    set("wpsgPin", v.pin || "");
+    set("wpsgEditSid", v.sid || "");
+    lastLink = ""; lastFields = "";
+    if ($("wpsgLinkOut")) $("wpsgLinkOut").value = "";
+    if ($("wpsgPreview")) $("wpsgPreview").setAttribute("href", "#");
+  }
+  function clearForm(){
+    fillForm({ theme: "emerald" });
+    msg("새 자그룹 인적사항을 입력해 주세요.");
+    try { if ($("wpsgSlug")) $("wpsgSlug").focus(); } catch (e){}
+    try { if ($("wpsgSlug") && host && host.scrollIntoView) host.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e){}
+  }
+  function saveCurrent(){
+    var v = readForm();
+    var err = validate(v, true);
+    if (err){ msg(err, true); return; }
+    var arr = loadLib();
+    var sid = val("wpsgEditSid");
+    var obj = {
+      sid: sid || ("sg-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 46656).toString(36)),
+      slug: v.slug, office: v.office, owner: v.owner, role: v.role, mobile: v.mobile, tel: v.tel,
+      regNo: v.regNo, biz: v.biz, addr: v.addr, theme: v.theme, pin: v.pin, note: "직접 생성", updated: todayStr()
+    };
+    var idx = -1, i;
+    for (i = 0; i < arr.length; i++){ if (arr[i].sid === obj.sid || arr[i].slug === obj.slug){ idx = i; break; } }
+    if (idx >= 0){ obj.sid = arr[idx].sid; arr[idx] = obj; } else arr.push(obj);
+    if (!saveLibItems(arr)){ msg("이 브라우저에 저장하지 못했습니다(저장 공간·사생활 모드).", true); return; }
+    if ($("wpsgEditSid")) $("wpsgEditSid").value = obj.sid;
+    renderLib();
+    msg((idx >= 0 ? "💾 ‘" : "💾 ‘") + obj.office + " · " + obj.owner + "’을(를) 목록에 " + (idx >= 0 ? "수정 저장했습니다." : "저장했습니다."));
+  }
+  function delLib(sid){
+    var arr = loadLib(), it = null, out = [];
+    for (var i = 0; i < arr.length; i++){
+      if (arr[i].sid === sid) it = arr[i]; else out.push(arr[i]);
+    }
+    if (!it) return;
+    if (!confirm("‘" + it.office + " · " + it.owner + "’ 저장 항목을 삭제할까요?")) return;
+    saveLibItems(out);
+    if (val("wpsgEditSid") === sid && $("wpsgEditSid")) $("wpsgEditSid").value = "";
+    renderLib();
+    msg("🗑 ‘" + it.office + " · " + it.owner + "’을(를) 목록에서 삭제했습니다.");
+  }
+  function backup(){
+    var arr = loadLib();
+    var d = new Date(), p = function(n){ return n < 10 ? "0" + n : "" + n; };
+    var fname = (IS_JANGMI ? "jangmi" : "umilynn") + "_subgroups_" + d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + ".json";
+    var data = JSON.stringify({ v: 1, app: "wangpro-" + APP + "-sg-generator", exported: d.toISOString(), items: arr }, null, 2);
+    try {
+      var blob = new Blob([data], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try { a.remove(); URL.revokeObjectURL(url); } catch (e){} }, 700);
+      msg("📤 " + fname + " 파일로 내보냈습니다 (" + arr.length + "개).");
+    } catch (e){ msg("내보내기에 실패했습니다.", true); }
+  }
+
+  /* ── 목록 그리기 ── */
+  function itemHtml(v, kind, idx){
+    // kind: "seed" | "lib"
+    var name = (v.owner + " " + v.role).trim();
+    var meta = "📞 " + esc(v.mobile) + (v.tel ? " · ☎ " + esc(v.tel) : "") +
+      (v.regNo ? " · 등록 " + esc(v.regNo) : "") +
+      (v.theme === "navy" ? " · 🌙 네이비" : " · 🌿 에메랄드");
+    if (v.note) meta = esc(v.note) + " · " + meta;
+    var btns = '' +
+      '<button type="button" class="wpsg-btn sm" data-sgact="load" data-sgkind="' + kind + '" data-sgidx="' + idx + '">✏️ ' + (kind === "lib" ? "수정" : "불러와 수정") + '</button>' +
+      '<button type="button" class="wpsg-btn sm" data-sgact="dup" data-sgkind="' + kind + '" data-sgidx="' + idx + '">📋 복제</button>' +
+      '<button type="button" class="wpsg-btn sm dark" data-sgact="link" data-sgkind="' + kind + '" data-sgidx="' + idx + '">🔗 링크</button>' +
+      '<button type="button" class="wpsg-btn sm" data-sgact="dl" data-sgkind="' + kind + '" data-sgidx="' + idx + '">⬇️ 파일</button>';
+    if (kind === "lib"){
+      btns += '<button type="button" class="wpsg-btn sm danger" data-sgact="del" data-sgidx="' + idx + '">🗑 삭제</button>';
+    }
+    return '<div class="wpsg-item">' +
+      '<div class="wpsg-itop">' +
+        '<span class="wpsg-badge">' + (kind === "lib" ? "저장" : "/" + esc(v.slug) + "/") + '</span>' +
+        '<b class="wpsg-iname">' + esc(v.office) + ' · ' + esc(name || "담당자") + '</b>' +
+      '</div>' +
+      '<div class="wpsg-imeta">' + meta + '</div>' +
+      '<div class="wpsg-ipath">wangpro.kr/' + esc(v.slug) + '/</div>' +
+      '<div class="wpsg-ibtn">' + btns + '</div>' +
+    '</div>';
+  }
+  function renderSeeds(){
+    var box = $("wpsgSeedList");
+    if (!box) return;
+    if (!SEEDS.length){ box.innerHTML = '<p class="wpsg-note" style="margin:2px 0 0">기존 자그룹이 없습니다.</p>'; return; }
+    box.innerHTML = SEEDS.map(function(v, i){ return itemHtml(v, "seed", i); }).join("");
+  }
+  function renderLib(){
+    var box = $("wpsgLibList");
+    if (!box) return;
+    var arr = loadLib();
+    if (!arr.length){
+      box.innerHTML = '<p class="wpsg-note" style="margin:2px 0 0">저장된 자그룹이 없습니다. 위에서 인적사항을 입력하고 [💾 목록에 저장]을 눌러 주세요.</p>';
+      return;
+    }
+    box.innerHTML = arr.map(function(v, i){ return itemHtml(v, "lib", i); }).join("");
+  }
+  function itemBy(kind, idx){
+    if (kind === "lib") return loadLib()[idx] || null;
+    return SEEDS[idx] || null;
+  }
+
+  /* ── 이벤트 ── */
+  function onItemAct(act, kind, idx){
+    if (act === "del"){ var d = loadLib()[idx]; if (d) delLib(d.sid); return; }
+    var it = itemBy(kind, idx);
+    if (!it) return;
+    if (act === "load"){
+      fillForm({ slug: it.slug, office: it.office, owner: it.owner, role: it.role, mobile: it.mobile, tel: it.tel, regNo: it.regNo, biz: it.biz, addr: it.addr, theme: it.theme, pin: it.pin || "", sid: kind === "lib" ? it.sid : "" });
+      msg("✏️ ‘" + it.office + " · " + it.owner + "’ 정보를 불러왔습니다. 고칠 부분만 고친 뒤 [🔗 전용 링크 만들기] 또는 [⬇️ index.html 다운로드]를 누르세요.");
+      scrollHost();
+    } else if (act === "dup"){
+      var ns = uniqueSlug(it.slug + "-copy");
+      fillForm({ slug: ns, office: it.office, owner: it.owner, role: it.role, mobile: it.mobile, tel: it.tel, regNo: it.regNo, biz: it.biz, addr: it.addr, theme: it.theme, pin: it.pin || "", sid: "" });
+      msg("📋 ‘" + it.office + " · " + it.owner + "’를 복제했습니다 — 새 슬러그 ‘" + ns + "’로 인적사항을 고쳐 저장·생성하세요.");
+      scrollHost();
+    } else if (act === "link"){
+      fillForm({ slug: it.slug, office: it.office, owner: it.owner, role: it.role, mobile: it.mobile, tel: it.tel, regNo: it.regNo, biz: it.biz, addr: it.addr, theme: it.theme, pin: it.pin || "", sid: kind === "lib" ? it.sid : "" });
+      if (makeLink(true)) copyText(lastLink, "🔗 ‘" + it.office + "’ 전용 링크를 만들고 복사했습니다.");
+      scrollHost();
+    } else if (act === "dl"){
+      fillForm({ slug: it.slug, office: it.office, owner: it.owner, role: it.role, mobile: it.mobile, tel: it.tel, regNo: it.regNo, biz: it.biz, addr: it.addr, theme: it.theme, pin: it.pin || "", sid: kind === "lib" ? it.sid : "" });
+      if (!it.pin){ msg("⬇️ 파일로 내려받으려면 자그룹 관리자 PIN(" + PIN_TXT + ")을 입력해 주세요.", true); return; }
+      doDownload();
+      scrollHost();
+    }
+  }
+  function scrollHost(){
+    try { if (host && host.scrollIntoView) host.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e){}
+  }
+
+  function bindEvents(){
+    if (bound || !host) return;
+    bound = true;
+    host.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-sgact]") : null;
+      if (!b) return;
+      var act = b.getAttribute("data-sgact");
+      var kind = b.getAttribute("data-sgkind") || "seed";
+      var idx = parseInt(b.getAttribute("data-sgidx") || "-1", 10);
+      if (isNaN(idx) || idx < 0) return;
+      onItemAct(act, kind, idx);
+    });
+    var mk = $("wpsgMake"); if (mk) mk.addEventListener("click", function(){ makeLink(false); });
+    var cl = $("wpsgCopyLink"); if (cl) cl.addEventListener("click", copyLink);
+    var cm = $("wpsgCopyMsg"); if (cm) cm.addEventListener("click", copyMsg);
+    var dl = $("wpsgDl"); if (dl) dl.addEventListener("click", doDownload);
+    var sv = $("wpsgSave"); if (sv) sv.addEventListener("click", saveCurrent);
+    var cv = $("wpsgClear"); if (cv) cv.addEventListener("click", clearForm);
+    var bk = $("wpsgBackup"); if (bk) bk.addEventListener("click", backup);
+    var rb = $("wpsgRestoreBtn"), rf = $("wpsgRestoreFile");
+    if (rb && rf){
+      rb.addEventListener("click", function(){ rf.click(); });
+      rf.addEventListener("change", function(){
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var fr = new FileReader();
+        fr.onload = function(){
+          try {
+            var o = JSON.parse(String(fr.result || ""));
+            var arr = Array.isArray(o) ? o : (o && Array.isArray(o.items) ? o.items : null);
+            if (!arr) throw new Error("items 없음");
+            var n = arr.map(sanitizeItem).filter(Boolean);
+            if (!n.length) throw new Error("유효한 항목 없음");
+            var cur = loadLib();
+            var merged = cur.slice(), added = 0, upd = 0;
+            n.forEach(function(x){
+              var at = -1;
+              for (var i = 0; i < merged.length; i++){ if (merged[i].slug === x.slug){ at = i; break; } }
+              if (at >= 0){ x.sid = merged[at].sid; merged[at] = x; upd++; } else { merged.push(x); added++; }
+            });
+            if (!confirm("가져온 " + n.length + "개 항목을 현재 목록에 합칠까요? (새로 " + added + "개 · 갱신 " + upd + "개)")) return;
+            if (!saveLibItems(merged)) throw new Error("저장 실패");
+            renderLib();
+            msg("📥 " + n.length + "개 자그룹을 가져왔습니다 (새로 " + added + " · 갱신 " + upd + ").");
+          } catch (e){ msg("JSON을 읽지 못했습니다. 백업 파일 형식을 확인해 주세요.", true); }
+        };
+        fr.readAsText(f);
+        this.value = "";
+      });
+    }
+    var pv = $("wpsgPreview");
+    if (pv) pv.addEventListener("click", function(e){
+      if (!lastLink && !makeLink(true)){ e.preventDefault(); }
+    });
+    var sl = $("wpsgSlug");
+    if (sl) sl.addEventListener("input", function(){ this.value = String(this.value || "").toLowerCase().replace(/[^a-z0-9-]/g, ""); invalidateLink(); });
+    ["wpsgOffice", "wpsgOwner", "wpsgRole", "wpsgMobile", "wpsgTel", "wpsgRegNo", "wpsgBiz", "wpsgAddr", "wpsgTheme", "wpsgPin"].forEach(function(id){
+      var el = $(id);
+      if (el){ el.addEventListener("input", invalidateLink); el.addEventListener("change", invalidateLink); }
+    });
+  }
+
+  function initHost(){
+    injectCss("wpsgStyle", WPSG_CSS);
+    var h = IS_JANGMI ? document.getElementById("jmadmViewSg") : document.getElementById("wpsgHost");
+    if (!h) return false;
+    host = h;
+    if (!host.getAttribute("data-wpsg-init")){
+      host.innerHTML = markupHtml();
+      host.setAttribute("data-wpsg-init", "1");
+    }
+    bindEvents();
+    renderSeeds();
+    renderLib();
+    return true;
+  }
+
+  window.WANGPRO_SG = {
+    paint: function(){ if (!initHost()) return; renderLib(); },
+    refresh: function(){ renderLib(); },
+    open: function(){ if (initHost()) { try { host.scrollIntoView({ block: "start" }); } catch (e){} } }
+  };
+
+  /* ── 시작 ── */
+  function boot(){
+    var emb = window.WANGPRO_PARTNER_OVERRIDE_FROM === "embedded";
+    var ov = window.WANGPRO_PARTNER_OVERRIDE || parseOverride();
+    if (ov){
+      var n = normalize(ov);
+      if (ov._def) n._def = ov._def;
+      applyPartnerOverride(n, emb);
+    }
+    if (!IS_JANGMI) initHost();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+/* ══════════════════════════════════════════════════════════════════════════ WPSG:END ══════════════════════════════════════════════════════════════════════════ */
+
+</script>
+<!-- ══════════ 🧬 자그룹 앱 간편 생성·수정 (WPSG:END) ══════════ -->
 </body>
 </html>
