@@ -2004,6 +2004,350 @@ body.adm-open{overflow:hidden}
     <button type="button" class="rt-b" onclick="rcOpen('sim')"><span class="rt-ico" aria-hidden="true">📤</span><span>결과 카드</span></button>
   </nav>
 
+  <!-- ══════════ 📺 매일 업로드 쇼츠 갤러리 (ETFSHORTS:START) — 2026-12-19
+       · 목록 원본 : https://wangpro.kr/etf21-shorts-feed.json — 로드 시 ?v=Date.now() 로 fetch해 최신 쇼츠가 맨 앞에 자동 반영
+       · 매일 09:30 정기 작업은 유튜브 업로드 후 etf21-shorts-feed.json 맨 앞에 {id, title, date, tag}만 추가하면 됩니다 (index.html 수정 불필요)
+       · 서버 피드를 못 불러오면(오프라인 · 앱 미니앱) 아래 SEED가 그대로 보입니다. ══════════ -->
+  <style id="e21g-css">
+  /* ===== 📺 매일 업로드 쇼츠 갤러리 (복리 연구소 · 경마 대결 · 1·2·3배 비교) — 딥 에메랄드 × 샴페인 골드 ===== */
+  .e21g-sec{position:relative;overflow:hidden;margin:0 0 14px;padding:16px 14px 13px;border-radius:16px;
+    background:radial-gradient(520px 240px at 88% 0%,rgba(212,175,55,.22),transparent 68%),linear-gradient(160deg,#07241F,#0B322B 46%,#0D3B34 78%,#124A3F);
+    border:1.5px solid rgba(212,175,55,.62);color:#F4F0E2;color-scheme:only dark;forced-color-adjust:none;
+    box-shadow:0 14px 30px -20px rgba(8,41,35,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+  .e21g-sec::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(212,175,55,.05) 0 1px,transparent 1px 14px);pointer-events:none}
+  .e21g-sec::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#D4AF37 0%,#FFCDBC 50%,#D4AF37 100%);pointer-events:none}
+  .e21g-sec>*{position:relative;z-index:1}
+  .e21g-head{margin-bottom:9px}
+  .e21g-krow{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+  .e21g-krow>span{min-width:0}
+  .e21g-kicker{display:inline-flex;align-items:center;gap:5px;font-size:10.2px;font-weight:900;letter-spacing:.05em;color:#F3D878;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:4px 10px;background:rgba(212,175,55,.14);line-height:1.3}
+  .e21g-title{margin:7px 0 4px;font-size:clamp(18px,5.2vw,26px);font-weight:900;letter-spacing:-.04em;line-height:1.26;color:#FFF4D2;word-break:keep-all}
+  .e21g-title span{color:#E8CE86}
+  .e21g-sub{margin:0;font-size:11.8px;font-weight:700;color:#C7DBD1;line-height:1.55;word-break:keep-all}
+  .e21g-sub b{color:#FFE9A8;font-weight:900}
+  .e21g-live{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:10.2px;font-weight:900;color:#FFEFC2;background:rgba(11,50,42,.85);border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:5px 9px;white-space:nowrap}
+  .e21g-live i{width:6px;height:6px;border-radius:50%;background:#7CFFB2;animation:e21gPulse 2.1s infinite}
+  @keyframes e21gPulse{0%,100%{box-shadow:0 0 0 0 rgba(124,255,178,.75)}70%{box-shadow:0 0 0 6px rgba(124,255,178,0)}}
+  .e21g-tabs{display:flex;gap:6px;overflow-x:auto;padding:1px 1px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .e21g-tabs::-webkit-scrollbar{display:none}
+  .e21g-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:36px;border:1px solid rgba(212,175,55,.45);background:rgba(11,50,42,.62);color:#D9E9E1;border-radius:999px;padding:7px 12px;font-family:inherit;font-size:11.5px;font-weight:900;line-height:1.2;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .e21g-tab em{font-style:normal;font-size:10px;font-weight:900;opacity:.8}
+  .e21g-tab.on{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);color:#1F2A0A;border-color:#F3D878}
+  .e21g-tab:focus-visible{outline:2px solid #F3D878;outline-offset:2px}
+  .e21g-rail{display:flex;gap:11px;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:rgba(212,175,55,.6) transparent}
+  .e21g-rail::-webkit-scrollbar{height:6px}
+  .e21g-rail::-webkit-scrollbar-thumb{background:rgba(212,175,55,.55);border-radius:999px}
+  .e21g-empty{margin:0;padding:22px 10px;font-size:12px;font-weight:800;color:#C7DBD1}
+  .e21g-card{flex:0 0 auto;width:clamp(152px,42vw,190px);scroll-snap-align:start;display:flex;flex-direction:column;padding:0;margin:0;border:1.5px solid rgba(212,175,55,.55);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#0F3F36,#092A24);color:#F4F0E2;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 16px 30px -18px rgba(0,0,0,.85);-webkit-tap-highlight-color:transparent;transition:transform .18s ease,border-color .18s ease}
+  .e21g-card:active{transform:scale(.97)}
+  .e21g-card:focus-visible{outline:2px solid #F3D878;outline-offset:2px}
+  .e21g-thumb{position:relative;display:block;width:100%;aspect-ratio:9/16;background:#031712;overflow:hidden}
+  .e21g-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s ease}
+  .e21g-card:hover .e21g-thumb img{transform:scale(1.04)}
+  .e21g-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,20,17,.05) 0%,rgba(3,20,17,0) 40%,rgba(3,20,17,.74) 100%);pointer-events:none}
+  .e21g-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(8,41,35,.82);border:1.5px solid #F3D878;color:#FFEFC2;font-size:16px;padding-left:3px;box-shadow:0 8px 22px -8px rgba(0,0,0,.9);z-index:2}
+  .e21g-pill{position:absolute;left:7px;top:7px;z-index:2;font-size:9.8px;font-weight:900;letter-spacing:-.02em;color:#1F2A0A;background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-radius:999px;padding:3px 8px;line-height:1.3;max-width:calc(100% - 14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px -2px rgba(0,0,0,.6)}
+  .e21g-pill.race{background:linear-gradient(145deg,#FFF3C4,#F3C64F 48%,#D4AF37);color:#241B02}
+  .e21g-pill.lev{background:linear-gradient(145deg,#FFE6DA,#FFCDBC 48%,#E9B28C);color:#3A1A10}
+  .e21g-pill.plain{background:rgba(8,41,35,.86);color:#FFEFC2;border:1px solid rgba(212,175,55,.62)}
+  .e21g-date{position:absolute;right:7px;bottom:7px;z-index:2;font-size:9.5px;font-weight:900;color:#FFEFC2;background:rgba(8,41,35,.82);border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:2px 7px;line-height:1.35;letter-spacing:.01em}
+  .e21g-info{display:flex;flex-direction:column;gap:4px;padding:9px 10px 11px;min-height:66px}
+  .e21g-info b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:900;line-height:1.42;letter-spacing:-.02em;color:#FFF4D2;word-break:keep-all}
+  .e21g-info small{font-size:10px;font-weight:800;color:#E8CE86}
+  .e21g-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:1px}
+  .e21g-all{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:11.5px;font-weight:900;color:#FFEFC2;background:linear-gradient(180deg,#155A4C,#0B322A);border:1px solid rgba(212,175,55,.6);border-radius:10px;padding:9px 12px;min-height:40px}
+  .e21g-all:active{transform:translateY(1px)}
+  .e21g-note{flex:1 1 220px;margin:0;font-size:10px;font-weight:700;color:#9DB5AA;line-height:1.55;word-break:keep-all}
+
+  /* 9:16 세로 유튜브 임베드 모달 */
+  .e21g-ov{position:fixed;inset:0;z-index:10095;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(3,20,17,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .e21g-ov[hidden]{display:none!important}
+  body.e21g-open{overflow:hidden}
+  .e21g-box{width:100%;max-width:420px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);display:flex;flex-direction:column;background:linear-gradient(170deg,#0C372F,#082923 70%,#06201B);border:2px solid #D4AF37;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.9);color:#F4F0E2}
+  .e21g-box-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:rgba(212,175,55,.12);border-bottom:1px solid rgba(212,175,55,.32)}
+  .e21g-box-head b{min-width:0;font-size:13px;font-weight:900;color:#FFF0BE;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .e21g-x{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1}
+  .e21g-stage{flex:0 1 auto;min-height:0;display:flex;justify-content:center;padding:10px 10px 8px;background:#031712}
+  .e21g-frame{position:relative;height:min(62vh,600px,calc((100vw - 44px) * 16 / 9));aspect-ratio:9/16;max-width:100%;border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,55,.45);background:#000}
+  .e21g-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .e21g-meta{flex:0 0 auto;padding:9px 12px 4px}
+  .e21g-mtag{display:inline-block;font-size:10px;font-weight:900;color:#1F2A0A;background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-radius:999px;padding:2px 8px;margin-bottom:4px}
+  .e21g-meta p{margin:0;font-size:12.5px;font-weight:900;line-height:1.45;color:#FFF4D2;letter-spacing:-.02em;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .e21g-cta{flex:0 0 auto;display:flex;gap:7px;padding:9px 12px calc(12px + env(safe-area-inset-bottom))}
+  .e21g-cta a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border-radius:11px;padding:12px 8px;min-height:46px;font-size:12.5px;font-weight:900;letter-spacing:-.02em;line-height:1.25;text-align:center}
+  .e21g-cta .yt{background:#fff;color:#0D3B34;border:1.5px solid #D4AF37}
+  .e21g-cta a:active{transform:translateY(1px)}
+  @media(min-width:720px){.e21g-card{width:198px}}
+  @media(prefers-reduced-motion:reduce){.e21g-card,.e21g-thumb img{transition:none}.e21g-live i{animation:none}}
+  @media print{.e21g-ov{display:none!important}}
+  </style>
+
+  <section class="e21g-sec" id="etf21ShortsGallery" aria-labelledby="e21gTitle">
+    <div class="e21g-head">
+      <div class="e21g-krow">
+        <span class="e21g-kicker">📺 DAILY SHORTS · 매일 9시 30분 업로드</span>
+        <span class="e21g-live"><i aria-hidden="true"></i>매일 업데이트</span>
+      </div>
+      <h2 class="e21g-title" id="e21gTitle">매일 올라오는 <span>복리 연구소 쇼츠</span></h2>
+      <p class="e21g-sub"><b>🏇 경마 대결</b> · <b>📊 1·2·3배 비교</b> — 매일 오전 9시 30분, 새 쇼츠가 이 갤러리 맨 앞에 올라옵니다. 카드를 누르면 앱 안에서 바로 재생돼요.</p>
+    </div>
+    <div class="e21g-tabs" id="e21gTabs" role="tablist" aria-label="쇼츠 태그별 보기"></div>
+    <div class="e21g-rail" id="e21gRail" role="list" aria-label="매일 업로드 복리 연구소 쇼츠 목록"></div>
+    <div class="e21g-foot">
+      <a class="e21g-all" id="e21gYtAll" href="https://www.youtube.com/@etf21TV/shorts" target="_blank" rel="noopener">▶ 유튜브 @etf21TV 쇼츠 전체 보기</a>
+      <p class="e21g-note">※ 유튜브 @etf21TV에 공개 업로드된 학습용 영상입니다. 과거 데이터 기반 모의 시뮬레이션이며 수익을 보장하지 않고 투자 권유가 아닙니다.</p>
+    </div>
+  </section>
+
+  <!-- 📺 복리 연구소 쇼츠 재생 모달 (9:16 세로 유튜브 임베드 · 앱 안에서 바로 재생 + 유튜브에서 보기) -->
+  <div class="e21g-ov" id="e21gModal" hidden role="dialog" aria-modal="true" aria-labelledby="e21gModalTitle">
+    <div class="e21g-box" role="document">
+      <div class="e21g-box-head">
+        <b id="e21gModalTitle">📺 복리 연구소 쇼츠</b>
+        <button type="button" class="e21g-x" id="e21gClose" aria-label="닫기">✕</button>
+      </div>
+      <div class="e21g-stage">
+        <div class="e21g-frame"><iframe id="e21gFrame" title="유튜브 쇼츠 재생" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      </div>
+      <div class="e21g-meta">
+        <span class="e21g-mtag" id="e21gMTag"></span>
+        <p id="e21gCap"></p>
+      </div>
+      <div class="e21g-cta">
+        <a class="yt" id="e21gYt" href="#" target="_blank" rel="noopener">📺 유튜브에서 보기</a>
+      </div>
+    </div>
+  </div>
+
+  <script id="e21g-js">
+  /* ===== 📺 매일 업로드 쇼츠 갤러리 (복리 연구소 · 경마 대결 · 1·2·3배 비교) — E21GALLERY ===== */
+  (function(){
+    "use strict";
+    var FEED_URL = "https://wangpro.kr/etf21-shorts-feed.json";
+    var FEED_URL_LOCAL = "../etf21-shorts-feed.json";   /* 같은 저장소의 상대 경로(백업) */
+    /* 폴백 시드 — 피드를 못 불러와도(오프라인 · 앱 미니앱 · 캐시 오류) 이미 공개 확인된 영상은 항상 보입니다 (2026-12-19 oEmbed 200 확인) */
+    var SEED = [
+      { id:"mxywoS9GMTo", title:"2010년부터 매월 10만 원, 코스피 1·2·3배 비교!", date:"2026-12-16", tag:"1·2·3배 비교" },
+      { id:"51ghtUhbK1k", title:"나스닥 1배·2배·3배에 매월 20만 원 16년, 결과는 8배 차이", date:"2026-12-15", tag:"1·2·3배 비교" },
+      { id:"zQ2ZhlYGw0A", title:"엔비디아 1·2·3배에 매월 10만 원, 2010년부터 적립했다면?", date:"2026-12-15", tag:"1·2·3배 비교" },
+      { id:"sDCe8m9vpp0", title:"삼성전자 2010년부터 매월 10만 원 적립했다면?", date:"2026-12-14", tag:"적립 복리" },
+      { id:"MqYV4CcRI-8", title:"주식의 신도 적립을 이길 수 없다", date:"2026-12-14", tag:"적립 복리" },
+      { id:"X_I6u3snanw", title:"매월 10만 원씩 반도체 3배(SOXL)를 적립했다면? 30초 복리 결과!", date:"2026-12-13", tag:"레버리지 적립" }
+    ];
+    var list = [];
+    var source = "seed";       /* seed | feed */
+    var curTag = "";
+    var lastFetch = 0;
+    var lastFocus = null;
+
+    function $(id){ return document.getElementById(id); }
+    function esc(s){
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+        return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+      });
+    }
+    function parseId(v){
+      v = String(v == null ? "" : v).trim();
+      if (!v) return "";
+      var m;
+      if ((m = v.match(/youtu\.be\/([A-Za-z0-9_-]{11})/))) return m[1];
+      if ((m = v.match(/[?&]v=([A-Za-z0-9_-]{11})/))) return m[1];
+      if ((m = v.match(/\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{11})/))) return m[1];
+      if (/^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+      return "";
+    }
+    function fmtDate(s){
+      var m = String(s || "").match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (!m) return String(s || "").trim().slice(0, 16);
+      return m[1] + "." + (m[2].length < 2 ? "0" + m[2] : m[2]) + "." + (m[3].length < 2 ? "0" + m[3] : m[3]);
+    }
+    function sanitize(arr){
+      var out = [], seen = {};
+      if (!Array.isArray(arr)) return out;
+      arr.forEach(function(x){
+        if (!x || typeof x !== "object") return;
+        var id = parseId(x.id || x.url || x.videoId || "");
+        if (!id || seen[id]) return;
+        seen[id] = 1;
+        out.push({
+          id: id,
+          title: String(x.title || "").replace(/\s*#shorts\s*$/i, "").trim().slice(0, 120) || "복리 연구소 쇼츠",
+          date: String(x.date || "").trim().slice(0, 10),
+          tag: String(x.tag || "").trim().slice(0, 20)
+        });
+      });
+      return out;
+    }
+    function clone(o){ return JSON.parse(JSON.stringify(o)); }
+    function tagCls(t){
+      t = String(t || "");
+      if (/경마/.test(t)) return " race";
+      if (/배|비교/.test(t)) return " lev";
+      if (!t || /복리|적립|레버리지/.test(t)) return " plain";
+      return " plain";
+    }
+    function tagIcon(t){
+      t = String(t || "");
+      if (/경마/.test(t)) return "🏇 ";
+      if (/배|비교/.test(t)) return "📊 ";
+      return "";
+    }
+    function tagOf(it){ return it.tag || "복리 연구소 쇼츠"; }
+
+    function buildTabs(){
+      var tabs = $("e21gTabs");
+      if (!tabs) return;
+      var tags = [], seen = {};
+      list.forEach(function(it){
+        var t = it.tag || "";
+        if (!t) return;
+        if (!seen[t]){ seen[t] = 1; tags.push(t); }
+      });
+      if (tags.length < 2){ tabs.innerHTML = ""; tabs.style.display = "none"; return; }
+      tabs.style.display = "flex";
+      if (curTag && !seen[curTag]) curTag = "";
+      var html = '<button type="button" class="e21g-tab' + (curTag === "" ? " on" : "") + '" role="tab" aria-selected="' + (curTag === "" ? "true" : "false") + '" data-e21g-tag="">전체 <em>' + list.length + '</em></button>';
+      tags.forEach(function(t){
+        var n = 0;
+        list.forEach(function(it){ if (it.tag === t) n++; });
+        html += '<button type="button" class="e21g-tab' + (curTag === t ? " on" : "") + '" role="tab" aria-selected="' + (curTag === t ? "true" : "false") + '" data-e21g-tag="' + esc(t) + '">' + esc(tagIcon(t) + t) + ' <em>' + n + '</em></button>';
+      });
+      tabs.innerHTML = html;
+    }
+
+    function render(){
+      var rail = $("e21gRail");
+      if (!rail) return;
+      var items = list.filter(function(it){ return !curTag || it.tag === curTag; });
+      if (!items.length){
+        rail.innerHTML = '<p class="e21g-empty">아직 등록된 영상이 없습니다. 매일 오전 9시 30분에 새로운 복리 연구소 쇼츠가 올라옵니다.</p>';
+        return;
+      }
+      rail.innerHTML = items.map(function(it){
+        var thumb = "https://i.ytimg.com/vi/" + encodeURIComponent(it.id) + "/hqdefault.jpg";
+        return '<button type="button" class="e21g-card" role="listitem" data-id="' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 영상 재생">' +
+          '<span class="e21g-thumb">' +
+            (it.tag ? '<span class="e21g-pill' + tagCls(it.tag) + '">' + esc(it.tag) + '</span>' : '') +
+            '<img src="' + thumb + '" alt="' + esc(it.title) + ' 유튜브 쇼츠 썸네일" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+            '<span class="e21g-play" aria-hidden="true">▶</span>' +
+            (it.date ? '<span class="e21g-date">' + esc(fmtDate(it.date)) + '</span>' : '') +
+          '</span>' +
+          '<span class="e21g-info"><b>' + esc(it.title) + '</b><small>📺 매일 업로드 쇼츠</small></span>' +
+        '</button>';
+      }).join("");
+    }
+
+    function applyFeed(o){
+      var arr = Array.isArray(o) ? o : (o && (o.shorts || o.items || o.videos) ? (o.shorts || o.items || o.videos) : null);
+      var clean = sanitize(arr || []);
+      if (!clean.length) return false;
+      list = clean;
+      source = "feed";
+      buildTabs();
+      render();
+      return true;
+    }
+    function fetchFeed(force){
+      if (!force && Date.now() - lastFetch < 45000) return;
+      lastFetch = Date.now();
+      if (typeof fetch !== "function") return;
+      var urls = [FEED_URL + "?v=" + Date.now(), FEED_URL_LOCAL + "?v=" + Date.now()];
+      function tryOne(i){
+        if (i >= urls.length) return;
+        fetch(urls[i], { cache: "no-store" })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(o){ if (o && applyFeed(o)) return; tryOne(i + 1); })
+          .catch(function(){ tryOne(i + 1); });
+      }
+      tryOne(0);
+    }
+
+    /* ── 9:16 세로 유튜브 임베드 모달 ── */
+    function openModal(id){
+      var it = null, i;
+      for (i = 0; i < list.length; i++) if (list[i].id === id){ it = list[i]; break; }
+      if (!it) return;
+      var ov = $("e21gModal"), fr = $("e21gFrame");
+      if (!ov || !fr) return;
+      lastFocus = document.activeElement;
+      if ($("e21gMTag")){
+        $("e21gMTag").textContent = it.tag || "복리 연구소 쇼츠";
+        $("e21gMTag").style.display = "inline-block";
+      }
+      if ($("e21gCap")) $("e21gCap").textContent = it.title;
+      if ($("e21gYt")) $("e21gYt").href = "https://www.youtube.com/shorts/" + encodeURIComponent(it.id);
+      fr.src = "https://www.youtube.com/embed/" + encodeURIComponent(it.id) + "?autoplay=1&rel=0&playsinline=1";
+      ov.hidden = false;
+      document.body.classList.add("e21g-open");
+      setTimeout(function(){ try { if ($("e21gClose")) $("e21gClose").focus({ preventScroll: true }); } catch (e){} }, 40);
+    }
+    function closeModal(){
+      var ov = $("e21gModal"), fr = $("e21gFrame");
+      if (!ov || ov.hidden) return;
+      ov.hidden = true;
+      if (fr) fr.src = "about:blank";
+      document.body.classList.remove("e21g-open");
+      if (lastFocus && lastFocus.focus){ try { lastFocus.focus({ preventScroll: true }); } catch (e){} }
+      lastFocus = null;
+    }
+
+    function init(){
+      list = clone(SEED);
+      source = "seed";
+      buildTabs();
+      render();
+
+      var rail = $("e21gRail");
+      if (rail) rail.addEventListener("click", function(e){
+        var card = e.target && e.target.closest ? e.target.closest(".e21g-card") : null;
+        if (!card) return;
+        openModal(card.getAttribute("data-id"));
+      });
+      /* 썸네일 로드 실패 → 기본 해상도 썸네일로 한 번 더 시도 */
+      if (rail) rail.addEventListener("error", function(e){
+        var img = e.target;
+        if (img && img.tagName === "IMG" && !img.getAttribute("data-fb")){
+          img.setAttribute("data-fb", "1");
+          img.src = img.src.replace(/\/hqdefault\.jpg/, "/mqdefault.jpg");
+        }
+      }, true);
+
+      var tabs = $("e21gTabs");
+      if (tabs) tabs.addEventListener("click", function(e){
+        var b = e.target && e.target.closest ? e.target.closest("[data-e21g-tag]") : null;
+        if (!b) return;
+        curTag = b.getAttribute("data-e21g-tag") || "";
+        buildTabs();
+        render();
+        var r2 = $("e21gRail");
+        if (r2) r2.scrollLeft = 0;
+      });
+
+      if ($("e21gClose")) $("e21gClose").addEventListener("click", closeModal);
+      var ov = $("e21gModal");
+      if (ov) ov.addEventListener("click", function(e){ if (e.target === ov) closeModal(); });
+      document.addEventListener("keydown", function(e){ if (e.key === "Escape" || e.keyCode === 27) closeModal(); });
+
+      /* 서버 피드(etf21-shorts-feed.json) — 매일 09:30 업로드분이 맨 앞에 자동 반영 */
+      fetchFeed(true);
+      document.addEventListener("visibilitychange", function(){
+        if (document.visibilityState === "visible") fetchFeed(false);
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+
+    window.E21GALLERY = {
+      get: function(){ return { source: source, tag: curTag, shorts: clone(list) }; },
+      parseId: parseId,
+      refreshFeed: function(){ lastFetch = 0; return fetchFeed(true); },
+      open: openModal,
+      close: closeModal
+    };
+  })();
+  </script>
+  <!-- ══════════ 📺 매일 업로드 쇼츠 갤러리 (ETFSHORTS:END) ══════════ -->
+
   <!-- 🎓 왕교수 무료 주식·재테크 강의 신청 — 세 번째 핵심 업무 (2026-12-18 복원) -->
   <section class="wpl-card" id="lectureSection" aria-labelledby="wplTitle">
     <div class="wpl-top">
