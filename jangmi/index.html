@@ -858,6 +858,11 @@
   .psb-tel{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
     background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#EAF3EC;
     font-size:11.4px;font-weight:900;padding:9px 10px;border-radius:11px}
+  @media(max-width:600px){
+  .psb-acts{flex-wrap:wrap}
+  .psb-go{flex:1 1 100%}
+  .psb-tel{flex:1 1 calc(50% - 3px);justify-content:center;min-width:0;font-size:10.5px;padding:9px 5px}
+  }
   .psb-sub{position:relative;display:flex;gap:6px;margin-top:6px}
   .psb-inq{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
     background:rgba(255,255,255,.05);border:1px dashed rgba(212,175,55,.45);color:#F6E4B4;
@@ -2470,7 +2475,7 @@ window.OFFICE_CONFIG = {
     <span class="psb-slim-badge" id="psbSlimBadge">🏷️ 분양 안내</span>
     <span class="psb-slim-txt"><b id="psbSlimTitle">분양 안내</b><i id="psbSlimCond"></i></span>
   </a>
-  <a class="psb-slim-go" id="psbSlimGo" hidden></a>
+  <a class="psb-slim-go" id="psbSlimGo" href="https://wangpro.kr/">분양 보기</a>
 </div>
 <!-- 🏷️ 분양 배너 (PRESALE:END) -->
 
@@ -12073,8 +12078,24 @@ try{ if (document.body.classList.contains("jm-admin")) jmPaintHeld(); }catch(e){
              note 법정 유의사항 각주 / ctaText·ctaHref 자세히 보기 버튼 / tel·telText 상담 전화
              inqText 상담 접수(문의 폼으로 이동) / slimCond 스크롤 시 슬림 바에 보일 한 줄
    ══════════════════════════════════════════════════════════════════════════ */
-var PRESALE_BANNERS = [];
-/* 2026-12-18 : 중흥앱(https://wangpro.kr/)과 분리 — 장미부동산 매물판 상단 우미린 분양 배너 제거 */
+var PRESALE_BANNERS = [
+  {
+    id: "umilynn-soje-2026",
+    badge: "분양 안내",
+    title: "여수 소제지구 중흥S-클래스 우미린",
+    summary: "전용 84·109·135㎡ · 총 1,679세대 · 분양가상한제",
+    chips: ["계약금 1,000만 원(입주까지 정액)", "발코니 확장비 20%(84㎡ 160만 원) · 인지세 75,000원", "중도금 무이자* 60%·6회 분납(대출 알선 시)", "잔여 세대 선착순"],
+    note: "※ 계약금 1,000만 원은 입주까지 정액이며, 계약 시 발코니 확장비 20%(84㎡ 기준 1,600,000원)와 인지세(84㎡ 기준 75,000원 · 공급가 구간에 따라 달라질 수 있음)가 계약금과 별도로 듭니다. 중도금 무이자(60%·6회 분납)는 지정 금융기관 대출 알선 시 적용 · 보증수수료는 계약자 부담 · 만 19세 이상 · 2026.4.24 입주자모집공고 기준",
+    ctaText: "분양 안내 보기 →",
+    ctaHref: "https://wangpro.kr/",
+    tel: "061-684-2220",
+    telText: "장미부동산 061-684-2220",
+    tel2: "010-4605-2925",
+    tel2Text: "유옥 대표 010-4605-2925",
+    inqText: "[소제지구] 중흥S-클래스 우미린 분양 상담",
+    slimCond: "계약금 1,000만 원(입주까지) · 발코니 20% · 인지세 75,000원 · 중도금 무이자*"
+  }
+];
 (function(){
   "use strict";
   var track = document.getElementById("psbTrack");
@@ -12129,6 +12150,11 @@ var PRESALE_BANNERS = [];
       tel.href = "tel:" + String(b.tel).replace(/[^0-9+]/g, "");
       acts.appendChild(tel);
     }
+    if (b.tel2){
+      var tel2 = el("a", "psb-tel", "📞 " + (b.tel2Text || b.tel2));
+      tel2.href = "tel:" + String(b.tel2).replace(/[^0-9+]/g, "");
+      acts.appendChild(tel2);
+    }
     card.appendChild(acts);
 
     if (b.inqText){
@@ -12153,7 +12179,7 @@ var PRESALE_BANNERS = [];
     if (slimBadge) slimBadge.textContent = "🏷️ " + (b.badge || "분양 안내");
     if (slimTitle) slimTitle.textContent = b.title;
     if (slimCond) slimCond.textContent = b.slimCond || b.summary || "";
-    if (slimGo){ slimGo.hidden = false; slimGo.href = b.ctaHref || "#"; slimGo.textContent = b.ctaText || "자세히 보기"; }
+    if (slimGo) slimGo.href = b.ctaHref || "#";
   }
   setSlim(list[0]);
 
