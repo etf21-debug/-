@@ -1774,6 +1774,28 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
     </div>
   </section>
 
+  <!-- ══════════ 📺 매일 업로드 영상(우미린 분양 쇼츠) 갤러리 (UMISHORTS:START) — 2026-12-19
+       · 목록 원본 : 루트 shorts-feed.json (매일 08시 정기 작업이 새 영상을 맨 앞에 추가)
+       · 불러오기 실패 시 아래 스크립트의 SEED가 그대로 보입니다. ══════════ -->
+  <section id="umiShorts" class="ush-sec" aria-labelledby="ushTitle">
+    <div class="wrap">
+      <div class="ush-head reveal">
+        <div>
+          <span class="ush-kicker">📺 DAILY SHORTS · 매일 오전 8시 업로드</span>
+          <h2 id="ushTitle">매일 올라오는 <span>우미린 분양 쇼츠</span></h2>
+          <p class="ush-sub">여수 소제지구 중흥S-클래스 우미린 입지·계약 조건·절세 정보를 30초 영상으로 빠르게 확인하고, 중흥앱 안에서 바로 재생해 보세요.</p>
+        </div>
+        <span class="ush-live"><i aria-hidden="true"></i>매일 업데이트</span>
+      </div>
+      <div class="ush-rail" id="ushRail" role="list" aria-label="매일 업로드 영상 목록"></div>
+      <div class="ush-foot">
+        <a class="ush-all" id="ushChannel" href="https://www.youtube.com/@etf21TV/shorts" target="_blank" rel="noopener">▶ 유튜브 @etf21TV 쇼츠 전체 보기</a>
+        <p class="ush-note">※ 영상은 유튜브 @etf21TV에 공개 업로드된 영상이며, 목록은 매일 새 업로드 영상이 맨 앞에 자동으로 추가됩니다. 영상 속 조건은 촬영 시점 기준이며 최신 분양 조건은 유옥 팀장 상담으로 확인해 주세요.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ══════════ 📺 매일 업로드 영상 갤러리 (UMISHORTS:END) ══════════ -->
+
   <!-- ── 고객이 가장 많이 묻는 3가지 ── -->
   <section id="core">
     <div class="wrap">
@@ -4309,6 +4331,292 @@ window.setTime = function (v) {
   window.addEventListener('afterprint', function(){ document.documentElement.classList.remove('umiLock'); });
 })();
 </script>
+<!-- ══════════ 📺 매일 업로드 영상(우미린 분양 쇼츠) 피드 · 라이트박스 플레이어 (UMISHORTS:START) ══════════
+     · 목록 원본 : https://wangpro.kr/shorts-feed.json — 페이지 로드 시 ?v=Date.now() 로 fetch해 최신 업로드 영상이 맨 앞에 자동 반영
+     · 매일 08시 정기 작업은 유튜브 업로드 후 shorts-feed.json 맨 앞에 {id, title, date, tag}만 추가하면 됩니다 (index.html 수정 불필요)
+     · 서버 피드를 못 불러오면(오프라인·file://) SEED가 그대로 보입니다. 관리자 모드(localStorage) 편집이 있으면 그것이 우선입니다. -->
+<style id="umiShortsStyle">
+/* ===== 📺 매일 업로드 영상(우미린 분양 쇼츠) — 딥 에메랄드 × 샴페인 골드 ===== */
+.ush-sec{position:relative;background:radial-gradient(520px 240px at 88% 0%,rgba(212,175,55,.20),transparent 68%),linear-gradient(160deg,#07241F,#0B322B 46%,#0D3B34 78%,#124A3F);color:#F4F0E2;padding:32px 0 28px;border-top:3px solid #D4AF37;border-bottom:1px solid rgba(212,175,55,.35);overflow:hidden}
+.ush-sec::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(212,175,55,.05) 0 1px,transparent 1px 14px);pointer-events:none}
+.ush-sec .wrap{position:relative}
+.ush-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ush-head > div{min-width:0}
+.ush-kicker{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;letter-spacing:.06em;color:#F3D878;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:4px 10px;background:rgba(212,175,55,.14);line-height:1.3}
+.ush-head h2{margin:8px 0 4px;font-size:clamp(19px,5.4vw,27px);font-weight:900;letter-spacing:-.04em;line-height:1.28;color:#FFF4D2;word-break:keep-all}
+.ush-head h2 span{color:#E8CE86}
+.ush-sub{margin:0;font-size:12.5px;font-weight:700;color:#C7DBD1;line-height:1.55;word-break:keep-all}
+.ush-live{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;color:#FFEFC2;background:rgba(11,50,42,.85);border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.ush-live i{width:6px;height:6px;border-radius:50%;background:#7CFFB2;animation:umiAiPulse 2.1s infinite}
+.ush-rail{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:rgba(212,175,55,.6) transparent}
+.ush-rail::-webkit-scrollbar{height:6px}
+.ush-rail::-webkit-scrollbar-thumb{background:rgba(212,175,55,.55);border-radius:999px}
+.ush-empty{margin:0;padding:22px 10px;font-size:12px;font-weight:800;color:#C7DBD1}
+.ush-card{flex:0 0 auto;width:clamp(150px,42vw,188px);scroll-snap-align:start;display:flex;flex-direction:column;padding:0;margin:0;border:1.5px solid rgba(212,175,55,.55);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#0F3F36,#092A24);color:#F4F0E2;font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 16px 30px -18px rgba(0,0,0,.85);-webkit-tap-highlight-color:transparent;transition:transform .18s ease,border-color .18s ease}
+.ush-card:active{transform:scale(.97)}
+.ush-card:focus-visible{outline:2px solid #F3D878;outline-offset:2px}
+.ush-thumb{position:relative;display:block;width:100%;aspect-ratio:9/16;background:#031712;overflow:hidden}
+.ush-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .35s ease}
+.ush-card:hover .ush-thumb img{transform:scale(1.04)}
+.ush-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,20,17,.05) 0%,rgba(3,20,17,0) 42%,rgba(3,20,17,.72) 100%);pointer-events:none}
+.ush-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(8,41,35,.82);border:1.5px solid #F3D878;color:#FFEFC2;font-size:16px;padding-left:3px;box-shadow:0 8px 22px -8px rgba(0,0,0,.9);z-index:2}
+.ush-pill{position:absolute;left:7px;top:7px;z-index:2;font-size:9.5px;font-weight:900;letter-spacing:-.02em;color:#1F2A0A;background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-radius:999px;padding:3px 7px;line-height:1.25;max-width:calc(100% - 14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ush-date{position:absolute;right:7px;bottom:7px;z-index:2;font-size:9.5px;font-weight:900;color:#FFEFC2;background:rgba(8,41,35,.82);border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:2px 7px;line-height:1.35;letter-spacing:.01em}
+.ush-info{display:flex;flex-direction:column;gap:4px;padding:9px 10px 11px;min-height:64px}
+.ush-info b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:900;line-height:1.42;letter-spacing:-.02em;color:#FFF4D2;word-break:keep-all}
+.ush-info small{font-size:10px;font-weight:800;color:#E8CE86}
+.ush-foot{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:2px}
+.ush-all{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:11.5px;font-weight:900;color:#FFEFC2;background:linear-gradient(180deg,#155A4C,#0B322A);border:1px solid rgba(212,175,55,.6);border-radius:10px;padding:8px 11px}
+.ush-all:active{transform:translateY(1px)}
+.ush-note{margin:0;max-width:760px;font-size:10px;font-weight:700;color:#9DB5AA;line-height:1.55;word-break:keep-all}
+
+/* 라이트박스 플레이어 모달 */
+.ush-ov{position:fixed;inset:0;z-index:10095;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(3,20,17,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ush-ov[hidden]{display:none!important}
+.ush-box{width:100%;max-width:420px;display:flex;flex-direction:column;background:linear-gradient(170deg,#0C372F,#082923 70%,#06201B);border:2px solid #D4AF37;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.9);color:#F4F0E2}
+.ush-box-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:rgba(212,175,55,.12);border-bottom:1px solid rgba(212,175,55,.32)}
+.ush-box-head b{font-size:13px;font-weight:900;color:#FFF0BE;letter-spacing:-.02em}
+.ush-x{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1}
+.ush-stage{flex:0 0 auto;display:flex;justify-content:center;padding:10px 10px 8px;background:#031712}
+.ush-frame{position:relative;height:min(60vh,560px,calc((100vw - 44px) * 16 / 9));aspect-ratio:9/16;max-width:100%;border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,55,.45);background:#000}
+.ush-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.ush-meta{flex:0 0 auto;padding:9px 12px 4px}
+.ush-meta .ush-mtag{display:inline-block;font-size:10px;font-weight:900;color:#1F2A0A;background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-radius:999px;padding:2px 8px;margin-bottom:4px}
+.ush-meta p{margin:0;font-size:12.5px;font-weight:900;line-height:1.45;color:#FFF4D2;letter-spacing:-.02em;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ush-cta{flex:0 0 auto;display:flex;gap:7px;padding:9px 12px calc(12px + env(safe-area-inset-bottom))}
+.ush-cta a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border-radius:11px;padding:11px 8px;font-size:11.5px;font-weight:900;letter-spacing:-.02em;line-height:1.25;text-align:center}
+.ush-cta .yt{background:#fff;color:#0D3B34;border:1.5px solid #D4AF37}
+.ush-cta .sms{background:linear-gradient(180deg,#155A4C,#0B322A);color:#FFEFC2;border:1.5px solid rgba(212,175,55,.7)}
+.ush-cta a:active{transform:translateY(1px)}
+@media(min-width:720px){.ush-card{width:196px}}
+@media(prefers-reduced-motion:reduce){.ush-card,.ush-thumb img{transition:none}.ush-live i{animation:none}}
+@media print{.ush-ov{display:none!important}}
+</style>
+
+<div class="ush-ov" id="ushModal" hidden role="dialog" aria-modal="true" aria-labelledby="ushModalTitle">
+  <div class="ush-box">
+    <div class="ush-box-head">
+      <b id="ushModalTitle">📺 우미린 분양 쇼츠</b>
+      <button type="button" class="ush-x" id="ushClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="ush-stage">
+      <div class="ush-frame"><iframe id="ushFrame" title="유튜브 쇼츠 재생" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    </div>
+    <div class="ush-meta">
+      <span class="ush-mtag" id="ushMTag"></span>
+      <p id="ushCap"></p>
+    </div>
+    <div class="ush-cta">
+      <a class="yt" id="ushYt" href="#" target="_blank" rel="noopener">📺 유튜브에서 보기</a>
+      <a class="sms" id="ushSms" href="#">💬 이 영상 보고 문자 문의</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== 📺 매일 업로드 영상(우미린 분양 쇼츠) 피드 · 갤러리 · 라이트박스 (UMISHORTS) ===== */
+(function(){
+  "use strict";
+  var FEED_URL = "shorts-feed.json";
+  var LOCAL_KEY = "wangpro_umilynn_shorts_v1";
+  var SMS_TO = "01046052925";          /* 유옥 팀장 */
+  /* 폴백 시드 — shorts-feed.json을 못 불러와도(오프라인·캐시 오류) 이미 공개 확인된 영상은 항상 보입니다 */
+  var SEED = [
+    { id:"xlzFH1HklKE", title:"여수산단 3040 직장인이 계산기부터 두드리는 이유｜계약금 1,000만·중도금 전액 무이자", date:"2026-12-18", tag:"여수산단 3040" },
+    { id:"9TriWoptZ4M", title:"61세 왕교수, AI 비서한테 여수 아파트 시켜봤다｜급매 112건·우미린 4억 6,250만", date:"2026-12-15", tag:"AI 비서·매물" },
+    { id:"5j_3rJdCaYc", title:"여수 소제지구 중흥S-클래스 우미린 5분 총정리｜계약금 1,000만·중도금 이자 0원", date:"2026-12-14", tag:"5분 총정리" }
+  ];
+  var list = [];
+  var source = "seed";     /* seed | feed | local */
+  var lastFetch = 0;
+  var lastFocus = null;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function parseId(v){
+    v = String(v == null ? "" : v).trim();
+    if (!v) return "";
+    var m;
+    if ((m = v.match(/youtu\.be\/([A-Za-z0-9_-]{11})/))) return m[1];
+    if ((m = v.match(/[?&]v=([A-Za-z0-9_-]{11})/))) return m[1];
+    if ((m = v.match(/\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{11})/))) return m[1];
+    if (/^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+    return "";
+  }
+  function todayStr(){
+    var d = new Date(), p = function(n){ return n < 10 ? "0" + n : "" + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function fmtDate(s){
+    var m = String(s || "").match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (!m) return String(s || "").trim().slice(0, 16);
+    return m[1] + "." + (m[2].length < 2 ? "0" + m[2] : m[2]) + "." + (m[3].length < 2 ? "0" + m[3] : m[3]);
+  }
+  function sanitize(arr){
+    var out = [], seen = {};
+    if (!Array.isArray(arr)) return out;
+    arr.forEach(function(x){
+      if (!x || typeof x !== "object") return;
+      var id = parseId(x.id || x.url || x.videoId || "");
+      if (!id || seen[id]) return;
+      seen[id] = 1;
+      out.push({
+        id: id,
+        title: String(x.title || "").replace(/\s*#shorts\s*$/i, "").trim().slice(0, 120) || "우미린 분양 영상",
+        date: String(x.date || "").trim().slice(0, 10),
+        tag: String(x.tag || "").trim().slice(0, 20)
+      });
+    });
+    return out;
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  function loadLocal(){
+    try {
+      var raw = localStorage.getItem(LOCAL_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      var arr = Array.isArray(o) ? o : (o && Array.isArray(o.shorts) ? o.shorts : null);
+      if (!arr) return null;
+      var clean = sanitize(arr);
+      return clean.length ? clean : null;
+    } catch (e){ return null; }
+  }
+  function saveLocal(){
+    try {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify({ v:1, app:"wangpro-umilynn-shorts", updated:new Date().toISOString(), shorts:list }));
+    } catch (e){}
+  }
+  function clearLocal(){ try { localStorage.removeItem(LOCAL_KEY); } catch (e){} }
+
+  function render(){
+    var rail = $("ushRail");
+    if (!rail) return;
+    if (!list.length){
+      rail.innerHTML = '<p class="ush-empty">아직 등록된 영상이 없습니다. 곧 새로운 분양 쇼츠가 올라옵니다.</p>';
+      return;
+    }
+    rail.innerHTML = list.map(function(it){
+      var thumb = "https://img.youtube.com/vi/" + encodeURIComponent(it.id) + "/hqdefault.jpg";
+      var alt = it.title + " 유튜브 쇼츠 썸네일";
+      return '<button type="button" class="ush-card" role="listitem" data-id="' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 영상 재생">' +
+        '<span class="ush-thumb">' +
+          (it.tag ? '<span class="ush-pill">' + esc(it.tag) + '</span>' : '') +
+          '<img src="' + thumb + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+          '<span class="ush-play" aria-hidden="true">▶</span>' +
+          (it.date ? '<span class="ush-date">' + esc(fmtDate(it.date)) + '</span>' : '') +
+        '</span>' +
+        '<span class="ush-info"><b>' + esc(it.title) + '</b><small>📺 매일 업로드 쇼츠</small></span>' +
+      '</button>';
+    }).join("");
+  }
+
+  function applyFeed(o){
+    var arr = Array.isArray(o) ? o : (o && (o.shorts || o.items || o.videos) ? (o.shorts || o.items || o.videos) : null);
+    var clean = sanitize(arr || []);
+    if (!clean.length) return false;
+    list = clean;
+    source = "feed";
+    render();
+    return true;
+  }
+  function fetchFeed(force){
+    if (!force && Date.now() - lastFetch < 45000) return;
+    lastFetch = Date.now();
+    if (typeof fetch !== "function") return;
+    fetch(FEED_URL + "?v=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(o){ if (o && source !== "local") applyFeed(o); })
+      .catch(function(){ /* 오프라인·file:// 등 — 내장 시드 유지 */ });
+  }
+
+  /* ── 라이트박스 플레이어 ── */
+  function openModal(id){
+    var it = null, i;
+    for (i = 0; i < list.length; i++) if (list[i].id === id){ it = list[i]; break; }
+    if (!it) return;
+    var ov = $("ushModal"), fr = $("ushFrame");
+    if (!ov || !fr) return;
+    lastFocus = document.activeElement;
+    if ($("ushMTag")){
+      $("ushMTag").textContent = it.tag || "우미린 분양 쇼츠";
+      $("ushMTag").style.display = it.tag ? "inline-block" : "none";
+    }
+    if ($("ushCap")) $("ushCap").textContent = it.title;
+    if ($("ushYt")) $("ushYt").href = "https://www.youtube.com/shorts/" + encodeURIComponent(it.id);
+    if ($("ushSms")){
+      var body = "안녕하세요. 여수 소제지구 중흥S-클래스 우미린 분양 쇼츠 영상 보고 문의드립니다.\n영상 : " + it.title + "\n잔여 동·호수와 분양가·상담 가능한 시간을 알려주세요. (유옥 팀장 지정)";
+      $("ushSms").href = "sms:" + SMS_TO + "?body=" + encodeURIComponent(body);
+    }
+    fr.src = "https://www.youtube.com/embed/" + encodeURIComponent(it.id) + "?autoplay=1&rel=0&playsinline=1";
+    ov.hidden = false;
+    document.documentElement.classList.add("umiLock");
+    setTimeout(function(){ try { $("ushClose").focus({ preventScroll: true }); } catch (e){} }, 40);
+  }
+  function closeModal(){
+    var ov = $("ushModal"), fr = $("ushFrame");
+    if (!ov || ov.hidden) return;
+    ov.hidden = true;
+    if (fr) fr.src = "about:blank";
+    document.documentElement.classList.remove("umiLock");
+    if (lastFocus && lastFocus.focus){ try { lastFocus.focus({ preventScroll: true }); } catch (e){} }
+    lastFocus = null;
+  }
+
+  function init(){
+    /* 1) 우선순위 : 관리자 이 브라우저 편집(localStorage) → 내장 시드로 먼저 그린 뒤 서버 피드로 교체 */
+    var loc = loadLocal();
+    if (loc){ list = loc; source = "local"; }
+    else { list = clone(SEED); source = "seed"; }
+    render();
+
+    var rail = $("ushRail");
+    if (rail) rail.addEventListener("click", function(e){
+      var card = e.target && e.target.closest ? e.target.closest(".ush-card") : null;
+      if (!card) return;
+      openModal(card.getAttribute("data-id"));
+    });
+    /* 썸네일 로드 실패 → 기본 해상도 썸네일로 한 번 더 시도 */
+    if (rail) rail.addEventListener("error", function(e){
+      var img = e.target;
+      if (img && img.tagName === "IMG" && !img.getAttribute("data-fb")){
+        img.setAttribute("data-fb", "1");
+        img.src = img.src.replace(/\/hqdefault\.jpg/, "/mqdefault.jpg");
+      }
+    }, true);
+    if ($("ushClose")) $("ushClose").addEventListener("click", closeModal);
+    var ov = $("ushModal");
+    if (ov) ov.addEventListener("click", function(e){ if (e.target === ov) closeModal(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeModal(); });
+
+    /* 2) 서버 피드(shorts-feed.json) — 관리자 로컬 편집이 없을 때만 최신 목록으로 교체 */
+    if (!loc) fetchFeed(true);
+    /* 탭으로 돌아올 때 오래된 피드면 새로 고침 (매일 08시 업로드 반영) */
+    document.addEventListener("visibilitychange", function(){
+      if (document.visibilityState === "visible" && source !== "local") fetchFeed(false);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  window.UMISHORTS = {
+    get: function(){ return { source: source, shorts: clone(list) }; },
+    parseId: parseId,
+    todayStr: todayStr,
+    setLocal: function(arr){ list = sanitize(arr); source = "local"; saveLocal(); render(); },
+    clearLocal: function(){ clearLocal(); source = "seed"; list = clone(SEED); render(); fetchFeed(true); },
+    refreshFeed: function(){ lastFetch = 0; return fetchFeed(true); },
+    open: openModal,
+    close: closeModal
+  };
+})();
+</script>
+<!-- ══════════ 📺 매일 업로드 영상(우미린 분양 쇼츠) 피드 · 라이트박스 플레이어 (UMISHORTS:END) ══════════ -->
+
 <!-- ══════════ 🔑 중흥앱 관리자 모드 · 중흥 분양판 하위 그룹 관리 (UMADM:START) ══════════ -->
 <style>
 /* ══════════ 🏢 중흥 분양판 하위 그룹 (관리자 모드 전용 목록 — 일반 고객 화면 미노출) ══════════ */
@@ -4436,6 +4744,24 @@ body.umi-admin .uadm-badge{display:inline-flex}
         <button type="button" class="uadm-btn danger" id="umiSgReset">♻️ 초기화</button>
       </div>
       <p class="uadm-note">저장 위치 : 이 브라우저 localStorage(<b>wangpro_umilynn_subgroups_v1</b>) — 서버로 전송되지 않습니다. 이 목록은 관리자 모드(PIN 확인 후 🔑 버튼 또는 푸터 상호 5회 탭)에서만 보이며, 일반 고객 화면에는 표시되지 않습니다. ‘숨김’으로 둔 항목은 삭제하지 않고 보관합니다.</p>
+      <div class="uadm-form" id="umiShAdm" style="margin-top:14px">
+        <div class="uadm-form-h">📺 매일 업로드 영상(쇼츠) 피드 관리</div>
+        <div class="uadm-grid">
+          <label class="uadm-f full"><span>유튜브 링크 또는 영상 ID <em>*</em></span><input id="umiShUrl" placeholder="https://youtube.com/shorts/… 또는 11자리 ID" autocomplete="off"></label>
+          <label class="uadm-f full"><span>제목 (비우면 유튜브 제목을 자동으로 불러옵니다)</span><input id="umiShTitle" maxlength="120" placeholder="예 : 계약금 1,000만 원·중도금 무이자 30초 정리" autocomplete="off"></label>
+          <label class="uadm-f"><span>날짜</span><input id="umiShDate" type="date"></label>
+          <label class="uadm-f"><span>태그</span><input id="umiShTag" maxlength="20" placeholder="예 : 계약금·중도금" autocomplete="off"></label>
+        </div>
+        <p class="uadm-msg" id="umiShMsg" role="status"></p>
+        <div class="uadm-form-btns">
+          <button type="button" class="uadm-btn gold" id="umiShAdd">➕ 쇼츠 추가(맨 앞)</button>
+          <button type="button" class="uadm-btn" id="umiShCopy">📋 JSON 복사</button>
+          <button type="button" class="uadm-btn" id="umiShDl">📤 shorts-feed.json 저장</button>
+          <button type="button" class="uadm-btn" id="umiShReload">🔄 서버 피드로 되돌리기</button>
+        </div>
+        <p class="uadm-note" style="margin-top:6px">추가·삭제·순서 변경은 이 브라우저에만 보관됩니다(localStorage <b>wangpro_umilynn_shorts_v1</b>). 실제 방문자 화면에 반영하려면 [📤 shorts-feed.json 저장]으로 받은 파일을 저장소 루트의 <b>shorts-feed.json</b>에 올리거나, 매일 08시 정기 작업이 유튜브 업로드 후 맨 앞에 자동 추가·push합니다.</p>
+      </div>
+      <div class="uadm-list" id="umiShList" style="margin-bottom:12px"></div>
     </div>
   </div>
 </div>
@@ -4710,14 +5036,150 @@ body.umi-admin .uadm-badge{display:inline-flex}
     } catch (e){ fallback(); }
   }
 
+  /* ── 📺 매일 업로드 영상(쇼츠) 피드 관리 (window.UMISHORTS 연동) ── */
+  function shMsg(text, isErr){
+    var el = $("umiShMsg");
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "uadm-msg" + (isErr ? " err" : "");
+  }
+  function shRender(){
+    var box = $("umiShList");
+    var api = window.UMISHORTS;
+    if (!box || !api) return;
+    var st = api.get();
+    var arr = st.shorts || [];
+    var srcTxt = st.source === "local" ? "이 브라우저 편집본" : (st.source === "feed" ? "서버 피드(shorts-feed.json)" : "내장 시드");
+    if (!arr.length){
+      box.innerHTML = '<p class="uadm-note" style="margin:2px 0 0">등록된 쇼츠가 없습니다.</p>';
+      return;
+    }
+    box.innerHTML = arr.map(function(it, i){
+      return '<div class="sgitem" data-sid="' + esc(it.id) + '">' +
+        '<div class="sgitem-top"><span class="sgord">' + (i + 1) + '</span>' +
+        (it.tag ? '<span class="sgbadge">' + esc(it.tag) + '</span>' : '') +
+        '<b class="sgname">' + esc(it.title) + '</b></div>' +
+        '<div class="sgmeta">📅 ' + esc(it.date || "날짜 없음") + ' · 🆔 ' + esc(it.id) + ' · ' + srcTxt + '</div>' +
+        '<div class="sgbtns">' +
+          '<a class="uadm-btn sm dark" href="https://www.youtube.com/shorts/' + encodeURIComponent(it.id) + '" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>' +
+          '<button type="button" class="uadm-btn sm" data-sact="open">▶ 앱에서 재생</button>' +
+          '<button type="button" class="uadm-btn sm" data-sact="up"' + (i === 0 ? ' disabled' : '') + ' aria-label="위로 이동">▲</button>' +
+          '<button type="button" class="uadm-btn sm" data-sact="down"' + (i === arr.length - 1 ? ' disabled' : '') + ' aria-label="아래로 이동">▼</button>' +
+          '<button type="button" class="uadm-btn sm danger" data-sact="del">🗑 삭제</button>' +
+        '</div></div>';
+    }).join('');
+  }
+  function shFeedData(){
+    var api = window.UMISHORTS;
+    var arr = api ? api.get().shorts : [];
+    var d = new Date(), pp = function(n){ return n < 10 ? "0" + n : "" + n; };
+    var upd = d.getFullYear() + "-" + pp(d.getMonth() + 1) + "-" + pp(d.getDate());
+    return JSON.stringify({ v: 1, app: "wangpro-umilynn-shorts", updated: upd, shorts: arr }, null, 2) + "\n";
+  }
+  function shAdd(){
+    var api = window.UMISHORTS;
+    if (!api) return;
+    var id = api.parseId($("umiShUrl") ? $("umiShUrl").value : "");
+    if (!id){ shMsg("유튜브 링크 또는 11자리 영상 ID를 확인해 주세요.", true); return; }
+    var arr = api.get().shorts.slice();
+    for (var i = 0; i < arr.length; i++){
+      if (arr[i].id === id){ shMsg("이미 목록에 있는 영상입니다.", true); return; }
+    }
+    var title = String($("umiShTitle") ? $("umiShTitle").value : "").trim();
+    var date = String($("umiShDate") ? $("umiShDate").value : "").trim() || api.todayStr();
+    var tag = String($("umiShTag") ? $("umiShTag").value : "").trim();
+    function push(t){
+      var real = String(t || title || "우미린 분양 영상").replace(/\s*#shorts\s*$/i, "").trim().slice(0, 120) || "우미린 분양 영상";
+      arr.unshift({ id: id, title: real, date: date, tag: tag });
+      api.setLocal(arr);
+      if ($("umiShUrl")) $("umiShUrl").value = "";
+      if ($("umiShTitle")) $("umiShTitle").value = "";
+      if ($("umiShTag")) $("umiShTag").value = "";
+      shRender();
+      shMsg("➕ ‘" + real + "’을(를) 맨 앞에 추가했습니다. 실제 사이트 반영은 [📤 shorts-feed.json 저장]으로 받은 파일을 올려 주세요.");
+    }
+    if (title){ push(title); return; }
+    shMsg("유튜브에서 제목을 불러오는 중…");
+    try {
+      fetch("https://www.youtube.com/oembed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + id) + "&format=json")
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(o){ push(o && o.title ? String(o.title) : ""); })
+        .catch(function(){ push(""); });
+    } catch (e){ push(""); }
+  }
+  function shCopy(){
+    var txt = shFeedData();
+    function ok(){ shMsg("📋 shorts-feed.json 내용을 클립보드에 복사했습니다. 저장소 루트의 shorts-feed.json에 붙여넣어 주세요."); }
+    function fallback(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var good = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (good) ok(); else shMsg("복사하지 못했습니다. [📤 shorts-feed.json 저장]을 눌러 파일로 받아 주세요.", true);
+      } catch (e){ shMsg("복사하지 못했습니다. [📤 shorts-feed.json 저장]을 눌러 파일로 받아 주세요.", true); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(ok).catch(fallback);
+      } else fallback();
+    } catch (e){ fallback(); }
+  }
+  function shDownload(){
+    var data = shFeedData();
+    try {
+      var blob = new Blob([data], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = "shorts-feed.json";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try { a.remove(); URL.revokeObjectURL(url); } catch (e){} }, 600);
+      shMsg("📤 shorts-feed.json 파일로 내보냈습니다.");
+    } catch (e){ shMsg("내보내기에 실패했습니다.", true); }
+  }
+  function shWireList(){
+    var listEl = $("umiShList");
+    if (!listEl) return;
+    listEl.addEventListener("click", function(e){
+      var el = e.target && e.target.closest ? e.target.closest("[data-sact]") : null;
+      if (!el) return;
+      var act = el.getAttribute("data-sact");
+      var host = el.closest("[data-sid]");
+      var id = host ? host.getAttribute("data-sid") : null;
+      var api = window.UMISHORTS;
+      if (!id || !api) return;
+      var arr = api.get().shorts.slice();
+      var idx = -1, i;
+      for (i = 0; i < arr.length; i++) if (arr[i].id === id){ idx = i; break; }
+      if (idx < 0) return;
+      if (act === "open"){ api.open(id); return; }
+      if (act === "up" && idx > 0){
+        var t1 = arr[idx - 1]; arr[idx - 1] = arr[idx]; arr[idx] = t1;
+        api.setLocal(arr); shRender(); shMsg("▲ ‘" + arr[idx - 1].title + "’ 순서를 위로 옮겼습니다.");
+      } else if (act === "down" && idx < arr.length - 1){
+        var t2 = arr[idx + 1]; arr[idx + 1] = arr[idx]; arr[idx] = t2;
+        api.setLocal(arr); shRender(); shMsg("▼ ‘" + arr[idx + 1].title + "’ 순서를 아래로 옮겼습니다.");
+      } else if (act === "del"){
+        if (confirm("‘" + arr[idx].title + "’ 쇼츠를 목록에서 삭제할까요? (유튜브 영상은 그대로 남습니다)")){
+          var nm = arr[idx].title;
+          arr.splice(idx, 1);
+          api.setLocal(arr); shRender(); shMsg("🗑 ‘" + nm + "’을(를) 목록에서 삭제했습니다.");
+        }
+      }
+    });
+  }
+
   /* ── 관리자 모드 열기/잠금 ── */
   function openPanel(){
     var ov = $("umiAdmOv");
     if (!ov) return;
-    resetForm(); msg("");
+    resetForm(); msg(""); shMsg("");
     ov.hidden = false;
     document.body.style.overflow = "hidden";
-    renderAll();
+    if ($("umiShDate") && !$("umiShDate").value && window.UMISHORTS) $("umiShDate").value = window.UMISHORTS.todayStr();
+    renderAll(); shRender();
   }
   function closePanel(){
     var ov = $("umiAdmOv");
@@ -4873,6 +5335,18 @@ body.umi-admin .uadm-badge{display:inline-flex}
       items = clone(SEED); editingId = null; resetForm(); renderAll();
       msg("♻️ 기본 시드 " + SEED.length + "개 그룹으로 초기화했습니다.");
     });
+
+    /* ── 📺 매일 업로드 영상(쇼츠) 피드 관리 이벤트 ── */
+    if ($("umiShAdd")) $("umiShAdd").addEventListener("click", shAdd);
+    if ($("umiShCopy")) $("umiShCopy").addEventListener("click", shCopy);
+    if ($("umiShDl")) $("umiShDl").addEventListener("click", shDownload);
+    if ($("umiShReload")) $("umiShReload").addEventListener("click", function(){
+      if (!window.UMISHORTS) return;
+      window.UMISHORTS.clearLocal(); shRender();
+      shMsg("🔄 이 브라우저 편집을 지우고 서버 피드(shorts-feed.json)를 다시 불러왔습니다.");
+    });
+    if ($("umiShUrl")) $("umiShUrl").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); shAdd(); } });
+    shWireList();
 
     /* 푸터 상호 5회 연속 탭 → 관리자 PIN */
     var taps = [];
