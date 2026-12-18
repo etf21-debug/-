@@ -2268,6 +2268,242 @@ body.jmf-player-on .jmf-fabwrap{transform:translateY(-58px)}
     </div>
   </section>
 
+  <!-- ══════════ 📺 최상단 배치 (2026-12-19 00:51) — 오늘의 매물 쇼츠 갤러리 ══════════ -->
+<!-- ══════════ 📺 오늘의 매물 쇼츠 갤러리 (JMS:START) — 매일 유튜브에 올리는 여수 매물 쇼츠를 앱에서 바로 보기 ══════════ -->
+<style>
+  /* 📺 오늘의 매물 쇼츠 갤러리 — 딥 에메랄드 × 샴페인 골드 (jms-*) */
+  .jms-sec{padding:22px 0 6px}
+  .jms-card{position:relative;overflow:hidden;border-radius:20px;border:1px solid rgba(212,175,55,.42);
+    background:linear-gradient(158deg,#082923 0%,#0D3B34 56%,#145045 100%);color:#F4EFE1;
+    padding:15px 14px 13px;box-shadow:0 18px 36px -24px rgba(8,41,35,.9)}
+  .jms-card::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 92% -8%,rgba(232,206,134,.2),transparent 46%)}
+  .jms-head{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  .jms-kicker{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.08em;
+    color:#0D3B34;background:linear-gradient(135deg,#F0DC9A,#D4AF37);border-radius:999px;padding:3px 9px}
+  .jms-title{margin:7px 0 0;font-size:18px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:#fff}
+  .jms-title b{color:#F0D68A}
+  .jms-sub{position:relative;margin:5px 0 11px;font-size:12px;font-weight:600;line-height:1.5;color:#CFE0D6}
+  .jms-sub b{color:#F0D68A;font-weight:900}
+  .jms-cnt{flex:0 0 auto;text-align:right;font-size:10.5px;font-weight:800;color:#F0D68A;line-height:1.35;font-variant-numeric:tabular-nums}
+  .jms-cnt b{display:block;font-size:13px;font-weight:900}
+  .jms-cnt i{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:rgba(244,239,225,.6)}
+  .jms-rail{position:relative;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;min-width:0;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+    padding:2px 2px 9px;margin:0 -2px}
+  .jms-rail::-webkit-scrollbar{height:5px}
+  .jms-rail::-webkit-scrollbar-thumb{background:rgba(212,175,55,.55);border-radius:99px}
+  .jms-item{flex:0 0 44%;max-width:196px;min-width:140px;scroll-snap-align:start;
+    display:flex;flex-direction:column;align-items:stretch;padding:0;border:1px solid rgba(212,175,55,.34);
+    border-radius:14px;background:#06201B;color:#F4EFE1;font-family:inherit;text-align:left;cursor:pointer;
+    overflow:hidden;box-shadow:0 12px 24px -18px rgba(0,0,0,.95);transition:transform .12s,border-color .12s}
+  .jms-item:active{transform:translateY(1px);border-color:#E8CE86}
+  .jms-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#04201B;overflow:hidden}
+  .jms-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+  .jms-tag{position:absolute;left:7px;top:7px;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;font-size:9.5px;font-weight:900;color:#0D3B34;background:#E8CE86;border-radius:999px;padding:2px 7px}
+  .jms-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;
+    border-radius:50%;display:grid;place-items:center;padding-left:3px;background:rgba(8,41,35,.84);
+    border:1.5px solid #E8CE86;color:#F0D68A;font-size:15px;line-height:1;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+  .jms-new{position:absolute;right:7px;top:7px;font-size:9px;font-weight:900;color:#fff;background:#C85A53;
+    border-radius:6px;padding:2px 6px;letter-spacing:.02em}
+  .jms-body{display:flex;flex-direction:column;gap:4px;padding:8px 9px 9px}
+  .jms-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:11.5px;font-weight:800;line-height:1.38;letter-spacing:-.01em;color:#F4EFE1;min-height:2.76em}
+  .jms-d{font-style:normal;font-size:10px;font-weight:800;color:#F0D68A;font-variant-numeric:tabular-nums}
+  .jms-more{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+  .jms-note{margin:0;font-size:10px;font-weight:600;line-height:1.45;color:rgba(244,239,225,.62)}
+  .jms-ytlink{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#F0D68A;text-decoration:underline;text-underline-offset:2px;padding:8px 2px}
+  .jms-ov{position:fixed;inset:0;z-index:11050;display:flex;align-items:flex-start;justify-content:center;
+    padding:calc(14px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+    background:rgba(3,16,13,.9);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);overflow-y:auto}
+  .jms-ov[hidden]{display:none}
+  .jms-sheet{width:100%;max-width:380px;margin:auto 0;border-radius:20px;border:1px solid rgba(212,175,55,.5);
+    background:linear-gradient(170deg,#082923 0%,#0D3B34 60%,#145045 100%);color:#F4EFE1;
+    padding:12px 12px 14px;box-shadow:0 26px 60px -20px rgba(0,0,0,.85)}
+  .jms-sheet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 9px}
+  .jms-sheet-kick{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.06em;color:#F0D68A}
+  .jms-sheet-title{margin:3px 0 0;font-size:13.5px;font-weight:900;line-height:1.36;letter-spacing:-.01em;color:#fff;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .jms-x{flex:0 0 auto;width:44px;height:44px;margin:-6px -6px 0 0;border:0;border-radius:50%;
+    background:rgba(255,255,255,.08);color:#F0D68A;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit}
+  .jms-x:active{background:rgba(255,255,255,.16)}
+  .jms-player{position:relative;width:min(100%,calc(58vh * 9 / 16),330px);aspect-ratio:9/16;margin:0 auto;
+    border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(212,175,55,.45);box-shadow:0 14px 30px -18px rgba(0,0,0,.9)}
+  .jms-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .jms-meta{margin:9px 2px 0;font-size:11px;font-weight:800;color:#F0D68A;letter-spacing:.01em}
+  .jms-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+  .jms-yt{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:11px 12px;border-radius:12px;
+    background:linear-gradient(135deg,#E8CE86,#D4AF37);color:#0A302B;font-size:13.5px;font-weight:900;text-decoration:none}
+  .jms-contact{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .jms-call,.jms-sms,.jms-tel{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:10px 8px;
+    border-radius:12px;font-size:12px;font-weight:900;text-decoration:none;text-align:center;line-height:1.25}
+  .jms-call{grid-column:1 / -1;background:#0f766e;color:#fff;border:1px solid rgba(232,206,134,.55)}
+  .jms-sms,.jms-tel{background:rgba(255,255,255,.07);color:#F4EFE1;border:1px solid rgba(212,175,55,.4)}
+  .jms-fine{margin:9px 2px 0;font-size:10px;font-weight:600;line-height:1.45;color:rgba(244,239,225,.6)}
+  @media(max-width:360px){.jms-item{flex-basis:52%}.jms-contact{grid-template-columns:1fr}.jms-call{grid-column:auto}
+</style>
+
+<section class="section jms-sec" id="jmShortsGallery" aria-labelledby="jmsTitle">
+  <div class="jms-card">
+    <div class="jms-head">
+      <div>
+        <span class="jms-kicker">📺 YOUTUBE SHORTS</span>
+        <h2 class="jms-title" id="jmsTitle">📺 오늘의 매물 <b>쇼츠 갤러리</b></h2>
+      </div>
+      <span class="jms-cnt"><b id="jmsCount">4편</b><i>매일 자동 갱신</i></span>
+    </div>
+    <p class="jms-sub">매일 아침 유튜브에 올라가는 <b>여수 아파트 급매·시세 쇼츠</b>를 눌러서 앱 안에서 바로 보세요. 새 영상이 올라오면 맨 앞에 자동으로 나타납니다.</p>
+    <div class="jms-rail" id="jmsRail" aria-label="오늘의 매물 쇼츠 목록"></div>
+    <div class="jms-more">
+      <p class="jms-note">※ 영상은 확인일 기준 안내입니다. 매물 조건·거래 여부는 전화로 최신 상태를 확인해 드립니다.</p>
+      <a class="jms-ytlink" href="https://www.youtube.com/@etf21TV/shorts" target="_blank" rel="noopener">유튜브 채널 ▸</a>
+    </div>
+  </div>
+</section>
+
+<!-- 📺 쇼츠 9:16 세로 유튜브 임베드 모달 -->
+<div class="jms-ov" id="jmsModal" hidden role="dialog" aria-modal="true" aria-labelledby="jmsSheetTitle">
+  <div class="jms-sheet" role="document">
+    <div class="jms-sheet-top">
+      <div>
+        <span class="jms-sheet-kick">📺 오늘의 매물 쇼츠</span>
+        <h3 class="jms-sheet-title" id="jmsSheetTitle">여수 매물 쇼츠</h3>
+      </div>
+      <button type="button" class="jms-x" id="jmsClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="jms-player">
+      <iframe id="jmsFrame" src="about:blank" title="여수 매물 쇼츠 영상" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="jms-meta" id="jmsMeta"></div>
+    <div class="jms-actions">
+      <a class="jms-yt" id="jmsYtLink" href="https://www.youtube.com/@etf21TV/shorts" target="_blank" rel="noopener">📺 유튜브에서 보기</a>
+      <div class="jms-contact">
+        <a class="jms-call" id="jmsCallMobile" href="tel:01030668574">📞 육미진 대표 010-3066-8574</a>
+        <a class="jms-sms" id="jmsSms" href="sms:01030668574?body=%5B%EC%97%AC%EC%88%98%EC%B9%B4%EC%B9%B4%EC%98%A4%5D%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%EB%A7%A4%EB%AC%BC%20%EC%87%BC%EC%B8%A0%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">💬 문자 문의</a>
+        <a class="jms-tel" id="jmsCallOffice" href="tel:0616850010">🏢 여수카카오 061-685-0010</a>
+      </div>
+    </div>
+    <p class="jms-fine">※ 플레이어가 보이지 않으면 위 <b>📺 유튜브에서 보기</b>를 눌러 주세요. 영상은 확인일 기준이며, 거래 완료·가격 변동은 전화로 최신 상태를 확인해 드립니다.</p>
+  </div>
+</div>
+
+<script>
+/* ══ 📺 오늘의 매물 쇼츠 갤러리 (JMS) — 내장 시드 + https://wangpro.kr/jangmi-shorts-feed.json?v=Date.now() 실시간 반영 ══ */
+(function(){
+  var CFG = { site:"kakao", name:"여수카카오", rep:"육미진 대표", sms:"01030668574" };
+  var FEED_URL = "https://wangpro.kr/jangmi-shorts-feed.json";
+  var SEED = [
+    { id:"BjWcY62qnfU", title:"여수 아파트 오늘의 추천 매물 (웅천·죽림 급매 3곳) | 장미부동산 #shorts", date:"2026-12-16", tag:"오늘의 급매 3곳" },
+    { id:"GX5PTSpzO1s", title:"여수 아파트 오늘의 추천 매물 (웅천·죽림·학동 급매 3곳) | 장미부동산 #shorts", date:"2026-12-15", tag:"웅천·죽림·학동" },
+    { id:"stiRo7pCTzE",  title:"여수 아파트 오늘의 추천 매물 (학동·죽림·여서 급매) | 장미부동산 #shorts", date:"2026-12-14", tag:"학동·죽림·여서" },
+    { id:"LyHDhEtzT3Y",  title:"여수 아파트 오늘의 추천 매물 3선 (죽림 더 프라우드·학동·신기동) | 장미부동산 #shorts", date:"2026-12-13", tag:"추천 매물 3선" }
+  ];
+  var items = SEED.slice();
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function validId(id){ return /^[A-Za-z0-9_-]{11}$/.test(String(id || "")); }
+  function clean(list){
+    var out = [], seen = {};
+    (Array.isArray(list) ? list : []).forEach(function(x){
+      if (!x) return;
+      var id = String(x.id || x.videoId || "").trim();
+      if (!validId(id) || seen[id]) return;
+      seen[id] = 1;
+      var d = String(x.date || "").trim().replace(/\./g, "-");
+      out.push({ id:id, title:String(x.title || "여수 매물 쇼츠").trim() || "여수 매물 쇼츠", date:d, tag:String(x.tag || "매물 쇼츠").trim() || "매물 쇼츠" });
+    });
+    return out;
+  }
+  function fmtDate(d){ return String(d || "").replace(/-/g, "."); }
+  function thumb(id){ return "https://img.youtube.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg"; }
+  function render(){
+    var rail = $("jmsRail"); if (!rail) return;
+    rail.innerHTML = items.map(function(it, i){
+      return '<button type="button" class="jms-item" data-jms-i="' + i + '" aria-label="' + esc(it.title) + ' — 영상 재생">' +
+        '<span class="jms-thumb">' +
+          '<img src="' + thumb(it.id) + '" alt="' + esc(it.title) + ' 썸네일" loading="lazy" decoding="async">' +
+          '<span class="jms-tag">' + esc(it.tag || "매물 쇼츠") + '</span>' +
+          (i === 0 ? '<span class="jms-new">최신</span>' : '') +
+          '<span class="jms-play" aria-hidden="true">▶</span>' +
+        '</span>' +
+        '<span class="jms-body">' +
+          '<b class="jms-t">' + esc(it.title) + '</b>' +
+          '<i class="jms-d">📅 ' + esc(fmtDate(it.date)) + ' · Shorts</i>' +
+        '</span>' +
+      '</button>';
+    }).join("");
+    var c = $("jmsCount"); if (c) c.textContent = items.length + "편";
+  }
+  function merge(list){
+    var feed = clean(list); if (!feed.length) return false;
+    var seen = {}, out = [];
+    feed.forEach(function(it){ if (!seen[it.id]) { seen[it.id] = 1; out.push(it); } });
+    items.forEach(function(it){ if (!seen[it.id]) { seen[it.id] = 1; out.push(it); } });
+    items = out; render(); return true;
+  }
+  var lastFocus = null;
+  function openAt(i){
+    var it = items[i]; if (!it) return;
+    var ov = $("jmsModal"), fr = $("jmsFrame"), t = $("jmsSheetTitle"), meta = $("jmsMeta"), yt = $("jmsYtLink"), sms = $("jmsSms");
+    if (!ov || !fr) return;
+    if (t) t.textContent = it.title;
+    if (meta) meta.textContent = "🏷️ " + (it.tag || "매물 쇼츠") + " · 📅 " + fmtDate(it.date);
+    fr.src = "https://www.youtube.com/embed/" + it.id + "?autoplay=1&rel=0&playsinline=1";
+    if (yt) yt.href = "https://www.youtube.com/shorts/" + it.id;
+    if (sms) sms.href = "sms:" + CFG.sms + "?body=" + encodeURIComponent("[" + CFG.name + "] 유튜브 매물 쇼츠 보고 문의드립니다 — " + it.title);
+    lastFocus = document.activeElement;
+    ov.hidden = false;
+    document.body.style.overflow = "hidden";
+    try { $("jmsClose").focus(); } catch(e){}
+  }
+  function closeModal(){
+    var ov = $("jmsModal"), fr = $("jmsFrame");
+    if (fr) fr.src = "about:blank";
+    if (ov) ov.hidden = true;
+    document.body.style.overflow = "";
+    try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch(e){}
+  }
+  function bind(){
+    var rail = $("jmsRail"), ov = $("jmsModal"), cl = $("jmsClose");
+    if (rail && !rail.__jms) {
+      rail.__jms = 1;
+      rail.addEventListener("click", function(e){
+        var el = e.target && e.target.closest ? e.target.closest(".jms-item") : null;
+        if (el) openAt(parseInt(el.getAttribute("data-jms-i"), 10));
+      });
+    }
+    if (ov && !ov.__jms) {
+      ov.__jms = 1;
+      ov.addEventListener("click", function(e){ if (e.target === ov) closeModal(); });
+    }
+    if (cl && !cl.__jms) { cl.__jms = 1; cl.addEventListener("click", closeModal); }
+    if (!document.__jmsKey) {
+      document.__jmsKey = 1;
+      document.addEventListener("keydown", function(e){
+        if (e.key === "Escape") { var o = $("jmsModal"); if (o && !o.hidden) closeModal(); }
+      });
+    }
+  }
+  function loadFeed(){
+    try {
+      if (typeof fetch !== "function") return;
+      fetch(FEED_URL + "?v=" + Date.now(), { cache: "no-store" })
+        .then(function(r){ return r && r.ok ? r.json() : null; })
+        .then(function(j){ if (j) merge(Array.isArray(j) ? j : (j.shorts || j.items || [])); })
+        .catch(function(){});
+    } catch(e){}
+  }
+  function start(){ bind(); render(); loadFeed(); }
+  window.JMS = { open: openAt, close: closeModal, merge: merge, count: function(){ return items.length; } };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<!-- ══════════ 📺 오늘의 매물 쇼츠 갤러리 (JMS:END) ══════════ -->
+
   <!-- 🍀 사무소 안내 · 육미진 대표 명함 (2026-12-16) -->
   <section class="section office-sec" id="office" aria-label="여수카카오공인중개사사무소 안내" style="padding:12px 0 2px">
     <div class="office-card">
@@ -2551,240 +2787,7 @@ body.jmf-player-on .jmf-fabwrap{transform:translateY(-58px)}
   </section>
 
   <!-- ⑧ 🧰 분석 도구 — 매물 쇼츠 / 상가·원룸 / 토지·임야 / 공장 / 태양광 -->
-  <!-- ══════════ 📺 오늘의 매물 쇼츠 갤러리 (JMS:START) — 매일 유튜브에 올리는 여수 매물 쇼츠를 앱에서 바로 보기 ══════════ -->
-<style>
-  /* 📺 오늘의 매물 쇼츠 갤러리 — 딥 에메랄드 × 샴페인 골드 (jms-*) */
-  .jms-sec{padding:22px 0 6px}
-  .jms-card{position:relative;overflow:hidden;border-radius:20px;border:1px solid rgba(212,175,55,.42);
-    background:linear-gradient(158deg,#082923 0%,#0D3B34 56%,#145045 100%);color:#F4EFE1;
-    padding:15px 14px 13px;box-shadow:0 18px 36px -24px rgba(8,41,35,.9)}
-  .jms-card::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(circle at 92% -8%,rgba(232,206,134,.2),transparent 46%)}
-  .jms-head{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-  .jms-kicker{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.08em;
-    color:#0D3B34;background:linear-gradient(135deg,#F0DC9A,#D4AF37);border-radius:999px;padding:3px 9px}
-  .jms-title{margin:7px 0 0;font-size:18px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:#fff}
-  .jms-title b{color:#F0D68A}
-  .jms-sub{position:relative;margin:5px 0 11px;font-size:12px;font-weight:600;line-height:1.5;color:#CFE0D6}
-  .jms-sub b{color:#F0D68A;font-weight:900}
-  .jms-cnt{flex:0 0 auto;text-align:right;font-size:10.5px;font-weight:800;color:#F0D68A;line-height:1.35;font-variant-numeric:tabular-nums}
-  .jms-cnt b{display:block;font-size:13px;font-weight:900}
-  .jms-cnt i{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:rgba(244,239,225,.6)}
-  .jms-rail{position:relative;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;min-width:0;
-    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
-    padding:2px 2px 9px;margin:0 -2px}
-  .jms-rail::-webkit-scrollbar{height:5px}
-  .jms-rail::-webkit-scrollbar-thumb{background:rgba(212,175,55,.55);border-radius:99px}
-  .jms-item{flex:0 0 44%;max-width:196px;min-width:140px;scroll-snap-align:start;
-    display:flex;flex-direction:column;align-items:stretch;padding:0;border:1px solid rgba(212,175,55,.34);
-    border-radius:14px;background:#06201B;color:#F4EFE1;font-family:inherit;text-align:left;cursor:pointer;
-    overflow:hidden;box-shadow:0 12px 24px -18px rgba(0,0,0,.95);transition:transform .12s,border-color .12s}
-  .jms-item:active{transform:translateY(1px);border-color:#E8CE86}
-  .jms-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#04201B;overflow:hidden}
-  .jms-thumb img{display:block;width:100%;height:100%;object-fit:cover}
-  .jms-tag{position:absolute;left:7px;top:7px;max-width:calc(100% - 14px);overflow:hidden;text-overflow:ellipsis;
-    white-space:nowrap;font-size:9.5px;font-weight:900;color:#0D3B34;background:#E8CE86;border-radius:999px;padding:2px 7px}
-  .jms-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;
-    border-radius:50%;display:grid;place-items:center;padding-left:3px;background:rgba(8,41,35,.84);
-    border:1.5px solid #E8CE86;color:#F0D68A;font-size:15px;line-height:1;box-shadow:0 8px 18px rgba(0,0,0,.5)}
-  .jms-new{position:absolute;right:7px;top:7px;font-size:9px;font-weight:900;color:#fff;background:#C85A53;
-    border-radius:6px;padding:2px 6px;letter-spacing:.02em}
-  .jms-body{display:flex;flex-direction:column;gap:4px;padding:8px 9px 9px}
-  .jms-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-    font-size:11.5px;font-weight:800;line-height:1.38;letter-spacing:-.01em;color:#F4EFE1;min-height:2.76em}
-  .jms-d{font-style:normal;font-size:10px;font-weight:800;color:#F0D68A;font-variant-numeric:tabular-nums}
-  .jms-more{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
-  .jms-note{margin:0;font-size:10px;font-weight:600;line-height:1.45;color:rgba(244,239,225,.62)}
-  .jms-ytlink{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#F0D68A;text-decoration:underline;text-underline-offset:2px;padding:8px 2px}
-  .jms-ov{position:fixed;inset:0;z-index:11050;display:flex;align-items:flex-start;justify-content:center;
-    padding:calc(14px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
-    background:rgba(3,16,13,.9);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);overflow-y:auto}
-  .jms-ov[hidden]{display:none}
-  .jms-sheet{width:100%;max-width:380px;margin:auto 0;border-radius:20px;border:1px solid rgba(212,175,55,.5);
-    background:linear-gradient(170deg,#082923 0%,#0D3B34 60%,#145045 100%);color:#F4EFE1;
-    padding:12px 12px 14px;box-shadow:0 26px 60px -20px rgba(0,0,0,.85)}
-  .jms-sheet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:2px 2px 9px}
-  .jms-sheet-kick{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.06em;color:#F0D68A}
-  .jms-sheet-title{margin:3px 0 0;font-size:13.5px;font-weight:900;line-height:1.36;letter-spacing:-.01em;color:#fff;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .jms-x{flex:0 0 auto;width:44px;height:44px;margin:-6px -6px 0 0;border:0;border-radius:50%;
-    background:rgba(255,255,255,.08);color:#F0D68A;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit}
-  .jms-x:active{background:rgba(255,255,255,.16)}
-  .jms-player{position:relative;width:min(100%,calc(58vh * 9 / 16),330px);aspect-ratio:9/16;margin:0 auto;
-    border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(212,175,55,.45);box-shadow:0 14px 30px -18px rgba(0,0,0,.9)}
-  .jms-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .jms-meta{margin:9px 2px 0;font-size:11px;font-weight:800;color:#F0D68A;letter-spacing:.01em}
-  .jms-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
-  .jms-yt{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:11px 12px;border-radius:12px;
-    background:linear-gradient(135deg,#E8CE86,#D4AF37);color:#0A302B;font-size:13.5px;font-weight:900;text-decoration:none}
-  .jms-contact{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .jms-call,.jms-sms,.jms-tel{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:10px 8px;
-    border-radius:12px;font-size:12px;font-weight:900;text-decoration:none;text-align:center;line-height:1.25}
-  .jms-call{grid-column:1 / -1;background:#0f766e;color:#fff;border:1px solid rgba(232,206,134,.55)}
-  .jms-sms,.jms-tel{background:rgba(255,255,255,.07);color:#F4EFE1;border:1px solid rgba(212,175,55,.4)}
-  .jms-fine{margin:9px 2px 0;font-size:10px;font-weight:600;line-height:1.45;color:rgba(244,239,225,.6)}
-  @media(max-width:360px){.jms-item{flex-basis:52%}.jms-contact{grid-template-columns:1fr}.jms-call{grid-column:auto}
-</style>
-
-<section class="section jms-sec" id="jmShortsGallery" aria-labelledby="jmsTitle">
-  <div class="jms-card">
-    <div class="jms-head">
-      <div>
-        <span class="jms-kicker">📺 YOUTUBE SHORTS</span>
-        <h2 class="jms-title" id="jmsTitle">📺 오늘의 매물 <b>쇼츠 갤러리</b></h2>
-      </div>
-      <span class="jms-cnt"><b id="jmsCount">4편</b><i>매일 자동 갱신</i></span>
-    </div>
-    <p class="jms-sub">매일 아침 유튜브에 올라가는 <b>여수 아파트 급매·시세 쇼츠</b>를 눌러서 앱 안에서 바로 보세요. 새 영상이 올라오면 맨 앞에 자동으로 나타납니다.</p>
-    <div class="jms-rail" id="jmsRail" aria-label="오늘의 매물 쇼츠 목록"></div>
-    <div class="jms-more">
-      <p class="jms-note">※ 영상은 확인일 기준 안내입니다. 매물 조건·거래 여부는 전화로 최신 상태를 확인해 드립니다.</p>
-      <a class="jms-ytlink" href="https://www.youtube.com/@etf21TV/shorts" target="_blank" rel="noopener">유튜브 채널 ▸</a>
-    </div>
-  </div>
-</section>
-
-<!-- 📺 쇼츠 9:16 세로 유튜브 임베드 모달 -->
-<div class="jms-ov" id="jmsModal" hidden role="dialog" aria-modal="true" aria-labelledby="jmsSheetTitle">
-  <div class="jms-sheet" role="document">
-    <div class="jms-sheet-top">
-      <div>
-        <span class="jms-sheet-kick">📺 오늘의 매물 쇼츠</span>
-        <h3 class="jms-sheet-title" id="jmsSheetTitle">여수 매물 쇼츠</h3>
-      </div>
-      <button type="button" class="jms-x" id="jmsClose" aria-label="닫기">✕</button>
-    </div>
-    <div class="jms-player">
-      <iframe id="jmsFrame" src="about:blank" title="여수 매물 쇼츠 영상" loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    </div>
-    <div class="jms-meta" id="jmsMeta"></div>
-    <div class="jms-actions">
-      <a class="jms-yt" id="jmsYtLink" href="https://www.youtube.com/@etf21TV/shorts" target="_blank" rel="noopener">📺 유튜브에서 보기</a>
-      <div class="jms-contact">
-        <a class="jms-call" id="jmsCallMobile" href="tel:01030668574">📞 육미진 대표 010-3066-8574</a>
-        <a class="jms-sms" id="jmsSms" href="sms:01030668574?body=%5B%EC%97%AC%EC%88%98%EC%B9%B4%EC%B9%B4%EC%98%A4%5D%20%EC%9C%A0%ED%8A%9C%EB%B8%8C%20%EB%A7%A4%EB%AC%BC%20%EC%87%BC%EC%B8%A0%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">💬 문자 문의</a>
-        <a class="jms-tel" id="jmsCallOffice" href="tel:0616850010">🏢 여수카카오 061-685-0010</a>
-      </div>
-    </div>
-    <p class="jms-fine">※ 플레이어가 보이지 않으면 위 <b>📺 유튜브에서 보기</b>를 눌러 주세요. 영상은 확인일 기준이며, 거래 완료·가격 변동은 전화로 최신 상태를 확인해 드립니다.</p>
-  </div>
-</div>
-
-<script>
-/* ══ 📺 오늘의 매물 쇼츠 갤러리 (JMS) — 내장 시드 + https://wangpro.kr/jangmi-shorts-feed.json?v=Date.now() 실시간 반영 ══ */
-(function(){
-  var CFG = { site:"kakao", name:"여수카카오", rep:"육미진 대표", sms:"01030668574" };
-  var FEED_URL = "https://wangpro.kr/jangmi-shorts-feed.json";
-  var SEED = [
-    { id:"BjWcY62qnfU", title:"여수 아파트 오늘의 추천 매물 (웅천·죽림 급매 3곳) | 장미부동산 #shorts", date:"2026-12-16", tag:"오늘의 급매 3곳" },
-    { id:"GX5PTSpzO1s", title:"여수 아파트 오늘의 추천 매물 (웅천·죽림·학동 급매 3곳) | 장미부동산 #shorts", date:"2026-12-15", tag:"웅천·죽림·학동" },
-    { id:"stiRo7pCTzE",  title:"여수 아파트 오늘의 추천 매물 (학동·죽림·여서 급매) | 장미부동산 #shorts", date:"2026-12-14", tag:"학동·죽림·여서" },
-    { id:"LyHDhEtzT3Y",  title:"여수 아파트 오늘의 추천 매물 3선 (죽림 더 프라우드·학동·신기동) | 장미부동산 #shorts", date:"2026-12-13", tag:"추천 매물 3선" }
-  ];
-  var items = SEED.slice();
-  function $(id){ return document.getElementById(id); }
-  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-  function validId(id){ return /^[A-Za-z0-9_-]{11}$/.test(String(id || "")); }
-  function clean(list){
-    var out = [], seen = {};
-    (Array.isArray(list) ? list : []).forEach(function(x){
-      if (!x) return;
-      var id = String(x.id || x.videoId || "").trim();
-      if (!validId(id) || seen[id]) return;
-      seen[id] = 1;
-      var d = String(x.date || "").trim().replace(/\./g, "-");
-      out.push({ id:id, title:String(x.title || "여수 매물 쇼츠").trim() || "여수 매물 쇼츠", date:d, tag:String(x.tag || "매물 쇼츠").trim() || "매물 쇼츠" });
-    });
-    return out;
-  }
-  function fmtDate(d){ return String(d || "").replace(/-/g, "."); }
-  function thumb(id){ return "https://img.youtube.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg"; }
-  function render(){
-    var rail = $("jmsRail"); if (!rail) return;
-    rail.innerHTML = items.map(function(it, i){
-      return '<button type="button" class="jms-item" data-jms-i="' + i + '" aria-label="' + esc(it.title) + ' — 영상 재생">' +
-        '<span class="jms-thumb">' +
-          '<img src="' + thumb(it.id) + '" alt="' + esc(it.title) + ' 썸네일" loading="lazy" decoding="async">' +
-          '<span class="jms-tag">' + esc(it.tag || "매물 쇼츠") + '</span>' +
-          (i === 0 ? '<span class="jms-new">최신</span>' : '') +
-          '<span class="jms-play" aria-hidden="true">▶</span>' +
-        '</span>' +
-        '<span class="jms-body">' +
-          '<b class="jms-t">' + esc(it.title) + '</b>' +
-          '<i class="jms-d">📅 ' + esc(fmtDate(it.date)) + ' · Shorts</i>' +
-        '</span>' +
-      '</button>';
-    }).join("");
-    var c = $("jmsCount"); if (c) c.textContent = items.length + "편";
-  }
-  function merge(list){
-    var feed = clean(list); if (!feed.length) return false;
-    var seen = {}, out = [];
-    feed.forEach(function(it){ if (!seen[it.id]) { seen[it.id] = 1; out.push(it); } });
-    items.forEach(function(it){ if (!seen[it.id]) { seen[it.id] = 1; out.push(it); } });
-    items = out; render(); return true;
-  }
-  var lastFocus = null;
-  function openAt(i){
-    var it = items[i]; if (!it) return;
-    var ov = $("jmsModal"), fr = $("jmsFrame"), t = $("jmsSheetTitle"), meta = $("jmsMeta"), yt = $("jmsYtLink"), sms = $("jmsSms");
-    if (!ov || !fr) return;
-    if (t) t.textContent = it.title;
-    if (meta) meta.textContent = "🏷️ " + (it.tag || "매물 쇼츠") + " · 📅 " + fmtDate(it.date);
-    fr.src = "https://www.youtube.com/embed/" + it.id + "?autoplay=1&rel=0&playsinline=1";
-    if (yt) yt.href = "https://www.youtube.com/shorts/" + it.id;
-    if (sms) sms.href = "sms:" + CFG.sms + "?body=" + encodeURIComponent("[" + CFG.name + "] 유튜브 매물 쇼츠 보고 문의드립니다 — " + it.title);
-    lastFocus = document.activeElement;
-    ov.hidden = false;
-    document.body.style.overflow = "hidden";
-    try { $("jmsClose").focus(); } catch(e){}
-  }
-  function closeModal(){
-    var ov = $("jmsModal"), fr = $("jmsFrame");
-    if (fr) fr.src = "about:blank";
-    if (ov) ov.hidden = true;
-    document.body.style.overflow = "";
-    try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch(e){}
-  }
-  function bind(){
-    var rail = $("jmsRail"), ov = $("jmsModal"), cl = $("jmsClose");
-    if (rail && !rail.__jms) {
-      rail.__jms = 1;
-      rail.addEventListener("click", function(e){
-        var el = e.target && e.target.closest ? e.target.closest(".jms-item") : null;
-        if (el) openAt(parseInt(el.getAttribute("data-jms-i"), 10));
-      });
-    }
-    if (ov && !ov.__jms) {
-      ov.__jms = 1;
-      ov.addEventListener("click", function(e){ if (e.target === ov) closeModal(); });
-    }
-    if (cl && !cl.__jms) { cl.__jms = 1; cl.addEventListener("click", closeModal); }
-    if (!document.__jmsKey) {
-      document.__jmsKey = 1;
-      document.addEventListener("keydown", function(e){
-        if (e.key === "Escape") { var o = $("jmsModal"); if (o && !o.hidden) closeModal(); }
-      });
-    }
-  }
-  function loadFeed(){
-    try {
-      if (typeof fetch !== "function") return;
-      fetch(FEED_URL + "?v=" + Date.now(), { cache: "no-store" })
-        .then(function(r){ return r && r.ok ? r.json() : null; })
-        .then(function(j){ if (j) merge(Array.isArray(j) ? j : (j.shorts || j.items || [])); })
-        .catch(function(){});
-    } catch(e){}
-  }
-  function start(){ bind(); render(); loadFeed(); }
-  window.JMS = { open: openAt, close: closeModal, merge: merge, count: function(){ return items.length; } };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else start();
-})();
-</script>
-<!-- ══════════ 📺 오늘의 매물 쇼츠 갤러리 (JMS:END) ══════════ -->
+  
 
 <section class="section tools-sec" id="tools">
     <div class="sec-head">
