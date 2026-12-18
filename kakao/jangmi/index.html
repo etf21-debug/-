@@ -2955,6 +2955,8 @@ body.jmf-player-on .jmf-fabwrap{transform:translateY(-58px)}
     <div id="jsxStatus" style="font-size:12px;color:#B9CCC4;text-align:center;min-height:18px;line-height:1.5;margin-bottom:8px;">미리보기로 확인한 뒤 [🎬 영상 저장]을 누르면 9:16 세로 영상 파일이 만들어집니다.</div>
 
     <a id="jsxDl" style="display:none;align-items:center;justify-content:center;gap:6px;padding:11px;border-radius:10px;background:#FFE28A;color:#0A302B;font-size:13px;font-weight:900;text-decoration:none;margin-bottom:8px;">⬇ 영상 파일 저장 / 공유하기</a>
+    <!-- 📺 유튜브 업로드 바로가기 — 영상이 있으면 공유 시트(YouTube 앱)로, 없으면 m.youtube.com(PC는 스튜디오)로 -->
+    <a id="jsxYtUploadBtn" href="https://m.youtube.com/" target="_blank" rel="noopener" onclick="return jsxYtUpload()" style="display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;padding:11px;border-radius:10px;background:linear-gradient(135deg,#E2412F,#B11E18);color:#fff;font-size:13px;font-weight:900;text-decoration:none;margin-bottom:8px;box-shadow:0 8px 20px rgba(0,0,0,.35);">📺 유튜브 업로드 바로가기 <span style="font-size:11px;font-weight:700;opacity:.92;">(공유 시트 · 앱 올리기)</span></a>
 
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;">
       <button type="button" onclick="jsxCopy('yt')" style="border:1px solid rgba(212,175,55,.4);background:#0E3A33;color:#EAF2ED;border-radius:10px;padding:9px 4px;font-size:12px;font-weight:800;cursor:pointer;">📋 유튜브</button>
@@ -6750,7 +6752,7 @@ function qtSyncFeat(k){
 /* ===== JSX:START 🎬 급매물 쇼츠 영상 만들기 ===== */
 var jsxState = {
   items: [], scenes: [], dur: 30, mode: "top", raf: 0, rec: null, chunks: [],
-  url: "", recording: false, blobs: null, pick: [], voiceOn: true
+  url: "", recording: false, blobs: null, blobName: "", blobType: "", ytShareFallback: false, pick: [], voiceOn: true
 };
 var JSX_MAX = 4;
 var jsxV = { map: null, els: {}, ctx: null, gain: null, dest: null, timers: [],
@@ -6914,6 +6916,12 @@ function jsxApplySelection() {
   jsxState.items = items;
   var modal = document.getElementById("jsxModal");
   if (modal && modal.style.display === "block") {
+    /* 매물 선택이 바뀌면 앞서 만든 영상은 다른 매물 영상이므로 버린다 */
+    if (jsxState.blobs) {
+      var dl = document.getElementById("jsxDl");
+      if (dl) { dl.style.display = "none"; dl.removeAttribute("href"); }
+      jsxState.blobs = null; jsxState.blobName = ""; jsxState.blobType = ""; jsxState.ytShareFallback = false;
+    }
     jsxPrepare();
     jsxDraw(Math.min(jsxState.dur * 0.35, 1.2));
     jsxTimelineText();
@@ -6950,6 +6958,8 @@ function jsxOpen(mode, idx) {
   }
   var dl = document.getElementById("jsxDl");
   if (dl) { dl.style.display = "none"; dl.removeAttribute("href"); }
+  jsxState.blobs = null; jsxState.blobName = ""; jsxState.blobType = ""; jsxState.ytShareFallback = false;
+  jsxYtBtnSetup();
   var box = document.getElementById("jsxCopyBox");
   if (box) box.style.display = "none";
   var modal = document.getElementById("jsxModal");
@@ -7596,14 +7606,18 @@ function jsxFinish(blob, ext, withVoice) {
   if (jsxState.url) { try { URL.revokeObjectURL(jsxState.url); } catch (e) {} }
   jsxState.url = URL.createObjectURL(blob);
   var name = "jangmi_" + jsxState.items.length + "건_" + Math.round(jsxState.dur) + "s_" + (withVoice ? "voice_" : "") + jsxStamp() + "." + ext;
+  jsxState.blobs = blob; jsxState.blobName = name;
+  jsxState.blobType = blob.type || (ext === "mp4" ? "video/mp4" : "video/webm");
+  jsxState.ytShareFallback = false;
   var a = document.getElementById("jsxDl");
   if (a) { a.href = jsxState.url; a.download = name; a.style.display = "flex"; }
+  jsxYtBtnSetup();
   var mb = (blob.size / 1048576).toFixed(1);
   var sound = withVoice ? "목소리 포함" : "목소리 없음";
   if (ext === "mp4") {
-    jsxSetStatus("🎉 " + Math.round(jsxState.dur) + "초 MP4 완성 (" + mb + "MB · " + sound + ") — 아래 [⬇ 영상 파일 저장]을 눌러 갤러리에 저장하세요.");
+    jsxSetStatus("🎉 " + Math.round(jsxState.dur) + "초 MP4 완성 (" + mb + "MB · " + sound + ") — 아래 [📺 유튜브 업로드 바로가기]를 누르면 YouTube 앱으로 바로 보내고, [⬇ 영상 파일 저장]으로 갤러리에도 저장할 수 있어요.");
   } else {
-    jsxSetStatus("🎉 " + Math.round(jsxState.dur) + "초 WebM 완성 (" + mb + "MB · " + sound + ") — 이 브라우저는 WebM으로 저장돼요. 유튜브에서 길이가 짧게 보이면 크롬에서 다시 저장하거나 AI비서에 MP4를 요청해 주세요.");
+    jsxSetStatus("🎉 " + Math.round(jsxState.dur) + "초 WebM 완성 (" + mb + "MB · " + sound + ") — 아래 [📺 유튜브 업로드 바로가기]로 YouTube 앱에 보내거나 [⬇ 영상 파일 저장]으로 저장하세요. 이 브라우저는 WebM으로 저장돼요. 유튜브에서 길이가 짧게 보이면 크롬에서 다시 저장하거나 AI비서에 MP4를 요청해 주세요.");
   }
   try { if (a) a.click(); } catch (e) {}
 }
@@ -7674,7 +7688,8 @@ function jsxRecord() {
       jsxState.recording = true;
       if (btn0) btn0.disabled = true;
       var dl = document.getElementById("jsxDl");
-      if (dl) dl.style.display = "none";
+      if (dl) { dl.style.display = "none"; dl.removeAttribute("href"); }
+      jsxState.blobs = null; jsxState.blobName = ""; jsxState.blobType = ""; jsxState.ytShareFallback = false;
 
       var t0 = performance.now() + (voice ? 380 : 0);
       if (voice) jsxVoiceSchedule((jsxAudioCtx() ? jsxAudioCtx().currentTime : 0) + 0.38);
@@ -7872,6 +7887,13 @@ function jsxDetailClose() {
 }
 
 /* ---------- 복사용 문구 ---------- */
+/* 값이 없거나 undefined/null 이면 빈 값·대체 문구로 — 복사 문구에 "undefined"가 찍히지 않게 */
+function jsxSafe(v, alt) {
+  if (v === null || v === undefined) return alt || "";
+  var s = String(v).replace(/\s+/g, " ").trim();
+  if (!s || s === "undefined" || s === "null" || s === "NaN") return alt || "";
+  return s;
+}
 function jsxCopyText(kind) {
   var list = jsxState.items || [];
   var n = list.length;
@@ -7886,10 +7908,11 @@ function jsxCopyText(kind) {
     L.push("");
     for (i = 0; i < n; i++) {
       it = list[i];
-      L.push((i + 1) + ". " + it.area + " " + it.title + " " + it.dong + " (" + it.type + ")");
-      L.push("   · 가격: " + it.price);
-      L.push("   · 조건: " + it.spec);
-      L.push("   · 포인트: " + it.reason);
+      L.push((i + 1) + ". " + jsxSafe(it.area) + " " + jsxSafe(it.title, "매물") + " " + jsxSafe(it.dong) + " (" + jsxSafe(it.type, "매매") + ")");
+      L.push("   · 가격: " + jsxSafe(it.price, "가격 문의"));
+      L.push("   · 조건: " + jsxSafe(it.spec, "상세 조건은 전화 문의"));
+      var pt = jsxSafe(it.reason) || jsxSafe((jsxBargainItem(it) || {}).reason || "");
+      if (pt) L.push("   · 포인트: " + pt);
       L.push("");
     }
     L.push("📍 여수카카오공인중개사사무소 · 대표 육미진 (등록번호 46130-2023-00006)");
@@ -7901,11 +7924,11 @@ function jsxCopyText(kind) {
     L.push("");
     L.push(tagsMain + " #여수웅천 #여수죽림 #여수소호동");
   } else if (kind === "tt") {
-    L.push("여수 급매 TOP" + n + " 🔥 " + list[0].title + " " + list[0].price + "부터");
+    L.push("여수 급매 TOP" + n + " 🔥 " + jsxSafe(list[0] && list[0].title, "여수 매물") + " " + jsxSafe(list[0] && list[0].price, "가격 문의") + "부터");
     L.push("");
     for (i = 0; i < n; i++) {
       it = list[i];
-      L.push(it.area + " " + it.title + " " + it.dong + " · " + it.price);
+      L.push(jsxSafe(it.area) + " " + jsxSafe(it.title, "매물") + " " + jsxSafe(it.dong) + " · " + jsxSafe(it.price, "가격 문의"));
     }
     L.push("");
     L.push("여수카카오 061-685-0010 · 육미진 대표 010-3066-8574");
@@ -7916,9 +7939,10 @@ function jsxCopyText(kind) {
     L.push("");
     for (i = 0; i < n; i++) {
       it = list[i];
-      L.push((i + 1) + ". " + it.area + " " + it.title + " " + it.dong);
-      L.push("   " + it.price + " · " + it.spec);
-      L.push("   " + it.reason);
+      L.push((i + 1) + ". " + jsxSafe(it.area) + " " + jsxSafe(it.title, "매물") + " " + jsxSafe(it.dong));
+      L.push("   " + jsxSafe(it.price, "가격 문의") + " · " + jsxSafe(it.spec, "상세 조건은 전화 문의"));
+      var pt2 = jsxSafe(it.reason) || jsxSafe((jsxBargainItem(it) || {}).reason || "");
+      if (pt2) L.push("   " + pt2);
     }
     L.push("");
     L.push("여수카카오공인중개사사무소 (육미진 대표) · 061-685-0010 · 010-3066-8574");
@@ -7963,6 +7987,110 @@ function jsxCopy(kind) {
   }
 }
 
+/* ---------- 📺 유튜브 업로드 바로가기 ----------
+   · 클릭과 같은 동기 턴에서 제목·설명·해시태그를 execCommand('copy')로 먼저 복사한 뒤
+     navigator.share({ files:[영상] })를 호출한다 (삼성 인터넷에서 비동기 clipboard를 먼저 기다리면
+     사용자 제스처가 만료돼 공유 시트가 열리지 않는다 — etf21 에서 검증된 패턴).
+   · 녹화 영상이 없거나 공유 시트를 지원하지 않으면 <a href> 기본 이동으로 YouTube 앱을 연다.
+     모바일은 반드시 https://m.youtube.com/ (www.youtube.com/upload·studio.youtube.com 은
+     모바일에서 앱 설치 안내로 301 이동하므로 쓰지 않는다). PC는 https://studio.youtube.com/ */
+function jsxIsMobile() { try { return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ""); } catch (e) { return false; } }
+function jsxYtUrl() { return jsxIsMobile() ? "https://m.youtube.com/" : "https://studio.youtube.com/"; }
+function jsxYtBtnSetup() {
+  var btn = document.getElementById("jsxYtUploadBtn");
+  if (!btn) return;
+  try { btn.href = jsxYtUrl(); } catch (e) {}
+}
+function jsxCopySync(text) {
+  if (!text) return false;
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", ""); ta.setAttribute("aria-hidden", "true");
+  ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+  document.body.appendChild(ta);
+  var ok = false;
+  try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); ok = !!(document.execCommand && document.execCommand("copy")); } catch (e) { ok = false; }
+  try { document.body.removeChild(ta); } catch (e) {}
+  return ok;
+}
+function jsxCopyAsync(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
+    }
+  } catch (e) {}
+  return Promise.resolve(false);
+}
+function jsxYtFile() {
+  var b = jsxState.blobs;
+  if (!b) return null;
+  var name = jsxState.blobName || ("shorts_" + jsxStamp() + ".mp4");
+  var type = jsxState.blobType || b.type || (/\.webm$/i.test(name) ? "video/webm" : "video/mp4");
+  try { return new File([b], name, { type: type }); } catch (e) {}
+  try { b.name = name; b.lastModified = Date.now(); return b; } catch (e2) { return null; }
+}
+function jsxYtUpload() {
+  var btn = document.getElementById("jsxYtUploadBtn");
+  if (btn) { try { btn.href = jsxYtUrl(); } catch (e) {} }
+  var mob = jsxIsMobile();
+  try { jsxYtBtnSetup(); } catch (e) {}
+  var txt = "";
+  try { txt = jsxCopyText("yt"); } catch (e) { txt = ""; }
+  var box = document.getElementById("jsxCopyBox");
+  if (box && txt) { box.value = txt; box.style.display = "block"; }
+  var syncOk = false;
+  try { syncOk = jsxCopySync(txt); } catch (e) { syncOk = false; }
+  function asyncCopy() {
+    if (!txt || syncOk) return;
+    jsxCopyAsync(txt).then(function (ok) {
+      if (!ok) return;
+      var st = document.getElementById("jsxStatus");
+      var cur = st ? String(st.textContent || "") : "";
+      if (cur.indexOf("📋 유튜브") === 0) return;
+      jsxSetStatus("📋 유튜브 제목·설명·해시태그를 복사했어요. " + cur);
+    });
+  }
+  var file = jsxYtFile();
+  var canShare = false;
+  if (mob && file && !jsxState.ytShareFallback && typeof navigator.share === "function") {
+    try { canShare = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canShare = false; }
+  }
+  if (canShare) {
+    var lines = txt.split("\n");
+    var title = (lines[0] || "여수 매물 쇼츠").slice(0, 100);
+    jsxSetStatus((syncOk ? "📋 유튜브 제목·설명·해시태그를 복사했어요. " : "") +
+      "📺 공유 시트에서 YouTube 앱을 고르면 방금 만든 영상이 첨부된 채로 쇼츠 업로드 화면이 열려요. 설명을 길게 눌러 붙여넣어 주세요.");
+    try {
+      var pr = navigator.share({ files: [file], title: title, text: txt });
+      if (pr && pr.then) pr.then(function () {
+        jsxSetStatus("📺 공유 시트로 보냈어요. YouTube 앱에서 제목·설명을 붙여넣고 올려 주세요.");
+      }, function (err) {
+        jsxState.ytShareFallback = true;
+        jsxSetStatus((err && err.name === "AbortError")
+          ? "공유를 취소했어요. ‘📺 유튜브 업로드 바로가기’를 한 번 더 누르면 YouTube 앱이 열려요. (⬇ 영상 파일 저장 → YouTube 앱 ➕ → ‘동영상 올리기’)"
+          : "공유 시트를 열지 못했어요. ‘📺 유튜브 업로드 바로가기’를 한 번 더 누르면 YouTube 앱이 열려요. (⬇ 영상 파일 저장 → YouTube 앱 ➕ → ‘동영상 올리기’)");
+      });
+    } catch (e) {
+      jsxState.ytShareFallback = true;
+      jsxSetStatus("공유 시트를 열지 못했어요. ‘📺 유튜브 업로드 바로가기’를 한 번 더 누르면 YouTube 앱이 열려요.");
+    }
+    if (!syncOk) asyncCopy();
+    return false; /* 같은 클릭 턴에 공유 시트를 열었으므로 기본 링크 이동은 막는다 */
+  }
+  /* 공유 시트 미지원 · 영상 저장 전 · 취소 후 재클릭 · PC → 기본 링크(href)로 YouTube 앱(PC는 스튜디오) 열기 */
+  if (!file) {
+    jsxSetStatus((syncOk ? "📋 유튜브 제목·설명·해시태그를 복사했어요. " : "") +
+      "먼저 [🎬 영상 저장]을 눌러 영상을 만든 뒤 누르시면 바로 유튜브 앱으로 보낼 수 있어요. 지금은 YouTube" + (mob ? " 앱" : " 스튜디오") + "을 열어요.");
+  } else if (mob) {
+    jsxSetStatus((syncOk ? "📋 유튜브 제목·설명·해시태그를 복사했어요. " : "") +
+      "📺 YouTube 앱이 열려요. ➕(만들기) → ‘동영상 올리기’에서 방금 만든 영상을 고르고, 복사된 제목·설명을 붙여넣어 주세요.");
+  } else {
+    jsxSetStatus((syncOk ? "📋 유튜브 제목·설명·해시태그를 복사했어요. " : "") +
+      "열린 YouTube 스튜디오에서 붙여넣고 올려 주세요. (정적 웹이라 자동 업로드는 안 돼요)");
+  }
+  if (!syncOk) asyncCopy();
+  return true;
+}
+
 /* ---------- 카드·배너 버튼 연결 ---------- */
 document.addEventListener("click", function (e) {
   var el = e.target;
@@ -8001,6 +8129,7 @@ document.addEventListener("click", function (e) {
 });
 (function jsxInit() {
   try { jsxPickLoad(); jsxPickSync(); } catch (e) {}
+  try { jsxYtBtnSetup(); } catch (e) {}
   /* 매물 카드의 담기 버튼은 두 번째 스크립트에 정의되므로 한 번 다시 그린다 */
   try { if (typeof render === "function") render(); } catch (e) {}
 })();
