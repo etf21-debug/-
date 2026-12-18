@@ -22080,6 +22080,18 @@ window.JMNC = (function(){
 .jmnda-c-ts, .jmnda-c-ct{ white-space:nowrap; font-variant-numeric:tabular-nums; font-size:10px; }
 .jmnda-c-ac{ white-space:nowrap; color:#0B6B4F; font-weight:900; }
 .jmnda-empty{ text-align:center; color:#7E7A6D !important; padding:26px 8px !important; }
+@media (max-width:560px){
+  .jmnda-aud-tbl thead{ display:none; }
+  .jmnda-aud-tbl, .jmnda-aud-tbl tbody, .jmnda-aud-tbl tr, .jmnda-aud-tbl td{ display:block; width:100%; box-sizing:border-box; }
+  .jmnda-aud-tbl{ font-size:12px; }
+  .jmnda-aud-tbl tr{ border:1px solid #E6DCC3; border-radius:12px; padding:8px 11px; margin:9px 10px; background:#fff; }
+  .jmnda-aud-tbl td{ border:0; padding:3px 0; white-space:normal; font-size:12px; }
+  .jmnda-aud-tbl td::before{ content:attr(data-label); display:inline-block; min-width:62px; margin-right:4px; color:#7E7A6D;
+    font-weight:800; font-size:10.5px; vertical-align:top; }
+  .jmnda-c-ts, .jmnda-c-ct{ white-space:normal; font-size:12px; }
+  .jmnda-c-ac{ white-space:normal; }
+  .jmnda-empty{ margin:10px; }
+}
 .jmnda-aud-note{ margin:0; padding:9px 12px calc(10px + env(safe-area-inset-bottom)); font-size:10px; font-weight:700;
   color:#7E7A6D; line-height:1.55; background:#FBF8F1; border-top:1px solid #E5DCC4; }
 .jmnda-fab{ position:fixed; right:10px; bottom:calc(128px + env(safe-area-inset-bottom)); z-index:156;
@@ -22379,7 +22391,7 @@ window.JMNC = (function(){
       var si = parseInt(slide.getAttribute("data-si"), 10) || 0;
       var extra = { photo: si + 1, item_id: (keyOf(it) || "photo") + "#photo" + (si + 1) };
       if (isAdmin() || getConsent()){
-        try { logView("photo", it, extra); } catch(err){}
+        try { logView("photo", it, extra); addGalBadge(); } catch(err){}
         return false;   /* 원래 사진 확대 동작을 그대로 진행 */
       }
       if (e && e.preventDefault) e.preventDefault();
@@ -22494,10 +22506,10 @@ window.JMNC = (function(){
         if (r.item_id) title += '<br><small>' + esc(r.item_id) + '</small>';
         if (r.photo) title += ' <small>· 사진 ' + esc(r.photo) + '</small>';
         var ct = r.consent_kst ? shortTs(r.consent_kst) : (r.consent_ts ? shortTs(r.consent_ts) : "-");
-        h += '<tr><td class="jmnda-c-ts">' + esc(shortTs(r.ts_kst || "")) + '</td>' +
-             '<td class="jmnda-c-it">' + title + '</td>' +
-             '<td class="jmnda-c-ac">' + esc(actLabel(r.action)) + '</td>' +
-             '<td class="jmnda-c-ct">' + esc(ct) + '</td></tr>';
+        h += '<tr><td class="jmnda-c-ts" data-label="시각">' + esc(shortTs(r.ts_kst || "")) + '</td>' +
+             '<td class="jmnda-c-it" data-label="매물">' + title + '</td>' +
+             '<td class="jmnda-c-ac" data-label="동작">' + esc(actLabel(r.action)) + '</td>' +
+             '<td class="jmnda-c-ct" data-label="동의시각">' + esc(ct) + '</td></tr>';
       }
       body.innerHTML = h;
     }
