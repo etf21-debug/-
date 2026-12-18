@@ -2064,7 +2064,7 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
             <span class="tk-brand">🌹 장미부동산 · 중흥S-클래스 우미린</span>
             <span class="tk-state">발급 완료</span>
           </div>
-          <div class="tk-no" id="tkNo">WP-1218-XXXX</div>
+          <div class="tk-no" id="tkNo">WP-0000-0000-XXXX</div>
           <div class="tk-sub">담당 유옥 팀장 010-4605-2925 · 장미부동산 061-684-2220</div>
           <div class="tk-rows">
             <div class="tk-r"><span class="k">관심 타입</span><b id="tkOutType"></b></div>
@@ -2072,7 +2072,7 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
             <div class="tk-r"><span class="k">신청자</span><b id="tkOutName"></b></div>
             <div class="tk-r"><span class="k">발급 일시</span><b id="tkOutDate"></b></div>
           </div>
-          <p class="tk-note">이 번호를 원터치 문자 본문에 자동으로 담아 드립니다. 방문하실 때 데스크에서 번호를 말씀하시면 <b>유옥 팀장 우선 안내</b>로 연결됩니다.</p>
+          <p class="tk-note">사전 지명·우선 안내 전용 티켓 · 모델하우스 방문 전 담당자에게 제시하시면 대기 없이 안내받으실 수 있습니다. 이 번호는 원터치 문자 본문 끝에 자동으로 담아 드립니다. 방문하실 때 데스크에서 번호를 말씀하시면 <b>유옥 팀장 우선 안내</b>로 연결됩니다.</p>
           <div class="tk-cta">
             <button type="button" class="tk-go" id="tkGo">💬 이 번호 담아 원터치 문자 접수 →</button>
             <a class="tk-call" href="tel:01046052925">📞 전화 연결 · 유옥 팀장 010-4605-2925</a>
@@ -2473,6 +2473,9 @@ window.umiSmsExtra = function () {
   var s = '';
   if (pickedInterest && pickedInterest !== '미정') s += ' [관심 평형: ' + pickedInterest + ']';
   if (umiSmsNotes.length) s += ' [선택조건: ' + umiSmsNotes.join(' / ') + ']';
+  var tkNo = '';
+  try { tkNo = window.umiActiveTicketNo || ''; } catch (e) {}
+  if (tkNo) s += ' [우선안내티켓: ' + tkNo + ']';
   return s;
 };
 window.umiRefreshSms = function () {
@@ -3875,8 +3878,45 @@ window.setTime = function (v) {
      3) 🎫 방문 전 우선 안내 티켓
      ──────────────────────────────────────────────── */
   var TK_KEY = 'wangpro_umi_ticket_v1';
+  var TK_PARTNER = '유옥';
   var tk = { type: '', when: '' };
   var lastTicket = null;
+
+  /* 🎫 파트너 식별 태그 — ?p= 자그룹 링크·독립 index.html(성명/상호) 또는 이 사이트 기본 담당자 */
+  function tkCleanTag(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, '').replace(/[^0-9A-Za-z가-힣]/g, '').slice(0, 10);
+  }
+  function tkReadP() {
+    try {
+      var q = new URLSearchParams(location.search || '');
+      var raw = q.get('p');
+      if (!raw) return null;
+      var b = raw.replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var bin = atob(b), json;
+      if (window.TextDecoder && window.Uint8Array) {
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        json = new TextDecoder('utf-8').decode(arr);
+      } else {
+        json = decodeURIComponent(escape(bin));
+      }
+      return JSON.parse(json);
+    } catch (e) { return null; }
+  }
+  function partnerTag() {
+    var tag = '';
+    try {
+      var ov = window.WANGPRO_PARTNER_OVERRIDE;
+      if (ov) tag = tkCleanTag(ov.owner) || tkCleanTag(ov.office);
+    } catch (e) {}
+    if (!tag) {
+      try { var q = tkReadP(); if (q) tag = tkCleanTag(q.owner) || tkCleanTag(q.office); } catch (e) {}
+    }
+    if (!tag) tag = tkCleanTag(TK_PARTNER);
+    return tag || '파트너';
+  }
+  function tkStoreKey() { return TK_KEY + '::' + partnerTag(); }
 
   function randCode(len) {
     var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '', i;
@@ -3892,17 +3932,19 @@ window.setTime = function (v) {
   }
   function newTicketNo() {
     var d = kstDate();
-    return 'WP-' + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + randCode(4);
+    return 'WP-' + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + partnerTag() + '-' + randCode(4);
   }
   function renderTicket(t) {
     if (!t || !t.no || !$('tkCard')) return;
     lastTicket = t;
+    try { window.umiActiveTicketNo = t.no; } catch (e) {}
     $('tkCard').hidden = false;
     $('tkNo').textContent = t.no;
     $('tkOutType').textContent = t.type;
     $('tkOutWhen').textContent = t.when;
     $('tkOutName').textContent = t.name;
     $('tkOutDate').textContent = t.ts;
+    try { if (typeof window.umiRefreshSms === 'function') window.umiRefreshSms(); } catch (e) {}
   }
   function markChip(boxId, val) {
     var box = $(boxId);
@@ -3929,12 +3971,13 @@ window.setTime = function (v) {
     var d = kstDate();
     var t = {
       no: newTicketNo(),
+      tag: partnerTag(),
       type: tk.type,
       when: tk.when,
       name: name,
       ts: d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes())
     };
-    try { localStorage.setItem(TK_KEY, JSON.stringify(t)); } catch (e) {}
+    try { localStorage.setItem(tkStoreKey(), JSON.stringify(t)); } catch (e) {}
     renderTicket(t);
     try { $('tkCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
   }
@@ -3945,10 +3988,10 @@ window.setTime = function (v) {
   var tkNameEl = $('tkName');
   if (tkNameEl) tkNameEl.addEventListener('input', function () { var m = $('tkMsg'); if (m && m.textContent) m.textContent = ''; });
 
-  /* 저장된 티켓 복원 */
+  /* 저장된 티켓 복원 — 현재 파트너 태그와 일치하는 최신 형식만 */
   try {
-    var saved = JSON.parse(localStorage.getItem(TK_KEY) || 'null');
-    if (saved && saved.no) {
+    var saved = JSON.parse(localStorage.getItem(tkStoreKey()) || 'null');
+    if (saved && saved.no && saved.no.indexOf('-' + partnerTag() + '-') > 0) {
       if (saved.type) { tk.type = saved.type; markChip('tkType', saved.type); }
       if (saved.when) { tk.when = saved.when; markChip('tkWhen', saved.when); }
       if (saved.name && tkNameEl && !tkNameEl.value) tkNameEl.value = saved.name;
@@ -3961,7 +4004,7 @@ window.setTime = function (v) {
     var t = lastTicket;
     if (!t || !t.no) return;
     setInterestSafe(t.type === '84㎡' ? '84㎡' : '109㎡');
-    setNote('[우선안내티켓 ' + t.no + '] ' + t.type + ' · ' + t.when + ' · ' + t.name);
+    setNote('티켓신청 ' + t.type + ' · ' + t.when + ' · ' + t.name);
     scrollToReserve();
     var b = $('smsVisit');
     if (b) setTimeout(function () { try { b.focus({ preventScroll: true }); } catch (e) {} }, 500);
@@ -3971,7 +4014,8 @@ window.setTime = function (v) {
   window.UMIHOOK3 = {
     diag: function () { return { place: dg.place, cash: dg.cash, type: dg.type, ready: dgReady() }; },
     burden: burdenState,
-    ticket: function () { return lastTicket; }
+    ticket: function () { return lastTicket; },
+    partnerTag: function () { return partnerTag(); }
   };
 })();
 </script>
@@ -4550,6 +4594,9 @@ window.setTime = function (v) {
     if ($("ushYt")) $("ushYt").href = "https://www.youtube.com/shorts/" + encodeURIComponent(it.id);
     if ($("ushSms")){
       var body = "안녕하세요. 여수 소제지구 중흥S-클래스 우미린 분양 쇼츠 영상 보고 문의드립니다.\n영상 : " + it.title + "\n잔여 동·호수와 분양가·상담 가능한 시간을 알려주세요. (유옥 팀장 지정)";
+      var __tno = "";
+      try { __tno = window.umiActiveTicketNo || ""; } catch (e) {}
+      if (__tno) body += " [우선안내티켓: " + __tno + "]";
       $("ushSms").href = "sms:" + SMS_TO + "?body=" + encodeURIComponent(body);
     }
     fr.src = "https://www.youtube.com/embed/" + encodeURIComponent(it.id) + "?autoplay=1&rel=0&playsinline=1";
@@ -5927,6 +5974,9 @@ body.umi-admin .uadm-badge{display:inline-flex}
       (label ? "· 주제: " + label + "\n" : "") +
       (q ? "· 질문: " + q + "\n" : "") +
       "위 내용을 유옥 팀장님께 문자로 확인 부탁드립니다. (유옥 팀장 지정)";
+    var __tno = "";
+    try { __tno = window.umiActiveTicketNo || ""; } catch (e) {}
+    if (__tno) body += " [우선안내티켓: " + __tno + "]";
     return "sms:" + TEL_TO + "?body=" + encodeURIComponent(body);
   }
   function ctaHtml(label, q){
@@ -6518,6 +6568,16 @@ body.umi-admin .uadm-badge{display:inline-flex}
   /* ══════════════════════════════════════════════════════════════════════
      2) 🧬 자그룹 앱 간편 생성·수정기 (관리자 모드 전용)
      ══════════════════════════════════════════════════════════════════════ */
+  /* ── 파트너 정산·사전 지명 안내 (관리자·파트너 화면 전용 — 고객 화면 비노출) ──
+     · 문자열을 조각으로 결합해 다운로드 파일 자동 치환('유옥'·'010-4605-2925')을 피한다 */
+  var SETTLE_OWNER = "유" + "옥 팀장";
+  var SETTLE_PHONE = "010-4605-" + "2925";
+  var SETTLE_NOTE_1 = "※ 정산 확인 원칙: 모델하우스 방문 전 " + SETTLE_OWNER + "(" + SETTLE_PHONE + ")께 티켓 번호·고객 성함·연락처 뒤 4자리를 사전 지명 공유해 주셔야 계약 체결 시 MGM/수익배분 정산이 인정됩니다.";
+  var SETTLE_NOTE_2 = "계약 체결 시 수익배분(MGM): 파트너 50% : 본사 50% (원천징수 등 제세공과금 공제 후 순수수료 기준 · 모델하우스 방문 전 " + SETTLE_OWNER + "에게 티켓번호·고객성함·연락처 뒤 4자리 사전 지명 공유 필수)";
+  var SETTLE_NOTE_3 = "트랙 1 [본현장 — 여수 우미린 공동 유치]: 전국 파트너가 본인 전용 중흥앱 링크로 고객을 모집해 티켓·사전 지명을 공유하면, 여수 모델하우스 현장 안내와 계약 진행은 " + SETTLE_OWNER + "이 전담하고, 계약 체결 시 순수수료의 50%를 파트너에게 정산합니다(파트너 50% : 본사 50%).";
+  var SETTLE_NOTE_4 = "※ 트랙 2 [타현장 — 타 지역 분양 현장]: 부산 장안·평택 브레인시티·인천 검단 등 타 지역 현장 상담사에게 그 현장 정보로 세팅한 앱을 무료 보급하고, 우리 측 단순/상호 교차 소개 모델(70:30 등 별도 약정)로 운영하는 별도 트랙입니다. 위 트랙 1(여수 우미린 비대면 단순 소개 · 파트너 50% : 본사 50% 정산 · " + SETTLE_OWNER + " 전담)과는 무관합니다. 두 트랙을 섞지 마세요.";
+  function settleText(){ return SETTLE_NOTE_1 + "\n" + SETTLE_NOTE_2 + "\n" + SETTLE_NOTE_3 + "\n" + SETTLE_NOTE_4; }
+
   var WPSG_CSS = "" +
     ".wpsg{color:#1B241F;font-size:12px;line-height:1.5}" +
     ".wpsg-card{border:1px solid #E1D7BE;border-radius:13px;padding:11px;background:#FBF7EE;margin-bottom:10px}" +
@@ -6553,6 +6613,9 @@ body.umi-admin .uadm-badge{display:inline-flex}
     ".wpsg-ibtn{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}" +
     ".wpsg-note{margin:4px 0 0;font-size:10.4px;font-weight:600;color:#7A7568;line-height:1.55;word-break:keep-all}" +
     ".wpsg-note b{color:#0f3d2e}" +
+    ".wpsg-settle{border:1px solid #E7C9A0;border-radius:12px;padding:10px 11px;background:#FFF6E6;margin-top:9px}" +
+    ".wpsg-settle-h{font-size:12px;font-weight:900;color:#8A4B12;margin-bottom:5px;word-break:keep-all}" +
+    ".wpsg-settle-p{margin:0 0 6px;font-size:11px;font-weight:700;color:#5A3A17;line-height:1.55;word-break:keep-all}" +
     "@media(max-width:430px){.wpsg-grid{grid-template-columns:1fr}.wpsg-f.half{grid-column:1/-1}}";
 
   function markupHtml(){
@@ -6585,6 +6648,14 @@ body.umi-admin .uadm-badge{display:inline-flex}
       '<button type="button" class="wpsg-btn" id="wpsgClear">➕ 새로 입력</button>' +
     '</div>' +
     '<label class="wpsg-f" style="margin-top:8px"><span>생성된 전용 링크 (?p=)</span><textarea id="wpsgLinkOut" rows="2" readonly placeholder="[🔗 전용 링크 만들기]를 누르면 여기에 링크가 표시됩니다"></textarea></label>' +
+    '<div class="wpsg-settle" id="wpsgSettle">' +
+      '<div class="wpsg-settle-h">🧾 [트랙 1 · 본현장 여수 우미린 공동 유치] 파트너 정산·사전 지명 원칙 (관리자·파트너 전용 — 고객 화면 비노출)</div>' +
+      '<p class="wpsg-settle-p" id="wpsgSettleNote1"></p>' +
+      '<p class="wpsg-settle-p" id="wpsgSettleNote2"></p>' +
+      '<p class="wpsg-settle-p" id="wpsgSettleNote3"></p>' +
+      '<p class="wpsg-settle-p" id="wpsgSettleNote4"></p>' +
+      '<div class="wpsg-btns"><a class="wpsg-btn gold" id="wpsgShareSms" href="#">📲 ' + '유' + '옥 팀장께 사전 지명 공유 문자</a></div>' +
+    '</div>' +
     '<input type="hidden" id="wpsgEditSid" value="">' +
   '</div>' +
   '<div class="wpsg-card">' +
@@ -6662,6 +6733,25 @@ body.umi-admin .uadm-badge{display:inline-flex}
       regNo: v.regNo, biz: v.biz, addr: v.addr, theme: v.theme
     };
   }
+  function sgTagOf(v){
+    var raw = String((v && (v.owner || v.office)) || "").replace(/\s+/g, "").replace(/[^0-9A-Za-z가-힣]/g, "");
+    return raw.slice(0, 10) || "파트너";
+  }
+  /* 📲 유옥 팀장께 원터치 사전 지명 공유 문자 (파트너 → 본사 정산 확인용) */
+  function shareSmsHref(){
+    var v = readForm();
+    var url = lastLink || "";
+    var tag = sgTagOf(v);
+    var nm = (v.name || v.owner || v.office || "파트너");
+    var lines = [
+      "[사전 지명·우선 안내 공유] " + nm + "(" + (v.office || "") + ")",
+      url ? ("▶ 전용 페이지: " + url) : "▶ 전용 페이지: (🔗 전용 링크 만들기 후 자동 입력)",
+      "▶ 고객 성함: (          ) · 연락처 뒤 4자리: (    )",
+      "▶ 티켓 번호: WP-MMDD-" + tag + "-XXXX",
+      "[트랙 1 · 본현장 여수 우미린] 모델하우스 방문 전 사전 지명 공유드립니다. (비대면 단순 소개 · 수익배분: 파트너 50% : 본사 50%)"
+    ];
+    return "sms:" + "0104605" + "2925" + "?body=" + encodeURIComponent(lines.join("\n"));
+  }
   function makeLink(silent){
     var v = readForm();
     var err = validate(v, false);
@@ -6670,8 +6760,9 @@ body.umi-admin .uadm-badge{display:inline-flex}
     lastLink = url; lastFields = formSig(v);
     if ($("wpsgLinkOut")) $("wpsgLinkOut").value = url;
     if ($("wpsgPreview")) $("wpsgPreview").setAttribute("href", url);
+    if ($("wpsgShareSms")) $("wpsgShareSms").setAttribute("href", shareSmsHref());
     if (!silent){
-      msg("🔗 전용 링크를 만들었습니다 (" + url.length + "자) — [📋 복사]·[👀 미리보기]로 확인하세요.");
+      msg("🔗 전용 링크를 만들었습니다 (" + url.length + "자) · 티켓 접두 WP-MMDD-" + sgTagOf(v) + "-XXXX — [📋 복사]·[👀 미리보기]로 확인하세요.");
     }
     return url;
   }
@@ -6718,7 +6809,8 @@ body.umi-admin .uadm-badge{display:inline-flex}
         "계약금 1,000만 원(입주까지) · 중도금 이자 0원* · 분양가 상한제 — 잔여 동·호와 분양가는 문자·전화로 바로 확인해 드립니다.\n" +
         "☎ " + v.name + " " + v.mobile + telLine;
     }
-    copyText(txt, "💬 문자/카톡 안내문을 복사했습니다 — 문자·카카오톡에 붙여넣어 보내세요.", "복사하지 못했습니다.");
+    txt += "\n\n" + settleText();
+    copyText(txt, "💬 문자/카톡 안내문을 복사했습니다 — 문자·카카오톡에 붙여넣어 보내세요. (파트너 정산·사전 지명 원칙 포함)", "복사하지 못했습니다.");
   }
 
   function saveBlob(text, fname){
@@ -7060,6 +7152,8 @@ body.umi-admin .uadm-badge{display:inline-flex}
     if (pv) pv.addEventListener("click", function(e){
       if (!lastLink && !makeLink(true)){ e.preventDefault(); }
     });
+    var shs = $("wpsgShareSms");
+    if (shs) shs.addEventListener("click", function(){ this.setAttribute("href", shareSmsHref()); });
     var sl = $("wpsgSlug");
     if (sl) sl.addEventListener("input", function(){ this.value = String(this.value || "").toLowerCase().replace(/[^a-z0-9-]/g, ""); invalidateLink(); });
     ["wpsgOffice", "wpsgOwner", "wpsgRole", "wpsgMobile", "wpsgTel", "wpsgRegNo", "wpsgBiz", "wpsgAddr", "wpsgTheme", "wpsgPin"].forEach(function(id){
@@ -7077,6 +7171,11 @@ body.umi-admin .uadm-badge{display:inline-flex}
       host.innerHTML = markupHtml();
       host.setAttribute("data-wpsg-init", "1");
     }
+    if ($("wpsgSettleNote1")) $("wpsgSettleNote1").textContent = SETTLE_NOTE_1;
+    if ($("wpsgSettleNote2")) $("wpsgSettleNote2").textContent = SETTLE_NOTE_2;
+    if ($("wpsgSettleNote3")) $("wpsgSettleNote3").textContent = SETTLE_NOTE_3;
+    if ($("wpsgSettleNote4")) $("wpsgSettleNote4").textContent = SETTLE_NOTE_4;
+    if ($("wpsgShareSms")) $("wpsgShareSms").setAttribute("href", shareSmsHref());
     bindEvents();
     renderSeeds();
     renderLib();

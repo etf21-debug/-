@@ -2163,7 +2163,7 @@ try{
             <span class="tk-brand">✦ 황수연 실장 · 중흥S-클래스 우미린</span>
             <span class="tk-state">발급 완료</span>
           </div>
-          <div class="tk-no" id="tkNo">WP-1218-XXXX</div>
+          <div class="tk-no" id="tkNo">WP-0000-0000-XXXX</div>
           <div class="tk-sub">담당 황수연 실장 010-8839-2543 · 여수 소제지구 중흥S-클래스 우미린</div>
           <div class="tk-rows">
             <div class="tk-r"><span class="k">관심 타입</span><b id="tkOutType"></b></div>
@@ -2171,7 +2171,7 @@ try{
             <div class="tk-r"><span class="k">신청자</span><b id="tkOutName"></b></div>
             <div class="tk-r"><span class="k">발급 일시</span><b id="tkOutDate"></b></div>
           </div>
-          <p class="tk-note">이 번호가 아래 원터치 문자 문의 본문에 자동으로 들어갑니다. 방문하실 때 데스크에서 번호를 말씀하시면 <b>황수연 실장 우선 안내</b>로 연결됩니다.</p>
+          <p class="tk-note">사전 지명·우선 안내 전용 티켓 · 모델하우스 방문 전 담당자에게 제시하시면 대기 없이 안내받으실 수 있습니다. 이 번호는 원터치 문자 본문 끝에 자동으로 담아 드립니다. 방문하실 때 데스크에서 번호를 말씀하시면 <b>황수연 실장 우선 안내</b>로 연결됩니다.</p>
           <div class="tk-cta">
             <button type="button" class="tk-go" id="tkGo">📝 이 번호로 바로 방문예약 접수 →</button>
             <a class="tk-call" href="tel:01088392543">📞 전화 연결 · 황수연 실장 010-8839-2543</a>
@@ -2593,6 +2593,9 @@ window.pickFromPanel = function () {
       if (interest) lines.push('관심 평형: ' + interest);
       for (j = 0; j < extra.length; j++) lines.push(extra[j]);
       lines.push('담당: 황수연 실장');
+      var __tno = '';
+      try { __tno = window.umiActiveTicketNo || ''; } catch (e) {}
+      if (__tno) lines.push('[우선안내티켓: ' + __tno + ']');
       b.setAttribute('href', 'sms:' + SMS_TO + '?body=' + encodeURIComponent(lines.join('\n')));
     }
   };
@@ -3935,8 +3938,15 @@ window.pickFromPanel = function () {
      3) 🎫 방문 전 우선 안내 티켓
      ──────────────────────────────────────────────── */
   var TK_KEY = 'wangpro_hwang_ticket_v1';
+  var TK_PARTNER = '황수연';
   var tk = { type: '', when: '' };
   var lastTicket = null;
+  function tkTag() {
+    var t = '';
+    try { t = String(TK_PARTNER || '').replace(/\s+/g, '').replace(/[^0-9A-Za-z가-힣]/g, '').slice(0, 10); } catch (e) {}
+    return t || '파트너';
+  }
+  function tkStoreKey() { return TK_KEY + '::' + tkTag(); }
 
   function randCode(len) {
     var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '', i;
@@ -3952,17 +3962,19 @@ window.pickFromPanel = function () {
   }
   function newTicketNo() {
     var d = kstDate();
-    return 'WP-' + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + randCode(4);
+    return 'WP-' + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + tkTag() + '-' + randCode(4);
   }
   function renderTicket(t) {
     if (!t || !t.no || !$('tkCard')) return;
     lastTicket = t;
+    try { window.umiActiveTicketNo = t.no; } catch (e) {}
     $('tkCard').hidden = false;
     $('tkNo').textContent = t.no;
     $('tkOutType').textContent = t.type;
     $('tkOutWhen').textContent = t.when;
     $('tkOutName').textContent = t.name;
     $('tkOutDate').textContent = t.ts;
+    try { if (typeof window.hwSyncSms === 'function') window.hwSyncSms(); } catch (e) {}
   }
   function markChip(boxId, val) {
     var box = $(boxId);
@@ -3989,12 +4001,13 @@ window.pickFromPanel = function () {
     var d = kstDate();
     var t = {
       no: newTicketNo(),
+      tag: tkTag(),
       type: tk.type,
       when: tk.when,
       name: name,
       ts: d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes())
     };
-    try { localStorage.setItem(TK_KEY, JSON.stringify(t)); } catch (e) {}
+    try { localStorage.setItem(tkStoreKey(), JSON.stringify(t)); } catch (e) {}
     renderTicket(t);
     try { $('tkCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
   }
@@ -4005,10 +4018,10 @@ window.pickFromPanel = function () {
   var tkNameEl = $('tkName');
   if (tkNameEl) tkNameEl.addEventListener('input', function () { var m = $('tkMsg'); if (m && m.textContent) m.textContent = ''; });
 
-  /* 저장된 티켓 복원 */
+  /* 저장된 티켓 복원 — 현재 파트너 태그와 일치하는 최신 형식만 */
   try {
-    var saved = JSON.parse(localStorage.getItem(TK_KEY) || 'null');
-    if (saved && saved.no) {
+    var saved = JSON.parse(localStorage.getItem(tkStoreKey()) || 'null');
+    if (saved && saved.no && saved.no.indexOf('-' + tkTag() + '-') > 0) {
       if (saved.type) { tk.type = saved.type; markChip('tkType', saved.type); }
       if (saved.when) { tk.when = saved.when; markChip('tkWhen', saved.when); }
       if (saved.name && tkNameEl && !tkNameEl.value) tkNameEl.value = saved.name;
@@ -4021,7 +4034,7 @@ window.pickFromPanel = function () {
     var t = lastTicket;
     if (!t || !t.no) return;
     setInterestSafe(t.type === '84㎡' ? '84㎡' : '109㎡');
-    setNote('ticket', '[우선안내티켓 ' + t.no + '] ' + t.type + ' · ' + t.when + ' · ' + t.name);
+    setNote('ticket', '티켓신청 ' + t.type + ' · ' + t.when + ' · ' + t.name);
     scrollToReserve();
     pulseSms();
   });
@@ -4030,7 +4043,8 @@ window.pickFromPanel = function () {
   window.UMIHOOK3 = {
     diag: function () { return { place: dg.place, cash: dg.cash, type: dg.type, ready: dgReady() }; },
     burden: burdenState,
-    ticket: function () { return lastTicket; }
+    ticket: function () { return lastTicket; },
+    partnerTag: function () { return tkTag(); }
   };
 })();
 </script>
@@ -5579,6 +5593,9 @@ body.umi-admin .uadm-badge{display:inline-flex}
     if ($("ushYt")) $("ushYt").href = "https://www.youtube.com/shorts/" + encodeURIComponent(it.id);
     if ($("ushSms")){
       var body = "안녕하세요. 여수 소제지구 중흥S-클래스 우미린 분양 쇼츠 영상 보고 문의드립니다.\n영상 : " + it.title + "\n잔여 동·호수와 분양가·상담 가능한 시간을 알려주세요. (황수연 실장 지정)";
+      var __tno = "";
+      try { __tno = window.umiActiveTicketNo || ""; } catch (e) {}
+      if (__tno) body += " [우선안내티켓: " + __tno + "]";
       $("ushSms").href = "sms:" + SMS_TO + "?body=" + encodeURIComponent(body);
     }
     fr.src = "https://www.youtube.com/embed/" + encodeURIComponent(it.id) + "?autoplay=1&rel=0&playsinline=1";
@@ -5781,6 +5798,9 @@ body.umi-admin .uadm-badge{display:inline-flex}
       (label ? "· 주제: " + label + "\n" : "") +
       (q ? "· 질문: " + q + "\n" : "") +
       "위 내용을 황수연 실장님께 문자로 확인 부탁드립니다. (황수연 실장 지정)";
+    var __tno = "";
+    try { __tno = window.umiActiveTicketNo || ""; } catch (e) {}
+    if (__tno) body += " [우선안내티켓: " + __tno + "]";
     return "sms:" + TEL_TO + "?body=" + encodeURIComponent(body);
   }
   function ctaHtml(label, q){
