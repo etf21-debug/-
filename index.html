@@ -1618,6 +1618,36 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
       </div>
     </div>
   </section>
+    <!-- ══════════ 🎬 내 명의 우미린 쇼츠 만들기 (UMISHORTS:START) — 2026-12-19
+       · 타인 명의 외부 쇼츠 피드 제거 → 페이지 담당자 본인 명의 쇼츠 제작 전용
+       · 표준 720×1280 · 15fps · H.264(avc1) · faststart MP4 ══════════ -->
+  <section id="umiShortsMaker" class="ush-sec usm-sec" aria-labelledby="ushTitleM" hidden>
+    <div class="wrap">
+      <div class="ush-head reveal">
+        <div>
+          <span class="ush-kicker">🎬 MY SHORTS · 내 명의 우미린 쇼츠</span>
+          <h2 id="ushTitleM">내 명의 <span>우미린 쇼츠 만들기</span></h2>
+          <p class="ush-sub"><b data-usm-fill="name">담당자</b>의 상호·성명·직함·휴대폰·대표번호·개설등록번호가 영상 모든 장면과 엔드카드에 자동으로 들어갑니다. 주제를 골라 15초 MP4로 저장한 뒤 유튜브에 올려 보세요.</p>
+        </div>
+        <span class="ush-live"><i aria-hidden="true"></i>본인 명의 전용</span>
+      </div>
+      <div class="usm-topics" role="group" aria-label="쇼츠 주제 선택">
+        <button type="button" class="usm-topic" data-usm-topic="deposit"><b>1</b> 계약금 1,000만 원(입주까지) · 중도금 60% 무이자*</button>
+        <button type="button" class="usm-topic" data-usm-topic="price"><b>2</b> 84㎡ 3억 9,250만 원부터 · 실입주금 안내</button>
+        <button type="button" class="usm-topic" data-usm-topic="mom"><b>3</b> 여수맘 3040 · 방문 우선 안내 티켓</button>
+      </div>
+      <div class="usm-launch">
+        <button type="button" class="usm-go" id="usmOpenBtn">🎬 내 명의 우미린 쇼츠 만들기</button>
+      </div>
+      <p class="usm-ownerline" id="usmOwnerLine">담당 정보</p>
+      <div class="usm-myyt" id="usmMyYt" hidden>
+        <div class="usm-myyt-h">📺 <span data-usm-fill="name">담당자</span>의 유튜브 쇼츠</div>
+        <div class="usm-myyt-rail" id="usmMyYtRail"></div>
+      </div>
+      <p class="ush-note">※ 이 영상은 <b data-usm-fill="name">담당자</b> 본인 명의 홍보용이며, 2026.4.24 입주자모집공고 기준 사실만 담았습니다. 잔여 동·호와 계약 조건은 계약 상황에 따라 달라질 수 있습니다.</p>
+    </div>
+  </section>
+  <!-- ══════════ 🎬 내 명의 우미린 쇼츠 만들기 (UMISHORTS:END) ══════════ -->
   <!-- ══════════ 📺 매일 업로드 영상 갤러리 (UMISHORTS:END) ══════════ -->
 
   <!-- ── ⚡ 내 조건 30초 맞춤 진단 (2026-12-18) ── -->
@@ -4614,7 +4644,23 @@ window.setTime = function (v) {
     lastFocus = null;
   }
 
+  function partnerMode(){
+    try {
+      if (window.WANGPRO_PARTNER_OVERRIDE && (window.WANGPRO_PARTNER_OVERRIDE.owner || window.WANGPRO_PARTNER_OVERRIDE.office)) return true;
+      var q = new URLSearchParams(location.search || "");
+      return !!q.get("p");
+    } catch (e){ return false; }
+  }
   function init(){
+    /* ?p= 자그룹·독립 index.html(파트너 오버라이드) 모드: 타인 명의 shorts-feed.json 피드 완전 비움 → 본인 명의 제작기(#umiShortsMaker)만 노출 */
+    if (partnerMode()){
+      list = []; source = "empty";
+      var secP = $("umiShorts");
+      if (secP) secP.hidden = true;
+      var railP = $("ushRail");
+      if (railP) railP.innerHTML = "";
+      return;
+    }
     /* 1) 우선순위 : 관리자 이 브라우저 편집(localStorage) → 내장 시드로 먼저 그린 뒤 서버 피드로 교체 */
     var loc = loadLocal();
     if (loc){ list = loc; source = "local"; }
@@ -4663,6 +4709,1348 @@ window.setTime = function (v) {
 })();
 </script>
 <!-- ══════════ 📺 매일 업로드 영상(우미린 분양 쇼츠) 피드 · 라이트박스 플레이어 (UMISHORTS:END) ══════════ -->
+
+<style id="usmStyle">
+/* ===== 🎬 내 명의 우미린 쇼츠 만들기 (USM) — 딥 에메랄드/네이비 × 샴페인 골드 ===== */
+.usm-sec[hidden],.usm-ov[hidden],.usm-result[hidden],.usm-myyt[hidden]{display:none!important}
+.ush-sec{position:relative;background:radial-gradient(520px 240px at 88% 0%,rgba(212,175,55,.20),transparent 68%),linear-gradient(160deg,#07241F,#0B322B 46%,#0D3B34 78%,#124A3F);color:#F4F0E2;padding:32px 0 28px;border-top:3px solid #D4AF37;border-bottom:1px solid rgba(212,175,55,.35);overflow:hidden}
+.ush-sec::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(212,175,55,.05) 0 1px,transparent 1px 14px);pointer-events:none}
+.ush-sec .wrap{position:relative}
+.ush-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ush-head > div{min-width:0}
+.ush-kicker{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;letter-spacing:.06em;color:#F3D878;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:4px 10px;background:rgba(212,175,55,.14);line-height:1.3}
+.ush-head h2{margin:8px 0 4px;font-size:clamp(19px,5.4vw,27px);font-weight:900;letter-spacing:-.04em;line-height:1.28;color:#FFF4D2;word-break:keep-all}
+.ush-head h2 span{color:#E8CE86}
+.ush-sub{margin:0;font-size:12.5px;font-weight:700;color:#C7D4E4;line-height:1.55;word-break:keep-all}
+.ush-live{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;color:#FFEFC2;background:rgba(11,50,42,.85);border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.ush-live i{width:6px;height:6px;border-radius:50%;background:#7CFFB2;animation:umiAiPulse 2.1s infinite}
+.ush-note{margin:10px 0 0;max-width:760px;font-size:10px;font-weight:700;color:#8FA3BE;line-height:1.55;word-break:keep-all}
+.ush-note b{color:#E8CE86}
+
+/* 주제 선택 */
+.usm-topics{display:grid;gap:8px;margin:4px 0 12px}
+.usm-topic{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1.5px solid rgba(212,175,55,.5);border-radius:13px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));color:#FFF4D2;font-family:inherit;font-size:13px;font-weight:800;padding:12px 14px;cursor:pointer;line-height:1.35;letter-spacing:-.02em}
+.usm-topic b{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);color:#1F2A0A;font-size:12.5px;font-weight:900}
+.usm-topic:active{transform:scale(.99)}
+.usm-topic:focus-visible{outline:2px solid #F3D878;outline-offset:2px}
+.usm-launch{margin:2px 0 8px}
+.usm-go{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;border:1.5px solid #B8962B;border-radius:13px;padding:14px 16px;background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);color:#2A2306;font-family:inherit;font-size:15px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 12px 24px -14px rgba(0,0,0,.8)}
+.usm-go:active{transform:translateY(1px)}
+.usm-ownerline{margin:8px 0 0;font-size:11.5px;font-weight:800;color:#E8CE86;line-height:1.55;word-break:keep-all}
+
+/* 본인 유튜브 쇼츠 (관리자에서 입력한 sg-shorts.json — 본인 slug만) */
+.usm-myyt{margin-top:14px;padding:11px;border:1px solid rgba(212,175,55,.42);border-radius:14px;background:rgba(0,0,0,.18)}
+.usm-myyt-h{font-size:12px;font-weight:900;color:#FFEFC2;margin-bottom:8px}
+.usm-myyt-rail{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.usm-myyt-card{flex:0 0 auto;width:124px;text-decoration:none;color:#FFF4D2;border:1.5px solid rgba(212,175,55,.5);border-radius:12px;overflow:hidden;background:#0B1830}
+.usm-myyt-card img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.usm-myyt-card span{display:block;padding:6px 7px 8px;font-size:10.5px;font-weight:800;line-height:1.35}
+
+/* 제작 모달 */
+.usm-ov{position:fixed;inset:0;z-index:10096;display:flex;align-items:flex-start;justify-content:center;padding:10px;background:rgba(3,12,10,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow-y:auto}
+.usm-box{width:100%;max-width:440px;margin:6px auto 20px;display:flex;flex-direction:column;background:linear-gradient(170deg,#0C372F,#082923 70%,#06201B);border:2px solid #D4AF37;border-radius:20px;overflow:hidden;color:#F4F0E2;box-shadow:0 30px 70px -20px rgba(0,0,0,.9)}
+.usm-box-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:rgba(212,175,55,.12);border-bottom:1px solid rgba(212,175,55,.32)}
+.usm-box-head b{font-size:13.5px;font-weight:900;color:#FFF0BE;letter-spacing:-.02em;line-height:1.3}
+.usm-x{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1}
+.usm-stage{flex:0 0 auto;display:flex;justify-content:center;padding:10px;background:#04120f}
+.usm-stage canvas{height:min(46vh,520px,calc((100vw - 64px) * 16 / 9));width:auto;max-width:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:1px solid rgba(212,175,55,.45);background:#000;display:block}
+.usm-opts{flex:0 0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+.usm-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.usm-chip{flex:1 1 auto;border:1px solid rgba(212,175,55,.45);background:rgba(255,255,255,.06);color:#C7D4E4;border-radius:999px;padding:8px 9px;font-family:inherit;font-size:11px;font-weight:900;letter-spacing:-.02em;cursor:pointer;line-height:1.25;white-space:nowrap}
+.usm-chip.on{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);color:#1F2A0A;border-color:#B8962B}
+.usm-who{margin:0 0 8px;font-size:10.8px;font-weight:800;color:#E8CE86;line-height:1.5;word-break:keep-all}
+.usm-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.usm-btn{display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border-radius:11px;padding:11px 8px;font-family:inherit;font-size:11.6px;font-weight:900;letter-spacing:-.02em;line-height:1.25;text-align:center;cursor:pointer;border:1.5px solid rgba(212,175,55,.65);background:linear-gradient(180deg,#1E3A62,#0F1E36);color:#FFEFC2}
+.usm-btn.gold{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-color:#B8962B;color:#2A2306}
+.usm-btn:active{transform:translateY(1px)}
+.usm-btn:disabled{opacity:.5;cursor:default}
+.usm-btn.sm{padding:9px 10px;font-size:11.5px}
+.usm-status{margin:9px 0 0;min-height:16px;font-size:11.5px;font-weight:800;color:#C7DBD1;line-height:1.5;word-break:keep-all}
+.usm-status.err{color:#FFB4A8}
+.usm-result{margin-top:9px;display:flex;flex-direction:column;gap:7px}
+.usm-dl{display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;border-radius:11px;padding:12px 10px;font-size:12.5px;font-weight:900;background:#fff;color:#0D3B34;border:1.5px solid #D4AF37}
+.usm-copybox{width:100%;min-height:84px;box-sizing:border-box;border-radius:10px;border:1px solid rgba(212,175,55,.4);background:rgba(0,0,0,.28);color:#EAF2ED;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;font-weight:700;line-height:1.5;padding:8px;resize:vertical}
+.usm-note{margin:9px 0 0;font-size:10px;font-weight:700;color:#8FA3BE;line-height:1.55;word-break:keep-all}
+@media(min-width:720px){.usm-topics{grid-template-columns:repeat(3,1fr)}.usm-topic{flex-direction:column;align-items:flex-start;gap:6px}}
+@media(prefers-reduced-motion:reduce){.usm-topic,.usm-go,.usm-btn{transition:none}.ush-live i{animation:none}}
+@media print{.usm-ov{display:none!important}}
+
+/* 모 관리자 — 하위그룹 명의별 쇼츠 일괄 생성 · 유튜브 ID 관리 */
+.usm-bulk-list{display:grid;gap:6px;margin-top:7px}
+.usm-bulk-row{display:flex;align-items:center;gap:8px;border:1px solid #E1D7BE;border-radius:10px;padding:8px 9px;background:#fff}
+.usm-bulk-row input[type=checkbox]{flex:0 0 auto;width:17px;height:17px;accent-color:#0D3B34}
+.usm-bulk-row .nm{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:900;color:#143A31;line-height:1.3}
+.usm-bulk-row .nm small{font-size:10.5px;font-weight:700;color:#5F6A62;word-break:keep-all}
+.usm-bulk-row .sg{flex:0 0 auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;font-weight:800;color:#0D3B34;background:#F3EEE0;border:1px solid #E4DCC8;border-radius:7px;padding:2px 6px}
+.usm-adm-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.usm-sel{width:100%;min-width:0;font-family:inherit;font-size:12.5px;font-weight:800;padding:9px 10px;border-radius:9px;border:1px solid #D6CCB4;background:#fff;color:#143A31}
+.usm-bulk-out{display:flex;flex-direction:column;gap:9px;margin-top:9px}
+.usm-bi{border:1px solid #E1D7BE;border-radius:12px;padding:9px 10px;background:#fff}
+.usm-bi-head{display:flex;flex-direction:column;gap:2px}
+.usm-bi-head b{font-size:12.5px;font-weight:900;color:#143A31}
+.usm-bi-head span{font-size:10.5px;font-weight:700;color:#5F6A62}
+.usm-bi-meta{margin-top:3px;font-size:10.3px;font-weight:700;color:#6B6A60;line-height:1.45;word-break:keep-all}
+.usm-bi-txt{width:100%;min-height:78px;box-sizing:border-box;margin-top:6px;border-radius:8px;border:1px solid #D6CCB4;background:#FBF8F0;color:#143A31;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;font-weight:700;line-height:1.48;padding:7px;resize:vertical}
+.usm-bi-btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.usm-bi-btns a.uadm-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+.usm-bi-video{width:100%;max-width:240px;margin-top:7px;border-radius:10px;background:#000}
+.usm-id-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px;align-items:center;margin-bottom:6px}
+.usm-id-row label{font-size:11px;font-weight:900;color:#143A31;line-height:1.3;word-break:keep-all}
+.usm-id-row label small{display:block;font-size:9.8px;font-weight:700;color:#6B6A60}
+.usm-id-row input{width:100%;min-width:0;box-sizing:border-box;font-family:inherit;font-size:12px;font-weight:700;padding:8px 9px;border-radius:9px;border:1px solid #D6CCB4;background:#fff;color:#143A31}
+
+</style>
+
+<!-- ══════════ 🎬 내 명의 우미린 쇼츠 제작 모달 (USM:START) ══════════ -->
+<div class="usm-ov" id="usmModal" hidden role="dialog" aria-modal="true" aria-labelledby="usmModalTitle">
+  <div class="usm-box">
+    <div class="usm-box-head">
+      <b id="usmModalTitle">🎬 내 명의 우미린 쇼츠 만들기</b>
+      <button type="button" class="usm-x" id="usmClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="usm-stage">
+      <canvas id="usmCanvas" width="720" height="1280" aria-label="내 명의 우미린 쇼츠 미리보기"></canvas>
+    </div>
+    <div class="usm-opts">
+      <div class="usm-chips" id="usmChips" role="group" aria-label="쇼츠 주제">
+        <button type="button" class="usm-chip on" data-usm-topic="deposit" aria-pressed="true">① 계약금 1,000만</button>
+        <button type="button" class="usm-chip" data-usm-topic="price" aria-pressed="false">② 84㎡ 실입주금</button>
+        <button type="button" class="usm-chip" data-usm-topic="mom" aria-pressed="false">③ 여수맘 3040</button>
+      </div>
+      <div class="usm-who" id="usmWho">담당 정보</div>
+      <div class="usm-btns">
+        <button type="button" class="usm-btn" id="usmPrevBtn">▶️ 미리보기 (한국어 음성 안내)</button>
+        <button type="button" class="usm-btn gold" id="usmMakeBtn">🎬 쇼츠 MP4 만들기 (저장)</button>
+        <button type="button" class="usm-btn" id="usmShareBtn">📱 갤러리 저장/공유</button>
+        <a class="usm-btn" id="usmYtBtn" href="https://m.youtube.com/" target="_blank" rel="noopener">📺 유튜브 업로드 바로가기</a>
+      </div>
+      <p class="usm-status" id="usmStatus" role="status">주제를 고르고 [▶️ 미리보기 (한국어 음성 안내)]로 확인한 뒤 [🎬 쇼츠 MP4 만들기 (저장)]을 눌러 주세요.</p>
+      <div class="usm-result" id="usmResult" hidden>
+        <a class="usm-dl" id="usmDlLink" download href="#">⬇️ 영상 파일 저장</a>
+        <textarea id="usmCopyBox" class="usm-copybox" readonly aria-label="유튜브 업로드 문구 (제목·설명·태그)"></textarea>
+        <button type="button" class="usm-btn sm" id="usmCopyBtn">📋 업로드 문구 복사</button>
+      </div>
+      <p class="usm-note">※ 720×1280 · H.264(avc1) · faststart MP4 — 안드로이드 갤러리·유튜브 앱 호환. 미리보기의 한국어 음성은 기기 음성 합성으로 재생되며 저장 영상에는 음성이 포함되지 않습니다.</p>
+    </div>
+  </div>
+</div>
+<!-- ══════════ 🎬 내 명의 우미린 쇼츠 제작 모달 (USM:END) ══════════ -->
+<script id="usmMp4Muxer">
+// Pure-JS H.264 (WebCodecs AVC) [+ optional AAC audio] -> Standard ISO MP4 Muxer
+// - 박스 순서: ftyp → moov → mdat (faststart: moov 를 앞에 배치해 갤러리·유튜브 미리보기 호환)
+// - 안드로이드 갤러리·유튜브 앱 호환 규격: H.264(avc1, yuv420p) + AAC(mp4a.40.2) 또는 H.264 단독
+(function(global) {
+  function u8(n) {
+    return new Uint8Array([n & 255]);
+  }
+  function u24(n) {
+    return new Uint8Array([(n >>> 16) & 255, (n >>> 8) & 255, n & 255]);
+  }
+  function u32(n) {
+    return new Uint8Array([(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]);
+  }
+  function u16(n) {
+    return new Uint8Array([(n >>> 8) & 255, n & 255]);
+  }
+  function strBytes(s) {
+    const out = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i) & 255;
+    return out;
+  }
+  function concat(parts) {
+    let total = 0;
+    for (const p of parts) total += p.length;
+    const out = new Uint8Array(total);
+    let off = 0;
+    for (const p of parts) {
+      out.set(p, off);
+      off += p.length;
+    }
+    return out;
+  }
+  function box(type, ...parts) {
+    const body = concat(parts);
+    return concat([u32(8 + body.length), strBytes(type), body]);
+  }
+  function fullBox(type, version, flags, ...parts) {
+    const vf = new Uint8Array([version & 255, (flags >>> 16) & 255, (flags >>> 8) & 255, flags & 255]);
+    return box(type, vf, ...parts);
+  }
+  function varlen(n) {
+    // ISO 14496-1 expandable size (4-byte form)
+    return new Uint8Array([0x80 | ((n >> 21) & 0x7f), 0x80 | ((n >> 14) & 0x7f), 0x80 | ((n >> 7) & 0x7f), n & 0x7f]);
+  }
+
+  function buildEsds(ascBytes, sampleRate, channels, bitrate) {
+    let asc = ascBytes && ascBytes.length ? ascBytes : null;
+    if (!asc) {
+      const rates = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
+      let fi = rates.indexOf(sampleRate);
+      if (fi < 0) fi = 3;
+      const ch = Math.min(7, channels || 2);
+      // AAC-LC (2), 5-bit frequency index, 4-bit channel config
+      asc = new Uint8Array([(2 << 3) | (fi >> 1), ((fi & 1) << 7) | (ch << 3)]);
+    }
+    const br = bitrate || 128000;
+    const dsi = concat([u8(0x05), varlen(asc.length), asc]);
+    const dcdPayload = concat([u8(0x40), u8(0x15), u24(0), u32(br), u32(br), dsi]);
+    const dcd = concat([u8(0x04), varlen(dcdPayload.length), dcdPayload]);
+    const slc = concat([u8(0x06), varlen(1), u8(0x02)]);
+    const esPayload = concat([u16(1), u8(0), dcd, slc]);
+    const es = concat([u8(0x03), varlen(esPayload.length), esPayload]);
+    return fullBox("esds", 0, 0, es);
+  }
+
+  function buildStts(durations) {
+    const entries = [];
+    for (let i = 0; i < durations.length; i++) {
+      const d = durations[i];
+      if (entries.length && entries[entries.length - 1].d === d) entries[entries.length - 1].c++;
+      else entries.push({ c: 1, d: d });
+    }
+    const parts = [u32(entries.length)];
+    for (const e of entries) {
+      parts.push(u32(e.c));
+      parts.push(u32(e.d));
+    }
+    return fullBox("stts", 0, 0, ...parts);
+  }
+
+  function buildMp4(samples, avcCBytes, width, height, fps, audio) {
+    const timescale = 90000;
+    const frameDur = Math.round(timescale / fps);
+    const totalSamples = samples.length;
+    const videoDuration = totalSamples * frameDur;
+
+    const hasAudio = !!(audio && audio.samples && audio.samples.length && audio.sampleRate);
+    let audioTimescale = 48000, audioDuration = 0, audioDurs = [], audioTotalBytes = 0;
+    if (hasAudio) {
+      audioTimescale = Math.round(audio.sampleRate) || 48000;
+      for (const a of audio.samples) {
+        const durUs = a.durUs || Math.round(1024 * 1e6 / audioTimescale);
+        audioDurs.push(Math.max(1, Math.round(durUs * audioTimescale / 1e6)));
+        audioTotalBytes += a.data.length;
+      }
+      for (const d of audioDurs) audioDuration += d;
+    }
+    const audioMovieDuration = hasAudio ? Math.round(audioDuration * timescale / audioTimescale) : 0;
+    const movieDuration = Math.max(videoDuration, audioMovieDuration);
+
+    const ftyp = box("ftyp", strBytes("isom"), u32(512), strBytes("isomiso2avc1mp41"));
+
+    const matrix = concat([
+      u32(0x00010000), u32(0), u32(0),
+      u32(0), u32(0x00010000), u32(0),
+      u32(0), u32(0), u32(0x40000000)
+    ]);
+
+    function makeTrak(opts) {
+      const tkhd = fullBox("tkhd", 0, 3,
+        u32(0), u32(0),
+        u32(opts.id),
+        u32(0),
+        u32(opts.movieDuration),
+        new Uint8Array(8),
+        u16(0), u16(0), u16(opts.volume ? 0x0100 : 0), u16(0),
+        matrix,
+        u32((opts.width || 0) << 16),
+        u32((opts.height || 0) << 16)
+      );
+      const mdhd = fullBox("mdhd", 0, 0,
+        u32(0), u32(0),
+        u32(opts.timescale),
+        u32(opts.duration),
+        u16(0x55c4), // und
+        u16(0)
+      );
+      const hdlr = fullBox("hdlr", 0, 0,
+        u32(0),
+        strBytes(opts.handler),
+        new Uint8Array(12),
+        strBytes(opts.handler === "soun" ? "SoundHandler\0" : "VideoHandler\0")
+      );
+      const urlBox = fullBox("url ", 0, 1);
+      const dref = fullBox("dref", 0, 0, u32(1), urlBox);
+      const dinf = box("dinf", dref);
+      const mediaHeader = opts.handler === "soun"
+        ? fullBox("smhd", 0, 0, u16(0), u16(0))
+        : fullBox("vmhd", 0, 1, new Uint8Array(8));
+
+      const stsc = fullBox("stsc", 0, 0, u32(1), u32(1), u32(opts.sampleSizes.length), u32(1));
+      const stszParts = [u32(0), u32(opts.sampleSizes.length)];
+      for (const sz of opts.sampleSizes) stszParts.push(u32(sz));
+      const stsz = fullBox("stsz", 0, 0, ...stszParts);
+      const stco = fullBox("stco", 0, 0, u32(1), u32(opts.chunkOffset));
+      const stblParts = [opts.stsd, opts.stts];
+      if (opts.stss) stblParts.push(opts.stss);
+      stblParts.push(stsc, stsz, stco);
+      const stbl = box("stbl", ...stblParts);
+      const minf = box("minf", mediaHeader, dinf, stbl);
+      const mdia = box("mdia", mdhd, hdlr, minf);
+      return box("trak", tkhd, mdia);
+    }
+
+    const avcC = box("avcC", avcCBytes);
+    const compressor = new Uint8Array(32);
+    const avc1 = box("avc1",
+      new Uint8Array(6),
+      u16(1), // data_reference_index
+      new Uint8Array(16),
+      u16(width),
+      u16(height),
+      u32(0x00480000), // 72 dpi
+      u32(0x00480000),
+      u32(0),
+      u16(1), // frame_count
+      compressor,
+      u16(0x0018), // depth 24
+      u16(0xffff),
+      avcC
+    );
+    const stsdV = fullBox("stsd", 0, 0, u32(1), avc1);
+
+    const keyIndices = [];
+    for (let i = 0; i < totalSamples; i++) {
+      if (samples[i].isKey) keyIndices.push(i + 1);
+    }
+    if (keyIndices.length === 0 && totalSamples > 0) keyIndices.push(1);
+    const stssParts = [u32(keyIndices.length)];
+    for (const k of keyIndices) stssParts.push(u32(k));
+    const stss = fullBox("stss", 0, 0, ...stssParts);
+
+    const videoStts = fullBox("stts", 0, 0, u32(1), u32(totalSamples), u32(frameDur));
+
+    const videoSizes = [];
+    let videoBytes = 0;
+    for (const s of samples) {
+      videoSizes.push(s.data.length);
+      videoBytes += s.data.length;
+    }
+
+    let audioStsd = null, audioStts = null, audioSizes = null;
+    if (hasAudio) {
+      const esds = buildEsds(audio.asc, audioTimescale, audio.channels || 2, audio.bitrate);
+      const mp4a = box("mp4a",
+        new Uint8Array(6),
+        u16(1),            // data_reference_index
+        new Uint8Array(8), // reserved[2]
+        u16(audio.channels || 2),
+        u16(16),           // samplesize
+        u16(0),            // pre_defined
+        u16(0),            // reserved
+        u32((audioTimescale & 0xffff) << 16),
+        esds
+      );
+      audioStsd = fullBox("stsd", 0, 0, u32(1), mp4a);
+      audioStts = buildStts(audioDurs);
+      audioSizes = [];
+      for (const a of audio.samples) audioSizes.push(a.data.length);
+    }
+
+    function makeMoov(videoOffset, audioOffset) {
+      const mvhd = fullBox("mvhd", 0, 0,
+        u32(0), u32(0),
+        u32(timescale),
+        u32(movieDuration),
+        u32(0x00010000), // rate 1.0
+        u16(0x0100),     // volume 1.0
+        new Uint8Array(10),
+        matrix,
+        new Uint8Array(24),
+        u32(hasAudio ? 3 : 2) // next_track_ID
+      );
+      const tracks = [
+        makeTrak({
+          id: 1, handler: "vide", timescale: timescale, duration: videoDuration, movieDuration: videoDuration,
+          stsd: stsdV, stts: videoStts, stss: stss, sampleSizes: videoSizes, chunkOffset: videoOffset,
+          width: width, height: height, volume: false
+        })
+      ];
+      if (hasAudio) {
+        tracks.push(makeTrak({
+          id: 2, handler: "soun", timescale: audioTimescale, duration: audioDuration, movieDuration: audioMovieDuration,
+          stsd: audioStsd, stts: audioStts, stss: null, sampleSizes: audioSizes, chunkOffset: audioOffset,
+          width: 0, height: 0, volume: true
+        }));
+      }
+      return box("moov", mvhd, ...tracks);
+    }
+
+    // faststart: ftyp → moov → mdat (stco 오프셋은 moov 길이를 먼저 구해 계산)
+    const moovProbe = makeMoov(0, 0);
+    const mdatDataStart = ftyp.length + moovProbe.length + 8;
+    const videoOffset = mdatDataStart;
+    const audioOffset = mdatDataStart + videoBytes;
+    const moov = makeMoov(videoOffset, audioOffset);
+
+    const mdatSize = 8 + videoBytes + (hasAudio ? audioTotalBytes : 0);
+    const chunks = [ftyp, moov, u32(mdatSize), strBytes("mdat")];
+    for (const s of samples) chunks.push(s.data);
+    if (hasAudio) for (const a of audio.samples) chunks.push(a.data);
+
+    return new Blob(chunks, { type: "video/mp4" });
+  }
+
+  global.MP4Muxer = { buildMp4 };
+})(window);
+
+</script>
+<script id="usmModule">
+/* ===== 🎬 내 명의 우미린 쇼츠 만들기 (USM:START) =====
+   · 표준 720×1280 · 15fps · H.264(avc1) · faststart MP4 (window.MP4Muxer)
+   · 주제 3종: ① 계약금 1,000만 원(입주까지)·중도금 60% 무이자*
+              ② 84㎡ 3억 9,250만 원부터 실입주금
+              ③ 여수맘 3040 · 방문 우선 안내 티켓
+   · 영상 모든 장면 + 엔드카드에 페이지 담당자 상호·성명·직함·휴대폰·대표번호·개설등록번호 자동 반영
+   · 타인 명의 콘텐츠 0건 — 본인 명의 전용
+   ===== */
+(function(){
+  "use strict";
+  var W = 720, H = 1280, FPS = 15, DUR = 15;
+  var FB = H - 170;                     /* 하단 고정 담당자 바 시작 y */
+  var FONT = "'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR','Nanum Gothic',sans-serif";
+  var SRC_NOTE = "2026.4.24 입주자모집공고 기준";
+
+  var TOPICS = [
+    {
+      id: "deposit",
+      chip: "① 계약금 1,000만 원 · 중도금 무이자*",
+      tag: "계약금·중도금",
+      hook: [{ t: "계약금 1,000만 원이면", em: false }, { t: "입주까지 끝?", em: true }],
+      sub: "입주까지 추가 계약금 없음",
+      secTitle: "계약 조건 3가지",
+      cards: [
+        { k: "계약금", t: "1,000만 원 정액", d: "입주까지 추가 계약금 없음" },
+        { k: "중도금", t: "60% · 6회 분납", d: "지정 금융기관 대출 알선 시 무이자*" },
+        { k: "별도 비용", t: "발코니 20% + 인지세", d: "84㎡ 계약 시 초기 비용 약 1,167만 5,000원" }
+      ],
+      ctaTitle: "잔여 동·호 확인",
+      ctaSub: "지금 바로 전화·문자 상담",
+      disclaimer: "*중도금 무이자: 계약금 1,000만 원 납부 후 지정 금융기관 대출 알선 시 조건 · 보증수수료·인지세 계약자 부담 · " + SRC_NOTE,
+      narration: "여수 소제지구 중흥 에스 클래스 우미린. 계약금 천만 원 정액이면 입주까지 추가 계약금이 없습니다. 중도금 육십 퍼센트는 여섯 번 분납, 지정 금융기관 대출 알선 시 무이자 조건입니다. 발코니 확장비 이십 퍼센트와 인지세는 별도입니다. 잔여 동 호수는 {name}에게 문의하세요.",
+      ytTitle: "계약금 1,000만 원(입주까지) · 중도금 60% 무이자*｜여수 우미린 · {name}",
+      ytLines: [
+        "여수 소제지구 중흥S-클래스 우미린 분양 조건을 15초로 정리했습니다.",
+        "· 계약금 1,000만 원 정액 — 입주까지 추가 계약금 없음",
+        "· 중도금 60% · 6회 분납 — 지정 금융기관 대출 알선 시 무이자*",
+        "· 발코니 확장비 20% + 인지세는 별도 (84㎡ 계약 시 초기 비용 약 1,167만 5,000원)"
+      ],
+      ytTags: "#여수우미린 #여수중흥클래스 #중흥S클래스우미린 #여수소제지구 #여수분양 #여수아파트 #계약금 #중도금",
+      summary: ["계약금 1,000만 원 정액", "중도금 60% · 6회 분납 무이자*", "발코니 20% + 인지세 별도"]
+    },
+    {
+      id: "price",
+      chip: "② 84㎡ 3억 9,250만 원부터 · 실입주금",
+      tag: "분양가·실입주금",
+      hook: [{ t: "84㎡ 3억 9,250만 원부터", em: false }, { t: "내 실입주금은?", em: true }],
+      sub: "분양가상한제 · A3 1,095 · A4 584세대",
+      secTitle: "실입주금 한눈에",
+      cards: [
+        { k: "분양가", t: "84㎡ 3억 9,250만 원~", d: "분양가상한제 · A3 1,095 · A4 584세대" },
+        { k: "납부 구조", t: "계약금 1,000만 + 중도금 60% + 잔금", d: "중도금 60% 6회 분납 · 무이자*" },
+        { k: "실입주금", t: "10초 만에 계산", d: "여수산단 3040 맞춤 실입주금 계산기" }
+      ],
+      ctaTitle: "내 실입주금 계산",
+      ctaSub: "잔여 동·호 바로 확인",
+      disclaimer: "*중도금 무이자: 계약금 1,000만 원 납부 후 지정 금융기관 대출 알선 시 조건 · 대출 한도·금융기관에 따라 달라질 수 있음 · " + SRC_NOTE,
+      narration: "여수 소제지구 중흥 에스 클래스 우미린. 팔십사 제곱미터 분양가가 삼억 구천이백오십만 원부터 시작합니다. 분양가 상한제 적용 단지입니다. 계약금 천만 원, 중도금 육십 퍼센트 무이자 조건으로 내 실입주금을 십초 만에 계산해 보세요. 자세한 내용은 {name}에게 문의하세요.",
+      ytTitle: "84㎡ 3억 9,250만 원부터｜여수 우미린 실입주금 10초 계산 · {name}",
+      ytLines: [
+        "여수 소제지구 중흥S-클래스 우미린 실입주금 안내입니다.",
+        "· 84㎡ 분양가 3억 9,250만 원부터 (분양가상한제)",
+        "· A3블록 1,095세대 · A4블록 584세대",
+        "· 계약금 1,000만 원 + 중도금 60%(무이자*) + 잔금 구조"
+      ],
+      ytTags: "#여수우미린 #여수중흥클래스 #중흥S클래스우미린 #여수소제지구 #여수분양 #실입주금 #여수산단3040",
+      summary: ["84㎡ 3억 9,250만 원부터", "분양가상한제 · A3 1,095 · A4 584", "내 실입주금 10초 계산"]
+    },
+    {
+      id: "mom",
+      chip: "③ 여수맘 3040 · 우선 안내 티켓",
+      tag: "여수맘 3040",
+      hook: [{ t: "여수맘 3040", em: true }, { t: "방문 전 티켓 챙기세요", em: false }],
+      sub: "우선 안내 티켓 · 방문 전 무료 발급",
+      secTitle: "우선 안내 티켓 3단계",
+      cards: [
+        { k: "1단계", t: "관심 타입 선택", d: "84㎡ 실속형 · 109㎡ 중대형" },
+        { k: "2단계", t: "방문 시기·이름 입력", d: "이번 주말 · 평일 오전/오후 · 전화 상담" },
+        { k: "3단계", t: "발급 번호를 데스크에 제시", d: "대기 없이 우선 안내" }
+      ],
+      ctaTitle: "우선 안내 티켓 받기",
+      ctaSub: "모델하우스 방문 예약",
+      disclaimer: "우선 안내 티켓: 방문 전 무료 발급 · 사전 지명 안내용 · " + SRC_NOTE + " · 잔여 동·호·조건은 계약 상황에 따라 달라질 수 있음",
+      narration: "여수맘 삼 사십, 모델하우스 방문 전 우선 안내 티켓을 받아 두세요. 관심 타입과 방문 희망 시기, 이름만 넣으면 발급 번호가 바로 나옵니다. 데스크에서 번호를 말씀하시면 우선 안내해 드립니다. 담당은 {name}입니다.",
+      ytTitle: "여수맘 3040 · 방문 전 우선 안내 티켓 받아 두세요｜여수 우미린 · {name}",
+      ytLines: [
+        "여수 소제지구 중흥S-클래스 우미린 방문 전 우선 안내 티켓 안내입니다.",
+        "· 1단계 관심 타입 선택 (84㎡ 실속형 · 109㎡ 중대형)",
+        "· 2단계 방문 희망 시기 · 이름 입력",
+        "· 3단계 발급 번호를 데스크에 제시 → 대기 없이 우선 안내"
+      ],
+      ytTags: "#여수맘 #여수맘3040 #여수우미린 #여수중흥클래스 #중흥S클래스우미린 #여수소제지구 #우선안내티켓",
+      summary: ["관심 타입 · 방문 시기 · 이름", "발급 번호 바로 발급", "데스크 제시 → 우선 안내"]
+    }
+  ];
+
+  function topicById(id){
+    for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].id === id) return TOPICS[i];
+    return TOPICS[0];
+  }
+  function $(id){ return document.getElementById(id); }
+  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+  function ease(t){ t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function digits(s){ return String(s == null ? "" : s).replace(/\D/g, ""); }
+  function fmtPhone(v){
+    var d = digits(v);
+    if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    if (d.length === 9) return d.slice(0, 2) + "-" + d.slice(2, 5) + "-" + d.slice(5);
+    return String(v == null ? "" : v).trim();
+  }
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+
+  function palette(theme){
+    if (theme === "navy") return {
+      bg0: "#060F20", bg1: "#0F1E36", bg2: "#1A3358",
+      cream: "#FFF4D2", gold: "#E8CE86", goldL: "#F3D878", sub: "#C7D4E4", dim: "#8FA3BE",
+      card: "rgba(255,255,255,.065)", line: "rgba(212,175,55,.5)"
+    };
+    return {
+      bg0: "#031712", bg1: "#0A332B", bg2: "#0F4A3E",
+      cream: "#FFF4D2", gold: "#E8CE86", goldL: "#F3D878", sub: "#C7DBD1", dim: "#8FA9A0",
+      card: "rgba(255,255,255,.06)", line: "rgba(212,175,55,.42)"
+    };
+  }
+
+  function normalizeOwner(o){
+    o = o || {};
+    var owner = String(o.owner || "").trim();
+    var role = String(o.role || "").trim();
+    var nm = (owner + " " + role).trim() || String(o.name || "").trim();
+    return {
+      slug: String(o.slug || "").trim(),
+      office: String(o.office || "").trim(),
+      owner: owner,
+      role: role,
+      name: nm,
+      mobile: fmtPhone(o.mobile || ""),
+      tel: fmtPhone(o.tel || ""),
+      regNo: String(o.regNo || "").trim(),
+      biz: String(o.biz || "").trim(),
+      addr: String(o.addr || "").trim(),
+      theme: o.theme === "navy" ? "navy" : "emerald",
+      saved: !!o.saved,
+      link: o.link || ""
+    };
+  }
+
+  function b64dec(s){
+    s = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), i;
+    if (window.TextDecoder && window.Uint8Array){
+      var arr = new Uint8Array(bin.length);
+      for (i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      try { return new TextDecoder("utf-8").decode(arr); } catch (e){}
+    }
+    try { return decodeURIComponent(escape(bin)); } catch (e){ return bin; }
+  }
+  function parseP(){
+    try {
+      var q = new URLSearchParams(location.search || "");
+      var raw = q.get("p");
+      if (!raw) return null;
+      var o = JSON.parse(b64dec(raw));
+      if (!o || typeof o !== "object") return null;
+      return o;
+    } catch (e){ return null; }
+  }
+
+  /* 현재 페이지 담당자 — 하위 8곳은 window.USM_OWNER, 메인/?p=/독립본은 파트너 오버라이드 */
+  function resolveOwner(){
+    if (window.USM_OWNER) return normalizeOwner(window.USM_OWNER);
+    var ov = null;
+    try { ov = window.WANGPRO_PARTNER_OVERRIDE || null; } catch (e){}
+    if (!ov) ov = parseP();
+    if (!ov || typeof ov !== "object") return null;
+    return normalizeOwner(ov);
+  }
+
+  function linkFor(owner){
+    var o = owner || activeOwner;
+    if (!o) return "https://wangpro.kr/";
+    if (o.link) return o.link;
+    if (window.USM_OWNER && o.slug) return "https://wangpro.kr/" + o.slug + "/?src=yt";
+    try {
+      var q = new URLSearchParams(location.search || "");
+      var raw = q.get("p");
+      if (raw) return "https://wangpro.kr/?p=" + raw + "&src=yt";
+    } catch (e){}
+    if (o.slug) return "https://wangpro.kr/" + o.slug + "/?src=yt";
+    return "https://wangpro.kr/";
+  }
+
+  function buildUploadText(topicId, ownerArg, link){
+    var T = topicById(topicId);
+    var o = normalizeOwner(ownerArg || activeOwner);
+    var nm = o.name || o.office;
+    var title = T.ytTitle.replace(/\{name\}/g, nm).slice(0, 100);
+    var lines = [];
+    for (var i = 0; i < T.ytLines.length; i++) lines.push(T.ytLines[i].replace(/\{name\}/g, nm));
+    lines.push("");
+    lines.push("▶ 상세 안내·잔여 동·호 확인: " + (link || linkFor(o)));
+    var tel = "☎ " + nm + " " + o.mobile + (o.tel ? (" · 대표 " + o.tel) : "") + (o.regNo ? (" · 개설등록번호 " + o.regNo) : "");
+    lines.push(tel);
+    if (o.office) lines.push(o.office);
+    lines.push("");
+    lines.push("※ " + T.disclaimer);
+    var desc = lines.join("\n");
+    var tags = T.ytTags;
+    return { title: title, desc: desc, tags: tags, text: title + "\n\n" + desc + "\n\n" + tags };
+  }
+
+  /* ───────────────────────── 캔버스 그리기 (720×1280) ───────────────────────── */
+  function rr(ctx, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function wrapLines(ctx, text, maxW){
+    var out = [];
+    var paras = String(text == null ? "" : text).split("\n");
+    for (var p = 0; p < paras.length; p++){
+      var para = paras[p];
+      if (!para){ out.push(""); continue; }
+      var words = para.split(" ");
+      var line = "";
+      for (var i = 0; i < words.length; i++){
+        var wd = words[i];
+        if (ctx.measureText(wd).width > maxW){
+          var cur = line;
+          for (var c = 0; c < wd.length; c++){
+            var t2 = cur + wd.charAt(c);
+            if (ctx.measureText(t2).width > maxW && cur){ out.push(cur); cur = wd.charAt(c); }
+            else cur = t2;
+          }
+          line = cur;
+          continue;
+        }
+        var t = line ? line + " " + wd : wd;
+        if (ctx.measureText(t).width > maxW && line){ out.push(line); line = wd; }
+        else line = t;
+      }
+      if (line) out.push(line);
+    }
+    return out;
+  }
+  function fitSize(ctx, text, maxW, start, min, weight){
+    var s = start, w = weight || "900";
+    ctx.font = w + " " + s + "px " + FONT;
+    while (s > min && ctx.measureText(text).width > maxW){ s -= 2; ctx.font = w + " " + s + "px " + FONT; }
+    return s;
+  }
+  function fitLine(ctx, text, maxW, start, min, weight){
+    var s = fitSize(ctx, text, maxW, start, min, weight);
+    if (ctx.measureText(text).width <= maxW) return text;
+    var t = text;
+    while (t.length > 4 && ctx.measureText(t + "…").width > maxW) t = t.slice(0, -1);
+    return t + "…";
+  }
+
+  function drawBg(ctx, P){
+    var g = ctx.createLinearGradient(0, 0, W * 0.45, H);
+    g.addColorStop(0, P.bg0); g.addColorStop(0.46, P.bg1); g.addColorStop(0.78, P.bg1); g.addColorStop(1, P.bg2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.strokeStyle = "rgba(212,175,55,.055)"; ctx.lineWidth = 2;
+    for (var x = -H; x < W + H; x += 38){
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H, H); ctx.stroke();
+    }
+    ctx.restore();
+    var rg = ctx.createRadialGradient(W * 0.86, 40, 10, W * 0.86, 40, 470);
+    rg.addColorStop(0, "rgba(212,175,55,.20)"); rg.addColorStop(1, "rgba(212,175,55,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = P.gold; ctx.fillRect(0, 0, W, 6);
+  }
+
+  function drawTopBar(ctx, P){
+    var label = "여수 소제지구 중흥S-클래스 우미린";
+    ctx.save();
+    ctx.font = "800 21px " + FONT;
+    var tw = ctx.measureText(label).width;
+    var pw = Math.min(624, tw + 44);
+    rr(ctx, 48, 42, pw, 48, 24);
+    ctx.fillStyle = "rgba(212,175,55,.14)"; ctx.fill();
+    ctx.lineWidth = 1.6; ctx.strokeStyle = "rgba(212,175,55,.6)"; ctx.stroke();
+    ctx.fillStyle = P.goldL; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(label, 70, 67);
+    ctx.restore();
+  }
+
+  function drawFooterBar(ctx, P, owner){
+    var top = FB;
+    ctx.save();
+    ctx.fillStyle = "rgba(3,10,16,.58)"; ctx.fillRect(0, top, W, H - top);
+    ctx.fillStyle = P.gold; ctx.fillRect(0, top, W, 3);
+    ctx.textBaseline = "alphabetic";
+    /* 1행: 성명·직함 / 휴대폰 */
+    ctx.textAlign = "left";
+    ctx.font = "900 33px " + FONT; ctx.fillStyle = P.cream;
+    ctx.fillText(fitLine(ctx, owner.name || owner.office, 340, 33, 22, "900"), 40, top + 52);
+    ctx.textAlign = "right";
+    ctx.font = "900 30px " + FONT; ctx.fillStyle = P.goldL;
+    ctx.fillText(fitLine(ctx, "📞 " + owner.mobile, 320, 30, 20, "900"), W - 40, top + 52);
+    /* 2행: 상호 */
+    ctx.textAlign = "left";
+    ctx.font = "800 21px " + FONT; ctx.fillStyle = P.sub;
+    ctx.fillText(fitLine(ctx, owner.office, 640, 21, 14, "800"), 40, top + 92);
+    /* 3행: 대표번호 · 개설등록번호 */
+    var bits = [];
+    if (owner.tel) bits.push("☎ 대표 " + owner.tel);
+    if (owner.regNo) bits.push("개설등록번호 " + owner.regNo);
+    if (bits.length){
+      ctx.font = "800 20px " + FONT; ctx.fillStyle = P.dim;
+      ctx.fillText(fitLine(ctx, bits.join("  ·  "), 640, 20, 14, "800"), 40, top + 128);
+    } else if (owner.biz){
+      ctx.font = "800 20px " + FONT; ctx.fillStyle = P.dim;
+      ctx.fillText(fitLine(ctx, "사업자등록번호 " + owner.biz, 640, 20, 14, "800"), 40, top + 128);
+    }
+    ctx.restore();
+  }
+
+  function drawHook(ctx, P, T, tl){
+    var a = ease(clamp(tl / 0.4, 0, 1));
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.textBaseline = "alphabetic";
+    var y = 378;
+    ctx.textAlign = "left";
+    for (var i = 0; i < T.hook.length; i++){
+      var line = T.hook[i];
+      var start = i === 0 ? 60 : 88;
+      var size = fitSize(ctx, line.t, 624, start, 42, "900");
+      ctx.font = "900 " + size + "px " + FONT;
+      ctx.fillStyle = line.em ? P.gold : P.cream;
+      ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+      ctx.fillText(line.t, 48, y + size);
+      ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      y += Math.round(size * 1.16);
+      if (i === T.hook.length - 1){
+        var uw = Math.min(624, ctx.measureText(line.t).width) * ease(clamp(tl / 1.5, 0, 1));
+        if (uw > 4){ rr(ctx, 48, y + 14, uw, 8, 4); ctx.fillStyle = P.gold; ctx.fill(); }
+        y += 40;
+      }
+    }
+    ctx.font = "800 31px " + FONT; ctx.fillStyle = P.sub;
+    var sl = wrapLines(ctx, T.sub, 624);
+    for (var s = 0; s < Math.min(2, sl.length); s++) ctx.fillText(sl[s], 48, y + 64 + s * 42);
+    ctx.restore();
+  }
+
+  function drawPoints(ctx, P, T, ts){
+    var a = ease(clamp(ts / 0.35, 0, 1));
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    var stSize = fitSize(ctx, T.secTitle, 520, 48, 32, "900");
+    ctx.font = "900 " + stSize + "px " + FONT; ctx.fillStyle = P.cream;
+    ctx.fillText(T.secTitle, 48, 184);
+    ctx.fillStyle = P.gold;
+    ctx.fillRect(48, 202, 64 + 130 * ease(clamp(ts / 0.8, 0, 1)), 6);
+
+    var y0 = 244, gap = 16, ch = 252;
+    for (var i = 0; i < T.cards.length; i++){
+      var st = i * 1.5;
+      if (ts < st) continue;
+      var k = ease(clamp((ts - st) / 0.45, 0, 1));
+      var c = T.cards[i];
+      var cy = y0 + i * (ch + gap) + (1 - k) * 28;
+      ctx.save();
+      ctx.globalAlpha = a * k;
+      rr(ctx, 48, cy, 624, ch, 26);
+      ctx.fillStyle = P.card; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = P.line; ctx.stroke();
+      /* key 배지 */
+      ctx.font = "900 21px " + FONT;
+      var kw = Math.max(96, ctx.measureText(c.k).width + 44);
+      rr(ctx, 72, cy + 24, kw, 42, 21);
+      ctx.fillStyle = "rgba(212,175,55,.18)"; ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = P.line; ctx.stroke();
+      ctx.fillStyle = P.gold; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(c.k, 72 + kw / 2, cy + 46);
+      /* 제목 */
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      var ts2 = 42;
+      ctx.font = "900 " + ts2 + "px " + FONT;
+      var lines = wrapLines(ctx, c.t, 560);
+      while (lines.length > 2 && ts2 > 26){ ts2 -= 2; ctx.font = "900 " + ts2 + "px " + FONT; lines = wrapLines(ctx, c.t, 560); }
+      ctx.fillStyle = P.cream;
+      var lh = Math.round(ts2 * 1.14);
+      var ty = cy + 112;
+      for (var l = 0; l < Math.min(2, lines.length); l++) ctx.fillText(lines[l], 72, ty + l * lh);
+      /* 설명 */
+      ctx.font = "700 24px " + FONT; ctx.fillStyle = P.sub;
+      var dl = wrapLines(ctx, c.d, 560);
+      var dy = ty + Math.min(2, lines.length) * lh + 12;
+      for (var d = 0; d < Math.min(2, dl.length); d++) ctx.fillText(dl[d], 72, dy + d * 31);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawEnd(ctx, P, T, ts, owner){
+    var a = ease(clamp(ts / 0.35, 0, 1));
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    var cs = fitSize(ctx, T.ctaTitle, 640, 58, 38, "900");
+    ctx.font = "900 " + cs + "px " + FONT; ctx.fillStyle = P.gold;
+    ctx.fillText(T.ctaTitle, W / 2, 164);
+    var ss = fitSize(ctx, T.ctaSub, 620, 30, 22, "800");
+    ctx.font = "800 " + ss + "px " + FONT; ctx.fillStyle = P.sub;
+    ctx.fillText(T.ctaSub, W / 2, 214);
+
+    /* 담당자 카드 */
+    var cx = 48, cy = 252, cw = 624, chh = 548;
+    rr(ctx, cx, cy, cw, chh, 30);
+    ctx.fillStyle = P.card; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = P.gold; ctx.stroke();
+
+    ctx.font = "900 21px " + FONT;
+    rr(ctx, W / 2 - 74, cy + 30, 148, 42, 21);
+    ctx.fillStyle = "rgba(212,175,55,.2)"; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = P.line; ctx.stroke();
+    ctx.fillStyle = P.gold; ctx.textBaseline = "middle";
+    ctx.fillText("담당 안내", W / 2, cy + 52);
+
+    ctx.textBaseline = "alphabetic";
+    var nsz = fitSize(ctx, owner.name, 560, 64, 36, "900");
+    ctx.font = "900 " + nsz + "px " + FONT; ctx.fillStyle = P.cream;
+    ctx.fillText(owner.name, W / 2, cy + 152);
+
+    var osz = 26;
+    ctx.font = "800 " + osz + "px " + FONT;
+    var ol = wrapLines(ctx, owner.office, 560);
+    while (ol.length > 2 && osz > 17){ osz -= 2; ctx.font = "800 " + osz + "px " + FONT; ol = wrapLines(ctx, owner.office, 560); }
+    ctx.fillStyle = P.sub;
+    for (var i = 0; i < Math.min(2, ol.length); i++) ctx.fillText(ol[i], W / 2, cy + 198 + i * 34);
+
+    ctx.fillStyle = P.line; ctx.fillRect(cx + 60, cy + 272, cw - 120, 2);
+
+    var msz = fitSize(ctx, "📞 " + owner.mobile, 540, 48, 30, "900");
+    ctx.font = "900 " + msz + "px " + FONT; ctx.fillStyle = P.goldL;
+    ctx.fillText("📞 " + owner.mobile, W / 2, cy + 350);
+
+    var y2 = cy + 404;
+    if (owner.tel){
+      ctx.font = "800 32px " + FONT; ctx.fillStyle = P.cream;
+      ctx.fillText("☎ 대표 " + owner.tel, W / 2, y2);
+      y2 += 48;
+    }
+    if (owner.regNo){
+      ctx.font = "800 24px " + FONT; ctx.fillStyle = P.sub;
+      ctx.fillText(fitLine(ctx, "개설등록번호 " + owner.regNo, 540, 24, 16, "800"), W / 2, y2);
+    }
+    if (!owner.tel && !owner.regNo){
+      ctx.font = "800 28px " + FONT; ctx.fillStyle = P.sub;
+      ctx.fillText("전화·문자 상담 환영합니다", W / 2, y2 + 6);
+    }
+
+    /* 면책 문구 */
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.font = "700 19px " + FONT; ctx.fillStyle = P.dim;
+    var dl = wrapLines(ctx, T.disclaimer, 624);
+    for (var d = 0; d < Math.min(4, dl.length); d++) ctx.fillText(dl[d], 48, 832 + d * 27);
+
+    /* 핵심 요약 3칸 */
+    var sm = T.summary || [];
+    if (sm.length){
+      var bw = 196, bg = 18, by = 952, bh = 122;
+      for (var q = 0; q < Math.min(3, sm.length); q++){
+        var bx = 48 + q * (bw + bg);
+        rr(ctx, bx, by, bw, bh, 20);
+        ctx.fillStyle = "rgba(212,175,55,.12)"; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = P.line; ctx.stroke();
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = "800 21px " + FONT; ctx.fillStyle = P.cream;
+        var ql = wrapLines(ctx, sm[q], bw - 28);
+        var qy = by + bh / 2 - (Math.min(3, ql.length) - 1) * 14;
+        for (var z = 0; z < Math.min(3, ql.length); z++) ctx.fillText(ql[z], bx + bw / 2, qy + z * 28);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawFrame(ctx, p, topicId, ownerArg){
+    var owner = normalizeOwner(ownerArg || activeOwner || {});
+    var P = palette(owner.theme);
+    var T = topicById(topicId);
+    p = clamp(p, 0, 1);
+    var tl = p * DUR;
+    ctx.save();
+    drawBg(ctx, P);
+    drawTopBar(ctx, P);
+    if (tl < 3.0) drawHook(ctx, P, T, tl);
+    else if (tl < 10.0) drawPoints(ctx, P, T, tl - 3.0);
+    else drawEnd(ctx, P, T, tl - 10.0, owner);
+    drawFooterBar(ctx, P, owner);
+    ctx.restore();
+  }
+
+  /* ───────────────────────── MP4 인코딩 (WebCodecs + MP4Muxer) ───────────────────────── */
+  function pickCodec(){
+    return new Promise(function(resolve){
+      if (typeof VideoEncoder === "undefined" || typeof VideoFrame === "undefined" || !window.MP4Muxer){ resolve(null); return; }
+      var codecs = ["avc1.42001f", "avc1.42e01f", "avc1.4d401f", "avc1.640028"];
+      var i = 0;
+      function next(){
+        if (i >= codecs.length){ resolve(null); return; }
+        var c = codecs[i++];
+        var cfg = { codec: c, width: W, height: H, bitrate: 2200000, framerate: FPS, avc: { format: "avc" } };
+        try {
+          VideoEncoder.isConfigSupported(cfg).then(function(s){
+            if (s && s.supported) resolve(cfg); else next();
+          }, next);
+        } catch (e){ next(); }
+      }
+      next();
+    });
+  }
+
+  async function encodeTopic(topicId, ownerArg, onProgress){
+    var owner = normalizeOwner(ownerArg || activeOwner);
+    var cfg = await pickCodec();
+    if (!cfg) throw new Error("이 브라우저는 MP4(H.264) 저장을 지원하지 않습니다. 안드로이드 크롬·삼성인터넷 최신 버전에서 열어 주세요.");
+    var ec = document.createElement("canvas");
+    ec.width = W; ec.height = H;
+    var ectx = ec.getContext("2d");
+    var samples = [], avcCBytes = null, encError = null;
+    var encoder = new VideoEncoder({
+      output: function(chunk, meta){
+        if (!avcCBytes && meta && meta.decoderConfig && meta.decoderConfig.description){
+          avcCBytes = new Uint8Array(meta.decoderConfig.description);
+        }
+        var buf = new Uint8Array(chunk.byteLength);
+        chunk.copyTo(buf);
+        samples.push({ data: buf, isKey: chunk.type === "key" });
+      },
+      error: function(err){ encError = err; }
+    });
+    encoder.configure(cfg);
+    var total = DUR * FPS;
+    var frameDurUs = Math.round(1000000 / FPS);
+    for (var i = 0; i < total; i++){
+      if (encError) break;
+      var p = i / Math.max(1, total - 1);
+      drawFrame(ectx, p, topicId, owner);
+      var vf = new VideoFrame(ec, { timestamp: i * frameDurUs, duration: frameDurUs });
+      encoder.encode(vf, { keyFrame: i % (FPS * 2) === 0 });
+      vf.close();
+      while (encoder.encodeQueueSize > 8 && !encError) await new Promise(function(r){ setTimeout(r, 10); });
+      if (onProgress && (i % 5 === 0 || i === total - 1)) onProgress(Math.round(((i + 1) / total) * 100));
+      if (i % 15 === 0) await new Promise(function(r){ setTimeout(r, 0); });
+    }
+    try { await encoder.flush(); } catch (e){}
+    try { encoder.close(); } catch (e){}
+    if (encError || !avcCBytes || !samples.length) throw new Error("영상 인코딩에 실패했습니다" + (encError && encError.message ? " (" + encError.message + ")" : ""));
+    var blob = window.MP4Muxer.buildMp4(samples, avcCBytes, W, H, FPS);
+    if (onProgress) onProgress(100);
+    return { blob: blob, ext: "mp4", w: W, h: H, fps: FPS, dur: DUR };
+  }
+
+  /* ───────────────────────── 페이지 UI (섹션 + 모달) ───────────────────────── */
+  var activeOwner = null;
+  var curTopicId = "deposit";
+  var animId = 0;
+  var currentBlob = null, currentBlobUrl = "", currentFile = "", making = false, inited = false, booted = false;
+
+  function setStatus(msg, isErr){
+    var el = $("usmStatus");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.classList.toggle("err", !!isErr);
+  }
+  function stopAnim(){
+    if (animId){ try { cancelAnimationFrame(animId); } catch (e){} animId = 0; }
+  }
+  function stopSpeech(){
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e){}
+  }
+  function speak(text){
+    try {
+      if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined") return false;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR"; u.rate = 1.0; u.pitch = 1.0;
+      var vs = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++){ if (/^ko/i.test(vs[i].lang)){ u.voice = vs[i]; break; } }
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e){ return false; }
+  }
+  function copySync(text){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e){}
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e){ return false; }
+  }
+
+  function canvasCtx(){
+    var c = $("usmCanvas");
+    if (!c) return null;
+    return c.getContext("2d");
+  }
+  function redrawStatic(p){
+    var ctx = canvasCtx();
+    if (ctx && activeOwner) drawFrame(ctx, p == null ? 0 : p, curTopicId, activeOwner);
+  }
+  function setChipOn(id){
+    var box = $("usmChips");
+    if (!box) return;
+    var bs = box.querySelectorAll("[data-usm-topic]");
+    for (var i = 0; i < bs.length; i++){
+      var on = bs[i].getAttribute("data-usm-topic") === id;
+      bs[i].classList.toggle("on", on);
+      bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function resetResult(){
+    currentBlob = null;
+    if (currentBlobUrl){ try { URL.revokeObjectURL(currentBlobUrl); } catch (e){} currentBlobUrl = ""; }
+    currentFile = "";
+    var r = $("usmResult"); if (r) r.hidden = true;
+    var box = $("usmCopyBox"); if (box) box.value = "";
+    var dl = $("usmDlLink"); if (dl) dl.setAttribute("href", "#");
+  }
+  function setTopic(id, silent){
+    curTopicId = topicById(id).id;
+    setChipOn(curTopicId);
+    stopAnim(); stopSpeech();
+    resetResult();
+    redrawStatic(0);
+    if (!silent){
+      setStatus("주제를 바꿨습니다 — [▶️ 미리보기 (한국어 음성 안내)]로 확인한 뒤 [🎬 쇼츠 MP4 만들기 (저장)]을 눌러 주세요.");
+    }
+  }
+  function fillOwnerTexts(){
+    if (!activeOwner) return;
+    var o = activeOwner;
+    var map = {
+      name: o.name || o.office,
+      office: o.office,
+      mobile: o.mobile,
+      tel: o.tel || "-",
+      regNo: o.regNo || "-"
+    };
+    var els = document.querySelectorAll("[data-usm-fill]");
+    for (var i = 0; i < els.length; i++){
+      var k = els[i].getAttribute("data-usm-fill");
+      if (map[k] != null && map[k] !== "") els[i].textContent = map[k];
+    }
+    var line = $("usmOwnerLine");
+    if (line){
+      var parts = [];
+      if (o.office) parts.push(o.office);
+      if (o.name) parts.push(o.name);
+      if (o.mobile) parts.push("휴대폰 " + o.mobile);
+      if (o.tel) parts.push("대표 " + o.tel);
+      if (o.regNo) parts.push("개설등록번호 " + o.regNo);
+      line.textContent = parts.join(" · ");
+    }
+    var who = $("usmWho");
+    if (who){
+      var p2 = [];
+      if (o.name) p2.push(o.name);
+      if (o.office) p2.push(o.office);
+      if (o.mobile) p2.push("📞 " + o.mobile);
+      if (o.tel) p2.push("☎ " + o.tel);
+      if (o.regNo) p2.push("개설등록번호 " + o.regNo);
+      who.textContent = p2.join(" · ");
+    }
+    var mt = $("usmModalTitle");
+    if (mt) mt.textContent = "🎬 " + (o.name || "내") + " 명의 우미린 쇼츠 만들기";
+  }
+
+  function openModal(topicId){
+    if (!activeOwner) return;
+    var ov = $("usmModal");
+    if (!ov) return;
+    if (topicId) setTopic(topicId, true);
+    fillOwnerTexts();
+    redrawStatic(0);
+    ov.hidden = false;
+    try { document.documentElement.classList.add("umiLock"); } catch (e){}
+    setStatus("주제를 고르고 [▶️ 미리보기 (한국어 음성 안내)]로 확인한 뒤 [🎬 쇼츠 MP4 만들기 (저장)]을 눌러 주세요.");
+    setTimeout(function(){ try { var b = $("usmPrevBtn"); if (b) b.focus({ preventScroll: true }); } catch (e){} }, 40);
+  }
+  function closeModal(){
+    var ov = $("usmModal");
+    if (!ov || ov.hidden) return;
+    stopAnim(); stopSpeech();
+    ov.hidden = true;
+    try { document.documentElement.classList.remove("umiLock"); } catch (e){}
+  }
+
+  function preview(){
+    if (!activeOwner) return;
+    stopAnim(); stopSpeech();
+    resetResult();
+    var ctx = canvasCtx();
+    if (!ctx) return;
+    var T = topicById(curTopicId);
+    var name = activeOwner.name || activeOwner.office;
+    var said = speak(T.narration.replace(/\{name\}/g, name));
+    setStatus(said ? "▶️ 미리보기 재생 중 — 한국어 음성 안내가 함께 나옵니다." : "▶️ 미리보기 재생 중 — 이 기기는 음성 안내를 지원하지 않아 영상만 재생합니다.");
+    var t0 = performance.now();
+    function step(now){
+      var p = Math.min(1, (now - t0) / (DUR * 1000));
+      drawFrame(ctx, p, curTopicId, activeOwner);
+      if (p < 1) animId = requestAnimationFrame(step);
+      else { animId = 0; setStatus("✅ 미리보기 끝 — [🎬 쇼츠 MP4 만들기 (저장)]을 누르면 720×1280 H.264 MP4가 만들어집니다."); }
+    }
+    animId = requestAnimationFrame(step);
+  }
+
+  function setBusy(on){
+    var ids = ["usmPrevBtn", "usmMakeBtn", "usmShareBtn"];
+    for (var i = 0; i < ids.length; i++){ var b = $(ids[i]); if (b) b.disabled = !!on; }
+    var mk = $("usmMakeBtn"); if (mk) mk.textContent = on ? "🎬 MP4 만드는 중…" : "🎬 쇼츠 MP4 만들기 (저장)";
+  }
+
+  function doMake(){
+    if (!activeOwner || making) return;
+    making = true;
+    stopAnim(); stopSpeech();
+    var topicId = curTopicId;
+    resetResult();
+    setBusy(true);
+    setStatus("🎬 720×1280 H.264 MP4 인코딩 중… 0%");
+    encodeTopic(topicId, activeOwner, function(pct){
+      setStatus("🎬 720×1280 H.264 MP4 인코딩 중… " + pct + "%");
+    }).then(function(res){
+      currentBlob = res.blob;
+      currentFile = "umilynn_shorts_" + (activeOwner.slug || "my") + "_" + topicId + "." + res.ext;
+      currentBlobUrl = URL.createObjectURL(res.blob);
+      var mb = (res.blob.size / 1048576).toFixed(1);
+      var dl = $("usmDlLink");
+      if (dl){ dl.href = currentBlobUrl; dl.download = currentFile; dl.textContent = "⬇️ " + currentFile + " 저장 (" + mb + "MB)"; }
+      var box = $("usmCopyBox");
+      if (box) box.value = buildUploadText(topicId, activeOwner, linkFor(activeOwner)).text;
+      var r = $("usmResult"); if (r) r.hidden = false;
+      setStatus("🎉 " + DUR + "초 " + res.ext.toUpperCase() + " 완성 (" + mb + "MB · " + W + "×" + H + ") — [📱 갤러리 저장/공유] 또는 [⬇️ 파일 저장]으로 저장하고 [📺 유튜브 업로드 바로가기]로 올려 보세요.");
+      /* 자동 저장 다운로드 */
+      try {
+        var a = document.createElement("a");
+        a.href = currentBlobUrl; a.download = currentFile;
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ try { a.remove(); } catch (e){} }, 900);
+      } catch (e){}
+      redrawStatic(1);
+      try { r.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e){}
+    }).catch(function(err){
+      setStatus("⚠️ " + (err && err.message ? err.message : "영상 생성에 실패했습니다."), true);
+    }).then(function(){ making = false; setBusy(false); });
+  }
+
+  function fileFromBlob(blob, name){
+    try { return new File([blob], name, { type: blob.type || "video/mp4" }); } catch (e){ return null; }
+  }
+  function canShareFile(file){
+    try { return !!(file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })); } catch (e){ return false; }
+  }
+  function doShare(){
+    if (!currentBlob){
+      setStatus("먼저 [🎬 쇼츠 MP4 만들기 (저장)]을 눌러 영상을 만들어 주세요.", true);
+      return;
+    }
+    var file = fileFromBlob(currentBlob, currentFile);
+    if (canShareFile(file)){
+      var ut = buildUploadText(curTopicId, activeOwner, linkFor(activeOwner));
+      navigator.share({ files: [file], title: ut.title, text: ut.text }).then(function(){
+        setStatus("📱 공유 시트에서 ‘사진’·‘갤러리’를 고르면 갤러리에 저장됩니다. 유튜브를 고르면 바로 업로드할 수 있습니다.");
+      }).catch(function(err){
+        if (err && err.name === "AbortError"){ setStatus("공유를 취소했습니다."); return; }
+        fallbackDownload();
+      });
+    } else {
+      fallbackDownload();
+    }
+  }
+  function fallbackDownload(){
+    var dl = $("usmDlLink");
+    if (dl && currentBlobUrl){ try { dl.click(); } catch (e){} }
+    setStatus("이 브라우저는 파일 공유를 지원하지 않아 [⬇️ 영상 파일 저장]으로 내려받습니다. 휴대폰 ‘내 파일 → 다운로드’ 폴더에 저장됩니다.", false);
+  }
+
+  function onYtClick(e){
+    if (!activeOwner) return true;
+    var topicId = curTopicId;
+    var ut = buildUploadText(topicId, activeOwner, linkFor(activeOwner));
+    var copied = copySync(ut.text);   /* 클릭 제스처 안에서 동기 복사 */
+    if (currentBlob){
+      var file = fileFromBlob(currentBlob, currentFile);
+      if (canShareFile(file)){
+        try {
+          e.preventDefault();
+          navigator.share({ files: [file], title: ut.title, text: ut.text }).then(function(){
+            setStatus("📺 공유 시트에서 YouTube를 고르면 업로드 화면으로 이동합니다. 제목·설명·태그는 클립보드에 복사했습니다.");
+          }).catch(function(err){
+            if (err && err.name === "AbortError"){ setStatus("공유를 취소했습니다. 제목·설명·태그는 클립보드에 복사했습니다."); return; }
+            try { window.open("https://m.youtube.com/", "_blank", "noopener"); } catch (e2){}
+            setStatus("📺 m.youtube.com을 열었습니다. 클립보드에 복사된 문구를 설명에 붙여넣어 주세요.");
+          });
+          return false;
+        } catch (e3){}
+      }
+    }
+    setStatus(copied ? "📋 유튜브 업로드 문구(제목·설명·태그)를 복사했습니다. 열리는 YouTube에서 영상을 올리고 설명에 붙여넣으세요."
+                     : "📺 m.youtube.com을 엽니다. [📋 업로드 문구 복사]를 눌러 문구를 복사해 붙여넣어 주세요.");
+    return true;   /* m.youtube.com 새 탭 폴백 */
+  }
+
+  /* 본인 유튜브 쇼츠(관리자에서 입력한 sg-shorts.json) — 본인 slug 영상만 표시 */
+  function parseYtId(v){
+    v = String(v == null ? "" : v).trim();
+    if (!v) return "";
+    var m;
+    if ((m = v.match(/youtu\.be\/([A-Za-z0-9_-]{11})/))) return m[1];
+    if ((m = v.match(/[?&]v=([A-Za-z0-9_-]{11})/))) return m[1];
+    if ((m = v.match(/\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{11})/))) return m[1];
+    if (/^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+    return "";
+  }
+  function loadMyYt(owner){
+    var wrap = $("usmMyYt");
+    if (!wrap || !owner || !owner.slug) return;
+    try {
+      fetch("https://wangpro.kr/sg-shorts.json?v=" + Date.now(), { cache: "no-store" })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(o){
+          var arr = o && o.items ? o.items[owner.slug] : null;
+          if (!arr || !arr.length) return;
+          var out = [], seen = {};
+          for (var i = 0; i < arr.length; i++){
+            var it = arr[i];
+            var id = parseYtId(typeof it === "string" ? it : (it && (it.id || it.url || it.videoId)));
+            if (!id || seen[id]) continue;
+            seen[id] = 1;
+            out.push({ id: id, title: (it && typeof it === "object" && it.title) ? String(it.title).slice(0, 80) : "내 유튜브 쇼츠" });
+          }
+          if (!out.length) return;
+          var rail = $("usmMyYtRail");
+          if (!rail) return;
+          var html = "";
+          for (var j = 0; j < out.length; j++){
+            html += '<a class="usm-myyt-card" href="https://www.youtube.com/shorts/' + esc(out[j].id) + '" target="_blank" rel="noopener">' +
+              '<img src="https://img.youtube.com/vi/' + esc(out[j].id) + '/hqdefault.jpg" alt="' + esc(out[j].title) + ' 유튜브 쇼츠 썸네일" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+              '<span>' + esc(out[j].title) + '</span></a>';
+          }
+          rail.innerHTML = html;
+          wrap.hidden = false;
+        })
+        .catch(function(){ /* 본인 영상 없음 — 아무것도 표시하지 않음 */ });
+    } catch (e){}
+  }
+
+  function activate(owner){
+    activeOwner = owner;
+    var mk = $("umiShortsMaker");
+    var feed = $("umiShorts");
+    if (mk) mk.hidden = false;
+    if (feed && mk && feed !== mk) feed.hidden = true;   /* 메인 ?p=/독립본: 타인 명의 피드 섹션 숨김 (하위 8곳은 섹션 자체가 제작기) */
+    fillOwnerTexts();
+    redrawStatic(0);
+    loadMyYt(owner);
+  }
+
+  function bind(){
+    if (inited) return;
+    inited = true;
+    /* 섹션 주제 버튼 → 모달 열며 주제 선택 */
+    var tp = document.querySelectorAll(".usm-topics [data-usm-topic]");
+    for (var i = 0; i < tp.length; i++){
+      tp[i].addEventListener("click", (function(el){
+        return function(){ openModal(el.getAttribute("data-usm-topic")); };
+      })(tp[i]));
+    }
+    var openBtn = $("usmOpenBtn");
+    if (openBtn) openBtn.addEventListener("click", function(){ openModal(curTopicId); });
+    var chips = $("usmChips");
+    if (chips) chips.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-usm-topic]") : null;
+      if (!b) return;
+      setTopic(b.getAttribute("data-usm-topic"));
+    });
+    var close = $("usmClose");
+    if (close) close.addEventListener("click", closeModal);
+    var ov = $("usmModal");
+    if (ov) ov.addEventListener("click", function(e){ if (e.target === ov) closeModal(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeModal(); });
+    var pv = $("usmPrevBtn"); if (pv) pv.addEventListener("click", preview);
+    var mk = $("usmMakeBtn"); if (mk) mk.addEventListener("click", doMake);
+    var sh = $("usmShareBtn"); if (sh) sh.addEventListener("click", doShare);
+    var yt = $("usmYtBtn"); if (yt) yt.addEventListener("click", onYtClick);
+    var cp = $("usmCopyBtn"); if (cp) cp.addEventListener("click", function(){
+      var box = $("usmCopyBox");
+      var t = box ? box.value : buildUploadText(curTopicId, activeOwner, linkFor(activeOwner)).text;
+      var ok = copySync(t);
+      setStatus(ok ? "📋 유튜브 업로드 문구(제목·설명·태그)를 복사했습니다." : "복사하지 못했습니다. 문구 칸을 길게 눌러 직접 복사해 주세요.", !ok);
+    });
+  }
+
+  function boot(){
+    if (booted) return;
+    booted = true;
+    var o = resolveOwner();
+    if (!o){
+      var mk = $("umiShortsMaker");
+      if (mk) mk.hidden = true;
+      return;
+    }
+    bind();
+    activate(o);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  /* 공유 API — 모 관리자 일괄 생성기에서도 사용 */
+  window.USM = {
+    TOPICS: TOPICS,
+    topicById: topicById,
+    normalizeOwner: normalizeOwner,
+    ownerOf: resolveOwner,
+    linkFor: linkFor,
+    uploadText: buildUploadText,
+    drawFrame: function(ctx, p, topicId, owner){ drawFrame(ctx, p, topicId, owner || activeOwner); },
+    encodeTopic: encodeTopic,
+    fmtPhone: fmtPhone,
+    parseYtId: parseYtId,
+    open: openModal,
+    close: closeModal,
+    isActive: function(){ return !!activeOwner; }
+  };
+})();
+/* ===== 🎬 내 명의 우미린 쇼츠 만들기 (USM:END) ===== */
+
+</script>
 
 <!-- ══════════ 🔑 중흥앱 관리자 모드 · 중흥 분양판 하위 그룹 관리 (UMADM:START) ══════════ -->
 <style>
@@ -4810,6 +6198,46 @@ body.umi-admin .uadm-badge{display:inline-flex}
         <p class="uadm-note" style="margin-top:6px">추가·삭제·순서 변경은 이 브라우저에만 보관됩니다(localStorage <b>wangpro_umilynn_shorts_v1</b>). 실제 방문자 화면에 반영하려면 [📤 shorts-feed.json 저장]으로 받은 파일을 저장소 루트의 <b>shorts-feed.json</b>에 올리거나, 매일 08시 정기 작업이 유튜브 업로드 후 맨 앞에 자동 추가·push합니다.</p>
       </div>
       <div class="uadm-list" id="umiShList" style="margin-bottom:12px"></div>
+      <div class="uadm-form" id="usmBulkAdm" style="margin-top:14px">
+        <div class="uadm-form-h">🎬 하위그룹 명의별 쇼츠 일괄 생성</div>
+        <p class="uadm-note" style="margin-top:0">체크한 하위그룹의 실제 <b>상호·성명·직함·휴대폰·대표전화·개설등록번호</b>로 표준 720×1280 H.264 faststart MP4(<b>umilynn_shorts_{slug}.mp4</b>)와 유튜브 업로드용 제목·설명·태그(담당자 <b>/{slug}/?src=yt</b> 또는 <b>?p=</b> 링크 포함)를 순서대로 만듭니다.</p>
+        <div class="usm-adm-top">
+          <button type="button" class="uadm-btn sm" id="usmBulkAll">☑ 전체 선택</button>
+          <button type="button" class="uadm-btn sm" id="usmBulkNone">☐ 전체 해제</button>
+          <span class="uadm-stat" id="usmBulkCount">0곳 선택</span>
+        </div>
+        <div class="usm-bulk-list" id="usmBulkList"></div>
+        <div class="uadm-grid" style="margin-top:9px">
+          <label class="uadm-f full"><span>쇼츠 주제</span>
+            <select id="usmBulkTopic" class="usm-sel" aria-label="일괄 생성 쇼츠 주제">
+              <option value="deposit">① 계약금 1,000만 원(입주까지) · 중도금 60% 무이자*</option>
+              <option value="price">② 84㎡ 3억 9,250만 원부터 · 실입주금 안내</option>
+              <option value="mom">③ 여수맘 3040 · 방문 우선 안내 티켓</option>
+            </select>
+          </label>
+        </div>
+        <p class="uadm-msg" id="usmBulkMsg" role="status"></p>
+        <div class="uadm-form-btns">
+          <button type="button" class="uadm-btn gold" id="usmBulkGo">🚀 선택 하위그룹 쇼츠·업로드 문구 일괄 생성</button>
+        </div>
+        <div id="usmBulkOut" class="usm-bulk-out"></div>
+        <p class="uadm-note">※ 자동 다운로드가 막히는 브라우저에서는 아래 결과 목록의 [⬇️ MP4 저장]을 누르세요. 파일은 휴대폰 ‘내 파일 → 다운로드’에 저장됩니다.</p>
+      </div>
+
+      <div class="uadm-form" id="usmIdAdm" style="margin-top:14px">
+        <div class="uadm-form-h">📺 하위그룹별 내 유튜브 쇼츠 ID 관리 (sg-shorts.json)</div>
+        <p class="uadm-note" style="margin-top:0">하위그룹 페이지에서 <b>타인 명의 영상은 완전히 비우고</b> 그 담당자 본인의 유튜브 쇼츠만 노출하려면, 아래에 담당자별 쇼츠 ID(또는 링크)를 쉼표·줄바꿈으로 넣고 [💾 저장] → [📤 sg-shorts.json 저장]을 눌러 받은 파일을 저장소 루트의 <b>sg-shorts.json</b>에 올리세요. 비워 두면 그 하위그룹에는 영상이 표시되지 않습니다.</p>
+        <div id="usmIdRows"></div>
+        <p class="uadm-msg" id="usmIdMsg" role="status"></p>
+        <div class="uadm-form-btns">
+          <button type="button" class="uadm-btn gold" id="usmIdSave">💾 저장</button>
+          <button type="button" class="uadm-btn" id="usmIdDl">📤 sg-shorts.json 저장</button>
+          <button type="button" class="uadm-btn" id="usmIdCopy">📋 JSON 복사</button>
+          <button type="button" class="uadm-btn" id="usmIdImportBtn">📥 JSON 가져오기</button>
+          <input type="file" id="usmIdImportFile" accept=".json,application/json" hidden>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
@@ -5228,6 +6656,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
     document.body.style.overflow = "hidden";
     if ($("umiShDate") && !$("umiShDate").value && window.UMISHORTS) $("umiShDate").value = window.UMISHORTS.todayStr();
     renderAll(); shRender();
+    try { if (window.USM_ADMIN && window.USM_ADMIN.refresh) window.USM_ADMIN.refresh(); } catch (e) {}
   }
   function closePanel(){
     var ov = $("umiAdmOv");
@@ -7209,5 +8638,413 @@ body.umi-admin .uadm-badge{display:inline-flex}
 
 </script>
 <!-- ══════════ 🧬 자그룹 앱 간편 생성·수정 (WPSG:END) ══════════ -->
+<script id="usmAdminScript">
+/* ===== 🎬 하위그룹 명의별 쇼츠 일괄 생성 · 유튜브 쇼츠 ID 관리 (USM_ADMIN:START) =====
+   · 메인 관리자 모드(PIN) 안에서만 동작
+   · 기존 하위그룹 8곳 + 생성기 저장 자그룹 → 각자 실제 상호·성명·직함·휴대폰·대표전화·등록번호로
+     720×1280 H.264 faststart MP4(umilynn_shorts_{slug}.mp4) + 유튜브 업로드 문구(제목·설명·태그) 일괄 생성
+   · 하위그룹별 본인 유튜브 쇼츠 ID → localStorage 저장 + sg-shorts.json 백업(다운로드/가져오기)
+   ===== */
+(function(){
+  "use strict";
+  var ID_KEY = "wangpro_umilynn_sg_shorts_v1";
+  var WPSG_LIB_KEY = "wangpro_umilynn_sg_generator_v1";
+  var BUILTIN = [
+    { slug: "hwang",    office: "여수 소제지구 중흥S-클래스 우미린 분양상담", owner: "황수연", role: "실장", mobile: "010-8839-2543", tel: "",             regNo: "",                  theme: "navy" },
+    { slug: "24",       office: "24부동산중개법인(주)",                     owner: "박성아", role: "대표", mobile: "010-5681-0459", tel: "061-682-3456", regNo: "46130-2019-00030", theme: "emerald" },
+    { slug: "kakao",    office: "여수카카오공인중개사사무소",               owner: "육미진", role: "대표", mobile: "010-3066-8574", tel: "061-685-0010", regNo: "46130-2023-00006", theme: "emerald" },
+    { slug: "lee",      office: "우미린 분양사무소",                         owner: "이영재", role: "부장", mobile: "010-6214-7900", tel: "",             regNo: "",                  theme: "emerald" },
+    { slug: "yeoun",    office: "명품여운공인중개사사무소",                 owner: "염창열", role: "대표", mobile: "010-6460-1523", tel: "061-662-9977", regNo: "46130-2018-00037", theme: "emerald" },
+    { slug: "songhyun", office: "송현부동산 공인중개사사무소",               owner: "오채미", role: "대표", mobile: "010-2697-8588", tel: "061-691-8588", regNo: "46130-2020-00030", theme: "emerald" },
+    { slug: "singi",    office: "신기이편한공인중개사사무소",               owner: "박일순", role: "실장", mobile: "010-4651-4893", tel: "061-683-5051", regNo: "46130-2024-00007", theme: "emerald" },
+    { slug: "goldrich", office: "골드리치공인중개사사무소",                 owner: "김태경", role: "대표", mobile: "010-2767-3525", tel: "061-691-1111", regNo: "가4110-593",       theme: "emerald" }
+  ];
+  var checked = {};
+  var blobs = {};
+  var running = false;
+  var bound = false;
+
+  function $(id){ return document.getElementById(id); }
+  function digits(s){ return String(s == null ? "" : s).replace(/\D/g, ""); }
+  function fmtPhone(v){
+    if (window.USM && window.USM.fmtPhone) return window.USM.fmtPhone(v);
+    var d = digits(v);
+    if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    if (d.length === 9) return d.slice(0, 2) + "-" + d.slice(2, 5) + "-" + d.slice(5);
+    return String(v == null ? "" : v).trim();
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function today(){
+    var d = new Date(), p = function(n){ return n < 10 ? "0" + n : "" + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function bmsg(t, err){
+    var e = $("usmBulkMsg"); if (!e) return;
+    e.textContent = t || "";
+    e.className = "uadm-msg" + (err ? " err" : "");
+  }
+  function imsg(t, err){
+    var e = $("usmIdMsg"); if (!e) return;
+    e.textContent = t || "";
+    e.className = "uadm-msg" + (err ? " err" : "");
+  }
+  function copySync(text){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e){}
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e){ return false; }
+  }
+  function b64enc(str){
+    var bin = "", i;
+    if (window.TextEncoder){
+      var b = new TextEncoder().encode(str);
+      for (i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+    } else bin = unescape(encodeURIComponent(str));
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function saveBlob(text, fname){
+    try {
+      var blob = new Blob([text], { type: "application/json;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try { a.remove(); URL.revokeObjectURL(url); } catch (e){} }, 900);
+      return true;
+    } catch (e){ return false; }
+  }
+
+  /* ── 하위그룹 목록 (기존 8곳 + 생성기 저장 자그룹) ── */
+  function readLib(){
+    try {
+      var o = JSON.parse(localStorage.getItem(WPSG_LIB_KEY) || "null");
+      var arr = o && Array.isArray(o.items) ? o.items : [];
+      var out = [];
+      for (var i = 0; i < arr.length; i++){
+        var x = arr[i];
+        if (!x || !x.slug || !x.owner) continue;
+        out.push({
+          slug: String(x.slug).trim(), office: String(x.office || "").trim(), owner: String(x.owner).trim(),
+          role: String(x.role || "").trim(), mobile: fmtPhone(x.mobile || ""), tel: fmtPhone(x.tel || ""),
+          regNo: String(x.regNo || "").trim(), biz: String(x.biz || "").trim(), addr: String(x.addr || "").trim(),
+          theme: x.theme === "navy" ? "navy" : "emerald", saved: true
+        });
+      }
+      return out;
+    } catch (e){ return []; }
+  }
+  function allGroups(){
+    var arr = [], i;
+    for (i = 0; i < BUILTIN.length; i++){
+      arr.push({ slug: BUILTIN[i].slug, office: BUILTIN[i].office, owner: BUILTIN[i].owner, role: BUILTIN[i].role,
+        mobile: BUILTIN[i].mobile, tel: BUILTIN[i].tel, regNo: BUILTIN[i].regNo, theme: BUILTIN[i].theme, saved: false });
+    }
+    var lib = readLib(), used = {};
+    for (i = 0; i < arr.length; i++) used[arr[i].slug] = 1;
+    for (i = 0; i < lib.length; i++) if (!used[lib[i].slug]){ used[lib[i].slug] = 1; arr.push(lib[i]); }
+    return arr;
+  }
+  function linkOf(v){
+    if (!v.saved) return "https://wangpro.kr/" + v.slug + "/?src=yt";
+    var payload = {
+      v: 1, app: "u", slug: v.slug, office: v.office, owner: v.owner, role: v.role,
+      mobile: digits(v.mobile), tel: digits(v.tel), regNo: v.regNo || "", biz: v.biz || "", addr: v.addr || "",
+      theme: v.theme === "navy" ? "navy" : "emerald"
+    };
+    return "https://wangpro.kr/?p=" + b64enc(JSON.stringify(payload)) + "&src=yt";
+  }
+  function ownerFor(v){
+    var o = window.USM ? window.USM.normalizeOwner(v) : null;
+    if (!o) return null;
+    o.saved = !!v.saved;
+    o.link = linkOf(v);
+    return o;
+  }
+
+  /* ── 일괄 생성 목록 ── */
+  function renderBulk(){
+    var box = $("usmBulkList"); if (!box) return;
+    var gs = allGroups(), html = "";
+    for (var i = 0; i < gs.length; i++){
+      var v = gs[i], o = ownerFor(v);
+      if (checked[v.slug] === undefined) checked[v.slug] = true;
+      var small = esc(o.office) + " · ☎ " + esc(o.mobile) + (o.tel ? " · 대표 " + esc(o.tel) : "") + (o.regNo ? " · 개설등록번호 " + esc(o.regNo) : "");
+      html += '<label class="usm-bulk-row">' +
+        '<input type="checkbox" data-usm-sg="' + esc(v.slug) + '"' + (checked[v.slug] ? " checked" : "") + '>' +
+        '<span class="nm">' + esc(o.name) + '<small>' + small + '</small></span>' +
+        '<span class="sg">' + (v.saved ? "?p=" : "/") + esc(v.slug) + (v.saved ? "" : "/") + '</span>' +
+        '</label>';
+    }
+    box.innerHTML = html;
+    updateCount();
+  }
+  function updateCount(){
+    var el = $("usmBulkCount"); if (!el) return;
+    var boxes = $("usmBulkList") ? $("usmBulkList").querySelectorAll("input[data-usm-sg]") : [];
+    var n = 0;
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) n++;
+    el.textContent = n + "곳 선택";
+  }
+  function setBulkAll(on){
+    var boxes = $("usmBulkList") ? $("usmBulkList").querySelectorAll("input[data-usm-sg]") : [];
+    for (var i = 0; i < boxes.length; i++){ boxes[i].checked = !!on; checked[boxes[i].getAttribute("data-usm-sg")] = !!on; }
+    updateCount();
+  }
+  function setRunBtn(on){
+    var b = $("usmBulkGo"); if (!b) return;
+    b.disabled = !on;
+    b.textContent = on ? "🚀 선택 하위그룹 쇼츠·업로드 문구 일괄 생성" : "⏳ 일괄 생성 중… (화면을 닫지 마세요)";
+  }
+
+  function addResult(v, o, blob, fn, ut){
+    var url = URL.createObjectURL(blob);
+    var mb = (blob.size / 1048576).toFixed(1);
+    var el = document.createElement("div");
+    el.className = "usm-bi";
+    el.setAttribute("data-slug", v.slug);
+    el.innerHTML =
+      '<div class="usm-bi-head"><b>' + esc(o.name) + ' — ' + esc(o.office) + '</b>' +
+      '<span>' + esc(fn) + ' · ' + mb + 'MB · ☎ ' + esc(o.mobile) + (o.tel ? " · 대표 " + esc(o.tel) : "") + (o.regNo ? " · 개설등록번호 " + esc(o.regNo) : "") + '</span></div>' +
+      '<textarea class="usm-bi-txt" readonly aria-label="유튜브 업로드 문구 — 제목·설명·태그">' + esc(ut.text) + '</textarea>' +
+      '<div class="usm-bi-btns">' +
+        '<a class="uadm-btn sm gold" href="' + url + '" download="' + esc(fn) + '">⬇️ MP4 저장</a>' +
+        '<button type="button" class="uadm-btn sm" data-usm-bi="share">📱 공유</button>' +
+        '<button type="button" class="uadm-btn sm" data-usm-bi="copy">📋 문구 복사</button>' +
+        '<button type="button" class="uadm-btn sm" data-usm-bi="preview">▶️ 미리보기</button>' +
+      '</div>';
+    $("usmBulkOut").appendChild(el);
+    blobs[v.slug] = { blob: blob, filename: fn, ut: ut, url: url, owner: o };
+    try {
+      var a = document.createElement("a");
+      a.href = url; a.download = fn;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ try { a.remove(); } catch (e){} }, 1200);
+    } catch (e){}
+  }
+  function addError(v, o, err){
+    var el = document.createElement("div");
+    el.className = "usm-bi";
+    el.setAttribute("data-slug", v.slug);
+    el.innerHTML = '<div class="usm-bi-head"><b>⚠️ ' + esc(o.name) + ' — ' + esc(o.office) + '</b><span>' + esc(err && err.message ? err.message : "생성 실패") + '</span></div>';
+    $("usmBulkOut").appendChild(el);
+  }
+
+  async function runBulk(){
+    if (running) return;
+    if (!window.USM){ bmsg("쇼츠 생성 모듈을 불러오지 못했습니다.", true); return; }
+    var gs = allGroups(), sel = [];
+    var boxes = $("usmBulkList").querySelectorAll("input[data-usm-sg]");
+    for (var i = 0; i < boxes.length; i++){
+      if (!boxes[i].checked) continue;
+      var sl = boxes[i].getAttribute("data-usm-sg");
+      for (var j = 0; j < gs.length; j++) if (gs[j].slug === sl){ sel.push(gs[j]); break; }
+    }
+    if (!sel.length){ bmsg("하위그룹을 1곳 이상 선택해 주세요.", true); return; }
+    var topicId = $("usmBulkTopic") ? $("usmBulkTopic").value : "deposit";
+    running = true; setRunBtn(false);
+    var out = $("usmBulkOut"); out.innerHTML = ""; blobs = {};
+    var done = 0;
+    for (var k = 0; k < sel.length; k++){
+      var v = sel[k], o = ownerFor(v);
+      bmsg("⏳ (" + (k + 1) + "/" + sel.length + ") " + o.name + " — 720×1280 H.264 MP4 준비 중… 0%");
+      try {
+        var res = await window.USM.encodeTopic(topicId, o, function(pct){
+          bmsg("⏳ (" + (k + 1) + "/" + sel.length + ") " + o.name + " — MP4 인코딩 " + pct + "%");
+        });
+        var fn = "umilynn_shorts_" + v.slug + "." + res.ext;
+        var ut = window.USM.uploadText(topicId, o, o.link);
+        addResult(v, o, res.blob, fn, ut);
+        done++;
+        await new Promise(function(r){ setTimeout(r, 500); });
+      } catch (err){
+        addError(v, o, err);
+      }
+    }
+    running = false; setRunBtn(true);
+    bmsg(done ? ("✅ " + done + "/" + sel.length + "곳 완성 — 아래 목록에서 [⬇️ MP4 저장]·[📱 공유]·[📋 문구 복사]를 쓰세요.") : "쇼츠를 만들지 못했습니다. 브라우저 안내를 확인해 주세요.", done === 0);
+  }
+
+  function onOutClick(e){
+    var btn = e.target && e.target.closest ? e.target.closest("[data-usm-bi]") : null;
+    if (!btn) return;
+    var item = btn.closest(".usm-bi"), slug = item ? item.getAttribute("data-slug") : "";
+    var rec = blobs[slug]; if (!rec) return;
+    var act = btn.getAttribute("data-usm-bi");
+    if (act === "copy"){
+      var ok = copySync(rec.ut.text);
+      bmsg(ok ? "📋 ‘" + rec.owner.name + "’ 유튜브 업로드 문구를 복사했습니다." : "복사하지 못했습니다. 문구 칸을 길게 눌러 직접 복사해 주세요.", !ok);
+    } else if (act === "share"){
+      var file = null;
+      try { file = new File([rec.blob], rec.filename, { type: rec.blob.type || "video/mp4" }); } catch (err){}
+      if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })){
+        navigator.share({ files: [file], title: rec.ut.title, text: rec.ut.text }).then(function(){
+          bmsg("📱 공유 시트에서 ‘사진’·‘갤러리’를 고르면 저장됩니다.");
+        }).catch(function(err){
+          if (err && err.name === "AbortError") return;
+          bmsg("공유를 지원하지 않아 [⬇️ MP4 저장]으로 내려받으세요.", true);
+        });
+      } else {
+        var dl = item.querySelector("a[download]");
+        if (dl){ try { dl.click(); } catch (e2){} }
+        bmsg("이 브라우저는 파일 공유를 지원하지 않아 [⬇️ MP4 저장]으로 내려받습니다.");
+      }
+    } else if (act === "preview"){
+      var old = item.querySelector("video.usm-bi-video");
+      if (old){ old.parentNode.removeChild(old); return; }
+      var vd = document.createElement("video");
+      vd.className = "usm-bi-video"; vd.controls = true; vd.playsInline = true; vd.src = rec.url;
+      var btns = item.querySelector(".usm-bi-btns");
+      btns.parentNode.insertBefore(vd, btns.nextSibling);
+    }
+  }
+
+  /* ── 하위그룹별 내 유튜브 쇼츠 ID ── */
+  function normalizeIdArr(v){
+    if (!v) return [];
+    if (typeof v === "string") v = v.split(/[\s,;]+/);
+    if (!Array.isArray(v)) return [];
+    var out = [], seen = {};
+    for (var i = 0; i < v.length; i++){
+      var it = v[i];
+      var raw = (it && typeof it === "object") ? (it.id || it.url || it.videoId || "") : it;
+      var id = window.USM ? window.USM.parseYtId(raw) : "";
+      if (id && !seen[id]){ seen[id] = 1; out.push(id); }
+    }
+    return out;
+  }
+  function loadIdMap(){
+    try {
+      var o = JSON.parse(localStorage.getItem(ID_KEY) || "null");
+      var it = o && o.items ? o.items : {};
+      var out = {};
+      for (var k in it) if (Object.prototype.hasOwnProperty.call(it, k)) out[k] = normalizeIdArr(it[k]);
+      return out;
+    } catch (e){ return {}; }
+  }
+  function renderIdRows(){
+    var box = $("usmIdRows"); if (!box) return;
+    var map = loadIdMap(), gs = allGroups(), html = "";
+    for (var i = 0; i < gs.length; i++){
+      var v = gs[i], o = ownerFor(v);
+      var ids = (map[v.slug] || []).join(", ");
+      html += '<div class="usm-id-row"><label>' + esc(o.name) + '<small>' + (v.saved ? ("저장 자그룹 · " + esc(v.slug)) : ("/" + esc(v.slug) + "/")) + '</small></label>' +
+        '<input type="text" data-usm-id="' + esc(v.slug) + '" value="' + esc(ids) + '" placeholder="쇼츠 ID·링크 쉼표 구분 · 비우면 표시 안 함" autocomplete="off"></div>';
+    }
+    box.innerHTML = html;
+  }
+  function collectIdMap(){
+    var map = {}, ins = $("usmIdRows") ? $("usmIdRows").querySelectorAll("input[data-usm-id]") : [];
+    for (var i = 0; i < ins.length; i++) map[ins[i].getAttribute("data-usm-id")] = normalizeIdArr(ins[i].value);
+    return map;
+  }
+  function saveIds(){
+    var map = collectIdMap();
+    var obj = { v: 1, app: "wangpro-umilynn-sg-shorts", updated: today(), items: map };
+    try { localStorage.setItem(ID_KEY, JSON.stringify(obj)); } catch (e){ imsg("이 브라우저에 저장하지 못했습니다.", true); return null; }
+    return obj;
+  }
+  function buildSgJson(){
+    var map = collectIdMap();
+    for (var i = 0; i < BUILTIN.length; i++) if (!map[BUILTIN[i].slug]) map[BUILTIN[i].slug] = [];
+    return {
+      v: 1, app: "wangpro-umilynn-sg-shorts", updated: today(),
+      note: "하위그룹별 본인 유튜브 쇼츠 ID — 모 관리자에서 저장·내려받아 저장소 루트에 올립니다. 비어 있으면 그 하위그룹에는 영상이 표시되지 않습니다.",
+      items: map
+    };
+  }
+
+  function bind(){
+    if (bound) return;
+    bound = true;
+    var box = $("usmBulkList");
+    if (box) box.addEventListener("change", function(e){
+      var cb = e.target;
+      if (!cb || !cb.getAttribute) return;
+      var slug = cb.getAttribute("data-usm-sg");
+      if (!slug) return;
+      checked[slug] = !!cb.checked;
+      updateCount();
+    });
+    if ($("usmBulkAll")) $("usmBulkAll").addEventListener("click", function(){ setBulkAll(true); });
+    if ($("usmBulkNone")) $("usmBulkNone").addEventListener("click", function(){ setBulkAll(false); });
+    if ($("usmBulkGo")) $("usmBulkGo").addEventListener("click", runBulk);
+    if ($("usmBulkOut")) $("usmBulkOut").addEventListener("click", onOutClick);
+    /* 생성기에서 자그룹을 저장·삭제하면 일괄 생성 목록에도 바로 반영 */
+    document.addEventListener("click", function(e){
+      var t = e.target;
+      if (!t || !t.closest || !t.closest("#wpsgHost")) return;
+      setTimeout(function(){ try { if ($("usmBulkList")) renderBulk(); } catch (e2){} }, 200);
+    }, true);
+
+    if ($("usmIdSave")) $("usmIdSave").addEventListener("click", function(){
+      if (!saveIds()) return;
+      imsg("💾 저장했습니다 — [📤 sg-shorts.json 저장]으로 받은 파일을 저장소 루트에 올리면 하위그룹 페이지에 반영됩니다.");
+    });
+    if ($("usmIdDl")) $("usmIdDl").addEventListener("click", function(){
+      saveIds();
+      var ok = saveBlob(JSON.stringify(buildSgJson(), null, 2), "sg-shorts.json");
+      imsg(ok ? "📤 sg-shorts.json 파일을 내려받았습니다 — 저장소 루트에 올려 주세요." : "파일을 만들지 못했습니다.", !ok);
+    });
+    if ($("usmIdCopy")) $("usmIdCopy").addEventListener("click", function(){
+      saveIds();
+      var ok = copySync(JSON.stringify(buildSgJson(), null, 2));
+      imsg(ok ? "📋 sg-shorts.json 내용을 클립보드에 복사했습니다." : "복사하지 못했습니다.", !ok);
+    });
+    if ($("usmIdImportBtn") && $("usmIdImportFile")){
+      $("usmIdImportBtn").addEventListener("click", function(){ $("usmIdImportFile").click(); });
+      $("usmIdImportFile").addEventListener("change", function(){
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var rd = new FileReader();
+        rd.onload = function(){
+          try {
+            var o = JSON.parse(String(rd.result || "{}"));
+            var it = o && o.items ? o.items : o;
+            var map = {}, n = 0;
+            for (var k in it) if (Object.prototype.hasOwnProperty.call(it, k) && Array.isArray(it[k])){ map[k] = normalizeIdArr(it[k]); n += map[k].length; }
+            localStorage.setItem(ID_KEY, JSON.stringify({ v: 1, app: "wangpro-umilynn-sg-shorts", updated: today(), items: map }));
+            renderIdRows();
+            imsg("📥 sg-shorts.json을 가져왔습니다 (총 " + n + "개 ID).");
+          } catch (e){ imsg("JSON을 읽지 못했습니다.", true); }
+        };
+        rd.readAsText(f);
+        this.value = "";
+      });
+    }
+  }
+
+  function refresh(){
+    bind();
+    renderBulk();
+    renderIdRows();
+  }
+
+  window.USM_ADMIN = {
+    refresh: refresh,
+    runBulk: runBulk,
+    groups: allGroups,
+    linkOf: linkOf,
+    ownerFor: ownerFor,
+    buildSgJson: buildSgJson,
+    loadIdMap: loadIdMap
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ if ($("usmBulkList")) refresh(); });
+  else if ($("usmBulkList")) refresh();
+})();
+/* ===== 🎬 하위그룹 명의별 쇼츠 일괄 생성 · 유튜브 쇼츠 ID 관리 (USM_ADMIN:END) ===== */
+
+</script>
 </body>
 </html>
