@@ -21154,7 +21154,7 @@ var W3_PUB = { r:"2026-12-17", c:["G-039","G-051","G-037"], winner:null, note:"2
     for (i = 0; i < arr.length; i++){ if (arr[i].sid === obj.sid || arr[i].slug === obj.slug){ idx = i; break; } }
     if (idx >= 0){ obj.sid = arr[idx].sid; arr[idx] = obj; } else arr.push(obj);
     if (!saveLibItems(arr)){ msg("이 브라우저에 저장하지 못했습니다(저장 공간·사생활 모드).", true); return; }
-    if ($("wpsgEditSid")) $("wpsgEditSid").value = obj.sid;
+    if ($("wpsgEditSid")) $("wpsgEditSid").value = (idx >= 0 ? obj.sid : "");
     renderLib();
     msg((idx >= 0 ? "💾 ‘" : "💾 ‘") + obj.office + " · " + obj.owner + "’을(를) 목록에 " + (idx >= 0 ? "수정 저장했습니다." : "저장했습니다."));
   }
