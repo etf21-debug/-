@@ -1090,7 +1090,7 @@
 
 <!-- ════════════════════════════════════════════════════════════════════════════
      🛡️ 열람 보호 (2026-12-18 입장코드 게이트 삭제 · 보호 장치는 유지)
-     ① 동적 워터마크(접속시각)   ② 복사·우클릭·드래그·인쇄·개발자도구 차단
+     ① 접속시각 워터마크 없음(고객 요청)   ② 복사·우클릭·드래그·인쇄·개발자도구 차단
      ════════════════════════════════════════════════════════════════════════════ -->
 <style>
   body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
@@ -1104,9 +1104,6 @@
     background:linear-gradient(135deg,#FFF8E1,#FFF3CF); color:#0B2B26; font-size:12px; line-height:1.65; font-weight:600; }
   .edu-notice b{ font-weight:900; }
 
-  /* 동적 워터마크 — 게이트 없이 항상 표시 */
-  #secWM{ position:fixed; inset:0; z-index:9999; pointer-events:none; user-select:none;
-    background-repeat:repeat; opacity:.62; display:block; }
 </style>
 
 <style id="wpb-css">
@@ -1775,8 +1772,6 @@ body.adm-open{overflow:hidden}
 </style>
 </head>
 <body>
-<!-- ② 워터마크 레이어 (접속시각이 계속 갱신됩니다) -->
-<div id="secWM" aria-hidden="true"></div>
 <!-- 📣 상단 고정 분양 배너 — 여수 소제 중흥S-클래스 우미린 (2026-12-18) -->
 <a class="wpb" id="wpbUmi" href="https://wangpro.kr/" target="_blank" rel="noopener" aria-label="여수 소제 중흥S-클래스 우미린 분양 — 30초 잔여세대 확인 (새 창 열림)"><span class="wpb-in"><span class="wpb-main"><span class="wpb-badge"><span class="wpb-dot" aria-hidden="true"></span>🔥 2026 최우선 핵심 · 여수 소제</span><span class="wpb-title">여수 소제 중흥S-클래스 우미린 <span class="wpb-q">— 왜 지금 문의가 몰릴까?</span></span></span><span class="wpb-cta">30초 잔여세대 확인<span class="wpb-arr" aria-hidden="true">›</span></span><span class="wpb-bene">분양가상한제 · 계약금 <b>1,000만 원</b>(입주 시까지) · 중도금 <b>전액 무이자</b></span></span><span class="wpb-shine" aria-hidden="true"></span></a>
 <script>(function(){var b=document.getElementById('wpbUmi');if(!b)return;function s(){document.documentElement.style.setProperty('--wpb-h',b.offsetHeight+'px');}s();window.addEventListener('resize',s);window.addEventListener('load',s);if(window.ResizeObserver){try{new ResizeObserver(s).observe(b);}catch(e){}}})();</script>
@@ -2601,7 +2596,7 @@ body.adm-open{overflow:hidden}
     <div>※ 본 페이지는 과거 데이터를 이용한 복리·적립의 수치 관계를 공부하는 <b>교육용 시뮬레이션 도구</b>입니다.
       금융투자상품의 매매·투자 자문·투자 권유를 목적으로 하지 않으며, 특정 종목·상품의 매수를 권유하지 않습니다.</div>
     <div>※ 모든 수치는 입력한 가정과 과거 데이터에 기반한 계산 결과이며, <b>미래의 수익이나 원금을 보장하지 않습니다.</b> 투자 판단과 결과의 책임은 이용자 본인에게 있습니다.</div>
-    <div style="margin-top:8px;color:#9DB8B1;">무단 복제·수집·배포를 금지합니다. 열람 화면에는 접속시각 워터마크가 표시됩니다.</div>
+    <div style="margin-top:8px;color:#9DB8B1;">무단 복제·수집·배포를 금지합니다.</div>
     <div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
       <button type="button" class="adm-open" id="admOpenBtn" onclick="openAdmin()" aria-haspopup="dialog" aria-controls="admModal">⚙️ 관리자</button>
       <span style="font-size:10.5px;color:#7E9A93;">계좌개설 안내·문의 접수 관리 · PIN 인증</span>
@@ -5931,11 +5926,10 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
 })();
 </script>
 
-<!-- ══════════ 🛡️ 열람 보호 컨트롤러 (복사·인쇄 차단 · 동적 워터마크) ══════════ -->
+<!-- ══════════ 🛡️ 열람 보호 컨트롤러 (복사·인쇄 차단) ══════════ -->
 <script>
 (function(){
   "use strict";
-  var wm = document.getElementById("secWM");
 
   function p2(n){ return (n < 10 ? "0" : "") + n; }
   function stamp(d){ d = d || new Date(); return d.getFullYear() + "-" + p2(d.getMonth()+1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes()); }
@@ -5991,33 +5985,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
   }, true);
   window.addEventListener("beforeprint", function(){ toast("🔒 인쇄가 차단되어 있습니다"); });
 
-  /* ── 동적 워터마크 (접속시각 갱신) ── */
-  function wmText(){
-    return "wangpro 복리 연구소 · 학습용 열람 · 접속시각 " + stamp() + " · 무단 복제·수집 금지";
-  }
-  function paintWM(){
-    if (!wm) return;
-    var txt = wmText(), W = 560, H = 250;
-    var cv = document.createElement("canvas");
-    cv.width = W; cv.height = H;
-    var ctx = cv.getContext("2d");
-    ctx.clearRect(0, 0, W, H);
-    ctx.save();
-    ctx.translate(W / 2, H / 2);
-    ctx.rotate(-Math.PI / 9);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = "800 12px Pretendard,-apple-system,'Malgun Gothic',sans-serif";
-    ctx.fillStyle = "rgba(13,59,52,.15)";
-    ctx.fillText(txt, 0, -46);
-    ctx.fillText(txt, 0, 0);
-    ctx.fillText(txt, 0, 46);
-    ctx.restore();
-    wm.style.backgroundImage = "url(" + cv.toDataURL("image/png") + ")";
-  }
-
-  paintWM();
-  setInterval(paintWM, 60000);
+  /* 동적 워터마크 — 2026-12-18 고객 요청으로 화면 표시 삭제 */
 })();
 </script>
 
