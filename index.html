@@ -92,6 +92,9 @@
   }
   .topbar .call .numtop{font-size:12.2px;font-weight:900;letter-spacing:0;font-variant-numeric:tabular-nums}
   @media(max-width:560px){.topbar .call .numtop{display:none}}
+  .topbar .top-act{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .topbar .admkey{width:34px;height:34px;padding:0;flex:0 0 auto;border-radius:50%;border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.12);color:#F3D878;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+  .topbar .admkey.on{background:linear-gradient(145deg,#F1D79B,#D4AF37);color:#143A31;border-color:#F1D79B}
 
   /* ── 히어로 ── */
   .hero{
@@ -548,7 +551,6 @@
   .us-foot a small{display:block;font-size:10.4px;font-weight:700;opacity:.88;letter-spacing:.01em}
   .us-fbook{background:linear-gradient(145deg,var(--coral-light),var(--coral) 58%,var(--coral-deep));color:#fff}
   .us-fcall{background:#143A31;color:#fff}
-  .us-fjangmi{grid-column:1 / -1;background:#fff;color:#143A31;border-color:#D8CDB2}
   @media(min-width:420px){
     .us-panel{margin-top:14px}
     .us-head h3{font-size:18px}
@@ -1231,7 +1233,10 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
 <div class="topbar">
   <div class="wrap">
     <div class="brand"><span class="mark">🌹</span> <span class="nm">장미부동산 061-684-2220</span></div>
-    <a class="call" href="tel:01046052925">📞 유옥 대표 <span class="numtop">010-4605-2925</span></a>
+    <div class="top-act">
+      <a class="call" href="tel:01046052925">📞 유옥 대표 <span class="numtop">010-4605-2925</span></a>
+      <button type="button" class="admkey" id="umiAdmBtn" aria-label="관리자 모드 열기" title="관리자 모드">🔑</button>
+    </div>
   </div>
 </div>
 
@@ -1775,18 +1780,32 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
 
     </div>
   </section>
+
+  <!-- ── 🏢 중흥 분양판 하위 그룹 (관리자 모드에서 관리 · SUBGROUP:START) ── -->
+  <section id="subgroups" class="sg-sec" aria-labelledby="sgSecTitle" hidden>
+    <div class="wrap">
+      <details class="sg-fold">
+        <summary class="sg-sum">
+          <span class="sg-sum-ic" aria-hidden="true">🏢</span>
+          <span class="sg-sum-tx"><b id="sgSecTitle">중흥 분양판 하위 그룹</b><small>파트너별 우미린 분양판 모음 · <span id="sgCount">0</span>개</small></span>
+          <span class="sg-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="sg-cards" id="sgPublicList"></div>
+      </details>
+    </div>
+  </section>
+  <!-- ── 🏢 중흥 분양판 하위 그룹 (SUBGROUP:END) ── -->
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="fbrand"><span class="mark" style="width:24px;height:24px;border-radius:7px;background:linear-gradient(145deg,#D4AF37,#A9822C);color:#143A31;display:grid;place-items:center;font-size:12px;font-weight:900">🌹</span> 장미부동산 061-684-2220 · 여수 소제지구 중흥S-클래스 우미린</div>
+    <div class="fbrand" id="umiFootBrand"><span class="mark" style="width:24px;height:24px;border-radius:7px;background:linear-gradient(145deg,#D4AF37,#A9822C);color:#143A31;display:grid;place-items:center;font-size:12px;font-weight:900">🌹</span> 장미부동산 061-684-2220 · 여수 소제지구 중흥S-클래스 우미린</div>
     <span class="fline">분양 상담 : 유옥 대표 <a href="tel:01046052925">010-4605-2925</a> · 장미부동산 <a href="tel:0616842220">061-684-2220</a></span>
     <span class="fline">분양사업 주체(2026.4.24 입주자모집공고) : 시행사 여수소제피에프브이(주) · 시공사 중흥토건(주)</span>
     <span class="fline">본 페이지는 장미공인중개사사무소(대표 유옥 · 등록번호 46130-2022-00047 · ☎ 061-684-2220)의 분양 상담·방문예약 안내 페이지이며, 분양 계약의 당사자는 사업주체입니다.</span>
     <span class="fline">상호 : 장미공인중개사사무소 · 대표 : 유옥 · 사업자등록번호 : 866-07-00791</span>
     <span class="fline">중개사무소 등록번호 : 46130-2022-00047 · 소재지 : 전남 여수시 학동북4길 7, B동 203호</span>
     <span class="fline">견본주택 : 전라남도 여수시 웅천동 1807-3번지</span>
-    <span class="fline">여수 아파트 매물 안내 : <a href="https://wangpro.kr/jangmi/" style="color:#F0DC9A;text-decoration:underline">장미부동산 여수 매물판(고객 확인 전용)</a> · 매물 문의 061-684-2220</span>
     <span class="fline">wangpro 재테크 : <a href="https://wangpro.kr/etf21/" style="color:#F0DC9A;text-decoration:underline">복리 연구소</a> · <a href="https://forms.gle/tSDnLa1L9hhQfvbJA" target="_blank" rel="noopener" style="color:#F0DC9A;text-decoration:underline">계좌개설·특강 상담</a> · <a href="https://www.youtube.com/@etf21TV" target="_blank" rel="noopener" style="color:#F0DC9A;text-decoration:underline">유튜브 @etf21TV</a></span>
     <span class="fline">wangpro 운세 : <a href="https://wangpro.kr/stock-fortune/" style="color:#F0DC9A;text-decoration:underline">AI 주역 주식운세</a></span>
     <details id="privacy" style="margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.28);font-size:11.4px;line-height:1.7;color:#CBDAD3">
@@ -2081,16 +2100,6 @@ window.setTime = function (v) {
 
 
 
-<div id="jangmiFortunePopup" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(13,59,52,.72);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:18px;">
-  <div style="width:100%;max-width:360px;background:#FFFDF7;border:2px solid #D4AF37;border-radius:20px;padding:24px 20px;box-shadow:0 24px 48px rgba(0,0,0,.32);text-align:center;color:#143A31;">
-    <div style="display:inline-block;padding:5px 12px;border-radius:999px;background:#0D3B34;color:#F3D878;font-size:12px;font-weight:800;letter-spacing:-0.01em;">🌹 장미부동산 · AI 주역 매물 안내</div>
-    <h3 style="margin:14px 0 8px;font-size:19px;font-weight:900;line-height:1.45;color:#143A31;word-break:keep-all;">장미부동산에서 제공하는<br>AI가 주역으로 풀어주는<br>나에게 맞는 실시간 매물</h3>
-    <p style="margin:0 0 18px;font-size:16px;font-weight:900;color:#B47B00;">✨ 부자되세요!</p>
-    <button type="button" onclick="document.getElementById('jangmiFortunePopup').style.display='none';window.usOpen()" style="display:block;width:100%;padding:13px 14px;border-radius:12px;background:linear-gradient(135deg,#F7E2AE,#D4AF37 62%,#BF9B33);color:#2A2306;font-family:inherit;font-size:15px;font-weight:900;text-decoration:none;box-shadow:0 6px 16px -6px rgba(143,106,18,.6);margin-bottom:10px;cursor:pointer;border:0;">🧭 우미린 동·층·타입·방향 사주 점수 →</button>
-    <a href="https://wangpro.kr/jangmi/" target="_blank" rel="noopener" style="display:block;width:100%;padding:13px 14px;border-radius:12px;background:linear-gradient(135deg,#0D3B34,#14544A);color:#FFE28A;font-size:15px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px -6px rgba(13,59,52,.45);margin-bottom:10px;">🏡 매물판 보기 →</a>
-    <button type="button" onclick="document.getElementById('jangmiFortunePopup').style.display='none'" style="background:none;border:none;color:#7C7463;font-size:13px;font-weight:700;cursor:pointer;padding:4px 12px;">닫기</button>
-  </div>
-</div>
 <!--US-SAJU-BODY-->
 <div id="umilynnSajuPopup" class="us-overlay" role="dialog" aria-modal="true" aria-labelledby="usTitle" onclick="if(event.target===this)window.usClose()">
   <div class="us-panel">
@@ -2140,7 +2149,6 @@ window.setTime = function (v) {
         <a class="us-fbook" href="#reserve" onclick="return window.usGoReserve(false)">📝 방문예약<small>30초 신청</small></a>
         <a class="us-fcall" href="tel:01046052925">📞 유옥 대표<small>010-4605-2925</small></a>
       </div>
-      <button type="button" class="us-fjangmi" onclick="window.usOpenJangmi()">🌹 장미부동산 실시간 매물 · 주역 궁합 보기 →</button>
     </div>
   </div>
 </div>
@@ -2652,11 +2660,6 @@ window.setTime = function (v) {
     if (pop) pop.classList.remove("on");
     document.body.style.overflow = "";
   }
-  function usOpenJangmi() {
-    usClose();
-    var j = document.getElementById("jangmiFortunePopup");
-    if (j) j.style.display = "flex";
-  }
   function usGoReserve(apply) {
     var note = document.getElementById("f-note");
     if (apply && US_LAST && US_LAST.rec && US_LAST.rec.length && note) {
@@ -2673,7 +2676,6 @@ window.setTime = function (v) {
   window.usOpen = usOpen;
   window.usClose = usClose;
   window.usCalc = usCalc;
-  window.usOpenJangmi = usOpenJangmi;
   window.usGoReserve = usGoReserve;
   window.usApplyTop = usApplyTop;
 
@@ -3274,6 +3276,648 @@ window.setTime = function (v) {
   window.addEventListener('afterprint', function(){ document.documentElement.classList.remove('umiLock'); });
 })();
 </script>
+<!-- ══════════ 🔑 중흥앱 관리자 모드 · 중흥 분양판 하위 그룹 관리 (UMADM:START) ══════════ -->
+<style>
+/* ══════════ 🏢 중흥 분양판 하위 그룹 (고객 화면 접이식 카드) ══════════ */
+.sg-sec{padding:26px 0 6px}
+.sg-fold{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:0 14px 30px -24px rgba(8,41,35,.4);overflow:hidden}
+.sg-sum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 16px;user-select:none}
+.sg-sum::-webkit-details-marker{display:none}
+.sg-sum-ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:linear-gradient(145deg,#0D3B34,#1C6355);color:#F3D878}
+.sg-sum-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sg-sum-tx b{font-size:15px;font-weight:900;color:#143A31;letter-spacing:-.02em}
+.sg-sum-tx small{font-size:11.5px;font-weight:700;color:#7C8279}
+.sg-sum-tx small span{color:#8F6A12;font-weight:900}
+.sg-caret{flex:0 0 auto;font-size:14px;color:#8F6A12;transition:transform .2s}
+.sg-fold[open] .sg-caret{transform:rotate(180deg)}
+.sg-cards{display:grid;gap:9px;padding:0 12px 13px}
+.sgcard{border:1px solid #E7DEC8;border-radius:13px;padding:11px 12px;background:#FFFCF3}
+.sgcard-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sgcard-top b{font-size:13.6px;font-weight:900;color:#143A31;letter-spacing:-.02em;line-height:1.35}
+.sgbadge{flex:0 0 auto;display:inline-block;font-size:10px;font-weight:900;color:#143A31;background:linear-gradient(145deg,#F7E2AE,#D4AF37);border-radius:999px;padding:2px 8px;letter-spacing:-.01em;white-space:nowrap}
+.sgcard-own{margin-top:3px;font-size:11.4px;font-weight:800;color:#4B5347}
+.sgcard-desc{margin:4px 0 0;font-size:11.8px;font-weight:600;color:#6B6A60;line-height:1.5;word-break:keep-all}
+.sgcard-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sgcard-tel{font-size:11.2px;font-weight:800;color:#143A31;min-width:0;word-break:break-all}
+.sgcard-go{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:7px 12px;border-radius:999px;background:#0D3B34;color:#F3D878!important;font-size:12px;font-weight:900;text-decoration:none;white-space:nowrap}
+
+/* ══════════ 🔑 중흥앱 관리자 모드 (UMADM) ══════════ */
+.uadm-ov{position:fixed;inset:0;z-index:10080;background:rgba(8,25,21,.82);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);padding:10px;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center}
+.uadm-ov[hidden]{display:none!important}
+.uadm-box{width:100%;max-width:600px;margin:6px auto 24px;background:#FFFDF7;border:2px solid #D4AF37;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.48);color:#1B241F}
+.uadm-head{position:relative;padding:15px 48px 14px 16px;background:radial-gradient(320px 140px at 100% 0%,rgba(212,175,55,.30),transparent 70%),linear-gradient(145deg,#0B322B,#14503F 68%,#1C6355);color:#fff}
+.uadm-kicker{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.04em;color:#F3D878;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:3px 9px;margin-bottom:6px;background:rgba(212,175,55,.16)}
+.uadm-head h2{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.uadm-head p{margin:4px 0 0;font-size:11.3px;color:#C7DBD1;line-height:1.5}
+.uadm-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.36);color:#fff;font-size:15px;font-weight:900;line-height:1;cursor:pointer}
+.uadm-body{padding:12px 12px 16px}
+.uadm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.uadm-stat{font-size:11.5px;font-weight:800;color:#4B5347}
+.uadm-stat b{color:#0D3B34}
+.uadm-btn{font-family:inherit;font-size:12px;font-weight:900;border-radius:10px;padding:9px 11px;cursor:pointer;border:1px solid #C9B885;background:#fff;color:#143A31;white-space:nowrap}
+.uadm-btn.gold{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-color:#B8962B;color:#2A2306}
+.uadm-btn.dark{background:#0D3B34;border-color:#0D3B34;color:#F3D878}
+.uadm-btn.danger{background:#fff;border-color:#E0B4AE;color:#A8433C}
+.uadm-btn.sm{padding:6px 9px;font-size:11px;border-radius:8px}
+.uadm-btn:disabled{opacity:.35;cursor:default}
+.uadm-form{border:1px solid #E1D7BE;border-radius:13px;padding:11px;background:#FBF7EE;margin-bottom:12px}
+.uadm-form-h{font-size:12.5px;font-weight:900;color:#0D3B34;margin-bottom:8px}
+.uadm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.uadm-f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.uadm-f.full,.uadm-chk.full{grid-column:1 / -1}
+.uadm-f span{font-size:10.5px;font-weight:900;color:#4B5347}
+.uadm-f em{font-style:normal;color:#C85A53}
+.uadm-f input{width:100%;min-width:0;font-family:inherit;font-size:13px;font-weight:700;padding:9px 10px;border-radius:9px;border:1px solid #D6CCB4;background:#fff;color:#143A31}
+.uadm-f input:focus{outline:none;border-color:#B8962B;box-shadow:0 0 0 3px rgba(212,175,55,.22)}
+.uadm-chk{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#143A31;padding-top:2px}
+.uadm-chk input{width:17px;height:17px;accent-color:#0D3B34}
+.uadm-msg{min-height:16px;margin:7px 0 0;font-size:11.2px;font-weight:800;color:#0f766e;word-break:keep-all}
+.uadm-msg.err{color:#A8433C}
+.uadm-form-btns{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.uadm-list{display:grid;gap:8px}
+.sgitem{border:1px solid #E7DEC8;border-radius:13px;padding:10px 11px;background:#fff}
+.sgitem.off{background:#F5F2EA;opacity:.86}
+.sgitem.off .sgname{color:#8A8477;text-decoration:line-through}
+.sgitem-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sgord{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:900;background:#0D3B34;color:#F3D878}
+.sgname{flex:1 1 120px;min-width:0;font-size:13.2px;font-weight:900;color:#143A31;letter-spacing:-.02em;line-height:1.35}
+.sgvis{flex:0 0 auto;font-size:10px;font-weight:900;border-radius:999px;padding:2px 8px}
+.sgvis.on{background:#E3F3EE;color:#0f766e}
+.sgvis.off{background:#F1E5E3;color:#A8433C}
+.sgmeta{margin-top:3px;font-size:11px;font-weight:700;color:#5F6A62;line-height:1.5;word-break:keep-all}
+.sgdesc{margin:3px 0 0;font-size:11.3px;font-weight:600;color:#6B6A60;line-height:1.5;word-break:keep-all}
+.sgpath{display:inline-block;margin-top:5px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;font-weight:800;color:#143A31;background:#F3EEE0;border:1px solid #E4DCC8;border-radius:7px;padding:2px 7px;max-width:100%;overflow-wrap:anywhere}
+.sgbtns{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.sgbtns .uadm-btn,.sgbtns a.uadm-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+.uadm-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;padding-top:11px;border-top:1px dashed #D8CDB2}
+.uadm-note{margin:9px 0 0;font-size:10.4px;font-weight:600;color:#7A7568;line-height:1.55}
+.uadm-note b{color:#0f3d2e}
+.uadm-pinbox{width:100%;max-width:340px;margin:14vh auto 0;background:#FFFDF7;border:2px solid #D4AF37;border-radius:18px;padding:16px;box-shadow:0 26px 60px rgba(0,0,0,.48);color:#1B241F}
+.uadm-pinhead{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:900;color:#0D3B34}
+.uadm-pinhead button{border:0;background:none;font-size:17px;color:#8A8477;cursor:pointer;padding:2px 6px}
+.uadm-pinbox p{margin:8px 0 0;font-size:11.5px;font-weight:700;color:#5F6A62;line-height:1.5}
+.uadm-pin{width:100%;margin-top:9px;text-align:center;letter-spacing:.5em;font-size:21px;font-weight:900;padding:10px 8px 10px 14px;border-radius:11px;border:1.5px solid #C9B885;background:#fff;color:#143A31;font-family:inherit}
+.uadm-pin:focus{outline:none;border-color:#B8962B;box-shadow:0 0 0 3px rgba(212,175,55,.24)}
+.uadm-pinerr{min-height:16px;color:#A8433C!important;font-weight:800!important;margin-top:5px!important}
+.uadm-pinbtns{display:flex;gap:7px;margin-top:7px}
+.uadm-pinbtns button{flex:1;padding:11px 8px;border-radius:10px;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;border:1px solid #C9B885;background:#fff;color:#143A31}
+.uadm-pinbtns button.gold{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-color:#B8962B;color:#2A2306}
+.uadm-badge{position:fixed;top:60px;right:10px;z-index:70;display:none;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid #F1D79B;background:linear-gradient(145deg,#0D3B34,#14544A);color:#F3D878;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)}
+body.umi-admin .uadm-badge{display:inline-flex}
+@media(max-width:430px){.uadm-grid{grid-template-columns:1fr}.uadm-head h2{font-size:16px}}
+</style>
+
+<button type="button" class="uadm-badge" id="umiAdmBadge" aria-label="관리자 모드 열기">🔓 관리자 · 하위 그룹</button>
+
+<div id="umiAdmPinOv" class="uadm-ov" hidden role="dialog" aria-modal="true" aria-label="관리자 PIN 확인">
+  <div class="uadm-pinbox">
+    <div class="uadm-pinhead"><span>🔐 관리자 확인</span><button type="button" id="umiPinX" aria-label="닫기">✕</button></div>
+    <p>관리자 PIN 6자리를 입력해 주세요. (5회 틀리면 1분 잠금)</p>
+    <input id="umiPinInput" class="uadm-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••" aria-label="관리자 PIN">
+    <p class="uadm-pinerr" id="umiPinErr" role="alert"></p>
+    <div class="uadm-pinbtns">
+      <button type="button" id="umiPinCancel">취소</button>
+      <button type="button" class="gold" id="umiPinOk">잠금 해제</button>
+    </div>
+  </div>
+</div>
+
+<div id="umiAdmOv" class="uadm-ov" hidden role="dialog" aria-modal="true" aria-labelledby="umiAdmTitle">
+  <div class="uadm-box">
+    <div class="uadm-head">
+      <span class="uadm-kicker">🔑 관리자 모드 · 중흥앱</span>
+      <h2 id="umiAdmTitle">중흥 분양판 하위 그룹 관리</h2>
+      <p>우미린 분양판(/ · /24/ · /lee/ · /kakao/ · /yeoun/ · /singi/ · /goldrich/ · /songhyun/)을 그룹으로 추가·수정·정렬·노출 관리합니다.</p>
+      <button type="button" class="uadm-x" id="umiAdmClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="uadm-body">
+      <div class="uadm-bar">
+        <span class="uadm-stat" id="umiSgStat">전체 0개 · 노출 0개</span>
+        <button type="button" class="uadm-btn sm" id="umiAdmLock">🔒 관리자 잠금</button>
+      </div>
+
+      <div class="uadm-form" id="umiSgForm">
+        <div class="uadm-form-h" id="umiSgFormTitle">➕ 새 하위 그룹 추가</div>
+        <div class="uadm-grid">
+          <label class="uadm-f"><span>그룹명 <em>*</em></span><input id="umiSgName" maxlength="80" placeholder="예 : 00부동산 전용 분양판" autocomplete="off"></label>
+          <label class="uadm-f"><span>담당자 / 소속</span><input id="umiSgOwner" maxlength="80" placeholder="예 : 홍길동 대표 · 00부동산" autocomplete="off"></label>
+          <label class="uadm-f"><span>연락처</span><input id="umiSgContact" maxlength="80" placeholder="예 : 010-0000-0000 · 061-000-0000" autocomplete="off"></label>
+          <label class="uadm-f"><span>배지</span><input id="umiSgBadge" maxlength="24" placeholder="예 : 제휴 · 대표 · 분양사무소" autocomplete="off"></label>
+          <label class="uadm-f full"><span>한 줄 설명</span><input id="umiSgDesc" maxlength="160" placeholder="예 : 우미린 분양 상담·방문예약 전용 페이지" autocomplete="off"></label>
+          <label class="uadm-f full"><span>연결 경로 또는 URL <em>*</em></span><input id="umiSgPath" maxlength="200" placeholder="예 : /24/ 또는 https://..." autocomplete="off"></label>
+          <label class="uadm-chk full"><input type="checkbox" id="umiSgVisible" checked> <span>고객 화면(하위 그룹 목록)에 노출</span></label>
+        </div>
+        <p class="uadm-msg" id="umiSgMsg" role="status"></p>
+        <div class="uadm-form-btns">
+          <button type="button" class="uadm-btn gold" id="umiSgSave">➕ 추가 저장</button>
+          <button type="button" class="uadm-btn" id="umiSgCancel" hidden>편집 취소</button>
+        </div>
+      </div>
+
+      <div class="uadm-list" id="umiSgList"></div>
+
+      <div class="uadm-tools">
+        <button type="button" class="uadm-btn" id="umiSgExport">📤 JSON 내보내기</button>
+        <button type="button" class="uadm-btn" id="umiSgImportBtn">📥 JSON 가져오기</button>
+        <input type="file" id="umiSgImportFile" accept=".json,application/json" hidden>
+        <button type="button" class="uadm-btn danger" id="umiSgReset">♻️ 초기화</button>
+      </div>
+      <p class="uadm-note">저장 위치 : 이 브라우저 localStorage(<b>wangpro_umilynn_subgroups_v1</b>) — 서버로 전송되지 않습니다. 노출 항목은 중흥앱 본문 하단 ‘중흥 분양판 하위 그룹’ 접이식 카드에 표시됩니다.</p>
+    </div>
+  </div>
+</div>
+<!-- ══════════ 🔑 중흥앱 관리자 모드 (UMADM:END) ══════════ -->
+
+<script>
+/* ===== 🔑 중흥앱 관리자 모드 · 중흥 분양판 하위 그룹 관리 (UMADM) ===== */
+(function(){
+  "use strict";
+  var PIN_SALT = "wangpro:umilynn:adm:v1:";
+  var PIN_SHA  = "7ccfec0d089b74a0f63b477745aea5f445a8f75c76c92fa1d3c3837bfe964aa4"; /* SHA-256(소금 + 관리자 PIN) — 평문 없음 */
+  var ADM_SS   = "WANGPRO_UMILYNN_ADMIN";
+  var SG_KEY   = "wangpro_umilynn_subgroups_v1";
+  var TAP_NEED = 5, TAP_MS = 2600;
+
+  /* ── SHA-256 (외부 스크립트 없음) ── */
+  var sha256hex = (function(){
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    function rotr(x, n){ return ((x >>> n) | (x << (32 - n))) >>> 0; }
+    return function(str){
+      var bytes = [], i, c, c2, cp;
+      str = String(str == null ? "" : str);
+      for (i = 0; i < str.length; i++){
+        c = str.charCodeAt(i);
+        if (c < 0x80) bytes.push(c);
+        else if (c < 0x800) bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+        else if (c < 0xD800 || c >= 0xE000) bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+        else {
+          i++; c2 = str.charCodeAt(i);
+          cp = 0x10000 + ((c & 0x3FF) << 10) + (c2 & 0x3FF);
+          bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        }
+      }
+      var len = bytes.length, bitLen = len * 8;
+      var hi = Math.floor(bitLen / 4294967296), lo = (bitLen % 4294967296) >>> 0;
+      bytes.push(0x80);
+      while (bytes.length % 64 !== 56) bytes.push(0);
+      bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+      bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+      var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      var W = [], t, off, s0, s1, S0, S1, ch, mj, t1, t2, a, b, cc, d, e, f, g, h;
+      for (off = 0; off < bytes.length; off += 64){
+        for (t = 0; t < 16; t++){
+          W[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) |
+                  (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) >>> 0;
+        }
+        for (t = 16; t < 64; t++){
+          s0 = (rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3)) >>> 0;
+          s1 = (rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10)) >>> 0;
+          W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+        }
+        a = H[0]; b = H[1]; cc = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+        for (t = 0; t < 64; t++){
+          S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+          ch = ((e & f) ^ ((~e) & g)) >>> 0;
+          t1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+          mj = ((a & b) ^ (a & cc) ^ (b & cc)) >>> 0;
+          t2 = (S0 + mj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = cc; cc = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      var out = "";
+      for (i = 0; i < 8; i++) out += ("00000000" + H[i].toString(16)).slice(-8);
+      return out;
+    };
+  })();
+
+  /* ── 기본 시드 : build/repo-etf21-1218 실제 우미린 분양판 경로 ── */
+  var SEED = [
+    { id:"sg-root", name:"여수 소제 중흥S-클래스 우미린 대표판", owner:"유옥 대표 · 장미부동산", contact:"010-4605-2925 · 061-684-2220", badge:"대표", desc:"여수 소제지구 1,679세대 · 분양가상한제 · 1차 계약금 1,000만 원(총 5%) · 중도금 무이자*", path:"/", visible:true },
+    { id:"sg-24", name:"24부동산 전용 분양판", owner:"박성아 대표 · 24부동산중개법인(주)", contact:"010-5681-0459 · 061-682-3456", badge:"제휴", desc:"박성아 대표 전용 우미린 분양 상담·방문예약 페이지", path:"/24/", visible:true },
+    { id:"sg-lee", name:"이영재 부장 전용 분양판", owner:"이영재 부장 · 우미린 분양사무소", contact:"010-6214-7900", badge:"분양사무소", desc:"인물 사진 중심 · 성경 말씀 묵상이 담긴 우미린 전용 페이지", path:"/lee/", visible:true },
+    { id:"sg-kakao", name:"여수카카오 전용 분양판", owner:"육미진 대표 · 여수카카오공인중개사사무소", contact:"010-3066-8574 · 061-685-0010", badge:"제휴", desc:"육미진 대표 전용 우미린 분양 상담·방문예약 페이지", path:"/kakao/", visible:true },
+    { id:"sg-yeoun", name:"염창열 대표 전용 분양판", owner:"염창열 대표 · 명품여운공인중개사사무소", contact:"010-6460-1523 · 061-662-9977", badge:"제휴", desc:"염창열 대표 전용 우미린 분양 상담·방문예약 페이지", path:"/yeoun/", visible:true },
+    { id:"sg-singi", name:"신기이편한 전용 분양판", owner:"박일순 대표 · 신기이편한공인중개사사무소", contact:"010-4651-4893 · 061-683-5051", badge:"제휴", desc:"박일순 대표 전용 우미린 방문예약 안내 페이지", path:"/singi/", visible:true },
+    { id:"sg-goldrich", name:"골드리치 전용 분양판", owner:"김태경 대표 · 골드리치공인중개사사무소", contact:"010-2767-3525 · 061-691-1111", badge:"제휴", desc:"김태경 대표 전용 우미린 분양 상담 페이지", path:"/goldrich/", visible:true },
+    { id:"sg-songhyun", name:"송현부동산 전용 분양판", owner:"오채미 대표 · 송현부동산 공인중개사사무소", contact:"010-2697-8588 · 061-691-8588", badge:"제휴", desc:"오채미 대표 전용 우미린 분양 상담·방문예약 페이지", path:"/songhyun/", visible:true }
+  ];
+
+  var items = loadItems();
+  var editingId = null;
+  var on = false, fails = 0, lockUntil = 0;
+
+  function $(id){ return document.getElementById(id); }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function sgNormPath(v){
+    v = String(v == null ? "" : v).trim();
+    if (!v) return "";
+    if (/^https?:\/\//i.test(v)) return v;
+    if (v.charAt(0) !== "/") v = "/" + v;
+    if (!/\/$/.test(v) && v.indexOf(".") < 0 && v.indexOf("#") < 0 && v.indexOf("?") < 0) v += "/";
+    return v;
+  }
+  function sgAbs(p){ return /^https?:\/\//i.test(p) ? p : "https://wangpro.kr" + p; }
+  function sanitize(arr){
+    var out = [];
+    if (!Array.isArray(arr)) return out;
+    arr.forEach(function(x, i){
+      if (!x || typeof x !== "object") return;
+      var name = String(x.name || "").trim().slice(0, 80);
+      var path = sgNormPath(x.path || x.url || "");
+      if (!name || !path) return;
+      out.push({
+        id: String(x.id || ("sg-" + i + "-" + Date.now().toString(36))).slice(0, 60),
+        name: name,
+        owner: String(x.owner || "").trim().slice(0, 80),
+        contact: String(x.contact || "").trim().slice(0, 80),
+        badge: String(x.badge || "").trim().slice(0, 24),
+        desc: String(x.desc || "").trim().slice(0, 160),
+        path: path,
+        visible: x.visible !== false
+      });
+    });
+    return out;
+  }
+  function loadItems(){
+    try {
+      var raw = localStorage.getItem(SG_KEY);
+      if (raw){
+        var o = JSON.parse(raw);
+        var arr = Array.isArray(o) ? o : (o && Array.isArray(o.items) ? o.items : null);
+        if (arr) return sanitize(arr);
+      }
+    } catch (e){}
+    return clone(SEED);
+  }
+  function saveItems(){
+    try {
+      localStorage.setItem(SG_KEY, JSON.stringify({ v: 1, app: "wangpro-umilynn-subgroups", updated: new Date().toISOString(), items: items }));
+    } catch (e){}
+  }
+  function msg(text, isErr){
+    var el = $("umiSgMsg");
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "uadm-msg" + (isErr ? " err" : "");
+  }
+
+  /* ── 그리기 ── */
+  function renderList(){
+    var box = $("umiSgList");
+    if (!box) return;
+    if (!items.length){
+      box.innerHTML = '<p class="uadm-note" style="margin:2px 0 0">등록된 하위 그룹이 없습니다. 위 폼에서 새 하위 그룹을 추가해 주세요.</p>';
+      return;
+    }
+    box.innerHTML = items.map(function(it, i){
+      return '<div class="sgitem' + (it.visible ? '' : ' off') + '" data-id="' + esc(it.id) + '">' +
+        '<div class="sgitem-top">' +
+          '<span class="sgord">' + (i + 1) + '</span>' +
+          (it.badge ? '<span class="sgbadge">' + esc(it.badge) + '</span>' : '') +
+          '<b class="sgname">' + esc(it.name) + '</b>' +
+          '<span class="sgvis ' + (it.visible ? 'on' : 'off') + '">' + (it.visible ? '노출' : '숨김') + '</span>' +
+        '</div>' +
+        ((it.owner || it.contact) ? '<div class="sgmeta">' + (it.owner ? '👤 ' + esc(it.owner) : '') + (it.owner && it.contact ? ' · ' : '') + (it.contact ? '📞 ' + esc(it.contact) : '') + '</div>' : '') +
+        (it.desc ? '<p class="sgdesc">' + esc(it.desc) + '</p>' : '') +
+        '<div class="sgpath">' + esc(it.path) + '</div>' +
+        '<div class="sgbtns">' +
+          '<button type="button" class="uadm-btn sm" data-act="up"' + (i === 0 ? ' disabled' : '') + ' aria-label="위로 이동">▲</button>' +
+          '<button type="button" class="uadm-btn sm" data-act="down"' + (i === items.length - 1 ? ' disabled' : '') + ' aria-label="아래로 이동">▼</button>' +
+          '<button type="button" class="uadm-btn sm" data-act="toggle">' + (it.visible ? '🙈 숨김' : '👁 노출') + '</button>' +
+          '<button type="button" class="uadm-btn sm" data-act="edit">✏️ 편집</button>' +
+          '<button type="button" class="uadm-btn sm danger" data-act="del">🗑 삭제</button>' +
+          '<a class="uadm-btn sm dark" data-act="open" href="' + esc(it.path) + '" target="_blank" rel="noopener">🔗 바로 열기</a>' +
+          '<button type="button" class="uadm-btn sm" data-act="copy">📋 링크 복사</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  function renderStat(){
+    var el = $("umiSgStat");
+    if (!el) return;
+    var vis = 0;
+    for (var i = 0; i < items.length; i++) if (items[i].visible) vis++;
+    el.innerHTML = '전체 <b>' + items.length + '</b>개 · 노출 <b>' + vis + '</b>개 · 숨김 <b>' + (items.length - vis) + '</b>개';
+  }
+  function renderPublic(){
+    var box = $("sgPublicList"), sec = $("subgroups"), cnt = $("sgCount");
+    if (!box || !sec) return;
+    var vis = items.filter(function(x){ return x.visible; });
+    if (cnt) cnt.textContent = vis.length;
+    if (!vis.length){ sec.hidden = true; box.innerHTML = ""; return; }
+    sec.hidden = false;
+    box.innerHTML = vis.map(function(it){
+      var href = it.path;
+      return '<article class="sgcard">' +
+        '<div class="sgcard-top">' + (it.badge ? '<span class="sgbadge">' + esc(it.badge) + '</span>' : '') + '<b>' + esc(it.name) + '</b></div>' +
+        (it.owner ? '<div class="sgcard-own">👤 ' + esc(it.owner) + '</div>' : '') +
+        (it.desc ? '<p class="sgcard-desc">' + esc(it.desc) + '</p>' : '') +
+        '<div class="sgcard-foot">' +
+          (it.contact ? '<span class="sgcard-tel">📞 ' + esc(it.contact) + '</span>' : '<span></span>') +
+          '<a class="sgcard-go" href="' + esc(href) + '" target="_blank" rel="noopener">바로 열기 →</a>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+  function renderAll(){ renderList(); renderStat(); renderPublic(); }
+
+  /* ── 폼 ── */
+  function resetForm(){
+    editingId = null;
+    ["umiSgName", "umiSgOwner", "umiSgContact", "umiSgBadge", "umiSgDesc", "umiSgPath"].forEach(function(id){
+      var el = $(id); if (el) el.value = "";
+    });
+    if ($("umiSgVisible")) $("umiSgVisible").checked = true;
+    if ($("umiSgFormTitle")) $("umiSgFormTitle").textContent = "➕ 새 하위 그룹 추가";
+    if ($("umiSgSave")) $("umiSgSave").textContent = "➕ 추가 저장";
+    if ($("umiSgCancel")) $("umiSgCancel").hidden = true;
+  }
+  function startEdit(it){
+    editingId = it.id;
+    $("umiSgName").value = it.name;
+    $("umiSgOwner").value = it.owner;
+    $("umiSgContact").value = it.contact;
+    $("umiSgBadge").value = it.badge;
+    $("umiSgDesc").value = it.desc;
+    $("umiSgPath").value = it.path;
+    $("umiSgVisible").checked = !!it.visible;
+    $("umiSgFormTitle").textContent = "✏️ 하위 그룹 수정";
+    $("umiSgSave").textContent = "💾 수정 저장";
+    $("umiSgCancel").hidden = false;
+    msg("수정할 내용을 고친 뒤 [💾 수정 저장]을 눌러 주세요.");
+    try { $("umiSgForm").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e){}
+  }
+  function saveForm(){
+    var name = String($("umiSgName").value || "").trim();
+    var path = sgNormPath($("umiSgPath").value);
+    if (!name){ msg("그룹명을 입력해 주세요.", true); try { $("umiSgName").focus(); } catch(e){} return; }
+    if (!path){ msg("연결 경로 또는 URL을 입력해 주세요. 예 : /24/", true); try { $("umiSgPath").focus(); } catch(e){} return; }
+    var obj = {
+      name: name,
+      owner: String($("umiSgOwner").value || "").trim(),
+      contact: String($("umiSgContact").value || "").trim(),
+      badge: String($("umiSgBadge").value || "").trim(),
+      desc: String($("umiSgDesc").value || "").trim(),
+      path: path,
+      visible: !!$("umiSgVisible").checked
+    };
+    if (editingId){
+      var found = false;
+      for (var i = 0; i < items.length; i++){
+        if (items[i].id === editingId){ obj.id = editingId; items[i] = obj; found = true; break; }
+      }
+      if (!found){ obj.id = "sg-" + Date.now().toString(36); items.push(obj); }
+      saveItems(); resetForm(); renderAll();
+      msg("✏️ ‘" + name + "’ 수정 내용을 저장했습니다.");
+    } else {
+      obj.id = "sg-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 46656).toString(36);
+      items.push(obj);
+      saveItems(); resetForm(); renderAll();
+      msg("➕ ‘" + name + "’ 하위 그룹을 추가했습니다.");
+    }
+  }
+
+  /* ── 링크 복사 ── */
+  function copyLink(it){
+    var txt = sgAbs(it.path);
+    function ok(){ msg("📋 링크를 복사했습니다 : " + txt); }
+    function fallback(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var good = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (good) ok(); else msg("복사하지 못했습니다. 링크 : " + txt, true);
+      } catch (e){ msg("복사하지 못했습니다. 링크 : " + txt, true); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(ok).catch(fallback);
+      } else fallback();
+    } catch (e){ fallback(); }
+  }
+
+  /* ── 관리자 모드 열기/잠금 ── */
+  function openPanel(){
+    var ov = $("umiAdmOv");
+    if (!ov) return;
+    resetForm(); msg("");
+    ov.hidden = false;
+    document.body.style.overflow = "hidden";
+    renderAll();
+  }
+  function closePanel(){
+    var ov = $("umiAdmOv");
+    if (ov) ov.hidden = true;
+    if (!on && $("umiAdmPinOv") && $("umiAdmPinOv").hidden) document.body.style.overflow = "";
+  }
+  function openPin(){
+    if (on){ openPanel(); return; }
+    var ov = $("umiAdmPinOv");
+    if (!ov) return;
+    ov.hidden = false;
+    $("umiPinErr").textContent = "";
+    $("umiPinInput").value = "";
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ try { $("umiPinInput").focus(); } catch (e){} }, 30);
+  }
+  function closePin(){
+    var ov = $("umiAdmPinOv");
+    if (ov) ov.hidden = true;
+    if (!on) document.body.style.overflow = "";
+  }
+  function tryPin(){
+    var now = Date.now(), err = $("umiPinErr");
+    if (now < lockUntil){
+      err.textContent = "잠금 중입니다. " + Math.ceil((lockUntil - now) / 1000) + "초 뒤에 다시 시도해 주세요.";
+      return;
+    }
+    var v = String($("umiPinInput").value || "").replace(/\D/g, "");
+    if (v.length === 6 && sha256hex(PIN_SALT + v) === PIN_SHA){
+      fails = 0;
+      try { sessionStorage.setItem(ADM_SS, "1"); } catch (e){}
+      closePin();
+      unlock(true);
+      return;
+    }
+    fails++;
+    if (fails >= 5){
+      lockUntil = now + 60000; fails = 0;
+      err.textContent = "5회 틀렸습니다. 1분 동안 잠깁니다.";
+    } else {
+      err.textContent = "관리자 PIN이 맞지 않습니다. (" + fails + "회)";
+    }
+    $("umiPinInput").value = "";
+    try { $("umiPinInput").focus(); } catch (e){}
+  }
+  function unlock(openNow){
+    on = true;
+    document.body.classList.add("umi-admin");
+    if ($("umiAdmBtn")) $("umiAdmBtn").classList.add("on");
+    if (openNow) openPanel();
+  }
+  function lock(){
+    on = false;
+    try { sessionStorage.removeItem(ADM_SS); } catch (e){}
+    document.body.classList.remove("umi-admin");
+    if ($("umiAdmBtn")) $("umiAdmBtn").classList.remove("on");
+    closePanel();
+    document.body.style.overflow = "";
+  }
+
+  function init(){
+    var btn = $("umiAdmBtn");
+    if (btn) btn.addEventListener("click", openPin);
+    var badge = $("umiAdmBadge");
+    if (badge) badge.addEventListener("click", openPanel);
+    if ($("umiAdmClose")) $("umiAdmClose").addEventListener("click", closePanel);
+    if ($("umiAdmLock")) $("umiAdmLock").addEventListener("click", lock);
+    if ($("umiPinX")) $("umiPinX").addEventListener("click", closePin);
+    if ($("umiPinCancel")) $("umiPinCancel").addEventListener("click", closePin);
+    if ($("umiPinOk")) $("umiPinOk").addEventListener("click", tryPin);
+    if ($("umiPinInput")) $("umiPinInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); tryPin(); } });
+    var pinOv = $("umiAdmPinOv");
+    if (pinOv) pinOv.addEventListener("click", function(e){ if (e.target === pinOv) closePin(); });
+    var admOv = $("umiAdmOv");
+    if (admOv) admOv.addEventListener("click", function(e){ if (e.target === admOv) closePanel(); });
+
+    if ($("umiSgSave")) $("umiSgSave").addEventListener("click", saveForm);
+    if ($("umiSgCancel")) $("umiSgCancel").addEventListener("click", function(){ resetForm(); msg(""); });
+    var list = $("umiSgList");
+    if (list) list.addEventListener("click", function(e){
+      var el = e.target && e.target.closest ? e.target.closest("[data-act]") : null;
+      if (!el) return;
+      var act = el.getAttribute("data-act");
+      if (act === "open") return;
+      var host = el.closest("[data-id]");
+      var id = host ? host.getAttribute("data-id") : null;
+      var idx = -1;
+      for (var i = 0; i < items.length; i++) if (items[i].id === id){ idx = i; break; }
+      if (idx < 0) return;
+      var it = items[idx];
+      if (act === "up" && idx > 0){
+        var tUp = items[idx - 1]; items[idx - 1] = items[idx]; items[idx] = tUp;
+        saveItems(); renderAll(); msg("▲ ‘" + it.name + "’ 순서를 위로 옮겼습니다.");
+      } else if (act === "down" && idx < items.length - 1){
+        var t2 = items[idx + 1]; items[idx + 1] = items[idx]; items[idx] = t2;
+        saveItems(); renderAll(); msg("▼ ‘" + it.name + "’ 순서를 아래로 옮겼습니다.");
+      } else if (act === "toggle"){
+        it.visible = !it.visible;
+        saveItems(); renderAll();
+        msg((it.visible ? "👁 ‘" : "🙈 ‘") + it.name + "’을(를) " + (it.visible ? "노출" : "숨김") + " 처리했습니다.");
+      } else if (act === "edit"){
+        startEdit(it);
+      } else if (act === "del"){
+        if (confirm("‘" + it.name + "’ 하위 그룹을 삭제할까요?")){
+          items.splice(idx, 1);
+          if (editingId === id) resetForm();
+          saveItems(); renderAll(); msg("🗑 ‘" + it.name + "’을(를) 삭제했습니다.");
+        }
+      } else if (act === "copy"){
+        copyLink(it);
+      }
+    });
+
+    if ($("umiSgExport")) $("umiSgExport").addEventListener("click", function(){
+      var d = new Date(), pp = function(n){ return n < 10 ? "0" + n : "" + n; };
+      var fname = "umilynn_subgroups_" + d.getFullYear() + "-" + pp(d.getMonth() + 1) + "-" + pp(d.getDate()) + ".json";
+      var data = JSON.stringify({ v: 1, app: "wangpro-umilynn-subgroups", exported: d.toISOString(), items: items }, null, 2);
+      try {
+        var blob = new Blob([data], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = fname;
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ try { a.remove(); URL.revokeObjectURL(url); } catch (e){} }, 600);
+        msg("📤 " + fname + " 파일로 내보냈습니다.");
+      } catch (e){ msg("내보내기에 실패했습니다.", true); }
+    });
+    if ($("umiSgImportBtn") && $("umiSgImportFile")){
+      $("umiSgImportBtn").addEventListener("click", function(){ $("umiSgImportFile").click(); });
+      $("umiSgImportFile").addEventListener("change", function(){
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var fr = new FileReader();
+        fr.onload = function(){
+          try {
+            var o = JSON.parse(String(fr.result || ""));
+            var arr = Array.isArray(o) ? o : (o && Array.isArray(o.items) ? o.items : null);
+            if (!arr) throw new Error("items 없음");
+            var n = sanitize(arr);
+            if (!n.length) throw new Error("유효한 그룹 없음");
+            if (!confirm("가져온 " + n.length + "개 그룹으로 현재 목록을 바꿀까요?")) return;
+            items = n; editingId = null; resetForm(); saveItems(); renderAll();
+            msg("📥 " + n.length + "개 하위 그룹을 가져왔습니다.");
+          } catch (e){ msg("JSON을 읽지 못했습니다. 내보내기 파일 형식을 확인해 주세요.", true); }
+        };
+        fr.readAsText(f);
+        this.value = "";
+      });
+    }
+    if ($("umiSgReset")) $("umiSgReset").addEventListener("click", function(){
+      if (!confirm("하위 그룹 목록을 기본 " + SEED.length + "개 시드 상태로 되돌릴까요?")) return;
+      try { localStorage.removeItem(SG_KEY); } catch (e){}
+      items = clone(SEED); editingId = null; resetForm(); renderAll();
+      msg("♻️ 기본 시드 " + SEED.length + "개 그룹으로 초기화했습니다.");
+    });
+
+    /* 푸터 상호 5회 연속 탭 → 관리자 PIN */
+    var taps = [];
+    function onTap(){
+      var t = Date.now();
+      taps.push(t);
+      taps = taps.filter(function(x){ return t - x <= TAP_MS; });
+      if (taps.length >= TAP_NEED){ taps = []; openPin(); }
+    }
+    var fb = document.querySelector("footer .fbrand");
+    if (fb) fb.addEventListener("click", onTap);
+    var fls = document.querySelectorAll("footer .fline");
+    for (var k = 0; k < fls.length; k++){
+      if (String(fls[k].textContent || "").trim().indexOf("상호") === 0) fls[k].addEventListener("click", onTap);
+    }
+
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape") return;
+      if ($("umiAdmPinOv") && !$("umiAdmPinOv").hidden) closePin();
+      else if ($("umiAdmOv") && !$("umiAdmOv").hidden) closePanel();
+    });
+
+    renderAll();
+    var ses = false;
+    try { ses = sessionStorage.getItem(ADM_SS) === "1"; } catch (e){}
+    if (ses) unlock(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  window.UMISUBGROUPS = {
+    get: function(){ return clone(items); },
+    reset: function(){ try { localStorage.removeItem(SG_KEY); } catch (e){} items = clone(SEED); renderAll(); },
+    open: openPanel
+  };
+})();
+</script>
+<!-- ══════════ 🔑 중흥앱 관리자 모드 (UMADM:END) ══════════ -->
+
 <!-- ══════════ 👀 방문자·유입경로 현황 (VIS:START) — abacus.jasoncameron.dev 무료 카운터
      · NS = wangpro-umilynn (중흥앱 전용) · 같은 브라우저는 하루 1세션 1회만 hit, 나머지는 get 조회만
      · 유입경로: ?src= / ?utm_source= → document.referrer → direct
