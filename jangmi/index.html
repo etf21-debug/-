@@ -1643,6 +1643,41 @@
   #jsxDetail .dbtn button,#jsxDetail .dbtn a{flex:1;text-align:center;border-radius:10px;padding:11px 6px;font-size:12.5px;font-weight:900;text-decoration:none;border:1px solid rgba(212,175,55,.45);background:#0E3A33;color:#EAF2ED;cursor:pointer}
   #jsxDetail .dbtn .pri{background:linear-gradient(135deg,#E06D5A,#C85A53);border:0;color:#fff}
   #jsxDetail .dbtn .gold{background:#FFE28A;border:0;color:#0A302B}
+  /* 🚶 360° 거리뷰(로드뷰) 버튼 — 2026-12-20 · 100% 무료(카카오 로드뷰·네이버 지도 공개 링크) */
+  #jsxDetail .rvbox{margin:10px 0 2px;padding:10px 10px 9px;border-radius:13px;
+    background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(13,59,52,.55) 55%,rgba(212,175,55,.08));
+    border:1px solid rgba(232,206,134,.6)}
+  #jsxDetail .rvhead{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:0 0 8px;
+    font-size:12px;font-weight:900;color:#FFE28A;letter-spacing:-.2px;line-height:1.25}
+  #jsxDetail .rvhead .rvico{font-size:15px;line-height:1}
+  #jsxDetail .rvhead em{font-style:normal;font-size:10px;font-weight:900;color:#0A302B;background:#E8CE86;
+    border-radius:999px;padding:2px 7px;letter-spacing:0;white-space:nowrap}
+  #jsxDetail .rvbtns{display:flex;gap:6px;align-items:stretch}
+  #jsxDetail .rvbtn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2px;min-height:50px;padding:8px 6px;border-radius:11px;text-decoration:none;text-align:center;
+    border:1px solid rgba(232,206,134,.75);background:linear-gradient(135deg,#F5E3AB,#D4AF37 62%,#A9822C);
+    color:#08231D;font-weight:900;-webkit-tap-highlight-color:transparent}
+  #jsxDetail .rvbtn b{font-size:13px;line-height:1.2;letter-spacing:-.3px;white-space:nowrap}
+  #jsxDetail .rvbtn span{font-size:10px;font-weight:800;line-height:1.2;letter-spacing:0;opacity:.82;white-space:nowrap}
+  #jsxDetail .rvbtn.rvn{background:rgba(255,255,255,.08);color:#F4EFE1;border-color:rgba(212,175,55,.55)}
+  #jsxDetail .rvbtn.rvn span{color:#B9CCC4;opacity:1}
+  #jsxDetail .rvbtn:active{transform:translateY(1px)}
+  #jsxDetail .rvq{margin:7px 0 0;font-size:10.5px;font-weight:700;line-height:1.5;color:#B9CCC4;
+    word-break:keep-all;overflow-wrap:anywhere}
+  #jsxDetail .rvq b{color:#EAF2ED}
+  /* 🚶 힐스테이트 전용관 거리뷰 바 (2단지·4단지 로드뷰 직행) */
+  .hszm-rvbar{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:5px;
+    padding:6px 10px;background:#0A2A24;border-bottom:1px solid rgba(212,175,55,.3);
+    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hszm-rvbar::-webkit-scrollbar{display:none}
+  .hszm-rvbar a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-height:36px;padding:6px 8px;border-radius:999px;font-family:inherit;font-size:11px;font-weight:900;
+    letter-spacing:-.2px;text-decoration:none;white-space:nowrap;line-height:1.2;
+    -webkit-tap-highlight-color:transparent}
+  .hszm-rvbar .hszm-rvk{background:linear-gradient(135deg,#F5E3AB,#D4AF37 62%,#A9822C);color:#08231D;border:1px solid #E8CE86}
+  .hszm-rvbar .hszm-rvk.on{box-shadow:0 0 0 2px #FFE28A inset;border-color:#FFF7E2}
+  .hszm-rvbar .hszm-rvn{background:rgba(255,255,255,.08);color:#F4EFE1;border:1px solid rgba(212,175,55,.5)}
+  .hszm-rvbar a:active{transform:translateY(1px)}
   @media(max-width:520px){
     .lbtn.jsx-sbtn{font-size:12px}
   }
@@ -2813,6 +2848,12 @@ window.OFFICE_CONFIG = {
         <div class="hszm-fchips" id="hszDongJump" role="group" aria-labelledby="hszmLblDong"></div>
       </div>
     </div>
+    <!-- 🚶 360° 거리뷰 — 힐스테이트 죽림 더 프라우드 2·4단지 로드뷰 직행(카카오맵 장소ID · 100% 무료) -->
+    <div class="hszm-rvbar" id="hszRvBar" role="region" aria-label="힐스테이트 죽림 더 프라우드 360° 거리뷰 바로보기">
+      <a class="hszm-rvk" id="hszRvA2" data-hsz-rv="A2BL" href="https://map.kakao.com/link/roadview/1733227726" target="_blank" rel="noopener">🚶 360° 2단지 거리뷰</a>
+      <a class="hszm-rvk" id="hszRvA4" data-hsz-rv="A4BL" href="https://map.kakao.com/link/roadview/1733158465" target="_blank" rel="noopener">🚶 360° 4단지 거리뷰</a>
+      <a class="hszm-rvn" id="hszRvNv" href="https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%ED%9E%90%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%8A%B8%20%EC%A3%BD%EB%A6%BC%20%EB%8D%94%20%ED%94%84%EB%9D%BC%EC%9A%B0%EB%93%9C" target="_blank" rel="noopener">🗺️ 네이버 지도</a>
+    </div>
     <div class="hszm-body" id="hszmBody" aria-live="polite"></div>
     <div class="hszm-bar" id="hszCartBar" role="region" aria-label="담은 매물 장바구니 및 입주장 상담">
       <div class="hszm-bar-zero" id="hszBarZero">
@@ -3349,6 +3390,15 @@ window.OFFICE_CONFIG = {
     var cntEl = $("hszmCount"); if (cntEl) cntEl.textContent = list.length + "건";
   }
 
+  function hszRvMark(){
+    var bar = $("hszRvBar"); if (!bar) return;
+    var btns = bar.querySelectorAll("[data-hsz-rv]");
+    for (var i = 0; i < btns.length; i++){
+      var on = (ST.complex !== "all" && btns[i].getAttribute("data-hsz-rv") === ST.complex);
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-current", on ? "true" : "false");
+    }
+  }
   function setFoot(){
     var c = cfg();
     var s = $("hszmSmsAll");
@@ -3359,6 +3409,7 @@ window.OFFICE_CONFIG = {
 
   function renderModal(){
     var all = pool();
+    try { hszRvMark(); } catch (eRv) {}
     var base = baseRows();
     setChips(all, base.map(function(r){ return r.it; }));
     setFoot();
@@ -5337,6 +5388,14 @@ window.OFFICE_CONFIG = {
     <div id="jsxDSphotos"></div>
     <div class="bigprice" id="jsxDSprice"></div>
     <div class="chips2" id="jsxDSchips"></div>
+    <div class="rvbox" id="jsxDSrv">
+      <div class="rvhead"><span class="rvico" aria-hidden="true">🚶</span><span>주변 360° 실사 거리뷰</span><em>100% 무료</em></div>
+      <div class="rvbtns">
+        <a class="rvbtn rvk" id="jsxDSrvKakao" href="#" target="_blank" rel="noopener"><b>🚶 360° 거리뷰</b><span id="jsxDSrvKakaoSub">카카오 로드뷰</span></a>
+        <a class="rvbtn rvn" id="jsxDSrvNaver" href="#" target="_blank" rel="noopener"><b>🗺️ 네이버 거리뷰</b><span>네이버 지도</span></a>
+      </div>
+      <p class="rvq" id="jsxDSrvQ">📍 위치 확인 중…</p>
+    </div>
     <div id="jsxDSfeat" style="font-size:13px;line-height:1.7;color:#EAF2ED"></div>
     <div class="note">※ 확인일 기준으로 정리한 정보입니다. 최종 조건과 입주 가능일은 전화로 확인해 드립니다.</div>
     <div class="dbtn">
@@ -5350,6 +5409,155 @@ window.OFFICE_CONFIG = {
   </div>
 </div>
 <!-- JSX:DETAIL:END -->
+<!-- ══════════ 🚶 360° 거리뷰(로드뷰) — 2026-12-20 ══════════
+     · 100% 무료 · API 키 불필요 — 카카오맵·네이버 지도의 공개 링크만 씁니다.
+     · 카카오 로드뷰 : 카카오맵에서 장소ID를 확인한 단지(힐스테이트 죽림 더 프라우드 2·4단지 등)는
+                      https://map.kakao.com/link/roadview/{장소ID} 로 1탭 직행. (좌표가 있으면 /link/roadview/위도,경도)
+     · 그 밖의 매물 : 매물 데이터에 위경도가 없으므로 '여수시 + 동/읍·면 + 단지명·지명' 검색 링크
+                      https://map.kakao.com/link/search/{검색어} 로 엽니다(검색 결과에서 [로드뷰] 1탭).
+     · 네이버 지도 : https://map.naver.com/p/search/{검색어}
+     · 쓰는 곳 : 매물 상세 모달(jsxDetail)의 #jsxDSrv, 힐스테이트 전용관의 #hszRvBar -->
+<script id="wp-roadview">
+(function(){
+  "use strict";
+  /* 카카오맵 장소ID 로드뷰 직행 — 2026-12-20 카카오맵 검색에서 단지명·지번 확인 후 등록 */
+  var RV_PLACES = [
+    { id: "1733227726", label: "힐스테이트 죽림 더 프라우드 2단지", re: /힐스테이트죽림더프라우드A2BL/i },
+    { id: "1733158465", label: "힐스테이트 죽림 더 프라우드 4단지", re: /힐스테이트죽림더프라우드A4BL/i },
+    { id: "1265701565", label: "힐스테이트 죽림 젠트리스", re: /힐스테이트\s*죽림\s*젠트리스|죽림\s*젠트리스/ },
+    { id: "1367049661", label: "여수죽림양우내안애", re: /양우\s*내안애/ },
+    { id: "23209047",   label: "여수죽림사랑으로부영2차", re: /사랑으로\s*부영\s*2차|부영\s*2차/ },
+    { id: "26314420",   label: "여수죽림사랑으로부영1차", re: /사랑으로\s*부영\s*1차|부영\s*1차/ },
+    { id: "11322575",   label: "신동아파밀리에", re: /신동아\s*파밀리에/ },
+    { id: "1868038473", label: "e편한세상여수더퍼스트", re: /e?\s*편한세상\s*여수\s*더\s*퍼스트|e?편한세상|이편한세상/ },
+    { id: "995233288",  label: "쌍용더플래티넘여수35", re: /쌍용\s*더\s*플래티넘/ },
+    { id: "1003005393", label: "포레나여수웅천더테라스1단지", re: /웅천\s*더\s*테라스\s*1단지|더\s*테라스\s*1단지/ },
+    { id: "260212816",  label: "포레나여수웅천더테라스2단지", re: /웅천\s*더\s*테라스\s*2단지|더\s*테라스\s*2단지/ },
+    { id: "1799535401", label: "여수웅천포레나2단지", re: /웅천\s*포레나\s*2단지|포레나\s*2단지/ },
+    { id: "1803553928", label: "여수금호어울림오션테라스", re: /금호\s*어울림\s*오션테라스/ },
+    { id: "22838812",   label: "주은금호", re: /주은\s*금호/ },
+    { id: "11332076",   label: "여수장성우미린", re: /장성\s*우미린/ },
+    { id: "1027860334", label: "대광로제비앙센텀29", re: /대광\s*로제비앙/ },
+    { id: "11156586",   label: "신기주공4단지", re: /신기\s*주공\s*4단지/ },
+    { id: "1116379366", label: "신기우림필유", re: /우림\s*필유/ },
+    { id: "911862299",  label: "여수신기휴스티지", re: /휴스티지/ },
+    { id: "11014474",   label: "신월금호", re: /신월\s*금호/ },
+    { id: "1072754675", label: "여수엑스포타운 시티프라디움2단지", re: /엑스포\s*타운|시티\s*프라디움/ },
+    { id: "13114697",   label: "돌산청솔2단지", re: /돌산\s*청솔\s*2단지/ },
+    { id: "26271152",   label: "서희스타힐스", re: /서희\s*스타힐스/ },
+    { id: "11033363",   label: "국동시영", re: /국동\s*시영/ },
+    { id: "17137345",   label: "미평주공", re: /미평\s*주공/ },
+    { id: "17135903",   label: "여천부영5차", re: /부영\s*5차/ },
+    { id: "11951959",   label: "우미타운", re: /우미\s*타운/ },
+    { id: "1796132789", label: "여수문수동대성베르힐", re: /대성\s*베르힐/ },
+    { id: "11340731",   label: "아주타운", re: /아주\s*타운/ },
+    { id: "11107031",   label: "부영1차(학동)", re: /(^|\s)부영\s*1차/ },
+    { id: "880506558",  label: "신성오피스텔(덕충동)", re: /(^|\s)신성(\s|$)/ },
+    { id: "8641501",    label: "프레지던트", re: /프레지던트/ }
+  ];
+  /* '금호'·'시영'은 동네마다 다른 단지 — area(동)까지 함께 본다 */
+  var RV_AREA_PLACES = [
+    { area: "여서동", re: /^금호/, id: "11327379", label: "금호아파트(여서동)" },
+    { area: "소호동", re: /^금호/, id: "11336347", label: "금호아파트(소호동)" },
+    { area: "고소동", re: /시영/, id: "11114665", label: "고소시영아파트" }
+  ];
+  var RV_AREA = {
+    "죽림": "여수시 소라면 죽림리",
+    "소라면 사곡리": "여수시 소라면 사곡리",
+    "돌산읍 우두리": "여수시 돌산읍 우두리",
+    "연향동": "순천시 연향동",
+    "조례동": "순천시 조례동"
+  };
+  /* 설명형 제목에서 읽는 지명 단서 */
+  var RV_LANDMARK = [
+    [/롯데마트/, "롯데마트"],
+    [/무선\s*농협|무선농협/, "무선농협"],
+    [/무선\s*지구|무선주공|무선/, "무선지구"],
+    [/성산\s*공원/, "성산공원"],
+    [/도원초/, "도원초등학교"],
+    [/보건소/, "보건소"],
+    [/엑스포|박람회/, "여수세계박람회장"]
+  ];
+  function rvPlace(it){
+    var t = String((it && it.title) || "").replace(/\s+/g, " ").trim();
+    var a = String((it && it.area) || "").trim();
+    var d = String((it && it.dong) || "");
+    var i;
+    for (i = 0; i < RV_AREA_PLACES.length; i++){
+      if (a === RV_AREA_PLACES[i].area && RV_AREA_PLACES[i].re.test(t)) return { id: RV_AREA_PLACES[i].id, label: RV_AREA_PLACES[i].label };
+    }
+    for (i = 0; i < RV_PLACES.length; i++){
+      if (RV_PLACES[i].re.test(t)) return { id: RV_PLACES[i].id, label: RV_PLACES[i].label };
+    }
+    /* 제목에 A2BL/A4BL 표기가 없어도 힐스테이트 죽림 더 프라우드면 동 번호로 단지 구분 */
+    if (/힐스테이트/.test(t) && /죽림/.test(t) && /프라우드/.test(t)){
+      var dn = parseInt(d.replace(/[^0-9]/g, ""), 10);
+      return dn >= 400 ? { id: "1733158465", label: "힐스테이트 죽림 더 프라우드 4단지" }
+                       : { id: "1733227726", label: "힐스테이트 죽림 더 프라우드 2단지" };
+    }
+    return null;
+  }
+  function rvBase(it){
+    var a = String((it && it.area) || "").trim();
+    if (!a) return "여수시";
+    if (RV_AREA[a]) return RV_AREA[a];
+    if (/(시|군|구)$/.test(a)) return a;
+    return "여수시 " + a;
+  }
+  function rvHint(it, place){
+    if (place) return place.label;
+    var t = String((it && it.title) || "").replace(/\s+/g, " ").trim();
+    var ty = String((it && it.type) || "");
+    var i;
+    /* 단지명 형태(공백 없이 짧은 제목 + 아파트·분양권 등)는 제목 그대로 단지명으로 쓴다 */
+    if (t && t.indexOf(" ") < 0 && t.length >= 2 && t.length <= 20 && /아파트|분양권|오피스텔|주상복합/.test(ty)) return t.replace(/A[24]BL$/i, "");
+    for (i = 0; i < RV_LANDMARK.length; i++){ if (RV_LANDMARK[i][0].test(t)) return RV_LANDMARK[i][1]; }
+    return "";
+  }
+  function rvCoords(it){
+    if (!it) return null;
+    var lat = (it.lat != null ? it.lat : (it.latitude != null ? it.latitude : it.y));
+    var lng = (it.lng != null ? it.lng : (it.longitude != null ? it.longitude : it.x));
+    lat = parseFloat(lat); lng = parseFloat(lng);
+    if (isFinite(lat) && isFinite(lng) && lat > 33 && lat < 39 && lng > 124 && lng < 132) return { lat: lat, lng: lng };
+    return null;
+  }
+  function rvInfo(it){
+    it = it || {};
+    var base = rvBase(it);
+    var place = rvPlace(it);
+    var hint = rvHint(it, place);
+    var q = hint ? (base + " " + hint) : base;
+    var c = rvCoords(it);
+    var kakao, direct = false, ksub;
+    if (c){ kakao = "https://map.kakao.com/link/roadview/" + c.lat + "," + c.lng; direct = true; ksub = "카카오 로드뷰 · 좌표 직행"; }
+    else if (place){ kakao = "https://map.kakao.com/link/roadview/" + place.id; direct = true; ksub = "카카오 로드뷰 · 단지 직행"; }
+    else { kakao = "https://map.kakao.com/link/search/" + encodeURIComponent(q); ksub = "카카오맵 검색"; }
+    return {
+      q: q, base: base, hint: hint, place: place ? place.label : "", direct: direct,
+      kakao: kakao, kakaoSub: ksub,
+      naver: "https://map.naver.com/p/search/" + encodeURIComponent(q)
+    };
+  }
+  function rvEsc(v){
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function paintDetail(it){
+    var box = document.getElementById("jsxDSrv"); if (!box) return;
+    var info = rvInfo(it);
+    var k = document.getElementById("jsxDSrvKakao"), n = document.getElementById("jsxDSrvNaver");
+    var ks = document.getElementById("jsxDSrvKakaoSub"), q = document.getElementById("jsxDSrvQ");
+    if (k) k.setAttribute("href", info.kakao);
+    if (n) n.setAttribute("href", info.naver);
+    if (ks) ks.textContent = info.kakaoSub;
+    if (q) q.innerHTML = "📍 <b>" + rvEsc(info.q) + "</b>" + (info.direct ? " · 단지 로드뷰가 바로 열립니다" : " · 검색 결과에서 <b>로드뷰</b>를 누르면 360° 실사가 열립니다");
+    box.setAttribute("data-rv-direct", info.direct ? "1" : "0");
+  }
+  window.JM_RV = { info: rvInfo, paintDetail: paintDetail };
+})();
+</script>
 <!-- CMP:START ⚖️ 매물 비교함 -->
 <div class="cmp-tray" id="cmpTray">
   <button class="cmp-fab" type="button" id="cmpOpen" aria-haspopup="dialog" aria-controls="cmpOv">
@@ -11516,6 +11724,7 @@ function jsxDetail(it) {
     var label = (typeof jmCodeOf === "function" && jmCodeOf(it) ? "[매물번호 " + jmCodeOf(it) + "] " : "") + "[" + it.area + "] " + it.title + " " + it.dong + " (" + it.type + " " + it.price + ")";
     try { inquireItem(label); } catch (e) {}
   };
+  try { if (window.JM_RV && typeof window.JM_RV.paintDetail === "function") window.JM_RV.paintDetail(it); } catch (eRv) {}
   var d = document.getElementById("jsxDetail");
   if (d) { d.style.display = "block"; document.body.style.overflow = "hidden"; }
 }
