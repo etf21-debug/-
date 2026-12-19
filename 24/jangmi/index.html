@@ -2445,53 +2445,67 @@ window.OFFICE_CONFIG = {
   .hszm-ov{position:fixed;inset:0;z-index:120;display:flex;align-items:stretch;justify-content:center;
     background:rgba(3,15,12,.82);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
   .hszm-ov[hidden]{display:none!important}
-  .hszm-sheet{position:relative;display:flex;flex-direction:column;width:100%;max-width:900px;height:100%;
+  .hszm-sheet{position:relative;display:flex;flex-direction:column;width:100%;max-width:900px;height:100%;height:100dvh;max-height:100dvh;
     background:linear-gradient(180deg,#08261F 0%,#0A2C26 100%);color:#F4EFE1;overflow:hidden;
     box-shadow:0 30px 70px -30px rgba(0,0,0,.95)}
   @media(min-width:700px){
     .hszm-ov{align-items:center;padding:22px}
-    .hszm-sheet{height:auto;max-height:92vh;border-radius:20px;border:1px solid rgba(212,175,55,.55)}
+    .hszm-sheet{height:auto;max-height:94vh;border-radius:20px;border:1px solid rgba(212,175,55,.55)}
   }
-  .hszm-head{position:relative;flex:0 0 auto;padding:14px 16px 10px;padding-top:calc(14px + env(safe-area-inset-top));
+  .hszm-head{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 10px;
+    padding-top:calc(6px + env(safe-area-inset-top));
     background:linear-gradient(160deg,#07241F 0%,#0D3B34 55%,#155248 100%);border-bottom:1px solid rgba(212,175,55,.35)}
   .hszm-head::before{content:"";position:absolute;inset:0;pointer-events:none;
     background:radial-gradient(circle at 92% -8%,rgba(232,206,134,.22),transparent 46%)}
-  .hszm-headtxt{position:relative;padding-right:46px}
-  .hszm-kicker{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:900;letter-spacing:.06em;
+  .hszm-headrow{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px}
+  .hszm-kicker{display:none;align-items:center;gap:4px;font-size:9.5px;font-weight:900;letter-spacing:.06em;
     color:#0D3B34;background:linear-gradient(135deg,#F0DC9A,#D4AF37);border-radius:999px;padding:3px 8px}
-  .hszm-title{position:relative;margin:6px 0 0;font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:#fff}
+  .hszm-title{position:relative;flex:0 1 auto;min-width:0;margin:0;font-size:13.5px;font-weight:900;letter-spacing:-.03em;line-height:1.25;color:#fff;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hszm-title b{color:#F0D68A}
-  .hszm-sub{position:relative;margin:4px 0 0;font-size:11.5px;font-weight:800;color:#CFE0D6;letter-spacing:-.1px}
+  .hszm-tlong{display:none}
+  .hszm-sub{position:relative;flex:0 0 auto;margin:0;font-size:10.5px;font-weight:800;color:#CFE0D6;letter-spacing:-.2px;white-space:nowrap}
   .hszm-sub b{color:#FFE28A;font-weight:900}
-  .hszm-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;
+  .hszm-sub-x{display:none}
+  .hszm-x{position:relative;flex:0 0 auto;width:32px;height:32px;border-radius:50%;
     border:1px solid rgba(212,175,55,.5);background:rgba(255,255,255,.09);color:#F4EFE1;
-    font-family:inherit;font-size:15px;font-weight:900;line-height:1;cursor:pointer;z-index:2;
+    font-family:inherit;font-size:13px;font-weight:900;line-height:1;cursor:pointer;z-index:2;
     -webkit-tap-highlight-color:transparent}
   .hszm-x:active{background:rgba(255,255,255,.18)}
-  @media(min-width:700px){ .hszm-head{padding-top:14px} }
+  @media(min-width:700px){
+    .hszm-head{display:block;padding:14px 16px 10px;padding-top:14px}
+    .hszm-headrow{display:block}
+    .hszm-kicker{display:inline-flex}
+    .hszm-title{margin:6px 0 0;font-size:17px;white-space:normal;overflow:visible}
+    .hszm-tlong{display:inline}
+    .hszm-tshort{display:none}
+    .hszm-sub{margin:4px 0 0;font-size:11.5px}
+    .hszm-sub-x{display:inline}
+    .hszm-x{position:absolute;top:12px;right:12px;width:38px;height:38px;font-size:15px}
+  }
 
-  .hszm-filters{position:relative;flex:0 0 auto;display:flex;flex-direction:column;gap:7px;
-    padding:10px 14px 9px;background:#0A2A24;border-bottom:1px solid rgba(212,175,55,.3)}
-  .hszm-frow{display:flex;align-items:center;gap:8px;min-width:0}
-  .hszm-flabel{flex:0 0 auto;width:44px;font-size:10.5px;font-weight:900;color:#E8CE86;letter-spacing:-.1px;line-height:1.2}
-  .hszm-fchips{flex:1 1 auto;display:flex;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;padding:1px 1px 2px;
+  .hszm-filters{position:relative;flex:0 0 auto;display:flex;flex-direction:column;gap:4px;
+    padding:5px 10px 5px;background:#0A2A24;border-bottom:1px solid rgba(212,175,55,.3)}
+  .hszm-frow{display:flex;align-items:center;gap:5px;min-width:0}
+  .hszm-flabel{flex:0 0 auto;width:40px;font-size:10px;font-weight:900;color:#E8CE86;letter-spacing:-.3px;line-height:1.15;white-space:nowrap}
+  .hszm-fchips{flex:1 1 auto;display:flex;gap:4px;min-width:0;overflow-x:auto;overflow-y:hidden;padding:1px 1px 1px;
     -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
   .hszm-fchips::-webkit-scrollbar{display:none}
-  .hszm-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 11px;border-radius:999px;
+  .hszm-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;min-height:30px;padding:4px 9px;border-radius:999px;
     border:1px solid rgba(212,175,55,.42);background:rgba(255,255,255,.06);color:#F4EFE1;font-family:inherit;
-    font-size:11.5px;font-weight:900;letter-spacing:-.2px;cursor:pointer;white-space:nowrap;
+    font-size:11px;font-weight:900;letter-spacing:-.2px;cursor:pointer;white-space:nowrap;line-height:1.15;
     -webkit-tap-highlight-color:transparent}
-  .hszm-chip em{font-style:normal;font-size:10px;font-weight:900;color:#F0D68A;font-variant-numeric:tabular-nums}
+  .hszm-chip em{font-style:normal;font-size:9.5px;font-weight:900;color:#F0D68A;font-variant-numeric:tabular-nums}
   .hszm-chip.on{background:linear-gradient(135deg,#F0DC9A,#D4AF37);color:#0A302B;border-color:#F0DC9A}
   .hszm-chip.on em{color:#0A302B}
 
   .hszm-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-    padding:10px 12px calc(16px + env(safe-area-inset-bottom));background:#08231D}
-  .hszm-group{margin:0 0 12px}
+    padding:8px 10px 14px;background:#08231D}
+  .hszm-group{margin:0 0 10px}
   .hszm-dhead{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;
-    margin:0 0 6px;padding:8px 10px;border-radius:10px;border:1px solid rgba(212,175,55,.5);
+    margin:0 0 5px;padding:6px 10px;border-radius:10px;border:1px solid rgba(212,175,55,.5);
     background:linear-gradient(135deg,#17493F 0%,#0F3A32 100%);box-shadow:0 6px 14px -10px rgba(0,0,0,.8)}
-  .hszm-dname{font-size:13.5px;font-weight:900;letter-spacing:-.2px;color:#FFF7E2;line-height:1.2}
+  .hszm-dname{font-size:12.5px;font-weight:900;letter-spacing:-.2px;color:#FFF7E2;line-height:1.2}
   .hszm-dname em{font-style:normal;color:#F0D68A}
   .hszm-dtag{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:-.1px;color:#0D3B34;
     background:linear-gradient(135deg,#F0DC9A,#D4AF37);border-radius:999px;padding:2px 8px;white-space:nowrap}
@@ -2534,41 +2548,82 @@ window.OFFICE_CONFIG = {
   .hszm-note{margin:10px 2px 0;font-size:10.5px;font-weight:600;line-height:1.5;color:rgba(244,239,225,.6)}
   .hszm-note b{color:#F0D68A}
 
-  .hszm-foot{flex:0 0 auto;display:grid;grid-template-columns:1fr auto;gap:7px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
-    background:#0A2A24;border-top:1px solid rgba(212,175,55,.35)}
-  .hszm-foot-sms,.hszm-foot-call{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:8px 10px;
-    border-radius:12px;font-size:12px;font-weight:900;text-decoration:none;text-align:center;line-height:1.25;letter-spacing:-.2px}
-  .hszm-foot-sms{background:linear-gradient(135deg,#E8CE86,#D4AF37);color:#0A302B}
-  .hszm-foot-call{background:#0f766e;color:#fff;border:1px solid rgba(232,206,134,.55);white-space:nowrap}
-  /* ── 동별 바로가기 줄 (#hszDongJump) ── */
-  .hszm-dongrow{padding-top:6px;margin-top:1px;border-top:1px dashed rgba(212,175,55,.25)}
-  .hszm-dchip em{font-style:normal;font-size:10px;font-weight:900;color:#F0D68A;font-variant-numeric:tabular-nums;margin-left:1px}
-  .hszm-dchip.on em{color:#0A302B}
-
-  /* ── 매물 장바구니 바 (#hszCartBar) ── */
-  .hszm-cart{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding:8px 12px 9px;
-    background:linear-gradient(180deg,#0B302A 0%,#0A2A24 100%);border-top:1px solid rgba(212,175,55,.4)}
-  .hszm-cart-info{display:flex;align-items:center;gap:6px;min-height:24px}
-  .hszm-cart-lbl{font-size:11.5px;font-weight:900;color:#F4EFE1;letter-spacing:-.2px;white-space:nowrap}
-  .hszm-cart-lbl b{color:#FFE28A;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;margin:0 1px}
-  .hszm-cart-clear{margin-left:auto;min-height:30px;padding:4px 11px;border-radius:999px;border:1px solid rgba(212,175,55,.4);
-    background:rgba(255,255,255,.06);color:#F4EFE1;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;
-    -webkit-tap-highlight-color:transparent}
-  .hszm-cart-clear:disabled{opacity:.38;cursor:default}
-  .hszm-cart-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-  .hszm-cart-btn{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:8px 8px;border-radius:12px;
-    border:0;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:-.3px;text-decoration:none;cursor:pointer;
-    white-space:nowrap;-webkit-tap-highlight-color:transparent}
-  .hszm-cart-btn:active{transform:translateY(1px)}
-  .hszm-cart-cmp{background:linear-gradient(135deg,#F5E3AB,#D4AF37 60%,#A9822C);color:#08231D;border:1px solid #E8CE86}
-  .hszm-cart-send{background:#0f766e;color:#fff;border:1px solid rgba(232,206,134,.55)}
-  .hszm-cart-btn[aria-disabled="true"]{opacity:.4;cursor:default;pointer-events:auto}
+  /* ── 하단 통합 바 (#hszCartBar) : 0건=얇은 1줄 상담 바 / 1건+=1줄 장바구니 ── */
+  .hszm-bar{flex:0 0 auto;padding:5px 10px calc(5px + env(safe-area-inset-bottom));
+    background:#0A2A24;border-top:1px solid rgba(212,175,55,.4)}
+  .hszm-bar-zero,.hszm-bar-cart{display:flex;align-items:center;gap:5px;min-height:36px}
+  .hszm-bar-zero[hidden],.hszm-bar-cart[hidden]{display:none!important}
+  .hszm-bar-hint{flex:1 1 auto;min-width:0;font-size:10px;font-weight:800;letter-spacing:-.2px;color:#CFE0D6;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hszm-bar-sms,.hszm-bar-call{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+    min-height:34px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:-.2px;
+    text-decoration:none;white-space:nowrap;line-height:1.1}
+  .hszm-bar-sms{background:linear-gradient(135deg,#E8CE86,#D4AF37);color:#0A302B}
+  .hszm-bar-call{background:#0f766e;color:#fff;border:1px solid rgba(232,206,134,.55)}
+  .hszm-bar-cnt{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#F4EFE1;letter-spacing:-.2px;white-space:nowrap;
+    font-variant-numeric:tabular-nums}
+  .hszm-bar-cnt b{color:#FFE28A;font-size:14.5px;font-weight:900;margin:0 1px}
+  .hszm-bar-clear{flex:0 0 auto;margin-left:auto;min-height:30px;padding:3px 8px;border-radius:999px;
+    border:1px solid rgba(212,175,55,.4);background:rgba(255,255,255,.06);color:#F4EFE1;font-family:inherit;
+    font-size:10px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .hszm-bar-clear:disabled{opacity:.38;cursor:default}
+  .hszm-bar-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:36px;
+    padding:4px 11px;border-radius:999px;font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.2px;
+    text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;line-height:1.1}
+  .hszm-bar-btn:active{transform:translateY(1px)}
+  .hszm-bar-cmp{background:linear-gradient(135deg,#F5E3AB,#D4AF37 60%,#A9822C);color:#08231D;border:1px solid #E8CE86}
+  .hszm-bar-send{background:#0f766e;color:#fff;border:1px solid rgba(232,206,134,.55)}
+  .hszm-bar-btn[aria-disabled="true"]{opacity:.4}
   @media(min-width:600px){
-    .hszm-cart{flex-direction:row;align-items:center;gap:10px}
-    .hszm-cart-info{flex:1 1 auto;min-width:0}
-    .hszm-cart-btns{flex:0 0 auto;grid-template-columns:auto auto}
-    .hszm-cart-btn{padding:8px 16px}
+    .hszm-bar{padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+    .hszm-bar-hint{font-size:11.5px}
+    .hszm-bar-btn{padding:5px 16px}
   }
+  /* ── 동별 줄 (#hszDongJump) ── */
+  .hszm-dongrow{padding-top:4px;margin-top:0;border-top:1px dashed rgba(212,175,55,.25)}
+  .hszm-dchip em{font-style:normal;font-size:9.5px;font-weight:900;color:#F0D68A;font-variant-numeric:tabular-nums;margin-left:1px}
+  .hszm-dchip.on em{color:#0A302B}
+  .hszm-dchip-all{background:rgba(232,206,134,.14);border-color:rgba(232,206,134,.6)}
+
+  /* ── 동 단독 보기 요약 배너 (#hszDongView) ── */
+  .hszm-dview{margin:0 0 8px;padding:8px 10px;border-radius:13px;border:1px solid rgba(232,206,134,.65);
+    background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(212,175,55,.04))}
+  .hszm-dview-h{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;font-size:11px;font-weight:900;color:#FFF7E2;line-height:1.3}
+  .hszm-dview-h b{font-size:13px;font-weight:900;color:#FFE28A;letter-spacing:-.3px}
+  .hszm-dview-h .hszm-dtag{margin-left:auto}
+  .hszm-dview-sums{display:flex;flex-direction:column;gap:2px;margin:5px 0 0}
+  .hszm-dvs{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 5px;font-size:10.5px;line-height:1.35}
+  .hszm-dvs i{font-style:normal;font-weight:800;color:#CFE0D6;white-space:nowrap}
+  .hszm-dvs b{font-weight:900;color:#FFE28A;font-size:12.5px;font-variant-numeric:tabular-nums}
+  .hszm-dvs em{font-style:normal;font-weight:700;color:#9FB8AE}
+  .hszm-dview-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+  .hszm-dvbtn{min-height:36px;padding:5px 8px;border-radius:10px;font-family:inherit;font-size:11px;font-weight:900;
+    letter-spacing:-.2px;cursor:pointer;white-space:nowrap;line-height:1.15;-webkit-tap-highlight-color:transparent}
+  .hszm-dvbtn:active{transform:translateY(1px)}
+  .hszm-dvbtn-all{background:rgba(255,255,255,.08);color:#F4EFE1;border:1px solid rgba(212,175,55,.5)}
+  .hszm-dvbtn-cmp{background:linear-gradient(135deg,#F5E3AB,#D4AF37 60%,#A9822C);color:#08231D;border:1px solid #E8CE86}
+
+  /* ── 이 동 전체 비교표 (#hszDongCmpView) ── */
+  .hszd-row{display:grid;gap:3px 6px;align-items:center;margin:0 0 6px;padding:8px 10px;border-radius:12px;
+    border:1px solid rgba(212,175,55,.28);background:linear-gradient(165deg,#06201B 0%,#0A2C26 100%);
+    grid-template-columns:auto 1fr auto;grid-template-areas:"top top unit" "price tags add"}
+  .hszd-row.best{border-color:#E8CE86;box-shadow:0 0 0 1px rgba(232,206,134,.3),0 10px 22px -16px rgba(212,175,55,.7)}
+  .hszd-top{grid-area:top;display:flex;align-items:center;gap:5px;min-width:0}
+  .hszd-fl{font-size:11.5px;font-weight:900;color:#EAF2ED;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .hszd-ar{font-size:10.5px;font-weight:800;color:#CFE0D6;white-space:nowrap}
+  .hszd-top .hszm-code{margin-left:auto}
+  .hszd-unit{grid-area:unit;justify-self:end;font-size:11px;font-weight:900;color:#F0D68A;white-space:nowrap;
+    font-variant-numeric:tabular-nums}
+  .hszd-price{grid-area:price;font-size:15px;font-weight:900;letter-spacing:-.01em;color:#FFE28A;line-height:1.3;
+    font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hszd-tags{grid-area:tags;display:flex;align-items:center;justify-content:flex-end;gap:3px;min-width:0}
+  .hszd-tags .hszc-best{margin-left:0}
+  .hszd-add{grid-area:add;justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;
+    padding:4px 10px;border-radius:999px;border:1px solid rgba(212,175,55,.45);background:rgba(255,255,255,.08);
+    color:#F4EFE1;font-family:inherit;font-size:10.5px;font-weight:900;white-space:nowrap;cursor:pointer;
+    -webkit-tap-highlight-color:transparent}
+  .hszd-add.on{background:linear-gradient(135deg,#BFEFE3,#7BDCC8);color:#08231D;border-color:#5BC9B4}
+  .hszd-add:active{transform:translateY(1px)}
 
   /* ── 담은 매물 비교·분석 뷰 (#hszCmpView) ── */
   .hszm-cmp{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;
@@ -2622,13 +2677,22 @@ window.OFFICE_CONFIG = {
   /* 행 동작 버튼 3개(담기·문자·상세) — 좁은 화면에서 가격·버튼이 겹치지 않게 */
   .hszm-act-cart{background:rgba(255,255,255,.08);color:#F4EFE1;border:1px solid rgba(212,175,55,.45)}
   .hszm-act-cart.on{background:linear-gradient(135deg,#BFEFE3,#7BDCC8);color:#08231D;border-color:#5BC9B4}
+  /* 좁은 화면 : 매물 행 2줄 컴팩트(윗줄 거래배지·층·면적·매물번호 / 아랫줄 가격·담기·문자·상세) → 한 화면에 6~8건 */
   @media(max-width:480px){
-    .hszm-row{padding:8px 9px;
-      grid-template-columns:auto auto 1fr auto;
-      grid-template-areas:"badge floor area code" "price price price price" "acts acts acts acts"}
-    .hszm-acts{gap:5px;justify-self:end}
-    .hszm-act{padding:5px 10px;font-size:10.5px}
-    .hszm-price{font-size:14.5px}
+    .hszm-row{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;padding:7px 9px}
+    .hszm-badge{order:1}
+    .hszm-floor{order:2}
+    .hszm-area{order:3}
+    .hszm-code{order:4;margin-left:auto}
+    .hszm-price{order:5;flex:1 1 auto;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .hszm-acts{order:6;flex:0 0 auto;gap:4px}
+    .hszm-act{min-height:30px;padding:4px 8px;font-size:10px}
+  }
+  @media(max-width:340px){
+    .hszm-title{font-size:12px}
+    .hszm-sub{font-size:9.5px}
+    .hszm-flabel{width:36px}
+    .hszm-act{padding:4px 7px}
   }
 </style>
 
@@ -2647,10 +2711,10 @@ window.OFFICE_CONFIG = {
 <div class="hszm-ov" id="hszTableModal" role="dialog" aria-modal="true" aria-labelledby="hszmTitle" hidden>
   <div class="hszm-sheet" role="document">
     <div class="hszm-head">
-      <div class="hszm-headtxt">
+      <div class="hszm-headrow">
         <span class="hszm-kicker">🏢 HILLSTATE JUKRIM THE PRIDE · 입주장 전용관</span>
-        <h3 class="hszm-title" id="hszmTitle">힐스테이트 죽림 더 프라우드 <b>단지·동별 매물표</b></h3>
-        <p class="hszm-sub">2027.2 입주 · <b id="hszmCount">248건</b> · 확인일 기준</p>
+        <h3 class="hszm-title" id="hszmTitle"><span aria-hidden="true">🏢 </span><span class="hszm-tlong">힐스테이트 죽림 더 프라우드 </span><span class="hszm-tshort">힐스테이트 </span><b>단지·동별 매물표</b></h3>
+        <p class="hszm-sub">2027.2 입주 · <b id="hszmCount">248건</b><span class="hszm-sub-x"> · 확인일 기준</span></p>
       </div>
       <button type="button" class="hszm-x" id="hszmClose" aria-label="매물표 닫기">✕</button>
     </div>
@@ -2678,19 +2742,18 @@ window.OFFICE_CONFIG = {
       </div>
     </div>
     <div class="hszm-body" id="hszmBody" aria-live="polite"></div>
-    <div class="hszm-cart" id="hszCartBar" role="region" aria-label="담은 매물 장바구니">
-      <div class="hszm-cart-info">
-        <span class="hszm-cart-lbl">🛒 담은 매물 <b id="hszCartCount">0</b>건</span>
-        <button type="button" class="hszm-cart-clear" id="hszCartClear" disabled>비우기</button>
+    <div class="hszm-bar" id="hszCartBar" role="region" aria-label="담은 매물 장바구니 및 입주장 상담">
+      <div class="hszm-bar-zero" id="hszBarZero">
+        <span class="hszm-bar-hint">🛒 매물을 담으면 비교·의뢰</span>
+        <a class="hszm-bar-sms" id="hszmSmsAll" href="sms:01056810459">💬 입주장 상담</a>
+        <a class="hszm-bar-call" id="hszmCallAll" href="tel:0616823456">📞 <span id="hszmFootTel">061-682-3456</span></a>
       </div>
-      <div class="hszm-cart-btns">
-        <button type="button" class="hszm-cart-btn hszm-cart-cmp" id="hszCartCompare" aria-disabled="true">📊 비교·분석</button>
-        <a class="hszm-cart-btn hszm-cart-send" id="hszCartSend" href="#" role="button" aria-disabled="true">💬 한 번에 의뢰</a>
+      <div class="hszm-bar-cart" id="hszBarCart" hidden>
+        <span class="hszm-bar-cnt">🛒 <b id="hszCartCount">0</b>건</span>
+        <button type="button" class="hszm-bar-clear" id="hszCartClear" disabled>비우기</button>
+        <button type="button" class="hszm-bar-btn hszm-bar-cmp" id="hszCartCompare" aria-disabled="true">📊 비교</button>
+        <a class="hszm-bar-btn hszm-bar-send" id="hszCartSend" href="#" role="button" aria-disabled="true">💬 의뢰</a>
       </div>
-    </div>
-    <div class="hszm-foot">
-      <a class="hszm-foot-sms" id="hszmSmsAll" href="sms:01056810459">💬 입주장 잔금·대출·매물 빠른 상담</a>
-      <a class="hszm-foot-call" id="hszmCallAll" href="tel:0616823456">📞 <span id="hszmFootTel">061-682-3456</span></a>
     </div>
 
     <!-- 📊 담은 매물 비교·분석 뷰 (모달 시트 안 전용 화면) -->
@@ -2705,6 +2768,19 @@ window.OFFICE_CONFIG = {
         <a class="hszm-cmp-send" id="hszCmpSend" href="#" role="button" aria-disabled="true">💬 이 매물들로 한 번에 의뢰</a>
       </div>
     </div>
+
+    <!-- 📊 이 동 전체 비교표 (동 단독 보기 전용) -->
+    <div class="hszm-cmp" id="hszDongCmpView" role="region" aria-labelledby="hszDongCmpTitle" hidden>
+      <div class="hszm-cmp-head">
+        <button type="button" class="hszm-cmp-back" id="hszDongCmpBack">← 동별 매물</button>
+        <div class="hszm-cmp-ttl" id="hszDongCmpTitle">📊 <b>동</b> 전체 비교표</div>
+        <button type="button" class="hszm-cmp-x" id="hszDongCmpClose" aria-label="비교표 닫기">✕</button>
+      </div>
+      <div class="hszm-cmp-body" id="hszDongCmpBody"></div>
+      <div class="hszm-cmp-foot">
+        <a class="hszm-cmp-send" id="hszDongCmpSend" href="#" role="button">💬 이 동 매물 조건 문의</a>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2714,13 +2790,15 @@ window.OFFICE_CONFIG = {
    · 슬림 배너(입주장 전용관 · 2027.2 입주 · N건) 클릭 → #hszTableModal (단지·동별 일목요연 매물표)
    · 필터 2줄 : 단지(전체·2단지 A2BL·4단지 A4BL) / 거래유형(전체·분양권·매매·전세·월세)
    · 동별 정렬(201~215동, 401~405동) · 행 클릭 → 고객용 상세 모달(jsxDetail) · [문자] → sms: 원터치
+   · v3(2026-12-19) : 모바일 가독성(헤더 1줄·필터 콤팩트·하단 통합 1줄 바·행 2줄) · 동별 줄 [전체 동] + 동 클릭 시 해당 동 단독 보기
+     (#hszDongView 요약 배너 · [← 전체 동 보기] · [📊 이 동 전체 비교표](#hszDongCmpView)) ·
    · v2(2026-12-19) : 동별 바로가기(#hszDongJump) · 행 [🛒 담기] → #hszCartBar(🛒 담은 매물 N건) ·
      [📊 비교·분석] 뷰(#hszCmpView — 단지·동·층·전용면적·가격·㎡당 단가·최저가 하이라이트·전세/분양권 요약) ·
      [💬 한 번에 의뢰] → 담은 매물 전체를 한 통 sms: 로 (지점 번호 격리 · 비공동중개 출처 비노출) */
 (function(){
   "use strict";
-  var ST = { complex: "all", deal: "all" };
-  var MS = { open: false, cmp: false, jump: null, jumpT: 0, spyT: 0 };
+  var ST = { complex: "all", deal: "all", dong: null };
+  var MS = { open: false, cmp: false, dongCmp: false, jump: null, jumpT: 0, spyT: 0 };
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;"); }
   /* 사무소별 연락처 격리 — OFFICE_CONFIG 우선, 없으면 이 파일의 기본값(장미/24/카카오) */
@@ -2855,7 +2933,7 @@ window.OFFICE_CONFIG = {
     return lbl + (on ? " — 장바구니에서 빼기" : " — 장바구니에 담기");
   }
   function refreshRowButtons(){
-    var btns = document.querySelectorAll("#hszmBody [data-hsz-cart]"), p = pool(), i;
+    var btns = document.querySelectorAll("[data-hsz-cart]"), p = pool(), i;
     for (i = 0; i < btns.length; i++){
       var b = btns[i], it = p[parseInt(b.getAttribute("data-hsz-cart"), 10)];
       if (!it) continue;
@@ -2871,10 +2949,14 @@ window.OFFICE_CONFIG = {
     var cnt = $("hszCartCount"); if (cnt) cnt.textContent = String(n);
     var clr = $("hszCartClear"); if (clr) clr.disabled = !n;
     var cmpBtn = $("hszCartCompare"); if (cmpBtn) cmpBtn.setAttribute("aria-disabled", n ? "false" : "true");
+    var zeroBar = $("hszBarZero"), cartBar = $("hszBarCart");
+    if (zeroBar) zeroBar.hidden = n > 0;
+    if (cartBar) cartBar.hidden = n === 0;
     var s1 = $("hszCartSend"), s2 = $("hszCmpSend");
     if (s1){ s1.setAttribute("href", href || "#"); s1.setAttribute("aria-disabled", href ? "false" : "true"); }
     if (s2){ s2.setAttribute("href", href || "#"); s2.setAttribute("aria-disabled", href ? "false" : "true"); }
     if (MS.cmp) renderCmp();
+    if (MS.dongCmp) renderDongCmp();
   }
 
   /* ── 💬 한 번에 의뢰 — 담은 매물 전체를 한 통 문자로 (이 앱 사무소 번호·사무소명만, 출처 비노출) ── */
@@ -2982,6 +3064,7 @@ window.OFFICE_CONFIG = {
   }
   function openCmp(){
     if (!cartItems().length) return;
+    closeDongCmp();
     var v = $("hszCmpView"); if (!v) return;
     MS.cmp = true; renderCmp(); v.hidden = false;
     var b = $("hszCmpBack"); if (b && b.focus){ try { b.focus(); } catch (e){} }
@@ -2991,56 +3074,167 @@ window.OFFICE_CONFIG = {
     v.hidden = true; MS.cmp = false;
   }
 
-  /* ── 🏢 동별 바로가기 ── */
-  function setDongActive(dong, center){
+  /* ── 🏢 동별 줄([전체 동] + 동 칩) — 동 칩 클릭 시 해당 동만 단독 필터링 ── */
+  function setDongActive(dong){
     var dj = $("hszDongJump"); if (!dj) return;
-    var btns = dj.querySelectorAll("[data-hsz-dong]"), onBtn = null, i;
+    var btns = dj.querySelectorAll("[data-hsz-dong]"), i;
     for (i = 0; i < btns.length; i++){
-      var on = btns[i].getAttribute("data-hsz-dong") === dong;
+      var v = btns[i].getAttribute("data-hsz-dong") || "";
+      var on = v === (dong || "");
       btns[i].classList.toggle("on", on);
       btns[i].setAttribute("aria-pressed", on ? "true" : "false");
-      if (on && !onBtn) onBtn = btns[i];
-    }
-    if (onBtn && center){
-      try {
-        var r = onBtn.getBoundingClientRect(), dr = dj.getBoundingClientRect();
-        var left = r.left - dr.left + dj.scrollLeft - (dj.clientWidth - r.width) / 2;
-        left = Math.max(0, left);
-        if ("scrollBehavior" in document.documentElement.style) dj.scrollTo({ left: left, behavior: "smooth" }); else dj.scrollLeft = left;
-      } catch (e){}
     }
   }
   function jumpDong(dong){
-    var body = $("hszmBody"); if (!body) return;
-    var secs = body.querySelectorAll(".hszm-group"), target = null, i;
-    for (i = 0; i < secs.length; i++){ if (secs[i].getAttribute("data-hsz-dong") === dong){ target = secs[i]; break; } }
-    if (!target) return;
-    var top = Math.max(0, target.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 2);
-    MS.jump = dong;
-    setDongActive(dong, true);
-    try {
-      if ("scrollBehavior" in document.documentElement.style) body.scrollTo({ top: top, behavior: "smooth" }); else body.scrollTop = top;
-    } catch (e){ body.scrollTop = top; }
-    clearTimeout(MS.jumpT);
-    MS.jumpT = setTimeout(function(){ MS.jump = null; setDongActive(dong, true); }, 900);
+    ST.dong = dong ? String(dong) : null;
+    renderModal();
   }
-  function bindScroll(){
-    var body = $("hszmBody"); if (!body) return;
-    body.addEventListener("scroll", function(){
-      if (MS.jump) return;
-      clearTimeout(MS.spyT);
-      MS.spyT = setTimeout(function(){
-        if (MS.jump) return;
-        var secs = body.querySelectorAll(".hszm-group"); if (!secs.length) return;
-        var bt = body.getBoundingClientRect().top, cur = secs[0].getAttribute("data-hsz-dong"), i;
-        for (i = 0; i < secs.length; i++){ if (secs[i].getBoundingClientRect().top - bt <= 10) cur = secs[i].getAttribute("data-hsz-dong"); }
-        if (body.scrollTop + body.clientHeight >= body.scrollHeight - 4) cur = secs[secs.length - 1].getAttribute("data-hsz-dong");
-        setDongActive(cur, false);
-      }, 90);
+  function baseRows(){
+    var all = pool(), out = [], i, it;
+    for (i = 0; i < all.length; i++){
+      it = all[i];
+      if ((ST.complex === "all" || complexOf(it) === ST.complex) && (ST.deal === "all" || dealOf(it) === ST.deal)) out.push({ it: it, i: i });
+    }
+    return out;
+  }
+  function sortRows(rows){
+    rows.sort(function(a, b){
+      var da = dongNum(a.it) - dongNum(b.it); if (da) return da;
+      var ra = dealRank(dealOf(a.it)) - dealRank(dealOf(b.it)); if (ra) return ra;
+      var pa = priceMan(a.it) - priceMan(b.it); if (pa) return pa;
+      var fa = floorNum(floorOf(a.it)) - floorNum(floorOf(b.it)); if (fa) return fa;
+      return a.i - b.i;
     });
+    return rows;
+  }
+  function groupRows(rows){
+    var groups = [], gmap = {}, i;
+    for (i = 0; i < rows.length; i++){
+      var r = rows[i], dname = String(r.it.dong || "동 정보 없음");
+      if (!gmap[dname]){ gmap[dname] = { dong: dname, n: dongNum(r.it), cx: complexOf(r.it), rows: [] }; groups.push(gmap[dname]); }
+      gmap[dname].rows.push(r);
+    }
+    groups.sort(function(a, b){ return a.n - b.n; });
+    return groups;
+  }
+  function groupHtml(g){
+    var tag = complexTag(g.cx);
+    return '<section class="hszm-group" data-hsz-dong="' + esc(g.dong) + '" aria-label="' + esc(g.dong) + ' 매물 ' + g.rows.length + '건">' +
+      '<div class="hszm-dhead"><b class="hszm-dname">🏢 ' + esc(g.dong) + ' · <em>' + g.rows.length + '건</em></b>' +
+      (tag ? '<span class="hszm-dtag">' + esc(tag) + '</span>' : '') + '</div>' +
+      g.rows.map(rowHtml).join("") +
+    '</section>';
+  }
+  function renderDongChips(groups, total){
+    var djEl = $("hszDongJump"); if (!djEl) return;
+    var cur = ST.dong || "";
+    var h = '<button type="button" class="hszm-chip hszm-dchip hszm-dchip-all' + (cur === "" ? ' on' : '') + '" data-hsz-dong="" aria-pressed="' + (cur === "" ? 'true' : 'false') + '" aria-label="전체 동 매물 ' + total + '건 보기">전체 동</button>';
+    h += groups.map(function(g){
+      var on = cur === g.dong;
+      return '<button type="button" class="hszm-chip hszm-dchip' + (on ? ' on' : '') + '" data-hsz-dong="' + esc(g.dong) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(g.dong + " 매물 " + g.rows.length + "건 — 이 동만 보기") + '">' + esc(g.dong) + '<em>(' + g.rows.length + ')</em></button>';
+    }).join("");
+    djEl.innerHTML = h;
+  }
+  /* ── 동 단독 보기 요약(최저가 / ㎡당 단가) + 비교표 ── */
+  function unitBest(st){
+    var a = st.best.sale && st.best.sale.minU, b = st.best.jeonse && st.best.jeonse.minU;
+    if (a && b) return a.v <= b.v ? { v: a.v, it: a.it, dk: "sale" } : { v: b.v, it: b.it, dk: "jeonse" };
+    if (a) return { v: a.v, it: a.it, dk: "sale" };
+    if (b) return { v: b.v, it: b.it, dk: "jeonse" };
+    return null;
+  }
+  function dongSummaryHtml(items){
+    var st = cmpStats(items), g = st.groups, sb = st.best.sale || {}, jb = st.best.jeonse || {}, bu = unitBest(st), out = [];
+    if (g.sale.length && sb.minP) out.push('<span class="hszm-dvs"><i>💰 최저가</i><b>' + esc(priceShow(sb.minP.it)) + '</b><em>' + esc(floorOf(sb.minP.it) + ' · ' + areaOf(sb.minP.it)) + '</em></span>');
+    if (bu) out.push('<span class="hszm-dvs"><i>🏆 최저 ㎡당 단가</i><b>' + esc(unitText(bu.v)) + '</b><em>' + esc(floorOf(bu.it) + ' · ' + areaOf(bu.it)) + '</em></span>');
+    if (g.jeonse.length && jb.minP) out.push('<span class="hszm-dvs"><i>🔑 전세 최저가</i><b>' + esc(priceShow(jb.minP.it)) + '</b><em>' + esc(floorOf(jb.minP.it) + ' · ' + areaOf(jb.minP.it)) + '</em></span>');
+    if (g.wolse.length) out.push('<span class="hszm-dvs"><i>📅 월세</i><b>' + esc(priceText(g.wolse[0])) + '</b><em>' + esc(g.wolse.length + '건') + '</em></span>');
+    if (!out.length) out.push('<span class="hszm-dvs"><i>표시할 가격 정보가 없습니다</i></span>');
+    return '<div class="hszm-dview-sums">' + out.join("") + '</div>';
+  }
+  function dongViewHtml(dong, rows){
+    var items = rows.map(function(r){ return r.it; });
+    var cx = complexOf(items[0]);
+    var sameCx = true, i;
+    for (i = 1; i < items.length; i++){ if (complexOf(items[i]) !== cx){ sameCx = false; break; } }
+    var tag = (sameCx && complexTag(cx)) ? '<span class="hszm-dtag">' + esc(complexTag(cx)) + '</span>' : '';
+    return '<div class="hszm-dview" id="hszDongView">' +
+      '<div class="hszm-dview-h"><b>🏢 ' + esc(dong) + ' 전체 ' + items.length + '건</b><span> · 최저가 / ㎡당 단가 요약</span>' + tag + '</div>' +
+      dongSummaryHtml(items) +
+      '<div class="hszm-dview-btns">' +
+        '<button type="button" class="hszm-dvbtn hszm-dvbtn-all" data-hsz-dong-all="1">← 전체 동 보기</button>' +
+        '<button type="button" class="hszm-dvbtn hszm-dvbtn-cmp" data-hsz-dong-cmp="1">📊 이 동 전체 비교표</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function dongRows(){
+    var b = baseRows(), out = [], i;
+    for (i = 0; i < b.length; i++){ if (String(b[i].it.dong || "동 정보 없음") === ST.dong) out.push(b[i]); }
+    return out;
+  }
+  function dongSmsHref(dong, items){
+    var c = cfg();
+    var body = "[" + c.name + "] 힐스테이트 죽림 더 프라우드 " + (dong || "") + " 매물 " + items.length + "건 문의드립니다. (최저가·잔금·대출 상담 부탁드립니다)";
+    return "sms:" + c.sms + "?body=" + encodeURIComponent(body);
+  }
+  function renderDongCmp(){
+    var body = $("hszDongCmpBody"); if (!body) return;
+    var dong = ST.dong || "";
+    var rows = sortRows(dongRows());
+    var ttl = $("hszDongCmpTitle"); if (ttl) ttl.innerHTML = "📊 <b>" + esc(dong) + "</b> 전체 비교표";
+    if (!rows.length){
+      body.innerHTML = '<div class="hszc-empty"><b>' + esc(dong) + '</b>에 비교할 매물이 없습니다.</div>';
+      return;
+    }
+    var items = rows.map(function(r){ return r.it; });
+    var st = cmpStats(items), g = st.groups, saleB = st.best.sale || {}, jeonB = st.best.jeonse || {}, bu = unitBest(st);
+    var mix = [];
+    if (g.sale.length) mix.push("분양권·매매 " + g.sale.length + "건");
+    if (g.jeonse.length) mix.push("전세 " + g.jeonse.length + "건");
+    if (g.wolse.length) mix.push("월세 " + g.wolse.length + "건");
+    var h = '<div class="hszc-sum">';
+    h += '<div class="hszc-sumcard"><span>🏢 ' + esc(dong) + ' 전체</span><b>' + items.length + '건</b><i>' + esc(mix.join(" · ")) + '</i></div>';
+    if (saleB.minP) h += '<div class="hszc-sumcard"><span>💰 분양권·매매 최저가</span><b>' + esc(priceShow(saleB.minP.it)) + '</b><i>' + esc(floorOf(saleB.minP.it) + ' · 전용 ' + areaOf(saleB.minP.it) + ' · ' + (codeOf(saleB.minP.it) || "-")) + '</i></div>';
+    if (jeonB.minP) h += '<div class="hszc-sumcard"><span>🔑 전세 최저가</span><b>' + esc(priceShow(jeonB.minP.it)) + '</b><i>' + esc(floorOf(jeonB.minP.it) + ' · 전용 ' + areaOf(jeonB.minP.it) + ' · ' + (codeOf(jeonB.minP.it) || "-")) + '</i></div>';
+    if (bu) h += '<div class="hszc-sumcard gold"><span>🏆 최저 ㎡당 단가 (' + (bu.dk === "sale" ? "분양권·매매" : "전세") + ')</span><b>' + esc(unitText(bu.v)) + '</b><i>' + esc(floorOf(bu.it) + ' · 전용 ' + areaOf(bu.it) + ' · ' + priceShow(bu.it)) + '</i></div>';
+    h += '</div>';
+    h += '<div class="hszc-secttl">📋 층·면적·가격·㎡당 단가 한눈에 비교 — 원터치 🛒 담기</div>';
+    for (var i = 0; i < rows.length; i++){
+      var r = rows[i], it = r.it, dk = dealOf(it), uu = unitOf(it), tags = [];
+      if (dk === "sale" || dk === "jeonse"){
+        var bb = st.best[dk] || {};
+        if (bb.minP && priceMan(it) === bb.minP.v) tags.push(dk === "jeonse" ? "🔑 전세 최저가" : "💰 최저가");
+        if (bb.minU && uu && Math.abs(uu - bb.minU.v) < 0.0001) tags.push("🏆 최저 ㎡단가");
+      }
+      var on = cartIn(it);
+      h += '<div class="hszd-row' + (tags.length ? ' best' : '') + '" data-hsz-drow="' + r.i + '">' +
+        '<div class="hszd-top"><span class="hszm-badge hszm-badge-' + dk + '">' + dealLabel(dk) + '</span>' +
+          '<span class="hszd-fl">' + esc(floorOf(it)) + '</span><span class="hszd-ar">전용 ' + esc(areaOf(it)) + '</span>' +
+          '<span class="hszm-code">' + esc(codeOf(it) || "-") + '</span></div>' +
+        '<span class="hszd-unit">㎡당 ' + esc(unitText(uu)) + '</span>' +
+        '<b class="hszd-price">' + esc(priceShow(it)) + '</b>' +
+        '<span class="hszd-tags">' + tags.map(function(t){ return '<span class="hszc-best">' + esc(t) + '</span>'; }).join("") + '</span>' +
+        '<button type="button" class="hszd-add' + (on ? ' on' : '') + '" data-hsz-cart="' + r.i + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(cartRowLabel(it, on)) + '">' + (on ? '✓ 담김' : '🛒 담기') + '</button>' +
+      '</div>';
+    }
+    h += '<p class="hszc-note">※ ㎡당 단가는 호가를 전용면적으로 나눈 값(만원/㎡)이며, 최저가·최저 ㎡단가는 거래유형별(분양권·매매 / 전세)로 비교합니다.</p>';
+    body.innerHTML = h;
+    try { body.scrollTop = 0; } catch (e0){}
+    var send = $("hszDongCmpSend"); if (send) send.href = dongSmsHref(dong, items);
+  }
+  function openDongCmp(){
+    if (!ST.dong) return;
+    closeCmp();
+    var v = $("hszDongCmpView"); if (!v) return;
+    MS.dongCmp = true; renderDongCmp(); v.hidden = false;
+    var b = $("hszDongCmpBack"); if (b && b.focus){ try { b.focus(); } catch (e){} }
+  }
+  function closeDongCmp(){
+    var v = $("hszDongCmpView"); if (!v) return;
+    v.hidden = true; MS.dongCmp = false;
   }
 
-  function rowHtml(r){
+    function rowHtml(r){
     var it = r.it, d = dealOf(it), code = codeOf(it), fl = floorOf(it), ar = areaOf(it), pr = priceShow(it);
     var lbl = String(it.dong || "") + " " + fl + " 전용 " + ar + " " + dealLabel(d) + " " + pr + (code ? " 매물번호 " + code : "");
     return '<div class="hszm-row" role="button" tabindex="0" data-hsz-i="' + r.i + '" aria-label="' + esc(lbl + " — 상세 보기") + '">' +
@@ -3086,75 +3280,55 @@ window.OFFICE_CONFIG = {
 
   function renderModal(){
     var all = pool();
-    var rows = [], i, it;
-    for (i = 0; i < all.length; i++){
-      it = all[i];
-      if ((ST.complex === "all" || complexOf(it) === ST.complex) && (ST.deal === "all" || dealOf(it) === ST.deal)) rows.push({ it: it, i: i });
-    }
-    setChips(all, rows.map(function(r){ return r.it; }));
+    var base = baseRows();
+    setChips(all, base.map(function(r){ return r.it; }));
     setFoot();
     var body = $("hszmBody");
     if (!body) return;
-    if (!rows.length){
+    if (!base.length){
+      ST.dong = null;
       body.innerHTML = '<div class="hszm-empty">선택하신 <b>' + esc((ST.complex === "all" ? "전체 단지" : complexTag(ST.complex)) + " · " + (ST.deal === "all" ? "전체 거래유형" : dealLabel(ST.deal))) + '</b> 조건에 맞는 매물이 없습니다.<br>다른 단지·거래유형을 눌러 보시거나 <b>문자·전화</b>로 조건을 남겨 주세요.</div>';
       var djEmpty = $("hszDongJump"); if (djEmpty) djEmpty.innerHTML = "";
       try { body.scrollTop = 0; } catch (e0){}
       updateCartUI();
       return;
     }
-    rows.sort(function(a, b){
-      var da = dongNum(a.it) - dongNum(b.it); if (da) return da;
-      var ra = dealRank(dealOf(a.it)) - dealRank(dealOf(b.it)); if (ra) return ra;
-      var pa = priceMan(a.it) - priceMan(b.it); if (pa) return pa;
-      var fa = floorNum(floorOf(a.it)) - floorNum(floorOf(b.it)); if (fa) return fa;
-      return a.i - b.i;
-    });
-    var groups = [], gmap = {};
-    for (i = 0; i < rows.length; i++){
-      var r = rows[i], dname = String(r.it.dong || "동 정보 없음");
-      if (!gmap[dname]){ gmap[dname] = { dong: dname, n: dongNum(r.it), cx: complexOf(r.it), rows: [] }; groups.push(gmap[dname]); }
-      gmap[dname].rows.push(r);
-    }
-    groups.sort(function(a, b){ return a.n - b.n; });
-    var djEl = $("hszDongJump");
-    if (djEl){
-      djEl.innerHTML = groups.map(function(g){
-        return '<button type="button" class="hszm-chip hszm-dchip" data-hsz-dong="' + esc(g.dong) + '" aria-pressed="false" aria-label="' + esc(g.dong + " 매물 " + g.rows.length + "건 — 바로가기") + '">' + esc(g.dong) + '<em>(' + g.rows.length + ')</em></button>';
-      }).join("");
-    }
-    var html = groups.map(function(g){
-      var tag = complexTag(g.cx);
-      return '<section class="hszm-group" data-hsz-dong="' + esc(g.dong) + '" aria-label="' + esc(g.dong) + ' 매물 ' + g.rows.length + '건">' +
-        '<div class="hszm-dhead"><b class="hszm-dname">🏢 ' + esc(g.dong) + ' · <em>' + g.rows.length + '건</em></b>' +
-        (tag ? '<span class="hszm-dtag">' + esc(tag) + '</span>' : '') + '</div>' +
-        g.rows.map(rowHtml).join("") +
-      '</section>';
-    }).join("");
-    html += '<p class="hszm-note">※ 매물 조건·거래 여부는 확인일 기준이며, 최신 상태는 문자·전화로 확인해 드립니다. 행을 누르면 <b>상세</b>, <b>💬 문자</b>를 누르면 매물번호·동·가격이 자동 입력된 문자로 바로 문의됩니다.</p>';
+    sortRows(base);
+    var baseGroups = groupRows(base);
+    if (ST.dong && !baseGroups.some(function(g){ return g.dong === ST.dong; })) ST.dong = null;
+    renderDongChips(baseGroups, base.length);
+    var isDong = !!ST.dong;
+    var rows = isDong ? base.filter(function(r){ return String(r.it.dong || "동 정보 없음") === ST.dong; }) : base;
+    var groups = isDong ? groupRows(rows) : baseGroups;
+    var html = isDong ? dongViewHtml(ST.dong, rows) : "";
+    html += groups.map(groupHtml).join("");
+    html += '<p class="hszm-note">※ 매물 조건·거래 여부는 확인일 기준이며, 최신 상태는 문자·전화로 확인해 드립니다. 행을 누르면 <b>상세</b>, <b>💬 문자</b>를 누르면 매물번호·동·가격이 자동 입력된 문자로 바로 문의됩니다. <b>동 이름</b>을 누르면 그 동 전체 매물만 모아 비교할 수 있습니다.</p>';
     body.innerHTML = html;
     try { body.scrollTop = 0; } catch (e1){}
     updateCartUI();
   }
 
-  function openModal(){
+    function openModal(){
     var m = $("hszTableModal"); if (!m) return;
-    m.hidden = false; MS.open = true; MS.cmp = false;
+    m.hidden = false; MS.open = true; MS.cmp = false; MS.dongCmp = false;
     var cv = $("hszCmpView"); if (cv) cv.hidden = true;
+    var dcv = $("hszDongCmpView"); if (dcv) dcv.hidden = true;
+    ST.dong = null;
     try { document.body.classList.add("hszm-open"); } catch (e0){}
     try { document.body.style.overflow = "hidden"; } catch (e){}
     cartLoad();
     renderModal();
-    var secs0 = document.querySelectorAll("#hszmBody .hszm-group");
-    if (secs0.length) setDongActive(secs0[0].getAttribute("data-hsz-dong"), false);
     var x = $("hszmClose"); if (x && x.focus){ try { x.focus(); } catch (e2){} }
   }
   function closeModal(){
     var m = $("hszTableModal"); if (!m) return;
-    m.hidden = true; MS.open = false; MS.cmp = false;
+    m.hidden = true; MS.open = false; MS.cmp = false; MS.dongCmp = false;
     var cv0 = $("hszCmpView"); if (cv0) cv0.hidden = true;
+    var dcv0 = $("hszDongCmpView"); if (dcv0) dcv0.hidden = true;
     try { document.body.classList.remove("hszm-open"); } catch (e0){}
     var d = document.getElementById("jsxDetail");
-    if (!d || d.style.display === "none"){ try { document.body.style.overflow = ""; } catch (e){} }
+    var dvNow = d ? (getComputedStyle(d).display || d.style.display) : "none";
+    if (!d || dvNow === "none"){ try { document.body.style.overflow = ""; } catch (e){} }
   }
   /* 고객용 상세 모달 — 기존 장미앱 상세(jsxDetail · 카드 클릭과 동일, JM-NDA 1회 확인 래퍼 포함) */
   function openItem(idx){
@@ -3180,12 +3354,16 @@ window.OFFICE_CONFIG = {
     var ov = t.closest("#hszTableModal");
     if (ov && t === ov){ closeModal(); return; }
     if (t.closest("#hszCmpBack") || t.closest("#hszCmpClose")){ e.preventDefault(); closeCmp(); return; }
+    if (t.closest("#hszDongCmpBack") || t.closest("#hszDongCmpClose")){ e.preventDefault(); closeDongCmp(); return; }
+    if (t.closest("#hszDongCmpSend")){ var dSend = t.closest("#hszDongCmpSend"); if (dSend && ST.dong){ dSend.setAttribute("href", dongSmsHref(ST.dong, dongRows().map(function(r){ return r.it; }))); } return; }
     if (t.closest("#hszCmpSend")){ if (!cartItems().length){ e.preventDefault(); return; } var cmpSendEl = t.closest("#hszCmpSend"), cmpHref = cartSmsHref(); if (cmpSendEl && cmpHref) cmpSendEl.setAttribute("href", cmpHref); return; }  /* sms: 링크 기본 동작 */
     if (t.closest("#hszCartClear")){ e.preventDefault(); CART = []; cartSave(); refreshRowButtons(); updateCartUI(); return; }
     if (t.closest("#hszCartCompare")){ e.preventDefault(); if (cartItems().length) openCmp(); return; }
     if (t.closest("#hszCartSend")){ if (!cartItems().length){ e.preventDefault(); return; } var sendEl = t.closest("#hszCartSend"), sendHref = cartSmsHref(); if (sendEl && sendHref) sendEl.setAttribute("href", sendHref); return; }  /* sms: 링크 기본 동작 */
+    if (t.closest("[data-hsz-dong-all]")){ e.preventDefault(); ST.dong = null; renderModal(); return; }
+    if (t.closest("[data-hsz-dong-cmp]")){ e.preventDefault(); openDongCmp(); return; }
     var djb = t.closest("#hszDongJump [data-hsz-dong]");
-    if (djb){ e.preventDefault(); jumpDong(djb.getAttribute("data-hsz-dong")); return; }
+    if (djb){ e.preventDefault(); var dv = djb.getAttribute("data-hsz-dong") || null; ST.dong = (dv && ST.dong !== dv) ? dv : null; renderModal(); return; }
     var ctb = t.closest("[data-hsz-cart]");
     if (ctb){ e.preventDefault(); cartToggle(parseInt(ctb.getAttribute("data-hsz-cart"), 10)); refreshRowButtons(); updateCartUI(); return; }
     var cx = t.closest("[data-hsz-complex]");
@@ -3209,6 +3387,7 @@ window.OFFICE_CONFIG = {
     }
     if (e.key === "Escape" && MS.open){
       if (MS.cmp){ closeCmp(); return; }
+      if (MS.dongCmp){ closeDongCmp(); return; }
       var d = document.getElementById("jsxDetail");
       if (d && d.style.display === "block") return;
       closeModal();
@@ -3219,13 +3398,15 @@ window.OFFICE_CONFIG = {
   window.HSZ = {
     render: render, pool: pool, open: openModal, close: closeModal,
     filter: function(cx, dl){ if (cx) ST.complex = cx; if (dl) ST.deal = dl; renderModal(); },
-    state: function(){ return { complex: ST.complex, deal: ST.deal, open: MS.open, cmp: MS.cmp, cart: CART.slice() }; },
+    filterDong: function(d){ ST.dong = d ? String(d) : null; renderModal(); },
+    dongCmp: openDongCmp, dongCmpClose: closeDongCmp,
+    state: function(){ return { complex: ST.complex, deal: ST.deal, dong: ST.dong, open: MS.open, cmp: MS.cmp, dongCmp: MS.dongCmp, cart: CART.slice() }; },
     cart: function(){ return cartItems(); },
     cartSms: function(){ return cartSmsHref(); },
     cartBody: function(){ return cartSmsBody(cartItems()); },
     cmp: openCmp, cmpClose: closeCmp, jump: jumpDong
   };
-  function init(){ cartLoad(); bindScroll(); updateCartUI(); render(); }
+  function init(){ cartLoad(); updateCartUI(); render(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
