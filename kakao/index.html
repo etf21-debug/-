@@ -1165,9 +1165,15 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
 .usm-btn:active{transform:translateY(1px)}
 .usm-btn:disabled{opacity:.5;cursor:default}
 .usm-btn.sm{padding:9px 10px;font-size:11.5px}
-.usm-status{margin:9px 0 0;min-height:16px;font-size:11.5px;font-weight:800;color:#C7DBD1;line-height:1.5;word-break:keep-all}
-.usm-status.err{color:#FFB4A8}
+.usm-status{margin:9px 0 0;min-height:16px;padding:9px 11px;border-radius:11px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.45);font-size:11.8px;font-weight:800;color:#FFEFC2;line-height:1.5;word-break:keep-all;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.usm-status:empty{display:none}
+.usm-status.err{color:#FFC9BE;border-color:rgba(255,140,120,.6);background:rgba(255,110,90,.16)}
 .usm-result{margin-top:9px;display:flex;flex-direction:column;gap:7px}
+.usm-sharenow{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;border:1.5px solid #B8962B;border-radius:13px;padding:15px 12px;background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);color:#2A2306;font-family:inherit;font-size:14px;font-weight:900;letter-spacing:-.02em;line-height:1.25;text-align:center;cursor:pointer;box-shadow:0 12px 24px -14px rgba(0,0,0,.8)}
+.usm-sharenow:active{transform:translateY(1px)}
+.usm-sharenow:disabled{opacity:.5;cursor:default}
+.usm-sharenow.pulse{animation:usmSharePulse 1.4s ease-out 3}
+@keyframes usmSharePulse{0%{box-shadow:0 0 0 0 rgba(243,216,120,.7)}70%{box-shadow:0 0 0 12px rgba(243,216,120,0)}100%{box-shadow:0 0 0 0 rgba(243,216,120,0)}}
 .usm-dl{display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;border-radius:11px;padding:12px 10px;font-size:12.5px;font-weight:900;background:#fff;color:#0D3B34;border:1.5px solid #D4AF37}
 .usm-copybox{width:100%;min-height:84px;box-sizing:border-box;border-radius:10px;border:1px solid rgba(212,175,55,.4);background:rgba(0,0,0,.28);color:#EAF2ED;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;font-weight:700;line-height:1.5;padding:8px;resize:vertical}
 .usm-note{margin:9px 0 0;font-size:10px;font-weight:700;color:#8FA3BE;line-height:1.55;word-break:keep-all}
@@ -3567,7 +3573,6 @@ window.pickFromPanel = function () {
 
 
 <!-- ══════════ 🎬 내 명의 우미린 쇼츠 제작 모달 (USM:START) ══════════ -->
-<!-- ══════════ 🎬 내 명의 우미린 쇼츠 제작 모달 (USM:START) ══════════ -->
 <div class="usm-ov" id="usmModal" hidden role="dialog" aria-modal="true" aria-labelledby="usmModalTitle">
   <div class="usm-box">
     <div class="usm-box-head">
@@ -3592,6 +3597,7 @@ window.pickFromPanel = function () {
       </div>
       <p class="usm-status" id="usmStatus" role="status">주제를 고르고 [▶️ 미리보기 (한국어 음성 안내)]로 확인한 뒤 [🎬 쇼츠 MP4 만들기 (저장)]을 눌러 주세요.</p>
       <div class="usm-result" id="usmResult" hidden>
+        <button type="button" class="usm-sharenow" id="usmShareNowBtn">📱 지금 갤러리·유튜브로 저장/공유하기</button>
         <a class="usm-dl" id="usmDlLink" download href="#">⬇️ 영상 파일 저장</a>
         <textarea id="usmCopyBox" class="usm-copybox" readonly aria-label="유튜브 업로드 문구 (제목·설명·태그)"></textarea>
         <button type="button" class="usm-btn sm" id="usmCopyBtn">📋 업로드 문구 복사</button>
@@ -4440,6 +4446,8 @@ window.pickFromPanel = function () {
   var curTopicId = "deposit";
   var animId = 0;
   var currentBlob = null, currentBlobUrl = "", currentFile = "", making = false, inited = false, booted = false;
+  var pendingShare = false;   /* MP4 없이 [📱 갤러리 저장/공유]를 누른 경우 → 자동 생성 후 결과 맨 위 큰 버튼 강조 */
+  var STATIC_P = 0.14;        /* 정지 화면 미리보기 시점 — 훅 장면이 100% 선명하게 보이는 지점(tl=2.1초) */
 
   function setStatus(msg, isErr){
     var el = $("usmStatus");
@@ -4487,7 +4495,7 @@ window.pickFromPanel = function () {
   }
   function redrawStatic(p){
     var ctx = canvasCtx();
-    if (ctx && activeOwner) drawFrame(ctx, p == null ? 0 : p, curTopicId, activeOwner);
+    if (ctx && activeOwner) drawFrame(ctx, p == null ? STATIC_P : p, curTopicId, activeOwner);
   }
   function setChipOn(id){
     var box = $("usmChips");
@@ -4511,8 +4519,9 @@ window.pickFromPanel = function () {
     curTopicId = topicById(id).id;
     setChipOn(curTopicId);
     stopAnim(); stopSpeech();
+    pendingShare = false;
     resetResult();
-    redrawStatic(0);
+    redrawStatic(STATIC_P);
     if (!silent){
       setStatus("주제를 바꿨습니다 — [▶️ 미리보기 (한국어 음성 안내)]로 확인한 뒤 [🎬 쇼츠 MP4 만들기 (저장)]을 눌러 주세요.");
     }
@@ -4562,7 +4571,8 @@ window.pickFromPanel = function () {
     if (!ov) return;
     if (topicId) setTopic(topicId, true);
     fillOwnerTexts();
-    redrawStatic(0);
+    pendingShare = false;
+    redrawStatic(STATIC_P);
     ov.hidden = false;
     try { document.documentElement.classList.add("umiLock"); } catch (e){}
     setStatus("주제를 고르고 [▶️ 미리보기 (한국어 음성 안내)]로 확인한 뒤 [🎬 쇼츠 MP4 만들기 (저장)]을 눌러 주세요.");
@@ -4572,6 +4582,7 @@ window.pickFromPanel = function () {
     var ov = $("usmModal");
     if (!ov || ov.hidden) return;
     stopAnim(); stopSpeech();
+    pendingShare = false;
     ov.hidden = true;
     try { document.documentElement.classList.remove("umiLock"); } catch (e){}
   }
@@ -4579,6 +4590,7 @@ window.pickFromPanel = function () {
   function preview(){
     if (!activeOwner) return;
     stopAnim(); stopSpeech();
+    pendingShare = false;
     resetResult();
     var ctx = canvasCtx();
     if (!ctx) return;
@@ -4597,7 +4609,7 @@ window.pickFromPanel = function () {
   }
 
   function setBusy(on){
-    var ids = ["usmPrevBtn", "usmMakeBtn", "usmShareBtn"];
+    var ids = ["usmPrevBtn", "usmMakeBtn", "usmShareBtn", "usmShareNowBtn"];
     for (var i = 0; i < ids.length; i++){ var b = $(ids[i]); if (b) b.disabled = !!on; }
     var mk = $("usmMakeBtn"); if (mk) mk.textContent = on ? "🎬 MP4 만드는 중…" : "🎬 쇼츠 MP4 만들기 (저장)";
   }
@@ -4622,7 +4634,16 @@ window.pickFromPanel = function () {
       var box = $("usmCopyBox");
       if (box) box.value = buildUploadText(topicId, activeOwner, linkFor(activeOwner)).text;
       var r = $("usmResult"); if (r) r.hidden = false;
-      setStatus("🎉 " + DUR + "초 " + res.ext.toUpperCase() + " 완성 (" + mb + "MB · " + W + "×" + H + ") — [📱 갤러리 저장/공유] 또는 [⬇️ 파일 저장]으로 저장하고 [📺 유튜브 업로드 바로가기]로 올려 보세요.");
+      var shareNow = $("usmShareNowBtn");
+      var wantShare = pendingShare;
+      pendingShare = false;
+      if (shareNow) shareNow.classList.toggle("pulse", !!wantShare);
+      if (wantShare){
+        setStatus("✅ " + DUR + "초 " + res.ext.toUpperCase() + " 완성 (" + mb + "MB · " + W + "×" + H + ") — 바로 아래 [📱 지금 갤러리·유튜브로 저장/공유하기] 버튼을 누르면 갤러리·유튜브 공유 창이 열립니다.");
+        try { if (shareNow) shareNow.focus({ preventScroll: true }); } catch (e){}
+      } else {
+        setStatus("🎉 " + DUR + "초 " + res.ext.toUpperCase() + " 완성 (" + mb + "MB · " + W + "×" + H + ") — [📱 지금 갤러리·유튜브로 저장/공유하기] 또는 [⬇️ 파일 저장]으로 저장하고 [📺 유튜브 업로드 바로가기]로 올려 보세요.");
+      }
       /* 자동 저장 다운로드 */
       try {
         var a = document.createElement("a");
@@ -4631,9 +4652,12 @@ window.pickFromPanel = function () {
         setTimeout(function(){ try { a.remove(); } catch (e){} }, 900);
       } catch (e){}
       redrawStatic(1);
-      try { r.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e){}
+      try { (r || $("usmStatus")).scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e){}
     }).catch(function(err){
+      pendingShare = false;
+      var sb0 = $("usmShareNowBtn"); if (sb0) sb0.classList.remove("pulse");
       setStatus("⚠️ " + (err && err.message ? err.message : "영상 생성에 실패했습니다."), true);
+      try { var st0 = $("usmStatus"); if (st0) st0.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e){}
     }).then(function(){ making = false; setBusy(false); });
   }
 
@@ -4644,19 +4668,34 @@ window.pickFromPanel = function () {
     try { return !!(file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })); } catch (e){ return false; }
   }
   function doShare(){
+    if (!activeOwner) return;
     if (!currentBlob){
-      setStatus("먼저 [🎬 쇼츠 MP4 만들기 (저장)]을 눌러 영상을 만들어 주세요.", true);
+      /* (A) MP4가 아직 없을 때: 오류로 멈추지 않고 즉시 자동 생성 → 결과 맨 위 큰 저장/공유 버튼 표시 */
+      if (making){
+        setStatus("🎬 MP4를 만드는 중입니다 — 끝나면 결과 영역 맨 위의 [📱 지금 갤러리·유튜브로 저장/공유하기] 버튼을 눌러 주세요.");
+        return;
+      }
+      pendingShare = true;
+      stopAnim(); stopSpeech();
+      setStatus("🎬 영상이 아직 없어 MP4를 먼저 자동으로 만듭니다… 잠시만 기다려 주세요.");
+      try { var st = $("usmStatus"); if (st) st.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e){}
+      doMake();
       return;
     }
+    shareCurrent();
+  }
+  function shareCurrent(){
     var file = fileFromBlob(currentBlob, currentFile);
     if (canShareFile(file)){
-      var ut = buildUploadText(curTopicId, activeOwner, linkFor(activeOwner));
-      navigator.share({ files: [file], title: ut.title, text: ut.text }).then(function(){
-        setStatus("📱 공유 시트에서 ‘사진’·‘갤러리’를 고르면 갤러리에 저장됩니다. 유튜브를 고르면 바로 업로드할 수 있습니다.");
-      }).catch(function(err){
-        if (err && err.name === "AbortError"){ setStatus("공유를 취소했습니다."); return; }
-        fallbackDownload();
-      });
+      /* (B) 안드로이드 갤러리·포토 앱 호환: 파일 단독으로만 전달 (title·text 등 긴 문자열 함께 넘기지 않음) */
+      try {
+        navigator.share({ files: [file] }).then(function(){
+          setStatus("📱 공유 시트에서 ‘사진’·‘갤러리’를 고르면 갤러리에 저장됩니다. 유튜브를 고르면 바로 업로드할 수 있습니다.");
+        }).catch(function(err){
+          if (err && err.name === "AbortError"){ setStatus("공유를 취소했습니다."); return; }
+          fallbackDownload();
+        });
+      } catch (e){ fallbackDownload(); }
     } else {
       fallbackDownload();
     }
@@ -4664,7 +4703,7 @@ window.pickFromPanel = function () {
   function fallbackDownload(){
     var dl = $("usmDlLink");
     if (dl && currentBlobUrl){ try { dl.click(); } catch (e){} }
-    setStatus("이 브라우저는 파일 공유를 지원하지 않아 [⬇️ 영상 파일 저장]으로 내려받습니다. 휴대폰 ‘내 파일 → 다운로드’ 폴더에 저장됩니다.", false);
+    setStatus("이 브라우저에서는 공유 시트를 열 수 없어 영상 파일을 내려받았습니다. 인앱 브라우저에서는 우측 상단 ⋮ → 다른 브라우저(삼성 인터넷·크롬)로 열기 후 저장하거나, 내 파일 → 다운로드 폴더를 확인해 주세요.", false);
   }
 
   function onYtClick(e){
@@ -4677,7 +4716,7 @@ window.pickFromPanel = function () {
       if (canShareFile(file)){
         try {
           e.preventDefault();
-          navigator.share({ files: [file], title: ut.title, text: ut.text }).then(function(){
+          navigator.share({ files: [file] }).then(function(){
             setStatus("📺 공유 시트에서 YouTube를 고르면 업로드 화면으로 이동합니다. 제목·설명·태그는 클립보드에 복사했습니다.");
           }).catch(function(err){
             if (err && err.name === "AbortError"){ setStatus("공유를 취소했습니다. 제목·설명·태그는 클립보드에 복사했습니다."); return; }
@@ -4744,7 +4783,7 @@ window.pickFromPanel = function () {
     if (mk) mk.hidden = false;
     if (feed && mk && feed !== mk) feed.hidden = true;   /* 메인 ?p=/독립본: 타인 명의 피드 섹션 숨김 (하위 8곳은 섹션 자체가 제작기) */
     fillOwnerTexts();
-    redrawStatic(0);
+    redrawStatic(STATIC_P);
     loadMyYt(owner);
   }
 
@@ -4774,6 +4813,7 @@ window.pickFromPanel = function () {
     var pv = $("usmPrevBtn"); if (pv) pv.addEventListener("click", preview);
     var mk = $("usmMakeBtn"); if (mk) mk.addEventListener("click", doMake);
     var sh = $("usmShareBtn"); if (sh) sh.addEventListener("click", doShare);
+    var sn = $("usmShareNowBtn"); if (sn) sn.addEventListener("click", doShare);
     var yt = $("usmYtBtn"); if (yt) yt.addEventListener("click", onYtClick);
     var cp = $("usmCopyBtn"); if (cp) cp.addEventListener("click", function(){
       var box = $("usmCopyBox");
