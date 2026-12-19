@@ -241,7 +241,7 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
 </style>
 <style id="umiShortsStyle">
 /* ===== 🎬 내 명의 우미린 쇼츠 만들기 (USM) — 딥 에메랄드/네이비 × 샴페인 골드 ===== */
-.usm-sec[hidden],.usm-ov[hidden],.usm-result[hidden],.usm-myyt[hidden]{display:none!important}
+.usm-sec[hidden],.usm-ov[hidden],.usm-lb[hidden],.usm-result[hidden],.usm-myyt[hidden],.usm-gal-rail[hidden],.usm-gal-empty[hidden]{display:none!important}
 .ush-sec{position:relative;background:radial-gradient(520px 240px at 88% 0%,rgba(212,175,55,.20),transparent 68%),linear-gradient(160deg,#07241F,#0B322B 46%,#0D3B34 78%,#124A3F);color:#F4F0E2;padding:32px 0 28px;border-top:3px solid #D4AF37;border-bottom:1px solid rgba(212,175,55,.35);overflow:hidden}
 .ush-sec::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(212,175,55,.05) 0 1px,transparent 1px 14px);pointer-events:none}
 .ush-sec .wrap{position:relative}
@@ -266,6 +266,44 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
 .usm-go{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;border:1.5px solid #B8962B;border-radius:13px;padding:14px 16px;background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);color:#2A2306;font-family:inherit;font-size:15px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 12px 24px -14px rgba(0,0,0,.8)}
 .usm-go:active{transform:translateY(1px)}
 .usm-ownerline{margin:8px 0 0;font-size:11.5px;font-weight:800;color:#E8CE86;line-height:1.55;word-break:keep-all}
+
+/* 📺 내 쇼츠 갤러리 (IndexedDB 로컬 MP4 + 유튜브 쇼츠) */
+.usm-gal{margin-top:14px;padding:12px 11px 11px;border:1px solid rgba(212,175,55,.45);border-radius:16px;background:linear-gradient(180deg,rgba(0,0,0,.26),rgba(0,0,0,.12));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.usm-gal-head{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;margin-bottom:9px}
+.usm-gal-h{font-size:13.5px;font-weight:900;color:#FFEFC2;letter-spacing:-.02em;line-height:1.3}
+.usm-gal-cnt{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);color:#2A2306;font-size:10px;font-weight:900;letter-spacing:0;vertical-align:middle}
+.usm-gal-cnt:empty{display:none}
+.usm-gal-hint{font-size:10px;font-weight:800;color:#8FA3BE}
+.usm-gal-rail{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.usm-gal-card{flex:0 0 auto;width:132px;display:flex;flex-direction:column;padding:0;border:1.5px solid rgba(212,175,55,.55);border-radius:13px;overflow:hidden;background:#0B1830;color:#FFF4D2;text-decoration:none;font-family:inherit;text-align:left;cursor:pointer;scroll-snap-align:start;box-shadow:0 8px 18px -12px rgba(0,0,0,.9)}
+.usm-gal-card:active{transform:scale(.985)}
+.usm-gal-card:focus-visible{outline:2px solid #F3D878;outline-offset:2px}
+.usm-gal-thumb{position:relative;display:block;width:100%;aspect-ratio:9/16;background:#000;overflow:hidden}
+.usm-gal-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.usm-gal-nothumb{display:grid;place-items:center;width:100%;height:100%;font-size:34px;background:linear-gradient(160deg,#0F1E36,#0A332B)}
+.usm-gal-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:3px;padding:5px 9px;border-radius:999px;border:1px solid rgba(243,216,120,.85);background:rgba(4,12,10,.74);color:#FFEFC2;font-style:normal;font-size:10px;font-weight:900;white-space:nowrap;pointer-events:none}
+.usm-gal-badge{position:absolute;left:6px;top:6px;padding:2px 6px;border-radius:999px;background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);color:#2A2306;font-style:normal;font-size:9px;font-weight:900;line-height:1.3;pointer-events:none}
+.usm-gal-badge.yt{background:#FF0033;color:#fff}
+.usm-gal-t{display:-webkit-box;padding:7px 7px 0;font-size:10.6px;font-weight:800;line-height:1.35;color:#FFF4D2;word-break:keep-all;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:29px}
+.usm-gal-m{display:block;padding:4px 7px 8px;font-size:9.3px;font-weight:800;color:#8FA3BE;letter-spacing:.01em}
+.usm-gal-empty{margin:2px 0 0;padding:14px 12px;border:1.5px dashed rgba(212,175,55,.5);border-radius:12px;background:rgba(212,175,55,.07);color:#FFEFC2;font-size:11.8px;font-weight:800;line-height:1.55;text-align:center;word-break:keep-all}
+
+/* 📺 내 쇼츠 갤러리 — 인앱 재생 라이트박스 */
+.usm-lb{position:fixed;inset:0;z-index:10099;display:flex;align-items:flex-start;justify-content:center;padding:10px;background:rgba(2,8,7,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-y:auto}
+.usm-lb-box{width:100%;max-width:400px;margin:8px auto 24px;display:flex;flex-direction:column;background:linear-gradient(170deg,#0C372F,#082923 70%,#06201B);border:2px solid #D4AF37;border-radius:20px;overflow:hidden;color:#F4F0E2;box-shadow:0 30px 70px -20px rgba(0,0,0,.9)}
+.usm-lb-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:rgba(212,175,55,.12);border-bottom:1px solid rgba(212,175,55,.32)}
+.usm-lb-head b{font-size:13px;font-weight:900;color:#FFF0BE;letter-spacing:-.02em;line-height:1.3}
+.usm-lb-stage{display:flex;justify-content:center;background:#000}
+.usm-lb-stage video{display:block;width:auto;max-width:100%;height:min(56vh,600px,calc((100vw - 44px) * 16 / 9));aspect-ratio:9/16;background:#000;object-fit:contain}
+.usm-lb-body{padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
+.usm-lb-title{font-size:12.5px;font-weight:900;color:#FFF4D2;line-height:1.4;word-break:keep-all}
+.usm-lb-meta{margin-top:3px;font-size:10.5px;font-weight:800;color:#8FA3BE;line-height:1.4}
+.usm-lb-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.usm-lb-btns .usm-btn{font-size:12px}
+.usm-lb-btns .usm-btn.wide{grid-column:1 / -1}
+.usm-lb-btns .usm-btn.arm{background:linear-gradient(180deg,#7A1F1F,#4A1010);border-color:#FF8C78;color:#FFE4DE}
+.usm-lb-status{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.45);font-size:11px;font-weight:800;color:#FFEFC2;line-height:1.5;word-break:keep-all}
+.usm-lb-status:empty{display:none}
 
 /* 본인 유튜브 쇼츠 (관리자에서 입력한 sg-shorts.json — 본인 slug만) */
 .usm-myyt{margin-top:14px;padding:11px;border:1px solid rgba(212,175,55,.42);border-radius:14px;background:rgba(0,0,0,.18)}
@@ -722,7 +760,7 @@ try{
 </header>
 
   <!-- ── 📺 매일 업로드 영상(우미린 분양 쇼츠) 갤러리 : 히어로 바로 아래 ── -->
-    <!-- ══════════ 🎬 내 명의 우미린 쇼츠 만들기 (UMISHORTS:START) — 2026-12-19
+      <!-- ══════════ 🎬 내 명의 우미린 쇼츠 만들기 (UMISHORTS:START) — 2026-12-19
        · 타인 명의 외부 쇼츠 피드 제거 → 페이지 담당자 본인 명의 쇼츠 제작 전용
        · 표준 720×1280 · 15fps · H.264(avc1) · faststart MP4 ══════════ -->
   <section id="umiShorts" class="ush-sec usm-sec" aria-labelledby="ushTitle">
@@ -744,9 +782,13 @@ try{
         <button type="button" class="usm-go" id="usmOpenBtn">🎬 내 명의 우미린 쇼츠 만들기</button>
       </div>
       <p class="usm-ownerline" id="usmOwnerLine">담당 정보</p>
-      <div class="usm-myyt" id="usmMyYt" hidden>
-        <div class="usm-myyt-h">📺 <span data-usm-fill="name">담당자</span>의 유튜브 쇼츠</div>
-        <div class="usm-myyt-rail" id="usmMyYtRail"></div>
+      <div class="usm-gal" id="usmMyGallery" aria-label="내 쇼츠 갤러리">
+        <div class="usm-gal-head">
+          <div class="usm-gal-h">📺 내 쇼츠 갤러리<span class="usm-gal-cnt" id="usmMyGalCount"></span></div>
+          <span class="usm-gal-hint">카드를 누르면 이 화면에서 바로 재생</span>
+        </div>
+        <div class="usm-gal-rail" id="usmGalRail" hidden></div>
+        <div class="usm-gal-empty" id="usmMyGalEmpty">위에서 [쇼츠 MP4 만들기]를 누르면 만든 영상이 이곳에 바로 저장되어 재생됩니다</div>
       </div>
       <p class="ush-note">※ 이 영상은 <b data-usm-fill="name">담당자</b> 본인 명의 홍보용이며, 2026.4.24 입주자모집공고 기준 사실만 담았습니다. 잔여 동·호와 계약 조건은 계약 상황에 따라 달라질 수 있습니다.</p>
     </div>
@@ -1492,11 +1534,36 @@ try{
         <a class="usm-dl" id="usmDlLink" download href="#">⬇️ 영상 파일 저장</a>
         <textarea id="usmCopyBox" class="usm-copybox" readonly aria-label="유튜브 업로드 문구 (제목·설명·태그)"></textarea>
         <button type="button" class="usm-btn sm" id="usmCopyBtn">📋 업로드 문구 복사</button>
+        <button type="button" class="usm-btn sm" id="usmGoGallery">📺 내 쇼츠 갤러리에서 보기</button>
       </div>
       <p class="usm-note">※ 720×1280 · H.264(avc1) · faststart MP4 — 안드로이드 갤러리·유튜브 앱 호환. 미리보기의 한국어 음성은 기기 음성 합성으로 재생되며 저장 영상에는 음성이 포함되지 않습니다.</p>
     </div>
   </div>
 </div>
+
+<!-- ══════════ 📺 내 쇼츠 갤러리 인앱 재생 라이트박스 (USM:LB:START) ══════════ -->
+<div class="usm-lb" id="usmLightbox" hidden role="dialog" aria-modal="true" aria-labelledby="usmLbTitle">
+  <div class="usm-lb-box">
+    <div class="usm-lb-head">
+      <b>📺 내 쇼츠 갤러리 · 바로 재생</b>
+      <button type="button" class="usm-x" id="usmLbClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="usm-lb-stage">
+      <video id="usmLbVideo" controls autoplay playsinline webkit-playsinline preload="metadata" aria-label="내 쇼츠 영상"></video>
+    </div>
+    <div class="usm-lb-body">
+      <div class="usm-lb-title" id="usmLbTitle">내 쇼츠</div>
+      <div class="usm-lb-meta" id="usmLbMeta"></div>
+      <div class="usm-lb-btns">
+        <button type="button" class="usm-btn gold wide" id="usmLbShare">📱 갤러리·유튜브 공유</button>
+        <a class="usm-btn" id="usmLbDl" download href="#">⬇️ 파일 저장</a>
+        <button type="button" class="usm-btn" id="usmLbDel">🗑️ 삭제</button>
+      </div>
+      <p class="usm-lb-status" id="usmLbStatus" role="status"></p>
+    </div>
+  </div>
+</div>
+<!-- ══════════ 📺 내 쇼츠 갤러리 인앱 재생 라이트박스 (USM:LB:END) ══════════ -->
 <!-- ══════════ 🎬 내 명의 우미린 쇼츠 제작 모달 (USM:END) ══════════ -->
 <script id="usmOwner">window.USM_OWNER = {"slug": "goldrich", "office": "골드리치공인중개사사무소", "owner": "김태경", "role": "대표", "mobile": "010-2767-3525", "tel": "061-691-1111", "regNo": "가4110-593", "theme": "emerald"};</script>
 <script id="usmMp4Muxer">
@@ -2339,6 +2406,13 @@ try{
   var currentBlob = null, currentBlobUrl = "", currentFile = "", making = false, inited = false, booted = false;
   var pendingShare = false;   /* MP4 없이 [📱 갤러리 저장/공유]를 누른 경우 → 자동 생성 후 결과 맨 위 큰 버튼 강조 */
   var STATIC_P = 0.14;        /* 정지 화면 미리보기 시점 — 훅 장면이 100% 선명하게 보이는 지점(tl=2.1초) */
+  /* 📺 IndexedDB 로컬 쇼츠 갤러리 (wangpro_usm_local_shorts_v1) */
+  var GAL_DB = "wangpro_usm_local_shorts_v1";
+  var GAL_STORE = "shorts";
+  var GAL_MAX = 12;                                  /* 담당자(slug)별 최근 12편 유지 */
+  var GAL_MAX_BYTES = 60 * 1024 * 1024;              /* 담당자별 최대 60MB (초과 시 오래된 것부터 정리) */
+  var localRecords = [], gallerySeq = 0, savePromise = Promise.resolve();
+  var lbRecord = null, lbUrl = "", lbDelArmed = false, lbDelTimer = 0;
 
   function setStatus(msg, isErr){
     var el = $("usmStatus");
@@ -2474,8 +2548,15 @@ try{
     if (!ov || ov.hidden) return;
     stopAnim(); stopSpeech();
     pendingShare = false;
+    var lb0 = $("usmLightbox");
+    if (lb0 && !lb0.hidden) closeLightbox();
     ov.hidden = true;
     try { document.documentElement.classList.remove("umiLock"); } catch (e){}
+    if (activeOwner){
+      /* 방금 만든 MP4 가 IndexedDB 저장을 마친 뒤 본문 갤러리에 바로 반영되도록 재조회 */
+      loadGallery(activeOwner);
+      savePromise.then(function(){ if (activeOwner) loadGallery(activeOwner); }).catch(function(){});
+    }
   }
 
   function preview(){
@@ -2544,6 +2625,15 @@ try{
       } catch (e){}
       redrawStatic(1);
       try { (r || $("usmStatus")).scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e){}
+      /* 📺 IndexedDB 내 쇼츠 갤러리에 자동 저장 → 본문 갤러리 즉시 갱신 */
+      var ownerSnap = activeOwner;
+      savePromise = saveLocalShort(ownerSnap, topicId, res.blob).then(function(rec){
+        var st = $("usmStatus");
+        if (st && rec && st.textContent.indexOf("내 쇼츠 갤러리") < 0){
+          st.textContent = st.textContent + " — 📺 내 쇼츠 갤러리에 자동 저장됨";
+        }
+        return loadGallery(ownerSnap);
+      }).catch(function(){ /* IndexedDB 미지원·실패 시에도 파일 저장·공유는 그대로 가능 */ });
     }).catch(function(err){
       pendingShare = false;
       var sb0 = $("usmShareNowBtn"); if (sb0) sb0.classList.remove("pulse");
@@ -2634,37 +2724,315 @@ try{
     if (/^[A-Za-z0-9_-]{11}$/.test(v)) return v;
     return "";
   }
-  function loadMyYt(owner){
-    var wrap = $("usmMyYt");
-    if (!wrap || !owner || !owner.slug) return;
+  /* ───────────────────────── 📺 내 쇼츠 갤러리 (IndexedDB 로컬 MP4 + sg-shorts.json 유튜브) ───────────────────────── */
+  function slugOf(owner){ return (owner && owner.slug) ? String(owner.slug) : "main"; }
+  function fmtBytes(n){
+    n = Number(n) || 0;
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + "MB";
+    if (n >= 1024) return Math.round(n / 1024) + "KB";
+    return n + "B";
+  }
+  function fmtDate(ts){
     try {
-      fetch("https://wangpro.kr/sg-shorts.json?v=" + Date.now(), { cache: "no-store" })
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(o){
-          var arr = o && o.items ? o.items[owner.slug] : null;
-          if (!arr || !arr.length) return;
-          var out = [], seen = {};
-          for (var i = 0; i < arr.length; i++){
-            var it = arr[i];
-            var id = parseYtId(typeof it === "string" ? it : (it && (it.id || it.url || it.videoId)));
-            if (!id || seen[id]) continue;
-            seen[id] = 1;
-            out.push({ id: id, title: (it && typeof it === "object" && it.title) ? String(it.title).slice(0, 80) : "내 유튜브 쇼츠" });
+      var d = new Date(ts);
+      return pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    } catch (e){ return ""; }
+  }
+  function idbOpen(){
+    return new Promise(function(resolve, reject){
+      try {
+        if (!window.indexedDB){ reject(new Error("IndexedDB unavailable")); return; }
+        var req = indexedDB.open(GAL_DB, 1);
+        req.onupgradeneeded = function(){
+          var db = req.result;
+          if (!db.objectStoreNames.contains(GAL_STORE)){
+            var st = db.createObjectStore(GAL_STORE, { keyPath: "id" });
+            try { st.createIndex("slug", "slug", { unique: false }); } catch (e){}
           }
-          if (!out.length) return;
-          var rail = $("usmMyYtRail");
-          if (!rail) return;
-          var html = "";
-          for (var j = 0; j < out.length; j++){
-            html += '<a class="usm-myyt-card" href="https://www.youtube.com/shorts/' + esc(out[j].id) + '" target="_blank" rel="noopener">' +
-              '<img src="https://img.youtube.com/vi/' + esc(out[j].id) + '/hqdefault.jpg" alt="' + esc(out[j].title) + ' 유튜브 쇼츠 썸네일" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
-              '<span>' + esc(out[j].title) + '</span></a>';
-          }
-          rail.innerHTML = html;
-          wrap.hidden = false;
-        })
-        .catch(function(){ /* 본인 영상 없음 — 아무것도 표시하지 않음 */ });
+        };
+        req.onsuccess = function(){ resolve(req.result); };
+        req.onerror = function(){ reject(req.error || new Error("IndexedDB error")); };
+        req.onblocked = function(){ reject(new Error("IndexedDB blocked")); };
+      } catch (e){ reject(e); }
+    });
+  }
+  function idbAll(){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction(GAL_STORE, "readonly");
+        var st = tx.objectStore(GAL_STORE);
+        if (typeof st.getAll === "function"){
+          var req = st.getAll();
+          req.onsuccess = function(){ resolve(req.result || []); };
+          req.onerror = function(){ reject(req.error || new Error("IndexedDB read failed")); };
+        } else {
+          var out = [], cur = st.openCursor();
+          cur.onsuccess = function(){
+            var c = cur.result;
+            if (c){ out.push(c.value); c.continue(); } else resolve(out);
+          };
+          cur.onerror = function(){ reject(cur.error || new Error("IndexedDB read failed")); };
+        }
+      });
+    });
+  }
+  function idbPut(rec){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction(GAL_STORE, "readwrite");
+        tx.objectStore(GAL_STORE).put(rec);
+        tx.oncomplete = function(){ resolve(rec); };
+        tx.onerror = function(){ reject(tx.error || new Error("IndexedDB save failed")); };
+        tx.onabort = function(){ reject(tx.error || new Error("IndexedDB save aborted")); };
+      });
+    });
+  }
+  function idbDel(id){
+    return idbOpen().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction(GAL_STORE, "readwrite");
+        tx.objectStore(GAL_STORE).delete(id);
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ reject(tx.error || new Error("IndexedDB delete failed")); };
+      });
+    });
+  }
+  function idbTrim(slug){
+    return idbAll().then(function(all){
+      var mine = (all || []).filter(function(r){ return r && r.slug === slug; })
+        .sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+      var del = [], bytes = 0;
+      for (var i = 0; i < mine.length; i++){
+        bytes += Number(mine[i].size) || 0;
+        if (i >= GAL_MAX || (i > 0 && bytes > GAL_MAX_BYTES)) del.push(mine[i].id);
+      }
+      if (!del.length) return 0;
+      return idbOpen().then(function(db){
+        return new Promise(function(resolve){
+          var tx = db.transaction(GAL_STORE, "readwrite");
+          var st = tx.objectStore(GAL_STORE);
+          for (var j = 0; j < del.length; j++) st.delete(del[j]);
+          tx.oncomplete = function(){ resolve(del.length); };
+          tx.onerror = function(){ resolve(0); };
+        });
+      });
+    }).catch(function(){ return 0; });
+  }
+
+  /* 첫 훅 프레임(p=STATIC_P)을 9:16 썸네일 DataURL로 생성 */
+  function makeShortThumb(topicId, ownerArg){
+    try {
+      var owner = normalizeOwner(ownerArg || activeOwner);
+      var c = document.createElement("canvas");
+      c.width = 360; c.height = 640;
+      var x = c.getContext("2d");
+      if (!x) return "";
+      x.save();
+      x.scale(c.width / W, c.height / H);
+      drawFrame(x, STATIC_P, topicId, owner);
+      x.restore();
+      var url = c.toDataURL("image/jpeg", 0.82);
+      return (url && url.indexOf("data:image") === 0) ? url : "";
+    } catch (e){ return ""; }
+  }
+
+  function saveLocalShort(ownerArg, topicId, blob){
+    var owner = normalizeOwner(ownerArg || activeOwner);
+    var slug = slugOf(owner);
+    var T = topicById(topicId);
+    var nm = owner.name || owner.office || "";
+    var title = String(T.ytTitle || T.chip || "내 쇼츠").replace(/\{name\}/g, nm).split("｜")[0].trim() || T.chip;
+    var rec = {
+      id: slug + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7),
+      slug: slug,
+      topicId: T.id,
+      title: title.slice(0, 90),
+      tag: T.tag || "",
+      createdAt: Date.now(),
+      size: blob.size,
+      blob: blob,
+      thumb: makeShortThumb(T.id, owner),
+      file: "umilynn_shorts_" + (owner.slug || "my") + "_" + T.id + ".mp4",
+      w: W, h: H, dur: DUR
+    };
+    return idbPut(rec).then(function(){
+      return idbTrim(slug);
+    }).then(function(){
+      return rec;
+    });
+  }
+
+  function loadGallery(owner){
+    var wrap = $("usmMyGallery");
+    if (!wrap || !owner) return Promise.resolve();
+    var slug = slugOf(owner);
+    var seq = ++gallerySeq;
+    var rail = $("usmGalRail");
+    var empty = $("usmMyGalEmpty");
+    var cnt = $("usmMyGalCount");
+    var locDone = idbAll().then(function(all){
+      return (all || []).filter(function(r){ return r && r.slug === slug; })
+        .sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+    }).catch(function(){ return []; });
+    var ytDone = fetch("https://wangpro.kr/sg-shorts.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(o){
+        var arr = o && o.items ? o.items[slug] : null;
+        if (!arr || !arr.length) return [];
+        var out = [], seen = {};
+        for (var i = 0; i < arr.length; i++){
+          var it = arr[i];
+          var id = parseYtId(typeof it === "string" ? it : (it && (it.id || it.url || it.videoId)));
+          if (!id || seen[id]) continue;
+          seen[id] = 1;
+          out.push({ id: id, title: (it && typeof it === "object" && it.title) ? String(it.title).slice(0, 80) : "내 유튜브 쇼츠" });
+        }
+        return out;
+      }).catch(function(){ return []; });
+    return Promise.all([locDone, ytDone]).then(function(res){
+      if (seq !== gallerySeq) return;
+      var loc = res[0] || [], yts = res[1] || [];
+      localRecords = loc;
+      var html = "";
+      for (var i = 0; i < loc.length; i++){
+        var r = loc[i];
+        var thumb = r.thumb
+          ? '<img src="' + esc(r.thumb) + '" alt="' + esc(r.title) + ' 영상 썸네일" loading="lazy" decoding="async">'
+          : '<span class="usm-gal-nothumb" aria-hidden="true">🎬</span>';
+        html += '<button type="button" class="usm-gal-card usm-gal-local" data-usm-local="' + esc(r.id) + '" aria-label="' + esc(r.title) + ' — 바로 재생">' +
+          '<span class="usm-gal-thumb">' + thumb +
+            '<i class="usm-gal-badge">📱 내 MP4</i>' +
+            '<em class="usm-gal-play">▶️ 바로 재생</em>' +
+          '</span>' +
+          '<span class="usm-gal-t">' + esc(r.title) + '</span>' +
+          '<span class="usm-gal-m">' + esc(fmtDate(r.createdAt)) + ' · ' + esc(fmtBytes(r.size)) + '</span>' +
+        '</button>';
+      }
+      for (var j = 0; j < yts.length; j++){
+        html += '<a class="usm-gal-card" href="https://www.youtube.com/shorts/' + esc(yts[j].id) + '" target="_blank" rel="noopener">' +
+          '<span class="usm-gal-thumb">' +
+            '<img src="https://img.youtube.com/vi/' + esc(yts[j].id) + '/hqdefault.jpg" alt="' + esc(yts[j].title) + ' 유튜브 쇼츠 썸네일" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+            '<i class="usm-gal-badge yt">▶ YouTube</i>' +
+            '<em class="usm-gal-play">▶️ 바로 재생</em>' +
+          '</span>' +
+          '<span class="usm-gal-t">' + esc(yts[j].title) + '</span>' +
+          '<span class="usm-gal-m">유튜브 쇼츠</span>' +
+        '</a>';
+      }
+      if (rail){
+        rail.innerHTML = html;
+        rail.hidden = (loc.length + yts.length) === 0;
+      }
+      if (empty) empty.hidden = loc.length > 0;
+      if (cnt) cnt.textContent = (loc.length + yts.length) ? ("내 MP4 " + loc.length + " · 유튜브 " + yts.length) : "";
+    }).catch(function(){ /* 렌더 실패 — 섹션·안내 박스는 그대로 유지 */ });
+  }
+
+  /* ───────────────────────── 📺 인앱 재생 라이트박스 ───────────────────────── */
+  function findLocal(id){
+    for (var i = 0; i < localRecords.length; i++) if (localRecords[i].id === id) return localRecords[i];
+    return null;
+  }
+  function resetDelBtn(){
+    var b = $("usmLbDel");
+    if (b){ b.classList.remove("arm"); b.textContent = "🗑️ 삭제"; }
+    lbDelArmed = false;
+    if (lbDelTimer){ clearTimeout(lbDelTimer); lbDelTimer = 0; }
+  }
+  function revokeLbUrl(){
+    if (lbUrl){ try { URL.revokeObjectURL(lbUrl); } catch (e){} lbUrl = ""; }
+  }
+  function openLightbox(id){
+    var rec = findLocal(id);
+    var lb = $("usmLightbox");
+    if (!rec || !rec.blob || !lb) return;
+    var v = $("usmLbVideo");
+    revokeLbUrl();
+    lbRecord = rec;
+    resetDelBtn();
+    lbUrl = URL.createObjectURL(rec.blob);
+    if (v){
+      try { v.pause(); } catch (e){}
+      v.src = lbUrl;
+      try { v.poster = rec.thumb || ""; } catch (e){}
+      try { v.load(); } catch (e){}
+    }
+    var t = $("usmLbTitle");
+    if (t) t.textContent = rec.title || "내 쇼츠";
+    var mm = $("usmLbMeta");
+    if (mm) mm.textContent = fmtDate(rec.createdAt) + " · " + fmtBytes(rec.size) + " · " + W + "×" + H + " H.264 MP4" + (rec.tag ? " · " + rec.tag : "");
+    var dl = $("usmLbDl");
+    if (dl){ dl.href = lbUrl; dl.download = rec.file || ("umilynn_shorts_" + (rec.topicId || "my") + ".mp4"); }
+    var st = $("usmLbStatus"); if (st) st.textContent = "";
+    lb.hidden = false;
+    try { document.documentElement.classList.add("umiLock"); } catch (e){}
+    try {
+      if (v){
+        var p = v.play();
+        if (p && p.catch) p.catch(function(){ /* 자동 재생이 막히면 controls 로 바로 재생 */ });
+      }
     } catch (e){}
+  }
+  function closeLightbox(){
+    var lb = $("usmLightbox");
+    if (!lb || lb.hidden) return;
+    var v = $("usmLbVideo");
+    if (v){
+      try { v.pause(); } catch (e){}
+      try { v.removeAttribute("src"); } catch (e){}
+      try { v.load(); } catch (e){}
+    }
+    revokeLbUrl();
+    lb.hidden = true;
+    lbRecord = null;
+    resetDelBtn();
+    var mv = $("usmModal");
+    if (!(mv && !mv.hidden)){
+      try { document.documentElement.classList.remove("umiLock"); } catch (e){}
+    }
+  }
+  function lbFallbackDownload(st){
+    var dl = $("usmLbDl");
+    if (dl && lbUrl){ try { dl.click(); } catch (e){} }
+    if (st) st.textContent = "이 브라우저에서는 공유 시트를 열 수 없어 영상 파일을 내려받았습니다. 인앱 브라우저에서는 우측 상단 ⋮ → 다른 브라우저(삼성 인터넷·크롬)로 열기 후 저장하거나, 내 파일 → 다운로드 폴더를 확인해 주세요.";
+  }
+  function onLbShare(){
+    if (!lbRecord || !lbRecord.blob) return;
+    var st = $("usmLbStatus");
+    var file = fileFromBlob(lbRecord.blob, lbRecord.file || ("umilynn_shorts_" + (lbRecord.topicId || "my") + ".mp4"));
+    if (canShareFile(file)){
+      /* 안드로이드 갤러리·유튜브 앱 호환: 파일 단독 { files: [file] } */
+      try {
+        navigator.share({ files: [file] }).then(function(){
+          if (st) st.textContent = "📱 공유 시트에서 ‘사진’·‘갤러리’를 고르면 갤러리에 저장됩니다. 유튜브를 고르면 바로 업로드할 수 있습니다.";
+        }).catch(function(err){
+          if (err && err.name === "AbortError"){ if (st) st.textContent = "공유를 취소했습니다."; return; }
+          lbFallbackDownload(st);
+        });
+      } catch (e){ lbFallbackDownload(st); }
+    } else lbFallbackDownload(st);
+  }
+  function onLbDelete(){
+    if (!lbRecord) return;
+    var b = $("usmLbDel");
+    var st = $("usmLbStatus");
+    if (!lbDelArmed){
+      lbDelArmed = true;
+      if (b){ b.classList.add("arm"); b.textContent = "⚠️ 한 번 더 누르면 삭제"; }
+      if (lbDelTimer) clearTimeout(lbDelTimer);
+      lbDelTimer = setTimeout(resetDelBtn, 4000);
+      return;
+    }
+    var id = lbRecord.id;
+    resetDelBtn();
+    if (st) st.textContent = "🗑️ 갤러리에서 삭제하는 중…";
+    idbDel(id).then(function(){
+      var own = activeOwner;
+      closeLightbox();
+      if (own) loadGallery(own);
+    }).catch(function(){
+      if (st) st.textContent = "삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    });
   }
 
   function activate(owner){
@@ -2675,7 +3043,7 @@ try{
     if (feed && mk && feed !== mk) feed.hidden = true;   /* 메인 ?p=/독립본: 타인 명의 피드 섹션 숨김 (하위 8곳은 섹션 자체가 제작기) */
     fillOwnerTexts();
     redrawStatic(STATIC_P);
-    loadMyYt(owner);
+    loadGallery(owner);
   }
 
   function bind(){
@@ -2700,7 +3068,31 @@ try{
     if (close) close.addEventListener("click", closeModal);
     var ov = $("usmModal");
     if (ov) ov.addEventListener("click", function(e){ if (e.target === ov) closeModal(); });
-    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeModal(); });
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape") return;
+      var lbK = $("usmLightbox");
+      if (lbK && !lbK.hidden){ closeLightbox(); return; }
+      closeModal();
+    });
+    /* 📺 내 쇼츠 갤러리 카드 → 인앱 재생 라이트박스 */
+    var gal = $("usmGalRail");
+    if (gal) gal.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-usm-local]") : null;
+      if (!b) return;
+      e.preventDefault();
+      openLightbox(b.getAttribute("data-usm-local"));
+    });
+    var lbClose = $("usmLbClose"); if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    var lbOv = $("usmLightbox");
+    if (lbOv) lbOv.addEventListener("click", function(e){ if (e.target === lbOv) closeLightbox(); });
+    var lbShare = $("usmLbShare"); if (lbShare) lbShare.addEventListener("click", onLbShare);
+    var lbDel = $("usmLbDel"); if (lbDel) lbDel.addEventListener("click", onLbDelete);
+    var goGal = $("usmGoGallery");
+    if (goGal) goGal.addEventListener("click", function(){
+      closeModal();
+      var g = $("usmMyGallery");
+      if (g){ try { g.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e){} }
+    });
     var pv = $("usmPrevBtn"); if (pv) pv.addEventListener("click", preview);
     var mk = $("usmMakeBtn"); if (mk) mk.addEventListener("click", doMake);
     var sh = $("usmShareBtn"); if (sh) sh.addEventListener("click", doShare);
