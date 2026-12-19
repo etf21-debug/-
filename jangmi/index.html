@@ -2346,6 +2346,19 @@ window.OFFICE_CONFIG = {
 </div>
 <!-- 🏷️ 분양 배너 (PRESALE:END) -->
 <div class="wrap">
+<!-- ⑤ 🔔 찾는 매물 급매 나오면 먼저 연락받기 (힐스테이트 입주장 전용관 슬림 배너 바로 위) -->
+  <section class="section" id="alertSec" aria-label="찾는 매물 급매 알림 신청" style="padding:14px 0 2px">
+  <!-- JMC:BANNER:START -->
+    <button class="jmc-banner" type="button" id="jmcAlertBanner" aria-label="찾는 매물 급매 알림 신청">
+      <span class="ico">🔔</span>
+      <span class="jmc-banner-txt">
+        <b>찾는 매물 급매 나오면 먼저 연락받기</b>
+        <i>동네·평형·예산만 남기면, 조건에 맞는 매물이 나올 때 유옥 대표가 먼저 연락드립니다.</i>
+      </span>
+      <span class="go">신청</span>
+    </button>
+    <!-- JMC:BANNER:END -->
+  </section>
 <!-- ══════════ 🏢 힐스테이트 죽림 더 프라우드 입주장 전용관 (HSZ:START) — 2026-12-19
      · 슬림 배너 1줄(2027.2 입주 · 248건) → 클릭 시 단지·동별 일목요연 매물표 모달(#hszTableModal)
      · 전체 공개 매물에서 '힐스테이트 죽림 더 프라우드' 매물만 모아 표시 (비공동중개 출처 비노출 유지)
@@ -2490,6 +2503,96 @@ window.OFFICE_CONFIG = {
     border-radius:12px;font-size:12px;font-weight:900;text-decoration:none;text-align:center;line-height:1.25;letter-spacing:-.2px}
   .hszm-foot-sms{background:linear-gradient(135deg,#E8CE86,#D4AF37);color:#0A302B}
   .hszm-foot-call{background:#0f766e;color:#fff;border:1px solid rgba(232,206,134,.55);white-space:nowrap}
+  /* ── 동별 바로가기 줄 (#hszDongJump) ── */
+  .hszm-dongrow{padding-top:6px;margin-top:1px;border-top:1px dashed rgba(212,175,55,.25)}
+  .hszm-dchip em{font-style:normal;font-size:10px;font-weight:900;color:#F0D68A;font-variant-numeric:tabular-nums;margin-left:1px}
+  .hszm-dchip.on em{color:#0A302B}
+
+  /* ── 매물 장바구니 바 (#hszCartBar) ── */
+  .hszm-cart{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding:8px 12px 9px;
+    background:linear-gradient(180deg,#0B302A 0%,#0A2A24 100%);border-top:1px solid rgba(212,175,55,.4)}
+  .hszm-cart-info{display:flex;align-items:center;gap:6px;min-height:24px}
+  .hszm-cart-lbl{font-size:11.5px;font-weight:900;color:#F4EFE1;letter-spacing:-.2px;white-space:nowrap}
+  .hszm-cart-lbl b{color:#FFE28A;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;margin:0 1px}
+  .hszm-cart-clear{margin-left:auto;min-height:30px;padding:4px 11px;border-radius:999px;border:1px solid rgba(212,175,55,.4);
+    background:rgba(255,255,255,.06);color:#F4EFE1;font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;
+    -webkit-tap-highlight-color:transparent}
+  .hszm-cart-clear:disabled{opacity:.38;cursor:default}
+  .hszm-cart-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .hszm-cart-btn{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:8px 8px;border-radius:12px;
+    border:0;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:-.3px;text-decoration:none;cursor:pointer;
+    white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  .hszm-cart-btn:active{transform:translateY(1px)}
+  .hszm-cart-cmp{background:linear-gradient(135deg,#F5E3AB,#D4AF37 60%,#A9822C);color:#08231D;border:1px solid #E8CE86}
+  .hszm-cart-send{background:#0f766e;color:#fff;border:1px solid rgba(232,206,134,.55)}
+  .hszm-cart-btn[aria-disabled="true"]{opacity:.4;cursor:default;pointer-events:auto}
+  @media(min-width:600px){
+    .hszm-cart{flex-direction:row;align-items:center;gap:10px}
+    .hszm-cart-info{flex:1 1 auto;min-width:0}
+    .hszm-cart-btns{flex:0 0 auto;grid-template-columns:auto auto}
+    .hszm-cart-btn{padding:8px 16px}
+  }
+
+  /* ── 담은 매물 비교·분석 뷰 (#hszCmpView) ── */
+  .hszm-cmp{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,#07231D 0%,#0A2C26 100%);color:#F4EFE1}
+  .hszm-cmp[hidden]{display:none!important}
+  .hszm-cmp-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));
+    background:linear-gradient(160deg,#07241F 0%,#0D3B34 55%,#155248 100%);border-bottom:1px solid rgba(212,175,55,.4)}
+  .hszm-cmp-back{flex:0 0 auto;min-height:34px;padding:5px 11px;border-radius:999px;border:1px solid rgba(212,175,55,.5);
+    background:rgba(255,255,255,.08);color:#F4EFE1;font-family:inherit;font-size:11px;font-weight:900;cursor:pointer}
+  .hszm-cmp-ttl{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:900;letter-spacing:-.3px;color:#FFF7E2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hszm-cmp-ttl b{color:#F0D68A}
+  .hszm-cmp-x{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(212,175,55,.5);
+    background:rgba(255,255,255,.09);color:#F4EFE1;font-family:inherit;font-size:14px;font-weight:900;cursor:pointer}
+  @media(min-width:700px){ .hszm-cmp-head{padding-top:12px} }
+  .hszm-cmp-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px 18px}
+  .hszc-sum{display:grid;gap:7px;margin:0 0 10px}
+  .hszc-sumcard{padding:10px 12px;border-radius:13px;border:1px solid rgba(212,175,55,.32);background:rgba(255,255,255,.04)}
+  .hszc-sumcard.gold{border-color:rgba(232,206,134,.7);background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(212,175,55,.05))}
+  .hszc-sumcard span{display:block;font-size:10px;font-weight:900;letter-spacing:.03em;color:#E8CE86}
+  .hszc-sumcard b{display:block;margin-top:2px;font-size:17px;font-weight:900;letter-spacing:-.4px;color:#FFF7E2;line-height:1.3}
+  .hszc-sumcard i{display:block;margin-top:3px;font-style:normal;font-size:10.5px;font-weight:700;color:#CFE0D6;line-height:1.5}
+  .hszc-secttl{margin:12px 2px 6px;font-size:11.5px;font-weight:900;letter-spacing:-.2px;color:#E8CE86}
+  .hszc-type{margin:0 0 6px;padding:8px 11px;border-radius:11px;border:1px solid rgba(212,175,55,.25);background:rgba(255,255,255,.03);font-size:11px;line-height:1.5}
+  .hszc-type b{display:block;font-size:11.5px;font-weight:900;color:#F0D68A}
+  .hszc-type span{display:block;font-weight:700;color:#CFE0D6}
+  .hszc-item{position:relative;margin:0 0 8px;padding:10px 12px;border-radius:13px;border:1px solid rgba(212,175,55,.3);
+    background:linear-gradient(165deg,#06201B 0%,#0A2C26 100%)}
+  .hszc-item.best{border-color:#E8CE86;box-shadow:0 0 0 1px rgba(232,206,134,.35),0 10px 22px -16px rgba(212,175,55,.7)}
+  .hszc-top{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+  .hszc-dong{font-size:14px;font-weight:900;color:#FFF7E2;letter-spacing:-.2px}
+  .hszc-complex{font-size:10px;font-weight:800;color:#CFE0D6;border:1px solid rgba(212,175,55,.35);border-radius:999px;padding:1px 7px}
+  .hszc-tag{font-size:9.5px;font-weight:900;border-radius:999px;padding:2px 7px;color:#0A302B;background:linear-gradient(135deg,#F5E7B4,#E8CE86);border:1px solid #D4AF37}
+  .hszc-code{margin-left:auto;font-size:10px;font-weight:900;color:#0A302B;background:linear-gradient(180deg,#F5E7B4,#E8CE86);
+    border:1px solid #D4AF37;border-radius:6px;padding:1px 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hszc-grid{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:11.5px;line-height:1.45}
+  .hszc-grid dt{font-weight:800;color:#9FB8AE;white-space:nowrap}
+  .hszc-grid dd{margin:0;font-weight:900;color:#F4EFE1;text-align:right;font-variant-numeric:tabular-nums}
+  .hszc-grid dd.price{color:#FFE28A;font-size:13.5px}
+  .hszc-grid dd.unit{color:#F0D68A}
+  .hszc-best{display:inline-block;margin-left:5px;font-size:9.5px;font-weight:900;color:#0A302B;background:linear-gradient(135deg,#F0DC9A,#D4AF37);border-radius:999px;padding:1px 6px;vertical-align:1px;white-space:nowrap}
+  .hszc-empty{margin:14px 2px;padding:20px 14px;border-radius:14px;border:1px dashed rgba(212,175,55,.45);text-align:center;
+    font-size:12px;font-weight:800;line-height:1.6;color:#CFE0D6}
+  .hszc-empty b{color:#F0D68A}
+  .hszc-note{margin:8px 2px 0;font-size:10px;font-weight:600;line-height:1.55;color:rgba(244,239,225,.58)}
+  .hszm-cmp-foot{flex:0 0 auto;display:grid;grid-template-columns:1fr;gap:7px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    background:#0A2A24;border-top:1px solid rgba(212,175,55,.4)}
+  .hszm-cmp-send{display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:8px 10px;border-radius:12px;
+    background:linear-gradient(135deg,#E8CE86,#D4AF37);color:#0A302B;font-size:13px;font-weight:900;text-decoration:none;letter-spacing:-.2px}
+  .hszm-cmp-send[aria-disabled="true"]{opacity:.45}
+
+  /* 행 동작 버튼 3개(담기·문자·상세) — 좁은 화면에서 가격·버튼이 겹치지 않게 */
+  .hszm-act-cart{background:rgba(255,255,255,.08);color:#F4EFE1;border:1px solid rgba(212,175,55,.45)}
+  .hszm-act-cart.on{background:linear-gradient(135deg,#BFEFE3,#7BDCC8);color:#08231D;border-color:#5BC9B4}
+  @media(max-width:480px){
+    .hszm-row{padding:8px 9px;
+      grid-template-columns:auto auto 1fr auto;
+      grid-template-areas:"badge floor area code" "price price price price" "acts acts acts acts"}
+    .hszm-acts{gap:5px;justify-self:end}
+    .hszm-act{padding:5px 10px;font-size:10.5px}
+    .hszm-price{font-size:14.5px}
+  }
 </style>
 
 <section class="section hsz-sec" id="hillstateZone" aria-label="힐스테이트 죽림 더 프라우드 입주장 전용관 — 단지·동별 매물표">
@@ -2532,11 +2635,38 @@ window.OFFICE_CONFIG = {
           <button type="button" class="hszm-chip" data-hsz-deal="wolse" aria-pressed="false">월세 <em id="hszcDWolse">1</em></button>
         </div>
       </div>
+      <div class="hszm-frow hszm-dongrow">
+        <span class="hszm-flabel" id="hszmLblDong">동별</span>
+        <div class="hszm-fchips" id="hszDongJump" role="group" aria-labelledby="hszmLblDong"></div>
+      </div>
     </div>
     <div class="hszm-body" id="hszmBody" aria-live="polite"></div>
+    <div class="hszm-cart" id="hszCartBar" role="region" aria-label="담은 매물 장바구니">
+      <div class="hszm-cart-info">
+        <span class="hszm-cart-lbl">🛒 담은 매물 <b id="hszCartCount">0</b>건</span>
+        <button type="button" class="hszm-cart-clear" id="hszCartClear" disabled>비우기</button>
+      </div>
+      <div class="hszm-cart-btns">
+        <button type="button" class="hszm-cart-btn hszm-cart-cmp" id="hszCartCompare" aria-disabled="true">📊 비교·분석</button>
+        <a class="hszm-cart-btn hszm-cart-send" id="hszCartSend" href="#" role="button" aria-disabled="true">💬 한 번에 의뢰</a>
+      </div>
+    </div>
     <div class="hszm-foot">
       <a class="hszm-foot-sms" id="hszmSmsAll" href="sms:01046052925">💬 입주장 잔금·대출·매물 빠른 상담</a>
       <a class="hszm-foot-call" id="hszmCallAll" href="tel:0616842220">📞 <span id="hszmFootTel">061-684-2220</span></a>
+    </div>
+
+    <!-- 📊 담은 매물 비교·분석 뷰 (모달 시트 안 전용 화면) -->
+    <div class="hszm-cmp" id="hszCmpView" role="region" aria-labelledby="hszCmpTitle" hidden>
+      <div class="hszm-cmp-head">
+        <button type="button" class="hszm-cmp-back" id="hszCmpBack">← 매물표</button>
+        <div class="hszm-cmp-ttl" id="hszCmpTitle">📊 담은 매물 <b>비교·분석</b></div>
+        <button type="button" class="hszm-cmp-x" id="hszCmpClose" aria-label="비교·분석 닫기">✕</button>
+      </div>
+      <div class="hszm-cmp-body" id="hszCmpBody"></div>
+      <div class="hszm-cmp-foot">
+        <a class="hszm-cmp-send" id="hszCmpSend" href="#" role="button" aria-disabled="true">💬 이 매물들로 한 번에 의뢰</a>
+      </div>
     </div>
   </div>
 </div>
@@ -2546,11 +2676,14 @@ window.OFFICE_CONFIG = {
    · 전체 공개 매물에서 '힐스테이트 죽림 더 프라우드'(죽림 더 프라우드) 매물만 모아 표시
    · 슬림 배너(입주장 전용관 · 2027.2 입주 · N건) 클릭 → #hszTableModal (단지·동별 일목요연 매물표)
    · 필터 2줄 : 단지(전체·2단지 A2BL·4단지 A4BL) / 거래유형(전체·분양권·매매·전세·월세)
-   · 동별 정렬(201~215동, 401~405동) · 행 클릭 → 고객용 상세 모달(jsxDetail) · [문자] → sms: 원터치 */
+   · 동별 정렬(201~215동, 401~405동) · 행 클릭 → 고객용 상세 모달(jsxDetail) · [문자] → sms: 원터치
+   · v2(2026-12-19) : 동별 바로가기(#hszDongJump) · 행 [🛒 담기] → #hszCartBar(🛒 담은 매물 N건) ·
+     [📊 비교·분석] 뷰(#hszCmpView — 단지·동·층·전용면적·가격·㎡당 단가·최저가 하이라이트·전세/분양권 요약) ·
+     [💬 한 번에 의뢰] → 담은 매물 전체를 한 통 sms: 로 (지점 번호 격리 · 비공동중개 출처 비노출) */
 (function(){
   "use strict";
   var ST = { complex: "all", deal: "all" };
-  var MS = { open: false };
+  var MS = { open: false, cmp: false, jump: null, jumpT: 0, spyT: 0 };
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;"); }
   /* 사무소별 연락처 격리 — OFFICE_CONFIG 우선, 없으면 이 파일의 기본값(장미/24/카카오) */
@@ -2645,6 +2778,231 @@ window.OFFICE_CONFIG = {
     return (p || []).filter(isHill);
   }
 
+  /* ── 🛒 매물 장바구니 (localStorage · 사무소별 키 분리) ── */
+  var CART_KEY = "hszCart_v1:" + (function(){
+    try { var c = window.OFFICE_CONFIG || {}; return String(c.siteRoot || c.shortName || "jangmi"); } catch (e){ return "jangmi"; }
+  })();
+  var CART = [];
+  function cartId(it){
+    if (!it) return "";
+    try { if (typeof jmCodeKey === "function"){ var k = jmCodeKey(it); if (k) return String(k); } } catch (e){}
+    try { if (it.oid) return "oid:" + String(it.oid); } catch (e2){}
+    var c = codeOf(it); if (c) return "code:" + c;
+    return "k:" + String(it.title || "") + "|" + String(it.dong || "") + "|" + String(it.type || "") + "|" + String(it.price || "");
+  }
+  function cartLoad(){
+    var a = [];
+    try { var raw = localStorage.getItem(CART_KEY); var j = raw ? JSON.parse(raw) : []; if (Object.prototype.toString.call(j) === "[object Array]") a = j; } catch (e){ a = []; }
+    var p = pool(), ok = {}, i;
+    for (i = 0; i < p.length; i++) ok[cartId(p[i])] = 1;
+    CART = [];
+    for (i = 0; i < a.length; i++){ var id = String(a[i] || ""); if (ok[id] && CART.indexOf(id) < 0) CART.push(id); }
+  }
+  function cartSave(){ try { localStorage.setItem(CART_KEY, JSON.stringify(CART)); } catch (e){} }
+  function cartIn(it){ return CART.indexOf(cartId(it)) >= 0; }
+  function cartItems(){
+    var p = pool(), map = {}, out = [], i;
+    for (i = 0; i < p.length; i++) map[cartId(p[i])] = p[i];
+    for (i = 0; i < CART.length; i++){ if (map[CART[i]]) out.push(map[CART[i]]); }
+    return out;
+  }
+  function cartToggle(idx){
+    var p = pool(), it = p[idx | 0]; if (!it) return false;
+    var id = cartId(it), k = CART.indexOf(id);
+    if (k >= 0) CART.splice(k, 1); else CART.push(id);
+    cartSave();
+    return cartIn(it);
+  }
+  function cartRowLabel(it, on){
+    var lbl = String(it.dong || "") + " " + floorOf(it) + " 전용 " + areaOf(it) + " " + dealLabel(dealOf(it)) + " " + priceShow(it);
+    return lbl + (on ? " — 장바구니에서 빼기" : " — 장바구니에 담기");
+  }
+  function refreshRowButtons(){
+    var btns = document.querySelectorAll("#hszmBody [data-hsz-cart]"), p = pool(), i;
+    for (i = 0; i < btns.length; i++){
+      var b = btns[i], it = p[parseInt(b.getAttribute("data-hsz-cart"), 10)];
+      if (!it) continue;
+      var on = cartIn(it);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "✓ 담김" : "🛒 담기";
+      b.setAttribute("aria-label", cartRowLabel(it, on));
+    }
+  }
+  function updateCartUI(){
+    var items = cartItems(), n = items.length, href = cartSmsHref();
+    var cnt = $("hszCartCount"); if (cnt) cnt.textContent = String(n);
+    var clr = $("hszCartClear"); if (clr) clr.disabled = !n;
+    var cmpBtn = $("hszCartCompare"); if (cmpBtn) cmpBtn.setAttribute("aria-disabled", n ? "false" : "true");
+    var s1 = $("hszCartSend"), s2 = $("hszCmpSend");
+    if (s1){ s1.setAttribute("href", href || "#"); s1.setAttribute("aria-disabled", href ? "false" : "true"); }
+    if (s2){ s2.setAttribute("href", href || "#"); s2.setAttribute("aria-disabled", href ? "false" : "true"); }
+    if (MS.cmp) renderCmp();
+  }
+
+  /* ── 💬 한 번에 의뢰 — 담은 매물 전체를 한 통 문자로 (이 앱 사무소 번호·사무소명만, 출처 비노출) ── */
+  function cartSmsBody(items){
+    var c = cfg(), lines = [], i;
+    lines.push("[" + c.name + "] 힐스테이트 죽림 더 프라우드 매물 " + items.length + "건 문의드립니다.");
+    for (i = 0; i < items.length; i++){
+      var it = items[i], d = dealOf(it), code = codeOf(it);
+      lines.push((i + 1) + ". " + String(it.dong || "") + " " + floorOf(it) + " · 전용 " + areaOf(it) +
+        " · " + dealLabel(d) + " " + priceShow(it) + (code ? " · 매물번호 " + code : ""));
+    }
+    lines.push("입주장 매물 조건·잔금·대출 상담 부탁드립니다.");
+    return lines.join("\n");
+  }
+  function cartSmsHref(){
+    var items = cartItems(); if (!items.length) return "";
+    return "sms:" + cfg().sms + "?body=" + encodeURIComponent(cartSmsBody(items));
+  }
+
+  /* ── 📊 비교·분석 ── */
+  function areaNum(it){ var m = String(areaOf(it)).match(/[0-9]+(?:\.[0-9]+)?/); return m ? parseFloat(m[0]) : 0; }
+  function unitOf(it){
+    var d = dealOf(it); if (d === "wolse") return 0;
+    var p = priceMan(it), a = areaNum(it); if (!p || !a) return 0;
+    return p / a;
+  }
+  function unitText(u){ return u ? (Math.round(u) + "만원/㎡") : "—"; }
+  function avgUnit(arr){
+    var s = 0, n = 0, i, u;
+    for (i = 0; i < arr.length; i++){ u = unitOf(arr[i]); if (u){ s += u; n++; } }
+    return n ? s / n : 0;
+  }
+  function cmpStats(items){
+    var st = { n: items.length, groups: { sale: [], jeonse: [], wolse: [] }, best: {} }, i, d;
+    for (i = 0; i < items.length; i++){ d = dealOf(items[i]); st.groups[d].push(items[i]); }
+    ["sale", "jeonse"].forEach(function(dk){
+      var arr = st.groups[dk]; if (!arr.length) return;
+      var minP = null, minU = null, j, u, p;
+      for (j = 0; j < arr.length; j++){
+        p = priceMan(arr[j]); u = unitOf(arr[j]);
+        if (p && (minP === null || p < minP.v)) minP = { v: p, it: arr[j] };
+        if (u && (minU === null || u < minU.v)) minU = { v: u, it: arr[j] };
+      }
+      st.best[dk] = { minP: minP, minU: minU };
+    });
+    return st;
+  }
+  function itLine(x){ return String(x.dong || "") + " " + floorOf(x) + " · 전용 " + areaOf(x) + " · " + priceShow(x); }
+  function renderCmp(){
+    var body = $("hszCmpBody"); if (!body) return;
+    var items = cartItems(), i;
+    if (!items.length){
+      body.innerHTML = '<div class="hszc-empty">아직 담은 매물이 없습니다.<br><b>← 매물표</b>로 돌아가 매물의 <b>🛒 담기</b>를 누르면<br>여기에서 한눈에 비교·분석할 수 있습니다.</div>';
+      return;
+    }
+    var st = cmpStats(items), g = st.groups, saleB = st.best.sale || {}, jeonB = st.best.jeonse || {};
+    var mix = [];
+    if (g.sale.length) mix.push("분양권·매매 " + g.sale.length + "건");
+    if (g.jeonse.length) mix.push("전세 " + g.jeonse.length + "건");
+    if (g.wolse.length) mix.push("월세 " + g.wolse.length + "건");
+    var h = '<div class="hszc-sum">';
+    h += '<div class="hszc-sumcard"><span>담은 매물</span><b>' + items.length + '건</b><i>' + esc(mix.join(" · ")) + '</i></div>';
+    var mainU = (saleB.minU || jeonB.minU);
+    if (mainU) h += '<div class="hszc-sumcard gold"><span>🏆 최저 ㎡당 단가 (' + (saleB.minU ? "분양권·매매" : "전세") + ')</span><b>' + esc(unitText(mainU.v)) + '</b><i>' + esc(itLine(mainU.it)) + '</i></div>';
+    if (saleB.minP) h += '<div class="hszc-sumcard"><span>💰 분양권·매매 최저가</span><b>' + esc(priceShow(saleB.minP.it)) + '</b><i>' + esc(itLine(saleB.minP.it)) + '</i></div>';
+    if (jeonB.minP) h += '<div class="hszc-sumcard"><span>🔑 전세 최저가</span><b>' + esc(priceShow(jeonB.minP.it)) + '</b><i>' + esc(itLine(jeonB.minP.it)) + '</i></div>';
+    h += '</div>';
+    h += '<div class="hszc-secttl">📌 거래유형 요약</div>';
+    if (g.sale.length){
+      var avgS = avgUnit(g.sale);
+      h += '<div class="hszc-type"><b>분양권·매매 ' + g.sale.length + '건</b><span>최저가 ' + esc(priceShow(saleB.minP.it)) + ' (' + esc(saleB.minP.it.dong + " " + floorOf(saleB.minP.it)) + ') · 최저 ㎡단가 ' + esc(unitText(saleB.minU.v)) + ' (' + esc(saleB.minU.it.dong + " " + floorOf(saleB.minU.it)) + ')' + (avgS ? ' · 평균 ㎡단가 ' + esc(unitText(avgS)) : '') + '</span></div>';
+    }
+    if (g.jeonse.length){
+      var avgJ = avgUnit(g.jeonse);
+      h += '<div class="hszc-type"><b>전세 ' + g.jeonse.length + '건</b><span>최저 전세가 ' + esc(priceShow(jeonB.minP.it)) + ' (' + esc(jeonB.minP.it.dong + " " + floorOf(jeonB.minP.it)) + ')' + (jeonB.minU ? ' · 최저 ㎡단가 ' + esc(unitText(jeonB.minU.v)) + ' (' + esc(jeonB.minU.it.dong + " " + floorOf(jeonB.minU.it)) + ')' : '') + (avgJ ? ' · 평균 ㎡단가 ' + esc(unitText(avgJ)) : '') + '</span></div>';
+    }
+    if (g.wolse.length){
+      h += '<div class="hszc-type"><b>월세 ' + g.wolse.length + '건</b><span>' + esc(g.wolse.map(function(x){ return String(x.dong || "") + " " + priceText(x); }).join(" / ")) + '</span></div>';
+    }
+    h += '<div class="hszc-secttl">📋 매물별 비교 (' + items.length + '건)</div>';
+    for (i = 0; i < items.length; i++){
+      var it = items[i], dk = dealOf(it), uu = unitOf(it), tags = [];
+      if (dk === "sale" || dk === "jeonse"){
+        var bb = st.best[dk];
+        if (bb.minP && priceMan(it) === bb.minP.v) tags.push(dk === "jeonse" ? "🔑 전세 최저가" : "💰 최저가");
+        if (bb.minU && uu && Math.abs(uu - bb.minU.v) < 0.0001) tags.push("🏆 최저 ㎡단가");
+      }
+      h += '<div class="hszc-item' + (tags.length ? ' best' : '') + '">' +
+        '<div class="hszc-top"><b class="hszc-dong">' + esc(it.dong || "-") + '</b>' +
+        '<span class="hszc-complex">' + esc(complexTag(complexOf(it)) || "힐스테이트 죽림") + '</span>' +
+        '<span class="hszc-tag">' + dealLabel(dk) + '</span>' +
+        '<span class="hszc-code">' + esc(codeOf(it) || "-") + '</span></div>' +
+        '<dl class="hszc-grid">' +
+          '<dt>가격</dt><dd class="price">' + esc(priceShow(it)) + tags.map(function(t){ return '<span class="hszc-best">' + esc(t) + '</span>'; }).join("") + '</dd>' +
+          '<dt>층 / 전용면적</dt><dd>' + esc(floorOf(it)) + ' · ' + esc(areaOf(it)) + '</dd>' +
+          '<dt>㎡당 단가</dt><dd class="unit">' + esc(unitText(uu)) + '</dd>' +
+          '<dt>단지</dt><dd>' + esc(complexTag(complexOf(it)) || "힐스테이트 죽림 더 프라우드") + '</dd>' +
+          '<dt>매물번호</dt><dd>' + esc(codeOf(it) || "-") + '</dd>' +
+        '</dl>' +
+      '</div>';
+    }
+    h += '<p class="hszc-note">※ ㎡당 단가는 호가를 전용면적으로 나눈 값(만원/㎡)이며, 최저가·최저 ㎡단가는 거래유형별(분양권·매매 / 전세)로 비교합니다. 실제 조건·권리관계는 문자·전화로 확인해 드립니다.</p>';
+    body.innerHTML = h;
+    try { body.scrollTop = 0; } catch (e0){}
+  }
+  function openCmp(){
+    if (!cartItems().length) return;
+    var v = $("hszCmpView"); if (!v) return;
+    MS.cmp = true; renderCmp(); v.hidden = false;
+    var b = $("hszCmpBack"); if (b && b.focus){ try { b.focus(); } catch (e){} }
+  }
+  function closeCmp(){
+    var v = $("hszCmpView"); if (!v) return;
+    v.hidden = true; MS.cmp = false;
+  }
+
+  /* ── 🏢 동별 바로가기 ── */
+  function setDongActive(dong, center){
+    var dj = $("hszDongJump"); if (!dj) return;
+    var btns = dj.querySelectorAll("[data-hsz-dong]"), onBtn = null, i;
+    for (i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute("data-hsz-dong") === dong;
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      if (on && !onBtn) onBtn = btns[i];
+    }
+    if (onBtn && center){
+      try {
+        var r = onBtn.getBoundingClientRect(), dr = dj.getBoundingClientRect();
+        var left = r.left - dr.left + dj.scrollLeft - (dj.clientWidth - r.width) / 2;
+        left = Math.max(0, left);
+        if ("scrollBehavior" in document.documentElement.style) dj.scrollTo({ left: left, behavior: "smooth" }); else dj.scrollLeft = left;
+      } catch (e){}
+    }
+  }
+  function jumpDong(dong){
+    var body = $("hszmBody"); if (!body) return;
+    var secs = body.querySelectorAll(".hszm-group"), target = null, i;
+    for (i = 0; i < secs.length; i++){ if (secs[i].getAttribute("data-hsz-dong") === dong){ target = secs[i]; break; } }
+    if (!target) return;
+    var top = Math.max(0, target.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 2);
+    MS.jump = dong;
+    setDongActive(dong, true);
+    try {
+      if ("scrollBehavior" in document.documentElement.style) body.scrollTo({ top: top, behavior: "smooth" }); else body.scrollTop = top;
+    } catch (e){ body.scrollTop = top; }
+    clearTimeout(MS.jumpT);
+    MS.jumpT = setTimeout(function(){ MS.jump = null; setDongActive(dong, true); }, 900);
+  }
+  function bindScroll(){
+    var body = $("hszmBody"); if (!body) return;
+    body.addEventListener("scroll", function(){
+      if (MS.jump) return;
+      clearTimeout(MS.spyT);
+      MS.spyT = setTimeout(function(){
+        if (MS.jump) return;
+        var secs = body.querySelectorAll(".hszm-group"); if (!secs.length) return;
+        var bt = body.getBoundingClientRect().top, cur = secs[0].getAttribute("data-hsz-dong"), i;
+        for (i = 0; i < secs.length; i++){ if (secs[i].getBoundingClientRect().top - bt <= 10) cur = secs[i].getAttribute("data-hsz-dong"); }
+        if (body.scrollTop + body.clientHeight >= body.scrollHeight - 4) cur = secs[secs.length - 1].getAttribute("data-hsz-dong");
+        setDongActive(cur, false);
+      }, 90);
+    });
+  }
+
   function rowHtml(r){
     var it = r.it, d = dealOf(it), code = codeOf(it), fl = floorOf(it), ar = areaOf(it), pr = priceShow(it);
     var lbl = String(it.dong || "") + " " + fl + " 전용 " + ar + " " + dealLabel(d) + " " + pr + (code ? " 매물번호 " + code : "");
@@ -2655,6 +3013,7 @@ window.OFFICE_CONFIG = {
       '<b class="hszm-price">' + esc(pr) + '</b>' +
       '<span class="hszm-code">' + esc(code) + '</span>' +
       '<span class="hszm-acts">' +
+        '<button type="button" class="hszm-act hszm-act-cart' + (cartIn(it) ? ' on' : '') + '" data-hsz-cart="' + r.i + '" aria-pressed="' + (cartIn(it) ? 'true' : 'false') + '" aria-label="' + esc(cartRowLabel(it, cartIn(it))) + '">' + (cartIn(it) ? '✓ 담김' : '🛒 담기') + '</button>' +
         '<a class="hszm-act hszm-act-sms" href="' + esc(smsHref(it)) + '" data-hsz-sms="' + r.i + '" aria-label="' + esc(lbl + " — 문자 문의") + '">💬 문자</a>' +
         '<button type="button" class="hszm-act hszm-act-detail" data-hsz-detail="' + r.i + '" aria-label="' + esc(lbl + " — 상세 보기") + '">상세</button>' +
       '</span>' +
@@ -2701,7 +3060,9 @@ window.OFFICE_CONFIG = {
     if (!body) return;
     if (!rows.length){
       body.innerHTML = '<div class="hszm-empty">선택하신 <b>' + esc((ST.complex === "all" ? "전체 단지" : complexTag(ST.complex)) + " · " + (ST.deal === "all" ? "전체 거래유형" : dealLabel(ST.deal))) + '</b> 조건에 맞는 매물이 없습니다.<br>다른 단지·거래유형을 눌러 보시거나 <b>문자·전화</b>로 조건을 남겨 주세요.</div>';
+      var djEmpty = $("hszDongJump"); if (djEmpty) djEmpty.innerHTML = "";
       try { body.scrollTop = 0; } catch (e0){}
+      updateCartUI();
       return;
     }
     rows.sort(function(a, b){
@@ -2718,9 +3079,15 @@ window.OFFICE_CONFIG = {
       gmap[dname].rows.push(r);
     }
     groups.sort(function(a, b){ return a.n - b.n; });
+    var djEl = $("hszDongJump");
+    if (djEl){
+      djEl.innerHTML = groups.map(function(g){
+        return '<button type="button" class="hszm-chip hszm-dchip" data-hsz-dong="' + esc(g.dong) + '" aria-pressed="false" aria-label="' + esc(g.dong + " 매물 " + g.rows.length + "건 — 바로가기") + '">' + esc(g.dong) + '<em>(' + g.rows.length + ')</em></button>';
+      }).join("");
+    }
     var html = groups.map(function(g){
       var tag = complexTag(g.cx);
-      return '<section class="hszm-group" aria-label="' + esc(g.dong) + ' 매물 ' + g.rows.length + '건">' +
+      return '<section class="hszm-group" data-hsz-dong="' + esc(g.dong) + '" aria-label="' + esc(g.dong) + ' 매물 ' + g.rows.length + '건">' +
         '<div class="hszm-dhead"><b class="hszm-dname">🏢 ' + esc(g.dong) + ' · <em>' + g.rows.length + '건</em></b>' +
         (tag ? '<span class="hszm-dtag">' + esc(tag) + '</span>' : '') + '</div>' +
         g.rows.map(rowHtml).join("") +
@@ -2729,19 +3096,25 @@ window.OFFICE_CONFIG = {
     html += '<p class="hszm-note">※ 매물 조건·거래 여부는 확인일 기준이며, 최신 상태는 문자·전화로 확인해 드립니다. 행을 누르면 <b>상세</b>, <b>💬 문자</b>를 누르면 매물번호·동·가격이 자동 입력된 문자로 바로 문의됩니다.</p>';
     body.innerHTML = html;
     try { body.scrollTop = 0; } catch (e1){}
+    updateCartUI();
   }
 
   function openModal(){
     var m = $("hszTableModal"); if (!m) return;
-    m.hidden = false; MS.open = true;
+    m.hidden = false; MS.open = true; MS.cmp = false;
+    var cv = $("hszCmpView"); if (cv) cv.hidden = true;
     try { document.body.classList.add("hszm-open"); } catch (e0){}
     try { document.body.style.overflow = "hidden"; } catch (e){}
+    cartLoad();
     renderModal();
+    var secs0 = document.querySelectorAll("#hszmBody .hszm-group");
+    if (secs0.length) setDongActive(secs0[0].getAttribute("data-hsz-dong"), false);
     var x = $("hszmClose"); if (x && x.focus){ try { x.focus(); } catch (e2){} }
   }
   function closeModal(){
     var m = $("hszTableModal"); if (!m) return;
-    m.hidden = true; MS.open = false;
+    m.hidden = true; MS.open = false; MS.cmp = false;
+    var cv0 = $("hszCmpView"); if (cv0) cv0.hidden = true;
     try { document.body.classList.remove("hszm-open"); } catch (e0){}
     var d = document.getElementById("jsxDetail");
     if (!d || d.style.display === "none"){ try { document.body.style.overflow = ""; } catch (e){} }
@@ -2769,6 +3142,15 @@ window.OFFICE_CONFIG = {
     if (t.closest("#hszmClose")){ e.preventDefault(); closeModal(); return; }
     var ov = t.closest("#hszTableModal");
     if (ov && t === ov){ closeModal(); return; }
+    if (t.closest("#hszCmpBack") || t.closest("#hszCmpClose")){ e.preventDefault(); closeCmp(); return; }
+    if (t.closest("#hszCmpSend")){ if (!cartItems().length){ e.preventDefault(); return; } var cmpSendEl = t.closest("#hszCmpSend"), cmpHref = cartSmsHref(); if (cmpSendEl && cmpHref) cmpSendEl.setAttribute("href", cmpHref); return; }  /* sms: 링크 기본 동작 */
+    if (t.closest("#hszCartClear")){ e.preventDefault(); CART = []; cartSave(); refreshRowButtons(); updateCartUI(); return; }
+    if (t.closest("#hszCartCompare")){ e.preventDefault(); if (cartItems().length) openCmp(); return; }
+    if (t.closest("#hszCartSend")){ if (!cartItems().length){ e.preventDefault(); return; } var sendEl = t.closest("#hszCartSend"), sendHref = cartSmsHref(); if (sendEl && sendHref) sendEl.setAttribute("href", sendHref); return; }  /* sms: 링크 기본 동작 */
+    var djb = t.closest("#hszDongJump [data-hsz-dong]");
+    if (djb){ e.preventDefault(); jumpDong(djb.getAttribute("data-hsz-dong")); return; }
+    var ctb = t.closest("[data-hsz-cart]");
+    if (ctb){ e.preventDefault(); cartToggle(parseInt(ctb.getAttribute("data-hsz-cart"), 10)); refreshRowButtons(); updateCartUI(); return; }
     var cx = t.closest("[data-hsz-complex]");
     if (cx){ e.preventDefault(); ST.complex = cx.getAttribute("data-hsz-complex") || "all"; renderModal(); return; }
     var dl = t.closest("[data-hsz-deal]");
@@ -2789,6 +3171,7 @@ window.OFFICE_CONFIG = {
       return;
     }
     if (e.key === "Escape" && MS.open){
+      if (MS.cmp){ closeCmp(); return; }
       var d = document.getElementById("jsxDetail");
       if (d && d.style.display === "block") return;
       closeModal();
@@ -2799,10 +3182,15 @@ window.OFFICE_CONFIG = {
   window.HSZ = {
     render: render, pool: pool, open: openModal, close: closeModal,
     filter: function(cx, dl){ if (cx) ST.complex = cx; if (dl) ST.deal = dl; renderModal(); },
-    state: function(){ return { complex: ST.complex, deal: ST.deal, open: MS.open }; }
+    state: function(){ return { complex: ST.complex, deal: ST.deal, open: MS.open, cmp: MS.cmp, cart: CART.slice() }; },
+    cart: function(){ return cartItems(); },
+    cartSms: function(){ return cartSmsHref(); },
+    cartBody: function(){ return cartSmsBody(cartItems()); },
+    cmp: openCmp, cmpClose: closeCmp, jump: jumpDong
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
-  else render();
+  function init(){ cartLoad(); bindScroll(); updateCartUI(); render(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
 </script>
 <!-- ══════════ 🏢 힐스테이트 죽림 더 프라우드 입주장 전용관 (HSZ:END) ══════════ -->
@@ -3180,50 +3568,6 @@ window.OFFICE_CONFIG = {
 </script>
 <!-- ══════════ 📺 오늘의 매물 쇼츠 갤러리 (JMS:END) ══════════ -->
 </div>
-
-
-<!-- ══════════ 📋 무료 종합재무·부동산 자동분석 — 배너 (VIP:HTML:START) ══════════ -->
-<div class="wrap vip-banner-wrap">
-  <button class="vip-banner" type="button" id="vipOpen" aria-haspopup="dialog" aria-controls="vipOv"
-          aria-label="무료 종합분석 의뢰 — 사주·입지·실거래·대출·세금·재무·보험 60초 진단">
-    <span class="vip-badge">FREE</span>
-    <span class="vip-bico" aria-hidden="true">📋</span>
-    <span class="vip-btxt">
-      <b>무료 종합분석 의뢰 <em>+100 P</em></b>
-      <i>사주·입지·실거래·대출·세금·재무·보험 — 60초면 내 등급이 나옵니다</i>
-      <span class="vip-bchips"><span>🔮 사주</span><span>📍 입지</span><span>🏦 대출·세금</span><span>📈 재무·보험</span></span>
-    </span>
-    <span class="vip-bgo">시작</span>
-  </button>
-</div>
-
-<div class="vip-ov" id="vipOv" role="dialog" aria-modal="true" aria-labelledby="vipDlgTitle" hidden>
-  <div class="vip-card" role="document">
-    <div class="vip-head">
-      <div>
-        <span class="vip-kicker">📋 무료 종합재무·부동산 자동분석</span>
-        <h3 id="vipDlgTitle">내 등급 60초 진단 · 사주부터 보험까지</h3>
-      </div>
-      <button class="vip-x" type="button" id="vipClose" aria-label="닫기">✕</button>
-    </div>
-    <div class="vip-meter">
-      <div class="vip-steps" id="vipSteps">
-        <span class="vip-st on" data-st="1">1/3 기본</span>
-        <span class="vip-st" data-st="2">2/3 자산·보험</span>
-        <span class="vip-st" data-st="3">3/3 매물</span>
-        <span class="vip-st" data-st="4">🏆 결과</span>
-      </div>
-      <div class="vip-bar"><i id="vipBarFill"></i></div>
-      <p class="vip-mtxt"><b id="vipPct">0%</b> 분석 완성도 <span id="vipWait">· +100 P 대기중</span></p>
-    </div>
-    <div class="vip-body" id="vipBody"></div>
-    <div class="vip-foot" id="vipFoot">
-      <button class="vip-prev" type="button" id="vipPrev" hidden>← 이전</button>
-      <button class="vip-next" type="button" id="vipNext">다음 단계 →</button>
-    </div>
-  </div>
-</div>
-<!-- ══════════ 📋 무료 종합재무·부동산 자동분석 — 배너 (VIP:HTML:END) ══════════ -->
 
 
 <!-- 👀 방문자 카운팅 배너 (VIS:START) — 실제 방문 집계(무료 JSON 카운터 API), 세션당 1회 증가 -->
@@ -3859,15 +4203,6 @@ window.OFFICE_CONFIG = {
   </div>
 </div>
 <!-- ══════════ 🎯 급매 3파전 · 📸 현장 사진 (WAY3:END) ══════════ -->
-<!-- ⚖️ 표시·광고 법령 안내 (LAW:START) -->
-<div class="wrap">
-  <p class="law-strip">⚖️ <b>표시·광고 법령 안내</b> — 의뢰 관계가 확인된 매물만 게시하며, 모든 매물에 <b>관리비(세부내역)·사용승인일·주차·방/욕실·입주가능일</b>과 확인일을 함께 표시하며, 확인일과 매물번호를 함께 표시하며, 문의·상담은 이 앱의 중개사무소로 안내합니다. 현재 공개 매물 <b id="lawPublicCount">0</b>건.</p>
-  <p class="law-strip jm-law-nda" id="jmNdaTopNote">※ 본 시스템은 공인중개사의 내부 매물 정리 및 의뢰 고객 대상 비대면 1:1 확인용 비공개 자료이며, 일반 불특정 다수 대상 공개 광고·홍보 배포용이 아닙니다. 무단 캡처·복사·외부 유출·재배포를 엄격히 금지하며, 열람 시 접속 기록이 법적 분쟁 대비 증빙으로 보관됩니다.</p>
-</div>
-<script>(function(){function p(){var e=document.getElementById("lawPublicCount");if(e&&typeof publicPool==="function")e.textContent=publicPool().length;}setTimeout(p,0);setTimeout(p,400);})();</script>
-<!-- ⚖️ 표시·광고 법령 안내 (LAW:END) -->
-
-
 <h1 class="sr-only">여수 아파트 매물 실시간 확인 · 웅천·소호·학동·죽림 매매·전세·분양권 — 장미공인중개사무소</h1>
 
 <div class="wrap">
@@ -3992,20 +4327,6 @@ window.OFFICE_CONFIG = {
     <!-- JMC:TOOLBAR:END -->
   </div>
 
-  <!-- ⑤ 🔔 찾는 매물 급매 나오면 먼저 연락받기 (체크 요청 · 상단 배치) -->
-  <section class="section" id="alertSec" aria-label="찾는 매물 급매 알림 신청" style="padding:14px 0 2px">
-  <!-- JMC:BANNER:START -->
-    <button class="jmc-banner" type="button" id="jmcAlertBanner" aria-label="찾는 매물 급매 알림 신청">
-      <span class="ico">🔔</span>
-      <span class="jmc-banner-txt">
-        <b>찾는 매물 급매 나오면 먼저 연락받기</b>
-        <i>동네·평형·예산만 남기면, 조건에 맞는 매물이 나올 때 유옥 대표가 먼저 연락드립니다.</i>
-      </span>
-      <span class="go">신청</span>
-    </button>
-    <!-- JMC:BANNER:END -->
-  </section>
-
   <!-- ⑥ 1-2. 여수 추천 확인 매물 -->
   <section class="section" id="listingSec">
     <div class="sec-head">
@@ -4050,6 +4371,49 @@ window.OFFICE_CONFIG = {
       <button class="tool-card" type="button" data-tool="factory"><em>🏭</em><b>공장 스펙 분석</b><i>건폐·용적률·전력밀도·단가 보고서</i></button>
       <a class="tool-card tool-solar" href="https://wangpro.kr/solar/"><em>☀️</em><b>태양광 토지분석</b><i>발전량·수익성 검토 바로가기</i></a>
     </div>
+
+<!-- ══════════ 📋 무료 종합재무·부동산 자동분석 — 배너 (VIP:HTML:START) ══════════ -->
+<div class="vip-banner-wrap">
+  <button class="vip-banner" type="button" id="vipOpen" aria-haspopup="dialog" aria-controls="vipOv"
+          aria-label="무료 종합분석 의뢰 — 사주·입지·실거래·대출·세금·재무·보험 60초 진단">
+    <span class="vip-badge">FREE</span>
+    <span class="vip-bico" aria-hidden="true">📋</span>
+    <span class="vip-btxt">
+      <b>무료 종합분석 의뢰 <em>+100 P</em></b>
+      <i>사주·입지·실거래·대출·세금·재무·보험 — 60초면 내 등급이 나옵니다</i>
+      <span class="vip-bchips"><span>🔮 사주</span><span>📍 입지</span><span>🏦 대출·세금</span><span>📈 재무·보험</span></span>
+    </span>
+    <span class="vip-bgo">시작</span>
+  </button>
+</div>
+
+<div class="vip-ov" id="vipOv" role="dialog" aria-modal="true" aria-labelledby="vipDlgTitle" hidden>
+  <div class="vip-card" role="document">
+    <div class="vip-head">
+      <div>
+        <span class="vip-kicker">📋 무료 종합재무·부동산 자동분석</span>
+        <h3 id="vipDlgTitle">내 등급 60초 진단 · 사주부터 보험까지</h3>
+      </div>
+      <button class="vip-x" type="button" id="vipClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="vip-meter">
+      <div class="vip-steps" id="vipSteps">
+        <span class="vip-st on" data-st="1">1/3 기본</span>
+        <span class="vip-st" data-st="2">2/3 자산·보험</span>
+        <span class="vip-st" data-st="3">3/3 매물</span>
+        <span class="vip-st" data-st="4">🏆 결과</span>
+      </div>
+      <div class="vip-bar"><i id="vipBarFill"></i></div>
+      <p class="vip-mtxt"><b id="vipPct">0%</b> 분석 완성도 <span id="vipWait">· +100 P 대기중</span></p>
+    </div>
+    <div class="vip-body" id="vipBody"></div>
+    <div class="vip-foot" id="vipFoot">
+      <button class="vip-prev" type="button" id="vipPrev" hidden>← 이전</button>
+      <button class="vip-next" type="button" id="vipNext">다음 단계 →</button>
+    </div>
+  </div>
+</div>
+<!-- ══════════ 📋 무료 종합재무·부동산 자동분석 — 배너 (VIP:HTML:END) ══════════ -->
   </section>
 
   <!-- ⑨ 🏗️ 분양홍보 · 분양대행사 직거래 & MGM 제휴 등록 -->
@@ -4266,6 +4630,31 @@ window.OFFICE_CONFIG = {
 <!-- ⚖️ 관리자 전용 공개 보류 목록 (LAWQ:END) -->
 </div>
 
+<!-- ⚖️ 표시·광고 법령 · 비대면 확인 안내 (LAW:START) — 푸터 바로 위 컴팩트 요약 박스 -->
+<style>
+  /* ⚖️ 푸터 바로 위 컴팩트 법령·비대면 안내 박스 — 어두운 바탕에 밝은 글씨(고대비) */
+  .law-foot-wrap{padding:14px 16px 0}
+  .law-footbox{display:grid;gap:6px;padding:12px 14px;border-radius:14px;
+    background:linear-gradient(160deg,#0B332C 0%,#12453B 55%,#0A2E27 100%);
+    border:1.5px solid rgba(212,175,55,.5);color:#F2F1E8;
+    box-shadow:0 12px 26px -20px rgba(8,41,35,.85)}
+  .law-footbox p{margin:0;font-size:11.3px;font-weight:700;line-height:1.62;letter-spacing:-.2px;word-break:keep-all;color:#EAF2EC}
+  .law-footbox b{font-weight:900;color:#FFE28A}
+  .law-footbox .law-foot-l2{padding-top:6px;border-top:1px dashed rgba(212,175,55,.32);color:#DCE9E2}
+  .law-footbox .law-foot-cnt{justify-self:end;padding:2px 10px;border-radius:999px;
+    background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.45);font-size:10.5px;font-weight:900;color:#FFE9A8}
+  .law-footbox .law-foot-cnt b{color:#FFF7E2}
+  @media(max-width:420px){.law-foot-wrap{padding:12px 12px 0}.law-footbox{padding:11px 12px}.law-footbox p{font-size:11px}}
+</style>
+<div class="wrap law-foot-wrap">
+  <div class="law-footbox" id="lawFootBox" aria-label="표시·광고 법령 및 비대면 확인 안내">
+    <p class="law-foot-l1">⚖️ <b>표시·광고 법령 안내</b> — 의뢰 관계가 확인된 매물만 게시하며, 모든 매물에 <b>관리비(세부내역)·사용승인일·주차·방/욕실·입주가능일</b>과 확인일·매물번호를 함께 표시하고, 문의·상담은 이 앱의 중개사무소로 안내합니다.</p>
+    <p class="law-foot-l2" id="jmNdaTopNote">※ 본 시스템은 공인중개사의 내부 매물 정리 및 의뢰 고객 대상 <b>비대면 1:1 확인용 비공개 자료</b>이며, 일반 불특정 다수 대상 공개 광고·홍보 배포용이 아닙니다. 무단 캡처·복사·외부 유출·재배포를 엄격히 금지하며, 열람 시 접속 기록이 법적 분쟁 대비 증빙으로 보관됩니다.</p>
+    <p class="law-foot-cnt">현재 공개 매물 <b id="lawPublicCount">0</b>건</p>
+  </div>
+</div>
+<script>(function(){function p(){var e=document.getElementById("lawPublicCount");if(e&&typeof publicPool==="function")e.textContent=publicPool().length;}setTimeout(p,0);setTimeout(p,400);})();</script>
+<!-- ⚖️ 표시·광고 법령 · 비대면 확인 안내 (LAW:END) -->
 <footer>
   <div class="wrap">
     <div class="fbrand">🌹 장미공인중개사사무소</div>
@@ -4277,7 +4666,6 @@ window.OFFICE_CONFIG = {
     <div style="margin-top:6px;color:#A0A99E">※ 표시된 매물은 확인일 기준 정보이며, 거래 완료 여부 및 세부 조건은 전화 상담 시 최신 상태로 안내해 드립니다.</div>
     <div><button type="button" class="jmadm-foot-link" id="jmadmFootBtn" aria-label="공인중개사 관리자 모드">⚙️ 관리자</button></div>
   </div>
-<p class="jm-nda-disclaimer" id="jmNdaDisclaimer">※ 본 시스템은 공인중개사의 내부 매물 정리 및 의뢰 고객 대상 비대면 1:1 확인용 비공개 자료이며, 일반 불특정 다수 대상 공개 광고·홍보 배포용이 아닙니다. 무단 캡처·복사·외부 유출·재배포를 엄격히 금지하며, 열람 시 접속 기록이 법적 분쟁 대비 증빙으로 보관됩니다.</p>
 <div class="jm-together"><a id="jmTogetherBtn" class="jm-together-btn" href="https://wangpro.kr/together/" target="_blank" rel="noopener">🤝 여수 우리동네 이웃가게 보기 (서로 돕고 살아요) →</a></div>
 </footer>
 
