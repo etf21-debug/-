@@ -564,7 +564,9 @@ function roundsOptions(){
   const cur = DB.exam ? Number(DB.exam.round) : 37;
   if(!DB.exams || !DB.exams.rounds) return '';
   return DB.exams.rounds.map(r => {
-    const label = r.label + (r.round===cur ? ' · 최신' : (r.available ? '' : ' · 준비 중'));
+    const loaded = !!(DB.examCache && DB.examCache[r.round]);
+    const avail = r.available || loaded;
+    const label = r.label + (r.round===cur ? (r.round===37 ? ' · 최신' : ' · 보고 있음') : (avail ? '' : ' · 준비 중'));
     return '<option value="'+r.round+'"'+(r.round===cur?' selected':'')+'>'+esc(label)+'</option>';
   }).join('');
 }
@@ -652,7 +654,7 @@ function renderHome(preserve){
       '<span class="hero-kicker">Q-Net 공개 기출 · 공공누리 제1유형</span>'+
       '<h1>제'+round+'회 기출 200문항,<br><em>오늘 2문제</em>로 합격까지</h1>'+
       '<p class="hero-sub">'+esc(exam.title)+' · 5과목 전 문항 핵심 해설 · 2026년 12월 현행 개정법령 체크</p>'+
-      '<div class="hero-stats"><div class="hstat"><b>'+exam.questions.length+'</b>문항</div><div class="hstat"><b>'+exam.subjects.length+'</b>과목</div><div class="hstat"><b>'+lawCount+'</b>개정법령 포인트</div><div class="hstat"><b>무료</b>0원</div></div>'+
+      '<div class="hero-stats"><div class="hstat"><b>'+exam.questions.length+'</b>문항</div><div class="hstat"><b>'+exam.subjects.length+'</b>과목</div><div class="hstat"><b>'+lawCount+'</b>개정법령 체크</div><div class="hstat"><b>0원</b>무료</div></div>'+
       '<div class="round-picker"><label for="examSelect">회차 선택</label><div class="select-wrap"><select id="examSelect" aria-label="회차 선택">'+roundsOptions()+'</select></div></div>'+
     '</div>'+
     dailyHTML()+
@@ -797,7 +799,7 @@ function renderExam(){
   const cardInner = questionInnerHTML(q, {selected: SES.answers[SES.idx], revealed:false, action:'exam-opt', disabled:false});
   const omr = SES.qs.map((qq, i) => {
     const sel = SES.answers[i];
-    return '<button class="omr-cell '+(sel?'answered ':'')+(i===SES.idx?'cur':'')+'" data-action="exam-jump" data-i="'+i+'"><small>'+qq.subjectNo+'</small><b>'+(sel ? CIRCLED[sel-1] : '·')+'</b></button>';
+    return '<button class="omr-cell '+(sel?'answered ':'')+(i===SES.idx?'cur':'')+'" data-action="exam-jump" data-i="'+i+'" title="'+esc(subjectMeta(qq.subject).short||'')+' '+qq.subjectNo+'번"><small>'+(i+1)+'</small><b>'+(sel ? CIRCLED[sel-1] : '·')+'</b></button>';
   }).join('');
   root.innerHTML =
     '<div class="quiz-top"><div class="qt-row"><button class="icon-btn" data-action="exam-back" aria-label="뒤로">←</button>'+
@@ -1154,6 +1156,11 @@ async function init(){
     DB.exam = await loadExamByRound(37, DB.exams.rounds.find(r => Number(r.round) === 37));
     showScreen('home');
     renderHome();
+    try{
+      const qp = new URLSearchParams(location.search);
+      if(qp.get('wrong') === '1'){ showScreen('wrong'); renderWrong(); }
+      else if(qp.get('daily') === '1'){ requestAnimationFrame(() => { const el = $('.daily-card'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }); }
+    }catch(e){}
   }catch(err){
     $('#homeBody').innerHTML = '<div style="padding:40px 20px;text-align:center"><div style="font-size:36px">⚠️</div><div style="font-weight:900;color:#082923;margin:8px 0 4px">기출 데이터를 불러오지 못했어요</div><div style="font-size:13px;color:#66736E">잠시 후 다시 열거나 wangpro.kr/pass/ 로 접속해 주세요.</div></div>';
   }
