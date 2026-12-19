@@ -19954,5 +19954,651 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
 </script>
 <!-- ══════════ 🔒 비밀유지·접속기록 보관 감사 (JM-NDA:END) ══════════ -->
 
+<!-- ══════════ 💎 집픽 알짜 4종 (JPT:START) — 2026-12-20
+     ① 🎙️ AI 매물 찾기 말로 검색(마이크) ② 🛡️ HUG 126% 전세 안전 신호등
+     ③ 💸 체감 월세 vs 전세대출 비교 ④ 📱 중개사 부재중 자동문자(앱 링크) ══════════ -->
+<style>
+  /* 🎙️ AGI 말로 검색 마이크 */
+  .agi-mic{flex:0 0 auto;min-height:48px;width:48px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+    border:1px solid rgba(212,175,55,.55);border-radius:12px;cursor:pointer;font-family:inherit;font-size:19px;line-height:1;
+    color:#F0DC9A;background:rgba(232,206,134,.14);-webkit-tap-highlight-color:transparent}
+  .agi-mic:active{transform:translateY(1px)}
+  .agi-mic.on{border-color:#FF8E7A;color:#fff;background:rgba(190,80,70,.6);animation:agiMicPulse 1.1s ease-in-out infinite}
+  @keyframes agiMicPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,206,134,.55)}50%{box-shadow:0 0 0 7px rgba(232,206,134,0)}}
+  .agi-mic-note{position:relative;margin:8px 0 0;padding:8px 10px;border-radius:10px;border:1px dashed rgba(212,175,55,.55);
+    background:rgba(255,247,224,.1);font-size:11.5px;font-weight:800;line-height:1.5;color:#FFE9A8;overflow-wrap:anywhere}
+  .agi-mic-note[hidden]{display:none!important}
+
+  /* 💎 집픽 알짜 4종 — 모달 공통 (jpt-*) */
+  .jpt-ov{position:fixed;inset:0;z-index:10096;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,22,19,.78);overflow-y:auto;padding:0}
+  .jpt-ov[hidden]{display:none!important}
+  @media(min-width:700px){.jpt-ov{align-items:center;padding:20px}}
+  .jpt-sheet{width:100%;max-width:620px;max-height:94vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:linear-gradient(168deg,#FFFDF7,#FBF3E2);border:1px solid #E3C46E;border-radius:20px 20px 0 0;
+    padding:15px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.45)}
+  @media(min-width:700px){.jpt-sheet{border-radius:20px;padding-bottom:18px}}
+  .jpt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .jpt-kick{display:inline-block;background:rgba(13,59,52,.08);border:1px solid rgba(212,175,55,.55);color:#0D3B34;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;margin-bottom:5px}
+  .jpt-top h2{margin:0;font-size:17px;font-weight:900;color:#0A2E29;letter-spacing:-.45px;line-height:1.3}
+  .jpt-sub{margin:4px 0 0;font-size:11.5px;font-weight:700;color:#6B6A60;line-height:1.5}
+  .jpt-x{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid #DDD0AE;background:#fff;color:#0D3B34;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1;padding:0}
+  .jpt-form{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px}
+  .jpt-form label{display:flex;flex-direction:column;gap:3px;font-size:10.5px;font-weight:900;color:#6B6A60;letter-spacing:-.2px;min-width:0}
+  .jpt-form input{width:100%;box-sizing:border-box;padding:10px 9px;border:1px solid #E2D6BC;border-radius:9px;background:#fff;
+    font-family:inherit;font-size:15px;font-weight:800;color:#0A2E29;outline:none;min-width:0;-webkit-appearance:none;appearance:none}
+  .jpt-form input:focus{border-color:#0D3B34;background:#FFFDF7}
+  .jpt-form input::placeholder{font-size:11.5px;font-weight:600;color:#A9A390}
+  .jpt-res{border:1px solid #EADFC8;border-radius:12px;background:#fff;overflow:hidden;margin-bottom:8px}
+  .jpt-big{padding:12px 11px;background:linear-gradient(135deg,#0D3B34,#145045);color:#fff}
+  .jpt-big span{display:block;font-size:11px;font-weight:800;color:#CFE0D4}
+  .jpt-big b{display:block;font-size:22px;font-weight:900;color:#FFE28A;letter-spacing:-.6px;line-height:1.15;margin-top:2px;overflow-wrap:anywhere}
+  .jpt-big i{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:#F4EFE1;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
+  .jpt-big.safe{background:linear-gradient(135deg,#0B4D3A,#127254)}
+  .jpt-big.caution{background:linear-gradient(135deg,#5A4308,#8A6A12)}
+  .jpt-big.danger{background:linear-gradient(135deg,#7A1F17,#A8433C)}
+  .jpt-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 11px;border-bottom:1px solid #F3EBD8}
+  .jpt-row:last-child{border-bottom:0}
+  .jpt-row span{font-size:11.5px;font-weight:800;color:#6B6A60;line-height:1.4;min-width:0}
+  .jpt-row span em{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:#9A9484;margin-top:1px}
+  .jpt-row b{font-size:13px;font-weight:900;color:#0D3B34;text-align:right;letter-spacing:-.3px;overflow-wrap:anywhere;flex:0 1 auto}
+  .jpt-row b em{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:#7A7565;margin-top:1px}
+  .jpt-row b.warn{color:#B03A2E}.jpt-row b.good{color:#0F6B4F}
+  .jpt-duo{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(135deg,#0D3B34,#145045)}
+  .jpt-duo>div{min-width:0;padding:11px 10px}
+  .jpt-duo>div+div{border-left:1px solid rgba(212,175,55,.5)}
+  .jpt-duo span{display:block;font-size:10.5px;font-weight:800;color:#CFE0D4;line-height:1.35}
+  .jpt-duo b{display:block;font-size:17px;font-weight:900;color:#FFE28A;letter-spacing:-.5px;line-height:1.2;margin-top:2px;overflow-wrap:anywhere}
+  .jpt-note{margin:0 0 9px;padding:8px 11px;font-size:10.5px;font-weight:700;color:#7A7565;line-height:1.55;background:#FBF6E9;border-radius:9px;border:1px solid #F0E6CC}
+  .jpt-fine{margin:0 0 10px;font-size:10.5px;font-weight:600;color:#7A7565;line-height:1.6}
+  .jpt-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:46px;padding:11px 10px;border:0;border-radius:11px;cursor:pointer;
+    font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.2px;background:linear-gradient(135deg,#0D3B34,#155A4C);color:#FFE28A;box-shadow:0 8px 18px -12px rgba(0,0,0,.6)}
+  .jpt-btn:active{transform:translateY(1px)}
+  /* 📱 부재중 자동문자 */
+  .jpt-sms-card{border:1px solid #EADFC8;border-radius:12px;background:#fff;padding:10px 11px;margin-bottom:9px}
+  .jpt-sms-h{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;color:#0D3B34;margin:0 0 6px;letter-spacing:-.2px;line-height:1.35}
+  .jpt-sms-h em{font-style:normal}
+  .jpt-ta{display:block;width:100%;box-sizing:border-box;min-height:104px;padding:9px 10px;border:1px solid #E2D6BC;border-radius:9px;background:#FFFDF7;
+    color:#0A2E29;font-family:inherit;font-size:12px;font-weight:700;line-height:1.62;resize:vertical;outline:none;-webkit-user-select:text;user-select:text}
+  .jpt-sms-card .jpt-btn{margin-top:7px;min-height:42px}
+  .jpt-live{font-size:10.5px;font-weight:700;color:#7A7565;line-height:1.55;margin:0 0 10px;overflow-wrap:anywhere}
+  /* 관리자 탭이 없는 간이 관리자 모드(카카오부동산 등)에서 띄우는 편의 버튼 */
+  .jpt-adm-fab{position:fixed;right:10px;bottom:calc(228px + env(safe-area-inset-bottom));z-index:156;display:flex;align-items:center;gap:6px;
+    background:#0D3B34;color:#E8CE86;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:7px 12px;font-family:inherit;
+    font-size:11.5px;font-weight:800;letter-spacing:-.2px;max-width:calc(100vw - 20px);white-space:nowrap;box-shadow:0 8px 22px rgba(4,17,15,.35);
+    cursor:pointer;-webkit-tap-highlight-color:transparent}
+  @media(max-width:340px){ .jpt-form{grid-template-columns:1fr} }
+</style>
+
+<!-- ② 🛡️ HUG 126% 전세 안전 신호등 -->
+<div class="jpt-ov" id="jptHugOv" hidden>
+  <div class="jpt-sheet" role="dialog" aria-modal="true" aria-labelledby="jptHugTitle">
+    <div class="jpt-top">
+      <div>
+        <span class="jpt-kick">🛡️ 전세 안전 진단</span>
+        <h2 id="jptHugTitle">🛡️ HUG 126% 전세 안전 신호등</h2>
+        <p class="jpt-sub">매매 시세·전세 보증금·공시가격·선순위 융자금을 넣으면 전세가율과 HUG 126% 한도를 바로 계산합니다.</p>
+      </div>
+      <button class="jpt-x" type="button" data-jpt-close="jptHugOv" aria-label="닫기">✕</button>
+    </div>
+    <div class="jpt-form">
+      <label>매매 시세·실거래가 (만 원)<input id="jptHugPrice" type="number" inputmode="numeric" placeholder="예: 45000"></label>
+      <label>전세 보증금 (만 원)<input id="jptHugDep" type="number" inputmode="numeric" placeholder="예: 30000"></label>
+      <label>공시가격 (만 원)<input id="jptHugGong" type="number" inputmode="numeric" placeholder="비우면 시세 65% 자동"></label>
+      <label>선순위 근저당·융자금 (만 원)<input id="jptHugSenior" type="number" inputmode="numeric" placeholder="없으면 비움"></label>
+    </div>
+    <div class="jpt-res" id="jptHugRes">
+      <div class="jpt-big" id="jptHugBig">
+        <span>진단 결과</span>
+        <b id="jptHugSignal">—</b>
+        <i id="jptHugVerdict">매매 시세와 전세 보증금을 입력해 주세요.</i>
+      </div>
+      <div class="jpt-row"><span>전세가율<em>(보증금 + 선순위) ÷ 매매 시세</em></span><b id="jptHugRatio">—</b></div>
+      <div class="jpt-row"><span>HUG 126% 한도<em>공시가격 × 1.26</em></span><b id="jptHugLimit">—</b></div>
+      <div class="jpt-row"><span>HUG 한도 여유 / 초과</span><b id="jptHugGap">—</b></div>
+      <div class="jpt-row"><span>시세 대비 여유<em>매매 시세 − (보증금 + 선순위)</em></span><b id="jptHugEquity">—</b></div>
+    </div>
+    <div class="jpt-note">🟢 안전 · 전세가율 70% 이하 &amp; HUG 한도 이내 / 🟡 주의 · 70~80% 또는 HUG 한도의 90% 이상 / 🔴 위험 · 80% 초과 또는 HUG 한도 초과</div>
+    <p class="jpt-fine">※ 입력값 기준 단순 계산입니다. 실제 전세보증금반환보증 가입 가능 여부는 HUG·SGI 심사 기준(주택 유형·선순위 채무·전입신고·근저당 말소 조건 등)에 따라 달라집니다.</p>
+    <button type="button" class="jpt-btn" id="jptHugCopy">📋 카톡 안전진단서 1초 복사</button>
+  </div>
+</div>
+
+<!-- ③ 💸 체감 월세 vs 전세대출 비교 계산기 -->
+<div class="jpt-ov" id="jptWolOv" hidden>
+  <div class="jpt-sheet" role="dialog" aria-modal="true" aria-labelledby="jptWolTitle">
+    <div class="jpt-top">
+      <div>
+        <span class="jpt-kick">💸 월세 · 전세 비교</span>
+        <h2 id="jptWolTitle">💸 체감 월세 vs 전세대출 비교</h2>
+        <p class="jpt-sub">관리비·주차비까지 더한 진짜 월세와 전세대출 이자를 한 달 기준으로 나란히 비교합니다.</p>
+      </div>
+      <button class="jpt-x" type="button" data-jpt-close="jptWolOv" aria-label="닫기">✕</button>
+    </div>
+    <div class="jpt-form">
+      <label>보증금 (만 원)<input id="jptWDep" type="number" inputmode="numeric" placeholder="예: 1000"></label>
+      <label>표시 월세 (만 원)<input id="jptWMon" type="number" inputmode="numeric" placeholder="예: 70"></label>
+      <label>월 관리비 (만 원)<input id="jptWFee" type="number" inputmode="numeric" placeholder="예: 10"></label>
+      <label>별도 주차·공과금 (만 원)<input id="jptWExtra" type="number" inputmode="numeric" placeholder="예: 5"></label>
+      <label>비교 전세가 (만 원)<input id="jptWJeon" type="number" inputmode="numeric" placeholder="예: 28000"></label>
+      <label>전세대출 금리 (연 %)<input id="jptWRate" type="number" step="0.1" inputmode="decimal" placeholder="예: 3.8"></label>
+    </div>
+    <div class="jpt-res" id="jptWolRes">
+      <div class="jpt-duo">
+        <div><span>진짜 체감 월세</span><b id="jptWReal">—</b></div>
+        <div><span>전세대출 월 이자</span><b id="jptWLoan">—</b></div>
+      </div>
+      <div class="jpt-big" id="jptWBig">
+        <span>어느 쪽이 유리한가요?</span>
+        <b id="jptWVerdict">—</b>
+        <i id="jptWLine">보증금·월세·비교 전세가를 입력해 주세요.</i>
+      </div>
+      <div class="jpt-row"><span>진짜 체감 월세<em>표시 월세 + 관리비 + 주차·공과금</em></span><b id="jptWRealRow">—</b></div>
+      <div class="jpt-row"><span>전세대출 필요액<em>비교 전세가 − 보증금</em></span><b id="jptWNeed">—</b></div>
+      <div class="jpt-row"><span>전세대출 월·연 이자</span><b id="jptWInt">—</b></div>
+      <div class="jpt-row"><span>참고 · 전세가 전액 대출 시 월 이자</span><b id="jptWFull">—</b></div>
+      <div class="jpt-row"><span>1년 기준 차이</span><b id="jptWYear">—</b></div>
+    </div>
+    <div class="jpt-note">※ 전세대출 이자만 단순 비교한 값입니다. 월세는 내는 돈이 사라지고 전세는 보증금이 돌아오지만, 전세대출 상환·보증금 반환 위험과 월세 계약의 갱신 조건을 함께 확인하세요.</div>
+    <p class="jpt-fine">※ 실제 금리·한도·보증금 반환 조건은 은행 심사와 계약 조건에 따라 달라집니다.</p>
+    <button type="button" class="jpt-btn" id="jptWolCopy">📋 카톡 비교 요약 1초 복사</button>
+  </div>
+</div>
+
+<!-- ④ 📱 중개사 부재중 자동문자(앱 링크) 1초 복사 — 관리자 모드 탭에서 열림 -->
+<div class="jpt-ov" id="jptSmsOv" hidden>
+  <div class="jpt-sheet" role="dialog" aria-modal="true" aria-labelledby="jptSmsTitle">
+    <div class="jpt-top">
+      <div>
+        <span class="jpt-kick">📱 중개사 편의 도구</span>
+        <h2 id="jptSmsTitle">📱 부재중 자동문자(앱 링크) 1초 복사</h2>
+        <p class="jpt-sub">상호·대표명·연락처와 이 앱 주소가 자동으로 들어갑니다. 복사해서 휴대폰 자동응답·문자에 붙여넣으세요.</p>
+      </div>
+      <button class="jpt-x" type="button" data-jpt-close="jptSmsOv" aria-label="닫기">✕</button>
+    </div>
+    <p class="jpt-live" id="jptSmsLive"></p>
+    <div class="jpt-sms-card">
+      <p class="jpt-sms-h"><em>①</em> 🚗 임장·운전 중 부재중 자동응답 문자</p>
+      <textarea class="jpt-ta" id="jptSms1" readonly aria-label="임장·운전 중 부재중 자동응답 문자"></textarea>
+      <button type="button" class="jpt-btn" data-jpt-copy="jptSms1">📋 1초 복사</button>
+    </div>
+    <div class="jpt-sms-card">
+      <p class="jpt-sms-h"><em>②</em> 🌙 밤·주말 영업시간 외 자동응답 문자</p>
+      <textarea class="jpt-ta" id="jptSms2" readonly aria-label="밤·주말 영업시간 외 자동응답 문자"></textarea>
+      <button type="button" class="jpt-btn" data-jpt-copy="jptSms2">📋 1초 복사</button>
+    </div>
+    <div class="jpt-sms-card">
+      <p class="jpt-sms-h"><em>③</em> 📇 첫 통화 후 모바일 명함 + 실시간 매물 링크</p>
+      <textarea class="jpt-ta" id="jptSms3" readonly aria-label="첫 통화 후 모바일 명함과 실시간 매물 링크 문자"></textarea>
+      <button type="button" class="jpt-btn" data-jpt-copy="jptSms3">📋 1초 복사</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function cfg(){ try { return window.OFFICE_CONFIG || {}; } catch(e){ return {}; } }
+  function num(v){ var n = Number(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
+  function fmt(n, d){
+    if (!isFinite(n)) return "0";
+    var x = (d != null) ? Number(n.toFixed(d)) : Math.round(n);
+    try { return x.toLocaleString("ko-KR", d != null ? { maximumFractionDigits: d } : { maximumFractionDigits: 0 }); }
+    catch(e){ return String(x); }
+  }
+  function man(n){ return fmt(n) + "만 원"; }
+
+  /* ---------- 복사 ---------- */
+  function copyText(text, btn){
+    if (!text) return;
+    function done(ok){
+      if (!btn) return;
+      var old = btn.getAttribute("data-lbl") || btn.textContent;
+      btn.setAttribute("data-lbl", old);
+      btn.textContent = ok ? "✅ 복사됨!" : "❌ 복사 실패 — 글을 길게 눌러 복사해 주세요";
+      clearTimeout(btn._jptT);
+      btn._jptT = setTimeout(function(){ btn.textContent = old; }, 2200);
+    }
+    function fb(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "readonly");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch(e){}
+        var ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(!!ok);
+      } catch(e){ done(false); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fb);
+        return;
+      }
+    } catch(e){}
+    fb();
+  }
+
+  /* ---------- 모달 열기/닫기 ---------- */
+  function openOv(id){
+    var ov = $(id); if (!ov) return;
+    ov.hidden = false;
+    if (ov.scrollTop) ov.scrollTop = 0;
+    if (document.body) document.body.style.overflow = "hidden";
+  }
+  function closeOv(id){
+    var ov = $(id); if (!ov) return;
+    ov.hidden = true;
+    var anyOpen = false, all = document.querySelectorAll(".jpt-ov");
+    for (var i = 0; i < all.length; i++) if (!all[i].hidden) anyOpen = true;
+    var admOpen = !!document.querySelector(".jmadm-ov:not([hidden])");
+    if (!anyOpen && !admOpen && document.body) document.body.style.overflow = "";
+  }
+
+  /* ---------- ① 🎙️ 말로 검색 ---------- */
+  function setupMic(){
+    var form = document.querySelector(".agi-form");
+    if (!form || $("agiMic")) return;
+    var go = $("agiGo");
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "agi-mic"; btn.id = "agiMic";
+    btn.setAttribute("aria-label", "말로 매물 검색 (마이크)"); btn.setAttribute("title", "말로 검색");
+    btn.textContent = "🎙️";
+    form.insertBefore(btn, go || form.firstChild);
+    var note = document.createElement("p");
+    note.className = "agi-mic-note"; note.id = "agiMicNote"; note.setAttribute("role", "status"); note.setAttribute("aria-live", "polite"); note.hidden = true;
+    form.parentNode.insertBefore(note, form.nextSibling);
+    var noteT = 0;
+    function say(msg, ms){
+      note.textContent = msg; note.hidden = false;
+      clearTimeout(noteT);
+      noteT = setTimeout(function(){ note.hidden = true; }, ms || 4500);
+    }
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR){
+      btn.setAttribute("data-sr", "none");
+      btn.setAttribute("title", "이 브라우저에서는 음성 인식 미지원");
+      btn.addEventListener("click", function(){
+        say("이 브라우저에서는 음성 인식을 지원하지 않아 직접 입력해 주세요.");
+        try { var i = $("agiInput"); if (i) i.focus(); } catch(e){}
+      });
+      return;
+    }
+    var rec = null, listening = false;
+    function stopUi(){
+      listening = false;
+      btn.classList.remove("on");
+      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-label", "말로 매물 검색 (마이크)");
+    }
+    function runSearch(text){
+      var input = $("agiInput"); if (!input) return;
+      input.value = text;
+      try { input.dispatchEvent(new Event("input", { bubbles: true })); } catch(e){}
+      try {
+        if (window.AGI_FINDER && typeof window.AGI_FINDER.run === "function") window.AGI_FINDER.run();
+        else if ($("agiGo")) $("agiGo").click();
+      } catch(e){ try { if ($("agiGo")) $("agiGo").click(); } catch(e2){} }
+    }
+    btn.addEventListener("click", function(){
+      if (listening){ try { if (rec) rec.stop(); } catch(e){} return; }
+      try {
+        rec = new SR();
+        rec.lang = "ko-KR"; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 1;
+        rec.onstart = function(){
+          listening = true; btn.classList.add("on"); btn.setAttribute("aria-pressed", "true");
+          btn.setAttribute("aria-label", "음성 인식 중 — 다시 누르면 멈춤");
+          say("🎙️ 말씀하세요… 예) 죽림 분양권 4억대, 웅천 전세 3억 이하", 8000);
+        };
+        rec.onresult = function(e){
+          var text = "";
+          try { text = String(e.results[0][0].transcript || "").trim(); } catch(err){}
+          if (text){ say("🎙️ \"" + text + "\" 로 검색했어요", 3500); runSearch(text); }
+          else say("음성을 알아듣지 못했어요. 다시 눌러 말씀해 주세요.");
+        };
+        rec.onerror = function(e){
+          var code = (e && e.error) || "";
+          if (code === "not-allowed" || code === "service-not-allowed") say("마이크 권한이 필요합니다. 브라우저 설정에서 마이크를 허용해 주세요.");
+          else if (code === "no-speech") say("음성이 들리지 않았어요. 다시 눌러 말씀해 주세요.");
+          else if (code === "network") say("음성 인식 서버에 연결하지 못했어요. 직접 입력해 주세요.");
+          else say("음성 인식에 실패했어요. 직접 입력해 주세요.");
+        };
+        rec.onend = function(){ stopUi(); };
+        rec.start();
+      } catch(e){ stopUi(); say("음성 인식을 시작하지 못했어요. 직접 입력해 주세요."); }
+    });
+  }
+
+  /* ---------- 도구 카드 2종 ---------- */
+  function setupTools(){
+    var grid = document.querySelector("#tools .tool-cards") || document.querySelector(".tools-sec .tool-cards");
+    if (!grid || grid.querySelector("[data-jpt]")) return;
+    var defs = [
+      { k: "hug",   emo: "🛡️", b: "HUG 126% 전세 안전", i: "전세가율·공시가 한도 신호등 진단" },
+      { k: "wolse", emo: "💸", b: "월세 vs 전세대출",   i: "관리비·주차비까지 체감 월 비용 비교" }
+    ];
+    for (var i = 0; i < defs.length; i++){
+      var d = defs[i];
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tool-card jpt-card"; b.setAttribute("data-jpt", d.k);
+      b.innerHTML = "<em>" + d.emo + "</em><b>" + d.b + "</b><i>" + d.i + "</i>";
+      grid.appendChild(b);
+    }
+  }
+
+  /* ---------- ② 🛡️ HUG 126% 전세 안전 신호등 ---------- */
+  function hugData(){
+    var price = num($("jptHugPrice").value), dep = num($("jptHugDep").value), senior = num($("jptHugSenior").value);
+    var gong = num($("jptHugGong").value);
+    var auto = !(gong > 0);
+    if (auto) gong = price * 0.65;
+    if (!(price > 0) || !(dep > 0)) return null;
+    var total = dep + senior;
+    var ratio = total / price * 100;
+    var limit = gong * 1.26;
+    var gap = limit - total;
+    var equity = price - total;
+    var level = "safe", signal = "🟢 안전", verdict = "전세가율 70% 이하이고 HUG 126% 한도 이내입니다.";
+    var reasons = [];
+    if (ratio > 80 || total > limit){
+      level = "danger"; signal = "🔴 위험"; reasons = [];
+      if (ratio > 80) reasons.push("전세가율 " + ratio.toFixed(1) + "%로 80% 초과");
+      if (total > limit) reasons.push("HUG 126% 한도 " + man(-gap) + " 초과");
+      verdict = reasons.join(" · ") + " — 보증금 반환이 위태로울 수 있어요.";
+    } else if (ratio > 70 || total > limit * 0.9){
+      level = "caution"; signal = "🟡 주의"; reasons = [];
+      if (ratio > 70) reasons.push("전세가율 70% 초과");
+      if (total > limit * 0.9) reasons.push("HUG 한도의 90% 이상(근접)");
+      verdict = reasons.join(" · ") + " — 보증보험 가입 전에 선순위·공시가를 다시 확인하세요.";
+    }
+    return { price: price, dep: dep, senior: senior, gong: gong, auto: auto, total: total,
+      ratio: ratio, limit: limit, gap: gap, equity: equity, level: level, signal: signal, verdict: verdict };
+  }
+  function hugCalc(){
+    var r = hugData();
+    var big = $("jptHugBig"), rg = $("jptHugRatio"), lg = $("jptHugLimit"), gg = $("jptHugGap"), eg = $("jptHugEquity");
+    if (!r){
+      big.className = "jpt-big";
+      $("jptHugSignal").textContent = "—";
+      $("jptHugVerdict").textContent = "매매 시세와 전세 보증금을 입력해 주세요.";
+      rg.textContent = "—"; lg.textContent = "—"; gg.textContent = "—"; eg.textContent = "—";
+      gg.className = ""; eg.className = "";
+      return;
+    }
+    big.className = "jpt-big " + r.level;
+    $("jptHugSignal").textContent = r.signal;
+    $("jptHugVerdict").textContent = r.verdict;
+    rg.textContent = r.ratio.toFixed(1) + "%";
+    lg.innerHTML = man(r.limit) + "<em>공시 " + man(r.gong) + (r.auto ? " · 시세 65% 자동" : " · 직접 입력") + "</em>";
+    gg.textContent = (r.gap >= 0 ? "여유 " : "초과 ") + man(Math.abs(r.gap));
+    gg.className = (r.gap >= 0 ? "good" : "warn");
+    eg.textContent = (r.equity >= 0 ? "여유 " : "초과 ") + man(Math.abs(r.equity));
+    eg.className = (r.equity >= 0 ? "good" : "warn");
+  }
+  function hugText(){
+    var r = hugData(); if (!r) return "";
+    var o = cfg(); var nm = String(o.shortName || o.officeName || "").trim(); var tel = String(o.tel || "").trim();
+    var L = [];
+    L.push("🛡️ HUG 126% 전세 안전진단서");
+    L.push("· 매매 시세 : " + man(r.price));
+    L.push("· 전세 보증금 : " + man(r.dep));
+    L.push("· 선순위 근저당·융자 : " + man(r.senior));
+    L.push("· 공시가격 : " + man(r.gong) + (r.auto ? " (시세 65% 자동)" : ""));
+    L.push("────────────────");
+    L.push("· 전세가율(보증금+선순위) : " + r.ratio.toFixed(1) + "%");
+    L.push("· HUG 126% 한도 : " + man(r.limit));
+    L.push("· 한도 " + (r.gap >= 0 ? "여유" : "초과") + " : " + man(Math.abs(r.gap)));
+    L.push("· 판정 : " + r.signal + " — " + r.verdict);
+    L.push("※ 입력 조건 기준 자동 계산이며 실제 보증보험 가입 여부는 HUG·SGI 심사에 따라 달라집니다.");
+    if (nm || tel) L.push("· " + (nm + (tel ? " " + tel : "")).trim());
+    return L.join("\n");
+  }
+
+  /* ---------- ③ 💸 체감 월세 vs 전세대출 ---------- */
+  function wolData(){
+    var dep = num($("jptWDep").value), mon = num($("jptWMon").value), fee = num($("jptWFee").value), extra = num($("jptWExtra").value);
+    var jeon = num($("jptWJeon").value), rate = num($("jptWRate").value);
+    if (!(jeon > 0) || !(mon > 0 || fee > 0 || extra > 0)) return null;
+    var real = mon + fee + extra;
+    var need = Math.max(0, jeon - dep);
+    var mInt = need * rate / 100 / 12;
+    var yInt = need * rate / 100;
+    var fullM = jeon * rate / 100 / 12;
+    var diff = real - mInt;   /* +면 월세가 비쌈(전세대출 유리), -면 월세가 유리 */
+    return { dep: dep, mon: mon, fee: fee, extra: extra, jeon: jeon, rate: rate,
+      real: real, need: need, mInt: mInt, yInt: yInt, fullM: fullM, diff: diff };
+  }
+  function wolCalc(){
+    var r = wolData();
+    var big = $("jptWBig");
+    if (!r){
+      $("jptWReal").textContent = "—"; $("jptWLoan").textContent = "—";
+      big.className = "jpt-big";
+      $("jptWVerdict").textContent = "—";
+      $("jptWLine").textContent = "보증금·월세·비교 전세가를 입력해 주세요.";
+      $("jptWRealRow").textContent = "—"; $("jptWNeed").textContent = "—"; $("jptWInt").textContent = "—";
+      $("jptWFull").textContent = "—"; $("jptWYear").textContent = "—"; $("jptWYear").className = "";
+      return;
+    }
+    $("jptWReal").textContent = man(r.real);
+    $("jptWLoan").textContent = man(r.mInt);
+    var diff = r.diff, ab = Math.abs(diff);
+    if (diff > 0.5){
+      big.className = "jpt-big safe";
+      $("jptWVerdict").textContent = "💚 전세대출이 유리";
+      $("jptWLine").textContent = "월세 체감 비용이 매달 " + man(ab) + " 더 큽니다 (연 " + man(ab * 12) + ").";
+      $("jptWYear").textContent = "월세가 연 " + man(ab * 12) + " 더 비쌈";
+      $("jptWYear").className = "warn";
+    } else if (diff < -0.5){
+      big.className = "jpt-big caution";
+      $("jptWVerdict").textContent = "🟡 월세가 유리";
+      $("jptWLine").textContent = "전세대출 이자가 매달 " + man(ab) + " 더 듭니다 (연 " + man(ab * 12) + ").";
+      $("jptWYear").textContent = "전세대출이 연 " + man(ab * 12) + " 더 비쌈";
+      $("jptWYear").className = "warn";
+    } else {
+      big.className = "jpt-big";
+      $("jptWVerdict").textContent = "⚖️ 비슷해요";
+      $("jptWLine").textContent = "한 달 차이가 " + man(ab) + " 수준입니다.";
+      $("jptWYear").textContent = "거의 같음 (연 " + man(ab * 12) + ")";
+      $("jptWYear").className = "good";
+    }
+    $("jptWRealRow").innerHTML = man(r.real) + "<em>월세 " + man(r.mon) + " + 관리비 " + man(r.fee) + " + 주차·공과금 " + man(r.extra) + "</em>";
+    $("jptWNeed").textContent = man(r.need);
+    $("jptWInt").innerHTML = man(r.mInt) + " / " + man(r.yInt) + "<em>연 " + fmt(r.rate, 2) + "% 기준</em>";
+    $("jptWFull").textContent = man(r.fullM);
+  }
+  function wolText(){
+    var r = wolData(); if (!r) return "";
+    var o = cfg(); var nm = String(o.shortName || o.officeName || "").trim(); var tel = String(o.tel || "").trim();
+    var ab = Math.abs(r.diff);
+    var verdict, line;
+    if (r.diff > 0.5){ verdict = "💚 전세대출이 유리"; line = "월세 체감 비용이 매달 " + man(ab) + " 더 큽니다."; }
+    else if (r.diff < -0.5){ verdict = "🟡 월세가 유리"; line = "전세대출 이자가 매달 " + man(ab) + " 더 듭니다."; }
+    else { verdict = "⚖️ 비슷해요"; line = "한 달 차이 " + man(ab) + " 수준입니다."; }
+    var L = [];
+    L.push("💸 체감 월세 vs 전세대출 비교");
+    L.push("· 보증금 : " + man(r.dep) + " / 월세 : " + man(r.mon));
+    L.push("· 월 관리비 : " + man(r.fee) + " / 주차·공과금 : " + man(r.extra));
+    L.push("· 비교 전세가 : " + man(r.jeon) + " / 전세대출 금리 : 연 " + fmt(r.rate, 2) + "%");
+    L.push("────────────────");
+    L.push("· 진짜 체감 월세 : " + man(r.real));
+    L.push("· 전세대출 월 이자 : " + man(r.mInt) + " (연 " + man(r.yInt) + ")");
+    L.push("· 판정 : " + verdict + " — " + line);
+    L.push("※ 전세대출 이자 기준 단순 비교이며 실제 금리·한도는 은행 심사에 따라 다릅니다.");
+    if (nm || tel) L.push("· " + (nm + (tel ? " " + tel : "")).trim());
+    return L.join("\n");
+  }
+
+  /* ---------- ④ 📱 부재중 자동문자 ---------- */
+  function pageUrl(){
+    try {
+      var loc = window.location;
+      if (loc && /(^|\.)wangpro\.kr$/i.test(loc.hostname)) return loc.origin + loc.pathname + (loc.search || "");
+    } catch(e){}
+    var o = cfg();
+    return String(o.siteRoot || "").trim();
+  }
+  function smsData(){
+    var o = cfg();
+    var name = String(o.officeName || o.shortName || "").trim();
+    var rep = String(o.repName || "").trim();
+    var tel = String(o.tel || "").trim();
+    var mobile = String(o.mobile || "").trim();
+    var url = pageUrl();
+    var tag = "[" + [name, rep].filter(Boolean).join(" ") + "]";
+    var t1 = [
+      tag,
+      "지금 현장 임장·운전 중이라 전화를 받지 못했습니다. 확인 후 바로 연락드리겠습니다.",
+      "성함과 찾으시는 지역·조건을 이 문자로 남겨주시면 더 빠르게 찾아드리겠습니다.",
+      "▶ 실시간 매물 보기 : " + url
+    ].filter(Boolean).join("\n");
+    var t2 = [
+      tag,
+      "지금은 영업시간 외라 전화를 받지 못했습니다. 다음 영업일에 바로 연락드리겠습니다.",
+      "급하신 분은 성함·연락처와 원하시는 조건을 문자로 남겨주세요.",
+      "▶ 24시간 실시간 매물 보기 : " + url,
+      tel ? "· 대표전화 " + tel : ""
+    ].filter(Boolean).join("\n");
+    var t3 = [
+      "[" + name + (rep ? " " + rep + " 대표" : "") + "]",
+      "안녕하세요, " + name + (rep ? " " + rep : "") + "입니다. 방금 통화 감사합니다.",
+      "말씀하신 조건에 맞는 매물을 아래 링크에서 바로 보실 수 있습니다.",
+      "▶ 실시간 매물 : " + url,
+      tel ? "· 대표전화 " + tel : "",
+      (mobile && mobile !== tel) ? "· 휴대폰 " + mobile : "",
+      "언제든 편하게 연락 주세요."
+    ].filter(Boolean).join("\n");
+    return { name: name, rep: rep, tel: tel, url: url, t1: t1, t2: t2, t3: t3 };
+  }
+  function fillSms(){
+    var d = smsData();
+    if ($("jptSms1")) $("jptSms1").value = d.t1;
+    if ($("jptSms2")) $("jptSms2").value = d.t2;
+    if ($("jptSms3")) $("jptSms3").value = d.t3;
+    var tas = ["jptSms1", "jptSms2", "jptSms3"];
+    setTimeout(function(){ for (var i = 0; i < tas.length; i++){ var ta = $(tas[i]); if (!ta) continue; try { ta.style.height = "auto"; ta.style.height = Math.min(260, Math.max(104, ta.scrollHeight + 6)) + "px"; } catch(e){} } }, 30);
+    var live = $("jptSmsLive");
+    if (live) live.textContent = "자동 반영 — " + [d.name, d.rep ? ("대표 " + d.rep) : "", d.tel, d.url].filter(Boolean).join(" · ");
+  }
+  function openSms(e){
+    if (e && e.preventDefault) e.preventDefault();
+    if (e && e.stopPropagation) e.stopPropagation();
+    fillSms(); openOv("jptSmsOv");
+  }
+  function injectAdminTab(){
+    var tabs = document.querySelector(".jmadm-tabs");
+    if (tabs && !tabs.querySelector("#jptAdmTab")){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "jmadm-tab"; b.id = "jptAdmTab";
+      b.setAttribute("aria-label", "부재중 자동문자 앱 링크 열기");
+      b.textContent = "📱 부재중 자동문자";
+      b.addEventListener("click", openSms);
+      tabs.appendChild(b);
+    }
+    /* 관리자 탭 패널이 없는 앱(여수카카오 등) — 관리자 배지가 뜰 때 함께 편의 버튼 노출 */
+    var badge = document.querySelector(".jmad-badge");
+    var fab = $("jptAdmFab");
+    if (badge && !document.querySelector(".jmadm-tabs")){
+      if (!fab){
+        fab = document.createElement("button");
+        fab.type = "button"; fab.id = "jptAdmFab"; fab.className = "jpt-adm-fab";
+        fab.setAttribute("aria-label", "부재중 자동문자 앱 링크 열기");
+        fab.textContent = "📱 부재중 자동문자";
+        fab.addEventListener("click", openSms);
+        document.body.appendChild(fab);
+      }
+    } else if (fab && fab.parentNode){
+      fab.parentNode.removeChild(fab); fab = null;
+    }
+  }
+
+  /* ---------- 이벤트 연결 ---------- */
+  var didBind = false;
+  function bind(){
+    if (didBind) return; didBind = true;
+    var hugIds = ["jptHugPrice", "jptHugDep", "jptHugGong", "jptHugSenior"];
+    for (var i = 0; i < hugIds.length; i++){
+      var el = $(hugIds[i]);
+      if (el){ el.addEventListener("input", hugCalc); el.addEventListener("change", hugCalc); }
+    }
+    var wolIds = ["jptWDep", "jptWMon", "jptWFee", "jptWExtra", "jptWJeon", "jptWRate"];
+    for (var j = 0; j < wolIds.length; j++){
+      var w = $(wolIds[j]);
+      if (w){ w.addEventListener("input", wolCalc); w.addEventListener("change", wolCalc); }
+    }
+    var hc = $("jptHugCopy");
+    if (hc) hc.addEventListener("click", function(){
+      var t = hugText();
+      if (!t){ hc.textContent = "⚠️ 매매 시세와 전세 보증금을 먼저 입력해 주세요"; clearTimeout(hc._jptT); hc._jptT = setTimeout(function(){ hc.textContent = "📋 카톡 안전진단서 1초 복사"; }, 2200); return; }
+      copyText(t, hc);
+    });
+    var wc = $("jptWolCopy");
+    if (wc) wc.addEventListener("click", function(){
+      var t = wolText();
+      if (!t){ wc.textContent = "⚠️ 보증금·월세·비교 전세가를 먼저 입력해 주세요"; clearTimeout(wc._jptT); wc._jptT = setTimeout(function(){ wc.textContent = "📋 카톡 비교 요약 1초 복사"; }, 2200); return; }
+      copyText(t, wc);
+    });
+    document.addEventListener("click", function(e){
+      var t = e.target; if (!t || !t.closest) return;
+      var card = t.closest("[data-jpt]");
+      if (card){
+        e.preventDefault();
+        var k = card.getAttribute("data-jpt");
+        if (k === "hug"){ openOv("jptHugOv"); hugCalc(); }
+        else if (k === "wolse"){ openOv("jptWolOv"); wolCalc(); }
+        return;
+      }
+      var cl = t.closest("[data-jpt-close]");
+      if (cl){ e.preventDefault(); closeOv(cl.getAttribute("data-jpt-close")); return; }
+      var cp = t.closest("[data-jpt-copy]");
+      if (cp){
+        e.preventDefault();
+        var ta = $(cp.getAttribute("data-jpt-copy"));
+        if (ta) copyText(ta.value, cp);
+      }
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape") return;
+      var all = document.querySelectorAll(".jpt-ov");
+      for (var i = 0; i < all.length; i++) if (!all[i].hidden) closeOv(all[i].id);
+    });
+    var ovs = document.querySelectorAll(".jpt-ov");
+    for (var m = 0; m < ovs.length; m++){
+      (function(ov){
+        ov.addEventListener("click", function(e){ if (e.target === ov) closeOv(ov.id); });
+      })(ovs[m]);
+    }
+  }
+
+  function boot(){ setupMic(); setupTools(); bind(); injectAdminTab(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else setTimeout(boot, 0);
+  setTimeout(boot, 900);
+
+  /* 관리자 탭은 관리자 모드가 열릴 때 DOM에 생기므로 관찰해서 주입 */
+  try {
+    var pend = null;
+    var mo = new MutationObserver(function(){
+      if (pend) return;
+      pend = setTimeout(function(){ pend = null; injectAdminTab(); }, 60);
+    });
+    mo.observe(document.documentElement || document.body, { childList: true, subtree: true });
+  } catch(e){}
+  setTimeout(injectAdminTab, 1500);
+
+  window.JPT_TOOLS = {
+    hug: function(){ openOv("jptHugOv"); hugCalc(); },
+    wolse: function(){ openOv("jptWolOv"); wolCalc(); },
+    sms: function(){ fillSms(); openOv("jptSmsOv"); },
+    close: closeOv,
+    calcHug: hugCalc, calcWol: wolCalc,
+    text: { hug: hugText, wolse: wolText, sms: smsData },
+    version: "2026-12-20"
+  };
+})();
+</script>
+<!-- ══════════ 💎 집픽 알짜 4종 (JPT:END) ══════════ -->
+
 </body>
 </html>
