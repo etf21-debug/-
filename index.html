@@ -1618,7 +1618,7 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
       </div>
     </div>
   </section>
-      <!-- ══════════ 🎬 내 명의 우미린 쇼츠 만들기 (UMISHORTS:START) — 2026-12-19
+          <!-- ══════════ 🎬 내 명의 우미린 쇼츠 만들기 (UMISHORTS:START) — 2026-12-19
        · 타인 명의 외부 쇼츠 피드 제거 → 페이지 담당자 본인 명의 쇼츠 제작 전용
        · 표준 720×1280 · 15fps · H.264(avc1) · faststart MP4 ══════════ -->
   <section id="umiShortsMaker" class="ush-sec usm-sec" aria-labelledby="ushTitleM" hidden>
@@ -4847,6 +4847,14 @@ window.setTime = function (v) {
 .usm-id-row label small{display:block;font-size:9.8px;font-weight:700;color:#6B6A60}
 .usm-id-row input{width:100%;min-width:0;box-sizing:border-box;font-family:inherit;font-size:12px;font-weight:700;padding:8px 9px;border-radius:9px;border:1px solid #D6CCB4;background:#fff;color:#143A31}
 
+/* 🎙️ 서버 완성본(성우 음성+BGM) 카드·라이트박스 배지 (2026-12-19) */
+.usm-gal-badge.voice{background:linear-gradient(145deg,#9FE7FF,#3E9BD6 62%,#1E5C9E);color:#03192E}
+.usm-gal-card.usm-gal-server{border-color:rgba(120,200,255,.65)}
+.usm-gal-card.usm-gal-server .usm-gal-badge{left:4px;top:4px;max-width:calc(100% - 8px);font-size:7.8px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.usm-lb-voice{display:flex;align-items:center;justify-content:center;gap:4px;padding:9px 8px;border-radius:11px;border:1.5px solid rgba(120,200,255,.7);background:rgba(62,155,214,.16);color:#BFE9FF;font-size:12px;font-weight:900;line-height:1.3}
+.usm-lb-voice[hidden]{display:none!important}
+.usm-lb-btns > [hidden]{display:none!important}
+
 </style>
 
 <!-- ══════════ 🎬 내 명의 우미린 쇼츠 제작 모달 (USM:START) ══════════ -->
@@ -4902,6 +4910,7 @@ window.setTime = function (v) {
         <button type="button" class="usm-btn gold wide" id="usmLbShare">📱 갤러리·유튜브 공유</button>
         <a class="usm-btn" id="usmLbDl" download href="#">⬇️ 파일 저장</a>
         <button type="button" class="usm-btn" id="usmLbDel">🗑️ 삭제</button>
+        <span class="usm-lb-voice" id="usmLbVoice" hidden>🎙️ 음성 완성본</span>
       </div>
       <p class="usm-lb-status" id="usmLbStatus" role="status"></p>
     </div>
@@ -5754,7 +5763,7 @@ window.setTime = function (v) {
   var GAL_STORE = "shorts";
   var GAL_MAX = 12;                                  /* 담당자(slug)별 최근 12편 유지 */
   var GAL_MAX_BYTES = 60 * 1024 * 1024;              /* 담당자별 최대 60MB (초과 시 오래된 것부터 정리) */
-  var localRecords = [], gallerySeq = 0, savePromise = Promise.resolve();
+  var localRecords = [], serverRecords = [], gallerySeq = 0, savePromise = Promise.resolve();
   var lbRecord = null, lbUrl = "", lbDelArmed = false, lbDelTimer = 0;
 
   function setStatus(msg, isErr){
@@ -6067,6 +6076,21 @@ window.setTime = function (v) {
     if (/^[A-Za-z0-9_-]{11}$/.test(v)) return v;
     return "";
   }
+  /* 서버 완성본 MP4 URL (sg-shorts.json 항목: mp4Url | mp4 | video) */
+  function serverMp4Of(it){
+    if (!it || typeof it !== "object") return "";
+    var u = String(it.mp4Url || it.mp4 || it.video || "").trim();
+    if (!u) return "";
+    if (u.indexOf("//") === 0) u = "https:" + u;
+    return u;
+  }
+  function fileNameOf(url){
+    try {
+      var s = String(url || "").split("?")[0].split("#")[0];
+      var n = s.substring(s.lastIndexOf("/") + 1);
+      return n && /\.mp4$/i.test(n) ? n : "hwang_shorts.mp4";
+    } catch (e){ return "hwang_shorts.mp4"; }
+  }
   /* ───────────────────────── 📺 내 쇼츠 갤러리 (IndexedDB 로컬 MP4 + sg-shorts.json 유튜브) ───────────────────────── */
   function slugOf(owner){ return (owner && owner.slug) ? String(owner.slug) : "main"; }
   function fmtBytes(n){
@@ -6221,22 +6245,59 @@ window.setTime = function (v) {
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(o){
         var arr = o && o.items ? o.items[slug] : null;
-        if (!arr || !arr.length) return [];
-        var out = [], seen = {};
+        if (!arr || !arr.length) return { servers: [], yts: [] };
+        var servers = [], seenS = {}, out = [], seen = {};
         for (var i = 0; i < arr.length; i++){
           var it = arr[i];
+          /* 서버 완성본 MP4(성우 음성+BGM) — mp4Url 이 있으면 유튜브 ID 대신 서버 영상 카드로 */
+          var mp4 = serverMp4Of(it);
+          if (mp4){
+            if (seenS[mp4]) continue;
+            seenS[mp4] = 1;
+            var th = String((it && (it.thumbUrl || it.thumb)) || "").trim();
+            if (th.indexOf("//") === 0) th = "https:" + th;
+            servers.push({
+              mp4Url: mp4,
+              thumbUrl: th,
+              title: (it && it.title) ? String(it.title).slice(0, 90) : "음성 완성본 쇼츠",
+              tag: (it && it.tag) ? String(it.tag).slice(0, 30) : "",
+              date: (it && it.date) ? String(it.date).slice(0, 20) : ""
+            });
+            continue;
+          }
           var id = parseYtId(typeof it === "string" ? it : (it && (it.id || it.url || it.videoId)));
           if (!id || seen[id]) continue;
           seen[id] = 1;
           out.push({ id: id, title: (it && typeof it === "object" && it.title) ? String(it.title).slice(0, 80) : "내 유튜브 쇼츠" });
         }
-        return out;
-      }).catch(function(){ return []; });
+        return { servers: servers, yts: out };
+      }).catch(function(){ return { servers: [], yts: [] }; });
     return Promise.all([locDone, ytDone]).then(function(res){
       if (seq !== gallerySeq) return;
-      var loc = res[0] || [], yts = res[1] || [];
+      var loc = res[0] || [], ytRes = res[1] || { servers: [], yts: [] };
+      var svs = ytRes.servers || [], yts = ytRes.yts || [];
       localRecords = loc;
+      serverRecords = svs;
       var html = "";
+      /* 1) 서버 완성본(성우 음성+BGM) — 항상 맨 앞, 삭제 불가(🎙️ 음성 완성본 배지) */
+      for (var k = 0; k < svs.length; k++){
+        var sv = svs[k];
+        var svThumb = sv.thumbUrl
+          ? '<img src="' + esc(sv.thumbUrl) + '" alt="' + esc(sv.title) + ' 음성 완성본 썸네일" loading="lazy" decoding="async">'
+          : '<span class="usm-gal-nothumb" aria-hidden="true">🎙️</span>';
+        var svMeta = [];
+        if (sv.date) svMeta.push(sv.date);
+        if (sv.tag) svMeta.push(sv.tag);
+        svMeta.push("성우 음성+BGM");
+        html += '<button type="button" class="usm-gal-card usm-gal-server" data-usm-server="' + esc(sv.mp4Url) + '" aria-label="' + esc(sv.title) + ' — 음성 완성본 바로 재생">' +
+          '<span class="usm-gal-thumb">' + svThumb +
+            '<i class="usm-gal-badge voice">🎙️ 음성 완성본</i>' +
+            '<em class="usm-gal-play">▶️ 바로 재생</em>' +
+          '</span>' +
+          '<span class="usm-gal-t">' + esc(sv.title) + '</span>' +
+          '<span class="usm-gal-m">' + esc(svMeta.join(" · ")) + '</span>' +
+        '</button>';
+      }
       for (var i = 0; i < loc.length; i++){
         var r = loc[i];
         var thumb = r.thumb
@@ -6262,12 +6323,22 @@ window.setTime = function (v) {
           '<span class="usm-gal-m">유튜브 쇼츠</span>' +
         '</a>';
       }
+      var galTotal = svs.length + loc.length + yts.length;
       if (rail){
         rail.innerHTML = html;
-        rail.hidden = (loc.length + yts.length) === 0;
+        rail.hidden = galTotal === 0;
       }
-      if (empty) empty.hidden = loc.length > 0;
-      if (cnt) cnt.textContent = (loc.length + yts.length) ? ("내 MP4 " + loc.length + " · 유튜브 " + yts.length) : "";
+      if (empty) empty.hidden = galTotal > 0;
+      if (cnt){
+        if (!galTotal) cnt.textContent = "";
+        else {
+          var parts = [];
+          if (svs.length) parts.push("음성 완성본 " + svs.length);
+          if (loc.length) parts.push("내 MP4 " + loc.length);
+          if (yts.length) parts.push("유튜브 " + yts.length);
+          cnt.textContent = parts.join(" · ");
+        }
+      }
     }).catch(function(){ /* 렌더 실패 — 섹션·안내 박스는 그대로 유지 */ });
   }
 
@@ -6275,6 +6346,14 @@ window.setTime = function (v) {
   function findLocal(id){
     for (var i = 0; i < localRecords.length; i++) if (localRecords[i].id === id) return localRecords[i];
     return null;
+  }
+  function findServer(url){
+    for (var i = 0; i < serverRecords.length; i++) if (serverRecords[i].mp4Url === url) return serverRecords[i];
+    return null;
+  }
+  function setLbVoiceBadge(on){
+    var vb = $("usmLbVoice"); if (vb) vb.hidden = !on;
+    var del = $("usmLbDel"); if (del) del.hidden = !!on;
   }
   function resetDelBtn(){
     var b = $("usmLbDel");
@@ -6293,6 +6372,7 @@ window.setTime = function (v) {
     revokeLbUrl();
     lbRecord = rec;
     resetDelBtn();
+    setLbVoiceBadge(false);
     lbUrl = URL.createObjectURL(rec.blob);
     if (v){
       try { v.pause(); } catch (e){}
@@ -6316,6 +6396,46 @@ window.setTime = function (v) {
       }
     } catch (e){}
   }
+  /* 🎙️ 서버 완성본(성우 음성+BGM MP4) 라이트박스 — 삭제 불가 대신 음성 완성본 배지 */
+  function openServerLightbox(mp4Url){
+    var sv = findServer(mp4Url);
+    var lb = $("usmLightbox");
+    if (!sv || !lb) return;
+    var v = $("usmLbVideo");
+    revokeLbUrl();
+    lbRecord = { server: true, mp4Url: sv.mp4Url, title: sv.title, tag: sv.tag, date: sv.date, file: fileNameOf(sv.mp4Url) };
+    resetDelBtn();
+    setLbVoiceBadge(true);
+    if (v){
+      try { v.pause(); } catch (e){}
+      v.src = sv.mp4Url;
+      try { v.poster = sv.thumbUrl || ""; } catch (e){}
+      try { v.load(); } catch (e){}
+    }
+    var t = $("usmLbTitle");
+    if (t) t.textContent = sv.title || "음성 완성본 쇼츠";
+    var mm = $("usmLbMeta");
+    if (mm){
+      var parts = [];
+      if (sv.date) parts.push(sv.date);
+      if (sv.tag) parts.push(sv.tag);
+      parts.push("🎙️ 성우 음성+BGM 완성본");
+      parts.push("720×1280 H.264");
+      mm.textContent = parts.join(" · ");
+    }
+    var dl = $("usmLbDl");
+    if (dl){ dl.href = sv.mp4Url; dl.download = fileNameOf(sv.mp4Url); }
+    var st = $("usmLbStatus");
+    if (st) st.textContent = "🎙️ 성우 음성과 BGM이 들어간 완성본입니다 — [📱 갤러리·유튜브 공유]로 저장하거나 [⬇️ 파일 저장]을 누르세요.";
+    lb.hidden = false;
+    try { document.documentElement.classList.add("umiLock"); } catch (e){}
+    try {
+      if (v){
+        var p = v.play();
+        if (p && p.catch) p.catch(function(){ /* 자동 재생이 막히면 controls 로 바로 재생 */ });
+      }
+    } catch (e){}
+  }
   function closeLightbox(){
     var lb = $("usmLightbox");
     if (!lb || lb.hidden) return;
@@ -6329,6 +6449,7 @@ window.setTime = function (v) {
     lb.hidden = true;
     lbRecord = null;
     resetDelBtn();
+    setLbVoiceBadge(false);
     var mv = $("usmModal");
     if (!(mv && !mv.hidden)){
       try { document.documentElement.classList.remove("umiLock"); } catch (e){}
@@ -6336,13 +6457,10 @@ window.setTime = function (v) {
   }
   function lbFallbackDownload(st){
     var dl = $("usmLbDl");
-    if (dl && lbUrl){ try { dl.click(); } catch (e){} }
+    if (dl){ try { dl.click(); } catch (e){} }
     if (st) st.textContent = "이 브라우저에서는 공유 시트를 열 수 없어 영상 파일을 내려받았습니다. 인앱 브라우저에서는 우측 상단 ⋮ → 다른 브라우저(삼성 인터넷·크롬)로 열기 후 저장하거나, 내 파일 → 다운로드 폴더를 확인해 주세요.";
   }
-  function onLbShare(){
-    if (!lbRecord || !lbRecord.blob) return;
-    var st = $("usmLbStatus");
-    var file = fileFromBlob(lbRecord.blob, lbRecord.file || ("umilynn_shorts_" + (lbRecord.topicId || "my") + ".mp4"));
+  function shareFileToSheet(file, st){
     if (canShareFile(file)){
       /* 안드로이드 갤러리·유튜브 앱 호환: 파일 단독 { files: [file] } */
       try {
@@ -6355,8 +6473,34 @@ window.setTime = function (v) {
       } catch (e){ lbFallbackDownload(st); }
     } else lbFallbackDownload(st);
   }
+  function onLbShare(){
+    if (!lbRecord) return;
+    var st = $("usmLbStatus");
+    /* 🎙️ 서버 완성본: mp4Url 을 fetch → File 객체 → navigator.share({ files: [file] }) */
+    if (lbRecord.server){
+      var mp4 = lbRecord.mp4Url;
+      if (st) st.textContent = "🎙️ 음성 완성본을 불러오는 중…";
+      fetch(mp4, { cache: "no-store" }).then(function(r){
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.blob();
+      }).then(function(blob){
+        if (!lbRecord || !lbRecord.server) return;
+        var b2 = (blob && blob.type === "video/mp4") ? blob : new Blob([blob], { type: "video/mp4" });
+        var file = fileFromBlob(b2, lbRecord.file || fileNameOf(mp4));
+        if (!file){ lbFallbackDownload(st); return; }
+        shareFileToSheet(file, st);
+      }).catch(function(){
+        if (st) st.textContent = "⚠️ 영상 파일을 불러오지 못했습니다. [⬇️ 파일 저장]을 눌러 저장해 주세요.";
+      });
+      return;
+    }
+    if (!lbRecord.blob) return;
+    var file = fileFromBlob(lbRecord.blob, lbRecord.file || ("umilynn_shorts_" + (lbRecord.topicId || "my") + ".mp4"));
+    shareFileToSheet(file, st);
+  }
   function onLbDelete(){
     if (!lbRecord) return;
+    if (lbRecord.server) return;   /* 🎙️ 서버 완성본은 삭제되지 않게 보호 */
     var b = $("usmLbDel");
     var st = $("usmLbStatus");
     if (!lbDelArmed){
@@ -6420,6 +6564,12 @@ window.setTime = function (v) {
     /* 📺 내 쇼츠 갤러리 카드 → 인앱 재생 라이트박스 */
     var gal = $("usmGalRail");
     if (gal) gal.addEventListener("click", function(e){
+      var bS = e.target && e.target.closest ? e.target.closest("[data-usm-server]") : null;
+      if (bS){
+        e.preventDefault();
+        openServerLightbox(bS.getAttribute("data-usm-server"));
+        return;
+      }
       var b = e.target && e.target.closest ? e.target.closest("[data-usm-local]") : null;
       if (!b) return;
       e.preventDefault();
