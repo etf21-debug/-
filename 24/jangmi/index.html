@@ -20019,6 +20019,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
   .jpt-sms-h em{font-style:normal}
   .jpt-ta{display:block;width:100%;box-sizing:border-box;min-height:104px;padding:9px 10px;border:1px solid #E2D6BC;border-radius:9px;background:#FFFDF7;
     color:#0A2E29;font-family:inherit;font-size:12px;font-weight:700;line-height:1.62;resize:vertical;outline:none;-webkit-user-select:text;user-select:text}
+  .jpt-ta[hidden]{display:none!important}
   .jpt-sms-card .jpt-btn{margin-top:7px;min-height:42px}
   .jpt-live{font-size:10.5px;font-weight:700;color:#7A7565;line-height:1.55;margin:0 0 10px;overflow-wrap:anywhere}
   /* 관리자 탭이 없는 간이 관리자 모드(카카오부동산 등)에서 띄우는 편의 버튼 */
@@ -20059,6 +20060,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     </div>
     <div class="jpt-note">🟢 안전 · 전세가율 70% 이하 &amp; HUG 한도 이내 / 🟡 주의 · 70~80% 또는 HUG 한도의 90% 이상 / 🔴 위험 · 80% 초과 또는 HUG 한도 초과</div>
     <p class="jpt-fine">※ 입력값 기준 단순 계산입니다. 실제 전세보증금반환보증 가입 가능 여부는 HUG·SGI 심사 기준(주택 유형·선순위 채무·전입신고·근저당 말소 조건 등)에 따라 달라집니다.</p>
+    <textarea class="jpt-ta" id="jptHugFb" readonly hidden aria-label="카톡 안전진단서 글 — 길게 눌러 복사" style="margin-bottom:8px;min-height:140px"></textarea>
     <button type="button" class="jpt-btn" id="jptHugCopy">📋 카톡 안전진단서 1초 복사</button>
   </div>
 </div>
@@ -20100,6 +20102,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     </div>
     <div class="jpt-note">※ 전세대출 이자만 단순 비교한 값입니다. 월세는 내는 돈이 사라지고 전세는 보증금이 돌아오지만, 전세대출 상환·보증금 반환 위험과 월세 계약의 갱신 조건을 함께 확인하세요.</div>
     <p class="jpt-fine">※ 실제 금리·한도·보증금 반환 조건은 은행 심사와 계약 조건에 따라 달라집니다.</p>
+    <textarea class="jpt-ta" id="jptWolFb" readonly hidden aria-label="카톡 비교 요약 글 — 길게 눌러 복사" style="margin-bottom:8px;min-height:140px"></textarea>
     <button type="button" class="jpt-btn" id="jptWolCopy">📋 카톡 비교 요약 1초 복사</button>
   </div>
 </div>
@@ -20149,15 +20152,19 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
   function man(n){ return fmt(n) + "만 원"; }
 
   /* ---------- 복사 ---------- */
-  function copyText(text, btn){
+  function copyText(text, btn, fbId){
     if (!text) return;
     function done(ok){
+      if (!ok && fbId){
+        var fb = $(fbId);
+        if (fb){ fb.value = text; fb.hidden = false; try { fb.focus(); fb.select(); fb.setSelectionRange(0, fb.value.length); } catch(e){} }
+      }
       if (!btn) return;
       var old = btn.getAttribute("data-lbl") || btn.textContent;
       btn.setAttribute("data-lbl", old);
-      btn.textContent = ok ? "✅ 복사됨!" : "❌ 복사 실패 — 글을 길게 눌러 복사해 주세요";
+      btn.textContent = ok ? "✅ 복사됨!" : (fbId ? "❌ 자동 복사 불가 — 아래 글을 길게 눌러 복사해 주세요" : "❌ 복사 실패 — 글을 길게 눌러 복사해 주세요");
       clearTimeout(btn._jptT);
-      btn._jptT = setTimeout(function(){ btn.textContent = old; }, 2200);
+      btn._jptT = setTimeout(function(){ btn.textContent = old; }, ok ? 2200 : 5000);
     }
     function fb(){
       try {
@@ -20531,13 +20538,13 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     if (hc) hc.addEventListener("click", function(){
       var t = hugText();
       if (!t){ hc.textContent = "⚠️ 매매 시세와 전세 보증금을 먼저 입력해 주세요"; clearTimeout(hc._jptT); hc._jptT = setTimeout(function(){ hc.textContent = "📋 카톡 안전진단서 1초 복사"; }, 2200); return; }
-      copyText(t, hc);
+      copyText(t, hc, "jptHugFb");
     });
     var wc = $("jptWolCopy");
     if (wc) wc.addEventListener("click", function(){
       var t = wolText();
       if (!t){ wc.textContent = "⚠️ 보증금·월세·비교 전세가를 먼저 입력해 주세요"; clearTimeout(wc._jptT); wc._jptT = setTimeout(function(){ wc.textContent = "📋 카톡 비교 요약 1초 복사"; }, 2200); return; }
-      copyText(t, wc);
+      copyText(t, wc, "jptWolFb");
     });
     document.addEventListener("click", function(e){
       var t = e.target; if (!t || !t.closest) return;
@@ -20555,7 +20562,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
       if (cp){
         e.preventDefault();
         var ta = $(cp.getAttribute("data-jpt-copy"));
-        if (ta) copyText(ta.value, cp);
+        if (ta) copyText(ta.value, cp, ta.id);
       }
     });
     document.addEventListener("keydown", function(e){
