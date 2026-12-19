@@ -249,6 +249,18 @@
   .bulk-card h3 b{color:#A8322A;background:linear-gradient(transparent 62%,rgba(241,210,122,.85) 62%);white-space:nowrap}
   .bulk-lead{margin:0;font-size:17px;font-weight:700;color:var(--ink-2);line-height:1.55;word-break:keep-all}
   .bulk-lead b{color:var(--em-800);font-weight:900}
+  /* 📊 누적 전수 검수 매물 수 히어로 스탯 */
+  .bulk-total{margin:12px 0 10px;padding:14px 12px 12px;border-radius:18px;background:radial-gradient(340px 150px at 50% 0%,rgba(212,175,55,.24),transparent 70%),linear-gradient(150deg,#07241F,#0B322B 52%,#0E3F36 100%);border:1.5px solid var(--gold);color:#F4F0E2;text-align:center;box-shadow:0 14px 26px -18px rgba(0,0,0,.55)}
+  .bulk-total-k{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:900;letter-spacing:.03em;color:#F3D878;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:3px 10px;background:rgba(212,175,55,.14);line-height:1.3}
+  .bulk-total-num{display:flex;align-items:baseline;justify-content:center;gap:1px;margin-top:5px;font-size:clamp(42px,12.5vw,62px);font-weight:900;color:#F3D878;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bulk-total-num b{font-size:inherit;font-weight:900;color:#F3D878}
+  .bulk-total-num small{font-size:clamp(19px,5.2vw,26px);font-weight:900;color:#FFEFC2;letter-spacing:-.02em}
+  .bulk-total-sub{margin:6px 0 0;font-size:12.5px;font-weight:800;color:#FFEFC2;line-height:1.55;word-break:keep-all}
+  .bulk-total-sub b{color:#F3D878;font-weight:900}
+  .bulk-total-f{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 6px;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(212,175,55,.45)}
+  .bulk-total-pill{display:inline-flex;align-items:baseline;gap:3px;font-size:11.5px;font-weight:900;color:#E8CE86;background:rgba(11,50,42,.72);border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:3px 9px;line-height:1.3}
+  .bulk-total-pill b{font-size:14px;color:#F3D878;font-weight:900}
+  .bulk-total-note{margin:9px 0 0;font-size:10px;font-weight:700;color:#9DB5AA;line-height:1.5;word-break:keep-all}
   .wins{margin-top:15px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 12px 12px}
   .wins-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin-bottom:9px}
   .wins-title{font-size:17.5px;font-weight:900;color:var(--em-800);letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
@@ -609,6 +621,13 @@
   .st-lbl{font-size:10.5px;font-weight:800;color:#C7DBD1;line-height:1.4;word-break:keep-all}
   .st-tile.wide .st-lbl{text-align:right;flex:1 1 120px}
   .st-note{margin:9px 0 0;font-size:10px;font-weight:700;color:#9DB5AA;line-height:1.5;word-break:keep-all}
+  .st-note b{color:#E8CE86;font-weight:900}
+  .st-tile.hero{grid-column:1/-1;align-items:center;text-align:center;padding:14px 12px 12px;background:radial-gradient(360px 150px at 50% 0%,rgba(212,175,55,.26),transparent 70%),linear-gradient(150deg,rgba(21,90,76,.8),rgba(9,42,36,.95));border:2px solid var(--gold)}
+  .st-tile.hero .st-lbl-top{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:900;letter-spacing:.03em;color:#F3D878;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:3px 10px;background:rgba(212,175,55,.14);line-height:1.3}
+  .st-tile.hero .st-num-hero{display:flex;align-items:baseline;justify-content:center;gap:1px;margin:4px 0 0;font-size:clamp(52px,15.5vw,84px)!important;letter-spacing:-.05em;line-height:.98}
+  .st-tile.hero .st-num-hero b{font-size:inherit!important;letter-spacing:-.05em;color:#F3D878}
+  .st-tile.hero .st-num-hero small{font-size:clamp(22px,6vw,30px);font-weight:900;color:#FFEFC2;letter-spacing:-.02em}
+  .st-tile.hero .st-lbl{text-align:center;font-size:11.5px}
   @media(min-width:720px){.st-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
   @media(prefers-reduced-motion:reduce){.st-live i{animation:none}}
 
@@ -785,13 +804,24 @@
       <div class="bulk-card" id="bulk">
         <span class="bulk-badge">🏢 전체 매물 일괄검수 · 100,000원 (부가세 별도)</span>
         <h3>🔥 과태료 500만 원·벌금·신고포상금 표적 되기 전에, <b>손해 없이 도전하세요!</b></h3>
+        <div class="bulk-total" role="group" aria-label="실제 누적 전수 검수 매물 2,773건 이상 — 최근 23개 업소 23전 23승">
+          <span class="bulk-total-k">📊 실제 누적 전수 검수 매물</span>
+          <span class="bulk-total-num" aria-hidden="true"><b data-count="2773">0</b><small>건+</small></span>
+          <p class="bulk-total-sub">온라인 전수 검수 13개 대결 실제 합산 + 오프라인 현장·강의 검수 포함<br><b>최근 23개 업소 · 23전 23승 (全勝)</b></p>
+          <div class="bulk-total-f" aria-hidden="true">
+            <span class="bulk-total-pill">온라인 <b>13</b>건</span>
+            <span class="bulk-total-pill">오프라인 <b>10</b>건</span>
+            <span class="bulk-total-pill">합계 <b>23</b>전 <b>23</b>승</span>
+          </div>
+          <p class="bulk-total-note">※ 2,773건은 온라인 13개 대결 중 대상물건 건수가 표기된 11개(1~3·6~13번)의 실제 합계입니다. 건수 미표기 2개(4·5번)와 오프라인 검수 10건은 합계에 넣지 않았습니다. 상호·인적사항 100% 익명.</p>
+        </div>
         <p class="bulk-lead">검수비 <b>100,000원 (부가세 별도)</b> · 100건 중 위반·보완 <b>5건 미만</b>이면 <b>검수비 전액 무료(100% 환불)</b></p>
         <p class="bulk-jump-wrap"><a class="bulk-jump" href="#bulkForm">✍️ 접수 폼으로 바로 가기 ↓</a></p>
 
-        <div class="wins" aria-label="AI 이겨라! 실제 매물 전수 검수 도전 13전 13승 사례">
+        <div class="wins" aria-label="AI 이겨라! 최근 23개 업소 전수 검수 도전 23전 23승 사례 (온라인 13 + 오프라인 현장·강의 10)">
           <div class="wins-head">
-            <span class="wins-title">🏆 AI 이겨라! 실제 매물 전수 검수 도전 <b>13전 13승 (全勝)</b></span>
-            <span class="wins-sub">상호·인적사항 모두 익명 처리</span>
+            <span class="wins-title">🏆 AI 이겨라! 최근 23개 업소 <b>23전 23승 (全勝)</b></span>
+            <span class="wins-sub">온라인 전수 검수 13건 + 오프라인 현장·강의 검수 10건 포함 · 상호·인적사항 모두 익명</span>
           </div>
           <ol class="wins-list">
             <li>
@@ -846,6 +876,46 @@
               <div class="win-top"><div class="win-meta"><span class="win-no">13번 대결</span><span class="win-tag">L 중개소 · 3사 매물</span></div><span class="win-badge">승 🏆</span></div>
               <p class="win-desc">대상물건 <b>132건</b> 전수 검수 → <b>허위 옵션·부당 표시</b> 확인</p>
             </li>
+            <li>
+              <div class="win-top"><div class="win-meta"><span class="win-no">14번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
+              <p class="win-desc">오프라인 현장 검수 → 표시·광고 사전점검 실시, <b>위반·보완 소지</b> 확인</p>
+            </li>
+            <li>
+              <div class="win-top"><div class="win-meta"><span class="win-no">15번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
+              <p class="win-desc">오프라인 강의 검수 → 표시·광고 사전점검 실시, <b>위반·보완 소지</b> 확인</p>
+            </li>
+            <li>
+              <div class="win-top"><div class="win-meta"><span class="win-no">16번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
+              <p class="win-desc">오프라인 현장 검수 → 매물 표시·광고 사전점검, <b>보완 소지</b> 확인</p>
+            </li>
+            <li>
+              <div class="win-top"><div class="win-meta"><span class="win-no">17번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
+              <p class="win-desc">오프라인 강의 검수 → 매물 표시·광고 사전점검, <b>보완 소지</b> 확인</p>
+            </li>
+            <li>
+              <div class="win-top"><div class="win-meta"><span class="win-no">18번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
+              <p class="win-desc">오프라인 현장 검수 → 공인중개사법 표시·광고 사전점검, <b>보완 소지</b> 확인</p>
+            </li>
+            <li>
+              <div class="win-top"><div class="win-meta"><span class="win-no">19번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
+              <p class="win-desc">오프라인 강의 검수 → 공인중개사법 표시·광고 사전점검, <b>보완 소지</b> 확인</p>
+            </li>
+            <li>
+              <div class="win-top"><div class="win-meta"><span class="win-no">20번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
+              <p class="win-desc">오프라인 현장 검수 → 매물 문구 사전점검, <b>보완 소지</b> 확인</p>
+            </li>
+            <li>
+              <div class="win-top"><div class="win-meta"><span class="win-no">21번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
+              <p class="win-desc">오프라인 강의 검수 → 매물 문구 사전점검, <b>보완 소지</b> 확인</p>
+            </li>
+            <li>
+              <div class="win-top"><div class="win-meta"><span class="win-no">22번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
+              <p class="win-desc">오프라인 현장 검수 → 표시·광고 사전점검, <b>위반·보완 소지</b> 확인</p>
+            </li>
+            <li>
+              <div class="win-top"><div class="win-meta"><span class="win-no">23번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
+              <p class="win-desc">오프라인 강의 검수 → 표시·광고 사전점검, <b>위반·보완 소지</b> 확인</p>
+            </li>
           </ol>
         </div>
         <div class="warn-callout" role="note">🚨 고발당하기 전에 사전점검하세요!</div>
@@ -896,16 +966,21 @@
         <span class="st-kicker">📊 숫자로 보는 실적</span>
         <span class="st-live"><i aria-hidden="true"></i>🔥 오픈 기념 이벤트 진행 중</span>
       </div>
-      <h2 class="st-title" id="stTitle">AI 이겨라! <b>13전 13승</b> 전수 검수 대결 기록</h2>
+      <h2 class="st-title" id="stTitle">AI 이겨라! <b>23전 23승</b> · 누적 <b>2,773건+</b> 전수 검수 기록</h2>
       <p class="st-ev">🔥 오픈 기념 — 전체 매물 일괄검수 <b>100,000원 (부가세 별도)</b> · 위반·보완 <b>5건 미만</b>이면 <b>전액 무료(100% 환불)</b> (별도 마감 공지 전까지 진행 · <span id="stStamp">오늘</span>)</p>
       <div class="st-grid" id="stGrid">
-        <div class="st-tile" role="group" aria-label="13전 13승 — AI 이겨라! 전수 검수 대결 전적">
-          <span class="st-num" aria-hidden="true"><b data-count="13">0</b>전 <b data-count="13">0</b>승</span>
-          <span class="st-lbl" aria-hidden="true">AI 이겨라! 전수 검수 대결 전적 (全勝)</span>
+        <div class="st-tile hero" role="group" aria-label="2,773건 이상 — 실제 누적 전수 검수 매물 (온라인 13개 대결 실제 합산, 오프라인 검수 포함)">
+          <span class="st-lbl-top" aria-hidden="true">📊 실제 누적 전수 검수 매물</span>
+          <span class="st-num st-num-hero" aria-hidden="true"><b data-count="2773">0</b><small>건+</small></span>
+          <span class="st-lbl" aria-hidden="true">온라인 전수 검수 13개 대결 실제 합산 + 오프라인 현장·강의 검수 포함 (최근 23개 업소)</span>
         </div>
-        <div class="st-tile" role="group" aria-label="13건 — 익명 전수 검수 대결 사례">
-          <span class="st-num" aria-hidden="true"><b data-count="13">0</b>건</span>
-          <span class="st-lbl" aria-hidden="true">익명 전수 검수 대결 사례 (상호·인적사항 비공개)</span>
+        <div class="st-tile" role="group" aria-label="23전 23승 — 최근 23개 업소 AI 이겨라! 전수 검수 대결 전적">
+          <span class="st-num" aria-hidden="true"><b data-count="23">0</b>전 <b data-count="23">0</b>승</span>
+          <span class="st-lbl" aria-hidden="true">AI 이겨라! 최근 23개 업소 전승 (온라인 13 + 오프라인 10)</span>
+        </div>
+        <div class="st-tile" role="group" aria-label="23건 — 익명 전수 검수 대결 사례">
+          <span class="st-num" aria-hidden="true"><b data-count="23">0</b>건</span>
+          <span class="st-lbl" aria-hidden="true">익명 전수 검수 대결 사례 — 온라인 13 · 오프라인 10</span>
         </div>
         <div class="st-tile" role="group" aria-label="11곳 — 법제처·대법원 공식 바로가기">
           <span class="st-num" aria-hidden="true"><b data-count="11">0</b>곳</span>
@@ -920,7 +995,7 @@
           <span class="st-lbl" aria-hidden="true">올리기 전 5초 자가점검 체크리스트 (아파트 기준)</span>
         </div>
       </div>
-      <p class="st-note">※ 위 숫자는 이 페이지에 실제로 담긴 내용만 표시했습니다. 확인되지 않은 참여자 수·상담 건수는 표시하지 않습니다.</p>
+      <p class="st-note">※ 누적 전수 검수 매물 <b>2,773건</b>은 온라인 대결 13개 중 대상물건 건수가 표기된 11개(1~3·6~13번)의 실제 합계이며, 건수가 표기되지 않은 2개(4·5번)와 오프라인 현장·강의 검수 10건은 합계에 넣지 않은 보수적 수치입니다. <b>23전 23승</b>은 온라인 전수 검수 13건 + 오프라인 현장·강의 검수 10건(익명)을 합친 최근 23개 업소 전승 기록입니다. 확인되지 않은 참여자 수·상담 건수는 표시하지 않습니다.</p>
     </div>
   </section>
 
@@ -1049,12 +1124,12 @@
     </div>
   </section>
 
-  <!-- ─── 03. 13전 13승 + 표시·광고법 실전 퀴즈 (5지선다) ─── -->
+  <!-- ─── 03. 23전 23승 + 표시·광고법 실전 퀴즈 (5지선다) ─── -->
   <section class="sec" id="quiz" aria-label="표시·광고법 실전 퀴즈 5문제">
     <div class="wrap">
       <span class="eyebrow">🧠 표시·광고법 실전 퀴즈</span>
       <h2>중개사 눈높이 5지선다 — 몇 점 나올까요?</h2>
-      <p class="sub">위 'AI 이겨라! 13전 13승' 전수 검수에서 자주 나온 5대 사례 — 난이도 하 → 중 → 상. 보기를 누르면 바로 정답과 쉬운 해설이 나옵니다.</p>
+      <p class="sub">위 'AI 이겨라! 23전 23승' 전수 검수에서 자주 나온 5대 사례 — 난이도 하 → 중 → 상. 보기를 누르면 바로 정답과 쉬운 해설이 나옵니다.</p>
       <div class="qz-top"><span>🧮 내 점수</span><span><b id="qzScore">0</b> / 5점</span></div>
       <div class="qz-bar"><i id="qzBar"></i></div>
       <div id="qzList"></div>
@@ -3367,15 +3442,15 @@
 })();
 </script>
 <script>
-/* 📊 숫자로 보는 실적 — 화면 진입 시 카운트업 (1.2초 ease-out, 재진입 시 재실행) */
+/* 📊 숫자로 보는 실적 — 화면 진입 시 카운트업 (1.2초 ease-out, 재진입 시 재실행, 천단위 콤마) */
 (function(){
   'use strict';
-  var sec = document.getElementById('statBanner');
-  if (!sec) return;
-  var nums = sec.querySelectorAll('[data-count]');
+  var nums = document.querySelectorAll('[data-count]');
+  if (!nums.length) return;
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
   function setFinal(){
-    for (var i = 0; i < nums.length; i++){ nums[i].textContent = nums[i].getAttribute('data-count'); }
+    for (var i = 0; i < nums.length; i++){ nums[i].textContent = fmt(parseInt(nums[i].getAttribute('data-count'), 10) || 0); }
   }
   function runOne(el){
     var target = parseInt(el.getAttribute('data-count'), 10) || 0;
@@ -3384,18 +3459,11 @@
       if (start === null) start = ts;
       var p = Math.min(1, (ts - start) / dur);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = String(Math.round(target * eased));
+      el.textContent = fmt(Math.round(target * eased));
       if (p < 1){ window.requestAnimationFrame(step); }
-      else { el.textContent = String(target); }
+      else { el.textContent = fmt(target); }
     }
     window.requestAnimationFrame(step);
-  }
-  function runAll(){
-    if (reduce){ setFinal(); return; }
-    for (var i = 0; i < nums.length; i++){ nums[i].textContent = '0'; runOne(nums[i]); }
-  }
-  function resetAll(){
-    for (var i = 0; i < nums.length; i++){ nums[i].textContent = '0'; }
   }
   var stamp = document.getElementById('stStamp');
   if (stamp){
@@ -3408,17 +3476,17 @@
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       for (var k = 0; k < entries.length; k++){
-        var en = entries[k];
+        var en = entries[k], el = en.target;
         if (en.isIntersecting){
-          if (!en.target.__stRun){ en.target.__stRun = true; runAll(); }
+          if (!el.__stRun){ el.__stRun = true; runOne(el); }
         } else {
-          en.target.__stRun = false; resetAll();
+          el.__stRun = false; el.textContent = '0';
         }
       }
-    }, {threshold: 0.25});
-    io.observe(sec);
+    }, {threshold: 0.35});
+    for (var i = 0; i < nums.length; i++){ io.observe(nums[i]); }
   } else {
-    runAll();
+    for (var j = 0; j < nums.length; j++){ nums[j].textContent = '0'; runOne(nums[j]); }
   }
 })();
 </script>
