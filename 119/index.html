@@ -280,6 +280,20 @@
   .trial-msg.full{color:#A8322A;font-weight:900}
   .bulk-form{display:grid;gap:4px;margin-top:12px}
   .bulk-form label{font-size:15px;font-weight:900;color:var(--ink);margin-top:10px}
+  /* ── 검수비용(부가세 별도) · 입금처 박스 ── */
+  .pay-box{margin-top:10px;background:var(--card);border:2px solid var(--em-800);border-radius:16px;padding:12px 12px 11px;box-shadow:var(--shadow-sm)}
+  .pay-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px;font-size:15.5px;font-weight:900;color:var(--em-800);line-height:1.4;word-break:keep-all}
+  .pay-title b{font-size:19px;font-weight:900;color:#A8322A;letter-spacing:-.02em;white-space:nowrap}
+  .pay-acct{margin-top:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 7px;font-size:16.5px;font-weight:900;color:var(--ink);line-height:1.45;word-break:keep-all}
+  .pay-lbl{display:inline-flex;align-items:center;background:var(--gold-soft-bg);border:1px solid #EAD48F;color:var(--gold-soft-ink);font-size:12.5px;font-weight:900;padding:2px 8px;border-radius:999px;line-height:1.4;white-space:nowrap}
+  .pay-bank{color:var(--em-800)}
+  .pay-no{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:19px;letter-spacing:.01em;color:var(--ink)}
+  .pay-holder{font-size:15px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+  .pay-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin-top:9px}
+  .pay-copy{appearance:none;border:1.5px solid var(--em-800);background:var(--em-800);color:#FEF3C7;font-family:inherit;font-size:14.5px;font-weight:900;padding:9px 14px;border-radius:12px;cursor:pointer;line-height:1.3;white-space:nowrap}
+  .pay-hint{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.4;word-break:keep-all}
+  .pay-note{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .cmp-vat{display:inline-block;margin-top:2px;font-size:11.5px;font-weight:900;color:#A8322A;line-height:1.4}
   .bulk-form .text-input{background:var(--card);border:2px solid var(--line);font-size:17px}
   .bulk-cta{display:grid;gap:9px;margin-top:16px}
   .cta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;border-radius:16px;font-weight:900;font-size:18px;text-decoration:none;letter-spacing:-.01em;text-align:center;padding:10px 12px;line-height:1.3}
@@ -769,9 +783,9 @@
   <section class="sec" id="bulkTop" aria-label="전체 매물 일괄검수 도전 이벤트">
     <div class="wrap">
       <div class="bulk-card" id="bulk">
-        <span class="bulk-badge">🏢 전체 매물 일괄검수 · 10만 원</span>
+        <span class="bulk-badge">🏢 전체 매물 일괄검수 · 100,000원 (부가세 별도)</span>
         <h3>🔥 과태료 500만 원·벌금·신고포상금 표적 되기 전에, <b>손해 없이 도전하세요!</b></h3>
-        <p class="bulk-lead">100건 중 위반·보완 <b>5건 미만</b>이면 <b>검수비 전액 무료(100% 환불)</b></p>
+        <p class="bulk-lead">검수비 <b>100,000원 (부가세 별도)</b> · 100건 중 위반·보완 <b>5건 미만</b>이면 <b>검수비 전액 무료(100% 환불)</b></p>
         <p class="bulk-jump-wrap"><a class="bulk-jump" href="#bulkForm">✍️ 접수 폼으로 바로 가기 ↓</a></p>
 
         <div class="wins" aria-label="AI 이겨라! 실제 매물 전수 검수 도전 13전 13승 사례">
@@ -838,6 +852,12 @@
 
         <div class="bulk-form" id="bulkForm">
           <div class="bulk-form-title">✍️ 접수 — 아래 3칸만 적고 버튼을 누르세요</div>
+          <div class="pay-box" id="bulkPay" role="group" aria-label="일괄검수 검수비용과 입금처 안내">
+            <div class="pay-title">💳 검수비용 <b>100,000원 (부가세 별도)</b></div>
+            <div class="pay-acct"><span class="pay-lbl">입금처</span><span class="pay-bank">우리은행</span><span class="pay-no" id="bulkAcctNo">1005-704-516027</span><span class="pay-holder">(예금주: 유옥)</span></div>
+            <div class="pay-row"><button type="button" class="pay-copy" id="bulkAcctCopy" data-acct="1005704516027">📋 계좌 복사</button><span class="pay-hint">계좌번호 숫자만 복사됩니다</span></div>
+            <p class="pay-note">※ 검수비용 100,000원은 부가세 별도 금액입니다. 위반·보완 5건 미만 시 전액 환불됩니다.</p>
+          </div>
           <label for="bulkOffice">① 중개사무소명</label>
           <input id="bulkOffice" class="text-input" type="text" autocomplete="organization" placeholder="예) ##공인중개사사무소">
           <label for="bulkCount">② 네이버 매물 수 또는 매물 주소(링크)</label>
@@ -857,13 +877,14 @@
         <div class="rule-box">
           <div class="rule-title">📏 투명 환불 기준</div>
           <ul>
-            <li><b>100건 기준</b> 위반·보완 5건 미만 → <b>10만 원 전액 환불</b></li>
+            <li><b>100건 기준</b> 위반·보완 5건 미만 → <b>100,000원(부가세 별도) 전액 환불</b></li>
+            <li><b>입금처</b> 우리은행 1005-704-516027 (예금주: 유옥) · 검수비 100,000원 (부가세 별도)</li>
             <li><b>30~99건</b> 건수의 5% 기준 (예: 50건이면 2건 미만) → 전액 환불</li>
             <li><b>30건 미만</b> 위반·보완 0건 → 전액 환불</li>
             <li><b>점검 항목</b> 필수 표시사항 누락 · 과장 표현 · 미완성 빈칸 표기(00동·OO리 등) · 중개보조원 표기 (근거 법령과 함께 결과표로 공개)</li>
           </ul>
         </div>
-        <p class="legal-note">※ 신고포상금은 저희가 드리는 경품이 아니라, 공인중개사법 위반 광고가 신고·단속 표적이 될 수 있는 위험을 미리 막는다는 뜻입니다. '전액 무료(환불)'는 위 기준 미만일 때 검수비 10만 원을 100% 돌려드리는 조건입니다. 기준일: 의뢰 시점에 게시 중인 매물 기준.</p>
+        <p class="legal-note">※ 신고포상금은 저희가 드리는 경품이 아니라, 공인중개사법 위반 광고가 신고·단속 표적이 될 수 있는 위험을 미리 막는다는 뜻입니다. '전액 무료(환불)'는 위 기준 미만일 때 검수비 100,000원(부가세 별도)을 100% 돌려드리는 조건입니다. 기준일: 의뢰 시점에 게시 중인 매물 기준.</p>
       </div>
     </div>
   </section>
@@ -876,7 +897,7 @@
         <span class="st-live"><i aria-hidden="true"></i>🔥 오픈 기념 이벤트 진행 중</span>
       </div>
       <h2 class="st-title" id="stTitle">AI 이겨라! <b>13전 13승</b> 전수 검수 대결 기록</h2>
-      <p class="st-ev">🔥 오픈 기념 — 전체 매물 일괄검수 <b>10만 원</b> · 위반·보완 <b>5건 미만</b>이면 <b>10만 원 전액 무료</b> (별도 마감 공지 전까지 진행 · <span id="stStamp">오늘</span>)</p>
+      <p class="st-ev">🔥 오픈 기념 — 전체 매물 일괄검수 <b>100,000원 (부가세 별도)</b> · 위반·보완 <b>5건 미만</b>이면 <b>전액 무료(100% 환불)</b> (별도 마감 공지 전까지 진행 · <span id="stStamp">오늘</span>)</p>
       <div class="st-grid" id="stGrid">
         <div class="st-tile" role="group" aria-label="13전 13승 — AI 이겨라! 전수 검수 대결 전적">
           <span class="st-num" aria-hidden="true"><b data-count="13">0</b>전 <b data-count="13">0</b>승</span>
@@ -967,19 +988,19 @@
 
       <!-- ─── 무료 vs 유료 비교표 ─── -->
       <div class="cmp-card" id="compare">
-        <div class="cmp-head"><span class="cmp-badge">⚖️ 무료 vs 유료</span><h3>5초 자가점검 vs 10만 원 일괄검수</h3></div>
-        <table class="cmp-table" aria-label="무료 5초 자가점검과 유료 10만 원 일괄검수 비교표">
+        <div class="cmp-head"><span class="cmp-badge">⚖️ 무료 vs 유료</span><h3>5초 자가점검 vs 100,000원(부가세 별도) 일괄검수</h3></div>
+        <table class="cmp-table" aria-label="무료 5초 자가점검과 유료 100,000원(부가세 별도) 일괄검수 비교표">
           <thead>
-            <tr><th scope="col">구분</th><th scope="col">무료<br><span>5초 자가점검</span></th><th scope="col">유료<br><span>10만 원 일괄검수</span></th></tr>
+            <tr><th scope="col">구분</th><th scope="col">무료<br><span>5초 자가점검</span></th><th scope="col">유료<br><span>100,000원 일괄검수<br>(부가세 별도)</span></th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">점검 범위</th><td>매물 1건 문구 즉시 점검</td><td>사무소 전체 매물 전수 검수 + 수정본</td></tr>
             <tr><th scope="row">받는 것</th><td>위반 소지 건수·근거 법령·수정 문구 복사</td><td>매물별 위반 정리표 + 안전 수정 문구</td></tr>
-            <tr><th scope="row">비용</th><td><b>0원</b><br>회원가입 없음</td><td><b>10만 원</b><br><span class="cmp-free">위반·보완 5건 미만 시 전액 무료 · <b>손해 없이</b> 도전</span></td></tr>
+            <tr><th scope="row">비용</th><td><b>0원</b><br>회원가입 없음</td><td><b>100,000원</b><br><span class="cmp-vat">(부가세 별도)</span><br><span class="cmp-free">위반·보완 5건 미만 시 전액 무료 · <b>손해 없이</b> 도전</span></td></tr>
             <tr><th scope="row">대장 대조</th><td>전용면적·총 주차대수 입력해 자동 대조</td><td>건축물대장·필수 표시사항 전수 대조</td></tr>
           </tbody>
         </table>
-        <p class="cmp-note">※ 환불 기준: 100건 기준 위반·보완 5건 미만 시 10만 원 전액 환불(30~99건은 건수의 5%, 30건 미만은 0건).</p>
+        <p class="cmp-note">※ 비용: 검수비 100,000원(부가세 별도) · 입금처: 우리은행 1005-704-516027 (예금주: 유옥). 환불 기준: 100건 기준 위반·보완 5건 미만 시 100,000원(부가세 별도) 전액 환불(30~99건은 건수의 5%, 30건 미만은 0건).</p>
       </div>
 
       <a class="ebook-card" id="ebookDl" href="./ansim119_free_ebook.pdf" download="안심매물119_표시광고_보안점검_무료전자책.pdf" target="_blank" rel="noopener" aria-label="표시·광고 보안점검 무료 전자책 PDF 다운로드 (A4 10쪽)">
@@ -1007,17 +1028,17 @@
           <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/BKsRB_LtDUI/oar2.jpg" alt="안심매물 119 쇼츠 — 주차장 1대·면적 숫자 오기, 최대 500만 원 과태료" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">실전 경고</span><span class="sg-no">1편</span></span>
           <span class="sg-info"><b>주차장 1대 잘못 적었다가 최대 500만 원 과태료!</b><small>올리기 전 5초 사전점검 — 표적 신고 1순위</small></span>
         </button>
-        <button type="button" class="sg-card" role="listitem" data-yt="eD2a4i5KzwA" data-tag="AI 도전" data-title="AI 이겨라! 실제 매물 전수 검수 도전｜100건 도전 위반 5건 미만이면 전액 무료" data-desc="AI 이겨라! 실제 매물 전수 검수 도전 — 100건 중 위반·보완 5건 미만이면 10만 원 검수비 전액 무료 도전!" aria-label="2편 AI 도전 — AI 이겨라! 실제 매물 전수 검수 도전 영상 재생">
+        <button type="button" class="sg-card" role="listitem" data-yt="eD2a4i5KzwA" data-tag="AI 도전" data-title="AI 이겨라! 실제 매물 전수 검수 도전｜100건 도전 위반 5건 미만이면 전액 무료" data-desc="AI 이겨라! 실제 매물 전수 검수 도전 — 100건 중 위반·보완 5건 미만이면 100,000원(부가세 별도) 검수비 전액 무료 도전!" aria-label="2편 AI 도전 — AI 이겨라! 실제 매물 전수 검수 도전 영상 재생">
           <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/eD2a4i5KzwA/oar2.jpg" alt="안심매물 119 쇼츠 — AI 이겨라! 실제 매물 전수 검수 도전" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">AI 도전</span><span class="sg-no">2편</span></span>
-          <span class="sg-info"><b>AI 이겨라! 실제 매물 전수 검수 도전</b><small>100건 도전 — 위반 5건 미만이면 10만 원 전액 무료</small></span>
+          <span class="sg-info"><b>AI 이겨라! 실제 매물 전수 검수 도전</b><small>100건 도전 — 위반 5건 미만이면 100,000원(부가세 별도) 전액 무료</small></span>
         </button>
         <button type="button" class="sg-card" role="listitem" data-yt="t5h5RFxbmVs" data-tag="놀란 중개사" data-title="점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이｜안심매물 119 5초 사전점검" data-desc="우리 매물엔 문제 없을 줄 알았는데… 안심매물 119에 넣자마자 주차 1대 오기·면적 누락이 줄줄이?! 올리기 전 5초 점검으로 과태료 최대 500만 원을 미리 막으세요." aria-label="3편 놀란 중개사 — 점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이 영상 재생">
           <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/t5h5RFxbmVs/oar2.jpg" alt="안심매물 119 쇼츠 — 점검하자마자 깜짝 놀란 중개사, 주차 1대·면적 누락 줄줄이" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">놀란 중개사</span><span class="sg-no">3편</span></span>
           <span class="sg-info"><b>점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이</b><small>안심매물 119에 넣자마자 위험 10건 적발</small></span>
         </button>
-        <button type="button" class="sg-card" role="listitem" data-yt="UZgY8HMy9a0" data-tag="AI와 내기" data-title="AI와 내기 걸었다가 5초 만에 적발!｜13전 13승 · 100건 도전 위반 5건 미만이면 10만 원 전액 무료" data-desc="AI님, 내 매물 100건엔 위반 5건도 없다니까요! 호기롭게 내기 걸었다가 5초 만에 적발된 실제 현장 — 실제 매물 전수 검수 13전 13승, 100건 중 위반·보완 5건 미만이면 10만 원 전수 검수 전액 무료 도전!" aria-label="4편 AI와 내기 — AI와 내기 걸었다가 5초 만에 적발! 13전 13승 영상 재생">
+        <button type="button" class="sg-card" role="listitem" data-yt="UZgY8HMy9a0" data-tag="AI와 내기" data-title="AI와 내기 걸었다가 5초 만에 적발!｜13전 13승 · 100건 도전 위반 5건 미만이면 10만 원 전액 무료" data-desc="AI님, 내 매물 100건엔 위반 5건도 없다니까요! 호기롭게 내기 걸었다가 5초 만에 적발된 실제 현장 — 실제 매물 전수 검수 13전 13승, 100건 중 위반·보완 5건 미만이면 100,000원(부가세 별도) 전수 검수 전액 무료 도전!" aria-label="4편 AI와 내기 — AI와 내기 걸었다가 5초 만에 적발! 13전 13승 영상 재생">
           <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/UZgY8HMy9a0/oar2.jpg" alt="안심매물 119 쇼츠 — AI와 내기 걸었다가 5초 만에 적발! 13전 13승" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">AI와 내기</span><span class="sg-no">4편</span></span>
-          <span class="sg-info"><b>AI와 내기 걸었다가 5초 만에 적발!</b><small>13전 13승 · 100건 도전 — 위반 5건 미만이면 10만 원 전액 무료</small></span>
+          <span class="sg-info"><b>AI와 내기 걸었다가 5초 만에 적발!</b><small>13전 13승 · 100건 도전 — 위반 5건 미만이면 100,000원(부가세 별도) 전액 무료</small></span>
         </button>
         <button type="button" class="sg-card" role="listitem" data-yt="slLkpvpJFeo" data-tag="표적 신고 탈출" data-title="표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업!｜AI 이겨라! 13전 13승 · 안심매물 119" data-desc="경쟁 업자 표적 신고 때문에 밤잠 설치던 중개사 — 전수 점검 후 맘 편히 영업하게 된 비결! 주차 1대 오기·면적 누락까지 하나하나 잡아냈습니다. 고발당하기 전에 먼저 점검하세요." aria-label="5편 표적 신고 탈출 — 표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업! 영상 재생">
           <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/slLkpvpJFeo/oar2.jpg" alt="안심매물 119 쇼츠 — 표적 신고 불안에서 전수 점검 후 맘 편히 영업, 13전 13승" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">표적 신고 탈출</span><span class="sg-no">5편</span></span>
@@ -2433,7 +2454,7 @@
     document.body.removeChild(ta);
     return ok;
   }
-  function copyText(str, btn){
+  function copyText(str, btn, okMsg, failMsg){
     var settled = false;
     var origLabel = btn ? btn.textContent : '';
     function done(ok){
@@ -2443,7 +2464,7 @@
         btn.textContent = ok ? '✅ 복사 완료!' : '⚠️ 길게 눌러 복사하세요';
         setTimeout(function(){ btn.textContent = origLabel; }, 2200);
       }
-      toast(ok ? '📋 안전 문구가 복사되었습니다' : '⚠️ 복사가 막혔습니다. 문구를 길게 눌러 복사하세요');
+      toast(ok ? (okMsg || '📋 안전 문구가 복사되었습니다') : (failMsg || '⚠️ 복사가 막혔습니다. 문구를 길게 눌러 복사하세요'));
     }
     if (navigator.clipboard && navigator.clipboard.writeText){
       try {
@@ -2775,7 +2796,7 @@
       m.textContent = '무료로 10건만 점검해 봐도 대부분 1~2건 이상 위반·누락이 발견됩니다. (이 휴대폰·컴퓨터에서 무료 체험 ' + n + ' / ' + TRIAL_MAX + '건)';
       m.className = 'trial-msg';
     } else {
-      m.textContent = '🎉 무료 10건 체험 완료! 위반·누락이 나왔다면, 아래 전체 매물 일괄검수(10만 원)에 도전하세요.';
+      m.textContent = '🎉 무료 10건 체험 완료! 위반·누락이 나왔다면, 아래 전체 매물 일괄검수(100,000원 · 부가세 별도)에 도전하세요.';
       m.className = 'trial-msg full';
     }
   }
@@ -2798,7 +2819,8 @@
     var count = ($('bulkCount') && $('bulkCount').value) ? $('bulkCount').value.trim() : '';
     var phone = ($('bulkPhone') && $('bulkPhone').value) ? $('bulkPhone').value.trim() : '';
     var nv = getNaverNo();
-    var lines = ['[안심매물 119] 전체 매물 일괄검수 의뢰합니다. (10만 원)'];
+    var lines = ['[안심매물 119] 전체 매물 일괄검수 의뢰합니다. (100,000원 · 부가세 별도)'];
+    lines.push('검수비용: 100,000원 (부가세 별도) · 입금처: 우리은행 1005-704-516027 (유옥)');
     lines.push('· 중개사무소: ' + (office || '(문자로 적겠습니다)'));
     lines.push('· 네이버 매물 수/매물 주소: ' + (count || '(문자로 적겠습니다)'));
     lines.push('· 연락처: ' + (phone || '(문자로 적겠습니다)'));
@@ -2809,7 +2831,7 @@
   }
   function bulkSubject(){
     var office = ($('bulkOffice') && $('bulkOffice').value) ? $('bulkOffice').value.trim() : '';
-    return '[안심매물 119] 전체 매물 일괄검수 의뢰 (10만 원)' + (office ? ' — ' + office : '');
+    return '[안심매물 119] 전체 매물 일괄검수 의뢰 (100,000원 · 부가세 별도)' + (office ? ' — ' + office : '');
   }
   function syncBulk(){
     var a = $('bulkSms');
@@ -2818,6 +2840,10 @@
     if (m) m.href = 'mailto:casok@naver.com?subject=' + encodeURIComponent(bulkSubject()) + '&body=' + encodeURIComponent(bulkMessage());
   }
   if ($('bulkCopy')) $('bulkCopy').addEventListener('click', function(){ copyText(bulkMessage(), this); });
+  if ($('bulkAcctCopy')) $('bulkAcctCopy').addEventListener('click', function(){
+    var acct = this.getAttribute('data-acct') || '1005704516027';
+    copyText(acct, this, '📋 계좌번호가 복사되었습니다 (숫자만)', '⚠️ 복사가 막혔습니다. 계좌번호를 길게 눌러 복사하세요');
+  });
   try {
     var bulkFields = ['bulkOffice', 'bulkCount', 'bulkPhone'];
     for (var bi = 0; bi < bulkFields.length; bi++){
