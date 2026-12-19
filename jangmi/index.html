@@ -2316,6 +2316,8 @@ window.OFFICE_CONFIG = {
   try {
     var q = new URLSearchParams(location.search || ""), raw = q.get("p");
     if (!raw) return;
+    /* 🛡️ 2026-12-20 : ?p=hwang · ?p=son 단축 추천코드는 사무소 오버라이드가 아니다 — 장미공인중개사사무소 그대로 유지(아래 wp-partner-ref 스크립트에서 처리) */
+    if (/^(hwang|son)$/i.test(String(raw).trim())) return;
     raw = raw.replace(/-/g, "+").replace(/_/g, "/");
     while (raw.length % 4) raw += "=";
     var bin = atob(raw), bytes = new Uint8Array(bin.length), i;
@@ -2340,6 +2342,62 @@ window.OFFICE_CONFIG = {
       if (o.addr) OC.addr = o.addr;
     }
   } catch (e) {}
+})();
+</script>
+<!-- 🛡️ 파트너 추천코드 (?p=hwang · ?p=son) — 2026-12-20
+     · 고객이 황수연 실장·손영은 실장 전용 링크(https://wangpro.kr/jangmi/?p=hwang / ?p=son)로 들어오면
+       추천코드만 localStorage에 저장해 페이지 이동·모달 조작 중에도 유지합니다.
+     · 공개 화면에는 담당자 성명·직함·전화번호를 절대 표시하지 않고 내부 코드(hwang / son)만 씁니다.
+     · 사무소 표기·연락처는 100% 장미공인중개사사무소 · 유옥 대표 · 061-684-2220 그대로입니다.
+     · 고객 의뢰(매물 문자·장바구니·급매 알림·문의 접수) 끝에 [추천코드: hwang|son]을 자동으로 붙입니다. -->
+<script id="wp-partner-ref">
+(function(){
+  "use strict";
+  var VALID = { hwang: 1, son: 1 };
+  var KEY = "jm_partner_ref_v1", SSK = "jm_partner_ref_s";
+  var code = "";
+  try {
+    var q = new URLSearchParams(location.search || "");
+    if (q.has("p")){
+      var raw = String(q.get("p") || "").trim().toLowerCase();
+      if (VALID[raw]){
+        code = raw;
+        try { localStorage.setItem(KEY, code); } catch (e){}
+        try { sessionStorage.setItem(SSK, code); } catch (e){}
+      } else {
+        /* 다른 ?p= 링크(자그룹 오버라이드 등)로 명시적으로 들어온 경우 이전 추천코드는 지운다 */
+        try { localStorage.removeItem(KEY); } catch (e){}
+        try { sessionStorage.removeItem(SSK); } catch (e){}
+      }
+    }
+  } catch (e){}
+  if (!code){
+    try { code = localStorage.getItem(KEY) || ""; } catch (e){ code = ""; }
+    if (!VALID[code]){ code = ""; }
+  }
+  if (!code){
+    try { code = sessionStorage.getItem(SSK) || ""; } catch (e2){ code = ""; }
+    if (!VALID[code]){ code = ""; }
+  }
+  var api = {
+    code: code,
+    tag: function(){ return api.code ? "[추천코드: " + api.code + "]" : ""; },
+    withCode: function(text){
+      var s = String(text == null ? "" : text);
+      if (!api.code) return s;
+      if (s.indexOf("[추천코드:") >= 0) return s;
+      return s ? (s + "\n" + api.tag()) : api.tag();
+    },
+    clear: function(){
+      api.code = "";
+      try { localStorage.removeItem(KEY); } catch (e){}
+      try { sessionStorage.removeItem(SSK); } catch (e){}
+    }
+  };
+  window.JM_PARTNER = api;
+  window.jmPartnerCode = function(){ return api.code || ""; };
+  window.jmPartnerTag = function(){ return api.tag(); };
+  window.jmPartnerAppend = function(text){ return api.withCode(text); };
 })();
 </script>
 
@@ -2825,6 +2883,9 @@ window.OFFICE_CONFIG = {
       telText: c.tel ? String(c.tel) : "061-684-2220"
     };
   }
+  function ptag(){
+    try { return (window.JM_PARTNER && typeof window.JM_PARTNER.tag === "function") ? window.JM_PARTNER.tag() : ""; } catch (e){ return ""; }
+  }
   function isHill(it){
     if (!it) return false;
     var t = String(it.title || "").replace(/\s+/g, "");
@@ -2897,7 +2958,7 @@ window.OFFICE_CONFIG = {
     var c = cfg(), code = codeOf(it), d = dealOf(it), pr = priceShow(it);
     return "[" + c.name + "] 힐스테이트 죽림 더 프라우드 " + String(it.dong || "") +
       (code ? " · 매물번호 " + code : "") + " · " + dealLabel(d) + " " + pr +
-      " — 입주장 매물 문의드립니다.";
+      " — 입주장 매물 문의드립니다." + (ptag() ? "\n" + ptag() : "");
   }
   function smsHref(it){ return "sms:" + cfg().sms + "?body=" + encodeURIComponent(smsBody(it)); }
   function pool(){
@@ -2983,6 +3044,7 @@ window.OFFICE_CONFIG = {
         " · " + dealLabel(d) + " " + priceShow(it) + (code ? " · 매물번호 " + code : ""));
     }
     lines.push("입주장 매물 조건·잔금·대출 상담 부탁드립니다.");
+    if (ptag()) lines.push(ptag());
     return lines.join("\n");
   }
   function cartSmsHref(){
@@ -3189,7 +3251,7 @@ window.OFFICE_CONFIG = {
   }
   function dongSmsHref(dong, items){
     var c = cfg();
-    var body = "[" + c.name + "] 힐스테이트 죽림 더 프라우드 " + (dong || "") + " 매물 " + items.length + "건 문의드립니다. (최저가·잔금·대출 상담 부탁드립니다)";
+    var body = "[" + c.name + "] 힐스테이트 죽림 더 프라우드 " + (dong || "") + " 매물 " + items.length + "건 문의드립니다. (최저가·잔금·대출 상담 부탁드립니다)" + (ptag() ? "\n" + ptag() : "");
     return "sms:" + c.sms + "?body=" + encodeURIComponent(body);
   }
   function renderDongCmp(){
@@ -3290,7 +3352,7 @@ window.OFFICE_CONFIG = {
   function setFoot(){
     var c = cfg();
     var s = $("hszmSmsAll");
-    if (s) s.href = "sms:" + c.sms + "?body=" + encodeURIComponent("[" + c.name + "] 힐스테이트 죽림 더 프라우드 입주장 상담 문의드립니다. (잔금·대출·입주 일정)");
+    if (s) s.href = "sms:" + c.sms + "?body=" + encodeURIComponent("[" + c.name + "] 힐스테이트 죽림 더 프라우드 입주장 상담 문의드립니다. (잔금·대출·입주 일정)" + (ptag() ? "\n" + ptag() : ""));
     var t = $("hszmCallAll"); if (t) t.href = "tel:" + c.tel;
     var tl = $("hszmFootTel"); if (tl) tl.textContent = c.telText;
   }
@@ -3752,7 +3814,7 @@ window.OFFICE_CONFIG = {
     if (meta) meta.textContent = "🏷️ " + (it.tag || "매물 쇼츠") + " · 📅 " + fmtDate(it.date);
     fr.src = "https://www.youtube.com/embed/" + it.id + "?autoplay=1&rel=0&playsinline=1";
     if (yt) yt.href = "https://www.youtube.com/shorts/" + it.id;
-    if (sms) sms.href = "sms:" + CFG.sms + "?body=" + encodeURIComponent("[" + CFG.name + "] 유튜브 매물 쇼츠 보고 문의드립니다 — " + it.title);
+    if (sms) sms.href = "sms:" + CFG.sms + "?body=" + encodeURIComponent(window.jmPartnerAppend ? window.jmPartnerAppend("[" + CFG.name + "] 유튜브 매물 쇼츠 보고 문의드립니다 — " + it.title) : ("[" + CFG.name + "] 유튜브 매물 쇼츠 보고 문의드립니다 — " + it.title));
     lastFocus = document.activeElement;
     ov.hidden = false;
     document.body.style.overflow = "hidden";
@@ -8307,7 +8369,7 @@ document.getElementById("applyForm").addEventListener("submit", e => {
   const kind = document.getElementById("f-kind").value;
   const item = document.getElementById("f-item").value.trim() || "여수 아파트 일반 상담";
   document.getElementById("f-when").value = `[장미부동산 매물사이트] ${kind}`;
-  document.getElementById("f-summary").value = `[장미부동산 매물] ${kind} / ${item}`;
+  document.getElementById("f-summary").value = `[장미부동산 매물] ${kind} / ${item}` + (typeof window.jmPartnerTag === "function" && window.jmPartnerTag() ? ` ｜ ${window.jmPartnerTag()}` : "");
   setTimeout(() => {
     document.getElementById("okBanner").style.display = "block";
     document.getElementById("applyForm").reset();
@@ -9325,7 +9387,7 @@ function jmcAlertDraft(){
   if (phone.replace(/[^0-9]/g, "").length < 9) { err.textContent = "연락처를 숫자로 정확히 입력해 주세요."; if (phoneEl) phoneEl.focus(); return null; }
   if (!types.length && !dongs.length && !sizes.length) { err.textContent = "희망 동네·평형·힐스테이트 거래유형 중 하나는 골라 주세요."; return null; }
   err.textContent = "";
-  var rec = { types: types, dongs: dongs, sizes: sizes, budget: budget, name: name, phone: phone, savedAt: new Date().toISOString() };
+  var rec = { types: types, dongs: dongs, sizes: sizes, budget: budget, name: name, phone: phone, partner: (typeof window.jmPartnerCode === "function" ? window.jmPartnerCode() : ""), savedAt: new Date().toISOString() };
   try { localStorage.setItem(JMC_ALERT_KEY, JSON.stringify(rec)); } catch (e) {}
   var lines = ["[장미부동산 급매 알림 신청]"];
   if (types.length) lines.push("· 희망 단지·거래유형: " + types.join(", ") + " (힐스테이트 죽림 더 프라우드 우선 매칭)");
@@ -9335,6 +9397,7 @@ function jmcAlertDraft(){
   lines.push("· 이름: " + name);
   lines.push("· 연락처: " + phone);
   lines.push("조건에 맞는 급매 매물이 나오면 가장 먼저 연락 주세요. (장미공인중개사사무소 061-684-2220 · 유옥 대표 010-4605-2925)");
+  if (typeof window.jmPartnerTag === "function" && window.jmPartnerTag()) lines.push(window.jmPartnerTag());
   var txt = lines.join("\n");
   document.getElementById("jmcAlertDraft").value = txt;
   var wrapEl = document.getElementById("jmcAlertDraftWrap");
@@ -9361,7 +9424,7 @@ function jmcAlertToForm(){
   var d = jmcSavedAlert();
   if (!d) { jmcAlertDraft(); d = jmcSavedAlert(); }
   if (!d) return;
-  var summary = "[급매 알림] " + (((d.types || []).length) ? d.types.join("·") + " / " : "") + (d.dongs.length ? d.dongs.join("·") : "여수 전체") + " " + ((d.sizes || []).join("·") || "평형 무관") + (d.budget ? " " + d.budget : "") + " / " + d.name + " " + d.phone;
+  var summary = "[급매 알림] " + (((d.types || []).length) ? d.types.join("·") + " / " : "") + (d.dongs.length ? d.dongs.join("·") : "여수 전체") + " " + ((d.sizes || []).join("·") || "평형 무관") + (d.budget ? " " + d.budget : "") + " / " + d.name + " " + d.phone + ((typeof window.jmPartnerTag === "function" && window.jmPartnerTag()) ? " " + window.jmPartnerTag() : "");
   var fi = document.getElementById("f-item");
   if (fi) fi.value = summary;
   var fn = document.getElementById("f-name"), fp = document.getElementById("f-phone"), fk = document.getElementById("f-kind");
@@ -9980,6 +10043,7 @@ function j4TourBuildText(){
   lines.push("· 집보기 체크리스트");
   for (var k = 0; k < J4_CHECK.length; k++) lines.push("  " + (chk[J4_CHECK[k][0]] ? "☑" : "☐") + " " + J4_CHECK[k][1]);
   lines.push("장미공인중개사사무소 061-684-2220 / 유옥 대표 010-4605-2925");
+  if (typeof window.jmPartnerTag === "function" && window.jmPartnerTag()) lines.push(window.jmPartnerTag());
   return lines.join("\n");
 }
 function j4TourPaint(){
@@ -14283,6 +14347,18 @@ var PRESALE_BANNERS = [
   .jmadm-chk input{ width:18px; height:18px; margin:0; flex:0 0 auto; accent-color:#0D3B34; }
   .jmadm-hint{ margin:2px 0 9px; font-size:10.5px; font-weight:700; color:#7A7568; line-height:1.5; }
   .jmadm-hint b{ color:#0D3B34; }
+  /* 👥 파트너 공유 링크 1초 복사 (2026-12-20) */
+  .jmps-card{ border:1px solid #E8E1D2; border-radius:13px; padding:11px 11px 9px; margin:0 0 9px; background:#fff; }
+  .jmps-hd{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; margin-bottom:7px; }
+  .jmps-hd b{ font-size:13px; font-weight:900; color:#0D3B34; }
+  .jmps-hd span{ font-size:10.5px; font-weight:700; color:#7A7568; }
+  .jmps-hd code{ font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:800; color:#0D3B34; background:#F3EEE0; border-radius:5px; padding:1px 5px; }
+  .jmps-row{ display:flex; gap:6px; align-items:stretch; }
+  .jmps-url{ flex:1 1 auto; min-width:0; border:1px solid #DCD5C4; border-radius:9px; background:#FFFDF8; color:#0B2A24; padding:9px 9px; font:700 11.5px/1.3 inherit; overflow-wrap:anywhere; }
+  .jmps-copy{ flex:0 0 auto; border:1px solid #C9A94E; background:linear-gradient(135deg,#F5E3AB,#D4AF37 62%,#A9822C); color:#08231D; border-radius:9px; padding:8px 11px; font-size:11.5px; font-weight:900; cursor:pointer; min-height:38px; white-space:nowrap; }
+  .jmps-copy:active{ transform:translateY(1px); }
+  .jmps-msg{ min-height:14px; margin:6px 0 0; font-size:10.5px; font-weight:700; color:#0f766e; line-height:1.45; word-break:keep-all; }
+  .jmps-reset{ border:1px solid #DCD5C4; background:#FFFDF8; color:#6B6A60; border-radius:7px; padding:3px 7px; font-size:10.5px; font-weight:800; cursor:pointer; }
   .jmadm-guard{ border-radius:12px; padding:10px 11px; margin:0 0 10px; font-size:11.5px; font-weight:800; line-height:1.55; }
   .jmadm-guard.ok{ background:#EAF6EE; border:1px solid #B7DFC4; color:#14532D; }
   .jmadm-guard.bad{ background:#FDECEA; border:1px solid #F3C0B8; color:#8A2B1D; }
@@ -15056,6 +15132,7 @@ window.JMADM = (function(){
       '<button type="button" class="jmadm-tab" data-tab="crm">👤 고객관리 <em id="jmadmCrmCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="kj">🎤 노래방 검수 <em id="jmadmKjCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="sg">🧬 자그룹 생성</button>' +
+      '<button type="button" class="jmadm-tab" data-tab="ps">👥 파트너 링크</button>' +
       '<button type="button" class="jmadm-tab" data-tab="sync">📤 반영·영업자료</button>' +
       '</div>';
   }
@@ -15828,6 +15905,7 @@ window.JMADM = (function(){
       '<div class="jmadm-view" id="jmadmViewCrm" hidden><div id="jmcrmRoot"></div></div>' +
       '<div class="jmadm-view" id="jmadmViewKj" hidden><div id="jmkjRoot"></div></div>' +
       '<div class="jmadm-view" id="jmadmViewSg" hidden></div>' +
+      '<div class="jmadm-view" id="jmadmViewPs" hidden><div id="jmpsRoot"></div></div>' +
       '</div>' +
       '<div class="jmadm-foot2">' +
         '<button type="button" id="jmAdmVis">👀 방문자 현황</button>' +
@@ -15835,6 +15913,17 @@ window.JMADM = (function(){
       '</div></div>';
     document.body.appendChild(ov);
     ov.addEventListener("click", function(e){ if (e.target === ov) close(); });
+    ov.addEventListener("click", function(e){
+      var t = e.target; if (!t || !t.closest) return;
+      var cp = t.closest("[data-ps-copy]");
+      if (cp){ psCopy(cp.getAttribute("data-ps-copy"), cp); return; }
+      if (t.closest("#jmpsReset")){
+        if (window.JM_PARTNER && typeof window.JM_PARTNER.clear === "function") window.JM_PARTNER.clear();
+        else { try { localStorage.removeItem("jm_partner_ref_v1"); sessionStorage.removeItem("jm_partner_ref_s"); } catch (e0){} }
+        paintPs();
+        toast("이 브라우저의 추천코드를 지웠습니다");
+      }
+    });
     $("jmadmClose").addEventListener("click", close);
 
     /* ⏰ 오늘의 첫 업무 배너 — 닫기(이번 화면만) / 오늘 하루 다시 보지 않기(날짜 저장) */
@@ -16060,6 +16149,59 @@ window.JMADM = (function(){
     $("admAreaEtcRow").hidden = (val("admArea") !== "기타");
   }
 
+  /* ── 👥 파트너 공유 링크 1초 복사 (2026-12-20)
+        · 관리자 모드에서만 보입니다. 고객 화면에는 담당자 이름·직함·전화번호를 표시하지 않습니다. */
+  var PS_PARTNERS = [
+    { code: "hwang", name: "황수연 실장", sub: "분양·매물 상담" },
+    { code: "son",   name: "손영은 실장", sub: "중개보조" }
+  ];
+  function psUrl(code){ return "https://wangpro.kr/jangmi/?p=" + code; }
+  function paintPs(){
+    var root = $("jmpsRoot"); if (!root) return;
+    var cur = ""; try { cur = (window.JM_PARTNER && window.JM_PARTNER.code) || ""; } catch (e){}
+    var h = '<div class="jmadm-sec"><h4>👥 파트너 공유 링크 — 1초 복사</h4>' +
+      '<p class="jmadm-hint">아래 링크로 들어온 고객이 <b>매물 문자·힐스테이트 장바구니 의뢰·급매 알림 신청·문의 접수</b>를 하면 본문·접수 끝에 <b>[추천코드: …]</b>가 자동으로 붙고, 방문통계에도 <b>partner</b> 값이 기록됩니다. 공개 화면에는 담당자 이름·직함·번호를 표시하지 않습니다.</p>';
+    for (var i = 0; i < PS_PARTNERS.length; i++){
+      var x = PS_PARTNERS[i], url = psUrl(x.code);
+      h += '<div class="jmps-card" data-ps-card="' + x.code + '">' +
+        '<div class="jmps-hd"><b>' + x.name + '</b><span>' + x.sub + ' · 추천코드 <code>' + x.code + '</code></span></div>' +
+        '<div class="jmps-row"><input class="jmps-url" id="jmpsUrl_' + x.code + '" type="text" readonly value="' + url + '" aria-label="' + x.name + ' 전용 공유 링크">' +
+        '<button type="button" class="jmps-copy" data-ps-copy="' + x.code + '">📋 1초 복사</button></div>' +
+        '<p class="jmps-msg" id="jmpsMsg_' + x.code + '"></p>' +
+      '</div>';
+    }
+    h += '<p class="jmadm-hint">이 브라우저에 저장된 추천코드 : <b>' + (cur || "없음") + '</b>' + (cur ? ' <button type="button" class="jmps-reset" id="jmpsReset">지우기</button>' : '') + '</p>' +
+      '<p class="jmadm-hint">기존 자그룹 전용 링크(<b>?p=…</b> 인코딩)는 <b>🧬 자그룹 생성</b> 탭에서 그대로 만들 수 있습니다.</p>' +
+      '</div>';
+    root.innerHTML = h;
+  }
+  function psCopy(code, btn){
+    var url = psUrl(code), msgEl = $("jmpsMsg_" + code), inp = $("jmpsUrl_" + code);
+    var old = btn.getAttribute("data-lbl") || btn.textContent;
+    btn.setAttribute("data-lbl", old);
+    function done(ok){
+      btn.textContent = ok ? "✅ 복사됨!" : "☝ 길게 눌러 복사";
+      if (msgEl) msgEl.textContent = ok ? "링크를 클립보드에 복사했습니다. 문자·카톡에 그대로 붙여넣으세요." : "자동 복사가 막혔습니다 — 위 주소를 길게 눌러 전체 선택 후 복사해 주세요.";
+      clearTimeout(btn._psT);
+      btn._psT = setTimeout(function(){ btn.textContent = old; }, 2400);
+      toast(ok ? "📋 파트너 공유 링크를 복사했습니다" : "주소를 길게 눌러 복사해 주세요");
+    }
+    function fb(){
+      var ok = false;
+      try {
+        if (inp){ inp.focus(); inp.select(); if (inp.setSelectionRange) inp.setSelectionRange(0, url.length); }
+        ok = !!(document.execCommand && document.execCommand("copy"));
+      } catch (e0){ ok = false; }
+      done(ok);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ done(true); }, fb);
+        return;
+      }
+    } catch (e0){}
+    fb();
+  }
   function showTab(name){
     A.tab = name || "form";
     Array.prototype.forEach.call(ov.querySelectorAll(".jmadm-tab"), function(b){
@@ -16078,6 +16220,7 @@ window.JMADM = (function(){
     if ($("jmadmViewCrm")) $("jmadmViewCrm").hidden = (A.tab !== "crm");
     if ($("jmadmViewKj")) $("jmadmViewKj").hidden = (A.tab !== "kj");
     if ($("jmadmViewSg")) $("jmadmViewSg").hidden = (A.tab !== "sg");
+    if ($("jmadmViewPs")) $("jmadmViewPs").hidden = (A.tab !== "ps");
     if (A.tab === "list") paintList();
     if (A.tab === "arc"){ arcBind(); paintArc(); }
     if (A.tab === "sync") paintJson();
@@ -16090,6 +16233,7 @@ window.JMADM = (function(){
     if (A.tab === "crm" && window.JMCRM) window.JMCRM.paint();
     if (A.tab === "kj" && window.JMKJ) window.JMKJ.paint();
     if (A.tab === "sg" && window.WANGPRO_SG) window.WANGPRO_SG.paint();
+    if (A.tab === "ps") paintPs();
     if (A.tab === "form") paintGuard();
     try { ov.querySelector(".jmadm-card").scrollIntoView({ block: "start" }); } catch (e){}
   }
@@ -19827,11 +19971,13 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
 
   function send(ev, prop){
     try { if (localStorage.getItem("WANGPRO_NOTRACK") === "1" || navigator.webdriver === true) return; } catch(e){}
+    var PC = ""; try { PC = (window.JM_PARTNER && window.JM_PARTNER.code) || ""; } catch (e0){}
     var rec = {
       event: ev, app: "웹",
       device: isMobile() ? "모바일" : "PC",
-      ref: REF,
-      prop: String(prop || "").replace(/\s+/g, " ").trim().slice(0, 60)
+      ref: REF + (PC ? " · p=" + PC : ""),
+      prop: String(prop || "").replace(/\s+/g, " ").trim().slice(0, 60),
+      partner: PC
     };
     try {
       var body = JSON.stringify(rec);
@@ -20732,7 +20878,8 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
       rtMed: (r.rt && r.rt.trade && r.rt.trade.med) ? String(r.rt.trade.med) : "",
       perM2: (num(S.price) && num(S.excl)) ? String(Math.round(num(S.price) * 10000 / num(S.excl))) : "",
       status: "신규접수",
-      memo: "",
+      memo: (typeof window.jmPartnerTag === "function" && window.jmPartnerTag()) ? window.jmPartnerTag() : "",
+      partner: (typeof window.jmPartnerCode === "function") ? window.jmPartnerCode() : "",
       ref: (function(){ try { return document.referrer ? new URL(document.referrer).hostname : "직접"; } catch(e){ return "직접"; } })()
     };
   }
@@ -22228,7 +22375,7 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
       needs: "AI 비서 비대면 상담", cash: "", stock: "", props: "", loan: "", income: "", save: "", ins: "",
       title: ai.ctx.title || "", region: "", price: "", jeonse: "", excl: "", purpose: "문의: " + (f.memo || "AI 비서 상담"),
       grade: "AI 비서 · 카톡/문자 답변", total: "", sSaju: "", sLand: "", sLoan: "", sFin: "", dir: "", floor: "", rtMed: "", perM2: "",
-      ref: "AI비서" + (f.kakao ? " · 카톡 " + f.kakao : ""), q: f.memo || "", status: "신규접수", memo: ""
+      ref: "AI비서" + (f.kakao ? " · 카톡 " + f.kakao : ""), q: f.memo || "", status: "신규접수", memo: ((typeof window.jmPartnerTag === "function" && window.jmPartnerTag()) ? window.jmPartnerTag() : ""), partner: (typeof window.jmPartnerCode === "function") ? window.jmPartnerCode() : ""
     };
     function finish(ok, mode){
       if (btn){ btn.disabled = false; btn.textContent = "📨 비대면 상담 접수하기"; }
@@ -22270,6 +22417,7 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
       (ai.ctx.title ? "· 관심 매물: " + ai.ctx.title + "\n" : "") +
       (f.memo ? "· 문의: " + f.memo + "\n" : "") +
       "· 전화 대신 문자로만 답변 부탁드립니다.";
+    try { if (typeof window.jmPartnerAppend === "function") body = window.jmPartnerAppend(body); } catch (e0) {}
     try { location.href = "sms:" + (CFG.mobile || TEL) + "?body=" + encodeURIComponent(body); } catch(e){}
     toast("문자 앱에 상담 내용을 담았습니다");
   }
@@ -24735,7 +24883,7 @@ window.JMNC = (function(){
     var cfg = window.OFFICE_CONFIG || {};
     var mob = String(cfg.mobile || "").replace(/[^0-9]/g, "") || "01046052925";
     var name = cfg.shortName || cfg.officeName || "부동산";
-    var body = "[" + name + "] AGI 매물찾기 문의 — " + (q || "조건 상담");
+    var body = window.jmPartnerAppend ? window.jmPartnerAppend("[" + name + "] AGI 매물찾기 문의 — " + (q || "조건 상담")) : "[" + name + "] AGI 매물찾기 문의 — " + (q || "조건 상담");
     return "sms:" + mob + "?body=" + encodeURIComponent(body);
   }
 
@@ -25110,9 +25258,10 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
       var prop = ((rec.item_title || "") + (rec.photo ? " · 사진 " + rec.photo : "")).slice(0, 60);
       if (window.JMDB && typeof window.JMDB.send === "function"){ window.JMDB.send("listing_view", prop); return; }
       if (ls("WANGPRO_NOTRACK") === "1" || navigator.webdriver === true) return;
+      var _pc = ""; try { _pc = (window.JM_PARTNER && window.JM_PARTNER.code) || ""; } catch (e0){}
       var body = JSON.stringify({ event: "listing_view", app: "웹",
         device: (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") ? "모바일" : "PC"),
-        ref: rec.ref || "직접", prop: prop, action: action });
+        ref: (rec.ref || "직접") + (_pc ? " · p=" + _pc : ""), prop: prop, action: action, partner: _pc });
       if (navigator.sendBeacon){
         try { if (navigator.sendBeacon(CFG.visitorEndpoint, new Blob([body], { type: "text/plain;charset=utf-8" }))) return; } catch(e){}
       }
