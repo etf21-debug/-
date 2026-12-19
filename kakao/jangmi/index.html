@@ -1459,6 +1459,38 @@
   .jmc-draft{-webkit-user-select:text;user-select:text}
   .jmc-err{font-size:12px;font-weight:800;color:var(--coral-deep);min-height:0}
   .jmc-err:not(:empty){margin:-2px 0 8px}
+  /* 🔔 급매·전세·월세 알림 배너 · 신청서 — 힐스테이트 죽림 더 프라우드 강조 (2026-12-19) */
+  .jmc-banner i .jmc-hs-em{
+    display:inline-block;font-style:normal;font-weight:900;color:#FFF7E2;
+    background:linear-gradient(135deg,#0D3B34 0%,#155A4C 60%,#0A2E27 100%);
+    border:1px solid var(--gold-400);border-radius:6px;padding:1px 6px;margin-right:2px;
+    box-shadow:0 2px 6px -3px rgba(13,59,52,.55);letter-spacing:-.2px;white-space:nowrap;
+    line-height:1.5;
+  }
+  .jmc-hs-top{
+    display:block;margin:0 0 11px;padding:10px 12px;border-radius:12px;
+    background:linear-gradient(135deg,#0B332C 0%,#155A4C 58%,#0A2E27 100%);color:#FFF7E2;
+    border:1.5px solid var(--gold-400);font-size:12.5px;font-weight:900;letter-spacing:-.2px;line-height:1.45;
+    box-shadow:0 10px 22px -16px rgba(8,41,35,.85);word-break:keep-all;
+  }
+  .jmc-hs-top b{color:#FFE28A;font-weight:900}
+  .jmc-hs-top .jmc-hs-cond{color:#E8CE86;font-weight:800}
+  .jmc-hs-top .jmc-hs-pri{
+    display:inline-block;margin-left:2px;padding:2px 9px;border-radius:999px;
+    background:linear-gradient(135deg,#F5E3AB,#D4AF37 60%,#A9822C);color:#08231D;
+    font-size:11px;font-weight:900;letter-spacing:-.1px;white-space:nowrap;
+  }
+  .jmc-pick.jmc-hs-chips{gap:6px}
+  .jmc-pick.jmc-hs-chips button{
+    border:1.5px solid #D9BD6A;background:#FFFCF1;color:#5E4A12;font-weight:900;font-size:12.5px;
+  }
+  .jmc-pick.jmc-hs-chips button.on{
+    background:linear-gradient(135deg,#0D3B34,#155A4C 70%,#0A2E27);border-color:var(--gold-400);color:#FFE28A;
+  }
+
+  /* 🔔 알림 신청 모달이 열린 동안 하단 플로팅 위젯(비서·노래방·비교함·플레이어)이 입력칸을 가리지 않게 숨김 (2026-12-19) */
+  body.jmc-open .jmf-fabwrap, body.jmc-open .jmf-player, body.jmc-open .cmp-tray{display:none!important}
+
   /* JMC:END */
   /* ===== JSX 🎬 급매물 쇼츠 영상 만들기 ===== */
   .jsx-cta{
@@ -2102,13 +2134,13 @@ body.jmf-player-on .jmf-fabwrap{transform:translateY(-58px)}
   </section>
 
 <!-- ⑤ 🔔 찾는 매물 급매 나오면 먼저 연락받기 (힐스테이트 입주장 전용관 슬림 배너 바로 위) -->
-  <section class="section" id="alertSec" aria-label="찾는 매물 급매 알림 신청" style="padding:14px 0 2px">
+  <section class="section" id="alertSec" aria-label="AI 실시간 급매·전세·월세 알림 신청" style="padding:14px 0 2px">
   <!-- JMC:BANNER:START -->
-    <button class="jmc-banner" type="button" id="jmcAlertBanner" aria-label="찾는 매물 급매 알림 신청">
+    <button class="jmc-banner" type="button" id="jmcAlertBanner" aria-label="AI 실시간 급매·전세·월세 알림 신청 — 힐스테이트 죽림 더 프라우드">
       <span class="ico">🔔</span>
       <span class="jmc-banner-txt">
-        <b>찾는 매물 급매 나오면 먼저 연락받기</b>
-        <i>동네·평형·예산만 남기면, 조건에 맞는 매물이 나올 때 육미진 대표가 먼저 연락드립니다.</i>
+        <b>AI 실시간 찾는 급매·전세·월세 먼저 연락받기</b>
+        <i><em class="jmc-hs-em">힐스테이트 죽림 더 프라우드</em> 입주장 급매·전세·월세 및 희망 조건을 남기면, 조건에 맞는 매물이 나올 때 육미진 대표가 먼저 연락드립니다.</i>
       </span>
       <span class="go">신청</span>
     </button>
@@ -4021,6 +4053,17 @@ body.jmf-player-on .jmf-fabwrap{transform:translateY(-58px)}
         <p>동네·평형·예산만 남기면 조건에 맞는 매물이 나올 때 먼저 연락드립니다.</p>
       </div>
       <button class="jmc-x" type="button" id="jmcAlertClose" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="jmc-hs-top" role="note">🏢 <b>힐스테이트 죽림 더 프라우드</b> <span class="jmc-hs-cond">(2027.2 입주장)</span> <span class="jmc-hs-pri">우선 매칭</span></div>
+
+    <div class="jmc-field">
+      <label>단지·거래유형 <span class="jmc-tiny">힐스테이트 원터치 · 여러 개 가능</span></label>
+      <div class="jmc-pick jmc-hs-chips" id="jmcAlertTypes">
+        <button type="button" data-v="힐스테이트 급매·분양권" aria-pressed="false">🏢 힐스테이트 급매·분양권</button>
+        <button type="button" data-v="힐스테이트 전세" aria-pressed="false">🔑 힐스테이트 전세</button>
+        <button type="button" data-v="힐스테이트 월세" aria-pressed="false">📅 힐스테이트 월세</button>
+      </div>
     </div>
 
     <div class="jmc-field">
@@ -7799,6 +7842,7 @@ function jmcOpenAlert(){
   if (!el) return;
   el.hidden = false;
   jmcBodyLock(true);
+  try { document.body.classList.add("jmc-open"); } catch (e0) {}
   document.getElementById("jmcAlertErr").textContent = "";
   var saved = jmcSavedAlert();
   var n = document.getElementById("jmcAlertName"), p = document.getElementById("jmcAlertPhone");
@@ -7816,11 +7860,20 @@ function jmcOpenAlert(){
     for (var j = 0; j < sizes.length; j++) {
       if ((saved.sizes || []).indexOf(sizes[j].getAttribute("data-v")) !== -1) { sizes[j].classList.add("on"); sizes[j].setAttribute("aria-pressed", "true"); }
     }
+    var types = document.querySelectorAll("#jmcAlertTypes button");
+    for (var k = 0; k < types.length; k++) {
+      if ((saved.types || []).indexOf(types[k].getAttribute("data-v")) !== -1) { types[k].classList.add("on"); types[k].setAttribute("aria-pressed", "true"); }
+    }
+  } else {
+    /* 처음 여는 경우: 힐스테이트 죽림 더 프라우드 소재지 '죽림' 기본 선택 */
+    var d0 = document.querySelector('#jmcAlertDongs button[data-v="죽림"]');
+    if (d0 && !d0.classList.contains("on")) { d0.classList.add("on"); d0.setAttribute("aria-pressed", "true"); }
   }
 }
 function jmcCloseAlert(){
   var el = document.getElementById("alertReqModal");
   if (el) el.hidden = true;
+  try { document.body.classList.remove("jmc-open"); } catch (e0) {}
   jmcBodyLock(false);
 }
 function jmcPickVals(id){
@@ -7832,6 +7885,7 @@ function jmcPickVals(id){
 }
 function jmcAlertDraft(){
   var err = document.getElementById("jmcAlertErr");
+  var types = jmcPickVals("jmcAlertTypes");
   var dongs = jmcPickVals("jmcAlertDongs");
   var sizes = jmcPickVals("jmcAlertSizes");
   var budgetEl = document.getElementById("jmcAlertBudget");
@@ -7842,11 +7896,12 @@ function jmcAlertDraft(){
   var phone = phoneEl ? phoneEl.value.trim() : "";
   if (!name) { err.textContent = "이름을 입력해 주세요."; if (nameEl) nameEl.focus(); return null; }
   if (phone.replace(/[^0-9]/g, "").length < 9) { err.textContent = "연락처를 숫자로 정확히 입력해 주세요."; if (phoneEl) phoneEl.focus(); return null; }
-  if (!dongs.length && !sizes.length) { err.textContent = "희망 동네나 평형 중 하나는 골라 주세요."; return null; }
+  if (!types.length && !dongs.length && !sizes.length) { err.textContent = "희망 동네·평형·힐스테이트 거래유형 중 하나는 골라 주세요."; return null; }
   err.textContent = "";
-  var rec = { dongs: dongs, sizes: sizes, budget: budget, name: name, phone: phone, savedAt: new Date().toISOString() };
+  var rec = { types: types, dongs: dongs, sizes: sizes, budget: budget, name: name, phone: phone, savedAt: new Date().toISOString() };
   try { localStorage.setItem(JMC_ALERT_KEY, JSON.stringify(rec)); } catch (e) {}
   var lines = ["[여수카카오 급매 알림 신청]"];
+  if (types.length) lines.push("· 희망 단지·거래유형: " + types.join(", ") + " (힐스테이트 죽림 더 프라우드 우선 매칭)");
   if (dongs.length) lines.push("· 희망 동네: " + dongs.join(", "));
   if (sizes.length) lines.push("· 희망 평형: " + sizes.join(", "));
   if (budget) lines.push("· 희망 예산: " + budget);
@@ -7883,7 +7938,7 @@ function jmcAlertToForm(){
   var d = jmcSavedAlert();
   if (!d) { jmcAlertDraft(); d = jmcSavedAlert(); }
   if (!d) return;
-  var summary = "[급매 알림] " + (d.dongs.length ? d.dongs.join("·") : "여수 전체") + " " + ((d.sizes || []).join("·") || "평형 무관") + (d.budget ? " " + d.budget : "") + " / " + d.name + " " + d.phone;
+  var summary = "[급매 알림] " + (((d.types || []).length) ? d.types.join("·") + " / " : "") + (d.dongs.length ? d.dongs.join("·") : "여수 전체") + " " + ((d.sizes || []).join("·") || "평형 무관") + (d.budget ? " " + d.budget : "") + " / " + d.name + " " + d.phone;
   var fi = document.getElementById("f-item");
   if (fi) fi.value = summary;
   var fn = document.getElementById("f-name"), fp = document.getElementById("f-phone"), fk = document.getElementById("f-kind");
@@ -8034,7 +8089,7 @@ function qtSyncFeat(k){
   var ask = document.getElementById("jmcCashAsk");
   if (ask) ask.addEventListener("click", jmcAsk);
 
-  ["jmcAlertDongs", "jmcAlertSizes"].forEach(function(id){
+  ["jmcAlertTypes", "jmcAlertDongs", "jmcAlertSizes"].forEach(function(id){
     var wrap = document.getElementById(id);
     if (!wrap) return;
     wrap.addEventListener("click", function(e){
