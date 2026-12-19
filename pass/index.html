@@ -51,10 +51,10 @@ body.with-nav .wrap{padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom
 .hero-kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--gold-soft);background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.35);border-radius:999px;padding:5px 10px;margin-bottom:12px;letter-spacing:.01em}
 .hero h1{margin:0 0 8px;font-size:clamp(23px,6.4vw,31px);line-height:1.28;font-weight:900;letter-spacing:-.035em}
 .hero h1 em{font-style:normal;color:var(--gold)}
-.hero-sub{margin:0;color:#D5E4DE;font-size:13.5px;line-height:1.6}
-.hero-stats{display:flex;gap:7px;margin:15px 0 14px;flex-wrap:wrap}
-.hstat{display:flex;align-items:baseline;gap:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:11px;padding:7px 10px;font-size:11px;color:#C8DBD4}
-.hstat b{font-size:15px;color:var(--gold-soft);font-weight:900}
+.hero-sub{margin:0;color:#D5E4DE;font-size:13.5px;line-height:1.6;word-break:keep-all}
+.hero-stats{display:flex;gap:6px;margin:14px 0 13px;flex-wrap:wrap}
+.hstat{display:flex;align-items:baseline;gap:3px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:11px;padding:6px 9px;font-size:10.5px;color:#C8DBD4;white-space:nowrap}
+.hstat b{font-size:14.5px;color:var(--gold-soft);font-weight:900}
 .round-picker{background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.32);border-radius:16px;padding:10px 11px;display:flex;align-items:center;gap:10px}
 .round-picker label{font-size:11px;font-weight:800;color:var(--gold-soft);white-space:nowrap}
 .select-wrap{position:relative;flex:1}
@@ -654,7 +654,7 @@ function renderHome(preserve){
       '<span class="hero-kicker">Q-Net 공개 기출 · 공공누리 제1유형</span>'+
       '<h1>제'+round+'회 기출 200문항,<br><em>오늘 2문제</em>로 합격까지</h1>'+
       '<p class="hero-sub">'+esc(exam.title)+' · 5과목 전 문항 핵심 해설 · 2026년 12월 현행 개정법령 체크</p>'+
-      '<div class="hero-stats"><div class="hstat"><b>'+exam.questions.length+'</b>문항</div><div class="hstat"><b>'+exam.subjects.length+'</b>과목</div><div class="hstat"><b>'+lawCount+'</b>개정법령 체크</div><div class="hstat"><b>0원</b>무료</div></div>'+
+      '<div class="hero-stats"><div class="hstat"><b>'+exam.questions.length+'</b>문항</div><div class="hstat"><b>'+exam.subjects.length+'</b>과목</div><div class="hstat"><b>'+lawCount+'</b>개정법령</div><div class="hstat"><b>0원</b>무료</div></div>'+
       '<div class="round-picker"><label for="examSelect">회차 선택</label><div class="select-wrap"><select id="examSelect" aria-label="회차 선택">'+roundsOptions()+'</select></div></div>'+
     '</div>'+
     dailyHTML()+
