@@ -2457,6 +2457,7 @@ window.OFFICE_CONFIG = {
       <button type="button" class="agi-chip" data-agi-q="웅천 아파트">🌊 웅천 아파트</button>
       <button type="button" class="agi-chip" data-agi-q="전세 3억 이하">🏠 전세 3억 이하</button>
       <button type="button" class="agi-chip" data-agi-q="소액 월세 원룸">💼 소액 월세·원룸</button>
+      <button type="button" class="agi-chip" data-agi-q="힐스테이트 죽림 더 프라우드 전세">🔑 힐스테이트 죽림 더 프라우드 전세</button>
       <button type="button" class="agi-chip" data-agi-q="급매 마피 우선">⚡ 급매·마피 우선</button>
     </div>
     <p class="agi-live" id="agiLive">⚡ 입력하는 즉시 공개 매물 <b id="agiLiveN">132</b>건에서 조건에 맞는 매물을 찾습니다.</p>
@@ -22947,9 +22948,10 @@ window.JMNC = (function(){
   }
   function dealOf(it){
     var p = String(it.price || ""), ty = String(it.type || "");
-    if (ty === "분양권") return "분양권";
+    /* 분양권 매물 중 '전세·월세' 가격(분양권 전세)은 거래유형을 먼저 전세·월세로 판정 — 2026-12-19 전세 매칭 버그 수정 */
     if (/전세/.test(p)) return "전세";
     if (/월\s*\d|월세/.test(p)) return "월세";
+    if (ty === "분양권") return "분양권";
     if (/매매/.test(p)) return "매매";
     return ty || "기타";
   }
