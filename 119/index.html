@@ -570,6 +570,140 @@
   .st-note{margin:9px 0 0;font-size:10px;font-weight:700;color:#9DB5AA;line-height:1.5;word-break:keep-all}
   @media(min-width:720px){.st-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
   @media(prefers-reduced-motion:reduce){.st-live i{animation:none}}
+
+  /* ══════════ v3 핵심 UX (첫 화면 슬림화 · 비교표 · 대장 대조 · 결과 카드) ══════════ */
+  :root{ --bar-h:56px; }
+  .topbar-in{min-height:48px;padding:6px 16px;gap:8px}
+  .brand{font-size:17px;gap:5px}
+  .brand-logo{width:30px;height:30px;border-radius:8px}
+  .top-call{padding:7px 12px;font-size:13px}
+  .hero{padding:10px 0 2px}
+  .hero h1{margin:0;font-size:clamp(24px,7vw,32px);line-height:1.15;gap:8px}
+  .hero h1 .h1-logo{width:clamp(38px,10vw,46px);border-radius:20%}
+  .hero-line{margin:7px 0 0;font-size:clamp(15.5px,4.1vw,17.5px);font-weight:800;color:var(--ink-2);line-height:1.45;letter-spacing:-.02em;word-break:keep-all}
+  .hero-line b{color:var(--em-800);font-weight:900;background:linear-gradient(transparent 62%,rgba(241,210,122,.8) 62%)}
+  #checker.sec{padding-top:10px}
+  #checker .flow{margin-bottom:10px}
+  #checker .flow li{padding:8px 9px;font-size:13px;gap:5px}
+  #checker .flow .flow-no{width:22px;height:22px;font-size:12px}
+  .lbl-first{margin-top:0}
+  .trust-line{margin:8px 2px 0;font-size:13px;font-weight:700;color:var(--em-800);line-height:1.5;word-break:keep-all}
+  .trust-line b{font-weight:900;color:var(--em-800)}
+  .ledger-box{margin-top:14px;padding:11px 11px 10px;border-radius:16px;background:var(--card-2);border:1.5px solid var(--line)}
+  .ledger-title{font-size:14.5px;font-weight:900;color:var(--em-800);line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .ledger-title em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--gold-ink);background:var(--gold-soft-bg);border:1px solid #EAD48F;border-radius:999px;padding:2px 8px}
+  .ledger-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+  .ledger-grid .lbl{margin:0 0 4px;font-size:12.5px;flex-wrap:wrap;line-height:1.3}
+  .ledger-grid .text-input{min-height:48px;padding:10px 11px;font-size:16px}
+  .ledger-box .hint{font-size:12.5px;margin-top:6px}
+  .ledger-live{margin-top:8px;padding:9px 10px;border-radius:12px;font-size:13.5px;font-weight:800;line-height:1.5;word-break:keep-all;border:1.5px solid var(--line);background:var(--bg-2);color:var(--ink-2)}
+  .ledger-live.warn{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger)}
+  .ledger-live.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+  .ledger-live.info{background:var(--gold-soft-bg);border-color:#EAD48F;color:var(--gold-soft-ink)}
+  .ledger-live b{font-weight:900}
+  .ledger-live .ll-row{display:block;margin-top:3px}
+  .ledger-live .ll-row:first-child{margin-top:0}
+  .sample-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .sample-row .try-btn,.sample-row .sample-btn{margin-top:0;min-height:50px;font-size:14px;padding:9px 8px;border-radius:14px;line-height:1.25}
+  .privacy-note{font-size:13px;margin-top:10px}
+
+  /* 무료 vs 유료 비교표 */
+  .cmp-card{margin-top:22px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:15px 12px 13px;box-shadow:var(--shadow-sm);scroll-margin-top:66px}
+  .cmp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:10px}
+  .cmp-badge{display:inline-flex;align-items:center;background:var(--em-800);color:#FEF3C7;font-size:12.5px;font-weight:900;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .cmp-head h3{margin:0;font-size:clamp(17.5px,4.8vw,22px);font-weight:900;letter-spacing:-.03em;color:var(--ink);line-height:1.3;word-break:keep-all}
+  .cmp-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12.5px;line-height:1.45;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+  .cmp-table th,.cmp-table td{border:1px solid var(--line);padding:8px 6px;vertical-align:top;text-align:left}
+  .cmp-table thead th{background:var(--em-800);color:#FEF3C7;font-weight:900;text-align:center;font-size:12.5px;line-height:1.3;border-color:rgba(212,175,55,.45)}
+  .cmp-table thead th span{display:block;font-size:11px;font-weight:800;color:#F3D878;margin-top:2px}
+  .cmp-table thead th:first-child{width:20%;background:var(--bg-2);color:var(--ink-2)}
+  .cmp-table thead th:nth-child(2){width:37%}
+  .cmp-table thead th:nth-child(3){width:43%;background:#11473E}
+  .cmp-table tbody th{background:var(--bg-2);font-weight:900;color:var(--ink);font-size:12px}
+  .cmp-table tbody td b{color:var(--em-800);font-weight:900}
+  .cmp-table tbody td:last-child{background:var(--gold-soft-bg)}
+  .cmp-free{display:inline-block;margin-top:4px;padding:5px 6px;border-radius:8px;background:var(--card);border:1px solid #EAD48F;color:var(--ink);font-weight:900;font-size:11.5px;line-height:1.4}
+  .cmp-free b{color:#A8322A !important}
+  .cmp-note{margin:8px 2px 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all}
+
+  /* 결과 화면 v3 */
+  .grade-title{font-size:clamp(19px,5.1vw,24px);line-height:1.32;letter-spacing:-.03em;word-break:keep-all}
+  .grade-msg{font-size:14px;margin-top:3px}
+  .sum-i.required b{color:var(--danger)}
+  .sum-i.recommend b{color:var(--warn)}
+  .sum-i.ok b{color:var(--ok)}
+  .result-trust{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink-2);line-height:1.55;word-break:keep-all}
+  .result-trust p{margin:0}
+  .result-trust p+p{margin-top:3px;color:var(--muted);font-weight:600}
+  .req5{margin-top:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 12px 11px;box-shadow:var(--shadow-sm)}
+  .req5-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .req5-title{font-size:15px;font-weight:900;color:var(--em-800);letter-spacing:-.02em}
+  .req5-count{font-size:12.5px;font-weight:900;color:var(--gold-soft-ink);background:var(--gold-soft-bg);border:1px solid #EAD48F;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .req5-count.ng{color:var(--danger);background:var(--danger-bg);border-color:var(--danger-line)}
+  .req5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .req5-item{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);font-size:13px;font-weight:800;color:var(--ink-2);line-height:1.35}
+  .req5-item .rq-ic{flex:0 0 auto;font-size:14px;line-height:1}
+  .req5-item.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+  .req5-item.ng{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger)}
+  .req5-note{margin:7px 2px 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45;word-break:keep-all}
+  .ledger-summary{margin-top:10px;display:grid;gap:6px}
+  .lg-line{padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:var(--bg-2);font-size:13px;font-weight:800;color:var(--ink-2);line-height:1.45;word-break:keep-all}
+  .lg-line.ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+  .lg-line.ng{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger)}
+  .lg-line.info{background:var(--gold-soft-bg);border-color:#EAD48F;color:var(--gold-soft-ink)}
+  .issue.required{border-color:var(--danger-line);border-left-color:#C85A53}
+  .issue.recommend{border-color:var(--warn-line);border-left-color:#D4AF37}
+  .issue.required .ibadge{background:var(--danger-bg);color:var(--danger)}
+  .issue.recommend .ibadge{background:var(--warn-bg);color:var(--warn)}
+  .issue-top h4{font-size:16.5px}
+  .istep{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line-2)}
+  .istep:first-of-type{margin-top:8px;padding-top:0;border-top:0}
+  .istep-no{width:21px;height:21px;border-radius:50%;background:var(--bg-2);border:1px solid var(--line);display:grid;place-items:center;font-size:11.5px;font-weight:900;color:var(--em-800);line-height:1}
+  .istep-label{font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:.01em;margin-bottom:3px;line-height:1.35}
+  .iexcerpt{font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.55;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;word-break:keep-all;overflow-wrap:anywhere}
+  .iexcerpt .chips{margin:6px 0 0}
+  .ibasis{font-size:13.5px;font-weight:700;color:var(--ink-2);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .ibasis b{font-weight:900;color:var(--ink)}
+  .ipenalty{margin-top:5px;font-size:12.5px;font-weight:800;color:var(--danger);line-height:1.45;word-break:keep-all}
+  .ifix{font-size:14px;font-weight:700;color:var(--ink);line-height:1.55;background:var(--gold-soft-bg);border:1px dashed #E0C36B;border-radius:10px;padding:8px 10px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+  .ifix-note{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .copy-fix{margin-top:10px;width:100%;min-height:46px;border:0;border-radius:12px;background:linear-gradient(135deg,#F7E3A0,#D4AF37);color:#082923;font-weight:900;font-size:15px;cursor:pointer;box-shadow:var(--shadow-sm)}
+  .copy-fix:active{transform:translateY(1px)}
+  .miss-list .miss-row{font-size:13.5px;line-height:1.45}
+  .miss-list .miss-row em{font-size:11px}
+  .fb-box{margin-top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:13px 13px 12px;box-shadow:var(--shadow-sm)}
+  .fb-title{font-size:14.5px;font-weight:900;color:var(--em-800);line-height:1.4;word-break:keep-all;margin-bottom:8px}
+  .fb-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fb-btn{appearance:none;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg-2);color:var(--ink);font-family:inherit;font-weight:900;font-size:14px;cursor:pointer;padding:8px 8px;line-height:1.3}
+  .fb-btn:active{transform:translateY(1px)}
+  .fb-mail{margin:8px 2px 0;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.45;word-break:keep-all}
+  .fb-mail a{color:var(--em-800);font-weight:900;text-decoration:underline;text-underline-offset:2px}
+  .std-date{margin:8px 2px 0;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .bottombar{grid-template-columns:1fr 1fr;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+  .bottombar a{min-height:44px;border-radius:12px;font-size:15px;gap:4px}
+  .bottombar a.bb-call{font-size:15px}
+  body{padding-bottom:calc(var(--bar-h) + 22px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(var(--bar-h) + 14px + env(safe-area-inset-bottom))}
+
+  /* 오탐/미탐 안내 모달 */
+  .fb-ov{position:fixed;inset:0;z-index:10100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,20,17,.86);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+  .fb-ov[hidden]{display:none!important}
+  .fb-box-modal{width:100%;max-width:420px;background:var(--card);border:2px solid var(--gold);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
+  .fb-box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;background:var(--em-800);color:#FEF3C7}
+  .fb-box-head b{font-size:15px;font-weight:900;letter-spacing:-.02em}
+  .fb-x{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:900;cursor:pointer;line-height:1}
+  .fb-body{padding:13px 13px 15px}
+  .fb-body p{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.55;word-break:keep-all}
+  .fb-body p b{color:var(--em-800);font-weight:900}
+  .fb-body .fb-privacy{font-size:12px;font-weight:600;color:var(--muted);background:var(--gold-soft-bg);border:1px dashed #E0C36B;border-radius:10px;padding:8px 9px}
+  .fb-links{display:grid;gap:8px;margin-top:10px}
+  .fb-links .cta{min-height:50px;font-size:15.5px}
+  @media(max-width:360px){
+    .cmp-table{font-size:11.5px}
+    .cmp-table th,.cmp-table td{padding:6px 4px}
+    .ledger-grid{grid-template-columns:1fr}
+    .req5-grid{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
@@ -583,93 +717,11 @@
 
 <main id="top">
 
-  <!-- ─── 히어로 : 한 줄씩 시원하게 ─── -->
+  <!-- ─── 히어로 : 한 줄 핵심 설명 + 바로 붙여넣기 창 ─── -->
   <section class="hero" aria-label="서비스 소개">
     <div class="wrap">
-      <h1><img class="h1-logo" src="./logo-192.png" alt="안심매물 119 앱 로고" width="64" height="64">안심매물 <span class="num">119</span></h1>
-      <p class="hero-hook">“주차장 1대 오기, 면적 오기 같은 사소한 실수 하나에도 <em>경쟁 업자의 표적 신고</em>가 매일 들어와 <em>과태료</em>를 맞는 현실 — 지긋지긋해서 현직 중개사 대표와 법대 출신 강사가 직접 만들었습니다.”</p>
-      <p class="hero-lead">매물 한 줄 잘못 올려 <b>벌금·과태료 폭탄</b>·영업정지까지 — 올리기 전 <b>5초 점검</b>으로 최대 <b>500만 원</b> 과태료를 미리 막으세요.</p>
-      <div class="hero-cta">
-        <a class="hcta main" href="#checker">🔍 5초 무료 사전점검 시작</a>
-        <a class="hcta side" href="#bulk">🏢 전체 매물 10만 원 검수 도전</a>
-      </div>
-      <a class="ebook-card" id="ebookDl" href="./ansim119_free_ebook.pdf" download="안심매물119_표시광고_보안점검_무료전자책.pdf" target="_blank" rel="noopener" aria-label="표시·광고 보안점검 무료 전자책 PDF 다운로드 (A4 10쪽)">
-        <span class="eb-ico" aria-hidden="true">📘</span>
-        <span class="eb-txt"><b>『표시·광고 보안점검 무료 전자책』 다운로드</b><small>A4 10쪽 · 위반 TOP 5 체크리스트 · 5초 자가진단표 · 신고·소명 3단계 (무료)</small></span>
-        <span class="eb-btn">PDF 받기 ↓</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ─── 📊 숫자로 보는 실적 — 카운팅 배너 (히어로 바로 아래) ─── -->
-  <section class="st-sec" id="statBanner" aria-labelledby="stTitle">
-    <div class="wrap">
-      <div class="st-head">
-        <span class="st-kicker">📊 숫자로 보는 실적</span>
-        <span class="st-live"><i aria-hidden="true"></i>🔥 오픈 기념 이벤트 진행 중</span>
-      </div>
-      <h2 class="st-title" id="stTitle">왕교수 이겨라! <b>13전 13승</b> 전수 검수 대결 기록</h2>
-      <p class="st-ev">🔥 오픈 기념 — 전체 매물 일괄검수 <b>10만 원</b> · 위반·보완 <b>5건 미만</b>이면 <b>10만 원 전액 무료</b> (별도 마감 공지 전까지 진행 · <span id="stStamp">오늘</span>)</p>
-      <div class="st-grid" id="stGrid">
-        <div class="st-tile" role="group" aria-label="13전 13승 — 왕교수 이겨라! 전수 검수 대결 전적">
-          <span class="st-num" aria-hidden="true"><b data-count="13">0</b>전 <b data-count="13">0</b>승</span>
-          <span class="st-lbl" aria-hidden="true">왕교수 이겨라! 전수 검수 대결 전적 (全勝)</span>
-        </div>
-        <div class="st-tile" role="group" aria-label="13건 — 익명 전수 검수 대결 사례">
-          <span class="st-num" aria-hidden="true"><b data-count="13">0</b>건</span>
-          <span class="st-lbl" aria-hidden="true">익명 전수 검수 대결 사례 (상호·인적사항 비공개)</span>
-        </div>
-        <div class="st-tile" role="group" aria-label="11곳 — 법제처·대법원 공식 바로가기">
-          <span class="st-num" aria-hidden="true"><b data-count="11">0</b>곳</span>
-          <span class="st-lbl" aria-hidden="true">법제처·대법원 공식 바로가기</span>
-        </div>
-        <div class="st-tile" role="group" aria-label="5문항 — 5지선다 실전 퀴즈">
-          <span class="st-num" aria-hidden="true"><b data-count="5">0</b>문항</span>
-          <span class="st-lbl" aria-hidden="true">5지선다 실전 퀴즈</span>
-        </div>
-        <div class="st-tile wide" role="group" aria-label="14항목 — 올리기 전 5초 자가점검 체크리스트">
-          <span class="st-num" aria-hidden="true"><b data-count="14">0</b>항목</span>
-          <span class="st-lbl" aria-hidden="true">올리기 전 5초 자가점검 체크리스트 (아파트 기준)</span>
-        </div>
-      </div>
-      <p class="st-note">※ 위 숫자는 이 페이지에 실제로 담긴 내용만 표시했습니다. 확인되지 않은 참여자 수·상담 건수는 표시하지 않습니다.</p>
-    </div>
-  </section>
-
-  <!-- ─── 🎬 안심매물 119 실전 쇼츠 갤러리 (히어로 바로 아래) ─── -->
-  <section id="shortsGallery" class="sg-sec" aria-labelledby="sgTitle">
-    <div class="wrap">
-      <div class="sg-head">
-        <div>
-          <span class="sg-kicker">🎬 SHORTS · 실전 쇼츠</span>
-          <h2 id="sgTitle">🎬 안심매물 119 실전 쇼츠 갤러리</h2>
-          <p class="sg-sub">점검하고 놀라는 중개사, 왕교수와 내기, 표적 신고 탈출까지 — 30초 쇼츠로 먼저 보세요.</p>
-        </div>
-        <span class="sg-count" id="sgCount"><span aria-hidden="true">▶</span> 최신 5편</span>
-      </div>
-      <div class="sg-rail" id="sgRail" role="list" aria-label="안심매물 119 실전 쇼츠 목록">
-        <button type="button" class="sg-card" role="listitem" data-yt="BKsRB_LtDUI" data-tag="실전 경고" data-title="주차장 1대 잘못 적었다가 최대 500만 원 과태료!｜안심매물 119 5초 사전점검" data-desc="주차장 1대 오기·면적 누락은 표적 신고 1순위 — 올리기 전 5초 사전점검으로 최대 500만 원 과태료를 미리 막으세요." aria-label="1편 실전 경고 — 주차장 1대 잘못 적었다가 최대 500만 원 과태료! 영상 재생">
-          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/BKsRB_LtDUI/oar2.jpg" alt="안심매물 119 쇼츠 — 주차장 1대·면적 숫자 오기, 최대 500만 원 과태료" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">실전 경고</span><span class="sg-no">1편</span></span>
-          <span class="sg-info"><b>주차장 1대 잘못 적었다가 최대 500만 원 과태료!</b><small>올리기 전 5초 사전점검 — 표적 신고 1순위</small></span>
-        </button>
-        <button type="button" class="sg-card" role="listitem" data-yt="eD2a4i5KzwA" data-tag="왕교수 도전" data-title="왕교수 이겨라! 실제 매물 전수 검수 도전｜100건 도전 위반 5건 미만이면 전액 무료" data-desc="왕교수 이겨라! 실제 매물 전수 검수 도전 — 100건 중 위반·보완 5건 미만이면 10만 원 검수비 전액 무료 도전!" aria-label="2편 왕교수 도전 — 왕교수 이겨라! 실제 매물 전수 검수 도전 영상 재생">
-          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/eD2a4i5KzwA/oar2.jpg" alt="안심매물 119 쇼츠 — 왕교수 이겨라! 실제 매물 전수 검수 도전" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">왕교수 도전</span><span class="sg-no">2편</span></span>
-          <span class="sg-info"><b>왕교수 이겨라! 실제 매물 전수 검수 도전</b><small>100건 도전 — 위반 5건 미만이면 10만 원 전액 무료</small></span>
-        </button>
-        <button type="button" class="sg-card" role="listitem" data-yt="t5h5RFxbmVs" data-tag="놀란 중개사" data-title="점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이｜안심매물 119 5초 사전점검" data-desc="우리 매물엔 문제 없을 줄 알았는데… 안심매물 119에 넣자마자 주차 1대 오기·면적 누락이 줄줄이?! 올리기 전 5초 점검으로 과태료 최대 500만 원을 미리 막으세요." aria-label="3편 놀란 중개사 — 점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이 영상 재생">
-          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/t5h5RFxbmVs/oar2.jpg" alt="안심매물 119 쇼츠 — 점검하자마자 깜짝 놀란 중개사, 주차 1대·면적 누락 줄줄이" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">놀란 중개사</span><span class="sg-no">3편</span></span>
-          <span class="sg-info"><b>점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이</b><small>안심매물 119에 넣자마자 위험 10건 적발</small></span>
-        </button>
-        <button type="button" class="sg-card" role="listitem" data-yt="UZgY8HMy9a0" data-tag="왕교수와 내기" data-title="왕교수와 내기 걸었다가 5초 만에 적발!｜13전 13승 · 100건 도전 위반 5건 미만이면 10만 원 전액 무료" data-desc="왕교수님, 내 매물 100건엔 위반 5건도 없다니까요! 호기롭게 내기 걸었다가 5초 만에 적발된 실제 현장 — 실제 매물 전수 검수 13전 13승, 100건 중 위반·보완 5건 미만이면 10만 원 전수 검수 전액 무료 도전!" aria-label="4편 왕교수와 내기 — 왕교수와 내기 걸었다가 5초 만에 적발! 13전 13승 영상 재생">
-          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/UZgY8HMy9a0/oar2.jpg" alt="안심매물 119 쇼츠 — 왕교수와 내기 걸었다가 5초 만에 적발! 13전 13승" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">왕교수와 내기</span><span class="sg-no">4편</span></span>
-          <span class="sg-info"><b>왕교수와 내기 걸었다가 5초 만에 적발!</b><small>13전 13승 · 100건 도전 — 위반 5건 미만이면 10만 원 전액 무료</small></span>
-        </button>
-        <button type="button" class="sg-card" role="listitem" data-yt="slLkpvpJFeo" data-tag="표적 신고 탈출" data-title="표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업!｜왕교수 이겨라 13전 13승 · 안심매물 119" data-desc="경쟁 업자 표적 신고 때문에 밤잠 설치던 중개사 — 전수 점검 후 맘 편히 영업하게 된 비결! 주차 1대 오기·면적 누락까지 하나하나 잡아냈습니다. 고발당하기 전에 먼저 점검하세요." aria-label="5편 표적 신고 탈출 — 표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업! 영상 재생">
-          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/slLkpvpJFeo/oar2.jpg" alt="안심매물 119 쇼츠 — 표적 신고 불안에서 전수 점검 후 맘 편히 영업, 13전 13승" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">표적 신고 탈출</span><span class="sg-no">5편</span></span>
-          <span class="sg-info"><b>표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업!</b><small>13전 13승 · 고발당하기 전에 먼저 점검하세요</small></span>
-        </button>
-      </div>
-      <p class="sg-note">카드를 누르면 여기서 바로 재생됩니다 · 원본은 유튜브 @etf21TV 쇼츠에서도 보실 수 있습니다.</p>
+      <h1><img class="h1-logo" src="./logo-192.png" alt="안심매물 119 앱 로고" width="44" height="44">안심매물 <span class="num">119</span></h1>
+      <p class="hero-line">매물 문구를 붙여넣으면 <b>공인중개사법 표시·광고 위반 소지</b>를 5초 만에 잡아 고쳐 주는 무료 점검기</p>
     </div>
   </section>
 
@@ -683,18 +735,32 @@
         <li><span class="flow-no">3</span><span>고쳐진 안전 문구 복사</span></li>
       </ol>
 
-      <div class="card">
-        <button type="button" class="try-btn" id="sampleBad">⚠️ 위반 예시로 바로 체험해 보기</button>
-        <div class="or-line"><span>또는 내 매물 문구를 직접 붙여넣기</span></div>
+      <div class="card checker-card">
+        <label class="lbl lbl-first" for="listingText">매물 제목·본문 <em>붙여넣으면 바로 점검</em></label>
+        <textarea id="listingText" placeholder="예) OO시 OO동 아파트 매매 3억 9,250만 원, 전용 84.99㎡, 12층 남향… (네이버 매물 페이지에서 Ctrl+A → Ctrl+C 한 내용을 그대로 붙여넣으세요)" aria-label="매물 문구 입력"></textarea>
+        <div class="ta-foot"><span id="charCount">0자</span><span>서버 저장 없음 · 브라우저에서만 점검</span></div>
+        <p class="trust-line" id="privacyTrust">🔒 <b>입력한 문구는 서버에 저장하지 않고 브라우저 안에서만 점검합니다.</b> 입력하신 전화번호·상호 등도 외부로 전송·저장되지 않습니다.</p>
+        <div class="err-msg" id="errMsg" role="alert" hidden></div>
+
+        <div class="ledger-box" aria-label="건축물대장 기준 대조 입력">
+          <div class="ledger-title">🏢 건축물대장 기준 대조 <em>선택 입력 · 불일치 즉시 경고</em></div>
+          <div class="ledger-grid">
+            <div>
+              <label class="lbl" for="ledgerArea">건축물대장 기준 전용면적(㎡)</label>
+              <input id="ledgerArea" class="text-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="예) 84.99" aria-label="건축물대장 기준 전용면적(㎡)">
+            </div>
+            <div>
+              <label class="lbl" for="ledgerParking">건축물대장 기준 총 주차대수(대)</label>
+              <input id="ledgerParking" class="text-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="예) 120" aria-label="건축물대장 기준 총 주차대수(대)">
+            </div>
+          </div>
+          <p class="hint">건축물대장의 <b>전유부분 면적</b>과 <b>총 주차대수</b>를 적으면 본문 숫자와 자동 대조해 다르면 즉시 경고합니다.</p>
+          <div class="ledger-live" id="ledgerLive" role="status" aria-live="polite" hidden></div>
+        </div>
 
         <label class="lbl" for="naverNo">네이버부동산 매물번호·매물 주소(링크) <em>선택</em></label>
         <input id="naverNo" class="text-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예) 1234567890 또는 https://fin.land.naver.com/articles/1234567890" aria-label="네이버부동산 매물번호 또는 매물 주소(링크)">
         <p class="hint">직접 입력한 <b>네이버 매물번호(8~12자리)</b>나 <b>매물 주소(링크)</b>만 결과에 <b>매물번호 + 바로 열기 링크</b>로 표시됩니다. 가상 예시에는 링크가 뜨지 않습니다.</p>
-
-        <label class="lbl" for="listingText">매물 제목·본문 <em>붙여넣으면 바로 점검</em></label>
-        <textarea id="listingText" placeholder="예) OO시 OO동 아파트 매매 3억 9,250만 원, 전용 84.99㎡, 12층 남향… (네이버 매물 페이지에서 Ctrl+A → Ctrl+C 한 내용을 그대로 붙여넣으세요)" aria-label="매물 문구 입력"></textarea>
-        <div class="ta-foot"><span id="charCount">0자</span><span>🔒 입력 문구는 인터넷으로 어디에도 보내지 않고 이 휴대폰·컴퓨터 안에서만 점검합니다</span></div>
-        <div class="err-msg" id="errMsg" role="alert" hidden></div>
 
         <div class="lbl" id="typeLbl">매물 유형</div>
         <div class="type-grid" role="group" aria-labelledby="typeLbl">
@@ -705,17 +771,44 @@
         </div>
 
         <button type="button" class="run-btn" id="runBtn">🔍 표시·광고법 사전점검 실행</button>
-        <button type="button" class="sample-btn good" id="sampleGood">✅ 안전한 모범 예시로 점검해 보기</button>
-        <p class="privacy-note">무료 · 회원가입 없음 · 입력 문구는 이 휴대폰·컴퓨터 밖으로 나가지 않습니다</p>
+        <div class="sample-row">
+          <button type="button" class="try-btn" id="sampleBad">⚠️ 위반 예시로 체험</button>
+          <button type="button" class="sample-btn good" id="sampleGood">✅ 모범 예시 점검</button>
+        </div>
+        <p class="privacy-note">무료 · 회원가입 없음 · 입력한 문구는 서버에 저장하지 않고 브라우저 안에서만 점검합니다</p>
         <div class="trial">
           <div class="trial-top"><span>🎁 무료 10건 체험</span><span id="trialCount"><b>0</b> / 10건</span></div>
           <div class="trial-bar"><i id="trialBar"></i></div>
           <p class="trial-msg" id="trialMsg">무료로 10건만 점검해 봐도 대부분 1~2건 이상 위반·누락이 발견됩니다. 위 입력란에 1건을 붙여넣어 보세요.</p>
         </div>
-        <p class="target-note"><span class="tn-tag">표적 신고 1순위</span><b>주차 대수 오기 · 전용/공급면적 숫자 오기</b> — 문구 점검으로는 잡히지 않으니, 올리기 전 반드시 <b>건축물대장</b>과 대조하세요.</p>
+        <p class="target-note"><span class="tn-tag">표적 신고 1순위</span><b>주차 대수 오기 · 전용/공급면적 숫자 오기</b> — 위 건축물대장 기준값을 입력하면 본문 숫자와 자동 대조해 불일치를 바로 잡아 드립니다.</p>
       </div>
 
       <div id="result" hidden aria-live="polite"></div>
+
+
+      <!-- ─── 무료 vs 유료 비교표 ─── -->
+      <div class="cmp-card" id="compare">
+        <div class="cmp-head"><span class="cmp-badge">⚖️ 무료 vs 유료</span><h3>5초 자가점검 vs 10만 원 일괄검수</h3></div>
+        <table class="cmp-table" aria-label="무료 5초 자가점검과 유료 10만 원 일괄검수 비교표">
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">무료<br><span>5초 자가점검</span></th><th scope="col">유료<br><span>10만 원 일괄검수</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">점검 범위</th><td>매물 1건 문구 즉시 점검</td><td>사무소 전체 매물 전수 검수 + 수정본</td></tr>
+            <tr><th scope="row">받는 것</th><td>위반 소지 건수·근거 법령·수정 문구 복사</td><td>매물별 위반 정리표 + 안전 수정 문구</td></tr>
+            <tr><th scope="row">비용</th><td><b>0원</b><br>회원가입 없음</td><td><b>10만 원</b><br><span class="cmp-free">위반·보완 5건 미만 시 전액 무료 · <b>손해 없이</b> 도전</span></td></tr>
+            <tr><th scope="row">대장 대조</th><td>전용면적·총 주차대수 입력해 자동 대조</td><td>건축물대장·필수 표시사항 전수 대조</td></tr>
+          </tbody>
+        </table>
+        <p class="cmp-note">※ 환불 기준: 100건 기준 위반·보완 5건 미만 시 10만 원 전액 환불(30~99건은 건수의 5%, 30건 미만은 0건).</p>
+      </div>
+
+      <a class="ebook-card" id="ebookDl" href="./ansim119_free_ebook.pdf" download="안심매물119_표시광고_보안점검_무료전자책.pdf" target="_blank" rel="noopener" aria-label="표시·광고 보안점검 무료 전자책 PDF 다운로드 (A4 10쪽)">
+        <span class="eb-ico" aria-hidden="true">📘</span>
+        <span class="eb-txt"><b>『표시·광고 보안점검 무료 전자책』 다운로드</b><small>A4 10쪽 · 위반 TOP 5 체크리스트 · 5초 자가진단표 · 신고·소명 3단계 (무료)</small></span>
+        <span class="eb-btn">PDF 받기 ↓</span>
+      </a>
 
       <!-- ─── 전체 매물 일괄검수 (10만 원) 도전 이벤트 ─── -->
       <div class="bulk-card" id="bulk">
@@ -816,6 +909,81 @@
         <p class="legal-note">※ 신고포상금은 저희가 드리는 경품이 아니라, 공인중개사법 위반 광고가 신고·단속 표적이 될 수 있는 위험을 미리 막는다는 뜻입니다. '전액 무료(환불)'는 위 기준 미만일 때 검수비 10만 원을 100% 돌려드리는 조건입니다. 기준일: 의뢰 시점에 게시 중인 매물 기준.</p>
       </div>
 
+    </div>
+  </section>
+
+
+  <!-- ─── (이동) 📊 숫자로 보는 실적 — 카운팅 배너 ─── -->
+  <!-- ─── 📊 숫자로 보는 실적 — 카운팅 배너 (히어로 바로 아래) ─── -->
+  <section class="st-sec" id="statBanner" aria-labelledby="stTitle">
+    <div class="wrap">
+      <div class="st-head">
+        <span class="st-kicker">📊 숫자로 보는 실적</span>
+        <span class="st-live"><i aria-hidden="true"></i>🔥 오픈 기념 이벤트 진행 중</span>
+      </div>
+      <h2 class="st-title" id="stTitle">왕교수 이겨라! <b>13전 13승</b> 전수 검수 대결 기록</h2>
+      <p class="st-ev">🔥 오픈 기념 — 전체 매물 일괄검수 <b>10만 원</b> · 위반·보완 <b>5건 미만</b>이면 <b>10만 원 전액 무료</b> (별도 마감 공지 전까지 진행 · <span id="stStamp">오늘</span>)</p>
+      <div class="st-grid" id="stGrid">
+        <div class="st-tile" role="group" aria-label="13전 13승 — 왕교수 이겨라! 전수 검수 대결 전적">
+          <span class="st-num" aria-hidden="true"><b data-count="13">0</b>전 <b data-count="13">0</b>승</span>
+          <span class="st-lbl" aria-hidden="true">왕교수 이겨라! 전수 검수 대결 전적 (全勝)</span>
+        </div>
+        <div class="st-tile" role="group" aria-label="13건 — 익명 전수 검수 대결 사례">
+          <span class="st-num" aria-hidden="true"><b data-count="13">0</b>건</span>
+          <span class="st-lbl" aria-hidden="true">익명 전수 검수 대결 사례 (상호·인적사항 비공개)</span>
+        </div>
+        <div class="st-tile" role="group" aria-label="11곳 — 법제처·대법원 공식 바로가기">
+          <span class="st-num" aria-hidden="true"><b data-count="11">0</b>곳</span>
+          <span class="st-lbl" aria-hidden="true">법제처·대법원 공식 바로가기</span>
+        </div>
+        <div class="st-tile" role="group" aria-label="5문항 — 5지선다 실전 퀴즈">
+          <span class="st-num" aria-hidden="true"><b data-count="5">0</b>문항</span>
+          <span class="st-lbl" aria-hidden="true">5지선다 실전 퀴즈</span>
+        </div>
+        <div class="st-tile wide" role="group" aria-label="14항목 — 올리기 전 5초 자가점검 체크리스트">
+          <span class="st-num" aria-hidden="true"><b data-count="14">0</b>항목</span>
+          <span class="st-lbl" aria-hidden="true">올리기 전 5초 자가점검 체크리스트 (아파트 기준)</span>
+        </div>
+      </div>
+      <p class="st-note">※ 위 숫자는 이 페이지에 실제로 담긴 내용만 표시했습니다. 확인되지 않은 참여자 수·상담 건수는 표시하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ─── (이동) 🎬 안심매물 119 실전 쇼츠 갤러리 ─── -->
+  <!-- ─── 🎬 안심매물 119 실전 쇼츠 갤러리 (히어로 바로 아래) ─── -->
+  <section id="shortsGallery" class="sg-sec" aria-labelledby="sgTitle">
+    <div class="wrap">
+      <div class="sg-head">
+        <div>
+          <span class="sg-kicker">🎬 SHORTS · 실전 쇼츠</span>
+          <h2 id="sgTitle">🎬 안심매물 119 실전 쇼츠 갤러리</h2>
+          <p class="sg-sub">점검하고 놀라는 중개사, 왕교수와 내기, 표적 신고 탈출까지 — 30초 쇼츠로 먼저 보세요.</p>
+        </div>
+        <span class="sg-count" id="sgCount"><span aria-hidden="true">▶</span> 최신 5편</span>
+      </div>
+      <div class="sg-rail" id="sgRail" role="list" aria-label="안심매물 119 실전 쇼츠 목록">
+        <button type="button" class="sg-card" role="listitem" data-yt="BKsRB_LtDUI" data-tag="실전 경고" data-title="주차장 1대 잘못 적었다가 최대 500만 원 과태료!｜안심매물 119 5초 사전점검" data-desc="주차장 1대 오기·면적 누락은 표적 신고 1순위 — 올리기 전 5초 사전점검으로 최대 500만 원 과태료를 미리 막으세요." aria-label="1편 실전 경고 — 주차장 1대 잘못 적었다가 최대 500만 원 과태료! 영상 재생">
+          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/BKsRB_LtDUI/oar2.jpg" alt="안심매물 119 쇼츠 — 주차장 1대·면적 숫자 오기, 최대 500만 원 과태료" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">실전 경고</span><span class="sg-no">1편</span></span>
+          <span class="sg-info"><b>주차장 1대 잘못 적었다가 최대 500만 원 과태료!</b><small>올리기 전 5초 사전점검 — 표적 신고 1순위</small></span>
+        </button>
+        <button type="button" class="sg-card" role="listitem" data-yt="eD2a4i5KzwA" data-tag="왕교수 도전" data-title="왕교수 이겨라! 실제 매물 전수 검수 도전｜100건 도전 위반 5건 미만이면 전액 무료" data-desc="왕교수 이겨라! 실제 매물 전수 검수 도전 — 100건 중 위반·보완 5건 미만이면 10만 원 검수비 전액 무료 도전!" aria-label="2편 왕교수 도전 — 왕교수 이겨라! 실제 매물 전수 검수 도전 영상 재생">
+          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/eD2a4i5KzwA/oar2.jpg" alt="안심매물 119 쇼츠 — 왕교수 이겨라! 실제 매물 전수 검수 도전" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">왕교수 도전</span><span class="sg-no">2편</span></span>
+          <span class="sg-info"><b>왕교수 이겨라! 실제 매물 전수 검수 도전</b><small>100건 도전 — 위반 5건 미만이면 10만 원 전액 무료</small></span>
+        </button>
+        <button type="button" class="sg-card" role="listitem" data-yt="t5h5RFxbmVs" data-tag="놀란 중개사" data-title="점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이｜안심매물 119 5초 사전점검" data-desc="우리 매물엔 문제 없을 줄 알았는데… 안심매물 119에 넣자마자 주차 1대 오기·면적 누락이 줄줄이?! 올리기 전 5초 점검으로 과태료 최대 500만 원을 미리 막으세요." aria-label="3편 놀란 중개사 — 점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이 영상 재생">
+          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/t5h5RFxbmVs/oar2.jpg" alt="안심매물 119 쇼츠 — 점검하자마자 깜짝 놀란 중개사, 주차 1대·면적 누락 줄줄이" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">놀란 중개사</span><span class="sg-no">3편</span></span>
+          <span class="sg-info"><b>점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이</b><small>안심매물 119에 넣자마자 위험 10건 적발</small></span>
+        </button>
+        <button type="button" class="sg-card" role="listitem" data-yt="UZgY8HMy9a0" data-tag="왕교수와 내기" data-title="왕교수와 내기 걸었다가 5초 만에 적발!｜13전 13승 · 100건 도전 위반 5건 미만이면 10만 원 전액 무료" data-desc="왕교수님, 내 매물 100건엔 위반 5건도 없다니까요! 호기롭게 내기 걸었다가 5초 만에 적발된 실제 현장 — 실제 매물 전수 검수 13전 13승, 100건 중 위반·보완 5건 미만이면 10만 원 전수 검수 전액 무료 도전!" aria-label="4편 왕교수와 내기 — 왕교수와 내기 걸었다가 5초 만에 적발! 13전 13승 영상 재생">
+          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/UZgY8HMy9a0/oar2.jpg" alt="안심매물 119 쇼츠 — 왕교수와 내기 걸었다가 5초 만에 적발! 13전 13승" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">왕교수와 내기</span><span class="sg-no">4편</span></span>
+          <span class="sg-info"><b>왕교수와 내기 걸었다가 5초 만에 적발!</b><small>13전 13승 · 100건 도전 — 위반 5건 미만이면 10만 원 전액 무료</small></span>
+        </button>
+        <button type="button" class="sg-card" role="listitem" data-yt="slLkpvpJFeo" data-tag="표적 신고 탈출" data-title="표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업!｜왕교수 이겨라 13전 13승 · 안심매물 119" data-desc="경쟁 업자 표적 신고 때문에 밤잠 설치던 중개사 — 전수 점검 후 맘 편히 영업하게 된 비결! 주차 1대 오기·면적 누락까지 하나하나 잡아냈습니다. 고발당하기 전에 먼저 점검하세요." aria-label="5편 표적 신고 탈출 — 표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업! 영상 재생">
+          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/slLkpvpJFeo/oar2.jpg" alt="안심매물 119 쇼츠 — 표적 신고 불안에서 전수 점검 후 맘 편히 영업, 13전 13승" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">표적 신고 탈출</span><span class="sg-no">5편</span></span>
+          <span class="sg-info"><b>표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업!</b><small>13전 13승 · 고발당하기 전에 먼저 점검하세요</small></span>
+        </button>
+      </div>
+      <p class="sg-note">카드를 누르면 여기서 바로 재생됩니다 · 원본은 유튜브 @etf21TV 쇼츠에서도 보실 수 있습니다.</p>
     </div>
   </section>
 
@@ -1240,16 +1408,15 @@
         <a href="#contact">🤝 무료 1:1 검수</a>
       </div>
       <p class="foot-note">현직 공인중개사 대표(장미공인중개사사무소 유옥 대표) × 법대 출신 공인중개사법·부동산학개론 10년+ 강의(왕교수)<br><b>실무 검수</b> 장미공인중개사사무소 유옥 대표 · <b>법규 설계</b> 왕교수(안왕섭) — 법대 출신 · 전) 제일공인중개사학원 원장 · 전) 파밀리에정원공인중개사사무소 대표 · 현) 호수공인중개사사무소 소속공인중개사 · 현) 전남대학교 평생교육원(여수·광주) 주식·재테크 전담 강사 · 현) 삼성증권 투자권유대행인·퇴직연금모집인 · wangpro<br><b>상담·접수</b> 장미공인중개사사무소 유옥 대표 — 📞 061-684-2220 · 📱 010-4605-2925 · ✉️ casok@naver.com</p>
-      <p class="foot-note">※ 본 페이지는 공인중개사법 강의 경험을 바탕으로 한 사전 점검 보조 도구이며 법률 자문이 아닙니다. 법령·과태료 기준은 2026. 8. 28. 시행 공인중개사법(법률 제21409호) 및 같은 법 시행령 별표 2 기준입니다. 최종 표시·광고 책임은 개업공인중개사에게 있습니다.</p>
+      <p class="foot-note">※ 본 페이지는 공인중개사법 강의 경험을 바탕으로 한 사전 점검 보조 도구이며 법률 자문이 아닙니다. 법령·과태료 기준은 2026. 8. 28. 시행 공인중개사법(법률 제21409호)·시행령(대통령령 제36590호) 별표 2 및 국토교통부 고시 제2024-748호(2025. 1. 1. 시행) 기준입니다. 최종 표시·광고 책임은 개업공인중개사에게 있습니다.</p>
       <p class="foot-note" style="margin-top:10px">© 2026 wangpro.kr · 안심매물 119 · All rights reserved.</p>
     </div>
   </footer>
 </main>
 
 <nav class="bottombar" aria-label="빠른 메뉴">
-  <a class="bb-main" href="#checker">⚡ 사전점검</a>
-  <a class="bb-call" href="tel:061-684-2220">📞 061-684-2220</a>
-  <a class="bb-sms" id="smsBtn2" href="sms:01046052925">💬 문자</a>
+  <a class="bb-main" href="#checker">🔍 5초 점검</a>
+  <a class="bb-call" href="#contact">📞 검수 문의</a>
 </nav>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1265,6 +1432,26 @@
     <div class="sg-cta">
       <a class="yt" id="sgOpenYt" href="https://www.youtube.com/@etf21TV/shorts" target="_blank" rel="noopener">▶ 유튜브에서 보기</a>
       <a class="go" href="https://wangpro.kr/119/?src=yt" target="_blank" rel="noopener">🛡️ 5초 사전점검</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- 🚩 오탐·미탐 피드백 안내 모달 -->
+<div class="fb-ov" id="fbModal" hidden role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+  <div class="fb-box-modal">
+    <div class="fb-box-head">
+      <b id="fbModalTitle">오탐·미탐 제보</b>
+      <button type="button" class="fb-x" id="fbClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="fb-body">
+      <p id="fbModalDesc">점검 결과가 실제와 다른 부분을 알려주시면 더 정확한 점검기로 고치겠습니다.</p>
+      <p>제보 메일: <b>casok@naver.com</b></p>
+      <p class="fb-privacy">※ 입력하신 매물 문구는 자동으로 전송되지 않습니다. 제보에 필요한 부분만 직접 적어 보내주세요.</p>
+      <div class="fb-links">
+        <a class="cta mail" id="fbMail" href="mailto:casok@naver.com"><span>✉️ 이메일로 제보하기</span><span>casok@naver.com</span></a>
+        <button type="button" class="cta copy" id="fbCopy">📋 제보 양식 복사하기</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1290,6 +1477,177 @@
     while ((m = re.exec(text)) !== null){
       out.push(m[0]);
       if (m.index === re.lastIndex) re.lastIndex++;
+    }
+    return out;
+  }
+
+  /* ══════════ v3 도우미: 숫자 파싱 · 원문 발췌 · 대장 대조 ══════════ */
+  function trimNum(n){
+    if (n === null || n === undefined || isNaN(n)) return '';
+    return String(Math.round(n * 100) / 100);
+  }
+  function parseNum(v){
+    if (v === undefined || v === null) return null;
+    var str = String(v).replace(/,/g, '').trim();
+    if (!str) return null;
+    var m = str.match(/-?\d+(?:\.\d+)?/);
+    if (!m) return null;
+    var n = parseFloat(m[0]);
+    return isNaN(n) ? null : n;
+  }
+  function excerptForNeedles(t, needles, maxN){
+    var out = [], seen = {}, i, n, idx, a, b, s;
+    for (i = 0; i < needles.length && out.length < (maxN || 2); i++){
+      n = needles[i];
+      if (!n || seen[n]) continue;
+      seen[n] = 1;
+      idx = t.indexOf(n);
+      if (idx < 0) continue;
+      a = Math.max(0, idx - 14); b = Math.min(t.length, idx + n.length + 22);
+      s = (a > 0 ? '…' : '') + t.slice(a, b).replace(/\s+/g, ' ').trim() + (b < t.length ? '…' : '');
+      out.push(s);
+    }
+    return out;
+  }
+  function excerptFromSpans(t, spans, maxN){
+    var out = [], seen = {}, i, m, a, b, s;
+    for (i = 0; i < spans.length && out.length < (maxN || 3); i++){
+      m = spans[i];
+      a = Math.max(0, m.start - 14); b = Math.min(t.length, m.end + 22);
+      s = (a > 0 ? '…' : '') + t.slice(a, b).replace(/\s+/g, ' ').trim() + (b < t.length ? '…' : '');
+      if (!seen[s]){ seen[s] = 1; out.push(s); }
+    }
+    return out;
+  }
+  function extractAreaMentions(t){
+    var out = [], m, re = /(?:전용\s*(?:면적)?|전유\s*(?:면적)?)\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(?:㎡|m²|m2|제곱미터)/gi;
+    while ((m = re.exec(t)) !== null){
+      out.push({ value: parseFloat(m[1]), raw: m[0].replace(/\s+/g, ' ').trim(), start: m.index, end: m.index + m[0].length, labeled: true });
+    }
+    if (!out.length){
+      var re2 = /(\d+(?:\.\d+)?)\s*(?:㎡|m²|m2|제곱미터)/gi;
+      while ((m = re2.exec(t)) !== null){
+        out.push({ value: parseFloat(m[1]), raw: m[0].replace(/\s+/g, ' ').trim(), start: m.index, end: m.index + m[0].length, labeled: false });
+      }
+    }
+    return out;
+  }
+  function extractParkingMentions(t){
+    var out = [], m, re = /(?:총\s*)?주차\s*(?:대수|장|가능)?\s*[:：]?\s*(?:총\s*)?(\d+(?:\.\d+)?)\s*대/g;
+    while ((m = re.exec(t)) !== null){
+      var pre = t.slice(Math.max(0, m.index - 6), m.index);
+      var per = /(?:세대당|가구당|호당)\s*$/.test(pre) || m[1].indexOf('.') !== -1;
+      out.push({ value: parseFloat(m[1]), raw: m[0].replace(/\s+/g, ' ').trim(), start: m.index, end: m.index + m[0].length, perHousehold: per });
+    }
+    return out;
+  }
+  function safeVagueValue(v){
+    var key = v.replace(/[:：].*$/, '').trim();
+    if (/가격|매매가|전세가|월세|보증금/.test(key)) return '실제 금액(예: 매매 3억 9,250만 원 / 보증금 1,000만 원·월 50만 원)';
+    if (/관리비/.test(key)) return '관리비 월 18만 원(일반관리비·수도·전기·난방 포함, 기준월 표시)';
+    if (/입주/.test(key)) return '입주가능일 2026년 12월 20일';
+    if (/면적/.test(key)) return '전용면적 84.99㎡(건축물대장 전유부분 기준)';
+    if (/층수/.test(key)) return '해당 층 12층 / 총 25층';
+    if (/방향/.test(key)) return '남동향(거실 기준)';
+    if (/소재지|위치/.test(key)) return '실제 소재지(도로명·지번·동·호수)';
+    if (/권리금/.test(key)) return '권리금 3,000만 원(협의 가능)';
+    return '확인된 사실·숫자';
+  }
+  function placeholderFor(id, type, ledgerInput){
+    var la = parseNum(ledgerInput && ledgerInput.area);
+    var lp = parseNum(ledgerInput && ledgerInput.parking);
+    switch (id){
+      case 'loc': return '실제 소재지(도로명·지번·동·호수)';
+      case 'kind': return TYPE_KIND_LABEL[type] || '중개대상물 종류';
+      case 'deal': return '매매 / 전세 / 월세';
+      case 'price': return '실제 거래가격(숫자)';
+      case 'area': return '전용면적 ' + (la !== null ? trimNum(la) + '㎡' : 'OO.OO㎡') + ' (건축물대장 기준)';
+      case 'floor': return '해당 층 O층 / 총 O층';
+      case 'approval': return '사용승인일 YYYY년 M월 D일';
+      case 'dir': return 'OO향 (거실 기준)';
+      case 'rooms': return '방 O개 / 욕실 O개';
+      case 'movein': return '입주가능일 YYYY년 M월 D일';
+      case 'parking': return '주차대수 ' + (lp !== null ? trimNum(lp) + '대' : 'O대') + ' (건축물대장 기준)';
+      case 'mgmt': return '관리비 월 OO만 원(비목별 내역 포함, 기준월 표시)';
+      case 'offname': return 'OO공인중개사사무소';
+      case 'offaddr': return '사무소 소재지(도로명·건물명·층)';
+      case 'phone': return '사무소 전화번호(예: 061-000-0000)';
+      case 'regno': return '개설등록번호(예: 46130-0000-00000)';
+      case 'agentname': return '대표 공인중개사 성명';
+    }
+    return '확인 후 입력';
+  }
+  function mkIssueObj(o){
+    return {
+      title: o.title || '', found: o.found || [], excerpts: o.excerpts || [],
+      basis: o.basis || '', penalty: o.penalty || '', fixText: o.fixText || '', fixNote: o.fixNote || '',
+      sev: o.sev || 'required', count: o.count || 1,
+      kind: o.kind || '', missing: o.missing || null
+    };
+  }
+  function checkLedger(t, ledgerInput){
+    var out = { issues: [], area: null, parking: null };
+    var lArea = parseNum(ledgerInput && ledgerInput.area);
+    var lPark = parseNum(ledgerInput && ledgerInput.parking);
+    if (lArea !== null){
+      var areaM = extractAreaMentions(t);
+      if (!areaM.length){
+        out.area = { status: 'missing', entered: lArea };
+      } else {
+        var areaBad = [], areaOk = [], i;
+        for (i = 0; i < areaM.length; i++){
+          if (Math.abs(areaM[i].value - lArea) <= 0.05) areaOk.push(areaM[i]);
+          else areaBad.push(areaM[i]);
+        }
+        if (areaBad.length){
+          out.area = { status: 'mismatch', entered: lArea, mismatch: areaBad };
+          var aRaw = uniq(areaBad.map(function(x){ return x.raw; }));
+          var aEx = areaBad.slice(0, 2).map(function(x){ return '본문 ' + x.raw + ' ↔ 건축물대장 ' + trimNum(lArea) + '㎡'; });
+          out.issues.push(mkIssueObj({
+            title: '건축물대장 전용면적 불일치 — 본문 ' + trimNum(areaBad[0].value) + '㎡ ≠ 대장 ' + trimNum(lArea) + '㎡',
+            found: aRaw, excerpts: aEx,
+            basis: '공인중개사법 제18조의2 제2항·제4항 제2호 · 시행령 제17조의2 제2항 제2호 · 국토교통부 고시 제6조 제2호(전용면적은 집합건축물대장 전유부분의 면적)',
+            penalty: '실제와 다른 면적을 적으면 거짓·과장 표시·광고 → 500만 원 이하 과태료(과태료 부과기준 300만 원)',
+            fixText: '전용면적 ' + trimNum(lArea) + '㎡ (건축물대장 전유부분 기준)',
+            fixNote: '본문의 ' + aRaw.join(', ') + '를 “전용면적 ' + trimNum(lArea) + '㎡”로 바꾸세요.',
+            sev: 'required', count: 1
+          }));
+        } else {
+          out.area = { status: 'match', entered: lArea, mentions: areaOk };
+        }
+      }
+    }
+    if (lPark !== null){
+      var parkM = extractParkingMentions(t);
+      var totalM = [], ratioM = [], j;
+      for (j = 0; j < parkM.length; j++){
+        if (parkM[j].perHousehold) ratioM.push(parkM[j]); else totalM.push(parkM[j]);
+      }
+      if (!totalM.length){
+        out.parking = ratioM.length ? { status: 'ratio', entered: lPark, ratio: ratioM } : { status: 'missing', entered: lPark };
+      } else {
+        var parkBad = [], parkOk = [], k;
+        for (k = 0; k < totalM.length; k++){
+          if (Math.abs(totalM[k].value - lPark) <= 0.001) parkOk.push(totalM[k]);
+          else parkBad.push(totalM[k]);
+        }
+        if (parkBad.length){
+          out.parking = { status: 'mismatch', entered: lPark, mismatch: parkBad };
+          var pRaw = uniq(parkBad.map(function(x){ return x.raw; }));
+          var pEx = parkBad.slice(0, 2).map(function(x){ return '본문 ' + x.raw + ' ↔ 건축물대장 ' + trimNum(lPark) + '대'; });
+          out.issues.push(mkIssueObj({
+            title: '건축물대장 주차대수 불일치 — 본문 ' + trimNum(parkBad[0].value) + '대 ≠ 대장 ' + trimNum(lPark) + '대',
+            found: pRaw, excerpts: pEx,
+            basis: '공인중개사법 제18조의2 제2항·제4항 제2호 · 시행령 제17조의2 제2항 제6호 다목 · 국토교통부 고시 제6조 제10호(건축물대장상 주차대수와 세대당 주차대수를 구분 표시)',
+            penalty: '실제와 다른 주차대수를 적으면 거짓·과장 표시·광고 → 500만 원 이하 과태료(과태료 부과기준 300만 원)',
+            fixText: '주차대수 ' + trimNum(lPark) + '대 (건축물대장 기준)',
+            fixNote: '본문의 ' + pRaw.join(', ') + '를 “주차대수 ' + trimNum(lPark) + '대”로 바꾸세요.',
+            sev: 'required', count: 1
+          }));
+        } else {
+          out.parking = { status: 'match', entered: lPark, mentions: parkOk };
+        }
+      }
     }
     return out;
   }
@@ -1349,23 +1707,23 @@
   var TYPE_KIND_LABEL = { apt:'아파트·분양권', shop:'상가·사무실', land:'토지', oneroom:'원룸·단독' };
 
   var ITEMS = {
-    loc:      {label:'소재지·지번', basis:'제18조의2 ② · 시행령 17조의2 ② 1호'},
-    kind:     {label:'중개대상물 종류', basis:'제18조의2 ② · 시행령 17조의2 ② 4호'},
-    deal:     {label:'거래 형태(매매·전세·월세)', basis:'제18조의2 ② · 시행령 17조의2 ② 5호'},
-    price:    {label:'거래가격', basis:'제18조의2 ② · 시행령 17조의2 ② 3호'},
-    area:     {label:'전용·공급면적', basis:'제18조의2 ② · 시행령 17조의2 ② 2호'},
-    floor:    {label:'총 층수·해당 층수', basis:'시행령 17조의2 ② 6호 가목'},
-    approval: {label:'사용승인·준공검사일', basis:'시행령 17조의2 ② 6호 나목'},
-    dir:      {label:'방향', basis:'시행령 17조의2 ② 6호 다목'},
-    rooms:    {label:'방·욕실 개수', basis:'시행령 17조의2 ② 6호 다목'},
-    movein:   {label:'입주가능일', basis:'시행령 17조의2 ② 6호 다목'},
-    parking:  {label:'주차대수', basis:'시행령 17조의2 ② 6호 다목'},
-    mgmt:     {label:'관리비(세부내역)', basis:'시행령 17조의2 ② 6호 다목'},
-    offname:  {label:'중개사무소 명칭', basis:'제18조의2 ① · 시행령 17조의2 ① 1호'},
-    offaddr:  {label:'중개사무소 소재지', basis:'제18조의2 ① · 시행령 17조의2 ① 1호'},
-    phone:    {label:'중개사무소 연락처', basis:'제18조의2 ① · 시행령 17조의2 ① 1호'},
-    regno:    {label:'개설등록번호', basis:'제18조의2 ① · 시행령 17조의2 ① 1호'},
-    agentname:{label:'개업공인중개사 성명', basis:'제18조의2 ① · 시행령 17조의2 ① 2호'}
+    loc:      {label:'소재지·지번', basis:'제18조의2 ② · 시행령 17조의2 ② 1호 · 국토부 고시 제6조 1호'},
+    kind:     {label:'중개대상물 종류', basis:'제18조의2 ② · 시행령 17조의2 ② 4호 · 국토부 고시 제6조 4호'},
+    deal:     {label:'거래 형태(매매·전세·월세)', basis:'제18조의2 ② · 시행령 17조의2 ② 5호 · 국토부 고시 제6조 5호'},
+    price:    {label:'거래가격', basis:'제18조의2 ② · 시행령 17조의2 ② 3호 · 국토부 고시 제6조 3호'},
+    area:     {label:'전용면적', basis:'제18조의2 ② · 시행령 17조의2 ② 2호 · 국토부 고시 제6조 2호(전유부분 면적)'},
+    floor:    {label:'총 층수·해당 층수', basis:'시행령 17조의2 ② 6호 가목 · 국토부 고시 제6조 6호'},
+    approval: {label:'사용승인·준공검사일', basis:'시행령 17조의2 ② 6호 나목 · 국토부 고시 제6조 9호'},
+    dir:      {label:'방향(거실 기준)', basis:'시행령 17조의2 ② 6호 다목 · 국토부 고시 제6조 12호'},
+    rooms:    {label:'방·욕실 개수', basis:'시행령 17조의2 ② 6호 다목 · 국토부 고시 제6조 8호'},
+    movein:   {label:'입주가능일', basis:'시행령 17조의2 ② 6호 다목 · 국토부 고시 제6조 7호'},
+    parking:  {label:'주차대수', basis:'시행령 17조의2 ② 6호 다목 · 국토부 고시 제6조 10호'},
+    mgmt:     {label:'관리비(세부내역)', basis:'시행령 17조의2 ② 6호 다목 · 국토부 고시 제6조 11호'},
+    offname:  {label:'중개사무소 명칭', basis:'제18조의2 ① · 시행령 17조의2 ① 1호 · 국토부 고시 제3조 1호'},
+    offaddr:  {label:'중개사무소 소재지', basis:'제18조의2 ① · 시행령 17조의2 ① 1호 · 국토부 고시 제3조 2호'},
+    phone:    {label:'중개사무소 연락처', basis:'제18조의2 ① · 시행령 17조의2 ① 1호 · 국토부 고시 제3조 3호'},
+    regno:    {label:'개설등록번호', basis:'제18조의2 ① · 시행령 17조의2 ① 1호 · 국토부 고시 제3조 4호'},
+    agentname:{label:'개업공인중개사 성명', basis:'제18조의2 ① · 시행령 17조의2 ① 2호 · 국토부 고시 제4조'}
   };
   var REQ_BY_TYPE = {
     apt: ['loc','kind','deal','price','area','floor','approval','dir','rooms','movein','parking','mgmt','offname','offaddr','phone','regno','agentname'],
@@ -1374,10 +1732,10 @@
     land: ['loc','kind','deal','price','area','offname','offaddr','phone','regno','agentname']
   };
   var ITEMS_EXTRA = {
-    jimok: {label:'지목(전·답·대지·임야 등)', test:/지목|임야|대지|잡종지|공장용지|농지|과수원|전\s*\d|답\s*\d/},
-    zone:  {label:'용도지역·지구', test:/용도지역|용도지구|계획관리|생산관리|보전관리|농림지역|자연녹지|일반상업|중심상업|근린상업|일반주거|주거전용|주거일반|개발제한구역/},
-    road:  {label:'도로 접면 상태', test:/도로\s*(?:접면|접함|인접|에\s*접|미접|맹지)|접면\s*도로|도로접면|맹지|도로\s*\d+\s*m/},
-    limit: {label:'개발행위 제한·인허가', test:/개발행위|인허가|토지이용계획|건폐율|용적률|허가\s*가능|신고\s*대상|규제/}
+    jimok: {label:'지목(전·답·대지·임야 등)', test:/지목|임야|대지|잡종지|공장용지|농지|과수원|전\s*\d|답\s*\d/, basis:'시행령 17조의2 ② 4호 · 국토부 고시 제5조 4호(지목)'},
+    zone:  {label:'용도지역·지구', test:/용도지역|용도지구|계획관리|생산관리|보전관리|농림지역|자연녹지|일반상업|중심상업|근린상업|일반주거|주거전용|주거일반|개발제한구역/, basis:'제18조의2 ④ 3호 · 시행령 17조의2 ④ 3호(중요사항 누락)'},
+    road:  {label:'도로 접면 상태', test:/도로\s*(?:접면|접함|인접|에\s*접|미접|맹지)|접면\s*도로|도로접면|맹지|도로\s*\d+\s*m/, basis:'제18조의2 ④ 3호 · 시행령 17조의2 ④ 3호(중요사항 누락)'},
+    limit: {label:'개발행위 제한·인허가', test:/개발행위|인허가|토지이용계획|건폐율|용적률|허가\s*가능|신고\s*대상|규제/, basis:'제18조의2 ④ 3호 · 시행령 17조의2 ④ 3호(중요사항 누락)'}
   };
 
   var TESTS = {
@@ -1432,80 +1790,93 @@
     return out;
   }
 
-  function mkIssue(title, found, basis, penalty, fix){
-    return { title:title, found:found || [], basis:basis, penalty:penalty, fix:fix };
-  }
-
-  /* ══════════ 분석 ══════════ */
-  function analyze(raw, type){
+  /* ══════════ 분석 (v3: 건수·심각도·근거·수정문) ══════════ */
+  function analyze(raw, type, ledgerInput){
     var t = raw.replace(/\r/g, '').replace(/\s+/g, ' ').trim();
-    var dangers = [], cautions = [], passed = [];
-    var dangerCount = 0, cautionCount = 0;
-    var i;
+    var required = [], recommend = [], passed = [];
+    var reqCount = 0, recCount = 0, i;
+    function addReq(issue){ issue.sev = 'required'; issue.count = issue.count || 1; reqCount += issue.count; required.push(issue); }
+    function addRec(issue){ issue.sev = 'recommend'; issue.count = issue.count || 1; recCount += issue.count; recommend.push(issue); }
+
+    /* 0. 건축물대장 기준값 대조 (입력한 경우) */
+    var lc = checkLedger(t, ledgerInput);
+    for (i = 0; i < lc.issues.length; i++) addReq(lc.issues[i]);
 
     /* 1. 소재지 자리표시자 */
-    var ph = uniq(matchAll(t, PH_ADDR_G).map(function(x){ return x.replace(/^[^0-9]/, ''); }));
+    var ph = uniq(matchAll(t, PH_ADDR_G).map(function(x){ return x.replace(/^[^0-9]/, '').trim(); }));
     var ph2 = uniq(matchAll(t, PH_ADDR2_G));
-    var hasPh = (ph.length + ph2.length) > 0;
+    var phAll = ph.concat(ph2);
+    var hasPh = phAll.length > 0;
     if (hasPh){
-      dangerCount += ph.length + ph2.length;
-      dangers.push(mkIssue(
-        '미완성 빈칸 표기(00동·OO리 등) ' + (ph.length + ph2.length) + '곳',
-        ph.concat(ph2),
-        '공인중개사법 제18조의2 제4항 제1호(존재하지 않는 중개대상물 광고)·제2호(거짓·과장)',
-        '500만 원 이하 과태료 (과태료 부과기준 500만 원)',
-        '"00동·OO리" 같은 미완성 빈칸 표기는 실제 지번·동·호수로 바꾸세요. 없는 매물을 있는 것처럼 올리면 과태료 대상입니다.'
-      ));
+      addReq(mkIssueObj({
+        title: '미완성 빈칸 표기(00동·OO리 등) ' + phAll.length + '곳',
+        found: phAll, excerpts: excerptForNeedles(t, phAll, 2),
+        basis: '공인중개사법 제18조의2 제4항 제1호(존재하지 않아 실제 거래를 할 수 없는 중개대상물)·제2호(거짓·과장) · 시행령 제17조의2 제4항 제2호(중개할 의사가 없는 매물)',
+        penalty: '500만 원 이하 과태료 (과태료 부과기준 500만 원)',
+        fixText: '실제 지번·동·호수로 수정 — 예: “가상시 예시동 123-4, 101동 1203호”',
+        fixNote: '본문의 “' + phAll.join('”, “') + '” 같은 빈칸을 실제 소재지로 바꾸고, 계약·철회된 매물은 모든 사이트에서 즉시 내리세요.',
+        sev: 'required', count: phAll.length
+      }));
     }
 
     /* 2. 과장·단정·보장 표현 */
     var dWords = scanWords(t, DANGER_WORDS, []);
     var cWords = scanWords(t, CAUTION_WORDS, dWords);
     if (dWords.length){
-      dangerCount += dWords.length;
-      dangers.push(mkIssue(
-        '부당한 과장·단정·보장 표현 ' + dWords.length + '곳',
-        uniq(dWords.map(function(x){ return x.word; })),
-        '공인중개사법 제18조의2 제4항 제2호 (사실을 과장되게 하는 표시·광고)',
-        '500만 원 이하 과태료 (과태료 부과기준 300만 원)',
-        '"최고·대박·무조건·확정수익·수익보장·반값·완벽·100%"는 과장 광고입니다. 확인되는 사실과 숫자만 적으세요.'
-      ));
+      var dFound = uniq(dWords.map(function(x){ return x.word; }));
+      var dMap = dFound.slice(0, 10).map(function(w){ var r = REPL[w]; return w + ' → ' + (r !== undefined && r !== '' ? r : '삭제'); }).join(', ');
+      addReq(mkIssueObj({
+        title: '부당한 과장·단정·보장 표현 ' + dWords.length + '곳',
+        found: dFound, excerpts: excerptFromSpans(t, dWords, 3),
+        basis: '공인중개사법 제18조의2 제4항 제2호(사실과 다르게 거짓으로 표시·광고하거나 사실을 과장되게 하는 표시·광고) · 시행령 별표 2(거짓·과장 부과기준 300만 원)',
+        penalty: '500만 원 이하 과태료 (과태료 부과기준 300만 원)',
+        fixText: '과장·보장 표현을 삭제하고 확인되는 사실만 적으세요.\n교체 예시: ' + dMap,
+        fixNote: '“최고·대박·무조건·확정수익·수익보장·반값·완벽·100%”는 과장 광고입니다. 확인되는 가격·면적·옵션만 숫자로 적으세요.',
+        sev: 'required', count: dWords.length
+      }));
     }
     if (cWords.length){
-      cautionCount += cWords.length;
-      cautions.push(mkIssue(
-        '과장 소지 표현 ' + cWords.length + '곳',
-        uniq(cWords.map(function(x){ return x.word; })),
-        '공인중개사법 제18조의2 제4항 제2호',
-        '500만 원 이하 과태료 (과태료 부과기준 300만 원)',
-        '"확실·유망·호재" 같은 기대 표현은 근거가 없으면 과장 광고로 볼 수 있습니다. 근거를 적거나 빼세요.'
-      ));
+      var cFound = uniq(cWords.map(function(x){ return x.word; }));
+      var cMap = cFound.slice(0, 10).map(function(w){ var r = REPL[w]; return w + ' → ' + (r !== undefined && r !== '' ? r : '삭제'); }).join(', ');
+      addRec(mkIssueObj({
+        title: '과장 소지 표현 ' + cWords.length + '곳',
+        found: cFound, excerpts: excerptFromSpans(t, cWords, 3),
+        basis: '공인중개사법 제18조의2 제4항 제2호(거짓·과장 표시·광고) — 근거 없는 기대·유망 표현은 과장으로 판단될 수 있음',
+        penalty: '500만 원 이하 과태료 (과태료 부과기준 300만 원)',
+        fixText: '근거가 없으면 삭제하고, 근거가 있으면 기준일·출처를 함께 적으세요.\n교체 예시: ' + cMap,
+        fixNote: '“확실·유망·호재” 같은 기대 표현은 근거 없이 쓰지 마세요.',
+        sev: 'recommend', count: cWords.length
+      }));
     }
 
     /* 3. 모호한 표시(문의·협의·미정) */
     var vague = uniq(matchAll(t, VAGUE_G));
     if (vague.length){
-      cautionCount += vague.length;
-      cautions.push(mkIssue(
-        '애매한 표시(문의·협의·미정) ' + vague.length + '곳',
-        vague,
-        '공인중개사법 제18조의2 제2항·시행령 제17조의2 제2항 (필수 사항 명시)',
-        '100만 원 이하 과태료 (과태료 부과기준 50만 원)',
-        '가격·관리비·입주일은 "문의·협의" 대신 구체적인 숫자와 날짜로 적으세요.'
-      ));
+      var vMap = vague.slice(0, 8).map(function(v){ return v + ' → ' + safeVagueValue(v); }).join('\n');
+      addRec(mkIssueObj({
+        title: '애매한 표시(문의·협의·미정) ' + vague.length + '곳',
+        found: vague, excerpts: excerptForNeedles(t, vague, 2),
+        basis: '공인중개사법 제18조의2 제2항·시행령 제17조의2 제2항(필수 사항 명시) · 국토교통부 고시 제6조 제3호(가격)·제7호(입주가능일)·제11호(관리비)·제2호(면적)',
+        penalty: '100만 원 이하 과태료 (과태료 부과기준 50만 원)',
+        fixText: '“문의·협의·미정” 대신 실제 숫자·날짜로 바꾸세요.\n' + vMap,
+        fixNote: '가격·관리비·입주일·면적은 “문의·협의” 대신 구체적인 숫자와 날짜로 적으세요.',
+        sev: 'recommend', count: vague.length
+      }));
     }
 
     /* 4. 주민등록번호 등 개인정보 */
     var rr = uniq(matchAll(t, /\d{6}\s*-\s*[1-4]\d{6}/g));
     if (rr.length){
-      dangerCount += rr.length;
-      dangers.push(mkIssue(
-        '주민등록번호 등 개인정보 노출',
-        ['주민등록번호 형식 ' + rr.length + '건'],
-        '개인정보 보호법 (개인정보 수집·이용·제공 제한)',
-        '개인정보 유출 민원·손해배상 위험',
-        '매물 광고에 주민등록번호·계좌번호 등 개인정보를 적지 마세요.'
-      ));
+      addReq(mkIssueObj({
+        title: '주민등록번호 등 개인정보 노출',
+        found: ['주민등록번호 형식 ' + rr.length + '건'],
+        excerpts: ['본문에 주민등록번호 형식의 숫자가 ' + rr.length + '건 있습니다. (개인정보 보호를 위해 결과 화면에는 그대로 표시하지 않습니다.)'],
+        basis: '개인정보 보호법 제15조·제17조(개인정보 수집·이용·제공 제한)',
+        penalty: '개인정보 유출 민원·손해배상 위험',
+        fixText: '주민등록번호·계좌번호 등 개인정보를 본문에서 삭제하세요.',
+        fixNote: '매물 광고에는 주민등록번호·계좌번호·타인의 연락처를 적지 마세요.',
+        sev: 'required', count: rr.length
+      }));
     }
 
     /* 5. 실장·팀장 등 직함 + 연락처 */
@@ -1516,49 +1887,55 @@
     if (titles.length && (hasMobile || hasLandline)){
       var tFound = titles.slice();
       if (hasMobile) tFound = tFound.concat(uniq(matchAll(t, MOBILE_G)));
+      var tEx = excerptForNeedles(t, tFound, 2);
       if (!hasRegno){
-        dangerCount += 1;
-        dangers.push(mkIssue(
-          '중개보조원(실장·팀장 등) 표기 위반 소지',
-          tFound,
-          '공인중개사법 제18조의2 제1항 후단(중개보조원에 관한 사항 표시 금지)·제18조의4(중개보조원 고지 의무)',
-          '100만 원 이하 과태료(표시 금지 위반) · 500만 원 이하 과태료(고지 의무 위반)',
-          '광고에는 개업공인중개사와 중개사무소 정보만 표시하세요. "실장·팀장" 직함과 개인 휴대폰 번호는 빼고, 상담 시 "중개보조원입니다"를 먼저 고지하세요.'
-        ));
+        addReq(mkIssueObj({
+          title: '중개보조원(실장·팀장 등) 표기 위반 소지',
+          found: tFound, excerpts: tEx,
+          basis: '공인중개사법 제18조의2 제1항 후단(중개보조원에 관한 사항 표시 금지)·제18조의4(중개보조원 고지 의무)',
+          penalty: '100만 원 이하 과태료(표시 금지 위반) · 500만 원 이하 과태료(고지 의무 위반)',
+          fixText: '“' + titles.join('·') + '” 직함과 개인 휴대폰 번호를 삭제하고, “OO공인중개사사무소 대표 공인중개사 홍길동 061-000-0000”처럼 개업공인중개사·사무소 정보만 표시하세요.',
+          fixNote: '상담 첫마디에는 “중개보조원입니다”를 먼저 고지하세요.',
+          sev: 'required', count: 1
+        }));
       } else {
-        cautionCount += 1;
-        cautions.push(mkIssue(
-          '중개보조원 직함 표기 확인 필요',
-          tFound,
-          '공인중개사법 제18조의2 제1항 후단(중개보조원에 관한 사항 명시 금지)',
-          '100만 원 이하 과태료 (과태료 부과기준 50만 원)',
-          '"실장·팀장·과장" 같은 직함이 중개보조원을 뜻한다면 광고에서 빼야 합니다. 공인중개사 본인 직함인지 확인하세요.'
-        ));
+        addRec(mkIssueObj({
+          title: '중개보조원 직함 표기 확인 필요',
+          found: tFound, excerpts: tEx,
+          basis: '공인중개사법 제18조의2 제1항 후단(중개보조원에 관한 사항 명시 금지)',
+          penalty: '100만 원 이하 과태료 (과태료 부과기준 50만 원)',
+          fixText: '“' + titles.join('·') + '”가 중개보조원을 뜻한다면 광고에서 빼고, 공인중개사 본인 직함인지 확인하세요.',
+          fixNote: '공인중개사 본인이 아니라면 광고에 성명·직함·연락처를 표시할 수 없습니다.',
+          sev: 'recommend', count: 1
+        }));
       }
     }
 
     /* 6. "중개보조원" 문구 */
     if (t.indexOf('중개보조원') !== -1){
-      cautionCount += 1;
-      cautions.push(mkIssue(
-        '"중개보조원" 문구가 광고에 포함됨',
-        ['중개보조원'],
-        '공인중개사법 제18조의2 제1항 후단 (중개보조원에 관한 사항은 명시 금지)',
-        '100만 원 이하 과태료 (과태료 부과기준 50만 원)',
-        '표시·광고에는 중개보조원의 성명·직함·연락처를 적지 마세요.'
-      ));
+      addRec(mkIssueObj({
+        title: '"중개보조원" 문구가 광고에 포함됨',
+        found: ['중개보조원'], excerpts: excerptForNeedles(t, ['중개보조원'], 1),
+        basis: '공인중개사법 제18조의2 제1항 후단 (중개보조원에 관한 사항은 명시 금지)',
+        penalty: '100만 원 이하 과태료 (과태료 부과기준 50만 원)',
+        fixText: '표시·광고에서 “중개보조원”의 성명·직함·연락처에 관한 문구를 삭제하세요.',
+        fixNote: '광고에는 개업공인중개사와 사무소 정보만 표시하세요.',
+        sev: 'recommend', count: 1
+      }));
     }
 
     /* 7. 휴대폰 번호만 기재 */
     if (hasMobile && !hasLandline){
-      cautionCount += 1;
-      cautions.push(mkIssue(
-        '휴대폰 번호만 기재',
-        uniq(matchAll(t, MOBILE_G)),
-        '공인중개사법 제18조의2 제1항·시행령 제17조의2 제1항 제1호(중개사무소 연락처 명시)',
-        '100만 원 이하 과태료 (과태료 부과기준 50만 원)',
-        '중개사무소 유선 연락처를 함께 적고, 휴대폰 번호는 개업공인중개사 본인 것만 표시하세요.'
-      ));
+      var mobFound = uniq(matchAll(t, MOBILE_G));
+      addRec(mkIssueObj({
+        title: '휴대폰 번호만 기재',
+        found: mobFound, excerpts: excerptForNeedles(t, mobFound, 1),
+        basis: '공인중개사법 제18조의2 제1항·시행령 제17조의2 제1항 제1호(중개사무소 연락처 명시) · 국토교통부 고시 제3조 제3호',
+        penalty: '100만 원 이하 과태료 (과태료 부과기준 50만 원)',
+        fixText: '중개사무소 유선 연락처를 함께 적으세요 — “연락처: 061-000-0000(사무소) · 010-0000-0000(대표 공인중개사)”',
+        fixNote: '중개보조원의 휴대폰 번호는 표시할 수 없고, 개업공인중개사 본인 번호만 표시하세요.',
+        sev: 'recommend', count: 1
+      }));
     }
 
     /* 8. 필수 표시사항 */
@@ -1571,8 +1948,20 @@
       else missing.push(id);
     }
     if (missing.length){
-      cautionCount += missing.length;
-      cautions.push({ kind:'missing', ids:missing });
+      var missingItems = missing.map(function(id){ return { id: id, label: ITEMS[id].label, basis: ITEMS[id].basis }; });
+      var fillLines = missing.map(function(id){ return '· ' + ITEMS[id].label + ': ' + placeholderFor(id, type, ledgerInput); }).join('\n');
+      addReq(mkIssueObj({
+        kind: 'missing',
+        title: '필수 표시사항 ' + missing.length + '건 누락',
+        found: missing.map(function(id){ return ITEMS[id].label; }),
+        excerpts: [],
+        missing: missingItems,
+        basis: '공인중개사법 제18조의2 제1항·제2항 · 시행령 제17조의2 제1·2항 · 국토교통부 고시 제3조·제4조(사무소·개업공인중개사), 제6조(건축물)',
+        penalty: '100만 원 이하 과태료 (과태료 부과기준 50만 원)',
+        fixText: '[누락된 필수 표시사항 추가]\n' + fillLines,
+        fixNote: '아래 “안전 문구 초안”에도 빠진 항목을 채워 넣었습니다. 실제 정보로 바꾼 뒤 다시 점검하세요.',
+        sev: 'required', count: missing.length
+      }));
     }
 
     /* 9. 토지 핵심 정보 */
@@ -1585,19 +1974,41 @@
         }
       }
       if (missingExtra.length){
-        cautionCount += missingExtra.length;
-        cautions.push({ kind:'missing-land', ids:missingExtra });
+        var mi = missingExtra.map(function(k){ return { id: k, label: ITEMS_EXTRA[k].label, basis: ITEMS_EXTRA[k].basis }; });
+        var landFill = missingExtra.map(function(k){
+          var ex = { jimok: '지목: 대지/임야/전/답', zone: '용도지역·지구: 계획관리지역 등', road: '도로 접면: 도로 6m 접면(맹지 여부)', limit: '개발행위 제한·인허가: 확인 내용' }[k] || (ITEMS_EXTRA[k].label + ': 확인 후 입력');
+          return '· ' + ITEMS_EXTRA[k].label + ': ' + ex;
+        }).join('\n');
+        addReq(mkIssueObj({
+          kind: 'missing-land',
+          title: '토지 핵심 정보 ' + missingExtra.length + '건 누락',
+          found: missingExtra.map(function(k){ return ITEMS_EXTRA[k].label; }),
+          missing: mi,
+          basis: '공인중개사법 제18조의2 제4항 제3호·시행령 제17조의2 제4항 제3호(중요사항 누락·은폐·축소) · 국토교통부 고시 제5조(토지: 지목·토지대장 면적 등)',
+          penalty: '500만 원 이하 과태료(과태료 부과기준 300만 원)',
+          fixText: '[토지 핵심 정보 추가]\n' + landFill,
+          fixNote: '지목·용도지역·도로 접면·개발행위 제한은 토지 매물의 핵심 정보입니다. 확인되는 사실만 빠짐없이 적으세요.',
+          sev: 'required', count: missingExtra.length
+        }));
       }
     }
 
-    var score = 100 - Math.min(70, dangerCount * 15) - Math.min(30, cautionCount * 4);
-    if (score < 0) score = 0;
-    var grade = dangerCount > 0 ? 'danger' : (cautionCount > 0 ? 'caution' : 'safe');
+    /* 10. 필수 표시사항 5종 별도 체크 */
+    var addrsForOffice = findAddresses(t);
+    var officeFive = [
+      { key: 'offname', label: '중개사무소 명칭', ok: TESTS.offname(t), short: firstMatch(t, /[가-힣A-Za-z0-9#]{1,15}공인중개사사무소|[가-힣A-Za-z0-9#]{1,15}부동산중개/) },
+      { key: 'offaddr', label: '소재지', ok: TESTS.offaddr(t), short: (addrsForOffice.length >= 2 ? addrsForOffice[1] : (addrsForOffice[0] || '')) },
+      { key: 'phone', label: '연락처', ok: TESTS.phone(t), short: firstMatch(t, LANDLINE_RE) || firstMatch(t, MOBILE_RE) },
+      { key: 'regno', label: '개설등록번호', ok: TESTS.regno(t), short: firstMatch(t, /\d{5}\s*[-－]\s*\d{4}\s*[-－]\s*\d{5}/) },
+      { key: 'agentname', label: '대표자명', ok: TESTS.agentname(t), short: firstMatch(t, /(?:대표\s*)?공인중개사\s*[:：]\s*[가-힣]{2,4}|대표\s+[가-힣]{2,4}|[가-힣]{2,4}\s*공인중개사/) }
+    ];
 
     return {
-      grade: grade, score: score,
-      dangerCount: dangerCount, cautionCount: cautionCount, passCount: passed.length,
-      dangers: dangers, cautions: cautions, passed: passed,
+      grade: reqCount > 0 ? 'danger' : (recCount > 0 ? 'caution' : 'safe'),
+      requiredCount: reqCount, recommendCount: recCount, totalCount: reqCount + recCount,
+      dangerCount: reqCount, cautionCount: recCount, passCount: passed.length,
+      required: required, recommend: recommend, dangers: required, cautions: recommend,
+      passed: passed, ledger: { area: lc.area, parking: lc.parking }, officeFive: officeFive,
       type: type, raw: raw
     };
   }
@@ -1611,7 +2022,7 @@
     return firstMatch(text, re) || '[확인 후 입력]';
   }
 
-  function buildDraft(raw, type, naverNo){
+  function buildDraft(raw, type, naverNo, ledgerInput){
     var tj = raw.replace(/\s+/g, ' ');
     var mobileOnly = MOBILE_RE.test(tj) && !LANDLINE_RE.test(tj);
     var work = raw.replace(/\r/g, '');
@@ -1624,6 +2035,14 @@
     }
     if (mobileOnly) work = work.replace(MOBILE_G, '[중개사무소 대표번호]');
     work = work.replace(/[ \t]+/g, ' ').replace(/\n\s*\n\s*\n+/g, '\n\n').replace(/!{2,}/g, '!').trim();
+    var lArea = parseNum(ledgerInput && ledgerInput.area);
+    var lPark = parseNum(ledgerInput && ledgerInput.parking);
+    if (lArea !== null){
+      work = work.replace(/((?:전용|전유)\s*(?:면적)?\s*[:：]?\s*)\d+(?:\.\d+)?(\s*(?:㎡|m²|m2|제곱미터))/gi, function(m, p1, p2){ return p1 + trimNum(lArea) + p2; });
+    }
+    if (lPark !== null){
+      work = work.replace(/((?:총\s*)?주차\s*(?:대수|장)?\s*[:：]?\s*)\d+(?:\.\d+)?(\s*대)/g, function(m, p1, p2){ return p1 + trimNum(lPark) + p2; });
+    }
     if (!work) work = '[매물 문구를 입력하세요]';
     if (work.length > 600) work = work.slice(0, 600) + '…';
 
@@ -1632,14 +2051,21 @@
     f.loc = addrs.length ? addrs[0] : '[확인 후 입력]';
     f.price = pickOr(work, /\d[\d,\.]*\s*억(?:\s*\d[\d,\.]*\s*만\s*원)?|\d[\d,\.]*\s*만\s*원|\d[\d,\.]*\s*원/);
     f.area = pickOr(work, /\d+(?:\.\d+)?\s*(?:㎡|m²|m2|제곱미터|평)(?:\s*\/\s*[^\n]{0,30})?/);
+    if (lArea !== null){
+      var supplyM = firstMatch(work, /공급\s*(?:면적)?\s*[:：]?\s*\d+(?:\.\d+)?\s*(?:㎡|m²|m2|제곱미터)/);
+      f.area = '전용면적 ' + trimNum(lArea) + '㎡ (건축물대장 전유부분 기준)' + (supplyM ? ' / ' + supplyM : '');
+    }
     f.deal = pickOr(work, /매매|전세|월세|임대|매각|교환|분양권|분양/);
     f.kind = firstMatch(work, KIND_RE[type]) || TYPE_KIND_LABEL[type];
     f.floor = pickOr(work, /(?:총\s*\d{1,3}\s*층\s*\/\s*)?(?:해당\s*층\s*)?\d{1,3}\s*층(?:\s*\/\s*총\s*\d{1,3}\s*층)?|[고중저]층/).replace(/^층수\s*[:：]?\s*/, '');
     f.dir = pickOr(work, /(?:방향\s*[:：]?\s*)?(?:남동향|남서향|북동향|북서향|남향|북향|동향|서향)/).replace(/^방향\s*[:：]?\s*/, '');
+    if (f.dir && f.dir !== '[확인 후 입력]' && f.dir.indexOf('기준') === -1) f.dir = f.dir + ' (거실 기준)';
     f.rooms = pickOr(work, /방\s*\d+\s*개\s*\/?\s*욕실\s*\d+\s*개|방\s*\d+\s*개|욕실\s*\d+\s*개/);
     f.approval = pickOr(work, /(?:사용승인일?|사용검사일?|준공검사일?|준공일)\s*[:：]?\s*[^\n,]{0,20}/).replace(/^(?:사용승인일?|사용검사일?|준공검사일?|준공일)\s*[:：]?\s*/, '');
     f.movein = pickOr(work, /입주\s*가능일?\s*[:：]?\s*[^\n,]{1,24}/).replace(/^입주\s*가능일?\s*[:：]?\s*/, '');
     f.parking = pickOr(work, /(?:주차\s*대수|주차)\s*[:：]?\s*\d+\s*대/).replace(/^(?:주차\s*대수|주차)\s*[:：]?\s*/, '');
+    if (lPark !== null) f.parking = trimNum(lPark) + '대 (건축물대장 기준)';
+    else if (f.parking && f.parking !== '[확인 후 입력]' && f.parking.indexOf('기준') === -1) f.parking = f.parking + ' (건축물대장 기준)';
     f.mgmt = pickOr(work, /관리비\s*[:：]?\s*[^\n]{1,60}/).replace(/^관리비\s*[:：]?\s*/, '');
     f.offname = pickOr(work, /[가-힣A-Za-z0-9#]{1,15}공인중개사사무소|[가-힣A-Za-z0-9#]{1,15}부동산중개/);
     var oa = firstMatch(work, /(?:사무소\s*\(?\s*소재지|중개사무소\s*소재지|사무소\s*주소)\s*[:：]\s*[^\n)（(]{1,40}/);
@@ -1689,62 +2115,109 @@
     lines.push('');
     lines.push('※ 중개보조원에 관한 사항(성명·직함·연락처)은 표시하지 않습니다.');
     lines.push('※ 이 초안은 🚨 안심매물 119(by wangpro)가 자동 보완한 것입니다. 실제 매물 정보와 맞는지 확인 후 게시하세요.');
+    if (lArea !== null || lPark !== null){
+      var lgParts = [];
+      if (lArea !== null) lgParts.push('전용면적 ' + trimNum(lArea) + '㎡');
+      if (lPark !== null) lgParts.push('주차대수 ' + trimNum(lPark) + '대');
+      lines.push('※ 건축물대장 대조값: ' + lgParts.join(' · ') + ' — 본문 숫자가 이 값과 일치하는지 확인 후 게시하세요.');
+    }
     lines.push('※ 주차 대수·전용/공급면적 숫자는 건축물대장과 대조하세요 — 숫자 오기는 경쟁 업자 표적 신고 1순위입니다.');
     return lines.join('\n');
   }
 
-  /* ══════════ 결과 렌더 ══════════ */
-  function issueHtml(level, it){
-    var h = '<div class="issue ' + level + '">';
-    h += '<div class="issue-top"><span class="ibadge">' + (level === 'danger' ? '위험' : '주의') + '</span><h4>' + esc(it.title) + '</h4></div>';
-    if (it.found && it.found.length){
-      h += '<div class="chips">';
-      for (var i = 0; i < it.found.length; i++) h += '<span class="chip">' + esc(it.found[i]) + '</span>';
+  /* ══════════ 결과 렌더 (v3) ══════════ */
+  var currentFixTexts = [];
+  function issueCardHtml(it, idx){
+    var sevCls = it.sev === 'recommend' ? 'recommend' : 'required';
+    var badge = it.sev === 'recommend' ? '권고' : '필수';
+    var h = '<article class="issue ' + sevCls + '">';
+    h += '<div class="issue-top"><span class="ibadge">' + badge + '</span><h4>' + esc(it.title) + '</h4></div>';
+
+    /* ① 어디가 문제인지 — 원문 발췌 */
+    h += '<div class="istep"><span class="istep-no">①</span><div><div class="istep-label">원문 발췌 — 어디가 문제인지</div>';
+    if (it.kind === 'missing' || it.kind === 'missing-land'){
+      h += '<div class="iexcerpt">본문에서 아래 필수 항목이 확인되지 않았습니다.<div class="chips">';
+      if (it.missing){
+        for (var m = 0; m < it.missing.length; m++) h += '<span class="chip">' + esc(it.missing[m].label) + '</span>';
+      }
+      h += '</div></div>';
+    } else {
+      if (it.excerpts && it.excerpts.length){
+        var ex = [];
+        for (var e = 0; e < it.excerpts.length; e++) ex.push('“' + esc(it.excerpts[e]) + '”');
+        h += '<div class="iexcerpt">' + ex.join('<br>') + '</div>';
+      } else if (it.found && it.found.length){
+        h += '<div class="iexcerpt">“' + esc(it.found.join(' · ')) + '”</div>';
+      }
+      if (it.found && it.found.length){
+        h += '<div class="chips">';
+        for (var f = 0; f < it.found.length; f++) h += '<span class="chip">' + esc(it.found[f]) + '</span>';
+        h += '</div>';
+      }
+    }
+    h += '</div></div>';
+
+    /* ② 왜 문제인지 — 구체적 근거 법령·고시 */
+    h += '<div class="istep"><span class="istep-no">②</span><div><div class="istep-label">근거 법령 — 왜 문제인지</div><div class="ibasis">' + esc(it.basis) + '</div>';
+    if (it.missing && it.missing.length){
+      h += '<div class="miss-list">';
+      for (var n = 0; n < it.missing.length; n++){
+        h += '<div class="miss-row"><span>' + esc(it.missing[n].label) + '</span><em>' + esc(it.missing[n].basis) + '</em></div>';
+      }
       h += '</div>';
     }
-    h += '<div class="irow"><b>근거</b><span>' + esc(it.basis) + '</span></div>';
-    h += '<div class="irow"><b>제재</b><span>' + esc(it.penalty) + '</span></div>';
-    h += '<div class="irow fix"><b>보완</b><span>' + esc(it.fix) + '</span></div>';
-    h += '</div>';
+    h += '<div class="ipenalty">⚖️ ' + esc(it.penalty) + '</div></div></div>';
+
+    /* ③ 안전한 수정 문구 */
+    h += '<div class="istep"><span class="istep-no">③</span><div><div class="istep-label">안전한 수정 문구</div><div class="ifix">' + esc(it.fixText) + '</div>';
+    if (it.fixNote) h += '<div class="ifix-note">' + esc(it.fixNote) + '</div>';
+    h += '</div></div>';
+
+    /* ④ 수정 문구 복사 버튼 */
+    h += '<button type="button" class="copy-fix" data-fix="' + idx + '" aria-label="수정 문구 복사">📋 수정 문구 복사</button>';
+    h += '</article>';
     return h;
   }
 
-  function cautionHtml(it){
-    var i, h;
-    if (it.kind === 'missing'){
-      h = '<div class="issue caution"><div class="issue-top"><span class="ibadge">누락</span><h4>필수 표시사항 ' + it.ids.length + '건 누락</h4></div>';
-      h += '<div class="miss-list">';
-      for (i = 0; i < it.ids.length; i++){
-        h += '<div class="miss-row"><span>' + esc(ITEMS[it.ids[i]].label) + '</span><em>' + esc(ITEMS[it.ids[i]].basis) + '</em></div>';
+  function ledgerSummaryHtml(res){
+    var lgr = res.ledger || {}, out = '';
+    if (lgr.area){
+      if (lgr.area.status === 'match'){
+        out += '<div class="lg-line ok">✅ 건축물대장 전용면적 일치 — ' + esc(trimNum(lgr.area.entered)) + '㎡</div>';
+      } else if (lgr.area.status === 'mismatch'){
+        var aR = uniq(lgr.area.mismatch.map(function(x){ return x.raw; })).join(', ');
+        out += '<div class="lg-line ng">❌ 건축물대장 전용면적 불일치 — 본문 ' + esc(aR) + ' ↔ 대장 ' + esc(trimNum(lgr.area.entered)) + '㎡</div>';
+      } else if (lgr.area.status === 'missing'){
+        out += '<div class="lg-line info">ℹ️ 본문에 전용면적 숫자가 없습니다 — 건축물대장 기준 “전용면적 ' + esc(trimNum(lgr.area.entered)) + '㎡”를 추가하세요.</div>';
       }
-      h += '</div>';
-      h += '<div class="irow"><b>제재</b><span>공인중개사법 제18조의2 제1항·제2항 위반 → 100만 원 이하 과태료 (과태료 부과기준 50만 원)</span></div>';
-      h += '<div class="irow fix"><b>보완</b><span>아래 "안전 문구 초안"에 빠진 항목을 채워 넣었습니다. 실제 정보로 바꾼 뒤 다시 점검하세요.</span></div></div>';
-      return h;
     }
-    if (it.kind === 'missing-land'){
-      h = '<div class="issue caution"><div class="issue-top"><span class="ibadge">누락</span><h4>토지 핵심 정보 ' + it.ids.length + '건 누락</h4></div>';
-      h += '<div class="miss-list">';
-      for (i = 0; i < it.ids.length; i++){
-        h += '<div class="miss-row"><span>' + esc(ITEMS_EXTRA[it.ids[i]].label) + '</span><em>중요사항 누락 · 시행령 17조의2 ④ 3호</em></div>';
+    if (lgr.parking){
+      if (lgr.parking.status === 'match'){
+        out += '<div class="lg-line ok">✅ 건축물대장 주차대수 일치 — ' + esc(trimNum(lgr.parking.entered)) + '대</div>';
+      } else if (lgr.parking.status === 'mismatch'){
+        var pR = uniq(lgr.parking.mismatch.map(function(x){ return x.raw; })).join(', ');
+        out += '<div class="lg-line ng">❌ 건축물대장 주차대수 불일치 — 본문 ' + esc(pR) + ' ↔ 대장 ' + esc(trimNum(lgr.parking.entered)) + '대</div>';
+      } else if (lgr.parking.status === 'ratio'){
+        out += '<div class="lg-line info">ℹ️ 본문에 세대당 주차대수만 표시되어 있습니다 — 건축물대장 총 주차대수 ' + esc(trimNum(lgr.parking.entered)) + '대도 함께 적으면 더 안전합니다.</div>';
+      } else if (lgr.parking.status === 'missing'){
+        out += '<div class="lg-line info">ℹ️ 본문에 주차대수 숫자가 없습니다 — 건축물대장 기준 “주차대수 ' + esc(trimNum(lgr.parking.entered)) + '대”를 추가하세요.</div>';
       }
-      h += '</div>';
-      h += '<div class="irow"><b>제재</b><span>공인중개사법 제18조의2 제4항 제3호·시행령 제17조의2 제4항 제3호(중요사항 누락) → 500만 원 이하 과태료</span></div>';
-      h += '<div class="irow fix"><b>보완</b><span>지목·용도지역·도로 접면·개발행위 제한은 토지 매물의 핵심 정보입니다. 빠짐없이 적으세요.</span></div></div>';
-      return h;
     }
-    return issueHtml('caution', it);
+    return out ? '<div class="ledger-summary" aria-label="건축물대장 대조 결과">' + out + '</div>' : '';
   }
 
   function renderResult(res, doScroll){
     var box = $('result');
-    var gIco = res.grade === 'danger' ? '🚨' : (res.grade === 'caution' ? '⚠️' : '✅');
-    var gTitle = res.grade === 'danger' ? '위험' : (res.grade === 'caution' ? '주의' : '안전');
-    var gMsg = res.grade === 'danger'
-      ? '지금 그대로 올리면 과태료 폭탄! 위험 항목 ' + res.dangerCount + '건을 먼저 고치세요.'
-      : (res.grade === 'caution'
-        ? '치명적인 과장 표현은 없지만 보완할 항목이 ' + res.cautionCount + '건 있습니다.'
-        : '표시·광고법 필수 사항을 모두 갖췄습니다. 안심하고 게시하세요.');
+    var total = res.totalCount;
+    var gradeCls = total === 0 ? 'safe' : (res.requiredCount > 0 ? 'danger' : 'caution');
+    var gIco = gradeCls === 'danger' ? '🚨' : (gradeCls === 'caution' ? '⚠️' : '✅');
+    var gTitle = '위반 소지 ' + total + '건 (필수 ' + res.requiredCount + '건 · 권고 ' + res.recommendCount + '건)';
+    var gMsg = res.requiredCount > 0
+      ? '필수 항목부터 고치세요. 각 카드의 “수정 문구 복사” 버튼으로 바로 바꿀 수 있습니다.'
+      : (res.recommendCount > 0
+        ? '법상 필수 위반 소지는 없지만, 권고 항목을 보완하면 표적 신고 위험을 더 줄일 수 있습니다.'
+        : '입력하신 범위에서 위반 소지가 발견되지 않았습니다. 건축물대장 원본과 최종 대조 후 게시하세요.');
+
     var html = '';
     if (res.isSample){
       html += '<div class="demo-banner" role="note">🧪 [교육용 가상 예시 · 실제 매물·상호 아님]</div>';
@@ -1763,34 +2236,62 @@
       html += '<div class="report-head none"><span class="rh-label">🔍 점검 대상</span>' +
         '<span class="rh-no" style="font-size:14px">네이버 매물번호 미입력 <small style="font-weight:600;color:var(--muted)">— 위 입력란에 8~12자리 네이버 매물번호나 매물 주소(링크)를 직접 넣으면 매물번호와 바로 열기 링크가 표시됩니다.</small></span></div>';
     }
-    html += '<div class="grade ' + res.grade + '">' +
+
+    html += '<div class="grade ' + gradeCls + '">' +
       '<div class="grade-ico" aria-hidden="true">' + gIco + '</div>' +
-      '<div class="grade-body"><div class="grade-label">② 5초 위반·과태료 진단 결과</div><div class="grade-title">' + gTitle + '</div><div class="grade-msg">' + esc(gMsg) + '</div></div>' +
-      '<div class="score" style="--p:' + res.score + '"><div class="score-in"><b>' + res.score + '</b><small>점</small></div></div>' +
+      '<div class="grade-body"><div class="grade-label">5초 위반·과태료 진단 결과</div><div class="grade-title">' + esc(gTitle) + '</div><div class="grade-msg">' + esc(gMsg) + '</div></div>' +
       '</div>';
+    html += '<div class="result-trust"><p>🔒 <b>입력한 문구는 서버에 저장하지 않고 브라우저 안에서만 점검합니다.</b></p><p>※ 본 점검 결과는 참고용이며 최종 게시 책임은 광고주에게 있습니다.</p></div>';
     html += '<div class="sum">' +
-      '<div class="sum-i danger"><b>' + res.dangerCount + '</b><span>위험</span></div>' +
-      '<div class="sum-i caution"><b>' + res.cautionCount + '</b><span>주의·누락</span></div>' +
-      '<div class="sum-i ok"><b>' + res.passCount + '</b><span>통과</span></div>' +
+      '<div class="sum-i required"><b>' + res.requiredCount + '</b><span>필수</span></div>' +
+      '<div class="sum-i recommend"><b>' + res.recommendCount + '</b><span>권고</span></div>' +
+      '<div class="sum-i ok"><b>' + res.passCount + '</b><span>확인 항목</span></div>' +
       '</div>';
 
-    var i;
-    if (res.dangers.length){
-      html += '<div class="issue-group-title">🚨 위험 항목 — 먼저 고치세요</div>';
-      for (i = 0; i < res.dangers.length; i++) html += issueHtml('danger', res.dangers[i]);
+    /* 필수 표시사항 5종 별도 체크리스트 */
+    var of = res.officeFive || [], okCnt = 0, k;
+    for (k = 0; k < of.length; k++) if (of[k].ok) okCnt++;
+    html += '<div class="req5" id="req5Check"><div class="req5-head"><span class="req5-title">🏷️ 필수 표시사항 5종 체크리스트</span><span class="req5-count' + (okCnt === 5 ? '' : ' ng') + '">' + okCnt + ' / 5 확인</span></div><div class="req5-grid">';
+    for (k = 0; k < of.length; k++){
+      html += '<div class="req5-item ' + (of[k].ok ? 'ok' : 'ng') + '"><span class="rq-ic" aria-hidden="true">' + (of[k].ok ? '✅' : '❌') + '</span><span>' + esc(of[k].label) + ' ' + (of[k].ok ? '확인' : '누락') + '</span></div>';
     }
-    if (res.cautions.length){
-      html += '<div class="issue-group-title">⚠️ 주의·보완 항목</div>';
-      for (i = 0; i < res.cautions.length; i++) html += cautionHtml(res.cautions[i]);
+    html += '</div><p class="req5-note">중개사무소 명칭·소재지·연락처·개설등록번호·대표자명(개업공인중개사 성명)은 공인중개사법 제18조의2 제1항·시행령 제17조의2 제1항의 필수 표시사항입니다.</p></div>';
+
+    html += ledgerSummaryHtml(res);
+
+    currentFixTexts = [];
+    var i;
+    var reqs = res.required || [], recs = res.recommend || [];
+    if (reqs.length){
+      html += '<div class="issue-group-title">🚨 필수 — 먼저 수정하세요</div>';
+      for (i = 0; i < reqs.length; i++){
+        currentFixTexts.push(reqs[i].fixText || '');
+        html += issueCardHtml(reqs[i], currentFixTexts.length - 1);
+      }
+    }
+    if (recs.length){
+      html += '<div class="issue-group-title">⚠️ 권고 — 보완하면 더 안전합니다</div>';
+      for (i = 0; i < recs.length; i++){
+        currentFixTexts.push(recs[i].fixText || '');
+        html += issueCardHtml(recs[i], currentFixTexts.length - 1);
+      }
     }
     if (res.passed.length){
-      html += '<div class="pass-box"><h4>✅ 통과한 필수 표시사항 ' + res.passed.length + '개</h4><div class="pass-chips">';
+      html += '<div class="pass-box"><h4>✅ 확인된 필수 표시사항 ' + res.passed.length + '개</h4><div class="pass-chips">';
       for (i = 0; i < res.passed.length; i++) html += '<span>' + esc(res.passed[i]) + '</span>';
       html += '</div></div>';
     }
     html += '<div class="draft">' +
       '<div class="draft-head"><h3>③ 고쳐진 안전 문구 초안</h3><button type="button" class="copy-btn" id="copyBtn">📋 안전 문구 복사</button></div>' +
       '<pre id="draftText"></pre>' +
+      '</div>';
+
+    /* 결과 하단 오탐·미탐 피드백 + 법령·고시 기준일 */
+    html += '<div class="fb-box">' +
+      '<div class="fb-title">🙋 오탐·미탐 피드백 — 결과가 실제와 다른 부분을 알려주세요</div>' +
+      '<div class="fb-btns"><button type="button" class="fb-btn" data-fb="오탐">🚩 오탐 제보</button><button type="button" class="fb-btn" data-fb="미탐">🔍 미탐 제보</button></div>' +
+      '<div class="fb-mail">제보 메일: <a href="mailto:casok@naver.com?subject=' + encodeURIComponent('[안심매물 119] 오탐·미탐 제보') + '">casok@naver.com</a></div>' +
+      '<div class="std-date">📅 법령·고시 기준일: 2026. 8. 28. 시행 공인중개사법(법률 제21409호) · 시행령(대통령령 제36590호) 별표 2 · 국토교통부 고시 제2024-748호(2025. 1. 1. 시행) 기준</div>' +
       '</div>';
 
     box.innerHTML = html;
@@ -1801,6 +2302,51 @@
       try { box.scrollIntoView({ behavior:'smooth', block:'start' }); } catch (e){ box.scrollIntoView(); }
     }
   }
+
+  /* ══════════ 결과 카드 복사 · 오탐/미탐 모달 ══════════ */
+  var fbKind = '오탐';
+  function feedbackBody(kind){
+    kind = kind || fbKind;
+    return '[안심매물 119 ' + kind + ' 제보]\n· 점검 항목: \n· 본문 발췌: \n· 의견: ';
+  }
+  function openFeedback(kind){
+    fbKind = kind || '오탐';
+    var modal = $('fbModal');
+    if (!modal) return;
+    var desc = fbKind === '오탐'
+      ? '실제로는 위반이 아니거나 과하게 잡힌 항목을 알려주세요. 어떤 항목이 오탐인지 적어 보내주시면 검토하겠습니다.'
+      : '점검에서 놓친 위반·누락을 알려주세요. 어떤 문구가 미탐인지 적어 보내주시면 점검 항목을 보완하겠습니다.';
+    if ($('fbModalTitle')) $('fbModalTitle').textContent = '🚩 ' + fbKind + ' 제보';
+    if ($('fbModalDesc')) $('fbModalDesc').textContent = desc;
+    if ($('fbMail')) $('fbMail').href = 'mailto:casok@naver.com?subject=' + encodeURIComponent('[안심매물 119] ' + fbKind + ' 제보') + '&body=' + encodeURIComponent(feedbackBody(fbKind));
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if ($('fbClose')) $('fbClose').focus();
+  }
+  function closeFeedback(){
+    var modal = $('fbModal');
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+  var resultEl = $('result');
+  if (resultEl){
+    resultEl.addEventListener('click', function(e){
+      var t = e.target;
+      var copyBtn = (t && t.closest) ? t.closest('.copy-fix') : null;
+      if (copyBtn){
+        var idx = parseInt(copyBtn.getAttribute('data-fix'), 10);
+        if (!isNaN(idx) && currentFixTexts[idx] !== undefined) copyText(currentFixTexts[idx], copyBtn);
+        return;
+      }
+      var fbBtn = (t && t.closest) ? t.closest('.fb-btn') : null;
+      if (fbBtn) openFeedback(fbBtn.getAttribute('data-fb'));
+    });
+  }
+  if ($('fbClose')) $('fbClose').addEventListener('click', closeFeedback);
+  if ($('fbModal')) $('fbModal').addEventListener('click', function(e){ if (e.target === this) closeFeedback(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && $('fbModal') && !$('fbModal').hidden) closeFeedback(); });
+  if ($('fbCopy')) $('fbCopy').addEventListener('click', function(){ copyText(feedbackBody(fbKind), this); });
 
   /* ══════════ 복사 · 토스트 ══════════ */
   var toastTimer = null;
@@ -1872,7 +2418,75 @@
   function updateCount(){
     $('charCount').textContent = listingText.value.replace(/\s/g, '').length + '자';
   }
-  listingText.addEventListener('input', function(){ sampleKind = ''; updateCount(); });
+  var ledgerArea = $('ledgerArea');
+  var ledgerParking = $('ledgerParking');
+  function getLedgerInput(){
+    return {
+      area: ledgerArea ? ledgerArea.value : '',
+      parking: ledgerParking ? ledgerParking.value : ''
+    };
+  }
+  function renderLedgerLive(){
+    var box = $('ledgerLive');
+    if (!box) return;
+    var raw = listingText.value;
+    if (!raw || !raw.replace(/\s/g, '')){
+      box.hidden = true;
+      box.innerHTML = '';
+      box.className = 'ledger-live';
+      return;
+    }
+    var t = raw.replace(/\r/g, '').replace(/\s+/g, ' ').trim();
+    var lc = checkLedger(t, getLedgerInput());
+    var rows = [], hasWarn = false;
+    if (lc.area){
+      if (lc.area.status === 'mismatch'){
+        hasWarn = true;
+        var aR = uniq(lc.area.mismatch.map(function(x){ return x.raw; })).join(', ');
+        rows.push('<span class="ll-row">❌ <b>전용면적 불일치</b> — 본문 ' + esc(aR) + ' ↔ 건축물대장 ' + esc(trimNum(lc.area.entered)) + '㎡ → “전용면적 ' + esc(trimNum(lc.area.entered)) + '㎡”로 수정하세요.</span>');
+      } else if (lc.area.status === 'match'){
+        rows.push('<span class="ll-row">✅ <b>전용면적 일치</b> — ' + esc(trimNum(lc.area.entered)) + '㎡</span>');
+      } else {
+        rows.push('<span class="ll-row">ℹ️ 본문에 전용면적 숫자가 없습니다 — “전용면적 ' + esc(trimNum(lc.area.entered)) + '㎡”를 추가하세요.</span>');
+      }
+    }
+    if (lc.parking){
+      if (lc.parking.status === 'mismatch'){
+        hasWarn = true;
+        var pR = uniq(lc.parking.mismatch.map(function(x){ return x.raw; })).join(', ');
+        rows.push('<span class="ll-row">❌ <b>주차대수 불일치</b> — 본문 ' + esc(pR) + ' ↔ 건축물대장 ' + esc(trimNum(lc.parking.entered)) + '대 → “주차대수 ' + esc(trimNum(lc.parking.entered)) + '대”로 수정하세요.</span>');
+      } else if (lc.parking.status === 'match'){
+        rows.push('<span class="ll-row">✅ <b>주차대수 일치</b> — ' + esc(trimNum(lc.parking.entered)) + '대</span>');
+      } else if (lc.parking.status === 'ratio'){
+        rows.push('<span class="ll-row">ℹ️ 본문에 세대당 주차대수만 있습니다 — 건축물대장 총 주차대수 ' + esc(trimNum(lc.parking.entered)) + '대도 함께 적으면 더 안전합니다.</span>');
+      } else {
+        rows.push('<span class="ll-row">ℹ️ 본문에 주차대수 숫자가 없습니다 — “주차대수 ' + esc(trimNum(lc.parking.entered)) + '대”를 추가하세요.</span>');
+      }
+    }
+    if (!rows.length){
+      box.hidden = true;
+      box.innerHTML = '';
+      box.className = 'ledger-live';
+      return;
+    }
+    box.innerHTML = rows.join('');
+    box.className = 'ledger-live ' + (hasWarn ? 'warn' : 'ok');
+    box.hidden = false;
+  }
+  var ledgerTimer = null;
+  function onLedgerInput(){
+    renderLedgerLive();
+    if (!$('result').hidden && listingText.value && listingText.value.replace(/\s/g, '')){
+      if (ledgerTimer) clearTimeout(ledgerTimer);
+      ledgerTimer = setTimeout(function(){ runCheck(false, false); }, 180);
+    }
+  }
+  if (ledgerArea) ledgerArea.addEventListener('input', onLedgerInput);
+  if (ledgerParking) ledgerParking.addEventListener('input', onLedgerInput);
+  if (ledgerArea) ledgerArea.addEventListener('change', onLedgerInput);
+  if (ledgerParking) ledgerParking.addEventListener('change', onLedgerInput);
+
+  listingText.addEventListener('input', function(){ sampleKind = ''; updateCount(); renderLedgerLive(); });
 
   /* 사용자가 직접 입력한 8~12자리 네이버 매물번호(또는 매물 URL)만 유효 처리 — 가상 예시에서는 항상 빈값 */
   function getNaverNo(){
@@ -1897,12 +2511,14 @@
     }
     $('errMsg').hidden = true;
     var nv = getNaverNo();
-    var res = analyze(raw, curType);
+    var ledgerInput = getLedgerInput();
+    var res = analyze(raw, curType, ledgerInput);
     res.naverNo = nv;
     res.isSample = !!sampleKind;
-    res.draft = buildDraft(raw, curType, nv);
+    res.draft = buildDraft(raw, curType, nv, ledgerInput);
     if (res.isSample) res.draft = '※ [교육용 가상 예시 · 실제 매물·상호 아님]\n\n' + res.draft;
     renderResult(res, doScroll);
+    renderLedgerLive();
     syncBulk();
     if (countTrial !== false) bumpTrial();
   }
@@ -1930,7 +2546,10 @@
     syncTypeChips();
     naverInput.value = s.naver || '';
     listingText.value = s.text;
+    if (ledgerArea) ledgerArea.value = '';
+    if (ledgerParking) ledgerParking.value = '';
     updateCount();
+    renderLedgerLive();
     $('errMsg').hidden = true;
     runCheck(true, true);
   }
