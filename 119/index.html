@@ -905,6 +905,28 @@
     #bulkTop .wins-title{color:#F3D878}
     #bulkTop .wins-title b{color:#FFB4A8}
   }
+
+  /* ══════════ 2026-12-21 직관 개편 — 단순 4단계 흐름 ══════════ */
+  .hero .flow{margin:13px 0 0}
+  .hero .hero-cta{grid-template-columns:1fr 1fr;display:grid;gap:8px;margin:12px 0 0}
+  .hero .hero-cta .hcta{min-height:52px;font-size:15.5px;padding:8px 8px}
+  @media(max-width:360px){.hero .hero-cta{grid-template-columns:1fr}}
+  #checker.sec{padding-top:26px}
+  .sg-sec{margin-top:16px;scroll-margin-top:60px}
+  .mc-pen{margin:10px 0 0;font-size:14.5px;font-weight:700;color:var(--ink-2);line-height:1.55;word-break:keep-all}
+  .mc-pen b{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--danger-bg);color:var(--danger);font-size:12px;font-weight:900;border:1px solid var(--danger-line);vertical-align:1px}
+  .bulk-stat-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .bulk-stat-cell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 8px 10px;border-radius:16px;background:linear-gradient(150deg,#07241F,#0B322B 52%,#0E3F36);border:1.5px solid var(--gold);color:#F4F0E2;text-align:center;box-shadow:0 14px 26px -18px rgba(0,0,0,.55)}
+  .bulk-stat-cell .bs-num{display:flex;align-items:baseline;gap:2px;font-size:clamp(24px,7vw,32px);font-weight:900;color:#F3D878;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bulk-stat-cell .bs-num b{font-size:inherit;font-weight:900;color:#F3D878}
+  .bulk-stat-cell .bs-num small{font-size:.55em;font-weight:900;color:#FFEFC2}
+  .bulk-stat-cell .bs-lbl{font-size:11.5px;font-weight:800;color:#C7DBD1;line-height:1.35;word-break:keep-all}
+  .bulk-stat-note{margin:7px 2px 0;font-size:11px;font-weight:700;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .sample-row .susuk{grid-column:1/-1}
+  @media (prefers-color-scheme: dark){
+    .contact-card{background:linear-gradient(180deg,var(--card),#0A221E)}
+    .bulk-card{background:linear-gradient(180deg,#0E2C27 0%,var(--card) 55%)}
+  }
 </style>
 </head>
 <body>
@@ -917,237 +939,72 @@
 </header>
 
 <main id="top">
-
-  <!-- ─── 히어로 : 한 줄 핵심 설명 + 바로 붙여넣기 창 ─── -->
+  <!-- ① 히어로 — 3초 이해 : 매물 올리기 전 5초 붙여넣기 -->
   <section class="hero" aria-label="서비스 소개">
     <div class="wrap">
       <h1><img class="h1-logo" src="./logo-192.png?v=119logo20261220" alt="안심매물 119 앱 로고" width="44" height="44">안심매물 <span class="num">119</span></h1>
-      <p class="hero-line"><b>과태료 500만 원·반복 시 업무정지 6개월 표적</b>, 다음은 내 매물일 수 있습니다. 올리기 전 5초 — 안심매물 119로 걱정 없이 광고하세요.</p>
+      <p class="hero-line">매물 올리기 전 <b>5초 붙여넣기</b> → 과태료·업무정지 위험 문구 <b>즉시 점검</b> · <b>안전 문구 자동 변환</b></p>
+      <ol class="flow" aria-label="이용 3단계">
+        <li><span class="flow-no">1</span><span>매물 문구 붙여넣기</span></li>
+        <li><span class="flow-no">2</span><span>5초 위반·과태료 진단</span></li>
+        <li><span class="flow-no">3</span><span>안전 문구 복사</span></li>
+      </ol>
+      <div class="hero-cta">
+        <a class="hcta main" href="#checker">🔍 무료 5초 사전점검</a>
+        <a class="hcta side" href="#shortsGallery">🎬 30초 사례 영상 보기</a>
+      </div>
     </div>
   </section>
 
-  <!-- ─── 🔝 전체 매물 일괄검수 도전 이벤트 (히어로 바로 아래 최상단) ─── -->
-  <section class="sec" id="bulkTop" aria-label="전체 매물 일괄검수 도전 이벤트">
+  <!-- ② 사례 중심 실전 쇼츠 갤러리 (최상단 영역) -->
+<section id="shortsGallery" class="sg-sec" aria-labelledby="sgTitle">
     <div class="wrap">
-      <div class="bulk-card" id="bulk">
-        <span class="bulk-badge">🏢 전체 매물 일괄검수 · 100,000원 (부가세 별도)</span>
-        <h3>🔥 과태료 500만 원·업무정지 6개월 표적 되기 전에, <b>손해 없이 도전하세요!</b></h3>
-        <div class="bulk-total" role="group" aria-label="실제 누적 전수 검수 매물 2,773건 이상 — 최근 23개 업소 23전 23승">
-          <span class="bulk-total-k">📊 실제 누적 전수 검수 매물</span>
-          <span class="bulk-total-num" aria-hidden="true"><b data-count="2773">0</b><small>건+</small></span>
-          <p class="bulk-total-sub">온라인 전수 검수 13개 대결 실제 합산 + 오프라인 현장·강의 검수 포함<br><b>최근 23개 업소 · 23전 23승 (全勝)</b></p>
-          <div class="bulk-total-f" aria-hidden="true">
-            <span class="bulk-total-pill">온라인 <b>13</b>건</span>
-            <span class="bulk-total-pill">오프라인 <b>10</b>건</span>
-            <span class="bulk-total-pill">합계 <b>23</b>전 <b>23</b>승</span>
-          </div>
-          <p class="bulk-total-note">※ 2,773건은 온라인 13개 대결 중 대상물건 건수가 표기된 11개(1~3·6~13번)의 실제 합계입니다. 건수 미표기 2개(4·5번)와 오프라인 검수 10건은 합계에 넣지 않았습니다. 상호·인적사항 100% 익명.</p>
+      <div class="sg-head">
+        <div>
+          <span class="sg-kicker">🎬 30초 사례 영상</span>
+          <h2 id="sgTitle">실제로 어떻게 잡아내는지 — 영상으로 먼저 보세요</h2>
+          <p class="sg-sub">매물 문구를 넣으면 5초 진단 결과와 안전 문구가 어떻게 나오는지 — 30초 사례 영상으로 바로 확인하세요.</p>
         </div>
-        <p class="bulk-lead">검수비 <b>100,000원 (부가세 별도)</b> · 100건 중 위반·보완 <b>5건 미만</b>이면 <b>검수비 전액 무료(100% 환불)</b></p>
-        <p class="bulk-jump-wrap"><a class="bulk-jump" href="#bulkForm">✍️ 접수 폼으로 바로 가기 ↓</a></p>
-
-        <div class="wins" aria-label="AI 이겨라! 최근 23개 업소 전수 검수 도전 23전 23승 사례 (온라인 13 + 오프라인 현장·강의 10)">
-          <div class="wins-head">
-            <span class="wins-title">🏆 AI 이겨라! 최근 23개 업소 <b>23전 23승 (全勝)</b></span>
-            <span class="wins-sub">온라인 전수 검수 13건 + 오프라인 현장·강의 검수 10건 포함 · 상호·인적사항 모두 익명 · 3개씩 자동 롤링</span>
-          </div>
-          <div class="roll wins-roll roll-pending" id="winsRoll" data-roll-size="3" data-roll-interval="3800" aria-roledescription="carousel" aria-label="AI 이겨라! 최근 23개 업소 23전 23승 사례 — 3개씩 자동 롤링">
-          <div class="roll-viewport">
-          <ol class="wins-list roll-track">
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">1번 대결</span><span class="win-tag">A 중개소 · 3사 매물</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">대상물건 <b>122건</b> 전수 검수 → <b>110건</b> 위반·보완 소지 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">2번 대결</span><span class="win-tag">B 중개소 · 네이버·교차로</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">대상물건 <b>239건</b> 전수 검수 → 주차·면적 등 <b>다수 위반·보완 소지</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">3번 대결</span><span class="win-tag">C 중개법인 · 3사 매물</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">대상물건 <b>1,417건</b> 전수 검수 → <b>697건</b> 위반·보완 소지 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">4번 대결</span><span class="win-tag">D 중개소 · 단지 매물</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">대상물건 <b>단독·공동 매물</b> 검수 → <b>필수 명시·소재지 보완 소지</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">5번 대결</span><span class="win-tag">과태료·신고 실전 사례</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">주차 1대 오기·면적 오기 등 <b>사소한 1건 누락</b>에도 <b>과태료 직결</b> · 무자격 광고는 <b>포상금·벌금</b> 대상</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">6번 대결</span><span class="win-tag">E 중개소 · 3사 매물</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">대상물건 <b>187건</b> 전수 검수 → <b>"최고·최다·최대" 과장 표현</b> 다수 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">7번 대결</span><span class="win-tag">F 중개소 · 네이버·교차로</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">대상물건 <b>96건</b> 전수 검수 → <b>주차대수 1대 오기</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">8번 대결</span><span class="win-tag">G 중개소 · 3사 매물</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">대상물건 <b>154건</b> 전수 검수 → <b>전용·공급면적 숫자 오기</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">9번 대결</span><span class="win-tag">H 중개소 · 3사 매물</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">대상물건 <b>84건</b> 전수 검수 → <b>관리비·입주가능일 임의 표기</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">10번 대결</span><span class="win-tag">I 중개소 · 단지 매물</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">대상물건 <b>158건</b> 전수 검수 → <b>방향 기준 오류</b>(거실 기준 미적용) 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">11번 대결</span><span class="win-tag">J 중개소 · 네이버·교차로</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">대상물건 <b>71건</b> 전수 검수 → <b>거래완료·철회 매물 미삭제(미끼)</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">12번 대결</span><span class="win-tag">K 중개소 · 3사 매물</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">대상물건 <b>113건</b> 전수 검수 → <b>중개대상물 미표시·"00동" 빈칸</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">13번 대결</span><span class="win-tag">L 중개소 · 3사 매물</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">대상물건 <b>132건</b> 전수 검수 → <b>허위 옵션·부당 표시</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">14번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">오프라인 현장 검수 → 표시·광고 사전점검 실시, <b>위반·보완 소지</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">15번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">오프라인 강의 검수 → 표시·광고 사전점검 실시, <b>위반·보완 소지</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">16번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">오프라인 현장 검수 → 매물 표시·광고 사전점검, <b>보완 소지</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">17번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">오프라인 강의 검수 → 매물 표시·광고 사전점검, <b>보완 소지</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">18번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">오프라인 현장 검수 → 공인중개사법 표시·광고 사전점검, <b>보완 소지</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">19번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">오프라인 강의 검수 → 공인중개사법 표시·광고 사전점검, <b>보완 소지</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">20번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">오프라인 현장 검수 → 매물 문구 사전점검, <b>보완 소지</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">21번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">오프라인 강의 검수 → 매물 문구 사전점검, <b>보완 소지</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">22번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">오프라인 현장 검수 → 표시·광고 사전점검, <b>위반·보완 소지</b> 확인</p>
-            </li>
-            <li>
-              <div class="win-top"><div class="win-meta"><span class="win-no">23번 대결</span><span class="win-tag">오프라인 현장·강의 검수 · 익명</span></div><span class="win-badge">승 🏆</span></div>
-              <p class="win-desc">오프라인 강의 검수 → 표시·광고 사전점검, <b>위반·보완 소지</b> 확인</p>
-            </li>
-          </ol>
-          </div>
-          <div class="roll-ctrl" data-roll-ctrl>
-            <button type="button" class="roll-btn roll-prev" aria-label="이전 3개 사례 보기">‹</button>
-            <div class="roll-dots" data-roll-dots role="group" aria-label="사례 묶음 선택"></div>
-            <span class="roll-ind" data-roll-ind>1 / 8</span>
-            <button type="button" class="roll-btn roll-next" aria-label="다음 3개 사례 보기">›</button>
-          </div>
-          </div>
-        </div>
-        <div class="warn-callout" role="note">🚨 고발당하기 전에 사전점검하세요!</div>
-
-        <div class="bulk-form" id="bulkForm">
-          <div class="bulk-form-title">✍️ 접수 — 아래 3칸만 적고 버튼을 누르세요</div>
-          <div class="pay-box" id="bulkPay" role="group" aria-label="일괄검수 검수비용과 입금처 안내">
-            <div class="pay-title">💳 검수비용 <b>100,000원 (부가세 별도)</b></div>
-            <div class="pay-acct"><span class="pay-lbl">입금처</span><span class="pay-bank">우리은행</span><span class="pay-no" id="bulkAcctNo">1005-704-516027</span><span class="pay-holder">(예금주: 유옥)</span></div>
-            <div class="pay-row"><button type="button" class="pay-copy" id="bulkAcctCopy" data-acct="1005704516027">📋 계좌 복사</button><span class="pay-hint">계좌번호 숫자만 복사됩니다</span></div>
-            <p class="pay-note">※ 검수비용 100,000원은 부가세 별도 금액입니다. 위반·보완 5건 미만 시 전액 환불됩니다.</p>
-          </div>
-          <label for="bulkOffice">① 중개사무소명</label>
-          <input id="bulkOffice" class="text-input" type="text" autocomplete="organization" placeholder="예) ##공인중개사사무소">
-          <label for="bulkCount">② 네이버 매물 수 또는 매물 주소(링크)</label>
-          <input id="bulkCount" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="예) 35건 / https://fin.land.naver.com/...">
-          <label for="bulkPhone">③ 연락처</label>
-          <input id="bulkPhone" class="text-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 010-0000-0000">
-        </div>
-        <div class="bulk-cta">
-          <a class="cta sms" id="bulkSms" href="sms:01046052925"><span>💬 문자로 일괄검수 의뢰하기</span><span>010-4605-2925</span></a>
-          <a class="cta call" href="tel:061-684-2220"><span>📞 전화로 의뢰하기</span><span>061-684-2220</span></a>
-          <a class="cta mail" id="bulkMail" href="mailto:casok@naver.com"><span>✉️ 이메일로 의뢰하기</span><span>casok@naver.com</span></a>
-          <button type="button" class="cta copy" id="bulkCopy">📋 신청 내용 복사하기</button>
-        </div>
-        <p class="bulk-who">👤 접수·상담: <b>장미공인중개사사무소 유옥 대표</b><br><span class="nw">📱 010-4605-2925</span> · <span class="nw">☎ 061-684-2220</span><br>✉️ <span class="nw">casok@naver.com</span></p>
-        <p class="bulk-note">📄 결과물: 매물별 위반 항목·근거 법령·과태료 위험 정리표 + 바로 쓸 수 있는 안전 수정 문구. 위 3칸을 적고 문자·이메일 버튼을 누르면 신청 내용이 자동으로 완성됩니다. 칸을 비워도 기본 문구로 바로 열립니다.</p>
-
-        <div class="rule-box">
-          <div class="rule-title">📏 투명 환불 기준</div>
-          <ul>
-            <li><b>100건 기준</b> 위반·보완 5건 미만 → <b>100,000원(부가세 별도) 전액 환불</b></li>
-            <li><b>입금처</b> 우리은행 1005-704-516027 (예금주: 유옥) · 검수비 100,000원 (부가세 별도)</li>
-            <li><b>30~99건</b> 건수의 5% 기준 (예: 50건이면 2건 미만) → 전액 환불</li>
-            <li><b>30건 미만</b> 위반·보완 0건 → 전액 환불</li>
-            <li><b>점검 항목</b> 필수 표시사항 누락 · 과장 표현 · 미완성 빈칸 표기(00동·OO리 등) · 중개보조원 표기 (근거 법령과 함께 결과표로 공개)</li>
-          </ul>
-        </div>
-        <p class="legal-note">※ 신고포상금은 무등록 중개·무자격 광고 등 공인중개사법 제46조 제1항의 형벌 대상 행위에 한하여 지급됩니다(개업공인중개사의 일반 표시·광고 위반은 과태료·업무정지 대상). '전액 무료(환불)'는 위 기준 미만일 때 검수비 100,000원(부가세 별도)을 100% 돌려드리는 조건입니다. 기준일: 의뢰 시점에 게시 중인 매물 기준.</p>
+        <span class="sg-count" id="sgCount"><span aria-hidden="true">▶</span> 최신 6편</span>
       </div>
+      <div class="sg-rail" id="sgRail" role="list" aria-label="안심매물 119 실전 쇼츠 목록">
+        <button type="button" class="sg-card" role="listitem" data-yt="j-WTYyBLRr0" data-tag="생숙 주의" data-title="생숙을 '오피스텔·전입 가능'으로 광고하면 과태료 300만 원!｜안심매물 119 5초 사전점검" data-desc="생활형숙박시설(생숙)을 오피스텔·주거용·전입신고 가능으로 표시했다가 국토부 생숙 집중점검에서 1,180건 중 315건이 적발! 용도 오인 162건·층수 표기 153건 — 올리기 전 5초 사전점검으로 미리 막으세요." aria-label="6편 생숙 주의 — 생숙을 '오피스텔·전입 가능'으로 광고하면 과태료 300만 원! 영상 재생">
+          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/j-WTYyBLRr0/oar2.jpg" alt="안심매물 119 쇼츠 — 생숙을 오피스텔·전입 가능으로 광고하면 과태료 기준 300만 원" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">생숙 주의</span><span class="sg-no">6편</span></span>
+          <span class="sg-info"><b>생숙을 '오피스텔·전입 가능'으로 광고하면 과태료 300만 원!</b><small>국토부 생숙 집중점검 315건 적발 · 5초 사전점검</small></span>
+        </button>
+        <button type="button" class="sg-card" role="listitem" data-yt="BKsRB_LtDUI" data-tag="실전 경고" data-title="주차장 1대 잘못 적었다가 최대 500만 원 과태료!｜안심매물 119 5초 사전점검" data-desc="주차장 1대 오기·면적 누락은 표적 신고 1순위 — 올리기 전 5초 사전점검으로 최대 500만 원 과태료를 미리 막으세요." aria-label="1편 실전 경고 — 주차장 1대 잘못 적었다가 최대 500만 원 과태료! 영상 재생">
+          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/BKsRB_LtDUI/oar2.jpg" alt="안심매물 119 쇼츠 — 주차장 1대·면적 숫자 오기, 최대 500만 원 과태료" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">실전 경고</span><span class="sg-no">1편</span></span>
+          <span class="sg-info"><b>주차장 1대 잘못 적었다가 최대 500만 원 과태료!</b><small>올리기 전 5초 사전점검 — 표적 신고 1순위</small></span>
+        </button>
+        <button type="button" class="sg-card" role="listitem" data-yt="eD2a4i5KzwA" data-tag="AI 도전" data-title="AI 이겨라! 실제 매물 전수 검수 도전｜100건 도전 위반 5건 미만이면 전액 무료" data-desc="AI 이겨라! 실제 매물 전수 검수 도전 — 100건 중 위반·보완 5건 미만이면 100,000원(부가세 별도) 검수비 전액 무료 도전!" aria-label="2편 AI 도전 — AI 이겨라! 실제 매물 전수 검수 도전 영상 재생">
+          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/eD2a4i5KzwA/oar2.jpg" alt="안심매물 119 쇼츠 — AI 이겨라! 실제 매물 전수 검수 도전" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">AI 도전</span><span class="sg-no">2편</span></span>
+          <span class="sg-info"><b>AI 이겨라! 실제 매물 전수 검수 도전</b><small>100건 도전 — 위반 5건 미만이면 100,000원(부가세 별도) 전액 무료</small></span>
+        </button>
+        <button type="button" class="sg-card" role="listitem" data-yt="t5h5RFxbmVs" data-tag="놀란 중개사" data-title="점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이｜안심매물 119 5초 사전점검" data-desc="우리 매물엔 문제 없을 줄 알았는데… 안심매물 119에 넣자마자 주차 1대 오기·면적 누락이 줄줄이?! 올리기 전 5초 점검으로 과태료 최대 500만 원을 미리 막으세요." aria-label="3편 놀란 중개사 — 점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이 영상 재생">
+          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/t5h5RFxbmVs/oar2.jpg" alt="안심매물 119 쇼츠 — 점검하자마자 깜짝 놀란 중개사, 주차 1대·면적 누락 줄줄이" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">놀란 중개사</span><span class="sg-no">3편</span></span>
+          <span class="sg-info"><b>점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이</b><small>안심매물 119에 넣자마자 위험 10건 적발</small></span>
+        </button>
+        <button type="button" class="sg-card" role="listitem" data-yt="UZgY8HMy9a0" data-tag="AI와 내기" data-title="AI와 내기 걸었다가 5초 만에 적발!｜13전 13승 · 100건 도전 위반 5건 미만이면 10만 원 전액 무료" data-desc="AI님, 내 매물 100건엔 위반 5건도 없다니까요! 호기롭게 내기 걸었다가 5초 만에 적발된 실제 현장 — 실제 매물 전수 검수 13전 13승, 100건 중 위반·보완 5건 미만이면 100,000원(부가세 별도) 전수 검수 전액 무료 도전!" aria-label="4편 AI와 내기 — AI와 내기 걸었다가 5초 만에 적발! 13전 13승 영상 재생">
+          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/UZgY8HMy9a0/oar2.jpg" alt="안심매물 119 쇼츠 — AI와 내기 걸었다가 5초 만에 적발! 13전 13승" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">AI와 내기</span><span class="sg-no">4편</span></span>
+          <span class="sg-info"><b>AI와 내기 걸었다가 5초 만에 적발!</b><small>13전 13승 · 100건 도전 — 위반 5건 미만이면 100,000원(부가세 별도) 전액 무료</small></span>
+        </button>
+        <button type="button" class="sg-card" role="listitem" data-yt="slLkpvpJFeo" data-tag="표적 신고 탈출" data-title="표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업!｜AI 이겨라! 13전 13승 · 안심매물 119" data-desc="경쟁 업자 표적 신고 때문에 밤잠 설치던 중개사 — 전수 점검 후 맘 편히 영업하게 된 비결! 주차 1대 오기·면적 누락까지 하나하나 잡아냈습니다. 고발당하기 전에 먼저 점검하세요." aria-label="5편 표적 신고 탈출 — 표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업! 영상 재생">
+          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/slLkpvpJFeo/oar2.jpg" alt="안심매물 119 쇼츠 — 표적 신고 불안에서 전수 점검 후 맘 편히 영업, 13전 13승" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">표적 신고 탈출</span><span class="sg-no">5편</span></span>
+          <span class="sg-info"><b>표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업!</b><small>13전 13승 · 고발당하기 전에 먼저 점검하세요</small></span>
+        </button>
+      </div>
+      <p class="sg-note">카드를 누르면 여기서 바로 재생됩니다 · 원본은 유튜브 @etf21TV 쇼츠에서도 보실 수 있습니다.</p>
     </div>
   </section>
 
-  <!-- ─── 📊 숫자로 보는 실적 — 카운팅 배너 (최상단 도전 카드 바로 아래) ─── -->
-  <section class="st-sec" id="statBanner" aria-labelledby="stTitle">
-    <div class="wrap">
-      <div class="st-head">
-        <span class="st-kicker">📊 숫자로 보는 실적</span>
-        <span class="st-live"><i aria-hidden="true"></i>🔥 오픈 기념 이벤트 진행 중</span>
-      </div>
-      <h2 class="st-title" id="stTitle">AI 이겨라! <b>23전 23승</b> · 누적 <b>2,773건+</b> 전수 검수 기록</h2>
-      <p class="st-ev">🔥 오픈 기념 — 전체 매물 일괄검수 <b>100,000원 (부가세 별도)</b> · 위반·보완 <b>5건 미만</b>이면 <b>전액 무료(100% 환불)</b> (별도 마감 공지 전까지 진행 · <span id="stStamp">오늘</span>)</p>
-      <div class="st-grid" id="stGrid">
-        <div class="st-tile hero" role="group" aria-label="2,773건 이상 — 실제 누적 전수 검수 매물 (온라인 13개 대결 실제 합산, 오프라인 검수 포함)">
-          <span class="st-lbl-top" aria-hidden="true">📊 실제 누적 전수 검수 매물</span>
-          <span class="st-num st-num-hero" aria-hidden="true"><b data-count="2773">0</b><small>건+</small></span>
-          <span class="st-lbl" aria-hidden="true">온라인 전수 검수 13개 대결 실제 합산 + 오프라인 현장·강의 검수 포함 (최근 23개 업소)</span>
-        </div>
-        <div class="st-tile" role="group" aria-label="23전 23승 — 최근 23개 업소 AI 이겨라! 전수 검수 대결 전적">
-          <span class="st-num" aria-hidden="true"><b data-count="23">0</b>전 <b data-count="23">0</b>승</span>
-          <span class="st-lbl" aria-hidden="true">AI 이겨라! 최근 23개 업소 전승 (온라인 13 + 오프라인 10)</span>
-        </div>
-        <div class="st-tile" role="group" aria-label="23건 — 익명 전수 검수 대결 사례">
-          <span class="st-num" aria-hidden="true"><b data-count="23">0</b>건</span>
-          <span class="st-lbl" aria-hidden="true">익명 전수 검수 대결 사례 — 온라인 13 · 오프라인 10</span>
-        </div>
-        <div class="st-tile" role="group" aria-label="11곳 — 법제처·대법원 공식 바로가기">
-          <span class="st-num" aria-hidden="true"><b data-count="11">0</b>곳</span>
-          <span class="st-lbl" aria-hidden="true">법제처·대법원 공식 바로가기</span>
-        </div>
-        <div class="st-tile" role="group" aria-label="3문항 — 5지선다 실전 퀴즈">
-          <span class="st-num" aria-hidden="true"><b data-count="3">0</b>문항</span>
-          <span class="st-lbl" aria-hidden="true">5지선다 실전 퀴즈</span>
-        </div>
-        <div class="st-tile wide" role="group" aria-label="14항목 — 올리기 전 5초 자가점검 체크리스트">
-          <span class="st-num" aria-hidden="true"><b data-count="14">0</b>항목</span>
-          <span class="st-lbl" aria-hidden="true">올리기 전 5초 자가점검 체크리스트 (아파트 기준)</span>
-        </div>
-      </div>
-      <p class="st-note">※ 누적 전수 검수 매물 <b>2,773건</b>은 온라인 대결 13개 중 대상물건 건수가 표기된 11개(1~3·6~13번)의 실제 합계이며, 건수가 표기되지 않은 2개(4·5번)와 오프라인 현장·강의 검수 10건은 합계에 넣지 않은 보수적 수치입니다. <b>23전 23승</b>은 온라인 전수 검수 13건 + 오프라인 현장·강의 검수 10건(익명)을 합친 최근 23개 업소 전승 기록입니다. 확인되지 않은 참여자 수·상담 건수는 표시하지 않습니다.</p>
-    </div>
-  </section>
-
-  <!-- ─── 5초 무료 사전점검 · 무료/유료 비교표 · 무료 전자책 ─── -->
+  <!-- ③ 5초 무료 사전점검기 -->
   <section class="sec" id="checker" aria-label="5초 매물 문구 법규 사전점검기">
     <div class="wrap">
+      <span class="eyebrow">⚡ 무료 5초 사전점검</span>
+      <h2>매물 문구만 붙여넣으면 5초</h2>
+      <p class="sub">과태료·업무정지 위험 문구를 즉시 찾아내고, 고쳐진 <b>안전 문구</b>로 바꿔 드립니다. 회원가입 없음 · 무료.</p>
 
-      <ol class="flow" aria-label="이용 3단계">
-        <li><span class="flow-no">1</span><span>매물번호·문구 붙여넣기</span></li>
-        <li><span class="flow-no">2</span><span>5초 위반·과태료 진단</span></li>
-        <li><span class="flow-no">3</span><span>고쳐진 안전 문구 복사</span></li>
-      </ol>
-
-      <div class="card checker-card">
+<div class="card checker-card">
         <label class="lbl lbl-first" for="listingText">매물 제목·본문 <em>붙여넣으면 바로 점검</em></label>
         <textarea id="listingText" placeholder="예) OO시 OO동 아파트 매매 3억 9,250만 원, 전용 84.99㎡, 12층 남향… (네이버 매물 페이지에서 Ctrl+A → Ctrl+C 한 내용을 그대로 붙여넣으세요)" aria-label="매물 문구 입력"></textarea>
         <div class="ta-foot"><span id="charCount">0자</span><span>서버 저장 없음 · 브라우저에서만 점검</span></div>
@@ -1189,36 +1046,16 @@
           <button type="button" class="sample-btn good" id="sampleGood">✅ 모범 예시 점검</button>
           <button type="button" class="sample-btn susuk" id="sampleSusuk">🏨 생숙·오피스텔 위반 예시</button>
         </div>
-        <p class="privacy-note">무료 · 회원가입 없음 · 입력한 문구는 서버에 저장하지 않고 브라우저 안에서만 점검합니다</p>
         <div class="trial">
           <div class="trial-top"><span>🎁 무료 10건 체험</span><span id="trialCount"><b>0</b> / 10건</span></div>
           <div class="trial-bar"><i id="trialBar"></i></div>
           <p class="trial-msg" id="trialMsg">무료로 10건만 점검해 봐도 대부분 1~2건 이상 위반·누락이 발견됩니다. 위 입력란에 1건을 붙여넣어 보세요.</p>
         </div>
-        <p class="target-note"><span class="tn-tag">표적 신고 1순위</span><b>주차 대수 오기 · 전용/공급면적 숫자 오기</b> — 위 건축물대장 기준값을 입력하면 본문 숫자와 자동 대조해 불일치를 바로 잡아 드립니다.</p>
       </div>
 
       <div id="result" hidden aria-live="polite"></div>
 
-
-      <!-- ─── 무료 vs 유료 비교표 ─── -->
-      <div class="cmp-card" id="compare">
-        <div class="cmp-head"><span class="cmp-badge">⚖️ 무료 vs 유료</span><h3>5초 자가점검 vs 100,000원(부가세 별도) 일괄검수</h3></div>
-        <table class="cmp-table" aria-label="무료 5초 자가점검과 유료 100,000원(부가세 별도) 일괄검수 비교표">
-          <thead>
-            <tr><th scope="col">구분</th><th scope="col">무료<br><span>5초 자가점검</span></th><th scope="col">유료<br><span>100,000원 일괄검수<br>(부가세 별도)</span></th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">점검 범위</th><td>매물 1건 문구 즉시 점검</td><td>사무소 전체 매물 전수 검수 + 수정본</td></tr>
-            <tr><th scope="row">받는 것</th><td>위반 소지 건수·근거 법령·수정 문구 복사</td><td>매물별 위반 정리표 + 안전 수정 문구</td></tr>
-            <tr><th scope="row">비용</th><td><b>0원</b><br>회원가입 없음</td><td><b>100,000원</b><br><span class="cmp-vat">(부가세 별도)</span><br><span class="cmp-free">위반·보완 5건 미만 시 전액 무료 · <b>손해 없이</b> 도전</span></td></tr>
-            <tr><th scope="row">대장 대조</th><td>전용면적·총 주차대수 입력해 자동 대조</td><td>건축물대장·필수 표시사항 전수 대조</td></tr>
-          </tbody>
-        </table>
-        <p class="cmp-note">※ 비용: 검수비 100,000원(부가세 별도) · 입금처: 우리은행 1005-704-516027 (예금주: 유옥). 환불 기준: 100건 기준 위반·보완 5건 미만 시 100,000원(부가세 별도) 전액 환불(30~99건은 건수의 5%, 30건 미만은 0건).</p>
-      </div>
-
-      <a class="ebook-card" id="ebookDl" href="./ansim119_free_ebook.pdf" download="안심매물119_표시광고_보안점검_무료전자책.pdf" target="_blank" rel="noopener" aria-label="표시·광고 보안점검 무료 전자책 PDF 다운로드 (A4 10쪽)">
+<a class="ebook-card" id="ebookDl" href="./ansim119_free_ebook.pdf" download="안심매물119_표시광고_보안점검_무료전자책.pdf" target="_blank" rel="noopener" aria-label="표시·광고 보안점검 무료 전자책 PDF 다운로드 (A4 10쪽)">
         <span class="eb-ico" aria-hidden="true">📘</span>
         <span class="eb-txt"><b>『표시·광고 보안점검 무료 전자책』 다운로드</b><small>A4 10쪽 · 위반 TOP 5 체크리스트 · 5초 자가진단표 · 신고·소명 3단계 (무료)</small></span>
         <span class="eb-btn">PDF 받기 ↓</span>
@@ -1227,682 +1064,84 @@
     </div>
   </section>
 
-  <!-- ─── 🎬 안심매물 119 실전 쇼츠 갤러리 ─── -->
-  <section id="shortsGallery" class="sg-sec" aria-labelledby="sgTitle">
-    <div class="wrap">
-      <div class="sg-head">
-        <div>
-          <span class="sg-kicker">🎬 SHORTS · 실전 쇼츠</span>
-          <h2 id="sgTitle">🎬 안심매물 119 실전 쇼츠 갤러리</h2>
-          <p class="sg-sub">생숙 용도 오인·층수 표기, 점검하고 놀라는 중개사, AI와 내기, 표적 신고 탈출까지 — 30초 쇼츠로 먼저 보세요.</p>
-        </div>
-        <span class="sg-count" id="sgCount"><span aria-hidden="true">▶</span> 최신 6편</span>
-      </div>
-      <div class="sg-rail" id="sgRail" role="list" aria-label="안심매물 119 실전 쇼츠 목록">
-        <button type="button" class="sg-card" role="listitem" data-yt="j-WTYyBLRr0" data-tag="생숙 주의" data-title="생숙을 '오피스텔·전입 가능'으로 광고하면 과태료 300만 원!｜안심매물 119 5초 사전점검" data-desc="생활형숙박시설(생숙)을 오피스텔·주거용·전입신고 가능으로 표시했다가 국토부 생숙 집중점검에서 1,180건 중 315건이 적발! 용도 오인 162건·층수 표기 153건 — 올리기 전 5초 사전점검으로 미리 막으세요." aria-label="6편 생숙 주의 — 생숙을 '오피스텔·전입 가능'으로 광고하면 과태료 300만 원! 영상 재생">
-          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/j-WTYyBLRr0/oar2.jpg" alt="안심매물 119 쇼츠 — 생숙을 오피스텔·전입 가능으로 광고하면 과태료 기준 300만 원" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">생숙 주의</span><span class="sg-no">6편</span></span>
-          <span class="sg-info"><b>생숙을 '오피스텔·전입 가능'으로 광고하면 과태료 300만 원!</b><small>국토부 생숙 집중점검 315건 적발 · 5초 사전점검</small></span>
-        </button>
-        <button type="button" class="sg-card" role="listitem" data-yt="BKsRB_LtDUI" data-tag="실전 경고" data-title="주차장 1대 잘못 적었다가 최대 500만 원 과태료!｜안심매물 119 5초 사전점검" data-desc="주차장 1대 오기·면적 누락은 표적 신고 1순위 — 올리기 전 5초 사전점검으로 최대 500만 원 과태료를 미리 막으세요." aria-label="1편 실전 경고 — 주차장 1대 잘못 적었다가 최대 500만 원 과태료! 영상 재생">
-          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/BKsRB_LtDUI/oar2.jpg" alt="안심매물 119 쇼츠 — 주차장 1대·면적 숫자 오기, 최대 500만 원 과태료" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">실전 경고</span><span class="sg-no">1편</span></span>
-          <span class="sg-info"><b>주차장 1대 잘못 적었다가 최대 500만 원 과태료!</b><small>올리기 전 5초 사전점검 — 표적 신고 1순위</small></span>
-        </button>
-        <button type="button" class="sg-card" role="listitem" data-yt="eD2a4i5KzwA" data-tag="AI 도전" data-title="AI 이겨라! 실제 매물 전수 검수 도전｜100건 도전 위반 5건 미만이면 전액 무료" data-desc="AI 이겨라! 실제 매물 전수 검수 도전 — 100건 중 위반·보완 5건 미만이면 100,000원(부가세 별도) 검수비 전액 무료 도전!" aria-label="2편 AI 도전 — AI 이겨라! 실제 매물 전수 검수 도전 영상 재생">
-          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/eD2a4i5KzwA/oar2.jpg" alt="안심매물 119 쇼츠 — AI 이겨라! 실제 매물 전수 검수 도전" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">AI 도전</span><span class="sg-no">2편</span></span>
-          <span class="sg-info"><b>AI 이겨라! 실제 매물 전수 검수 도전</b><small>100건 도전 — 위반 5건 미만이면 100,000원(부가세 별도) 전액 무료</small></span>
-        </button>
-        <button type="button" class="sg-card" role="listitem" data-yt="t5h5RFxbmVs" data-tag="놀란 중개사" data-title="점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이｜안심매물 119 5초 사전점검" data-desc="우리 매물엔 문제 없을 줄 알았는데… 안심매물 119에 넣자마자 주차 1대 오기·면적 누락이 줄줄이?! 올리기 전 5초 점검으로 과태료 최대 500만 원을 미리 막으세요." aria-label="3편 놀란 중개사 — 점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이 영상 재생">
-          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/t5h5RFxbmVs/oar2.jpg" alt="안심매물 119 쇼츠 — 점검하자마자 깜짝 놀란 중개사, 주차 1대·면적 누락 줄줄이" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">놀란 중개사</span><span class="sg-no">3편</span></span>
-          <span class="sg-info"><b>점검하자마자 깜짝 놀란 중개사! 주차 1대·면적 누락 줄줄이</b><small>안심매물 119에 넣자마자 위험 10건 적발</small></span>
-        </button>
-        <button type="button" class="sg-card" role="listitem" data-yt="UZgY8HMy9a0" data-tag="AI와 내기" data-title="AI와 내기 걸었다가 5초 만에 적발!｜13전 13승 · 100건 도전 위반 5건 미만이면 10만 원 전액 무료" data-desc="AI님, 내 매물 100건엔 위반 5건도 없다니까요! 호기롭게 내기 걸었다가 5초 만에 적발된 실제 현장 — 실제 매물 전수 검수 13전 13승, 100건 중 위반·보완 5건 미만이면 100,000원(부가세 별도) 전수 검수 전액 무료 도전!" aria-label="4편 AI와 내기 — AI와 내기 걸었다가 5초 만에 적발! 13전 13승 영상 재생">
-          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/UZgY8HMy9a0/oar2.jpg" alt="안심매물 119 쇼츠 — AI와 내기 걸었다가 5초 만에 적발! 13전 13승" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">AI와 내기</span><span class="sg-no">4편</span></span>
-          <span class="sg-info"><b>AI와 내기 걸었다가 5초 만에 적발!</b><small>13전 13승 · 100건 도전 — 위반 5건 미만이면 100,000원(부가세 별도) 전액 무료</small></span>
-        </button>
-        <button type="button" class="sg-card" role="listitem" data-yt="slLkpvpJFeo" data-tag="표적 신고 탈출" data-title="표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업!｜AI 이겨라! 13전 13승 · 안심매물 119" data-desc="경쟁 업자 표적 신고 때문에 밤잠 설치던 중개사 — 전수 점검 후 맘 편히 영업하게 된 비결! 주차 1대 오기·면적 누락까지 하나하나 잡아냈습니다. 고발당하기 전에 먼저 점검하세요." aria-label="5편 표적 신고 탈출 — 표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업! 영상 재생">
-          <span class="sg-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/slLkpvpJFeo/oar2.jpg" alt="안심매물 119 쇼츠 — 표적 신고 불안에서 전수 점검 후 맘 편히 영업, 13전 13승" width="540" height="960"><span class="sg-play" aria-hidden="true">▶</span><span class="sg-pill">표적 신고 탈출</span><span class="sg-no">5편</span></span>
-          <span class="sg-info"><b>표적 신고 때문에 밤잠 설치던 중개사, 전수 점검 후 맘 편히 영업!</b><small>13전 13승 · 고발당하기 전에 먼저 점검하세요</small></span>
-        </button>
-      </div>
-      <p class="sg-note">카드를 누르면 여기서 바로 재생됩니다 · 원본은 유튜브 @etf21TV 쇼츠에서도 보실 수 있습니다.</p>
-    </div>
-  </section>
-
-  <!-- ─── 03. 23전 23승 + 표시·광고법 실전 퀴즈 (5지선다) ─── -->
-  <section class="sec" id="quiz" aria-label="표시·광고법 실전 퀴즈 3문제">
-    <div class="wrap">
-      <span class="eyebrow">🧠 표시·광고법 실전 퀴즈</span>
-      <h2>중개사 눈높이 5지선다 — 몇 점 나올까요?</h2>
-      <p class="sub">위 'AI 이겨라! 23전 23승' 전수 검수에서 자주 나온 3대 핵심 사례 — 난이도 하 → 중 → 상. 보기를 누르면 바로 정답과 쉬운 해설이 나옵니다.</p>
-      <div class="qz-top"><span>🧮 내 점수</span><span><b id="qzScore">0</b> / 3점</span></div>
-      <div class="qz-bar"><i id="qzBar"></i></div>
-      <div id="qzList"></div>
-      <div id="qzFinal" hidden></div>
-      <p class="legal-note">※ 문제와 해설은 공인중개사법·시행령·국토교통부 고시를 바탕으로 한 교육용 예시이며, 실제 처분은 개별 사안과 지자체 판단에 따라 달라질 수 있습니다.</p>
-    </div>
-  </section>
-
-  <!-- ─── 04. 조문·판례 확인기 & 법제처 바로가기 ─── -->
-  <section class="sec" id="lawcheck" aria-label="조문·판례·위반 확인기">
-    <div class="wrap">
-      <span class="eyebrow">⚖️ 조문·판례·위반 확인기</span>
-      <h2>이 단어, 어느 법 조항에 걸리나요?</h2>
-      <p class="sub">단어 하나만 넣거나 아래 버튼을 누르면 — 위반 조문 · 과태료 기준 · 실무 대응까지 한눈에 보여 드립니다.</p>
-      <div class="card">
-        <label class="lbl" for="lawQuery">검색어로 찾기 <em>한 단어면 충분</em></label>
-        <div class="lf-search">
-          <input id="lawQuery" class="text-input" type="text" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예) 주차, 면적, 과장, 관리비, 빈칸, 블로그, 권리금, 소명" aria-label="조문·판례 확인 검색어">
-          <button type="button" class="lf-btn" id="lawSearchBtn">찾기</button>
-        </div>
-        <div class="lf-chips" role="group" aria-label="자주 찾는 검색어">
-          <button type="button" class="lf-chip on" data-law="parking">주차</button>
-          <button type="button" class="lf-chip" data-law="area">면적</button>
-          <button type="button" class="lf-chip" data-law="exaggerate">과장·허위</button>
-          <button type="button" class="lf-chip" data-law="mgmt">관리비</button>
-          <button type="button" class="lf-chip" data-law="blank">빈칸·00동</button>
-          <button type="button" class="lf-chip" data-law="sns">블로그·밴드</button>
-          <button type="button" class="lf-chip" data-law="premium">권리금·시세차익</button>
-          <button type="button" class="lf-chip" data-law="respond">소명·이의신청</button>
-        </div>
-        <div id="lawResult" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04-2. 법제처·대법원 공식 바로가기 -->
-  <section class="sec" id="lawlinks" aria-label="국가법령정보센터·대법원 판례 공식 바로가기">
-    <div class="wrap">
-      <span class="eyebrow">📚 법제처 · 대법원 공식 바로가기</span>
-      <h2>법 조문·판례, 공식 사이트에서 한 번에 확인하세요</h2>
-      <p class="sub">카페·블로그가 아니라 법제처와 법원이 직접 운영하는 공식 창구만 모았습니다. 버튼을 누르면 새 창으로 열립니다.</p>
-      <div class="off-grid">
-        <a class="off-card" href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">
-          <span class="off-ic" aria-hidden="true">🏛️</span>
-          <span class="off-body"><span class="off-title">국가법령정보센터 <small>법제처 공식</small></span><span class="off-desc">모든 법률·시행령 원문을 찾고 열람하는 법제처 공식 사이트</span></span>
-          <span class="off-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="off-card" href="https://www.law.go.kr/LSW/lsLawLinkInfo.do?ancYnChk=0&amp;chrClsCd=010202&amp;lsJoLnkSeq=1004145971" target="_blank" rel="noopener noreferrer">
-          <span class="off-ic" aria-hidden="true">⚖️</span>
-          <span class="off-body"><span class="off-title">공인중개사법 제18조의2 <small>표시·광고</small></span><span class="off-desc">매물 광고에서 지켜야 할 의무를 정한 조문 원문</span></span>
-          <span class="off-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="off-card" href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031156973" target="_blank" rel="noopener noreferrer">
-          <span class="off-ic" aria-hidden="true">💰</span>
-          <span class="off-body"><span class="off-title">공인중개사법 제51조 <small>과태료</small></span><span class="off-desc">어떤 위반에 얼마 이하의 과태료가 붙는지 적힌 조문</span></span>
-          <span class="off-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="off-card" href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=106742" target="_blank" rel="noopener noreferrer">
-          <span class="off-ic" aria-hidden="true">📋</span>
-          <span class="off-body"><span class="off-title">공인중개사법 시행령 제17조의2 <small>필수 표시 항목</small></span><span class="off-desc">소재지·면적·층·방향·주차·관리비 등 빠뜨리면 안 되는 항목</span></span>
-          <span class="off-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="off-card" href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000250356" target="_blank" rel="noopener noreferrer">
-          <span class="off-ic" aria-hidden="true">📏</span>
-          <span class="off-body"><span class="off-title">중개대상물 표시·광고 명시사항 세부기준 <small>국토부 고시</small></span><span class="off-desc">면적은 전용면적을 ㎡로, 방향은 거실(주실) 기준으로 — 세부 산정 기준</span></span>
-          <span class="off-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="off-card" href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EB%B2%95" target="_blank" rel="noopener noreferrer">
-          <span class="off-ic" aria-hidden="true">📖</span>
-          <span class="off-body"><span class="off-title">공인중개사법 전체 <small>법령 원문</small></span><span class="off-desc">제1조부터 끝까지 — 조문 전체를 이어서 읽기</span></span>
-          <span class="off-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="off-card" href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9" target="_blank" rel="noopener noreferrer">
-          <span class="off-ic" aria-hidden="true">📘</span>
-          <span class="off-body"><span class="off-title">공인중개사법 시행령 전체 <small>법령 원문</small></span><span class="off-desc">시행령 전체 조문과 별표(과태료 기준) 보기</span></span>
-          <span class="off-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="off-card" href="https://portal.scourt.go.kr/pgp/index.on?m=PGP1011M01&amp;l=N&amp;c=900&amp;searchRange=topic" target="_blank" rel="noopener noreferrer">
-          <span class="off-ic" aria-hidden="true">👨‍⚖️</span>
-          <span class="off-body"><span class="off-title">대법원 판례 검색 <small>종합법률정보</small></span><span class="off-desc">대법원·하급심 판결을 검색하는 법원 공식 창구 (사법정보공개포털)</span></span>
-          <span class="off-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="off-card" href="https://www.law.go.kr/precSc.do" target="_blank" rel="noopener noreferrer">
-          <span class="off-ic" aria-hidden="true">🔎</span>
-          <span class="off-body"><span class="off-title">국가법령정보센터 판례 검색 <small>법제처</small></span><span class="off-desc">법제처에서도 판례(법원 판결)를 검색할 수 있어요</span></span>
-          <span class="off-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="off-card" href="https://www.easylaw.go.kr/CSP/Main.do?lang=ko" target="_blank" rel="noopener noreferrer">
-          <span class="off-ic" aria-hidden="true">💡</span>
-          <span class="off-body"><span class="off-title">찾기쉬운 생활법령정보 <small>법제처</small></span><span class="off-desc">어려운 법 조문을 그림·예시로 쉽게 풀어 쓴 사이트</span></span>
-          <span class="off-go" aria-hidden="true">↗</span>
-        </a>
-        <a class="off-card" href="https://www.kiso.or.kr/real-estimate/clean/intro" target="_blank" rel="noopener noreferrer">
-          <span class="off-ic" aria-hidden="true">🧹</span>
-          <span class="off-body"><span class="off-title">KISO 부동산매물클린관리센터 <small>거짓매물 신고</small></span><span class="off-desc">거짓매물 신고와 전화 확인·현장 검증을 맡는 곳</span></span>
-          <span class="off-go" aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div class="off-tip"><b>💡 판례 검색 팁</b> — 판례 검색 창에 <b>“공인중개사법 표시광고”</b> 또는 <b>“공인중개사법 제18조의2”</b>를 넣고 ‘전체’로 검색하면 관련 판결이 나옵니다.</div>
-      <p class="off-note">※ 공식 사이트 주소는 바뀔 수 있습니다. 법 조문은 국가법령정보센터(www.law.go.kr)에서 ‘공인중개사법’을 검색하면 항상 최신 원문을 볼 수 있습니다.</p>
-    </div>
-  </section>
-
-  <!-- ─── 05. 이미 신고·소명 연락을 받으셨나요? ─── -->
-  <section class="sec" id="respond" aria-label="신고·소명 연락을 받았을 때 3단계 대응">
-    <div class="wrap">
-      <span class="eyebrow">🚨 긴급 대응 순서</span>
-      <h2>이미 신고·소명 연락을 받으셨나요?</h2>
-      <p class="sub">당황하지 마세요. 순서대로 하루 안에 처리하면 됩니다.</p>
-      <div class="resp-steps">
-        <article class="resp-step urgent">
-          <span class="resp-no">① 1단계 · 오늘 안에</span>
-          <h3>해당 매물 즉시 수정·비공개 + 고치기 전·후 화면 캡처</h3>
-          <p>매물을 고치거나 내린 뒤, <b>고치기 전 화면</b>과 <b>고친 뒤 화면</b>을 날짜·시간이 보이게 각각 캡처해 보관하세요.</p>
-          <ul>
-            <li>네이버·교차로·당근·블로그·밴드·유튜브·전단까지 <b>같은 매물이 올라간 곳 모두</b> 확인</li>
-            <li>신고된 매물은 중개업소가 <b>신고 다음 날부터 48시간 안</b>에 처리하지 않으면 노출이 멈추고, KISO 부동산매물클린관리센터의 전화 확인·현장 검증으로 이어집니다</li>
-            <li>지자체·KISO에서 전화가 오면 숨기지 말고, 이미 고쳤다는 사실과 화면을 그대로 알려주세요</li>
-          </ul>
-        </article>
-        <article class="resp-step">
-          <span class="resp-no">② 2단계 · 소명서</span>
-          <h3>지자체 소명서는 4줄이면 충분합니다</h3>
-          <ul>
-            <li><b>사실관계</b> — 언제, 어떤 매물을, 무엇을 잘못 적었는지</li>
-            <li><b>고의성 없음</b> — 단순 오기·입력 지연이었고, 통지를 받은 날 바로 알았는지</li>
-            <li><b>즉시 시정</b> — 삭제·수정한 경위와 전·후 화면 캡처 첨부</li>
-            <li><b>재발방지</b> — 건축물대장 대조, 안심매물 119 점검표로 다시 확인하겠다는 약속</li>
-          </ul>
-          <div class="resp-mini">📌 과태료 사전통지를 받으면 <b>10일 이상</b> 의견을 낼 수 있고(질서위반행위규제법 제16조), 과태료 통지가 와서 불복하면 받은 날부터 <b>60일 안에</b> 서면으로 이의제기할 수 있습니다(같은 법 제20조). 사소한 과실이나 시정 노력이 인정되면 과태료를 <b>2분의 1 범위에서 줄일 수 있습니다</b>(공인중개사법 시행령 별표 2).</div>
-        </article>
-        <article class="resp-step">
-          <span class="resp-no">③ 3단계 · 전문가·공공기관</span>
-          <h3>법률전문가·대한법률구조공단·공공기관 상담</h3>
-          <p>다툼이 크거나 <b>정식 이의제기·행정심판</b>이 필요할 때는 <b>변호사 등 법률전문가</b> 또는 아래 <b>공공기관 무료·공식 상담 창구</b>를 이용하세요.</p>
-          <ul>
-            <li><b>대한법률구조공단</b> — 국번 없이 <b>132</b> (평일 법률상담, 점심시간 제외)</li>
-            <li><b>정부민원안내 국민콜 110</b> — <b>110</b> · 관할 <b>시·군·구청 부동산 담당과</b> 문의</li>
-            <li><b>국민권익위원회 국민신문고</b> — 고충민원 온라인 접수</li>
-          </ul>
-          <div class="resp-cta">
-            <a class="cta call" href="tel:132">📞 대한법률구조공단 전화상담 · 132</a>
-            <a class="cta gold" href="tel:110">📞 정부민원안내 국민콜 · 110</a>
-          </div>
-          <div class="resp-links">
-            <a class="off-card" href="https://www.klac.or.kr/" target="_blank" rel="noopener noreferrer">
-              <span class="off-ic" aria-hidden="true">⚖️</span>
-              <span class="off-body"><span class="off-title">대한법률구조공단 <small>공식 홈페이지</small></span><span class="off-desc">132 무료 법률상담 · 사이버상담 · 방문·화상 상담 예약</span></span>
-              <span class="off-go" aria-hidden="true">↗</span>
-            </a>
-            <a class="off-card" href="https://www.110.go.kr/" target="_blank" rel="noopener noreferrer">
-              <span class="off-ic" aria-hidden="true">☎️</span>
-              <span class="off-body"><span class="off-title">정부민원안내 국민콜 110 <small>공식 홈페이지</small></span><span class="off-desc">정부·지자체 민원 안내 · 관할 시·군·구청 부동산 담당과 연결</span></span>
-              <span class="off-go" aria-hidden="true">↗</span>
-            </a>
-            <a class="off-card" href="https://www.epeople.go.kr/" target="_blank" rel="noopener noreferrer">
-              <span class="off-ic" aria-hidden="true">🏛️</span>
-              <span class="off-body"><span class="off-title">국민권익위원회 국민신문고 <small>공식 홈페이지</small></span><span class="off-desc">고충민원·불편신고 온라인 접수 창구</span></span>
-              <span class="off-go" aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div class="resp-mini">📌 이 페이지는 개별 사건의 사후 소명 대응을 대신해 드리지 않습니다. 통지서의 처분 내용과 기한을 먼저 확인하고, 법률 판단이 필요하면 위 창구에서 상담하세요.</div>
-        </article>
-      </div>
-      <p class="legal-note">※ 위 내용은 일반적인 대응 순서를 안내하는 정보이며, 개별 사안의 법률 자문이 아닙니다. 처분 내용과 기한은 반드시 받은 통지서를 확인하세요.</p>
-    </div>
-  </section>
-
-  <!-- ─── 06. 자주 묻는 법규 Q&A ─── -->
-  <section class="sec" id="faq" aria-label="중개사가 가장 많이 묻는 법규 Q&amp;A">
-    <div class="wrap">
-      <span class="eyebrow">💬 자주 묻는 법규 Q&amp;A</span>
-      <h2>중개사가 가장 많이 묻는 4가지</h2>
-      <p class="sub">질문을 누르면 답이 펼쳐집니다.</p>
-      <div class="qa-grid">
-        <details class="qa">
-          <summary><span class="qa-q" aria-hidden="true">Q</span><span>단순 오타(주차 1대·면적 1㎡ 차이)도 과태료가 나오나요?</span><span class="qa-arrow" aria-hidden="true">＋</span></summary>
-          <div class="qa-body">
-            <p>나올 수 있습니다. 주차대수·면적은 법에서 반드시 적어야 하는 항목(공인중개사법 제18조의2 제2항·시행령 제17조의2 제2항)이라, 숫자가 사실과 다르면 <b>거짓·과장 표시·광고</b>(부과기준 300만 원)에 해당할 수 있습니다.</p>
-            <p>다만 시행령 별표 2 일반기준에 따라 <b>사소한 부주의·오류 등 과실</b>이거나 <b>시정·해소 노력</b>이 인정되면 부과권자가 과태료의 2분의 1 범위에서 줄일 수 있습니다. 그래서 통지를 받은 날부터 하루라도 빨리 고치고, 고치기 전·후 화면을 남기는 것이 가장 중요합니다.</p>
-            <span class="qa-tag">제18조의2 ②</span><span class="qa-tag">시행령 별표 2</span><br>
-            <a class="qa-link" href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=106742" target="_blank" rel="noopener noreferrer">⚖️ 국가법령정보센터에서 조문 보기 ↗</a>
-          </div>
-        </details>
-        <details class="qa">
-          <summary><span class="qa-q" aria-hidden="true">Q</span><span>개인 블로그·유튜브·네이버 밴드·당근 글도 표시·광고법 대상인가요?</span><span class="qa-arrow" aria-hidden="true">＋</span></summary>
-          <div class="qa-body">
-            <p>네. 공인중개사법은 인터넷을 이용한 중개대상물 표시·광고에도 제18조의2를 적용합니다. 블로그·밴드·유튜브·당근뿐 아니라 카페·틱톡·문자·전단까지 매물 내용이 들어가면 <b>표시·광고</b>입니다.</p>
-            <p>개업공인중개사가 아닌 사람이 홈페이지·블로그·페이스북에 부동산 매물을 올려 중개하고 보수를 받은 사안을 법원이 공인중개사법 위반으로 본 판결도 있습니다(서울고등법원 2017.12.13. 선고 2016노3746). 개인 계정이라도 사무소 정보를 넣고, 계정 이름도 ‘OO공인중개사사무소’로 통일하세요.</p>
-            <span class="qa-tag">제18조의2 ①·②·④</span><span class="qa-tag">비개업자 광고 금지 ③</span><br>
-            <a class="qa-link" href="https://www.law.go.kr/LSW/lsLawLinkInfo.do?ancYnChk=0&amp;chrClsCd=010202&amp;lsJoLnkSeq=1004145971" target="_blank" rel="noopener noreferrer">⚖️ 국가법령정보센터에서 조문 보기 ↗</a>
-          </div>
-        </details>
-        <details class="qa">
-          <summary><span class="qa-q" aria-hidden="true">Q</span><span>공동중개 물건 올릴 때 원중개사 정보·표기는 어떻게 해야 하나요?</span><span class="qa-arrow" aria-hidden="true">＋</span></summary>
-          <div class="qa-body">
-            <p>광고를 올리는 사무소는 <b>자기 사무소의 명칭·소재지·연락처·등록번호와 개업공인중개사 성명</b>을 반드시 적어야 합니다(제18조의2 제1항). 다른 사무소 물건을 함께 올릴 때는 원 중개사무소의 동의와 실제 중개의뢰 여부를 먼저 확인하세요.</p>
-            <p>중개의뢰 없이 임의로 올리면 ‘허위 매물’ 표시·광고(시행령 제17조의2 제4항 제1호, 부과기준 400만 원) 대상입니다. 중개보조원의 이름·직함·휴대폰 번호는 광고에 적지 않습니다.</p>
-            <span class="qa-tag">제18조의2 ①</span><span class="qa-tag">시행령 제17조의2 ④ 1호</span><br>
-            <a class="qa-link" href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=106742" target="_blank" rel="noopener noreferrer">⚖️ 국가법령정보센터에서 조문 보기 ↗</a>
-          </div>
-        </details>
-        <details class="qa">
-          <summary><span class="qa-q" aria-hidden="true">Q</span><span>이미 내린 매물인데 왜 신고가 들어오나요?</span><span class="qa-arrow" aria-hidden="true">＋</span></summary>
-          <div class="qa-body">
-            <p>내린 곳 말고 다른 부동산 사이트·블로그·밴드·당근에 그대로 남아 있거나, 신고가 접수된 시점에는 아직 게재 중이었을 수 있습니다. 신고된 매물은 중개업소가 신고 다음 날부터 48시간 안에 처리하지 않으면 노출이 멈추고, KISO 부동산매물클린관리센터가 전화 확인·현장 검증을 할 수 있습니다.</p>
-            <p>모든 곳에서 오늘 안에 내리고, 삭제 전 화면과 삭제 후 화면을 남겨 소명 자료로 쓰세요. 계약이 끝났거나 철회된 걸 알면서 늦게 지우면 ‘중개할 의사가 없는 매물’ 표시·광고(부과기준 250만 원)에 해당할 수 있습니다.</p>
-            <span class="qa-tag">시행령 제17조의2 ④ 2호</span><span class="qa-tag">KISO 처리 절차</span><br>
-            <a class="qa-link" href="https://www.kiso.or.kr/real-estimate/clean/intro" target="_blank" rel="noopener noreferrer">🧹 KISO 부동산매물클린관리센터 보기 ↗</a>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── 07. 참고 자료 : 10초 체크리스트 · TOP 6 위반 사례 (접이식) ─── -->
-  <section class="sec" id="more" aria-label="참고 자료">
-    <div class="wrap">
-      <span class="eyebrow">📚 참고 자료</span>
-      <h2>더 꼼꼼히 챙기고 싶다면</h2>
-      <p class="sub">매물 올리기 전 유형별 10초 체크리스트와 자주 걸리는 위반 사례 TOP 6 — 제목을 누르면 펼쳐집니다.</p>
-    </div>
-  </section>
-
-  <!-- 10초 체크리스트 (접이식) -->
-  <section class="sec" id="checklist">
-    <div class="wrap">
-      <details class="fold">
-        <summary>
-          <span class="fold-ic" aria-hidden="true">📋</span>
-          <span class="fold-txt"><b>10초 체크리스트</b><small>매물 유형별 — 주차·면적 숫자 건축물대장 대조부터</small></span>
-          <span class="fold-arrow" aria-hidden="true">＋</span>
-        </summary>
-        <div class="fold-body">
-          <div class="cl-target">
-            <span class="ct-title">🎯 경쟁 업자 표적 신고 1순위 — 주차 대수 오기 · 전용/공급면적 숫자 오기</span>
-            1대·0.1㎡ 차이도 표적 신고 빌미가 됩니다. 반드시 <b>건축물대장</b>의 주차대수·전용/공급면적과 숫자를 대조하세요.
-          </div>
-          <div class="cl-tabs" role="tablist" aria-label="매물 유형별 체크리스트">
-            <button type="button" class="cl-tab on" data-cl="apt" role="tab" aria-selected="true">🏢 아파트<br>·분양권</button>
-            <button type="button" class="cl-tab" data-cl="shop" role="tab" aria-selected="false">🏪 상가<br>·사무실</button>
-            <button type="button" class="cl-tab" data-cl="land" role="tab" aria-selected="false">🌄 토지</button>
-            <button type="button" class="cl-tab" data-cl="oneroom" role="tab" aria-selected="false">🏠 원룸<br>·단독</button>
-            <button type="button" class="cl-tab wide" data-cl="officetel" role="tab" aria-selected="false">🏨 오피스텔·생활숙박(생숙)</button>
-          </div>
-          <div class="cl-prog"><span>체크 진행률</span><span><b id="clCount">0 / 0</b> · <b id="clPct">0%</b></span></div>
-          <div class="cl-bar"><i id="clBar"></i></div>
-          <div class="cl-banner" id="clBanner">남은 항목을 모두 확인해 보세요.</div>
-          <div id="clList"></div>
-          <button type="button" class="cl-reset" id="clReset">↺ 이 유형 체크 모두 지우기</button>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- TOP 6 위반 사례 (접이식) -->
-  <section class="sec" id="top6">
-    <div class="wrap">
-      <details class="fold">
-        <summary>
-          <span class="fold-ic" aria-hidden="true">⚖️</span>
-          <span class="fold-txt"><b>자주 걸리는 위반 사례 TOP 6</b><small>공인중개사법 강의 10년, 현장에서 가장 많은 유형 + 근거 법령</small></span>
-          <span class="fold-arrow" aria-hidden="true">＋</span>
-        </summary>
-        <div class="fold-body">
-
-          <article class="case">
-            <span class="case-no">CASE 01</span>
-            <h3>"00동·OO호" 미완성 빈칸 표기 — 있는 척하는 매물</h3>
-            <div class="case-quote">"OO시 00동 아파트 급매", "OO리 전원주택 대박"</div>
-            <div class="case-meta">
-              <div><b>근거</b>공인중개사법 제18조의2 제4항 제1호 (존재하지 않아 실제 거래를 할 수 없는 중개대상물의 표시·광고)</div>
-              <div><b>제재</b><span class="pen">500만 원 이하 과태료 (과태료 부과기준 500만 원)</span></div>
-              <div><b>대응</b><span class="fix">실제 지번·동·호수만 적고, 계약·철회된 매물은 광고를 즉시 내리세요.</span></div>
-            </div>
-          </article>
-
-          <article class="case">
-            <span class="case-no">CASE 02</span>
-            <h3>"대박·최고·무조건·수익보장" — 과장·단정 문구</h3>
-            <div class="case-quote">"무조건 오르는 확정수익", "100% 수익보장", "반값 급매", "최고급 신축"</div>
-            <div class="case-meta">
-              <div><b>근거</b>공인중개사법 제18조의2 제4항 제2호 (사실과 다르게 거짓으로 표시·광고하거나 사실을 과장되게 하는 표시·광고)</div>
-              <div><b>제재</b><span class="pen">500만 원 이하 과태료 (과태료 부과기준 300만 원)</span></div>
-              <div><b>대응</b><span class="fix">확인되는 사실과 숫자만 적고, 수익 전망은 "예상"과 근거 자료를 함께 밝히세요.</span></div>
-            </div>
-          </article>
-
-          <article class="case">
-            <span class="case-no">CASE 03</span>
-            <h3>면적·층수·방향·관리비·입주일이 빠졌다 — 필수 표시사항 누락</h3>
-            <div class="case-quote">"아파트 매매 3억, 연락주세요" — 소재지·면적·층·방향·관리비·입주가능일이 없다?</div>
-            <div class="case-meta">
-              <div><b>근거</b>공인중개사법 제18조의2 제2항 · 시행령 제17조의2 제2항 (소재지·면적·가격·종류·거래형태, 건축물은 총 층수·사용승인일·방향·방/욕실 수·입주가능일·주차대수·관리비)</div>
-              <div><b>제재</b><span class="pen">100만 원 이하 과태료 (과태료 부과기준 50만 원)</span></div>
-              <div><b>대응</b><span class="fix">위 "안전 문구 초안"의 항목을 그대로 복사해 실제 값으로 채우세요. 특히 주차 대수 1대 오기·전용/공급면적 숫자 오기는 경쟁 업자 표적 신고 1순위 — 건축물대장과 대조하세요.</span></div>
-            </div>
-          </article>
-
-          <article class="case">
-            <span class="case-no">CASE 04</span>
-            <h3>중개사무소·대표 정보 누락 — 이름도 등록번호도 없이 "문의 010-…"</h3>
-            <div class="case-quote">사무소 명칭·소재지·등록번호·대표 공인중개사 성명 없이 연락처만 적은 광고</div>
-            <div class="case-meta">
-              <div><b>근거</b>공인중개사법 제18조의2 제1항 · 시행령 제17조의2 제1항 (중개사무소 명칭·소재지·연락처·등록번호, 개업공인중개사 성명)</div>
-              <div><b>제재</b><span class="pen">100만 원 이하 과태료 (과태료 부과기준 50만 원)</span></div>
-              <div><b>대응</b><span class="fix">모든 광고 하단에 "⑤종 세트"(명칭·소재지·연락처·등록번호·대표 성명)를 고정 표기하세요.</span></div>
-            </div>
-          </article>
-
-          <article class="case">
-            <span class="case-no">CASE 05</span>
-            <h3>"김실장 010-…" — 중개보조원 표기</h3>
-            <div class="case-quote">"상담 문의 김실장 010-0000-0000"</div>
-            <div class="case-meta">
-              <div><b>근거</b>공인중개사법 제18조의2 제1항 후단 (중개보조원에 관한 사항은 명시 금지) · 제18조의4 (중개의뢰인에게 중개보조원임을 미리 고지)</div>
-              <div><b>제재</b><span class="pen">100만 원 이하 과태료 (표시 금지 위반) · 500만 원 이하 과태료 (고지 의무 위반)</span></div>
-              <div><b>대응</b><span class="fix">광고에는 개업공인중개사·사무소 정보만. 상담 첫마디에 "중개보조원입니다"를 먼저 고지하세요.</span></div>
-            </div>
-          </article>
-
-          <article class="case">
-            <span class="case-no">CASE 06</span>
-            <h3>사무소 명칭 미사용 · 비개업자 광고</h3>
-            <div class="case-quote">명칭에 "공인중개사사무소·부동산중개" 없이 "○○부동산", 개업공인중개사가 아닌 사람의 매물 광고</div>
-            <div class="case-meta">
-              <div><b>근거</b>공인중개사법 제18조 제1항 (명칭) · 제18조의2 제3항 (개업공인중개사가 아닌 자의 표시·광고 금지)</div>
-              <div><b>제재</b><span class="pen">100만 원 이하 과태료 (명칭 위반) · 1년 이하 징역 또는 1천만 원 이하 벌금 (제49조 제1항 제6호의2)</span></div>
-              <div><b>대응</b><span class="fix">블로그·밴드·당근 계정도 개업공인중개사 명의로 통일하세요.</span></div>
-            </div>
-          </article>
-
-          <div class="lawbox">
-            <h3>⚖️ 한눈에 보는 근거 법령 (2026. 8. 28. 시행 기준)</h3>
-            <div class="law-row"><b>공인중개사법 제18조의2 ①</b><span>표시·광고 시 중개사무소 명칭·소재지·연락처·등록번호와 개업공인중개사 성명을 명시, 중개보조원에 관한 사항은 명시 금지 → 100만 원 이하 과태료(제51조 ③ 2호의2)</span></div>
-            <div class="law-row"><b>공인중개사법 제18조의2 ②</b><span>인터넷 표시·광고 시 소재지·면적·가격·종류·거래형태 + 건축물의 총 층수·사용승인일·방향·방/욕실 수·입주가능일·주차대수·관리비 명시(시행령 제17조의2 ②) → 100만 원 이하 과태료</span></div>
-            <div class="law-row"><b>공인중개사법 제18조의2 ④</b><span>부당한 표시·광고 금지 — 존재하지 않는 매물(1호), 거짓·과장(2호), 중요사항 누락·은폐·축소(3호, 시행령 제17조의2 ④) → 500만 원 이하 과태료(제51조 ② 1호)</span></div>
-            <div class="law-row"><b>공인중개사법 제18조의4</b><span>중개보조원은 중개의뢰인에게 본인이 중개보조원임을 미리 알려야 함 → 500만 원 이하 과태료</span></div>
-            <div class="law-row"><b>공인중개사법 제18조 ①</b><span>사무소 명칭에 "공인중개사사무소" 또는 "부동산중개" 문자를 사용 → 100만 원 이하 과태료</span></div>
-            <div class="law-row"><b>공인중개사법 제49조 ① 6호의2</b><span>개업공인중개사가 아닌 자의 중개대상물 표시·광고 금지 → 1년 이하 징역 또는 1천만 원 이하 벌금</span></div>
-            <div class="law-row"><b>공인중개사법 시행령 별표 2</b><span>과태료 부과기준 — 존재하지 않는 매물 500만 원 · 거짓·과장 300만 원 · 중요사항 누락 300만 원 · 표시사항 누락 50만 원</span></div>
-            <p class="law-note">※ 위 내용은 일반 정보이며 개별 사안의 법률 자문이 아닙니다. 최종 표시·광고 책임은 개업공인중개사에게 있습니다.</p>
-          </div>
-
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- ─── 🏛️ 국토교통부 공식 단속·적발 사례집 (전국 공통) ─── -->
+  <!-- ④-1 핵심 사례 : 국토교통부 공식 단속·적발 사례 (3개 롤링 요약) -->
   <section class="sec" id="molitCases" aria-labelledby="mcTitle">
     <div class="wrap">
-      <span class="eyebrow">🏛️ 국토교통부 공식 발표 · 공인중개사법 시행령 별표2 · 2026. 12. 20. 기준</span>
-      <h2 id="mcTitle">🏛️ 국토교통부 공식 단속·적발 사례집</h2>
-      <p class="sub">국토교통부 보도자료·모니터링 결과·공인중개사법 시행령 별표2만으로 정리한 <b>전국 공통 위법 사례 10건</b>입니다. 특정 지역·특정 업소를 지목하지 않았고, 카드를 누르면 <b>핵심 예방 체크</b>가 펼쳐집니다. <b>3개씩 자동 롤링</b>되며 터치하면 멈춥니다.</p>
-
-      <div class="mc-banner" role="group" aria-label="무료 점검 및 일괄검수 신청">
-        <span class="mc-banner-k">🛡️ 무료로 시작하기</span>
-        <p class="mc-banner-t">국토교통부는 최근 1년간 온라인 매물 광고 <b>10,412건</b>을 위법 의심으로 적발했습니다.</p>
-        <p class="mc-banner-s">내 매물은 괜찮을까요? <b>회원가입 없이 5초 무료 점검</b>으로 먼저 확인하고, 매물이 많다면 <b>전체 매물 전수 검수</b>로 한 번에 정리하세요.</p>
-        <div class="mc-btns">
-          <a class="mc-btn gold" href="#checker">🔍 지금 5초 무료 점검하기</a>
-          <a class="mc-btn line" href="#bulk">🏢 전체 매물 일괄검수 신청 →</a>
-        </div>
-      </div>
-
-      <div class="mc-filters" role="group" aria-label="국토교통부 사례 카테고리 필터">
-        <button type="button" class="mc-chip on" data-mc="all" aria-pressed="true">전체</button>
-        <button type="button" class="mc-chip" data-mc="stay" aria-pressed="false">🏨 생숙·오피스텔</button>
-        <button type="button" class="mc-chip" data-mc="ad" aria-pressed="false">📢 부당 표시·광고</button>
-        <button type="button" class="mc-chip" data-mc="spec" aria-pressed="false">📝 명시의무·필수표시</button>
-        <button type="button" class="mc-chip" data-mc="unqual" aria-pressed="false">🚫 무자격·중개보조원</button>
-        <button type="button" class="mc-chip" data-mc="pen" aria-pressed="false">⚖️ 과태료 기준</button>
-      </div>
-      <p class="mc-count" id="mcCount" aria-live="polite">전체 10건</p>
+      <span class="eyebrow">🏛️ 국토교통부 공식 단속·적발 사례</span>
+      <h2 id="mcTitle">나라에서 실제로 적발한 사례입니다</h2>
+      <p class="sub">국토교통부 공식 발표만 정리한 전국 공통 사례 10건 — <b>3건씩 자동 롤링</b>됩니다. 특정 지역·업소 없이 100% 익명.</p>
 
       <div class="roll mc-roll roll-pending" id="mcRoll" aria-roledescription="carousel" aria-label="국토교통부 공식 단속·적발 사례 — 3개씩 자동 롤링">
-      <div class="roll-viewport">
-      <div class="mc-list roll-track" id="mcList">
-
+        <div class="roll-viewport">
+          <div class="mc-list roll-track" id="mcList">
         <article class="case mc-case" data-mc="stay ad">
           <div class="mc-top"><span class="case-no">생숙 01</span><span class="mc-tag">생숙·오피스텔 용도</span><span class="mc-src official">국토교통부 보도자료 · 2026. 6. 19.</span></div>
           <h3>전국 생숙 912개소 집중점검 — 광고 1,180건 중 315건(26.7%) 위법 의심 적발</h3>
           <div class="case-quote">“오피스텔·공동주택·‘주거용’·‘전입 가능’ 표시 162건 · 층수 ‘저/중/고’ 표기 등 명시의무 위반 153건”</div>
-          <div class="case-meta">
-            <div><b>일시</b>2026. 6. 19. 발표 (점검 2026. 3. 23.~5. 8. 약 7주간)</div>
-            <div><b>대상</b>2025년 12월 말 기준 전국 생활숙박시설 3,595개소 중 주거용(오피스텔) 용도변경을 하지 않은 912개소(숙박업 신고 제외). 네이버페이 부동산·직방·다방 등 플랫폼과 블로그·카페 등 SNS 광고 1,180건.</div>
-            <div><b>내용</b>생숙을 실제 용도와 다르게 ‘오피스텔’·‘공동주택’·‘주거용’·‘전입 가능’으로 표시한 사례 162건, 층수 등 필수 명시사항을 ‘저/중/고층’으로 모호하게 표기한 사례 153건.</div>
-            <div><b>제재</b><span class="pen">플랫폼 게시물 수정·삭제 시정조치 + 관할 지방정부 통보 → 행정처분(부당한 표시·광고 500만 원 이하, 명시의무 위반 기준 50만 원·법정 100만 원 이하).</span></div>
-            <div><b>예방</b><span class="fix">건축물대장 용도가 ‘생활숙박시설’이면 용도변경 승인 전에는 오피스텔·공동주택·‘주거용’·‘전입 가능’ 문구를 쓰지 않습니다.</span></div>
-          </div>
-          <button type="button" class="mc-toggle" aria-expanded="false">✅ 핵심 예방 체크 보기 ▾</button>
-          <div class="mc-check" hidden>
-            <h4>생숙 매물 올리기 전 5초 체크</h4>
-            <ul>
-              <li>건축물대장 ‘용도’ 칸을 먼저 연다 — 생활형숙박시설(숙박시설) / 오피스텔(업무시설) / 공동주택 구분.</li>
-              <li>생숙은 용도 그대로 “생활형숙박시설”로 적고, 카테고리도 주거용(원룸·빌라·아파트)·오피스텔이 아닌 <b>숙박시설</b>로 등록.</li>
-              <li>“전입신고 가능 · 주거용 · 실거주 · 아파트 · 오피스텔” 문구 삭제(용도변경 완료·승인 문구가 함께 있을 때만 오피스텔 표기).</li>
-              <li>층수는 실제 숫자로 — 예: “해당 층 15층 / 총 30층” (생숙은 저·중·고층 표기 불가).</li>
-            </ul>
-            <div class="mc-more">출처: 국토교통부 보도자료 「주거용 안 되는데 ‘전입가능’ 광고 315건 적발」(2026. 6. 19., 부동산소비자보호기획단) — korea.kr 정책브리핑</div>
-          </div>
-          <a class="mc-go" href="#checker" data-mc-go="stay"><span>이 사례, 내 매물은 안전할까?</span><span>→ 🔍 지금 5초 무료 점검하기</span></a>
+          <div class="mc-pen"><b>제재</b>플랫폼 게시물 수정·삭제 시정조치 + 관할 지방정부 통보 → 행정처분(부당한 표시·광고 500만 원 이하, 명시의무 위반 기준 50만 원·법정 100만 원 이하).</div>
         </article>
 
         <article class="case mc-case" data-mc="stay">
           <div class="mc-top"><span class="case-no">생숙 02</span><span class="mc-tag">생숙·오피스텔 용도</span><span class="mc-src official">국토교통부 제출 모니터링 결과 · 2026. 10. 7.</span></div>
           <h3>올해 생숙 불법광고 시정조치 108건 — 과태료 35건, 반복 시정 사업자 12명</h3>
           <div class="case-quote">“시정조치 108건 중 지도·감독 73건 · 과태료 부과 35건 · 같은 문제로 반복 시정조치를 받은 사업자 12명”</div>
-          <div class="case-meta">
-            <div><b>일시</b>2026. 10. 7. 국회 국토교통위원회 공개 — 국토교통부 제출 「생활숙박시설 불법광고 시·도별 모니터링 결과」</div>
-            <div><b>내용</b>용도변경 없이 생숙을 ‘단독주택’·‘공동주택’·‘오피스텔’·‘업무시설’로 표시하거나, ‘전입신고 가능’·‘주거용’이라고 광고한 사례.</div>
-            <div><b>조치</b>지도·감독 73건, 과태료 부과 35건. 반복 위반 사업자는 전체의 12명이며, 3회 이상 반복도 확인됨.</div>
-            <div><b>제재</b><span class="pen">시정조치 108건은 지도·감독 73건·과태료 35건이었고, 최근 1년 이내 2회 이상 업무정지·과태료 처분 후 다시 과태료 대상 행위를 하면 업무정지 6개월 기준이 적용됩니다(법 제39조 제1항 제12호).</span></div>
-            <div><b>예방</b><span class="fix">플랫폼 카테고리(원룸·빌라·아파트)가 아니라 숙박시설·업무시설 카테고리로 올리고, “전입 됩니다·주거용·실거주” 문구는 남기지 않습니다.</span></div>
-          </div>
-          <button type="button" class="mc-toggle" aria-expanded="false">✅ 핵심 예방 체크 보기 ▾</button>
-          <div class="mc-check" hidden>
-            <h4>반복 위반을 피하는 체크</h4>
-            <ul>
-              <li>플랫폼 카테고리(원룸·빌라·아파트)가 아니라 숙박시설·업무시설 카테고리로 올렸는지 확인.</li>
-              <li>“전입 됩니다”, “주거용”, “실거주” 문구는 한 글자도 남기지 않기.</li>
-              <li>용도변경 완료 매물은 승인일·용도를 본문에 함께 적기.</li>
-              <li>한 번 시정조치를 받았다면 같은 문구를 다시 쓰지 않기 — 최근 1년 내 2회 이상 처분 후 또 적발되면 업무정지 6개월 기준이 적용됩니다.</li>
-            </ul>
-            <div class="mc-more">출처: 국토교통부가 국회 국토교통위원회에 제출한 「생활숙박시설 불법광고 시·도별 모니터링 결과」(2026. 10. 7. 공개). 전국 통계만 정리했으며 특정 지역·업소를 지목하지 않습니다.</div>
-          </div>
-          <a class="mc-go" href="#checker" data-mc-go="stay"><span>이 사례, 내 매물은 안전할까?</span><span>→ 🔍 지금 5초 무료 점검하기</span></a>
+          <div class="mc-pen"><b>제재</b>시정조치 108건은 지도·감독 73건·과태료 35건이었고, 최근 1년 이내 2회 이상 업무정지·과태료 처분 후 다시 과태료 대상 행위를 하면 업무정지 6개월 기준이 적용됩니다(법 제39조 제1항 제12호).</div>
         </article>
 
         <article class="case mc-case" data-mc="ad">
           <div class="mc-top"><span class="case-no">광고 01</span><span class="mc-tag">부당 표시·광고</span><span class="mc-src official">국토교통부 보도자료 · 2026. 9. 18.</span></div>
           <h3>최근 1년 온라인 광고 모니터링 10,412건 적발 — 상시 적발의 절반 이상이 부당 표시·광고</h3>
           <div class="case-quote">“부당한 표시·광고 5,201건(55.4%) · 명시의무 위반 3,753건(40.0%) · 무자격자 광고 429건(4.6%)”</div>
-          <div class="case-meta">
-            <div><b>일시</b>2026. 9. 18. 발표 (점검 2025. 7.~2026. 6.)</div>
-            <div><b>규모</b>상시 모니터링(대국민 신고접수) 9,383건 + 기획 모니터링(반복 위반자 등) 1,029건 = 10,412건.</div>
-            <div><b>내용</b>건축물 용도·면적·옵션 등 거짓 기재, 소재지 등 필수 정보 누락, 개업공인중개사가 아닌 자의 광고.</div>
-            <div><b>제재</b><span class="pen">관할 지자체 통보 → 과태료 부과·수사의뢰. 부당한 표시·광고 500만 원 이하(제51조 제2항), 명시의무 위반 기준 50만 원·법정 100만 원 이하(제51조 제3항).</span></div>
-            <div><b>예방</b><span class="fix">용도·면적은 건축물대장, 융자금·권리관계는 등기부등본과 대조한 숫자·사실만 적습니다.</span></div>
-          </div>
-          <button type="button" class="mc-toggle" aria-expanded="false">✅ 핵심 예방 체크 보기 ▾</button>
-          <div class="mc-check" hidden>
-            <h4>모니터링에 걸리는 표기</h4>
-            <ul>
-              <li>비주택(숙박·근린생활·업무시설)을 주택(다가구·단독·공동주택)으로 소개.</li>
-              <li>근저당·압류·임차권 등 권리관계를 빼고 “융자금 없음”.</li>
-              <li>위반건축물(불법 증축) 여부·소재지(지번) 미표시.</li>
-              <li>중개보조원·분양컨설팅업체 직원 명의의 연락처·광고.</li>
-            </ul>
-            <div class="mc-more">출처: 국토교통부 「부동산 온라인 광고 위법 의심 광고 10,412건 적발」(2026. 9. 18., 제20차 부동산 불법행위 대응협의회) — 국무조정실 부동산감독추진단 보도자료</div>
-          </div>
-          <a class="mc-go" href="#checker" data-mc-go="default"><span>이 사례, 내 매물은 안전할까?</span><span>→ 🔍 지금 5초 무료 점검하기</span></a>
+          <div class="mc-pen"><b>제재</b>관할 지자체 통보 → 과태료 부과·수사의뢰. 부당한 표시·광고 500만 원 이하(제51조 제2항), 명시의무 위반 기준 50만 원·법정 100만 원 이하(제51조 제3항).</div>
         </article>
 
         <article class="case mc-case" data-mc="ad">
           <div class="mc-top"><span class="case-no">광고 02</span><span class="mc-tag">부당 표시·광고</span><span class="mc-src official">국토교통부 공식 대표 사례 · 2026. 9. 18.</span></div>
           <h3>광고엔 “단독주택”, 건축물대장엔 “숙박시설” — 용도를 바꿔 적은 대표 사례</h3>
           <div class="case-quote">“광고에는 ‘단독주택’으로 표시 → 건축물대장 확인 결과 건축물 용도는 ‘숙박시설’”</div>
-          <div class="case-meta">
-            <div><b>사례</b>국토교통부가 2026. 9. 18. 발표한 인터넷 중개대상물 광고 주요 위반사례 ① — 주택 외 건축물(숙박·근린생활·업무시설)을 다가구·단독·공동주택으로 소개해 소비자가 주택으로 오인하게 한 경우.</div>
-            <div><b>근거</b>공인중개사법 제18조의2 제4항 제2호(거짓·과장) — 시행령 별표2 과태료 기준 300만 원(법정 상한 500만 원).</div>
-            <div><b>예방</b><span class="fix">매물 종류는 건축물대장의 ‘건축물 용도’ 그대로 적고, 용도변경 전에는 주거용 명칭·카테고리를 쓰지 않습니다.</span></div>
-          </div>
-          <button type="button" class="mc-toggle" aria-expanded="false">✅ 핵심 예방 체크 보기 ▾</button>
-          <div class="mc-check" hidden>
-            <h4>용도 표기 체크</h4>
-            <ul>
-              <li>건축물대장 ‘용도’가 숙박시설·근린생활시설·업무시설이면 그대로 표시.</li>
-              <li>플랫폼 카테고리(원룸·빌라·아파트·오피스텔)도 실제 용도에 맞게 선택.</li>
-              <li>“주거용·실거주·전입 가능” 문구는 용도변경 완료·승인일이 있을 때만.</li>
-              <li>의심되면 정부24 건축물대장 열람으로 바로 확인.</li>
-            </ul>
-            <div class="mc-more">출처: 국토교통부 보도자료(2026. 9. 18.) 「부동산 중개대상물 인터넷 광고 주요 위반사례」 사례1</div>
-          </div>
-          <a class="mc-go" href="#checker" data-mc-go="default"><span>이 사례, 내 매물은 안전할까?</span><span>→ 🔍 지금 5초 무료 점검하기</span></a>
         </article>
 
         <article class="case mc-case" data-mc="ad">
           <div class="mc-top"><span class="case-no">광고 03</span><span class="mc-tag">부당 표시·광고</span><span class="mc-src official">국토교통부 공식 대표 사례 · 2026. 9. 18.</span></div>
           <h3>“융자금 없음”으로 광고했는데 등기부등본엔 근저당 12억 원 — 권리관계 거짓 표시</h3>
           <div class="case-quote">“광고에는 ‘융자금 없음’ → 등기부등본 확인 결과 12억 원 상당의 근저당권 설정”</div>
-          <div class="case-meta">
-            <div><b>사례</b>국토교통부 2026. 9. 18. 발표 대표 위반사례 ② — 안전한 매물인 것처럼 소비자를 유인한 권리관계 거짓 기재.</div>
-            <div><b>근거</b>공인중개사법 제18조의2 제4항 제2호(거짓·과장) — 시행령 별표2 과태료 기준 300만 원(법정 상한 500만 원).</div>
-            <div><b>예방</b><span class="fix">융자금·근저당·압류·임차권은 등기부등본에서 확인한 그대로 적고, 확인 전에는 ‘없음’ 표기를 쓰지 않습니다.</span></div>
-          </div>
-          <button type="button" class="mc-toggle" aria-expanded="false">✅ 핵심 예방 체크 보기 ▾</button>
-          <div class="mc-check" hidden>
-            <h4>권리관계 표기 체크</h4>
-            <ul>
-              <li>등기부등본 갑구·을구(소유권·근저당·가압류·압류)를 확인 후 기재.</li>
-              <li>“융자금 없음·전세 안전·권리 깨끗” 같은 단정 문구 금지.</li>
-              <li>임차권·확정일자·보증금 승계 여부도 함께 표시.</li>
-              <li>확인 전에는 “확인 필요”로 적고 무책임한 “없음”은 피하기.</li>
-            </ul>
-            <div class="mc-more">출처: 국토교통부 보도자료(2026. 9. 18.) 「부동산 중개대상물 인터넷 광고 주요 위반사례」 사례2</div>
-          </div>
-          <a class="mc-go" href="#checker" data-mc-go="default"><span>이 사례, 내 매물은 안전할까?</span><span>→ 🔍 지금 5초 무료 점검하기</span></a>
         </article>
 
         <article class="case mc-case" data-mc="ad">
           <div class="mc-top"><span class="case-no">광고 04</span><span class="mc-tag">거래완료·허위·미끼 매물</span><span class="mc-src official">국토교통부 공식 · 고시 제2026-345호</span></div>
           <h3>계약이 끝난 매물, 통보받고 3일 안에 안 지우면 과태료 — 거래완료·허위·미끼 매물</h3>
           <div class="case-quote">“아파트 매매 광고 274만 4,188건 중 3만 7,705건(1.37%)이 거래 후에도 방치 — 직접 계약한 공인중개사 방치 8,400건(0.31%)”</div>
-          <div class="case-meta">
-            <div><b>기준</b>공인중개사법 제18조의2 제4항 제1호(존재하지 않아 거래할 수 없는 매물) · 시행령 제17조의2 제4항 제1·2호 · 국토교통부 고시 제2026-345호(2026. 7. 3. 시행) 제5조.</div>
-            <div><b>유형</b>계약 체결 사실을 알고도 광고를 지우지 않고, 문의하는 의뢰인에게 다른 매물을 권유(미끼) / 국토교통부·지자체·등록관청으로부터 계약 체결 통보를 받고도 3일 이내 삭제하지 않은 경우 / 압류·처분금지가처분 등 처분이 제한된 매물 광고 / 권리자(매도인·임대인) 의뢰 없이 임의 광고 / 거래를 성사시킬 의사 없이 ‘미끼’로 올리는 광고.</div>
-            <div><b>모니터링</b>국토교통부 2022. 3. 29. 발표 — 실거래정보 기반 모니터링에서 네이버부동산 아파트 매매 광고 274만 4,188건 중 3만 7,705건(1.37%)이 거래 후 삭제되지 않고 방치, 이 중 직접 계약을 체결한 공인중개사 방치 8,400건(0.31%). 모니터링은 아파트(2022. 1.) → 오피스텔(2024. 1.) → 연립·다세대(2026. 2.)로 확대.</div>
-            <div><b>제재</b><span class="pen">부존재 매물 500만 원 · 중개의 대상이 될 수 없는 매물(이미 계약된 매물·통보 후 3일 미삭제·권리자 미의뢰 등) 400만 원 · 중개할 의사 없는 매물 250만 원 기준(시행령 별표2, 최대 500만 원).</span></div>
-            <div><b>예방</b><span class="fix">계약 즉시 모든 플랫폼에서 삭제(권장). 국토교통부·지자체 통보를 받으면 3일 안에 반드시 내리고, 삭제 화면·시각을 캡처해 둡니다.</span></div>
-          </div>
-          <button type="button" class="mc-toggle" aria-expanded="false">✅ 핵심 예방 체크 보기 ▾</button>
-          <div class="mc-check" hidden>
-            <h4>거래완료·허위매물 체크</h4>
-            <ul>
-              <li>한 플랫폼에서만 지우고 다른 플랫폼(당근·직방·다방)에 남기지 않기.</li>
-              <li>잔금 지연·계약 해제 협의 중이어도 계약이 체결됐다면 바로 내리기.</li>
-              <li>계약된 매물임을 알면서 광고를 남겨 두고 다른 매물을 권유하면 ‘미끼 매물’로 과태료 대상.</li>
-              <li>국토교통부·지자체·등록관청 통보를 받으면 통보일부터 3일 이내 삭제(정보통신망 통보는 동의한 경우).</li>
-              <li>매도인·임대인 의뢰 없이 다른 중개소 매물을 가져와 올리지 않기.</li>
-            </ul>
-            <div class="mc-more">출처: 국토교통부 보도자료 「포털에 올린 부동산 매물, 거래 후에도 방치하면 과태료 부과」(2022. 3. 29.) · 국토교통부 고시 제2026-345호 「부당한 중개대상물 표시·광고행위의 유형 및 기준」 제5조(2026. 7. 3. 개정 — 단순 지연 삭제만으로는 과태료를 부과하지 않고, 미끼 활용 또는 통보 후 3일 미삭제 시 부과)</div>
-          </div>
-          <a class="mc-go" href="#checker" data-mc-go="default"><span>이 사례, 내 매물은 안전할까?</span><span>→ 🔍 지금 5초 무료 점검하기</span></a>
+          <div class="mc-pen"><b>제재</b>부존재 매물 500만 원 · 중개의 대상이 될 수 없는 매물(이미 계약된 매물·통보 후 3일 미삭제·권리자 미의뢰 등) 400만 원 · 중개할 의사 없는 매물 250만 원 기준(시행령 별표2, 최대 500만 원).</div>
         </article>
 
         <article class="case mc-case" data-mc="ad spec">
           <div class="mc-top"><span class="case-no">광고 05</span><span class="mc-tag">부당 표시·광고·명시의무</span><span class="mc-src official">국토교통부 보도자료 · 2026. 11. 30.</span></div>
           <h3>대학가·업무시설 밀집지역 광고 1,428건 집중점검 — 227건(15.9%) 위법 의심 적발</h3>
           <div class="case-quote">“부당한 표시·광고 172건(75.8%) · 명시의무 위반 55건(24.2%) — 입주가능일·관리비·건축물용도·면적·교통시설 거리 거짓 기재, 관리비·가격·위반건축물 누락”</div>
-          <div class="case-meta">
-            <div><b>일시</b>2026. 11. 30. 발표(12. 1. 조간) (점검 2026. 7. 20.~8. 28. 6주간)</div>
-            <div><b>대상</b>청년층 거주 비율 상위 21개 기초지자체의 주요 대학가·업무시설 밀집지역, 다가구·다세대주택·오피스텔 표시·광고 1,428건.</div>
-            <div><b>결과</b>227건(15.9%) 위법 의심 — 입주가능일·관리비·건축물용도·면적·교통시설과의 거리 등을 거짓 기재 172건 / 관리비·가격(거래예정금액)·위반건축물 여부 등 필수 정보 누락 55건.</div>
-            <div><b>제재</b><span class="pen">플랫폼 수정·삭제 조치 + 지방정부 통보 → 과태료 등 행정처분. 부당 표시·광고 500만 원 이하, 명시의무 위반 기준 50만 원·법정 100만 원 이하.</span></div>
-            <div><b>예방</b><span class="fix">입주가능일은 세부 날짜로, 교통시설 거리는 직선거리가 아니라 실제 도보거리·도보시간으로 적습니다.</span></div>
-          </div>
-          <button type="button" class="mc-toggle" aria-expanded="false">✅ 핵심 예방 체크 보기 ▾</button>
-          <div class="mc-check" hidden>
-            <h4>원룸·오피스텔 광고 체크</h4>
-            <ul>
-              <li>입주가능일은 실제 날짜(예: 2027년 1월 15일 / 즉시입주)로 — 막연한 “입주 협의” 금지.</li>
-              <li>관리비는 실제 금액으로(정액 월 10만 원 이상이면 세부 비목별 금액까지) — “확인 어려움” 표기는 명시의무 위반.</li>
-              <li>교통시설 거리는 도보거리·도보시간 기준(직선거리만 적지 않기).</li>
-              <li>“관리비 0원”·“즉시입주” 문구는 실제와 다르면 거짓·과장.</li>
-            </ul>
-            <div class="mc-more">출처: 국토교통부 보도자료 「“즉시입주·관리비 0원”이라더니… 청년 주거밀집지 허위·과장 부동산 광고 227건 적발」(2026. 11. 30. 배포, 12. 1. 조간, 부동산소비자보호기획단)</div>
-          </div>
-          <a class="mc-go" href="#checker" data-mc-go="default"><span>이 사례, 내 매물은 안전할까?</span><span>→ 🔍 지금 5초 무료 점검하기</span></a>
+          <div class="mc-pen"><b>제재</b>플랫폼 수정·삭제 조치 + 지방정부 통보 → 과태료 등 행정처분. 부당 표시·광고 500만 원 이하, 명시의무 위반 기준 50만 원·법정 100만 원 이하.</div>
         </article>
 
         <article class="case mc-case" data-mc="spec">
-          <div class="mc-top"><span class="case-no">명시 01</span><span class="mc-tag">명시의무·필수표시</span><span class="mc-src law">공인중개사법 시행령 별표2 · 국토교통부 고시</span></div>
+          <div class="mc-top"><span class="case-no">명시 01</span><span class="mc-tag">명시의무·필수표시</span><span class="mc-src official">공인중개사법 시행령 별표2 · 국토교통부 고시</span></div>
           <h3>소재지(지번)·위반건축물·관리비 누락, 전용면적·가격·주차대수·방향·층수 오기 — 명시의무 위반 기준 50만 원</h3>
           <div class="case-quote">“시세보다 저렴한 원룸 광고에 소재지(지번)·불법 증축(위반건축물) 사실 등 중요정보 누락 → 명시의무 위반”</div>
-          <div class="case-meta">
-            <div><b>근거</b>공인중개사법 제18조의2 제1항·제2항(명시사항) · 제51조 제3항(법정 100만 원 이하) · 시행령 별표2 — 명시사항 누락 과태료 기준 50만 원(위반 1건당).</div>
-            <div><b>필수 명시</b>① 사무소명칭·소재지·연락처·등록번호·개업공인중개사 성명 ② 소재지(지번·동·층수), 가격(단일가격), 거래형태, 면적, 중개대상물 종류(건축물 용도·위반건축물 여부), 총 층수, 사용승인일, 입주가능일, 방·욕실 수, 주차대수, 관리비, 방향.</div>
-            <div><b>흔한 오기</b>전용면적 대신 공급면적·대략 숫자 적기 / 가격을 범위로 표시 / 주차대수 1대 차이 / 방향 90도 이상 차이 / 주택 외 건축물(생숙 등)을 저·중·고층으로만 표기 / 중개보조원 이름·전화번호 표시.</div>
-            <div><b>예방</b><span class="fix">건축물대장·등기부등본·실측값을 숫자 그대로 옮겨 적습니다.</span></div>
-          </div>
-          <button type="button" class="mc-toggle" aria-expanded="false">✅ 핵심 예방 체크 보기 ▾</button>
-          <div class="mc-check" hidden>
-            <h4>명시사항 체크</h4>
-            <ul>
-              <li>사무소 정보 ‘5종 세트’(명칭·소재지·연락처·등록번호·대표 성명) 빠짐없이.</li>
-              <li>가격은 범위가 아닌 단일가격으로.</li>
-              <li>면적은 제곱미터(㎡) 단위, 건축물대장 전유부분 면적.</li>
-              <li>주차대수·방향·층수·관리비·입주가능일·사용승인일은 대장 숫자와 일치.</li>
-              <li>위반건축물·미등기건물은 그대로 표기.</li>
-              <li>중개보조원 관련 사항(명함·이름·전화번호)은 표시 금지.</li>
-            </ul>
-            <div class="mc-more">출처: 국토교통부 고시 「중개대상물의 표시·광고 명시사항 세부기준」(국토교통부고시 제2024-748호, 2025. 1. 1. 시행) · 공인중개사법 시행령 별표2 · 국토교통부 보도자료(2026. 9. 18.) 사례3</div>
-          </div>
-          <a class="mc-go" href="#checker" data-mc-go="default"><span>이 사례, 내 매물은 안전할까?</span><span>→ 🔍 지금 5초 무료 점검하기</span></a>
         </article>
 
         <article class="case mc-case" data-mc="unqual">
           <div class="mc-top"><span class="case-no">무자격 01</span><span class="mc-tag">무자격·중개보조원</span><span class="mc-src official">국토교통부 공식 대표 사례 · 2026. 9. 18.</span></div>
           <h3>중개보조원·분양컨설팅 직원이 자기 연락처로 “전세 가능, 상담 환영” — 무자격 광고</h3>
           <div class="case-quote">“등록된 개업공인중개사가 아닌 분양컨설팅업체 직원이나 중개보조원이 자신의 연락처를 기재하고 ‘전세 가능, 상담 환영’ 문구로 광고”</div>
-          <div class="case-meta">
-            <div><b>사례</b>국토교통부 2026. 9. 18. 발표 대표 위반사례 ④ — 상시 모니터링에서 무자격자 광고 429건(4.6%).</div>
-            <div><b>근거</b>공인중개사법 제18조의2 제3항 위반 → 제49조 제1항 제6호의2 — 1년 이하의 징역 또는 1천만 원 이하의 벌금(제46조 제1항 제4호 신고포상금 대상). 같은 조 제1항·제2항 — 중개보조원 관련 사항·명함·이름·전화번호 명시 금지(명시의무 위반 기준 50만 원).</div>
-            <div><b>예방</b><span class="fix">매물 광고의 등록번호·성명·연락처는 반드시 그 사무소의 개업공인중개사·소속공인중개사 명의로 적습니다.</span></div>
-          </div>
-          <button type="button" class="mc-toggle" aria-expanded="false">✅ 핵심 예방 체크 보기 ▾</button>
-          <div class="mc-check" hidden>
-            <h4>광고 주체 체크</h4>
-            <ul>
-              <li>광고에 적힌 등록번호·성명이 실제 개업공인중개사인지 확인.</li>
-              <li>중개보조원 이름·휴대폰 번호를 매물 광고에 적지 않기.</li>
-              <li>분양컨설팅 업체·프리랜서가 대신 올린 매물 광고 금지.</li>
-              <li>소속공인중개사가 직접 광고할 때는 소속공인중개사임을 명시하고 연락처 추가 가능.</li>
-            </ul>
-            <div class="mc-more">출처: 국토교통부 보도자료(2026. 9. 18.) 「부동산 중개대상물 인터넷 광고 주요 위반사례」 사례4 · 국토교통부 고시 「중개대상물의 표시·광고 명시사항 세부기준」</div>
-          </div>
-          <a class="mc-go" href="#checker" data-mc-go="default"><span>이 사례, 내 매물은 안전할까?</span><span>→ 🔍 지금 5초 무료 점검하기</span></a>
         </article>
 
         <article class="case mc-case" data-mc="pen">
-          <div class="mc-top"><span class="case-no">기준 01</span><span class="mc-tag">과태료 기준·처분</span><span class="mc-src law">공인중개사법 시행령 별표2 · 2026. 8. 28. 시행</span></div>
+          <div class="mc-top"><span class="case-no">기준 01</span><span class="mc-tag">과태료 기준·처분</span><span class="mc-src official">공인중개사법 시행령 별표2 · 2026. 8. 28. 시행</span></div>
           <h3>시행령 별표2 과태료 한눈에 — 부당한 표시·광고 최대 500만 원, 명시사항 누락 기준 50만 원</h3>
           <div class="case-quote">“부존재 매물 500 · 중개의 대상이 될 수 없는 매물 400 · 거짓·과장 300 · 기만 300 · 중개할 의사 없는 매물 250 · 명시사항 누락 50 (기준금액, 단위: 만 원)”</div>
-          <div class="case-meta">
-            <div><b>부당 표시·광고</b>법 제18조의2 제4항, 최대 500만 원 — ① 존재하지 않아 거래할 수 없는 매물 500 ② 중개의 대상이 될 수 없는 매물 400 ③ 거짓·과장 표시·광고 300 ④ 기만적인 표시·광고 300 ⑤ 중개할 의사 없는 매물 250.</div>
-            <div><b>명시의무</b>법 제18조의2 제1·2항 위반 — 법정 100만 원 이하(제51조 제3항), 별표2 과태료 기준 50만 원(위반 1건당).</div>
-            <div><b>그 밖에</b>확인·설명 의무 위반 250·250·500만 원 / 등록증 등 게시 미이행 30만 원 / 명칭 미사용·옥외광고물 성명 미표기 50만 원 / 이전신고 누락 30만 원 / 휴업·폐업 신고 누락 20만 원 / 손해배상 설명·증서 미교부 30만 원 / 연수교육 미이행 20·30·50·100만 원.</div>
-            <div><b>감경·가중</b>부과권자는 과태료 금액의 1/2 범위에서 감경 또는 가중(별표2 일반기준). 자진납부 시 20% 추가 감경(질서위반행위규제법 제18조).</div>
-            <div><b>예방</b><span class="fix">5초 점검으로 위반 항목을 먼저 지우고, 남은 것은 무료 1:1 검수로 확인합니다.</span></div>
-          </div>
-          <button type="button" class="mc-toggle" aria-expanded="false">✅ 핵심 예방 체크 보기 ▾</button>
-          <div class="mc-check" hidden>
-            <h4>과태료를 줄이는 체크</h4>
-            <ul>
-              <li>한 건의 명시사항 누락도 과태료 기준 50만 원(법정 100만 원 이하) — 숫자·빈칸부터 채우기.</li>
-              <li>부당한 표시·광고는 유형별 250~500만 원 기준.</li>
-              <li>같은 위반을 반복하면 1/2 범위에서 가중될 수 있고, 최근 1년 내 2회 이상 업무정지·과태료 처분 후 또 적발되면 업무정지 6개월 기준이 적용될 수 있음(법 제39조 제1항 제12호).</li>
-              <li>통지를 받으면 의견제출·자진납부 기한 안에 소명·감경 사유를 정리.</li>
-            </ul>
-            <div class="mc-more">출처: 공인중개사법 제51조 · 시행령 별표2(2026. 8. 28. 시행) · 국토교통부 고시 제2026-345호 · 국토교통부 고시 제2024-748호. 이 모음은 공개 자료를 정리한 일반 정보이며 법률 자문이 아닙니다. 처분의 최종 내용은 처분서 원본으로 확인하세요.</div>
-          </div>
-          <a class="mc-go" href="#checker" data-mc-go="default"><span>이 사례, 내 매물은 안전할까?</span><span>→ 🔍 지금 5초 무료 점검하기</span></a>
         </article>
 
-      </div>
-      </div>
-      <div class="roll-ctrl" data-roll-ctrl hidden>
+          </div>
+        </div>
+        <div class="roll-ctrl" data-roll-ctrl hidden>
         <button type="button" class="roll-btn roll-prev" aria-label="이전 사례 보기">‹</button>
         <div class="roll-dots" data-roll-dots role="group" aria-label="사례 묶음 선택"></div>
         <span class="roll-ind" data-roll-ind>1 / 4</span>
@@ -1910,38 +1149,78 @@
       </div>
       </div>
 
-      <div class="lawbox">
-        <h3>📊 국토교통부 공식 발표 한눈에 (2026년)</h3>
-        <div class="law-row"><b>2026. 6. 19. 생숙 집중점검 — 912개소 · 광고 1,180건 중 315건(26.7%) 위법 의심</b><span>부당한 표시·광고 162건(오피스텔·공동주택·‘주거용’·‘전입 가능’) · 명시의무 위반 153건(층수 저/중/고) → 플랫폼 시정조치 + 지방정부 통보</span></div>
-        <div class="law-row"><b>2026. 9. 18. 온라인 광고 모니터링 — 10,412건 적발</b><span>상시 9,383건 + 기획 1,029건 · 부당한 표시·광고 5,201건(55.4%) · 명시의무 위반 3,753건(40.0%) · 무자격자 광고 429건(4.6%) → 지자체 통보 후 과태료·수사의뢰</span></div>
-        <div class="law-row"><b>2026. 10. 7. 생숙 불법광고 시정조치 — 108건</b><span>지도·감독 73건 · 과태료 35건 · 반복 시정조치 사업자 12명 (국토교통부 제출 모니터링 결과)</span></div>
-        <div class="law-row"><b>2026. 11. 30. 청년 주거밀집지 집중점검 — 1,428건 중 227건(15.9%) 위법 의심</b><span>입주가능일·관리비·건축물용도·면적·교통시설 거리 거짓 기재 172건(75.8%) · 관리비·가격·위반건축물 누락 55건(24.2%)</span></div>
-        <div class="law-row"><b>2026. 7. 3. 고시 제2026-345호 개정 시행</b><span>계약 체결 통보 후 3일 내 미삭제, 계약된 매물을 알고도 다른 매물 권유(미끼) 등 기준 구체화 — 단순 지연 삭제만으로는 과태료 미부과</span></div>
-        <div class="law-row"><b>⚖️ 과태료 기준 한눈에 (시행령 별표2, 2026. 8. 28. 시행)</b><span>부당한 표시·광고 부존재 500 · 중개의 대상이 될 수 없는 매물 400 · 거짓·과장 300 · 기만 300 · 중개할 의사 없는 매물 250만 원 / 명시사항 누락 50만 원 / 확인·설명 의무 위반 250·250·500만 원 / 등록증 등 게시 미이행 30만 원 — 일반기준 1/2 범위 감경·가중, 자진납부 시 20% 추가 감경(질서위반행위규제법 제18조).</span></div>
-        <p class="law-note">출처: 국토교통부 보도자료(2026. 6. 19. · 2026. 9. 18. · 2026. 11. 30.) · 국토교통부 제출 모니터링 결과(2026. 10. 7. 국회 국토교통위원회 공개) · 국토교통부 고시 제2026-345호(2026. 7. 3. 시행) · 국토교통부 고시 제2024-748호(2025. 1. 1. 시행) · 공인중개사법 시행령 별표2(2026. 8. 28. 시행) · 법제처 국가법령정보센터. 전국 공통 공식 자료만 정리했으며 특정 지역·특정 업소를 지목하지 않습니다. 이 모음은 공개 자료를 정리한 일반 정보이며 법률 자문이 아닙니다.</p>
-      </div>
-
-      <div class="mc-banner mc-banner-bottom" role="group" aria-label="무료 점검 및 일괄검수 신청">
-        <span class="mc-banner-k">📌 이 중 하나라도 내 매물에 해당된다면</span>
-        <p class="mc-banner-t">매물 1건의 표기 실수로도 과태료는 바로 나옵니다.</p>
-        <p class="mc-banner-s">올리기 전 <b>5초 무료 점검</b>은 회원가입 없이 바로, 매물이 많다면 <b>전체 매물 일괄검수 100,000원</b>(위반·보완 5건 미만이면 <b>전액 무료</b>)로 한 번에 정리하세요.</p>
-        <div class="mc-btns">
-          <a class="mc-btn gold" href="#checker">🔍 지금 5초 무료 점검하기</a>
-          <a class="mc-btn line" href="#bulk">🏢 전체 매물 일괄검수 신청하기 →</a>
-        </div>
-      </div>
-
+      <p class="legal-note">📊 국토교통부 공식 발표(2026): 6. 19. 생숙 집중점검 광고 1,180건 중 315건 위법 의심 · 9. 18. 온라인 광고 10,412건 적발 · 10. 7. 생숙 시정조치 108건(과태료 35건) · 11. 30. 청년 주거밀집지 1,428건 중 227건 위법 의심. 출처: 국토교통부 보도자료·국회 제출 자료 · 공인중개사법 시행령 별표2(2026. 8. 28. 시행) · 국토교통부 고시 제2024-748호. 이 모음은 공개 자료를 정리한 일반 정보이며 법률 자문이 아닙니다.</p>
     </div>
   </section>
 
-  <!-- ─── 08. 제작자 · 무료 1:1 검수 · 중흥앱 ─── -->
+  <!-- ④-2 전체 매물 일괄검수 (10만 원) -->
+  <section class="sec" id="bulkTop" aria-label="전체 매물 일괄검수 도전 이벤트">
+    <div class="wrap">
+      <span class="eyebrow">🏢 전체 매물 일괄검수</span>
+      <h2>내 사무소 매물 전부, 한 번에 검수</h2>
+      <div class="bulk-card" id="bulk">
+        <span class="bulk-badge">🏢 전체 매물 일괄검수 · 100,000원 (부가세 별도)</span>
+        <h3>100건 중 위반·보완 <b>5건 미만</b>이면 <b>검수비 전액 무료</b></h3>
+        <p class="bulk-lead">매물별 위반 항목·근거 법령·과태료 위험 정리표 + 바로 쓰는 안전 수정 문구를 드립니다.</p>
+
+        <div class="bulk-stat-row" role="group" aria-label="실제 누적 전수 검수 실적 — 누적 2,773건 이상, 최근 23개 업소 23전 23승">
+          <div class="bulk-stat-cell">
+            <span class="bs-num"><b data-count="2773">0</b><small>건+</small></span>
+            <span class="bs-lbl">실제 누적 전수 검수 매물</span>
+          </div>
+          <div class="bulk-stat-cell">
+            <span class="bs-num"><b data-count="23">0</b><small>전</small> <b data-count="23">0</b><small>승</small></span>
+            <span class="bs-lbl">AI 이겨라! 최근 23개 업소</span>
+          </div>
+        </div>
+        <p class="bulk-stat-note">※ 2,773건은 온라인 대결 13개 중 대상물건 건수가 표기된 11개의 실제 합계(오프라인 10건·건수 미표기 2개 제외) · 상호·인적사항 100% 익명.</p>
+
+<div class="bulk-form" id="bulkForm">
+          <div class="bulk-form-title">✍️ 접수 — 아래 3칸만 적고 버튼을 누르세요</div>
+          <div class="pay-box" id="bulkPay" role="group" aria-label="일괄검수 검수비용과 입금처 안내">
+            <div class="pay-title">💳 검수비용 <b>100,000원 (부가세 별도)</b></div>
+            <div class="pay-acct"><span class="pay-lbl">입금처</span><span class="pay-bank">우리은행</span><span class="pay-no" id="bulkAcctNo">1005-704-516027</span><span class="pay-holder">(예금주: 유옥)</span></div>
+            <div class="pay-row"><button type="button" class="pay-copy" id="bulkAcctCopy" data-acct="1005704516027">📋 계좌 복사</button><span class="pay-hint">계좌번호 숫자만 복사됩니다</span></div>
+            <p class="pay-note">※ 검수비용 100,000원은 부가세 별도 금액입니다. 위반·보완 5건 미만 시 전액 환불됩니다.</p>
+          </div>
+          <label for="bulkOffice">① 중개사무소명</label>
+          <input id="bulkOffice" class="text-input" type="text" autocomplete="organization" placeholder="예) ##공인중개사사무소">
+          <label for="bulkCount">② 네이버 매물 수 또는 매물 주소(링크)</label>
+          <input id="bulkCount" class="text-input" type="text" autocomplete="off" spellcheck="false" placeholder="예) 35건 / https://fin.land.naver.com/...">
+          <label for="bulkPhone">③ 연락처</label>
+          <input id="bulkPhone" class="text-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="예) 010-0000-0000">
+        </div>
+
+<div class="bulk-cta">
+          <a class="cta sms" id="bulkSms" href="sms:01046052925"><span>💬 문자로 일괄검수 의뢰하기</span><span>010-4605-2925</span></a>
+          <a class="cta call" href="tel:061-684-2220"><span>📞 전화로 의뢰하기</span><span>061-684-2220</span></a>
+          <a class="cta mail" id="bulkMail" href="mailto:casok@naver.com"><span>✉️ 이메일로 의뢰하기</span><span>casok@naver.com</span></a>
+          <button type="button" class="cta copy" id="bulkCopy">📋 신청 내용 복사하기</button>
+        </div>
+
+        <p class="bulk-who">👤 접수·상담: <b>장미공인중개사사무소 유옥 대표</b><br><span class="nw">📱 010-4605-2925</span> · <span class="nw">☎ 061-684-2220</span><br>✉️ <span class="nw">casok@naver.com</span></p>
+
+        <div class="rule-box">
+          <div class="rule-title">📏 투명 환불 기준</div>
+          <ul>
+            <li><b>100건 기준</b> 위반·보완 5건 미만 → <b>100,000원(부가세 별도) 전액 환불</b> (30~99건은 건수의 5%, 30건 미만은 0건)</li>
+            <li><b>입금처</b> 우리은행 1005-704-516027 (예금주: 유옥)</li>
+            <li><b>점검 항목</b> 필수 표시사항 누락 · 과장 표현 · 미완성 빈칸 표기 · 중개보조원 표기 (근거 법령과 함께 결과표로 공개)</li>
+          </ul>
+        </div>
+        <p class="legal-note">※ 신고포상금은 무등록 중개·무자격 광고 등 공인중개사법 제46조 제1항의 형벌 대상 행위에 한하여 지급됩니다(개업공인중개사의 일반 표시·광고 위반은 과태료·업무정지 대상). '전액 무료(환불)'는 위 기준 미만일 때 검수비 100,000원(부가세 별도)을 100% 돌려드리는 조건입니다. 기준일: 의뢰 시점에 게시 중인 매물 기준.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④-3 상담·문의 -->
   <section class="sec" id="contact">
     <div class="wrap">
       <div class="contact-card">
-        <div class="eyebrow">🤝 무료 1:1 검수 &amp; 중흥앱 안내</div>
+        <span class="eyebrow">📞 상담·문의</span>
         <h2>올리기 전, 한 번 더 안심하고 싶다면</h2>
-        <p class="sub">아래 전화·문자·이메일로 <b>장미공인중개사사무소 유옥 대표</b>에게 보내주시면 무료로 확인해 드립니다.</p>
-        <div class="maker-profile" aria-label="제작자 소개">
+        <p class="sub">매물 문구·전단·블로그 글을 문자나 이메일로 보내주시면 <b>장미공인중개사사무소 유옥 대표</b>가 무료로 확인해 드립니다.</p>
+<div class="maker-profile" aria-label="제작자 소개">
           <div class="mp-head"><span class="mp-badge">👥 제작자 소개</span><span class="mp-tag">실무 검수 × 법규 설계</span></div>
           <div class="mp-grid">
             <div class="mp-card">
@@ -1962,21 +1241,16 @@
             </div>
           </div>
         </div>
-        <div class="cta-stack">
+<div class="cta-stack">
           <a class="cta call" href="tel:061-684-2220"><span>📞 장미공인중개사사무소 전화 상담</span><span>061-684-2220</span></a>
           <a class="cta sms" id="smsBtn" href="sms:01046052925"><span>💬 유옥 대표 문자 상담</span><span>010-4605-2925</span></a>
           <a class="cta mail" href="mailto:casok@naver.com?subject=%EC%95%88%EC%8B%AC%EB%A7%A4%EB%AC%BC%20119%20%EB%AC%B4%EB%A3%8C%20%EA%B2%80%EC%88%98%20%EC%8B%A0%EC%B2%AD"><span>✉️ 유옥 대표 이메일</span><span>casok@naver.com</span></a>
         </div>
-        <ul class="cta-list">
-          <li><span aria-hidden="true">🔎</span><span><b>무료 1:1 검수</b> — 매물 문구·전단·블로그 글을 문자나 이메일로 보내주시면 항목별 점검 결과를 안내합니다.</span></li>
-          <li><span aria-hidden="true">💻</span><span><b>전화·화상 1:1 시연</b> — 10분 통화·화상으로 안심매물 119와 중흥앱을 직접 보여드립니다.</span></li>
-          <li><span aria-hidden="true">🎤</span><span><b>무료 특강</b> — 중개사무소·협회·교육원 대상 "공인중개사법 표시·광고 실전 특강" (법대 출신 공인중개사법·부동산학개론 10년+ 강의 왕교수 안왕섭)</span></li>
-        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ─── 09. 🤝 피클(Pickle) AI 비서 쓰시는 중개사님 · 전국 공동중개 연결망 ─── -->
+  <!-- ④-4 피클(Pickle) AI 비서 전국 공동중개 연결망 -->
   <section class="pk-sec" id="pickleNet" aria-labelledby="pkTitle">
     <div class="wrap">
       <div class="pk-card">
@@ -1985,42 +1259,14 @@
             <span class="pk-kicker">🤝 피클(Pickle) AI 비서 연결망</span>
             <span class="pk-open"><i aria-hidden="true"></i>전국 공동중개</span>
           </div>
-          <h2 class="pk-title" id="pkTitle">🤝 피클(Pickle) AI 비서 쓰시는 중개사님 · 전국 공동중개 연결망</h2>
-          <p class="pk-lead">여수·순천·광주·전국 어디서든 피클 AI 비서를 쓰시는 중개사 대표님과 <b>매물 교류 · 우미린 MGM 50:50 · 119 무료 검수</b>를 비서끼리 바로 연결합니다.</p>
+          <h2 class="pk-title" id="pkTitle">🤝 피클 AI 비서를 쓰는 중개사님 · 전국 공동중개 연결망</h2>
+          <p class="pk-lead">피클 앱에서 <span class="pk-handle-wrap"><span class="pk-handle-txt">@ahnwangseob5</span><button type="button" class="pk-copy-handle" id="pkHandleCopy" data-handle="@ahnwangseob5" aria-label="피클 핸들 @ahnwangseob5 복사">📋 복사</button></span> 남기거나 아래 원터치 신청 → 양쪽 AI 비서가 즉시 매물·분양 조건·공동중개 문의를 전달합니다.</p>
           <div class="pk-chips" aria-label="연결 혜택 3가지">
             <span class="pk-chip">🔄 매물 교류</span>
             <span class="pk-chip">🏢 우미린 MGM 50:50</span>
             <span class="pk-chip">🛡️ 119 무료 검수</span>
           </div>
-
-          <div class="pk-flow" aria-label="피클 AI 비서 연결 3단계">
-            <div class="pk-flow-head"><b>🔗 어떻게 연결되나요?</b><span>3단계 한눈에</span></div>
-            <ol class="pk-steps">
-              <li>
-                <span class="pk-num" aria-hidden="true">1</span>
-                <div class="pk-step-body">
-                  <b>내 휴대폰 연락처에 저장</b>
-                  <p><b>안왕섭 대표</b> <a href="tel:01090592925">010-9059-2925</a> 또는 <b>장미부동산 유옥 대표</b> <a href="tel:01046052925">010-4605-2925</a> 저장</p>
-                </div>
-              </li>
-              <li>
-                <span class="pk-num" aria-hidden="true">2</span>
-                <div class="pk-step-body">
-                  <b>피클 앱에서 한마디 남기기</b>
-                  <p>피클 앱에서 <span class="pk-handle-wrap"><span class="pk-handle-txt">@ahnwangseob5</span><button type="button" class="pk-copy-handle" id="pkHandleCopy" data-handle="@ahnwangseob5" aria-label="피클 핸들 @ahnwangseob5 복사">📋 복사</button></span> 남기기 (또는 아래 원터치 연결 신청) → 양쪽 AI 비서가 즉시 매물·분양 조건·공동중개 문의 전달</p>
-                </div>
-              </li>
-              <li>
-                <span class="pk-num" aria-hidden="true">3</span>
-                <div class="pk-step-body">
-                  <b>파트너 세팅 즉시 완료</b>
-                  <p><b>중흥앱·장미앱 무료 보급 + 여수 우미린 MGM 50:50 파트너 코드</b> 즉시 세팅</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <div class="pk-form">
+<div class="pk-form">
             <label for="pkOffice">중개사무소명 <small style="font-weight:700;color:#A3B6B0">(선택)</small></label>
             <input id="pkOffice" class="text-input" type="text" autocomplete="organization" placeholder="예) ##공인중개사사무소 (순천)">
             <label for="pkRegion">활동 지역 <small style="font-weight:700;color:#A3B6B0">(선택)</small></label>
@@ -2039,7 +1285,7 @@
     </div>
   </section>
 
-  <!-- ─── 10. 🏢 여수 소제지구 중흥S-클래스 우미린 — 중흥앱 프리미엄 배너 ─── -->
+  <!-- 여수 소제지구 중흥S-클래스 우미린 — 중흥앱 배너 -->
   <section class="um-sec" id="umilynnBanner" aria-labelledby="umTitle">
     <div class="wrap">
       <div class="um-card">
@@ -2053,36 +1299,24 @@
           <strong class="um-deal-num">1,000<small>만 원</small></strong>
           <span class="um-deal-note">(입주 시까지)</span>
         </div>
-        <div class="um-grid">
-          <div class="um-cell"><b><span class="um-ic" aria-hidden="true">📜</span>분양가 상한제</b></div>
-          <div class="um-cell"><b><span class="um-ic" aria-hidden="true">🔢</span>선착순 동·호 지정</b></div>
-          <div class="um-cell"><b><span class="um-ic" aria-hidden="true">💳</span>중도금 무이자</b> <small>(60% · 6회 분납)</small></div>
-          <div class="um-cell"><b><span class="um-ic" aria-hidden="true">🌊</span>바다뷰</b> <small>(오션뷰 특화)</small></div>
-        </div>
         <a class="um-cta" href="https://wangpro.kr/?src=119" target="_blank" rel="noopener">🏢 중흥앱에서 동·호수 · 실입주금 바로 확인 👉</a>
         <p class="um-law">※ 2026.4.24 입주자모집공고 기준 · 계약금 1,000만 원은 입주까지 정액이며 발코니 확장비·인지세 별도 · 중도금 무이자는 지정 금융기관 대출 알선 시 적용 · 장미공인중개사사무소(대표 유옥 · 등록번호 46130-2022-00047 · 여수시 학동북4길 7, B동 203호) · 분양 상담 유옥 팀장 <a href="tel:01046052925">010-4605-2925</a> / <a href="tel:0616842220">061-684-2220</a></p>
       </div>
     </div>
   </section>
 
-  <footer>
+<footer>
     <div class="wrap">
       <div class="foot-brand"><img class="foot-logo" src="./logo-192.png?v=119logo20261220" alt="" width="26" height="26">안심매물 119 <small>by wangpro · 공인중개사법 표시·광고 위반 사전점검</small></div>
       <div class="foot-links">
-        <a href="#shortsGallery">🎬 쇼츠 갤러리</a>
-        <a href="./ansim119_free_ebook.pdf" download="안심매물119_표시광고_보안점검_무료전자책.pdf" target="_blank" rel="noopener">📘 무료 전자책 PDF</a>
+        <a href="#shortsGallery">🎬 사례 쇼츠</a>
         <a href="#checker">⚡ 5초 사전점검</a>
+        <a href="#molitCases">🏛️ 국토부 적발 사례</a>
         <a href="#bulk">🏢 일괄검수 접수</a>
-        <a href="#quiz">🧠 실전 퀴즈</a>
-        <a href="#lawcheck">⚖️ 조문·위반 확인기</a>
-        <a href="#lawlinks">📚 법제처·판례 바로가기</a>
-        <a href="#respond">🚨 신고·소명 대응</a>
-        <a href="#faq">💬 법규 Q&amp;A</a>
-        <a href="#checklist">📋 10초 체크리스트</a>
-        <a href="#top6">⚖️ 위반 사례 TOP 6</a>
-        <a href="#contact">🤝 무료 1:1 검수</a>
+        <a href="#contact">📞 상담·문의</a>
         <a href="#pickleNet">🤝 피클 AI 비서 연결망</a>
         <a href="#umilynnBanner">🏢 우미린 중흥앱</a>
+        <a href="./ansim119_free_ebook.pdf" download="안심매물119_표시광고_보안점검_무료전자책.pdf" target="_blank" rel="noopener">📘 무료 전자책 PDF</a>
         <a href="https://wangpro.kr/pass/" target="_blank" rel="noopener">📚 공인중개사 기출 PASS</a>
         <a href="https://wangpro.kr/privacy.html" target="_blank" rel="noopener">🔒 개인정보처리방침</a>
       </div>
@@ -3287,152 +2521,6 @@
   $('sampleGood').addEventListener('click', function(){ applySample('good'); });
   if ($('sampleSusuk')) $('sampleSusuk').addEventListener('click', function(){ applySample('susuk'); });
 
-  /* ══════════ 체크리스트 ══════════ */
-  var CHECK_DATA = {
-    apt: { items: [
-      ['소재지·지번(도로명, 동·호수)을 정확히 적었다', '공인중개사법 제18조의2 ② · 시행령 제17조의2 ② 1호'],
-      ['중개대상물 종류(아파트·분양권)와 거래 형태(매매·전세·월세)를 적었다', '시행령 제17조의2 ② 4·5호'],
-      ['거래가격을 숫자로 적었다 (예: 3억 9,250만 원)', '시행령 제17조의2 ② 3호'],
-      ['전용면적·공급면적 숫자를 건축물대장과 대조했다 — 숫자 오기는 경쟁 업자 표적 신고 1순위', '시행령 제17조의2 ② 2호'],
-      ['해당 층수와 총 층수를 적었다', '시행령 제17조의2 ② 6호 가목'],
-      ['방향(남향·남동향 등)을 적었다', '시행령 제17조의2 ② 6호 다목'],
-      ['방·욕실 개수를 적었다', '시행령 제17조의2 ② 6호 다목'],
-      ['사용승인일(분양권은 입주예정일)을 적었다', '시행령 제17조의2 ② 6호 나목'],
-      ['입주가능일을 적었다', '시행령 제17조의2 ② 6호 다목'],
-      ['주차대수가 건축물대장·주차장 현황과 일치하는지 대조했다 — 1대 오기도 표적 신고 1순위', '시행령 제17조의2 ② 6호 다목'],
-      ['관리비 금액과 세부내역(일반관리비·수도·전기·난방)을 적었다', '시행령 제17조의2 ② 6호 다목'],
-      ['중개사무소 명칭·소재지·연락처·개설등록번호·대표 공인중개사 성명을 적었다', '제18조의2 ① · 시행령 제17조의2 ①'],
-      ['중개보조원(실장·팀장 등)의 성명·연락처는 적지 않았다', '제18조의2 ① 후단 · 제18조의4'],
-      ['"최고·대박·무조건·수익보장" 같은 과장·단정 표현을 뺐다', '제18조의2 ④ 2호']
-    ]},
-    shop: { items: [
-      ['소재지·지번(도로명, 호실)을 정확히 적었다', '제18조의2 ② · 시행령 제17조의2 ② 1호'],
-      ['중개대상물 종류(상가·사무실)와 거래 형태(매매·임대)를 적었다', '시행령 제17조의2 ② 4·5호'],
-      ['가격을 적었다 — 보증금·월세·권리금을 구분해서 숫자로', '시행령 제17조의2 ② 3호'],
-      ['계약면적·전용면적 숫자를 건축물대장과 대조했다 — 숫자 오기는 경쟁 업자 표적 신고 1순위', '시행령 제17조의2 ② 2호'],
-      ['해당 층수와 총 층수를 적었다', '시행령 제17조의2 ② 6호 가목'],
-      ['방향을 적었다', '시행령 제17조의2 ② 6호 다목'],
-      ['업종 제한·용도(근린생활시설 등)를 적었다', '제18조의2 ④ 3호(중요사항 누락)'],
-      ['사용승인일을 적었다', '시행령 제17조의2 ② 6호 나목'],
-      ['입주가능일을 적었다', '시행령 제17조의2 ② 6호 다목'],
-      ['주차대수가 건축물대장·주차장 현황과 일치하는지 대조했다 — 1대 오기도 표적 신고 1순위', '시행령 제17조의2 ② 6호 다목'],
-      ['관리비 금액과 세부내역을 적었다', '시행령 제17조의2 ② 6호 다목'],
-      ['중개사무소 명칭·소재지·연락처·개설등록번호·대표 공인중개사 성명을 적었다', '제18조의2 ① · 시행령 제17조의2 ①'],
-      ['중개보조원 표기와 과장·단정 표현을 뺐다', '제18조의2 ① 후단 · ④ 2호']
-    ]},
-    land: { items: [
-      ['소재지·지번과 지목(전·답·대지·임야 등)을 적었다', '제18조의2 ② · 시행령 제17조의2 ② 1호'],
-      ['거래 형태(매매 등)와 가격을 숫자로 적었다', '시행령 제17조의2 ② 3·5호'],
-      ['면적 숫자를 토지대장·건축물대장과 대조했다 — 숫자 오기는 경쟁 업자 표적 신고 1순위', '시행령 제17조의2 ② 2호'],
-      ['용도지역·용도지구를 적었다', '제18조의2 ④ 3호(중요사항 누락)'],
-      ['건폐율·용적률을 적었다', '제18조의2 ④ 3호(중요사항 누락)'],
-      ['도로 접면 상태(접면 도로 폭, 맹지 여부)를 적었다', '제18조의2 ④ 3호(중요사항 누락)'],
-      ['개발행위 제한·인허가 사항을 적었다', '제18조의2 ④ 3호(중요사항 누락)'],
-      ['소유권·권리관계(근저당 등)를 확인해 적었다', '제18조의2 ④ 2호(거짓·과장)'],
-      ['중개사무소 명칭·소재지·연락처·개설등록번호·대표 공인중개사 성명을 적었다', '제18조의2 ① · 시행령 제17조의2 ①'],
-      ['중개보조원 표기를 하지 않았다', '제18조의2 ① 후단 · 제18조의4'],
-      ['"개발확정·대박·무조건" 같은 단정 표현을 뺐다', '제18조의2 ④ 2호']
-    ]},
-    oneroom: { items: [
-      ['소재지·지번(도로명, 동·호수)을 정확히 적었다', '제18조의2 ② · 시행령 제17조의2 ② 1호'],
-      ['중개대상물 종류(원룸·단독·다가구)와 거래 형태를 적었다', '시행령 제17조의2 ② 4·5호'],
-      ['보증금·월세(또는 매매가)를 숫자로 적었다', '시행령 제17조의2 ② 3호'],
-      ['전용면적·공급면적 숫자를 건축물대장과 대조했다 — 숫자 오기는 경쟁 업자 표적 신고 1순위', '시행령 제17조의2 ② 2호'],
-      ['해당 층수와 총 층수를 적었다', '시행령 제17조의2 ② 6호 가목'],
-      ['방향을 적었다', '시행령 제17조의2 ② 6호 다목'],
-      ['방·욕실 개수를 적었다', '시행령 제17조의2 ② 6호 다목'],
-      ['사용승인일을 적었다', '시행령 제17조의2 ② 6호 나목'],
-      ['입주가능일을 적었다', '시행령 제17조의2 ② 6호 다목'],
-      ['주차대수가 건축물대장·주차장 현황과 일치하는지 대조했다 — 1대 오기도 표적 신고 1순위', '시행령 제17조의2 ② 6호 다목'],
-      ['관리비 금액과 세부내역(수도·전기·가스·인터넷 포함 여부)을 적었다', '시행령 제17조의2 ② 6호 다목'],
-      ['중개사무소 명칭·소재지·연락처·개설등록번호·대표 공인중개사 성명을 적었다', '제18조의2 ① · 시행령 제17조의2 ①'],
-      ['중개보조원 표기와 과장·단정 표현을 뺐다', '제18조의2 ① 후단 · ④ 2호']
-    ]},
-    officetel: { items: [
-      ['건축물대장 용도를 그대로 적었다 — 생활형숙박시설(숙박시설)과 오피스텔(업무시설)을 구분', '국토부 고시 제6조 4호 · 제18조의2 ②'],
-      ['생숙이면 “생활형숙박시설”을 그대로 적고 오피스텔·아파트·주거용·전입신고 가능 문구를 뺐다', '제18조의2 ④ 2호(거짓·과장)·3호(기만) — 과태료 기준 300만 원'],
-      ['생숙 매물 카테고리를 주거용(원룸·빌라·아파트)이 아닌 숙박시설로 등록했다', '국토부 생숙 인터넷 광고 모니터링 기준(2026. 6.)'],
-      ['층수를 “저·중·고층” 대신 실제 숫자로 적었다 — 생숙은 주택이 아니라 저/중/고 표기 불가', '고시 제6조 1호 다목 · 시행령 제17조의2 ②'],
-      ['소재지(지번·동·호수)를 건축물대장과 똑같이 적었다', '시행령 제17조의2 ② 1호'],
-      ['전용면적을 건축물대장 전유부분 면적과 대조했다 — 숫자 오기는 표적 신고 1순위', '시행령 제17조의2 ② 2호'],
-      ['가격·거래형태(매매·전세·월세)를 숫자로 적었다', '시행령 제17조의2 ② 3·5호'],
-      ['총 층수·해당 층수, 방향, 방·욕실 수, 사용승인일, 입주가능일, 주차대수, 관리비를 적었다', '시행령 제17조의2 ② 6호 · 고시 제6조'],
-      ['중개사무소 명칭·소재지·연락처·개설등록번호·대표 공인중개사 성명을 적었다', '제18조의2 ① · 시행령 제17조의2 ①'],
-      ['중개보조원 표기와 “최고·대박·수익보장” 과장 표현을 뺐다', '제18조의2 ① 후단 · ④ 2호'],
-      ['오피스텔로 표기하려면 용도변경 승인을 받은 매물인지, 숙박업 신고 시설이면 숙박업으로만 표기했는지 확인했다', '건축법 용도변경 · 공중위생관리법 숙박업 신고']
-    ]}
-  };
-  var CL_KEY = 'ansim119_cl_v1';
-  var curCL = 'apt';
-  var clTabs = document.querySelectorAll('.cl-tab');
-  function loadCL(){
-    try { return JSON.parse(localStorage.getItem(CL_KEY) || '{}') || {}; } catch (e){ return {}; }
-  }
-  function saveCL(o){
-    try { localStorage.setItem(CL_KEY, JSON.stringify(o)); } catch (e){}
-  }
-  function renderChecklist(type){
-    curCL = type;
-    for (var i = 0; i < clTabs.length; i++){
-      var on = clTabs[i].getAttribute('data-cl') === type;
-      clTabs[i].classList.toggle('on', on);
-      clTabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
-    }
-    var data = CHECK_DATA[type], state = loadCL(), arr = state[type] || [];
-    var html = '';
-    for (var j = 0; j < data.items.length; j++){
-      var it = data.items[j], ck = arr[j] ? ' checked' : '';
-      html += '<label class="cl-item' + (arr[j] ? ' done' : '') + '">' +
-        '<input type="checkbox" data-idx="' + j + '"' + ck + '>' +
-        '<span class="cl-box" aria-hidden="true"></span>' +
-        '<span class="cl-text"><b>' + esc(it[0]) + '</b><small>' + esc(it[1]) + '</small></span></label>';
-    }
-    $('clList').innerHTML = html;
-    updateCLProgress();
-  }
-  function updateCLProgress(){
-    var boxes = $('clList').querySelectorAll('input[type=checkbox]');
-    var done = 0, i;
-    for (i = 0; i < boxes.length; i++){
-      if (boxes[i].checked) done++;
-      var lab = boxes[i].parentNode;
-      if (lab && lab.classList) lab.classList.toggle('done', boxes[i].checked);
-    }
-    var total = boxes.length, pct = total ? Math.round(done * 100 / total) : 0;
-    $('clCount').textContent = done + ' / ' + total;
-    $('clPct').textContent = pct + '%';
-    $('clBar').style.width = pct + '%';
-    var b = $('clBanner');
-    if (total && done === total){
-      b.textContent = '✅ 모든 항목 확인 완료! 이제 안전하게 광고할 수 있습니다.';
-      b.className = 'cl-banner full';
-    } else {
-      b.textContent = '남은 항목 ' + (total - done) + '개 — 모두 확인하면 안전합니다.';
-      b.className = 'cl-banner';
-    }
-  }
-  $('clList').addEventListener('change', function(e){
-    var t = e.target;
-    if (!t || t.type !== 'checkbox') return;
-    var boxes = $('clList').querySelectorAll('input[type=checkbox]');
-    var arr = [], i;
-    for (i = 0; i < boxes.length; i++) arr.push(!!boxes[i].checked);
-    var st = loadCL();
-    st[curCL] = arr;
-    saveCL(st);
-    updateCLProgress();
-  });
-  $('clReset').addEventListener('click', function(){
-    var st = loadCL();
-    delete st[curCL];
-    saveCL(st);
-    renderChecklist(curCL);
-  });
-  for (var ct = 0; ct < clTabs.length; ct++){
-    clTabs[ct].addEventListener('click', function(){ renderChecklist(this.getAttribute('data-cl')); });
-  }
-  renderChecklist('apt');
-
   /* ══════════ 무료 10건 체험 카운터 ══════════ */
   var TRIAL_KEY = 'ansim119_trial_count_v1';
   var TRIAL_MAX = 10;
@@ -3555,437 +2643,14 @@
 (function(){
   'use strict';
 
-  /* ══════════ 공식 사이트 주소 (2026-12-19 새 창 열림 확인) ══════════ */
-  var ART18 = 'https://www.law.go.kr/LSW/lsLawLinkInfo.do?ancYnChk=0&chrClsCd=010202&lsJoLnkSeq=1004145971';
-  var ART17 = 'https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=106742';
-  var QL20 = 'https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031180281';
-  var PREC = 'https://portal.scourt.go.kr/pgp/index.on?m=PGP1011M01&l=N&c=900&searchRange=topic';
-  var REPEAT_NOTE = '🔁 반복되면 — 1년 안에 업무정지·과태료 처분을 2회 이상 받고 또 걸리면 업무정지 6개월(제39조), 3회 이상이면 개설등록 취소 심사 대상(제38조 제2항 제10호)';
 
-  var LAW_DATA = [
-    {
-      id: 'parking',
-      title: '주차대수 1대 오기·누락',
-      keys: ['주차','주차대수','주차장','주차 가능','주차가능','1대'],
-      law: '공인중개사법 제18조의2 제2항 · 시행령 제17조의2 제2항 제6호 다목',
-      lawUrl: ART17,
-      pen: '주차대수를 적지 않으면 100만 원 이하 과태료(부과기준 50만 원) · 숫자가 실제와 다르면 거짓·과장으로 300만 원(최대 500만 원)',
-      point: '주차 1대 차이는 경쟁 중개사가 가장 즐겨 신고하는 항목입니다. 건축물대장의 주차대수와 단지 전체·세대당 숫자를 섞지 않았는지 대조하세요. 실제 0대인데 1대라고 적으면 거짓, 실제 1대라도 적지 않으면 누락입니다.',
-      fix: '건축물대장(주차장 현황)의 숫자를 그대로 옮겨 적으세요. 고친 뒤에는 건축물대장 사본과 고치기 전·후 화면을 함께 보관하세요.'
-    },
-    {
-      id: 'area',
-      title: '전용·공급면적 숫자 오기·누락',
-      keys: ['면적','전용면적','공급면적','계약면적','평','평수','㎡','제곱미터'],
-      law: '공인중개사법 제18조의2 제2항 · 시행령 제17조의2 제2항 제2호',
-      lawUrl: ART17,
-      pen: '면적을 적지 않으면 100만 원 이하 과태료(부과기준 50만 원) · 실제와 다른 면적을 적으면 거짓·과장으로 300만 원(최대 500만 원)',
-      point: '전용면적과 공급면적(분양권은 계약면적)을 섞거나 소수점을 잘못 옮기는 실수가 표적 신고 1순위입니다. 네이버·교차로 등 여러 곳에 같은 매물을 올렸다면 한 곳만 고치고 나머지를 빠뜨리기 쉬우니 모든 곳을 함께 고치세요.',
-      fix: '건축물대장의 전유면적과 분양계약서의 공급·계약면적을 구분해 적으세요. 평으로 적을 때는 ㎡와 섞지 말고 하나의 기준으로 통일하세요.'
-    },
-    {
-      id: 'exaggerate',
-      title: '과장·거짓·보장 문구 (“대박·최고·무조건·수익보장”)',
-      keys: ['과장','허위','거짓','대박','최고','무조건','확정수익','수익보장','100%','반값','급매','보장','과장·허위','최고급'],
-      law: '공인중개사법 제18조의2 제4항 제2호 (거짓·과장 표시·광고)',
-      lawUrl: ART18,
-      pen: '500만 원 이하 과태료(부과기준 300만 원) · 내용이 중대해 소비자 피해가 크면 1/2 범위까지 가중(최대 500만 원)',
-      point: '가격·면적을 사실과 다르게 적거나 관리비·옵션·방향을 현저하게 과장하면 바로 제4항 제2호 대상입니다. 요즘은 국토교통부가 인터넷 광고를 직접 살펴보고(제18조의3), 경쟁 중개사의 신고도 들어옵니다.',
-      fix: '“최고·대박·무조건·확정수익·수익보장·반값”은 빼세요. 확인되는 사실과 숫자만 적고, 전망은 “예상”임과 근거(시세 기준일, 출처)를 함께 밝히세요.'
-    },
-    {
-      id: 'mgmt',
-      title: '관리비 금액·세부내역 누락',
-      keys: ['관리비','관리비 세부','일반관리비','수도','전기','난방','장기수선','관리비 고지'],
-      law: '공인중개사법 제18조의2 제2항 · 시행령 제17조의2 제2항 제6호 다목',
-      lawUrl: ART17,
-      pen: '관리비를 적지 않으면 100만 원 이하 과태료(부과기준 50만 원) · 실제보다 현저하게 낮게 적으면 거짓·과장으로 300만 원(최대 500만 원)',
-      point: '관리비는 아파트·상가·오피스텔 모두 반드시 적어야 하는 항목입니다. “관리비 문의”라고만 적으면 누락으로 볼 수 있고, 실제 고지서보다 낮게 적으면 과장 광고가 됩니다. 냉난방비가 빠진 평균 관리비를 월 관리비처럼 적는 실수도 조심하세요.',
-      fix: '관리비 고지서를 보고 “월 18만 원(일반관리비·수도·전기·난방·장기수선충당금 포함, 2026년 11월 기준)”처럼 금액·포함 항목·기준월을 함께 적으세요.'
-    },
-    {
-      id: 'blank',
-      title: '빈칸·“00동·OO호” 미완성 표기',
-      keys: ['빈칸','00동','00호','OO동','OO호','미완성','자리표시','없는 매물','존재하지','미끼'],
-      law: '공인중개사법 제18조의2 제4항 제1호(존재하지 않아 실제 거래할 수 없는 매물) · 제2호',
-      lawUrl: ART18,
-      pen: '500만 원 이하 과태료(부과기준 500만 원) · 실제로 중개할 의사 없이 올린 ‘미끼 매물’은 시행령 제17조의2 제4항 제2호로 250만 원 기준',
-      point: '“OO시 00동 급매” 같은 빈칸 표기는 실제 매물이 아닌 홍보용 글처럼 보여 바로 신고 대상이 됩니다. 계약이 끝났거나 의뢰인이 철회했는데도 남겨 둔 매물도 ‘존재하지 않거나 중개할 의사가 없는 매물’에 해당할 수 있습니다.',
-      fix: '실제 지번·동·호실만 적고, 계약·철회된 매물은 모든 사이트·블로그·밴드·당근에서 즉시 내리세요. 고객을 끌기 위한 ‘문의용 미끼 매물’은 올리지 마세요.'
-    },
-    {
-      id: 'sns',
-      title: '블로그·밴드·유튜브·당근 글도 표시·광고',
-      keys: ['블로그','밴드','유튜브','당근','카페','틱톡','인스타','쇼츠','숏츠','개인 채널','블로그·밴드','홈페이지','페이스북'],
-      law: '공인중개사법 제18조의2 제1항·제2항·제4항(인터넷 표시·광고) · 제18조의2 제3항(개업공인중개사가 아닌 자의 광고 금지) · 제18조 제1항(사무소 명칭)',
-      lawUrl: ART18,
-      pen: '명시사항 누락 100만 원 이하 과태료(기준 50만 원) · 거짓·과장 300만 원 기준 · 개업공인중개사가 아닌 사람이 광고하면 1년 이하 징역 또는 1천만 원 이하 벌금(제49조 제1항 제6호의2)',
-      point: '인터넷을 이용한 중개대상물 광고에는 어디에 올리든 제18조의2가 적용됩니다. 서울고등법원은 개업공인중개사가 아닌 사람이 홈페이지·블로그·페이스북에 부동산 매물을 올려 거래를 알선하고 보수를 받은 사안을 공인중개사법 위반으로 판단했습니다(2017.12.13. 선고 2016노3746). 개인 블로그라도 매물 글에는 사무소 정보를 빠뜨리면 안 됩니다.',
-      fix: '매물 사진·문구가 들어간 모든 글(블로그·밴드·유튜브 설명란·당근·틱톡 포함)에 사무소 명칭·소재지·연락처·등록번호·대표 공인중개사 성명과 필수 표시사항을 붙이세요. 계정 이름도 “OO공인중개사사무소”로 통일하고, 중개보조원 이름·휴대폰은 빼세요.'
-    },
-    {
-      id: 'premium',
-      title: '권리금·시세차익·수익률 단정',
-      keys: ['권리금','시세차익','수익률','수익','투자','프리미엄','상권','임대수익','시세','권리금·시세차익'],
-      law: '공인중개사법 제18조의2 제4항 제2호(거짓·과장) · 제4항 제3호·시행령 제17조의2 제4항 제3호(중요사항 은폐·축소)',
-      lawUrl: ART18,
-      pen: '500만 원 이하 과태료(부과기준 300만 원)',
-      point: '권리금·예상 임대수익·시세차익을 확정된 것처럼 적거나, 계산 근거 없이 “월 300만 원 수익 보장”처럼 쓰면 거짓·과장 표시·광고입니다. 상가 입지·유동인구·권리관계처럼 계약에 중요한 영향을 주는 사실을 빼고 좋은 점만 적으면 기만적 광고(300만 원 기준)에도 해당할 수 있습니다.',
-      fix: '권리금·보증금·월세·관리비를 구분해 실제 금액만 적고, 수익 전망은 계산 근거와 기준일을 밝혀 “예상”으로 쓰세요. “보장·확정” 표현은 빼고, 근저당·권리관계·업종 제한 같은 불리한 사실도 함께 적으세요.'
-    },
-    {
-      id: 'respond',
-      title: '“신고·소명·이의제기” 연락을 받았을 때',
-      keys: ['소명','이의신청','이의제기','과태료','신고','통지','의견제출','처분','행정처분','소명서','KISO','클린센터','소명·이의신청'],
-      law: '질서위반행위규제법 제16조(의견제출)·제20조(이의제기) · 공인중개사법 시행령 별표 2(과태료 감경 기준)',
-      lawUrl: QL20,
-      pen: '사전통지 뒤 10일 이상 의견을 낼 수 있음 · 과태료 통지에 불복하면 받은 날부터 60일 안에 서면 이의제기 · 사소한 과실·시정 노력이 인정되면 과태료 1/2 범위 감경',
-      point: '신고 뒤에는 보통 ① 지자체의 과태료 사전통지 ② 의견제출 기한 ③ 과태료 부과 통지 ④ 이의제기 순서로 진행됩니다. 잘못을 다투기보다 “언제 알았고, 얼마나 빨리 고쳤는지”를 화면 캡처로 증명하는 것이 감경에 훨씬 유리합니다. KISO 부동산매물클린관리센터는 신고 매물의 전화 확인·현장 검증을 할 수 있으므로, 전화가 오면 성실하게 응하고 삭제 화면을 남기세요.',
-      fix: '① 받은 통지서·문자·사진 보관 ② 해당 매물 전·후 화면 캡처(날짜·시간 포함) ③ 고의성 없음·즉시 시정·재발방지 4줄 소명서 작성 ④ 기한 안에 제출. 금액이 크거나 반복 신고 같거나 정식 이의제기·행정심판이 필요하면 변호사 등 법률전문가나 대한법률구조공단(국번 없이 132)에 상담하세요.',
-      noRepeat: true
-    },
-    {
-      id: 'broker',
-      title: '중개보조원(“김실장 010-…”) 표기',
-      keys: ['중개보조원','실장','팀장','과장','주임','사무장','보조원','직함','010'],
-      law: '공인중개사법 제18조의2 제1항 후단(중개보조원에 관한 사항 명시 금지) · 제18조의4(고지 의무)',
-      lawUrl: ART18,
-      pen: '광고에 중개보조원 표시 → 100만 원 이하 과태료(기준 50만 원) · 중개의뢰인에게 중개보조원임을 미리 알리지 않으면 500만 원 이하 과태료(기준 500만 원)',
-      point: '광고에 “김실장”, “박팀장” 같은 직함·개인 휴대폰 번호를 적으면 중개보조원 표시로 볼 수 있습니다. 반대로 상담 첫마디에 “중개보조원입니다”라고 밝히지 않으면 별도로 500만 원 이하 과태료 대상입니다.',
-      fix: '광고에는 개업공인중개사와 사무소 정보(명칭·소재지·연락처·등록번호·대표 성명)만 적으세요. 중개보조원은 전화·문자 상담 첫마디에 “중개보조원입니다”를 먼저 고지하고, 계약 체결·설명은 공인중개사가 직접 하세요.'
-    },
-    {
-      id: 'office',
-      title: '사무소 정보·명칭·등록번호 누락',
-      keys: ['사무소','명칭','등록번호','중개사무소','상호','대표','연락처','사무소 정보','5종','⑤종'],
-      law: '공인중개사법 제18조의2 제1항 · 시행령 제17조의2 제1항 · 제18조 제1항(사무소 명칭)',
-      lawUrl: ART18,
-      pen: '명시사항 누락 → 100만 원 이하 과태료(기준 50만 원) · 사무소 명칭에 “공인중개사사무소”·“부동산중개”를 쓰지 않으면 50만 원 기준',
-      point: '사무소 명칭·소재지·연락처·등록번호·대표 공인중개사 성명(이른바 ⑤종 세트)이 빠진 광고가 가장 흔합니다. “문의 010-…”만 적은 전단·블로그도 위반입니다. 명칭 없이 “OO부동산”으로만 쓰는 것도 명칭 규정 위반입니다.',
-      fix: '모든 광고 하단에 “OO공인중개사사무소 · 소재지 · 전화번호 · 개설등록번호 · 대표 공인중개사 성명”을 고정으로 넣으세요. 지도·전단·블로그 서명까지 같은 문구로 통일하세요.'
-    },
-    {
-      id: 'rest',
-      title: '층·방향·방·욕실·사용승인일·입주일 누락',
-      keys: ['층','층수','방향','방','욕실','사용승인','준공','입주','입주일','입주가능일','총층'],
-      law: '공인중개사법 제18조의2 제2항 · 시행령 제17조의2 제2항 제6호 가목·나목·다목',
-      lawUrl: ART17,
-      pen: '100만 원 이하 과태료(부과기준 50만 원)',
-      point: '건축물(아파트·상가·원룸·주택)을 광고할 때는 총 층수, 사용승인·준공검사일, 방향, 방·욕실 개수, 입주가능일, 주차대수, 관리비를 모두 적어야 합니다. “입주협의”나 “방향 문의”처럼 적는 것도 누락으로 볼 수 있습니다.',
-      fix: '건축물대장·등기부등본·사용승인서를 보고 항목별로 채우세요. 모르는 항목은 지어내지 말고 확인한 뒤 적으세요.'
-    }
-  ];
-
-  function esc(s){
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-  function norm(s){
-    return String(s).toLowerCase().replace(/\s+/g, '');
-  }
-  function entryById(id){
-    for (var i = 0; i < LAW_DATA.length; i++){ if (LAW_DATA[i].id === id) return LAW_DATA[i]; }
-    return null;
-  }
-  function scoreEntry(e, qn){
-    var best = 0, i, kn;
-    for (i = 0; i < e.keys.length; i++){
-      kn = norm(e.keys[i]);
-      if (!kn) continue;
-      if (kn === qn) best = Math.max(best, 100);
-      else if (qn.indexOf(kn) !== -1) best = Math.max(best, 60 + Math.min(20, kn.length));
-      else if (qn.length >= 2 && kn.indexOf(qn) !== -1) best = Math.max(best, 50 + Math.min(20, qn.length));
-    }
-    if (norm(e.title).indexOf(qn) !== -1) best = Math.max(best, 40);
-    return best;
-  }
-  function findByQuery(q){
-    var qn = norm(q), hits = [], i, sc;
-    for (i = 0; i < LAW_DATA.length; i++){
-      sc = scoreEntry(LAW_DATA[i], qn);
-      if (sc > 0) hits.push({ e: LAW_DATA[i], s: sc });
-    }
-    hits.sort(function(a, b){ return b.s - a.s; });
-    var out = [];
-    for (i = 0; i < hits.length && i < 2; i++) out.push(hits[i].e);
-    return out;
-  }
-  function cardHtml(e){
-    var h = '<div class="lf-res">';
-    h += '<div class="lf-res-head"><span class="lf-badge">확인 결과</span><h3>' + esc(e.title) + '</h3></div>';
-    h += '<div class="lf-row"><b>근거 조문</b><span>' + esc(e.law) + '</span></div>';
-    h += '<div class="lf-row pen"><b>과태료<br>· 제재</b><span>' + esc(e.pen) + '</span></div>';
-    h += '<div class="lf-row"><b>판례·처분<br>핵심</b><span>' + esc(e.point) + '</span></div>';
-    h += '<div class="lf-row fix"><b>안전하게<br>고치는 법</b><span>' + esc(e.fix) + '</span></div>';
-    if (!e.noRepeat) h += '<div class="lf-repeat">' + esc(REPEAT_NOTE) + '</div>';
-    h += '<div class="lf-links">';
-    h += '<a class="lf-link law" href="' + esc(e.lawUrl) + '" target="_blank" rel="noopener noreferrer">⚖️ 국가법령정보센터에서 조문 보기 ↗</a>';
-    h += '<a class="lf-link prec" href="' + esc(PREC) + '" target="_blank" rel="noopener noreferrer">🔎 대법원 판례 검색 ↗</a>';
-    h += '</div></div>';
-    return h;
-  }
-
-  var lawResult = document.getElementById('lawResult');
-  var lawQuery = document.getElementById('lawQuery');
-  var lawChips = document.querySelectorAll('.lf-chip');
-
-  function setChips(id){
-    for (var i = 0; i < lawChips.length; i++){
-      var on = lawChips[i].getAttribute('data-law') === id;
-      lawChips[i].classList.toggle('on', on);
-      lawChips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-  }
-  function renderList(list){
-    var h = '', i;
-    for (i = 0; i < list.length; i++){
-      if (list.length > 1) h += '<div class="lf-multi">관련 주제 ' + (i + 1) + ' / ' + list.length + '</div>';
-      h += cardHtml(list[i]);
-    }
-    lawResult.innerHTML = h;
-  }
-  function showEntry(id, label){
-    var e = entryById(id);
-    if (!e) return;
-    setChips(id);
-    if (label !== undefined && lawQuery) lawQuery.value = label;
-    lawResult.innerHTML = cardHtml(e);
-  }
-  function doLawSearch(){
-    var q = lawQuery ? lawQuery.value.replace(/^\s+|\s+$/g, '') : '';
-    if (!q){
-      setChips('');
-      lawResult.innerHTML = '<div class="lf-empty">확인할 단어를 입력하거나, 위의 버튼(주차·면적·과장…) 중 하나를 눌러 주세요.</div>';
-      return;
-    }
-    var list = findByQuery(q);
-    if (!list.length){
-      setChips('');
-      lawResult.innerHTML = '<div class="lf-empty">🔍 “' + esc(q) + '”에 맞는 주제를 찾지 못했습니다. <b>주차·면적·과장·관리비·빈칸·블로그·권리금·소명</b>처럼 한 단어로 검색해 보세요.<br><a class="lf-link prec" href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">🏛️ 국가법령정보센터에서 직접 검색 ↗</a></div>';
-      return;
-    }
-    setChips(list[0].id);
-    renderList(list);
-  }
-
-  if (lawResult && lawQuery){
-    for (var ci = 0; ci < lawChips.length; ci++){
-      lawChips[ci].addEventListener('click', function(){
-        showEntry(this.getAttribute('data-law'), this.textContent.replace(/^\s+|\s+$/g, ''));
-      });
-    }
-    var lsBtn = document.getElementById('lawSearchBtn');
-    if (lsBtn) lsBtn.addEventListener('click', doLawSearch);
-    lawQuery.addEventListener('keydown', function(ev){
-      if (ev.key === 'Enter' || ev.keyCode === 13){
-        if (ev.preventDefault) ev.preventDefault();
-        doLawSearch();
-      }
-    });
-    showEntry('parking', '주차');
-  }
-
-  /* ══════════ (3단계 전문가·공공기관 안내로 교체 — 소명 상담 문자 링크 삭제) ══════════ */
 
 })();
 </script>
 
-<script>
-(function(){
-  'use strict';
 
-  var ART18 = 'https://www.law.go.kr/LSW/lsLawLinkInfo.do?ancYnChk=0&chrClsCd=010202&lsJoLnkSeq=1004145971';
-  var ART17 = 'https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=106742';
-  var GOSI = 'https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000250356';
-  var CIRCLES = ['①', '②', '③', '④', '⑤'];
 
-  var QUIZ = [
-    {
-      level: '하', lvCls: 'low', tag: '실전 빈출 ① 과장 단어 · 빈칸 표기 (122건 중 110건)',
-      q: '“○○ 최고 입지, 최다 매물! ○○동 급매” — 이런 단어 선택은 어느 규정 위반일까요?',
-      opts: [
-        '공인중개사법 제18조의2 제4항 제2호(거짓·과장 표시·광고) — ‘○○동’ 빈칸은 같은 항 제1호(존재하지 않는 매물)에도 해당',
-        '공인중개사법 시행령 제17조의2 제2항 제2호(면적 명시 누락)만 해당',
-        '공인중개사법 제18조의2 제3항(개업공인중개사가 아닌 자의 광고)',
-        '공인중개사법 제18조 제1항(사무소 명칭)',
-        '공인중개사법 제18조의4(중개보조원 고지 의무)'
-      ],
-      ans: 0,
-      why: '‘최고·최다·무조건’ 같은 과장 단어는 제18조의2 제4항 제2호(거짓·과장 표시·광고, 부과기준 300만 원·최대 500만 원)에 해당합니다. ‘○○동’처럼 주소를 비운 빈칸 표기는 같은 항 제1호(존재하지 않는 매물, 부과기준 500만 원)에도 걸립니다. 확인되는 사실과 숫자만 적고, 실제 지번과 동·호실을 채우세요.',
-      tip: '📊 실전 적발 팁 — 전수 검수 122건 중 110건(약 90%)에서 과장 단어·빈칸·표시 누락이 나왔습니다. “최고·최다·○○동”만 먼저 찾아도 절반은 걸러집니다.',
-      point: '공인중개사법 제18조의2 제4항 제2호(부과기준 300만 원) · 제4항 제1호(부과기준 500만 원)',
-      url: ART18, urlLabel: '⚖️ 국가법령정보센터에서 제18조의2 보기'
-    },
-    {
-      level: '중', lvCls: 'mid', tag: '실전 빈출 ② 면적·관리비 임의 표기 (1,417건 중 697건)',
-      q: '전용면적 대신 공급면적만 쓰거나, 관리비·소재지 등을 자기 편한 대로 생략하거나 임의로 적었습니다. 어느 규정 위반일까요?',
-      opts: [
-        '공인중개사법 제18조의2 제2항·시행령 제17조의2 제2항 제2호·제6호 다목(면적·관리비·소재지 등 필수 명시사항 누락·임의 표기)',
-        '공인중개사법 제18조의2 제4항 제1호(존재하지 않는 매물)만 해당',
-        '공인중개사법 제18조의2 제3항(개업공인중개사가 아닌 자의 광고)',
-        '공인중개사법 제18조의4(중개보조원 고지 의무)',
-        '공인중개사법 제18조 제1항(사무소 명칭)'
-      ],
-      ans: 0,
-      why: '인터넷 광고에는 소재지·면적·가격·거래형태와 건축물의 층수·방향·방·욕실 수·입주가능일·주차대수·관리비를 모두 적어야 합니다(제18조의2 제2항, 시행령 제17조의2 제2항). 면적은 전용면적을 ㎡로 적어야 하고(국토부 고시 제6조 제2호, 건축물대장 전유부분 기준), 관리비는 비목별 금액이나 월 평균액을 적어야 합니다. 빠뜨리면 부과기준 50만 원, 실제와 다르게 적으면 300만 원 기준입니다.',
-      tip: '📊 실전 적발 팁 — 전수 검수 1,417건 중 697건(약 49%)에서 면적·관리비·소재지 등 필수 표시 누락·임의 표기가 나왔습니다. “공급면적만” 또는 “관리비 문의”는 바로 보완 대상입니다.',
-      point: '공인중개사법 제18조의2 제2항·시행령 제17조의2 제2항 제2호·제6호 다목 · 국토부 고시 제6조 제2호 → 누락 50만 원 기준 / 거짓·과장 300만 원 기준',
-      url: GOSI, urlLabel: '📏 국토부 고시 세부기준 보기'
-    },
-    {
-      level: '상', lvCls: 'high', tag: '실전 빈출 ③ 거래완료 미끼·복합 위반',
-      q: '이미 팔렸거나 존재하지 않는 매물, 또는 중개대상물 필수 명시사항이 빠진 상태로 계속 노출돼 과태료·행정처분 대상이 되는 경우는 어느 규정 위반일까요?',
-      opts: [
-        '공인중개사법 제18조의2 제4항 제1호(존재하지 않는 매물)·제2호(거짓·과장), 시행령 제17조의2 제4항 제2호(중개할 의사 없는 매물), 제18조의2 제1항·제2항(필수 명시사항 누락)이 복합 적용됩니다',
-        '제18조의2 제4항 제2호만 해당하고 제1호는 해당하지 않습니다',
-        '제18조의4(중개보조원 고지 의무) 위반입니다',
-        '제18조 제1항(사무소 명칭) 위반입니다',
-        '제18조의2 제3항(개업공인중개사가 아닌 자의 광고) 위반입니다'
-      ],
-      ans: 0,
-      why: '이미 팔렸거나 존재하지 않는 매물을 계속 노출하면 제18조의2 제4항 제1호(부과기준 500만 원)에 해당할 수 있고, 중개의뢰가 없거나 중개할 의사 없이 올린 매물은 시행령 제17조의2 제4항 제1호·제2호(400만 원·250만 원 기준)에도 걸립니다. 필수 표시사항이 빠지면 제18조의2 제1항·제2항 위반(과태료 기준 50만 원)이 더해지고, 최근 1년 이내 2회 이상 업무정지·과태료 처분을 받고 다시 과태료 대상 행위를 하면 업무정지 6개월 기준이 적용됩니다(법 제39조 제1항 제12호). 여러 규정에 겹치면 무거운 기준으로 부과됩니다.',
-      tip: '📊 실전 적발 팁 — 과태료·업무정지 사례는 대부분 “거래완료 매물 미끼”나 “○○동 빈칸”에서 시작됐습니다. 계약·철회된 매물은 모든 사이트에서 그날 바로 내리세요.',
-      point: '공인중개사법 제18조의2 제4항 제1호(500만 원 기준)·제2호, 시행령 제17조의2 제4항 제1호·제2호(400만 원·250만 원 기준), 제18조의2 제1항·제2항(50만 원 기준)',
-      url: ART18, urlLabel: '⚖️ 국가법령정보센터에서 제18조의2 보기'
-    }
-  ];
 
-  function esc(s){
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-
-  var listEl = document.getElementById('qzList');
-  var scoreEl = document.getElementById('qzScore');
-  var barEl = document.getElementById('qzBar');
-  var finalEl = document.getElementById('qzFinal');
-  if (!listEl) return;
-
-  var answered = {};
-  var correctCount = 0;
-  var answeredCount = 0;
-
-  function renderQuiz(){
-    var h = '', i, j;
-    for (i = 0; i < QUIZ.length; i++){
-      var q = QUIZ[i];
-      h += '<article class="qz" data-q="' + i + '">';
-      h += '<div class="qz-head"><span class="qz-lv ' + q.lvCls + '">[난이도 ' + q.level + ']</span><span class="qz-no">' + (i + 1) + '번 문제 · ' + esc(q.tag) + '</span></div>';
-      h += '<h3 class="qz-q">' + esc(q.q) + '</h3>';
-      h += '<div class="qz-opts">';
-      for (j = 0; j < q.opts.length; j++){
-        h += '<button type="button" class="qz-opt" data-q="' + i + '" data-o="' + j + '" aria-pressed="false"><span class="n" aria-hidden="true">' + CIRCLES[j] + '</span><span>' + esc(q.opts[j]) + '</span></button>';
-      }
-      h += '</div><div class="qz-fb-slot" id="qzFb' + i + '" aria-live="polite"></div></article>';
-    }
-    listEl.innerHTML = h;
-    if (finalEl){ finalEl.hidden = true; finalEl.innerHTML = ''; }
-  }
-
-  function updateScore(){
-    if (scoreEl) scoreEl.textContent = String(correctCount);
-    if (barEl) barEl.style.width = Math.round(answeredCount * 100 / QUIZ.length) + '%';
-  }
-
-  function answer(qi, oi){
-    var q = QUIZ[qi];
-    if (!q || Object.prototype.hasOwnProperty.call(answered, qi)) return;
-    answered[qi] = oi;
-    answeredCount++;
-    var card = listEl.querySelector('.qz[data-q="' + qi + '"]');
-    if (!card) return;
-    var btns = card.querySelectorAll('.qz-opt');
-    var k, ok;
-    for (k = 0; k < btns.length; k++){
-      ok = (k === q.ans);
-      btns[k].disabled = true;
-      if (ok) btns[k].classList.add('correct');
-      else if (k === oi) btns[k].classList.add('wrong');
-      else btns[k].classList.add('dim');
-      btns[k].setAttribute('aria-pressed', (k === oi) ? 'true' : 'false');
-    }
-    var right = (oi === q.ans);
-    if (right) correctCount++;
-    var fb = document.getElementById('qzFb' + qi);
-    if (fb){
-      fb.innerHTML = '<div class="qz-fb ' + (right ? 'ok' : 'no') + '" role="status">' +
-        '<span class="fb-title">' + (right ? '✅ 정답입니다!' : '❌ 아쉽습니다 — 정답은 ' + CIRCLES[q.ans] + '입니다') + '</span>' +
-        '<p>' + esc(q.why) + '</p>' +
-        '<p class="qz-tip">' + esc(q.tip) + '</p>' +
-        '<span class="qz-point">' + esc(q.point) + '</span><br>' +
-        '<a class="qz-link" href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer">' + esc(q.urlLabel) + ' ↗</a>' +
-        '</div>';
-    }
-    updateScore();
-    if (answeredCount === QUIZ.length) showFinal();
-  }
-
-  function showFinal(){
-    if (!finalEl) return;
-    var ico, msg, total = QUIZ.length;
-    if (correctCount === total){
-      ico = '🏆';
-      msg = total + '/' + total + ' 만점 — 왕교수급입니다! 과태료 걱정 없는 매물 광고 달인입니다. 이제 내 매물을 실제로 점검해 보세요.';
-    } else if (correctCount >= total - 1){
-      ico = '⚠️';
-      msg = correctCount + '/' + total + ' — 아슬아슬합니다! 틀린 문제의 조문을 다시 보고, 내 매물 문구를 오늘 바로 고쳐 보세요.';
-    } else {
-      ico = '🚨';
-      msg = correctCount + '/' + total + ' — 고발 위험! 아래 버튼으로 내 매물을 지금 바로 점검하세요. 이미 신고·소명 통지를 받으셨다면 변호사 등 법률전문가나 대한법률구조공단(132)에 상담하세요.';
-    }
-    finalEl.hidden = false;
-    finalEl.innerHTML = '<div class="qz-final" role="status">' +
-      '<div class="fin-top"><span class="fin-ico" aria-hidden="true">' + ico + '</span><div><div class="fin-score">총점 <b>' + correctCount + ' / ' + total + '</b></div><div class="qz-no">' + total + '문제 중 ' + correctCount + '문제 정답</div></div></div>' +
-      '<p class="fin-msg">' + esc(msg) + '</p>' +
-      '<div class="fin-btns"><button type="button" class="qz-retry" id="qzRetry">↺ 다시 풀기</button>' +
-      '<a class="qz-go" id="qzGo" href="#checker">⚡ 내 매물 5초 사전점검 하기</a></div></div>';
-    var rb = document.getElementById('qzRetry');
-    if (rb) rb.addEventListener('click', resetQuiz);
-  }
-
-  function resetQuiz(){
-    answered = {};
-    correctCount = 0;
-    answeredCount = 0;
-    renderQuiz();
-    updateScore();
-    try {
-      var secEl = document.getElementById('quiz');
-      if (secEl) secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch (e){}
-  }
-
-  listEl.addEventListener('click', function(e){
-    var btn = (e.target && e.target.closest) ? e.target.closest('.qz-opt') : null;
-    if (!btn) return;
-    var qi = parseInt(btn.getAttribute('data-q'), 10);
-    var oi = parseInt(btn.getAttribute('data-o'), 10);
-    if (isNaN(qi) || isNaN(oi)) return;
-    answer(qi, oi);
-  });
-
-  renderQuiz();
-  updateScore();
-
-})();
-</script>
-
-<script>
-(function(){
-  function openFold(sel){
-    var d = document.querySelector(sel + ' details.fold');
-    if (d) d.open = true;
-  }
-  function openHashFold(){
-    var h = location.hash;
-    if (h === '#checklist' || h === '#top6') openFold(h);
-  }
-  document.addEventListener('click', function(e){
-    var a = e.target && e.target.closest ? e.target.closest('a[href="#checklist"],a[href="#top6"]') : null;
-    if (a) openFold(a.getAttribute('href'));
-  });
-  window.addEventListener('hashchange', openHashFold);
-  openHashFold();
-})();
-</script>
 
 <script>
 /* 🎬 안심매물 119 실전 쇼츠 갤러리 — 카드 클릭 시 인앱 유튜브 쇼츠 모달 재생 */
