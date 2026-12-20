@@ -1551,8 +1551,8 @@
     background:linear-gradient(135deg,#0D3B34,#155A4C 70%,#0A2E27);border-color:var(--gold-400);color:#FFE28A;
   }
 
-  /* 🔔 알림 신청 모달이 열린 동안 하단 플로팅 위젯(비서·노래방·비교함·플레이어)이 입력칸을 가리지 않게 숨김 (2026-12-19) */
-  body.jmc-open .jmf-fabwrap, body.jmc-open .jmf-player, body.jmc-open .cmp-tray{display:none!important}
+/* 🔔 알림 신청 모달이 열린 동안 하단 플로팅 위젯(비서·비교함)이 입력칸을 가리지 않게 숨김 (2026-12-19) */
+  body.jmc-open .jmf-fabwrap, body.jmc-open .cmp-tray{display:none!important}
 
   /* JMC:END */
   /* ===== JSX 🎬 급매물 쇼츠 영상 만들기 ===== */
@@ -2020,16 +2020,14 @@ var JM_SEC = (function(){
 <style>
 </style>
 <style>
-/* ══════════ 🎉 AI 비서 · 빵빠레 · 장미 노래방 (JM_FUN style) ══════════ */
+/* ══════════ 🎉 AI 비서 · 빵빠레 (JM_FUN style) ══════════ */
 .jmf-fabwrap{position:fixed;left:10px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:10042;
   display:flex;flex-direction:column;gap:8px;align-items:flex-start;transition:transform .22s ease}
-body.jmf-player-on .jmf-fabwrap{transform:translateY(-58px)}
 .jmf-fab{border:0;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:6px;
   border-radius:999px;padding:9px 13px;font-size:12px;font-weight:900;letter-spacing:-.3px;
   box-shadow:0 10px 24px -12px rgba(4,17,15,.8);-webkit-tap-highlight-color:transparent}
 .jmf-fab:active{transform:scale(.97)}
 .jmf-fab.ai{background:linear-gradient(135deg,#12564A,#0D3B34 60%,#0A2C26);color:#FFEFC2;border:1.5px solid rgba(212,175,55,.75)}
-.jmf-fab.kj{background:linear-gradient(135deg,#C85A53,#A8433C);color:#fff;border:1.5px solid rgba(255,226,138,.55)}
 .jmf-fab i{font-style:normal;font-size:15px;line-height:1}
 .jmf-fab .dot{width:7px;height:7px;border-radius:50%;background:#7CFFB2;box-shadow:0 0 0 0 rgba(124,255,178,.7);animation:jmfPulse 2.1s infinite}
 @keyframes jmfPulse{0%{box-shadow:0 0 0 0 rgba(124,255,178,.7)}70%{box-shadow:0 0 0 7px rgba(124,255,178,0)}100%{box-shadow:0 0 0 0 rgba(124,255,178,0)}}
@@ -2116,74 +2114,10 @@ body.jmf-player-on .jmf-fabwrap{transform:translateY(-58px)}
 .jmf-popc .one.b{background:rgba(255,255,255,.12);color:#F6EFD8;border:1px solid rgba(255,255,255,.3)}
 .jmf-popc .fine{margin:10px 0 0;font-size:9px;font-weight:700;color:#A9C0B6;line-height:1.5}
 
-/* ── 노래방 ── */
-.jmf-songrow{display:flex;gap:8px;align-items:center;border:1px solid #E7DFCC;border-radius:13px;background:#fff;padding:9px 10px}
-.jmf-songrow.on{border-color:#0D3B34;box-shadow:0 0 0 2px rgba(13,59,52,.08)}
-.jmf-songrow .sico{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
-  font-size:17px;background:linear-gradient(140deg,#0D3B34,#14594B);color:#FFE9A8}
-.jmf-songrow .stx{flex:1 1 auto;min-width:0}
-.jmf-songrow .stx b{display:block;font-size:12.5px;font-weight:900;color:#182420;letter-spacing:-.3px;line-height:1.3}
-.jmf-songrow .stx i{display:block;font-style:normal;font-size:10px;font-weight:800;color:#8A8477;margin-top:2px}
-.jmf-songrow .sgo{flex:0 0 auto;border:0;background:#0D3B34;color:#FFE9C6;border-radius:9px;padding:8px 11px;
-  font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
-.jmf-songrow .sgo.mr{background:#C85A53}
-.jmf-lyric{border:1px solid #E7DFCC;border-radius:12px;background:#FFFDF8;padding:10px 12px;max-height:150px;overflow-y:auto;
-  font-size:12px;font-weight:800;color:#3F4B43;line-height:1.85;white-space:pre-line;letter-spacing:-.2px}
-.jmf-beat{display:flex;align-items:center;gap:6px;margin-top:8px}
-.jmf-beat .bd{width:11px;height:11px;border-radius:50%;background:#E2D5B4;transition:transform .08s}
-.jmf-beat .bd.on{background:#C85A53;transform:scale(1.35)}
-.jmf-recbar{display:flex;align-items:center;gap:9px;border:1.5px dashed #D8C79A;border-radius:13px;background:#FFFDF8;padding:10px 11px;margin-top:9px}
-.jmf-recbar .dot{width:10px;height:10px;border-radius:50%;background:#B7B0A0;flex:0 0 auto}
-.jmf-recbar.rec .dot{background:#D64545;animation:jmfPulse2 1s infinite}
-@keyframes jmfPulse2{0%,100%{opacity:1}50%{opacity:.25}}
-.jmf-recbar .tx{flex:1 1 auto;font-size:11.5px;font-weight:800;color:#4B5248;line-height:1.45}
-.jmf-mylist{display:grid;gap:7px;margin-top:8px}
-.jmf-myitem{border:1px solid #E7DFCC;border-radius:12px;background:#fff;padding:9px 10px}
-.jmf-myitem .hd{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.jmf-myitem .hd b{font-size:12px;font-weight:900;color:#182420}
-.jmf-myitem .hd .tag{font-size:9.5px;font-weight:900;border-radius:999px;padding:3px 8px;background:#EFE9D9;color:#6B6A60}
-.jmf-myitem .hd .tag.priv{background:#E7F0EA;color:#0B6B4F}
-.jmf-myitem .hd .tag.pend{background:#FBF0D8;color:#8A6216}
-.jmf-myitem .hd .tag.pub{background:#E4F2E8;color:#0B6B4F}
-.jmf-myitem .hd .tag.rep{background:#FBE4E1;color:#A8433C}
-.jmf-myitem .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-.jmf-myitem .acts button{border:1.5px solid #DCCFAE;background:#fff;color:#3F4B43;border-radius:9px;padding:7px 10px;
-  font-family:inherit;font-size:11px;font-weight:900;cursor:pointer}
-.jmf-myitem .acts button.del{border-color:#E8C4BE;color:#A8433C}
-.jmf-myitem .acts button.pub{border-color:#0D3B34;background:#0D3B34;color:#FFE9C6}
-.jmf-serv{display:grid;gap:6px;margin-top:8px}
-.jmf-serv label{display:flex;gap:7px;align-items:flex-start;border:1.5px solid #E7DFCC;border-radius:11px;background:#fff;
-  padding:9px 10px;font-size:10.5px;font-weight:700;line-height:1.55;color:#4B5248;cursor:pointer}
-.jmf-serv label.on{border-color:#C85A53;background:#FDF4F2}
-.jmf-serv input{margin-top:2px;flex:0 0 auto}
-.jmf-credit{margin:9px 0 0;font-size:9.5px;font-weight:800;color:#8A8477;line-height:1.55;text-align:center}
-.jmf-credit b{color:#0B6B4F}
-
-/* ── 미니 플레이어 ── */
-.jmf-player{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:10041;
-  background:linear-gradient(140deg,#0B3229,#0D3B34 60%,#145045);border-top:1.5px solid rgba(212,175,55,.7);
-  color:#F6EFD8;box-shadow:0 -12px 28px -18px rgba(2,14,12,.95);transform:translateY(130%);
-  transition:transform .26s cubic-bezier(.2,.9,.3,1)}
-.jmf-player.on{transform:none}
-.jmf-player .pin{display:flex;align-items:center;gap:8px;padding:8px 11px}
-.jmf-player .pico{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
-  font-size:15px;background:rgba(255,255,255,.1);border:1px solid rgba(212,175,55,.45)}
-.jmf-player .ptx{flex:1 1 auto;min-width:0}
-.jmf-player .ptx b{display:block;font-size:11.5px;font-weight:900;color:#FFEFC2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jmf-player .ptx i{display:block;font-style:normal;font-size:9.5px;font-weight:700;color:#B9CCC4;margin-top:1px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jmf-player .pbtn{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;font-size:14px;
-  background:rgba(255,255,255,.14);color:#FFEFC2;font-family:inherit;font-weight:900;line-height:1}
-.jmf-player .pbtn.main{background:linear-gradient(180deg,#F5E7B4,#D4AF37);color:#0A302B;width:38px;height:38px}
-.jmf-player .pbtn:active{transform:scale(.95)}
-.jmf-player .pprog{height:3px;background:rgba(255,255,255,.14)}
-.jmf-player .pprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D4AF37,#F5E7B4)}
-
 </style>
 <style id="j4-style">
 /* ══════════ ✨ 고객편의 4종 (비교함·지도·대출계산기·투어) 2026-12-18 ══════════ */
 .cmp-tray{position:fixed;left:auto;right:10px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:10043;display:block;padding:0;pointer-events:auto;transition:transform .22s ease}
-body.jmf-player-on .cmp-tray{transform:translateY(-58px)}
 .cmp-fab{display:flex;align-items:center;gap:5px;border:1.5px solid rgba(212,175,55,.85);cursor:pointer;font-family:inherit;
   background:linear-gradient(135deg,#0D3B34,#155A4C 60%,#0B332C);color:#FFE28A;border-radius:999px;padding:9px 13px;
   font-size:12px;font-weight:900;letter-spacing:-.3px;box-shadow:0 10px 24px -12px rgba(4,17,15,.8);white-space:nowrap}
@@ -2540,8 +2474,8 @@ window.OFFICE_CONFIG = {
     .hsz-slim-meta{font-size:10.5px}
     .hsz-slim-go{font-size:14px}
   }
-  /* 매물표 모달이 열려 있는 동안에는 하단 플로팅 위젯(비서·노래방·비교함·플레이어)을 숨겨 목록을 가리지 않게 한다 */
-  body.hszm-open .jmf-fabwrap, body.hszm-open .jmf-player, body.hszm-open .cmp-tray{display:none!important}
+/* 매물표 모달이 열려 있는 동안에는 하단 플로팅 위젯(비서·비교함)을 숨겨 목록을 가리지 않게 한다 */
+  body.hszm-open .jmf-fabwrap, body.hszm-open .cmp-tray{display:none!important}
 
   /* ── 단지·동별 일목요연 매물표 모달 ── */
   .hszm-ov{position:fixed;inset:0;z-index:120;display:flex;align-items:stretch;justify-content:center;
@@ -4993,7 +4927,51 @@ window.OFFICE_CONFIG = {
     background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.45);font-size:10.5px;font-weight:900;color:#FFE9A8}
   .law-footbox .law-foot-cnt b{color:#FFF7E2}
   @media(max-width:420px){.law-foot-wrap{padding:12px 12px 0}.law-footbox{padding:11px 12px}.law-footbox p{font-size:11px}}
+  /* ══════════ 🛍️ 왕교수 픽 · 오늘의 인기 쇼핑템 (2026-12-21) ══════════ */
+  .shop-pick-wrap{margin:18px auto 0;padding:0 16px}
+  .shop-pick{position:relative;border-radius:22px;padding:16px 14px 14px;background:radial-gradient(120% 120% at 100% 0%,rgba(212,175,55,.28),transparent 55%),linear-gradient(155deg,#11543F 0%,#0D3B34 48%,#082923 100%);border:1.5px solid rgba(212,175,55,.66);box-shadow:0 18px 36px -24px rgba(8,41,35,.72);color:#F6F1E2;overflow:hidden}
+  .shop-pick::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(212,175,55,.05) 0 1px,transparent 1px 14px);pointer-events:none}
+  .shop-pick>*{position:relative;z-index:1}
+  .shop-pick-kicker{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:linear-gradient(145deg,#FBEAAD,#D4AF37);color:#082923;font-size:11px;font-weight:900;letter-spacing:-.01em;line-height:1.3}
+  .shop-pick h2{margin:7px 0 3px;font-size:20px;font-weight:900;letter-spacing:-.04em;line-height:1.25;color:#FFF4D2;word-break:keep-all}
+  .shop-pick-sub{margin:0 0 12px;font-size:12px;font-weight:700;color:#C7DBD1;line-height:1.5;word-break:keep-all}
+  .shop-pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .shop-pick-card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;text-decoration:none;background:#FFFDF8;border:1px solid rgba(212,175,55,.55);box-shadow:0 8px 16px -12px rgba(0,0,0,.6);-webkit-tap-highlight-color:transparent}
+  .shop-pick-card:active{transform:scale(.985)}
+  .shop-pick-card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff;display:block}
+  .shop-pick-card .sp-body{display:flex;flex-direction:column;gap:3px;padding:7px 7px 8px;flex:1}
+  .shop-pick-card .sp-name{font-size:10.5px;font-weight:900;color:#12211D;line-height:1.32;letter-spacing:-.02em;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.64em}
+  .shop-pick-card .sp-price{margin-top:auto;font-size:12.5px;font-weight:900;color:#A8433C;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .shop-pick-all{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:12px;min-height:48px;padding:11px 12px;border-radius:14px;text-decoration:none;background:linear-gradient(135deg,#FBEAAD 0%,#F1D27A 30%,#D4AF37 70%,#C0972A 100%);color:#082923;font-size:14px;font-weight:900;letter-spacing:-.02em;text-align:center;box-shadow:0 10px 20px -12px rgba(0,0,0,.8)}
+  .shop-pick-all:active{transform:translateY(1px)}
+  .shop-pick-disc{margin:9px 2px 0;font-size:10.5px;font-weight:700;color:#B4CBC3;line-height:1.55;word-break:keep-all}
+  @media(max-width:350px){.shop-pick{padding:14px 11px 12px}.shop-pick-card .sp-name{font-size:10px}.shop-pick-card .sp-price{font-size:11.5px}.shop-pick-all{font-size:13px}}
 </style>
+<!-- ══════════ 🛍️ 왕교수 픽 · 오늘의 인기 쇼핑템 (SHOP-PICK:START) ══════════ -->
+<div class="shop-pick-wrap" id="shopPick">
+  <section class="shop-pick" aria-labelledby="shopPickTitle">
+    <span class="shop-pick-kicker">🛍️ 왕교수 픽</span>
+    <h2 id="shopPickTitle">오늘의 인기 쇼핑템</h2>
+    <p class="shop-pick-sub">매일 인기 상품을 업데이트해요. 카드를 누르면 전체 쇼핑몰로 이동합니다.</p>
+    <div class="shop-pick-grid">
+      <a class="shop-pick-card" href="https://wangpro.kr/shop/?src=jangmi" target="_blank" rel="noopener" aria-label="바리스타룰스 오르조 블랙 1L×12 20,610원 — 쇼핑몰에서 보기">
+        <img src="photos/shop_baristarules_orzo.jpg?v=20261221" alt="바리스타룰스 오르조 블랙 1L×12" width="360" height="360" loading="lazy" decoding="async">
+        <span class="sp-body"><span class="sp-name">바리스타룰스 오르조 블랙 1L×12</span><span class="sp-price">₩20,610</span></span>
+      </a>
+      <a class="shop-pick-card" href="https://wangpro.kr/shop/?src=jangmi" target="_blank" rel="noopener" aria-label="벤션 10000mAh 미니 고속 보조배터리 22.5W 44,900원 — 쇼핑몰에서 보기">
+        <img src="photos/shop_vention_powerbank.jpg?v=20261221" alt="벤션 10000mAh 미니 고속 보조배터리 22.5W" width="360" height="360" loading="lazy" decoding="async">
+        <span class="sp-body"><span class="sp-name">벤션 10000mAh 미니 고속 보조배터리 22.5W</span><span class="sp-price">₩44,900</span></span>
+      </a>
+      <a class="shop-pick-card" href="https://wangpro.kr/shop/?src=jangmi" target="_blank" rel="noopener" aria-label="DOCO 초고속 헤어드라이기 110,000rpm 37,475원 — 쇼핑몰에서 보기">
+        <img src="photos/shop_doco_dryer.jpg?v=20261221" alt="DOCO 초고속 헤어드라이기 110,000rpm" width="360" height="360" loading="lazy" decoding="async">
+        <span class="sp-body"><span class="sp-name">DOCO 초고속 헤어드라이기 110,000rpm</span><span class="sp-price">₩37,475</span></span>
+      </a>
+    </div>
+    <a class="shop-pick-all" href="https://wangpro.kr/shop/?src=jangmi" target="_blank" rel="noopener">🛍️ 왕교수 픽 쇼핑몰 전체 보기 (/shop/) →</a>
+    <p class="shop-pick-disc">※ 본 페이지에는 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 제공받을 수 있습니다. 가격·재고는 판매처 기준 시점에 따라 달라질 수 있습니다.</p>
+  </section>
+</div>
+<!-- ══════════ 🛍️ 왕교수 픽 · 오늘의 인기 쇼핑템 (SHOP-PICK:END) ══════════ -->
 <div class="wrap law-foot-wrap">
   <div class="law-footbox" id="lawFootBox" aria-label="표시·광고 법령 및 비대면 확인 안내">
     <p class="law-foot-l1">⚖️ <b>표시·광고 법령 안내</b> — 의뢰 관계가 확인된 매물만 게시하며, 모든 매물에 <b>관리비(세부내역)·사용승인일·주차·방/욕실·입주가능일</b>과 확인일·매물번호를 함께 표시하고, 문의·상담은 이 앱의 중개사무소로 안내합니다.</p>
@@ -15339,7 +15317,6 @@ window.JMADM = (function(){
       '<button type="button" class="jmadm-tab" data-tab="vid">📺 영상 비공개 <em id="jmadmVidCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="w3">🎯 급매 3파전 <em id="jmadmW3Cnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="crm">👤 고객관리 <em id="jmadmCrmCnt">0</em></button>' +
-      '<button type="button" class="jmadm-tab" data-tab="kj">🎤 노래방 검수 <em id="jmadmKjCnt">0</em></button>' +
       '<button type="button" class="jmadm-tab" data-tab="sg">🧬 자그룹 생성</button>' +
       '<button type="button" class="jmadm-tab" data-tab="ps">👥 파트너 링크</button>' +
       '<button type="button" class="jmadm-tab" data-tab="sync">📤 반영·영업자료</button>' +
@@ -16112,7 +16089,6 @@ window.JMADM = (function(){
       '<div class="jmadm-view" id="jmadmViewRev" hidden><div id="jmrevRoot"></div></div>' +
       '<div class="jmadm-view" id="jmadmViewW3" hidden><div id="jmw3Root"></div></div>' +
       '<div class="jmadm-view" id="jmadmViewCrm" hidden><div id="jmcrmRoot"></div></div>' +
-      '<div class="jmadm-view" id="jmadmViewKj" hidden><div id="jmkjRoot"></div></div>' +
       '<div class="jmadm-view" id="jmadmViewSg" hidden></div>' +
       '<div class="jmadm-view" id="jmadmViewPs" hidden><div id="jmpsRoot"></div></div>' +
       '</div>' +
@@ -16427,7 +16403,6 @@ window.JMADM = (function(){
     if ($("jmadmViewRev")) $("jmadmViewRev").hidden = (A.tab !== "rev");
     if ($("jmadmViewW3")) $("jmadmViewW3").hidden = (A.tab !== "w3");
     if ($("jmadmViewCrm")) $("jmadmViewCrm").hidden = (A.tab !== "crm");
-    if ($("jmadmViewKj")) $("jmadmViewKj").hidden = (A.tab !== "kj");
     if ($("jmadmViewSg")) $("jmadmViewSg").hidden = (A.tab !== "sg");
     if ($("jmadmViewPs")) $("jmadmViewPs").hidden = (A.tab !== "ps");
     if (A.tab === "list") paintList();
@@ -16440,7 +16415,6 @@ window.JMADM = (function(){
     if (A.tab === "rev" && window.JMREV) window.JMREV.paint();
     if (A.tab === "w3" && window.JMW3) window.JMW3.paint();
     if (A.tab === "crm" && window.JMCRM) window.JMCRM.paint();
-    if (A.tab === "kj" && window.JMKJ) window.JMKJ.paint();
     if (A.tab === "sg" && window.WANGPRO_SG) window.WANGPRO_SG.paint();
     if (A.tab === "ps") paintPs();
     if (A.tab === "form") paintGuard();
@@ -21872,17 +21846,12 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
 
 
 
-<!-- ══════════ 🎉 빵빠레 · AI 비서 · 장미 노래방 (JM_FUN:START) ══════════
+<!-- ══════════ 🎉 빵빠레 · AI 비서 (JM_FUN:START) ══════════
      · 빵빠레 : 오늘 장미 + 협력 매물판 통합 접수 카운터(본사 비공개 웹앱 집계 · 실패 시 이 기기 카운트)
-     · AI 비서 : 외부 유료 AI 키 없이 화면 안에서만 답하는 스마트 응답 엔진(공개 매물 추천·분양·대출·세금)
-     · 노래방 : 자체 AI 제작곡(저작권 안전) + 비공개 녹음(이 기기) + 서약 3종 후 관리자 검수 + 플로팅 미니 플레이어
-     · 개인정보: 녹음 파일은 이 기기(IndexedDB)에만 저장되고 서버로 올라가지 않습니다. -->
+     · AI 비서 : 외부 유료 AI 키 없이 화면 안에서만 답하는 스마트 응답 엔진(공개 매물 추천·분양·대출·세금) -->
 <div class="jmf-fabwrap" id="jmfFab">
   <button class="jmf-fab ai" type="button" id="jmfAiBtn" aria-haspopup="dialog" aria-controls="jmfAiOv">
     <i>💬</i><span>AI 비서 상담</span><span class="dot" aria-hidden="true"></span>
-  </button>
-  <button class="jmf-fab kj" type="button" id="jmfKjBtn" aria-haspopup="dialog" aria-controls="jmfKjOv">
-    <i>🎤</i><span>장미 노래방</span>
   </button>
 </div>
 
@@ -21908,34 +21877,6 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
   </div>
 </div>
 
-<!-- 🎤 장미 노래방 -->
-<div class="jmf-ov" id="jmfKjOv" role="dialog" aria-modal="true" aria-labelledby="jmfKjTitle" hidden>
-  <div class="jmf-card">
-    <div class="jmf-head">
-      <span class="h-ico" aria-hidden="true">🎤</span>
-      <div>
-        <b id="jmfKjTitle">🎤 장미 노래방</b>
-        <small>저작권 걱정 없는 자체 AI 제작곡 · 매물 보면서 계속 들을 수 있어요</small>
-      </div>
-      <button class="jmf-x" type="button" id="jmfKjClose" aria-label="닫기">✕</button>
-    </div>
-    <div class="jmf-body" id="jmfKjBody"></div>
-  </div>
-</div>
-
-<!-- 🎵 플로팅 미니 플레이어 -->
-<div class="jmf-player" id="jmfPlayer" role="region" aria-label="노래 미니 플레이어">
-  <div class="pin">
-    <span class="pico" aria-hidden="true">🎵</span>
-    <div class="ptx"><b id="jmfPlTitle">장미 노래방</b><i id="jmfPlSub">곡을 고르면 여기서 계속 재생됩니다</i></div>
-    <button class="pbtn main" type="button" id="jmfPlPlay" aria-label="재생·일시정지">▶</button>
-    <button class="pbtn" type="button" id="jmfPlNext" aria-label="다음 곡">⏭</button>
-    <button class="pbtn" type="button" id="jmfPlClose" aria-label="플레이어 닫기">✕</button>
-  </div>
-  <div class="pprog"><i id="jmfPlBar"></i></div>
-</div>
-<audio id="jmfAudio" preload="none" playsinline></audio>
-
 <!-- 🎉 빵빠레 -->
 <div class="jmf-pop" id="jmfPop" role="alertdialog" aria-modal="true" aria-labelledby="jmfPopTitle" hidden>
   <div class="jmf-popc">
@@ -21950,14 +21891,13 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
     <p class="fine" id="jmfPopFine">집계 기준: 본사 비공개 웹앱(장미·24·카카오 통합) · 개인정보는 전송하지 않습니다.</p>
   </div>
 </div>
-<!-- ══════════ 🎉 빵빠레 · AI 비서 · 장미 노래방 (JM_FUN:HTML:END) ══════════ -->
+<!-- ══════════ 🎉 빵빠레 · AI 비서 (JM_FUN:HTML:END) ══════════ -->
 
 <script>
-/* ══════════ 🎉 빵빠레 · 💬 AI 비서 · 🎤 장미 노래방 (JM_FUN:JS:START) ══════════
+/* ══════════ 🎉 빵빠레 · 💬 AI 비서 (JM_FUN:JS:START) ══════════
    · 외부 유료 AI 키 0원 — 답변은 이 화면 안의 스마트 응답 엔진이 만듭니다.
    · 접수 집계는 본사 비공개 웹앱(vipEndpoint, 이름·연락처 없이 앱구분·종류만)으로 보내고,
-     실패·오프라인이면 이 기기 카운트로 안내합니다.
-   · 녹음 파일은 이 기기 IndexedDB에만 저장됩니다(서버 전송 없음). */
+     실패·오프라인이면 이 기기 카운트로 안내합니다. */
 (function(){
   "use strict";
 
@@ -21969,7 +21909,6 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
   var TEL   = TELTX.replace(/[^0-9]/g, "");
   var SITE  = CFG.siteRoot || "https://wangpro.kr/jangmi/";
   var EP    = CFG.vipEndpoint || "";
-  var SONG_BASE = "https://wangpro.kr/jangmi/songs/";
   var APPID = (function(){
     var p = String((location && location.pathname) || "");
     if (p.indexOf("/24/") >= 0) return "24";
@@ -22384,11 +22323,11 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
       aiChips(["3억 예산 웅천 84㎡", "우미린 분양", "대출·취득세"]);
       return;
     }
-    /* 노래방 */
-    if (/노래|karaoke|노래방/.test(q)){
-      aiSay("🎤 <b>장미 노래방</b>이 앱에 있어요! 저희가 직접 만든 <b>저작권 안전 AI 창작곡</b>(여수 장미 응원 트로트 · 여수 밤바다 힐링곡)으로 부를 수 있고, " +
-        "녹음은 <b>🔒 나 혼자 듣기</b>로 이 기기에만 저장됩니다. 왼쪽 아래 <b>🎤 장미 노래방</b> 버튼을 눌러 보세요.<br>" +
-        "노래를 틀어 놓고도 매물 검색·비교가 그대로 됩니다(작은 미니 플레이어)." + CTA);
+    /* 쇼핑 */
+    if (/쇼핑|인기템|특가|직구|꿀템/.test(q)){
+      aiSay("🛍️ <b>왕교수 픽 · 오늘의 인기 쇼핑템</b>은 이 화면 아래 <b>🛍️ 왕교수 픽</b> 섹션과 <b>wangpro.kr/shop/</b>에서 볼 수 있어요!<br>" +
+        "· 오늘의 대표 3종: 바리스타룰스 오르조 블랙 1L×12 · 벤션 미니 고속 보조배터리 · DOCO 초고속 헤어드라이기<br>" +
+        "· 카드나 버튼을 누르면 전체 쇼핑몰로 이동합니다." + CTA);
       return;
     }
     /* 쇼츠·사진 */
@@ -22632,489 +22571,6 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
   }
 
   /* ══════════════════════════════════════════════════════════════
-     ④ 🎤 장미 노래방
-     ══════════════════════════════════════════════════════════════ */
-  var SONGS = [
-    { id: "trot",    ico: "🌹", title: "여수 장미부동산 응원 트로트", sub: "신나는 트로트 · 자체 AI 창작곡", file: "jangmi_trot.mp3",    mr: "jangmi_trot_mr.mp3",    bpm: 118,
-      lyr: "여수 바다 해 뜨는 아침\n장미꽃 활짝 피는 동네\n웅천 소호 학동 죽림\n내 집 마련 꿈을 찾아 왔네\n\n장미부동산 믿어요 얼씨구\n공일 육팔 사 이이이공 좋다\n매매 전세 분양권까지\n유옥 대표가 책임져요\n\n급매 매물 쇼츠로 보고\n사주 궁합까지 맞춰 보니\n오늘 계약 내일 입주\n웃음꽃이 활짝 피네\n\n장미부동산 믿어요 얼씨구\n공일 육팔 사 이이이공 좋다\n여수 장미 장미 장미\n우리 모두 부자 되세" },
-    { id: "ballad", ico: "🌙", title: "여수 밤바다 내 집 마련 힐링곡", sub: "잔잔한 어쿠스틱 발라드 · 자체 AI 창작곡", file: "jangmi_ballad.mp3", mr: "jangmi_ballad_mr.mp3", bpm: 72,
-      lyr: "여수 밤바다 불빛이 번져\n작은 창가에 내 집 하나\n오늘도 한 걸음 적립해 두면\n어느 봄엔 내 이름 석 자\n\n천천히 가도 괜찮아\n복리는 기다림을 이기니까\n여수 장미부동산 함께 걸어요\n내 집 마련 그날까지\n\n비 오는 날엔 차 한 잔에\n실거래 표를 들여다보네\n조급한 마음 반쯤 내려놓으면\n좋은 집이 먼저 손 흔드네\n\n천천히 가도 괜찮아\n복리는 기다림을 이기니까\n여수 장미부동산 함께 걸어요\n내 집 마련 그날까지" }
-  ];
-  var K_RECS = "jangmi_kj_recs_v1";
-  var kj = { cur: -1, mr: true, beatOn: false, beatTimer: null, beatStep: 0, rec: null, chunks: [], stream: null, recSong: null, started: 0 };
-
-  function playlist(){ return [0, 1]; }   /* 곡 index */
-  function tracks(){
-    var out = [];
-    SONGS.forEach(function(s, i){
-      out.push({ key: s.id + "-v", ico: s.ico, title: s.title, sub: s.sub, src: SONG_BASE + s.file, song: i, mr: false });
-      out.push({ key: s.id + "-mr", ico: "🎼", title: s.title + " (반주 MR)", sub: "노래방 반주 · 자막 보고 부르세요", src: SONG_BASE + s.mr, song: i, mr: true });
-    });
-    return out;
-  }
-  function audio(){ return $("jmfAudio"); }
-  function playerBar(){
-    var p = $("jmfPlayer");
-    return p;
-  }
-  function setPlayer(o){
-    var p = playerBar();
-    if (!p) return;
-    p.classList.toggle("on", !!o.on);
-    document.body.classList.toggle("jmf-player-on", !!o.on);
-    var t = $("jmfPlTitle"), s = $("jmfPlSub"), b = $("jmfPlPlay");
-    if (t && o.title) t.textContent = o.title;
-    if (s && o.sub != null) s.textContent = o.sub;
-    if (b) b.textContent = o.playing ? "⏸" : "▶";
-  }
-  function playTrack(idx, autoplay){
-    var T = tracks();
-    if (!T.length) return;
-    idx = (idx + T.length) % T.length;
-    kj.cur = idx;
-    var a = audio();
-    if (!a) return;
-    a.src = T[idx].src;
-    a.load();
-    setPlayer({ on: true, title: T[idx].title, sub: T[idx].sub, playing: false });
-    if (autoplay !== false){
-      var pr = a.play();
-      if (pr && pr.catch) pr.catch(function(){ setPlayer({ on: true, title: T[idx].title, sub: "재생 버튼을 한 번 더 눌러 주세요", playing: false }); });
-    }
-    kjPaint();
-  }
-  function togglePlay(){
-    var a = audio();
-    if (!a) return;
-    if (kj.cur < 0 || !a.src) { playTrack(0); return; }
-    if (a.paused){ var pr = a.play(); if (pr && pr.catch) pr.catch(function(){}); }
-    else a.pause();
-  }
-  function closePlayer(){
-    var a = audio();
-    if (a){ try { a.pause(); } catch(e){} a.removeAttribute("src"); a.load(); }
-    kj.cur = -1;
-    setPlayer({ on: false, playing: false });
-    kjPaint();
-  }
-
-  /* 녹음 목록 */
-  function recLoad(){
-    var a = lsJson(K_RECS, []);
-    return Array.isArray(a) ? a : [];
-  }
-  function recSave(a){ lsSet(K_RECS, JSON.stringify(a)); }
-  function recFind(id){ var a = recLoad(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
-  function recUpdate(id, patch){
-    var a = recLoad();
-    for (var i = 0; i < a.length; i++) if (a[i].id === id){ for (var k in patch) if (Object.prototype.hasOwnProperty.call(patch, k)) a[i][k] = patch[k]; }
-    recSave(a);
-  }
-  function recRemove(id){
-    var a = recLoad().filter(function(x){ return x.id !== id; });
-    recSave(a);
-    idbDel(id).catch(function(){});
-  }
-  function statusTag(st){
-    if (st === "public") return '<span class="tag pub">🌐 전체 공개</span>';
-    if (st === "pending") return '<span class="tag pend">⏳ 검수 대기</span>';
-    if (st === "reported") return '<span class="tag rep">🚨 신고 접수</span>';
-    if (st === "rejected") return '<span class="tag">반려</span>';
-    return '<span class="tag priv">🔒 나 혼자 듣기</span>';
-  }
-
-  /* IndexedDB */
-  var IDB = null, IDB_FAIL = false;
-  function idbOpen(){
-    return new Promise(function(res, rej){
-      if (IDB) return res(IDB);
-      if (IDB_FAIL || !window.indexedDB) return rej(new Error("no-idb"));
-      var rq = indexedDB.open("jangmi_karaoke", 1);
-      rq.onupgradeneeded = function(){ var db = rq.result; if (!db.objectStoreNames.contains("recs")) db.createObjectStore("recs"); };
-      rq.onsuccess = function(){ IDB = rq.result; res(IDB); };
-      rq.onerror = function(){ IDB_FAIL = true; rej(rq.error || new Error("idb")); };
-    });
-  }
-  function idbPut(id, blob){
-    return idbOpen().then(function(db){
-      return new Promise(function(res, rej){
-        var tx = db.transaction("recs", "readwrite");
-        tx.objectStore("recs").put(blob, id);
-        tx.oncomplete = function(){ res(true); };
-        tx.onerror = function(){ rej(tx.error || new Error("put")); };
-      });
-    });
-  }
-  function idbGet(id){
-    return idbOpen().then(function(db){
-      return new Promise(function(res, rej){
-        var tx = db.transaction("recs", "readonly"), rq = tx.objectStore("recs").get(id);
-        rq.onsuccess = function(){ res(rq.result || null); };
-        rq.onerror = function(){ rej(rq.error || new Error("get")); };
-      });
-    });
-  }
-  function idbDel(id){
-    return idbOpen().then(function(db){
-      return new Promise(function(res){
-        var tx = db.transaction("recs", "readwrite");
-        try { tx.objectStore("recs").delete(id); } catch(e){}
-        tx.oncomplete = function(){ res(true); };
-        tx.onerror = function(){ res(false); };
-      });
-    });
-  }
-
-  /* 화면 */
-  function kjPaint(){
-    var body = $("jmfKjBody");
-    if (!body) return;
-    var T = tracks();
-    var cur = kj.cur;
-    var h = "";
-
-    h += '<div style="display:flex;align-items:center;gap:7px;margin-bottom:8px;">' +
-      '<b style="font-size:12.5px;color:#0D3B34">🎵 자체 AI 제작곡 (저작권 안전)</b>' +
-      '<span style="margin-left:auto;font-size:10px;font-weight:900;color:#8A8477">2곡 · 원곡/반주</span></div>';
-
-    SONGS.forEach(function(s, i){
-      var vi = i * 2, mi = i * 2 + 1;
-      h += '<div class="jmf-songrow' + (cur === vi || cur === mi ? " on" : "") + '">' +
-        '<span class="sico">' + s.ico + '</span>' +
-        '<span class="stx"><b>' + esc(s.title) + '</b><i>' + esc(s.sub) + ' · ♩' + s.bpm + '</i></span>' +
-        (cur === vi ? '<button class="sgo" type="button" data-kj="toggle" data-i="' + vi + '">❚❚</button>'
-                    : '<button class="sgo" type="button" data-kj="play" data-i="' + vi + '">▶ 원곡</button>') +
-        '<button class="sgo mr" type="button" data-kj="play" data-i="' + mi + '">🎼 반주</button>' +
-      "</div>";
-    });
-
-    /* 가사 + 박자 */
-    var showIdx = cur >= 0 ? cur : 0;
-    var s = SONGS[T[showIdx].song];
-    h += '<div style="margin-top:10px;display:flex;align-items:center;gap:7px;">' +
-      '<b style="font-size:12px;color:#0D3B34">📜 가사 · ' + esc(s.title) + (T[showIdx].mr ? " (반주)" : "") + '</b>' +
-      '<button type="button" class="jmf-chip" data-kj="beat" style="margin-left:auto">' + (kj.beatOn ? "🔊 박자 가이드 ON" : "🥁 박자 가이드") + '</button>' +
-    "</div>";
-    h += '<div class="jmf-lyric" id="jmfLyric">' + esc(s.lyr) + "</div>";
-    h += '<div class="jmf-beat" id="jmfBeat"><span style="font-size:10px;font-weight:900;color:#8A8477">박자</span>' +
-      '<i class="bd"></i><i class="bd"></i><i class="bd"></i><i class="bd"></i>' +
-      '<span style="font-size:10px;font-weight:800;color:#8A8477;margin-left:4px">' + (kj.beatOn ? "소리 ON · 곡에 맞춰 4박" : "켜면 곡 박자에 맞춰 점이 뜹니다") + "</span></div>";
-
-    /* 녹음 */
-    var sel = kj.recSong == null ? T[showIdx].song : kj.recSong;
-    var rec = !!kj.rec;
-    h += '<div class="jmf-recbar' + (rec ? " rec" : "") + '" id="jmfRecBar">' +
-      '<span class="dot"></span>' +
-      '<span class="tx" id="jmfRecTx">' + (rec ? "녹음 중… " + esc(SONGS[sel].title) + " 반주에 맞춰 부르세요" :
-        "🎤 마이크로 직접 불러 보세요 · 녹음은 <b>이 기기(🔒 나 혼자 듣기)</b>에만 저장됩니다") + "</span>" +
-      '<button type="button" class="' + (rec ? "jmf-btn rose" : "jmf-btn primary") + '" data-kj="rec" style="padding:9px 12px;font-size:12px">' + (rec ? "⏹ 녹음 끝내기" : "🎤 녹음 시작") + "</button>" +
-    "</div>";
-    h += '<div class="jmf-chips" style="margin-top:6px">' + SONGS.map(function(x, i){
-      return '<button type="button" class="jmf-chip' + (sel === i ? " on" : "") + '" data-kj="songpick" data-i="' + i + '">' + x.ico + " " + esc(x.title.split(" ").slice(0, 3).join(" ")) + " 반주로 부르기</button>";
-    }).join("") + "</div>";
-    h += '<p class="jmf-note">· 음치부터 프로까지 — 반주에 맞춰 부르면 됩니다. 박자 가이드를 켜면 4박마다 점이 뜨고 소리도 납니다.<br>' +
-      '· 녹음 파일은 <b>서버로 전송되지 않습니다</b>(이 브라우저 IndexedDB). 공개를 신청해야만 검수 대기열에 들어갑니다.</p>';
-
-    /* 내 녹음 */
-    var list = recLoad();
-    h += '<div style="display:flex;align-items:center;gap:7px;margin-top:14px;">' +
-      '<b style="font-size:12.5px;color:#0D3B34">🔒 내 녹음함</b>' +
-      '<span style="margin-left:auto;font-size:10px;font-weight:900;color:#8A8477">' + list.length + "곡</span></div>";
-    if (!list.length){
-      h += '<p class="jmf-note">아직 녹음이 없습니다. 위에서 <b>🎤 녹음 시작</b>을 눌러 보세요.</p>';
-    } else {
-      h += '<div class="jmf-mylist">';
-      list.forEach(function(r){
-        h += '<div class="jmf-myitem">' +
-          '<div class="hd"><b>' + esc(r.title) + '</b>' + statusTag(r.status) +
-            '<span style="font-size:10px;font-weight:800;color:#8A8477;margin-left:auto">' + esc(r.at) + " · " + (r.sec || 0) + "초</span></div>" +
-          '<div class="acts">' +
-            '<button type="button" data-kj="myplay" data-id="' + esc(r.id) + '">▶ 들어보기</button>' +
-            '<button type="button" data-kj="myrename" data-id="' + esc(r.id) + '">✏️ 제목</button>' +
-            (r.status === "private" || r.status === "rejected"
-              ? '<button type="button" class="pub" data-kj="mypub" data-id="' + esc(r.id) + '">🌐 전체 공개 신청</button>'
-              : (r.status === "pending" ? '<button type="button" data-kj="mycancel" data-id="' + esc(r.id) + '">⏳ 신청 취소</button>' : "")) +
-            '<button type="button" class="del" data-kj="mydel" data-id="' + esc(r.id) + '">🗑 삭제</button>' +
-          "</div></div>";
-      });
-      h += "</div>";
-    }
-
-    /* 공개 목록 */
-    var pubs = recLoad().filter(function(r){ return r.status === "public"; });
-    if (pubs.length){
-      h += '<div style="display:flex;align-items:center;gap:7px;margin-top:14px;">' +
-        '<b style="font-size:12.5px;color:#0D3B34">🌐 공개된 노래</b><span style="margin-left:auto;font-size:10px;font-weight:900;color:#8A8477">' + pubs.length + "곡</span></div>";
-      h += '<div class="jmf-mylist">';
-      pubs.forEach(function(r){
-        h += '<div class="jmf-myitem"><div class="hd"><b>' + esc(r.title) + '</b><span class="tag pub">🌐 공개</span>' +
-          '<span style="font-size:10px;font-weight:800;color:#8A8477;margin-left:auto">' + (r.by || "익명") + '</span></div>' +
-          '<div class="acts"><button type="button" class="pub" data-kj="myplay" data-id="' + esc(r.id) + '">▶ 듣기</button>' +
-          '<button type="button" class="del" data-kj="report" data-id="' + esc(r.id) + '">🚨 저작권 신고</button></div></div>';
-      });
-      h += "</div>";
-    }
-
-    h += '<p class="jmf-credit">🎵 <b>장미부동산 자체 AI 제작곡 (저작권 안전)</b> · 기성 가요·타인 음원·MR 미사용<br>' +
-      '녹음·공개는 서약 3종 확인 후 검수 대기열을 거칩니다 · 저작권 문제 시 즉시 비공개·삭제</p>';
-
-    body.innerHTML = h;
-    kjBind(body);
-    paintBeat();
-  }
-  function paintBeat(){
-    var wrap = $("jmfBeat");
-    if (!wrap) return;
-    var dots = wrap.querySelectorAll(".bd");
-    Array.prototype.forEach.call(dots, function(d, i){ d.classList.toggle("on", kj.beatOn && i === kj.beatStep); });
-  }
-  function beatStart(){
-    beatStop();
-    if (!kj.beatOn) return;
-    var s = SONGS[kj.cur >= 0 ? tracks()[kj.cur].song : 0];
-    var ms = Math.round(60000 / (s.bpm || 100));
-    kj.beatTimer = setInterval(function(){
-      kj.beatStep = (kj.beatStep + 1) % 4;
-      paintBeat();
-      if (kj.beatOn) click(kj.beatStep === 0);
-    }, ms);
-  }
-  function beatStop(){ if (kj.beatTimer){ clearInterval(kj.beatTimer); kj.beatTimer = null; } }
-  var actx = null;
-  function click(strong){
-    try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      var o = actx.createOscillator(), g = actx.createGain();
-      o.frequency.value = strong ? 1180 : 760;
-      g.gain.value = 0.06;
-      o.connect(g); g.connect(actx.destination);
-      o.start(); o.stop(actx.currentTime + 0.05);
-    } catch(e){}
-  }
-
-  function kjBind(box){
-    Array.prototype.forEach.call(box.querySelectorAll("[data-kj]"), function(el){
-      el.addEventListener("click", function(){
-        var act = el.getAttribute("data-kj");
-        var id = el.getAttribute("data-id");
-        var i = parseInt(el.getAttribute("data-i"), 10);
-        if (act === "play"){ playTrack(i); }
-        else if (act === "toggle"){ togglePlay(); }
-        else if (act === "beat"){ kj.beatOn = !kj.beatOn; kjPaint(); beatStart(); }
-        else if (act === "songpick"){ kj.recSong = i; kjPaint(); }
-        else if (act === "rec"){ if (kj.rec) recStop(); else recStart(); }
-        else if (act === "myplay"){ myPlay(id); }
-        else if (act === "myrename"){ myRename(id); }
-        else if (act === "mypub"){ myPub(id); }
-        else if (act === "mycancel"){ recUpdate(id, { status: "private" }); toast("공개 신청을 취소했습니다"); kjPaint(); admPaint(); }
-        else if (act === "mydel"){ if (confirm("이 녹음을 삭제할까요? (되돌릴 수 없습니다)")){ recRemove(id); toast("삭제했습니다"); kjPaint(); admPaint(); } }
-        else if (act === "report"){ reportSong(id); }
-      });
-    });
-  }
-  function myPlay(id){
-    var r = recFind(id);
-    if (!r) return;
-    idbGet(id).then(function(blob){
-      if (!blob){ toast("녹음 파일을 찾지 못했습니다(브라우저 저장이 지워졌을 수 있어요)"); return; }
-      var ur = URL.createObjectURL(blob);
-      var a = audio();
-      if (a){ a.src = ur; a.load(); var pr = a.play(); if (pr && pr.catch) pr.catch(function(){}); }
-      setPlayer({ on: true, title: "🎤 " + r.title, sub: "내 녹음 재생 (이 기기에만 저장됨)", playing: true });
-      setTimeout(function(){ try { URL.revokeObjectURL(ur); } catch(e){} }, 1000 * 60 * 30);
-    }).catch(function(){ toast("이 브라우저에서는 녹음을 읽을 수 없습니다"); });
-  }
-  function myRename(id){
-    var r = recFind(id);
-    if (!r) return;
-    var t = prompt("녹음 제목", r.title);
-    if (t == null) return;
-    t = String(t).trim().slice(0, 40);
-    if (!t) return;
-    recUpdate(id, { title: t });
-    kjPaint(); admPaint();
-  }
-  function myPub(id){
-    var r = recFind(id);
-    if (!r) return;
-    var old = $("jmfServ");
-    if (old){ try { old.parentNode.removeChild(old); } catch(e){} }
-    var ov = document.createElement("div");
-    ov.className = "jmf-ov";
-    ov.id = "jmfServ";
-    ov.innerHTML = '<div class="jmf-card">' +
-      '<div class="jmf-head"><span class="h-ico">🌐</span><div><b>전체 공개 신청 — 저작권 안전 서약</b>' +
-        '<small>' + esc(r.title) + ' · 서약 3가지를 모두 확인해야 검수 대기열에 들어갑니다</small></div>' +
-        '<button class="jmf-x" type="button" data-svx="1" aria-label="닫기">✕</button></div>' +
-      '<div class="jmf-body">' +
-        '<div class="jmf-serv">' +
-          '<label><input type="checkbox" data-sv="1"><span>① <b>기성 가요·타인 음원·타사 MR을 사용하지 않았습니다.</b> 순수 본인 창작(자작) 또는 앱이 제공한 반주만 사용했습니다.</span></label>' +
-          '<label><input type="checkbox" data-sv="2"><span>② 이 녹음을 <b>전체 공개 재생</b>하는 데 동의합니다.</span></label>' +
-          '<label><input type="checkbox" data-sv="3"><span>③ 저작권 문제가 생기면 <b>본인 책임</b>으로 해결하고, 요청 시 <b>즉시 비공개·삭제</b>에 동의합니다.</span></label>' +
-        '</div>' +
-        '<label style="display:block;font-size:11px;font-weight:900;color:#4B5248;margin-top:10px">공개 이름 (선택)' +
-          '<input id="jmfPubName" type="text" maxlength="12" placeholder="예: 여수 노래왕" style="width:100%;margin-top:3px;border:1.5px solid #E0D8C6;border-radius:10px;padding:10px;font-family:inherit;font-size:12.5px;font-weight:800"></label>' +
-        '<button type="button" class="jmf-btn rose" id="jmfPubGo" style="width:100%;margin-top:9px">🌐 서약하고 검수 신청</button>' +
-        '<p class="jmf-note">· 신청곡은 관리자 <b>🎤 노래방 검수</b> 탭에서 미리듣기 후 승인·삭제됩니다.<br>' +
-        '· 공개 목록 옆 <b>🚨 저작권 신고</b>로 누구나 즉시 차단을 요청할 수 있습니다.<br>' +
-        '· 승인 전에도 내 녹음은 <b>🔒 나 혼자 듣기</b>로 그대로 남습니다.</p>' +
-      '</div></div>';
-    document.body.appendChild(ov);
-    function closeServ(){ try { ov.parentNode.removeChild(ov); } catch(e){} }
-    ov.addEventListener("click", function(e){ if (e.target === ov) closeServ(); });
-    var xb = ov.querySelector('[data-svx]');
-    if (xb) xb.addEventListener("click", closeServ);
-    Array.prototype.forEach.call(ov.querySelectorAll(".jmf-serv label"), function(l){
-      var cb = l.querySelector("input");
-      cb.addEventListener("change", function(){ l.classList.toggle("on", cb.checked); });
-    });
-    var go = ov.querySelector("#jmfPubGo");
-    if (go) go.addEventListener("click", function(){
-      var cbs = ov.querySelectorAll('[data-sv]'), ok = 0;
-      Array.prototype.forEach.call(cbs, function(c){ if (c.checked) ok++; });
-      if (ok < 3){ toast("서약 3가지를 모두 체크해 주세요"); return; }
-      var nm = ov.querySelector("#jmfPubName");
-      recUpdate(id, { status: "pending", oath: { t: stamp(), v: 3 }, by: (nm && nm.value ? nm.value.trim().slice(0, 12) : "익명") });
-      closeServ();
-      toast("검수 대기열에 올렸습니다 — 관리자 승인 후 공개됩니다");
-      kjPaint(); admPaint();
-    });
-  }
-  function reportSong(id){
-    var r = recFind(id);
-    if (!r) return;
-    if (!confirm("🚨 이 곡을 저작권 신고로 즉시 차단 요청할까요?\n공개 목록에서 바로 내려가고 관리자 검수 대기로 넘어갑니다.")) return;
-    recUpdate(id, { status: "reported", reportAt: stamp() });
-    toast("신고 접수 — 공개 목록에서 즉시 내렸습니다");
-    kjPaint(); admPaint();
-  }
-
-  /* 녹음 */
-  function recStart(){
-    if (kj.rec) return;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
-      toast("이 브라우저는 녹음을 지원하지 않아요 — 크롬·사파리 최신 버전에서 열어 주세요");
-      return;
-    }
-    var songIdx = kj.recSong == null ? (kj.cur >= 0 ? tracks()[kj.cur].song : 0) : kj.recSong;
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(st){
-      kj.stream = st;
-      var mime = "";
-      ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].forEach(function(m){
-        if (!mime && window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) mime = m;
-      });
-      var rec;
-      try { rec = mime ? new MediaRecorder(st, { mimeType: mime }) : new MediaRecorder(st); } catch(e){ rec = new MediaRecorder(st); }
-      kj.chunks = [];
-      rec.ondataavailable = function(e){ if (e.data && e.data.size) kj.chunks.push(e.data); };
-      rec.onstop = function(){
-        var type = rec.mimeType || "audio/webm";
-        var blob = new Blob(kj.chunks, { type: type });
-        var sec = Math.max(1, Math.round((Date.now() - kj.started) / 1000));
-        var id = "kj" + Date.now() + Math.floor(Math.random() * 90 + 10);
-        var title = SONGS[songIdx].title + " · 내 녹음";
-        idbPut(id, blob).then(function(){
-          var a = recLoad();
-          a.unshift({ id: id, title: title, song: SONGS[songIdx].id, at: stamp(), sec: sec, status: "private", size: blob.size });
-          recSave(a);
-          toast("🔒 녹음 저장 완료 · 나 혼자 듣기(" + sec + "초)");
-          kjPaint(); admPaint();
-        }).catch(function(){
-          toast("이 브라우저에 녹음을 저장하지 못했어요(저장 공간 부족·사생활 모드)");
-          kjPaint();
-        });
-        if (kj.stream){ try { kj.stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){} kj.stream = null; }
-        kj.rec = null;
-        var au = audio(); if (au) try { au.pause(); } catch(e){}
-        beatStop();
-        kjPaint();
-      };
-      kj.rec = rec;
-      kj.started = Date.now();
-      try { rec.start(250); } catch(e){ toast("녹음을 시작하지 못했어요"); kj.rec = null; return; }
-      playTrack(songIdx * 2 + 1);          /* 반주를 처음부터 재생 */
-      beatStart();
-      kjPaint();
-      toast("🎤 녹음 시작 — 반주에 맞춰 부르세요");
-    }).catch(function(){
-      toast("마이크 권한이 필요합니다 — 브라우저 주소창의 마이크 허용을 눌러 주세요");
-    });
-  }
-  function recStop(){
-    if (!kj.rec) return;
-    try { kj.rec.stop(); } catch(e){}
-  }
-
-  /* ══════════════════════════════════════════════════════════════
-     ⑤ 관리자 🎤 노래방 검수 탭
-     ══════════════════════════════════════════════════════════════ */
-  function admHtml(){
-    var list = recLoad();
-    var pend = list.filter(function(r){ return r.status === "pending"; });
-    var rep  = list.filter(function(r){ return r.status === "reported"; });
-    var h = "";
-    h += '<div class="jmcrm-top" style="display:flex;gap:6px;flex-wrap:wrap">' +
-      '<div class="jmcrm-stat"><b>' + list.length + '</b><i>전체 녹음</i></div>' +
-      '<div class="jmcrm-stat"><b>' + pend.length + '</b><i>검수 대기</i></div>' +
-      '<div class="jmcrm-stat"><b>' + rep.length + '</b><i>신고</i></div>' +
-      '<div class="jmcrm-stat"><b>' + list.filter(function(r){ return r.status === "public"; }).length + '</b><i>공개 중</i></div>' +
-    '</div>';
-    h += '<p class="jmcrm-fine">🎤 <b>노래방 검수</b> — 고객이 <b>서약 3종</b>에 동의하고 공개를 신청한 녹음만 여기로 올라옵니다. ' +
-      '미리듣기로 <b>기성 가요·타인 음원</b>이 섞였는지 확인한 뒤 <b>승인</b> 또는 <b>삭제</b>해 주세요. ' +
-      '신고된 곡은 공개 목록에서 즉시 내려가 있으며 여기서 삭제할 수 있습니다.</p>';
-
-    function row(r){
-      return '<div class="jmf-myitem" style="margin-top:7px">' +
-        '<div class="hd"><b>' + esc(r.title) + '</b>' + statusTag(r.status) +
-          '<span style="font-size:10px;font-weight:800;color:#8A8477;margin-left:auto">' + esc(r.at) + " · " + (r.sec || 0) + "초" +
-          (r.by ? " · " + esc(r.by) : "") + '</span></div>' +
-        (r.oath ? '<div style="font-size:10px;font-weight:800;color:#0B6B4F;margin-top:4px">서약 3종 동의 ' + esc(r.oath.t) + '</div>' : "") +
-        (r.reportAt ? '<div style="font-size:10px;font-weight:800;color:#A8433C;margin-top:4px">🚨 신고 접수 ' + esc(r.reportAt) + '</div>' : "") +
-        '<div class="acts">' +
-          '<button type="button" data-admkj="play" data-id="' + esc(r.id) + '">▶ 미리듣기</button>' +
-          (r.status === "pending" ? '<button type="button" class="pub" data-admkj="ok" data-id="' + esc(r.id) + '">✅ 승인(공개)</button>' +
-            '<button type="button" data-admkj="no" data-id="' + esc(r.id) + '">↩ 반려</button>' : "") +
-          (r.status === "public" ? '<button type="button" data-admkj="no" data-id="' + esc(r.id) + '">⛔ 비공개로</button>' : "") +
-          '<button type="button" class="del" data-admkj="del" data-id="' + esc(r.id) + '">🗑 삭제</button>' +
-        "</div></div>";
-    }
-    if (!list.length){
-      h += '<div class="jmcrm-empty">아직 신청된 노래가 없습니다.<br>고객이 <b>🌐 전체 공개 신청</b>을 하면 여기로 들어옵니다.</div>';
-    } else {
-      if (rep.length){ h += '<h4 style="margin:12px 0 2px;font-size:12px;color:#A8433C">🚨 신고 접수 (' + rep.length + ')</h4>'; rep.forEach(function(r){ h += row(r); }); }
-      if (pend.length){ h += '<h4 style="margin:12px 0 2px;font-size:12px;color:#8A6216">⏳ 검수 대기 (' + pend.length + ')</h4>'; pend.forEach(function(r){ h += row(r); }); }
-      var rest = list.filter(function(r){ return r.status !== "pending" && r.status !== "reported"; });
-      if (rest.length){ h += '<h4 style="margin:12px 0 2px;font-size:12px;color:#0D3B34">그 외 (' + rest.length + ')</h4>'; rest.forEach(function(r){ h += row(r); }); }
-    }
-    h += '<p class="jmcrm-fine" id="jmkjMsg" style="color:#0B6B4F;font-weight:900"></p>';
-    return h;
-  }
-  function admPaint(){
-    var root = $("jmkjRoot");
-    if (!root) return;
-    root.innerHTML = admHtml();
-    Array.prototype.forEach.call(root.querySelectorAll("[data-admkj]"), function(b){
-      b.addEventListener("click", function(){
-        var act = b.getAttribute("data-admkj"), id = b.getAttribute("data-id");
-        var msg = $("jmkjMsg");
-        if (act === "play"){ myPlay(id); return; }
-        if (act === "ok"){
-          recUpdate(id, { status: "public", okAt: stamp() });
-          if (msg) msg.textContent = "✅ 공개 승인 — 공개 목록에 올렸습니다";
-        } else if (act === "no"){
-          recUpdate(id, { status: "rejected" });
-          if (msg) msg.textContent = "↩ 반려 — 공개 목록에서 내렸습니다";
-        } else if (act === "del"){
-          if (!confirm("이 녹음을 완전히 삭제할까요? (파일까지 삭제)")) return;
-          recRemove(id);
-          if (msg) msg.textContent = "🗑 삭제했습니다";
-        }
-        admPaint(); kjPaint();
-      });
-    });
-  }
-
-  /* ══════════════════════════════════════════════════════════════
      ⑥ 초기화 · 이벤트
      ══════════════════════════════════════════════════════════════ */
   function bindAi(){
@@ -23138,31 +22594,6 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
         scrollToConsult(title);
       }
     });
-  }
-  function bindKj(){
-    var b = $("jmfKjBtn"); if (b) b.addEventListener("click", function(){ $("jmfKjOv").hidden = false; kjPaint(); });
-    var x = $("jmfKjClose"); if (x) x.addEventListener("click", function(){ $("jmfKjOv").hidden = true; });
-    var ov = $("jmfKjOv");
-    if (ov) ov.addEventListener("click", function(e){ if (e.target === ov) ov.hidden = true; });
-    var pp = $("jmfPlPlay"); if (pp) pp.addEventListener("click", togglePlay);
-    var pn = $("jmfPlNext"); if (pn) pn.addEventListener("click", function(){ playTrack((kj.cur < 0 ? 0 : kj.cur + 1)); });
-    var pc = $("jmfPlClose"); if (pc) pc.addEventListener("click", closePlayer);
-    var a = audio();
-    if (a){
-      a.addEventListener("play", function(){ setPlayer({ on: true, playing: true, sub: (kj.cur >= 0 ? tracks()[kj.cur].sub : "") }); });
-      a.addEventListener("pause", function(){ setPlayer({ on: true, playing: false }); });
-      a.addEventListener("timeupdate", function(){
-        var bar = $("jmfPlBar");
-        if (bar && a.duration) bar.style.width = Math.min(100, (a.currentTime / a.duration) * 100) + "%";
-      });
-      a.addEventListener("ended", function(){
-        if (kj.rec) return;
-        playTrack((kj.cur < 0 ? 0 : kj.cur + 1));
-      });
-      a.addEventListener("error", function(){
-        setPlayer({ on: true, sub: "음원을 불러오지 못했습니다 — 잠시 후 다시 시도해 주세요", playing: false });
-      });
-    }
   }
   function bindPop(){
     var c = $("jmfPopClose"); if (c) c.addEventListener("click", closePop);
@@ -23212,7 +22643,7 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
   }
 
   function boot(){
-    bindAi(); bindKj(); bindPop(); bindInquiry(); bindKakao();
+    bindAi(); bindPop(); bindInquiry(); bindKakao();
     hookDonePanels(); hookShorts();
     var mo = new MutationObserver(function(){
       if (mo._t) return;
@@ -23229,30 +22660,19 @@ var W3_PUB = {r: "2026-12-19", c: ["N-2668544591", "N-2663316690", "N-2666781614
       };
       window.jsxFinish.__jmf = 1;
     }
-    /* 관리자 탭이 그려지면 노래방 검수 내용 채우기 */
-    setInterval(function(){
-      var root = $("jmkjRoot");
-      if (root && !root.getAttribute("data-painted")){ root.setAttribute("data-painted", "1"); admPaint(); }
-      if (root && root.getAttribute("data-painted") === "1" && !root.firstChild) admPaint();
-    }, 1500);
   }
 
-  window.JMKJ = { paint: admPaint, refresh: kjPaint };
   window.JMFUN = {
     celebrate: celebrate,
     count: pingCount,
-    aiOpen: aiOpen,
-    karaoke: function(){ $("jmfKjOv").hidden = false; kjPaint(); },
-    play: function(key){ var T = tracks(); for (var i = 0; i < T.length; i++) if (T[i].key === key) return playTrack(i); },
-    recs: recLoad,
-    songs: SONGS
+    aiOpen: aiOpen
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
 </script>
-<!-- ══════════ 🎉 빵빠레 · AI 비서 · 장미 노래방 (JM_FUN:JS:END) ══════════ -->
+<!-- ══════════ 🎉 빵빠레 · AI 비서 (JM_FUN:JS:END) ══════════ -->
 
 
 <!-- ══════════ 📷 매물 사진 크게 보기 (라이트박스) — JM-PHOTO ══════════ -->
