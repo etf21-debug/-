@@ -42,6 +42,21 @@ body.with-nav .wrap{padding-bottom:calc(var(--navh) + env(safe-area-inset-bottom
 .brand-sub{font-size:11px;color:#C7DAD3;letter-spacing:.01em;margin-top:1px}
 .topbar .spacer{flex:1}
 .top-chip{font-size:11px;font-weight:800;color:#221B00;background:var(--gold);border-radius:999px;padding:5px 9px;white-space:nowrap}
+a.top-chip{text-decoration:none}
+.top-memo{background:rgba(255,255,255,.12);color:var(--gold-soft);border:1px solid rgba(212,175,55,.55)}
+/* track switch */
+.track-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 16px 0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:5px;box-shadow:var(--shadow)}
+.ts-btn{border:0;background:none;border-radius:12px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:900;color:var(--muted);cursor:pointer;line-height:1.2}
+.ts-btn small{font-size:10px;font-weight:700;color:var(--muted);opacity:.9}
+.ts-btn.on{background:linear-gradient(135deg,#082923,#0D3B34);color:var(--gold);box-shadow:0 4px 12px rgba(5,32,28,.22)}
+.ts-btn.on small{color:#C8DBD4}
+/* memo shortcut card */
+.memo-card{display:flex;align-items:center;gap:11px;text-decoration:none;background:linear-gradient(135deg,#FFF8E1,#F7EBC6);border:1px solid #E4CF90;border-radius:18px;padding:13px 14px;box-shadow:var(--shadow)}
+.mc-ic{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#082923;display:flex;align-items:center;justify-content:center;font-size:19px}
+.mc-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mc-main b{font-size:14.5px;font-weight:900;color:var(--em-900);letter-spacing:-.02em}
+.mc-main small{font-size:11.5px;color:#6B5A1E;font-weight:700}
+.mc-go{font-size:12px;font-weight:900;color:#0D3B34;white-space:nowrap}
 
 /* hero */
 .hero{position:relative;overflow:hidden;margin:14px 16px 0;border-radius:24px;padding:22px 18px 18px;color:#fff;background:linear-gradient(148deg,#05201c 0%,#082923 38%,#0D3B34 72%,#155347 100%);border:1px solid rgba(212,175,55,.38);box-shadow:0 14px 32px rgba(8,41,35,.2)}
@@ -356,7 +371,8 @@ a.fstep:active{transform:scale(.995)}
 .done-actions .btn{height:46px;font-size:13.5px;flex:1;min-width:130px}
 
 /* bottom nav */
-.bottom-nav{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:820px;z-index:44;background:rgba(8,41,35,.97);backdrop-filter:blur(10px);border-top:1px solid rgba(212,175,55,.38);padding:6px 8px calc(6px + env(safe-area-inset-bottom));grid-template-columns:repeat(4,1fr);gap:2px}
+.bottom-nav{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:820px;z-index:44;background:rgba(8,41,35,.97);backdrop-filter:blur(10px);border-top:1px solid rgba(212,175,55,.38);padding:6px 8px calc(6px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,1fr);gap:2px}
+.nav-btn{text-decoration:none}
 body.with-nav .bottom-nav{display:grid}
 .nav-btn{border:0;background:none;color:#A9C2BA;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:800;cursor:pointer;border-radius:12px;min-height:50px;justify-content:center}
 .nav-btn .nic{font-size:17px;line-height:1.1}
@@ -401,6 +417,7 @@ body.with-nav .bottom-nav{display:grid}
   <button class="nav-btn" data-nav="exam"><span class="nic">📝</span><span>실전 OMR</span></button>
   <button class="nav-btn" data-nav="study"><span class="nic">⚡</span><span>바로채점</span></button>
   <button class="nav-btn" data-nav="wrong"><span class="nic">📕</span><span>오답노트</span></button>
+  <a class="nav-btn" href="./mnemonics.html"><span class="nic">🧠</span><span>암기장</span></a>
 </nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
@@ -418,13 +435,21 @@ function isRight(q, n){ return Array.isArray(q.answer) ? q.answer.indexOf(n) >= 
 function ansLabel(q){ return Array.isArray(q.answer) ? q.answer.map(x => CIRCLED[x-1]).join('') : CIRCLED[q.answer-1]; }
 const SUBJECT_ORDER = ['realty','civil','broker','publiclaw','registry'];
 const STORAGE_KEY = 'wangpro_pass37_v1';
+const TRACKS = {
+  broker: {key:'broker', label:'공인중개사', short:'공인중개사', brand:'공인중개사 기출 <b>PASS</b>', examsFile:'data/exams.json', defaultRound:37,
+    sub:(exam)=>esc(exam.title)+' · 5과목 전 문항 핵심 해설 · 2026년 12월 현행 개정법령 체크', groupEm:(g)=>g.id==='g1'?'1차 최종합격 기준':(g.id==='g2'?'2차 최종합격 기준':(g.id==='g21'?'2차 1교시 실전':'2차 2교시 실전'))},
+  appraiser: {key:'appraiser', label:'감정평가사', short:'감정평가사', brand:'감정평가사 기출 <b>PASS</b>', examsFile:'data/appraiser_exams.json', defaultRound:37,
+    sub:(exam)=>esc(exam.title)+' · 민법·부동산학원론 전 문항 핵심 해설 · 2026년 12월 현행 개정법령 체크', groupEm:(g)=>g.id==='g1'?'1차 과목 기준(평균 60·각 40)':''}
+};
+let TRACK = 'broker';
+const LAST_ROUND = {broker:37, appraiser:37};
 const FUNNEL_STEPS = [
   {step:1, title:'합격', place:'지금 여기 · wangpro.kr/pass/', desc:'큐넷 기출·최신 개정법령 무료 풀이', href:null, cta:'현재 단계'},
   {step:2, title:'실무 안심', place:'https://wangpro.kr/119/', desc:'합격 후 매물 광고 올리기 전 5초 표시·광고법 사전점검 (과태료 예방)', href:'https://wangpro.kr/119/', cta:'안심매물 119'},
   {step:3, title:'내 중개소 앱', place:'https://wangpro.kr/jangmi/', desc:'현업 중개사 전용 매물앱 원가 0원 무료 보급', href:'https://wangpro.kr/jangmi/', cta:'장미앱 보기'},
   {step:4, title:'분양 수익', place:'https://wangpro.kr/', desc:'여수 우미린 분양 파트너 50:50 MGM 수익 배분', href:'https://wangpro.kr/', cta:'우미린 분양'}
 ];
-const DB = { exams:null, exam:null, examCache:{} };
+const DB = { exams:null, exam:null, examCache:{}, examsCache:{}, track:null };
 let ST = loadState();
 let SES = null;
 let SCREEN = 'home';
@@ -460,18 +485,29 @@ function ensureDaily(){
 }
 function subjectMeta(id, exam){
   exam = exam || DB.exam;
-  return exam && exam.subjects ? exam.subjects.find(s => s.id === id) || {id:id, name:id, short:id, period:''} : {id:id, name:id, short:id, period:''};
+  if(exam && exam.subjects){ const hit = exam.subjects.find(s => s.id === id); if(hit) return hit; }
+  for(const k in DB.examCache){ const ex = DB.examCache[k]; if(ex && ex.subjects){ const hit = ex.subjects.find(s => s.id === id); if(hit) return hit; } }
+  return {id:id, name:id, short:id, period:''};
 }
 function subjectIndex(id){ return SUBJECT_ORDER.indexOf(id); }
+function parseQid(id){
+  const m = /^([ab]?)(\d+)-/.exec(String(id));
+  if(!m) return null;
+  return {track: m[1] === 'a' ? 'appraiser' : 'broker', round: Number(m[2])};
+}
 function findQ(id){
-  const r = parseInt(String(id).split('-')[0], 10);
-  let ex = DB.examCache[r] || DB.exam;
-  if(ex && ex.questions){ const found = ex.questions.find(q => q.id === id); if(found) return found; }
-  if(DB.exam && DB.exam.questions){ return DB.exam.questions.find(q => q.id === id) || null; }
+  const p = parseQid(id);
+  if(p){ const ex = DB.examCache[p.track + ':' + p.round]; if(ex && ex.questions){ const found = ex.questions.find(q => q.id === id); if(found) return found; } }
+  if(DB.exam && DB.exam.questions){ const found = DB.exam.questions.find(q => q.id === id); if(found) return found; }
+  for(const k in DB.examCache){ const ex = DB.examCache[k]; if(ex && ex.questions){ const found = ex.questions.find(q => q.id === id); if(found) return found; } }
   return null;
 }
+function qTrackNum(q){ return String(q.id || '').charAt(0) === 'a' ? 1 : 0; }
 function wrongList(){
   return Object.keys(ST.wrong).map(id => findQ(id)).filter(Boolean).sort((a,b) => {
+    const ta = qTrackNum(a), tb = qTrackNum(b);
+    if(ta !== tb) return ta - tb;
+    if(Number(a.exam) !== Number(b.exam)) return Number(b.exam) - Number(a.exam);
     const sa = subjectIndex(a.subject), sb = subjectIndex(b.subject);
     if(sa !== sb) return sa - sb;
     return a.subjectNo - b.subjectNo;
@@ -556,7 +592,7 @@ function footerHTML(){
   const src = DB.exam && DB.exam.source ? DB.exam.source : {};
   const round = DB.exam ? DB.exam.round : 37;
   return '<footer class="footer"><div class="creator"><div class="creator-avatar">王</div><div><div class="creator-name">안왕섭 <span>왕교수</span></div><div class="creator-bio">법대 · 공인중개사법 강사 · 전 순천/여수 제일공인중개사학원 원장</div></div></div>'+
-    '<div class="footer-links"><a class="footer-link" href="https://wangpro.kr/119/">🚨 안심매물 119</a><a class="footer-link" href="https://wangpro.kr/">🏠 중흥앱</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a></div>'+
+    '<div class="footer-links"><a class="footer-link" href="./mnemonics.html">🧠 핵심 암기장</a><a class="footer-link" href="https://wangpro.kr/119/">🚨 안심매물 119</a><a class="footer-link" href="https://wangpro.kr/">🏠 중흥앱</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a></div>'+
     '<div class="footer-src"><b>출처</b> · '+esc(src.exam || '한국산업인력공단(Q-Net) 제37회 공인중개사 시험 공개 기출문제')+' · '+esc(src.answer || '최종정답')+'<br>'+esc(src.license || '공공누리 제1유형(출처표시)')+' 이용. '+esc(src.note || '해설과 개정법령 정리는 왕교수가 작성했으며 한국산업인력공단과 무관합니다.')+'</div>'+
     '<div class="footer-copy">© 2026 wangpro.kr/pass · 제'+round+'회 기준 · 개정법령 확인일 2026.12.20</div></footer>';
 }
@@ -566,10 +602,10 @@ function roundsOptions(){
   const cur = DB.exam ? Number(DB.exam.round) : 37;
   if(!DB.exams || !DB.exams.rounds) return '';
   return DB.exams.rounds.map(r => {
-    const loaded = !!(DB.examCache && DB.examCache[r.round]);
+    const loaded = !!(DB.examCache && DB.examCache[TRACK + ':' + r.round]);
     const avail = r.available || loaded;
     const label = r.label + (r.round===cur ? (r.round===37 ? ' · 최신' : ' · 보고 있음') : (avail ? '' : ' · 준비 중'));
-    return '<option value="'+r.round+'"'+(r.round===cur?' selected':'')+'>'+esc(label)+'</option>';
+    return '<option value="'+r.round+'"'+(r.round===cur?' selected':'')+(avail?'':' disabled')+'>'+esc(label)+'</option>';
   }).join('');
 }
 function dailyQuestions(){
@@ -633,10 +669,16 @@ function renderHome(preserve){
   wl.forEach(q => { wBySub[q.subject] = (wBySub[q.subject] || 0) + 1; });
   const round = exam.round;
 
+  const T = TRACKS[TRACK];
   const groupsHTML = exam.groups.map(g => {
-    const em = g.id === 'g1' ? '1차 최종합격 기준' : (g.id === 'g2' ? '2차 최종합격 기준' : (g.id === 'g21' ? '2차 1교시 실전' : '2차 2교시 실전'));
+    const em = T.groupEm(g);
     return '<button class="group-card" data-action="exam-group" data-group="'+g.id+'"><strong>'+esc(g.name)+'</strong><span>'+esc(g.desc)+'</span><em>'+esc(em)+'</em></button>';
   }).join('');
+  const trackSwitchHTML = '<div class="track-switch" role="tablist" aria-label="시험 트랙 선택">'+
+    '<button class="ts-btn '+(TRACK==='broker'?'on':'')+'" role="tab" aria-selected="'+(TRACK==='broker')+'" data-action="switch-track" data-track="broker">🏛️ 공인중개사<small>1·2차 5과목 · 10개년</small></button>'+
+    '<button class="ts-btn '+(TRACK==='appraiser'?'on':'')+'" role="tab" aria-selected="'+(TRACK==='appraiser')+'" data-action="switch-track" data-track="appraiser">🏅 감정평가사<small>민법·부동산학원론 10개년</small></button>'+
+    '</div>';
+  const memoCardHTML = '<section class="section" id="home-memo"><a class="memo-card" href="./mnemonics.html"><span class="mc-ic">🧠</span><span class="mc-main"><b>공인중개사 핵심 암기장</b><small>6과목 두문자 107개 · 뜻 가리기 테스트 · 진도 저장</small></span><span class="mc-go">열기 →</span></a></section>';
 
   const subjectsHTML = exam.subjects.map((S, i) => {
     const wc = wBySub[S.id] || 0;
@@ -651,15 +693,17 @@ function renderHome(preserve){
     : '<section class="section"><div class="wrong-preview"><div class="wp-icon" style="background:var(--em-50);border-color:#CFE3D9">📗</div><div class="wp-main"><div class="wp-title">오답노트가 아직 비어 있어요</div><div class="wp-sub">실전 OMR이나 바로 채점에서 틀린 문제가 자동으로 여기 쌓입니다.</div></div></div></section>';
 
   body.innerHTML =
-    '<header class="topbar"><div class="seal">PASS</div><div><div class="brand-title">공인중개사 기출 <b>PASS</b></div><div class="brand-sub">왕교수 · wangpro.kr/pass</div></div><div class="spacer"></div><span class="top-chip">제'+round+'회</span></header>'+
+    '<header class="topbar"><div class="seal">'+(TRACK==='appraiser'?'감평':'PASS')+'</div><div><div class="brand-title">'+T.brand+'</div><div class="brand-sub">왕교수 · wangpro.kr/pass</div></div><div class="spacer"></div><a class="top-chip top-memo" href="./mnemonics.html" aria-label="핵심 암기장 열기">🧠 암기장</a><span class="top-chip">제'+round+'회</span></header>'+
+    trackSwitchHTML+
     '<div class="hero">'+
       '<span class="hero-kicker">Q-Net 공개 기출 · 공공누리 제1유형</span>'+
-      '<h1>제'+round+'회 기출 200문항,<br><em>오늘 2문제</em>로 합격까지</h1>'+
-      '<p class="hero-sub">'+esc(exam.title)+' · 5과목 전 문항 핵심 해설 · 2026년 12월 현행 개정법령 체크</p>'+
-      '<div class="hero-stats"><div class="hstat"><b>'+exam.questions.length+'</b>문항</div><div class="hstat"><b>'+exam.subjects.length+'</b>과목</div><div class="hstat"><b>'+lawCount+'</b>개정법령</div><div class="hstat"><b>0원</b>무료</div></div>'+
+      '<h1>제'+round+'회 '+(TRACK==='appraiser'?'민법·학원론 ':'기출 ')+exam.questions.length+'문항,<br><em>오늘 2문제</em>로 합격까지</h1>'+
+      '<p class="hero-sub">'+T.sub(exam)+'</p>'+
+      '<div class="hero-stats"><div class="hstat"><b>'+exam.questions.length+'</b>문항</div><div class="hstat"><b>'+exam.subjects.length+'</b>과목</div>'+(lawCount ? '<div class="hstat"><b>'+lawCount+'</b>개정법령</div>' : '<div class="hstat"><b>10</b>개년 로드맵</div>')+'<div class="hstat"><b>0원</b>무료</div></div>'+
       '<div class="round-picker"><label for="examSelect">회차 선택</label><div class="select-wrap"><select id="examSelect" aria-label="회차 선택">'+roundsOptions()+'</select></div></div>'+
     '</div>'+
     dailyHTML()+
+    memoCardHTML+
     '<section class="section" id="home-groups"><div class="sec-head"><div><h2 class="sec-title">실전 OMR로 풀기</h2><p class="sec-sub">실제 시험처럼 타이머·OMR 답안지로 풀고 과락까지 판정해요.</p></div></div><div class="group-grid">'+groupsHTML+'</div></section>'+
     '<section class="section" id="home-subjects"><div class="sec-head"><div><h2 class="sec-title">과목별로 풀기</h2><p class="sec-sub">실전 OMR 또는 한 문제씩 바로 채점 중에 골라서 시작하세요.</p></div></div><div class="subject-list">'+subjectsHTML+'</div></section>'+
     wrongPreview+
@@ -674,26 +718,45 @@ function onHomeClick(e){
   const el = e.target.closest('[data-action]');
   if(!el) return;
   const act = el.getAttribute('data-action');
-  if(act === 'exam-group'){ startExamGroup(el.getAttribute('data-group')); }
+  if(act === 'switch-track'){ switchTrack(el.getAttribute('data-track')); }
+  else if(act === 'exam-group'){ startExamGroup(el.getAttribute('data-group')); }
   else if(act === 'exam-subject'){ startExamSubject(el.getAttribute('data-subject')); }
   else if(act === 'study-subject'){ startStudySubject(el.getAttribute('data-subject')); }
   else if(act === 'daily-opt'){ answerDaily(el.getAttribute('data-qid'), Number(el.getAttribute('data-opt'))); }
   else if(act === 'go-wrong'){ showScreen('wrong'); renderWrong(); }
   else if(act === 'wrong-retry'){ startWrongStudy(null); }
 }
+async function switchTrack(track){
+  if(!TRACKS[track] || track === TRACK){ return; }
+  const prev = TRACK;
+  try{
+    await loadTrack(track);
+    SES = null;
+    showScreen('home'); renderHome(); window.scrollTo(0,0);
+    toast(TRACKS[track].label+' 기출을 불러왔어요', 1800);
+  }catch(err){
+    TRACK = prev;
+    toast('트랙을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', 3000);
+  }
+}
 async function onExamSelectChange(e){
   const r = Number(e.target.value);
   if(!DB.exam || r === Number(DB.exam.round)) return;
   const meta = DB.exams && DB.exams.rounds ? DB.exams.rounds.find(x => Number(x.round) === r) : null;
   const label = meta ? meta.label : ('제'+r+'회');
+  if(meta && meta.available === false){
+    toast(label+'는 아직 준비 중입니다. 순차 오픈 예정이에요.', 3000);
+    const sel = $('#examSelect'); if(sel) sel.value = String(DB.exam.round);
+    return;
+  }
   try{
-    const data = await loadExamByRound(r, meta);
-    DB.exam = data;
+    const data = await loadExamByRound(r, meta, TRACK);
+    DB.exam = data; LAST_ROUND[TRACK] = r;
     renderHome();
     showScreen('home');
     toast(label+' 기출을 불러왔어요');
   }catch(err){
-    toast(label+'는 아직 준비 중입니다. data/exam'+r+'.json 파일을 추가하면 바로 열려요.', 3200);
+    toast(label+'는 아직 준비 중입니다. 순차 오픈 예정이에요.', 3000);
     const sel = $('#examSelect'); if(sel) sel.value = String(DB.exam.round);
   }
 }
@@ -889,7 +952,7 @@ function computeResult(s){
   } else if(anyFail){
     verdict = '과락 주의'; tone = 'fail'; desc = '40점 미만 과목이 있습니다. 과락이 하나라도 있으면 평균과 관계없이 불합격입니다.';
   } else if(avg >= 60){
-    verdict = '합격 예상'; tone = 'pass'; desc = fullOfficial ? '평균 60점 이상·각 과목 40점 이상 요건을 충족했습니다. 수고하셨어요!' : '평균 60점 이상·각 과목 40점 이상 기준을 충족했습니다. (2차 최종합격은 3과목 기준)';
+    verdict = '합격 예상'; tone = 'pass'; desc = fullOfficial ? (TRACK==='appraiser' ? '민법·부동산학원론 두 과목 모두 평균 60점 이상·각 과목 40점 이상 요건을 충족했습니다. 수고하셨어요!' : '평균 60점 이상·각 과목 40점 이상 요건을 충족했습니다. 수고하셨어요!') : '평균 60점 이상·각 과목 40점 이상 기준을 충족했습니다.';
   } else {
     verdict = '평균 미달'; tone = 'fail'; desc = '각 과목 40점 이상은 통과했지만 평균이 60점에 미달합니다. 틀린 문항을 다시 풀어보세요.';
   }
@@ -1121,16 +1184,34 @@ function onWrongClick(e){
 }
 
 /* ============ INIT ============ */
-async function loadExamByRound(round, meta){
-  if(DB.examCache[round]) return DB.examCache[round];
+async function loadExamByRound(round, meta, track){
+  track = track || TRACK || 'broker';
+  const key = track + ':' + round;
+  if(DB.examCache[key]) return DB.examCache[key];
   let m = meta;
   if(!m && DB.exams && DB.exams.rounds) m = DB.exams.rounds.find(x => Number(x.round) === Number(round));
-  const file = m ? m.file : ('data/exam'+round+'.json');
+  const file = m && m.file ? m.file : (track === 'appraiser' ? ('data/appraiser' + round + '.json') : ('data/exam' + round + '.json'));
   const res = await fetch(file, {cache:'no-store'});
   if(!res.ok) throw new Error('exam data not found');
   const data = await res.json();
-  DB.examCache[round] = data;
+  DB.examCache[key] = data;
   return data;
+}
+async function loadTrack(track, round){
+  const T = TRACKS[track]; if(!T) throw new Error('unknown track');
+  if(!DB.examsCache[track]){
+    const res = await fetch(T.examsFile, {cache:'no-store'});
+    if(!res.ok) throw new Error('exams meta not found');
+    DB.examsCache[track] = await res.json();
+  }
+  TRACK = track;
+  DB.track = track;
+  DB.exams = DB.examsCache[track];
+  let r = round || LAST_ROUND[track] || DB.exams.defaultRound || DB.exams.rounds[0].round;
+  let m = DB.exams.rounds.find(x => Number(x.round) === Number(r));
+  if(!m || m.available === false){ r = DB.exams.defaultRound || DB.exams.rounds[0].round; m = DB.exams.rounds.find(x => Number(x.round) === Number(r)); }
+  DB.exam = await loadExamByRound(r, m, track);
+  LAST_ROUND[track] = r;
 }
 async function init(){
   // global delegated listeners
@@ -1152,10 +1233,9 @@ async function init(){
     else if(nav === 'study'){ SES = null; showScreen('home'); renderHome(); requestAnimationFrame(() => { const el = $('#home-subjects'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }); }
   }));
   try{
-    const res = await fetch('data/exams.json', {cache:'no-store'});
-    if(!res.ok) throw new Error('exams.json load failed');
-    DB.exams = await res.json();
-    DB.exam = await loadExamByRound(37, DB.exams.rounds.find(r => Number(r.round) === 37));
+    const qp0 = new URLSearchParams(location.search);
+    const wantTrack = qp0.get('track') === 'appraiser' ? 'appraiser' : 'broker';
+    await loadTrack(wantTrack, wantTrack === 'appraiser' ? 37 : 37);
     showScreen('home');
     renderHome();
     try{
