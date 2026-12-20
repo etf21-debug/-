@@ -414,6 +414,8 @@ body.with-nav .bottom-nav{display:grid}
 (function(){
 'use strict';
 const CIRCLED = ['①','②','③','④','⑤'];
+function isRight(q, n){ return Array.isArray(q.answer) ? q.answer.indexOf(n) >= 0 : n === q.answer; }
+function ansLabel(q){ return Array.isArray(q.answer) ? q.answer.map(x => CIRCLED[x-1]).join('') : CIRCLED[q.answer-1]; }
 const SUBJECT_ORDER = ['realty','civil','broker','publiclaw','registry'];
 const STORAGE_KEY = 'wangpro_pass37_v1';
 const FUNNEL_STEPS = [
@@ -591,7 +593,7 @@ function dailyQuestionHTML(q, idx){
   const opts = q.options.map((o, i) => {
     const n = i+1;
     let cls = 'opt';
-    if(revealed){ cls += ' disabled'; if(n === q.answer) cls += ' correct'; else if(n === sel) cls += ' wrong'; }
+    if(revealed){ cls += ' disabled'; if(isRight(q, n)) cls += ' correct'; else if(n === sel) cls += ' wrong'; }
     if(q.optionsAreLabels){
       cls += ' label-opt';
       return '<button class="'+cls+'" '+(revealed?'disabled':'')+' data-action="daily-opt" data-qid="'+q.id+'" data-opt="'+n+'">'+esc(o)+'</button>';
@@ -604,7 +606,7 @@ function dailyQuestionHTML(q, idx){
     (q.body.length ? '<div class="qbody small">'+q.body.map(l=>'<div class="body-line">'+esc(l)+'</div>').join('')+'</div>' : '')+
     (q.image ? '<div class="imgwrap"><img class="q-img" src="'+esc(q.image.src)+'" alt="'+esc(q.image.alt)+'" data-zoom="'+esc(q.image.src)+'" loading="lazy"></div>' : '')+
     '<div class="opts small '+(q.optionsAreLabels?'labels':'')+'">'+opts+'</div>'+
-    (revealed ? '<div class="explain-box compact"><div class="ex-head"><span class="ans-pill">정답 '+CIRCLED[q.answer-1]+'</span><b>핵심 해설</b></div><div class="ex-body">'+esc(q.explain)+'</div>'+lawBoxHTML(q.lawUpdate)+'</div>' : '')+
+    (revealed ? '<div class="explain-box compact"><div class="ex-head"><span class="ans-pill">정답 '+ansLabel(q)+'</span><b>핵심 해설</b></div><div class="ex-body">'+esc(q.explain)+'</div>'+lawBoxHTML(q.lawUpdate)+'</div>' : '')+
   '</div>';
 }
 function dailyHTML(){
@@ -700,7 +702,7 @@ function answerDaily(qid, opt){
   if(ST.daily.answers[qid]) return;
   const q = findQ(qid); if(!q) return;
   ST.daily.answers[qid] = opt;
-  if(opt !== q.answer){ addWrong(q, opt); }
+  if(!isRight(q, opt)){ addWrong(q, opt); }
   const pair = dailyQuestions();
   const done = pair.every(x => ST.daily.answers[x.id]);
   if(done){
@@ -714,7 +716,7 @@ function answerDaily(qid, opt){
   saveState();
   rerenderKeepScroll(() => renderHome(true));
   if(done) setTimeout(() => toast('🎉 오늘의 기출 2문제 완료! 연속 '+(ST.streak.count||1)+'일째', 2600), 180);
-  else toast(opt === q.answer ? '정답이에요! 👏' : '아쉬워요. 오답노트에 저장했어요.', 1700);
+  else toast(isRight(q, opt) ? '정답이에요! 👏' : '아쉬워요. 오답노트에 저장했어요.', 1700);
 }
 
 /* ============ EXAM ============ */
@@ -765,14 +767,14 @@ function optionButtonsHTML(q, opts){
     return q.options.map((o, i) => {
       const n = i+1; let cls = 'opt label-opt';
       if(selected === n && !revealed) cls += ' selected';
-      if(revealed){ cls += ' disabled'; if(n === q.answer) cls += ' correct'; else if(n === selected) cls += ' wrong'; }
+      if(revealed){ cls += ' disabled'; if(isRight(q, n)) cls += ' correct'; else if(n === selected) cls += ' wrong'; }
       return '<button class="'+cls+'" '+(disabled||revealed?'disabled':'')+' data-action="'+opts.action+'" data-opt="'+n+'" aria-label="'+CIRCLED[i]+'">'+esc(o)+'</button>';
     }).join('');
   }
   return q.options.map((o, i) => {
     const n = i+1; let cls = 'opt';
     if(selected === n && !revealed) cls += ' selected';
-    if(revealed){ cls += ' disabled'; if(n === q.answer) cls += ' correct'; else if(n === selected) cls += ' wrong'; }
+    if(revealed){ cls += ' disabled'; if(isRight(q, n)) cls += ' correct'; else if(n === selected) cls += ' wrong'; }
     return '<button class="'+cls+'" '+(disabled||revealed?'disabled':'')+' data-action="'+opts.action+'" data-opt="'+n+'"><span class="onum">'+CIRCLED[i]+'</span><span class="otext">'+esc(o)+'</span></button>';
   }).join('');
 }
@@ -785,7 +787,7 @@ function questionInnerHTML(q, opts){
     (q.image ? '<div class="imgwrap"><img class="q-img" src="'+esc(q.image.src)+'" alt="'+esc(q.image.alt)+'" data-zoom="'+esc(q.image.src)+'" loading="lazy"><div class="img-hint">이미지를 누르면 크게 볼 수 있어요</div></div>' : '');
   html += '<div class="opts '+(q.optionsAreLabels?'labels':'')+'">'+optionButtonsHTML(q, {selected:sel, revealed:revealed, action:opts.action, disabled:opts.disabled})+'</div>';
   if(revealed){
-    html += '<div class="explain-box"><div class="ex-head"><span class="ans-pill">정답 '+CIRCLED[q.answer-1]+'</span><b>핵심 해설</b>'+(sel && sel !== q.answer ? '<span class="ri-wrong">내 답 '+CIRCLED[sel-1]+'</span>' : '')+'</div><div class="ex-body">'+esc(q.explain)+'</div>'+lawBoxHTML(q.lawUpdate)+'</div>';
+    html += '<div class="explain-box"><div class="ex-head"><span class="ans-pill">정답 '+ansLabel(q)+'</span><b>핵심 해설</b>'+(sel && !isRight(q, sel) ? '<span class="ri-wrong">내 답 '+CIRCLED[sel-1]+'</span>' : '')+'</div><div class="ex-body">'+esc(q.explain)+'</div>'+lawBoxHTML(q.lawUpdate)+'</div>';
   }
   return html;
 }
@@ -870,7 +872,7 @@ function computeResult(s){
     const st = bySub[q.subject]; st.total++;
     const sel = s.answers[i];
     if(!sel) st.blank++;
-    else if(sel === q.answer) st.correct++;
+    else if(isRight(q, sel)) st.correct++;
     else { st.wrong++; }
   });
   const subs = SUBJECT_ORDER.map(id => bySub[id]).filter(Boolean);
@@ -892,7 +894,7 @@ function computeResult(s){
     verdict = '평균 미달'; tone = 'fail'; desc = '각 과목 40점 이상은 통과했지만 평균이 60점에 미달합니다. 틀린 문항을 다시 풀어보세요.';
   }
   const wrongItems = [];
-  s.qs.forEach((q, i) => { const sel = s.answers[i]; if(sel && sel !== q.answer) wrongItems.push({q:q, sel:sel, idx:i}); });
+  s.qs.forEach((q, i) => { const sel = s.answers[i]; if(sel && !isRight(q, sel)) wrongItems.push({q:q, sel:sel, idx:i}); });
   const blanks = subs.reduce((a,b) => a + b.blank, 0);
   const answered = s.qs.length - blanks;
   return {subs:subs, avg:avg, verdict:verdict, tone:tone, desc:desc, wrongItems:wrongItems, blanks:blanks, answered:answered, total:s.qs.length, single:single};
@@ -923,7 +925,7 @@ function renderResult(){
   }).join('');
   const reviewHTML = r.wrongItems.length ? r.wrongItems.map(it => {
     const q = it.q, S = subjectMeta(q.subject);
-    return '<div class="review-item"><div class="ri-head"><span class="ri-no">'+esc(S.short||S.name)+' '+q.subjectNo+'번</span><span class="ri-wrong">내 답 '+CIRCLED[it.sel-1]+'</span><span class="ri-right">정답 '+CIRCLED[q.answer-1]+'</span>'+(q.lawUpdate?'<span class="law-mini">⚖️ 개정법령</span>':'')+'</div>'+
+    return '<div class="review-item"><div class="ri-head"><span class="ri-no">'+esc(S.short||S.name)+' '+q.subjectNo+'번</span><span class="ri-wrong">내 답 '+CIRCLED[it.sel-1]+'</span><span class="ri-right">정답 '+ansLabel(q)+'</span>'+(q.lawUpdate?'<span class="law-mini">⚖️ 개정법령</span>':'')+'</div>'+
       '<div class="ri-stem">'+esc(q.stem)+'</div><div class="ri-ans">'+(q.image?'<button class="btn btn-sm btn-soft" data-action="res-zoom" data-src="'+esc(q.image.src)+'" style="height:32px;margin:4px 0 6px">문제 자료 이미지 보기</button><br>':'')+'<b>핵심 해설</b> · '+esc(q.explain)+'</div>'+lawBoxHTML(q.lawUpdate)+'</div>';
   }).join('') : '<div class="review-item" style="text-align:center;color:var(--ok);font-weight:800">틀린 문항이 없습니다. 완벽해요! 🎉</div>';
   root.innerHTML =
@@ -989,11 +991,11 @@ function renderStudy(){
   const revealed = !!SES.revealed[SES.idx];
   const pick = SES.picks[SES.idx] || 0;
   const answeredCount = SES.revealed.filter(Boolean).length;
-  const correctCount = SES.qs.reduce((a,qq,i) => a + ((SES.revealed[i] && SES.picks[i] === qq.answer) ? 1 : 0), 0);
+  const correctCount = SES.qs.reduce((a,qq,i) => a + ((SES.revealed[i] && isRight(qq, SES.picks[i])) ? 1 : 0), 0);
   const pct = Math.round(((SES.idx + 1) / total) * 100);
   const nav = SES.qs.map((qq, i) => {
     let cls = '';
-    if(SES.revealed[i]) cls = SES.picks[i] === qq.answer ? 'ok' : 'bad';
+    if(SES.revealed[i]) cls = isRight(qq, SES.picks[i]) ? 'ok' : 'bad';
     if(i === SES.idx) cls += ' cur';
     return '<button class="'+cls+'" data-action="study-jump" data-i="'+i+'">'+(i+1)+'</button>';
   }).join('');
@@ -1019,7 +1021,7 @@ function renderStudy(){
 function renderStudyDone(root){
   const total = SES.qs.length;
   const answered = SES.revealed.filter(Boolean).length;
-  const correct = SES.qs.reduce((a,q,i) => a + ((SES.revealed[i] && SES.picks[i] === q.answer) ? 1 : 0), 0);
+  const correct = SES.qs.reduce((a,q,i) => a + ((SES.revealed[i] && isRight(q, SES.picks[i])) ? 1 : 0), 0);
   const remainWrong = wrongCountTotal();
   const fromWrong = SES.source === 'wrong';
   root.innerHTML =
@@ -1041,9 +1043,9 @@ function onStudyClick(e){
     const n = Number(el.getAttribute('data-opt'));
     SES.picks[i] = n; SES.revealed[i] = true;
     const q = SES.qs[i];
-    if(n !== q.answer) addWrong(q, n);
+    if(!isRight(q, n)) addWrong(q, n);
     rerenderKeepScroll(() => renderStudy());
-    if(n === q.answer) toast('정답! 다음 문제로 넘어가세요.', 1200);
+    if(isRight(q, n)) toast('정답! 다음 문제로 넘어가세요.', 1200);
     else toast('아쉬워요. 오답노트에 저장했어요.', 1500);
   } else if(act === 'study-prev'){
     if(SES.idx > 0){ SES.idx--; renderStudy(); window.scrollTo(0,0); }
