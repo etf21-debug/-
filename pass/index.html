@@ -605,6 +605,53 @@ body.with-nav .bottom-nav{display:grid}
 .psh-note{margin-top:8px;font-size:10.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
 .psh-note b{color:var(--em-700)}
 @media (max-width:360px){.psh-grid{grid-template-columns:1fr}.dday-count{font-size:34px}}
+
+/* ===== 50분 시간안배 타이머 · 문항 풀이시간 배지 · 시간안배 리포트 (2026-12-20) ===== */
+.subj-timer-bar{display:flex;align-items:center;gap:8px;padding:7px 13px 8px;background:rgba(255,255,255,.055);border-top:1px solid rgba(212,175,55,.22)}
+.stb-clock{display:inline-flex;align-items:center;gap:3px;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--gold-soft);background:rgba(212,175,55,.17);border:1.5px solid rgba(212,175,55,.5);border-radius:12px;padding:3px 9px;line-height:1.2;white-space:nowrap;flex:0 0 auto}
+.stb-clock.warn10{color:#FFE7B0;background:rgba(230,150,40,.3);border-color:rgba(255,195,95,.85)}
+.stb-clock.warn5{color:#FFE5E2;background:rgba(200,60,50,.42);border-color:rgba(255,140,130,.95);animation:stbPulse 1s ease-in-out infinite}
+.stb-clock.expired{color:#FFD7D2;background:rgba(200,60,50,.42);border-color:rgba(255,140,130,.95)}
+.stb-clock.paused{opacity:.58}
+@keyframes stbPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,120,110,0)}50%{box-shadow:0 0 0 4px rgba(255,120,110,.28)}}
+.stb-meta{flex:1;min-width:0;font-size:11px;font-weight:700;color:#C3D8D1;line-height:1.35;word-break:keep-all}
+.stb-meta b{color:var(--gold-soft);font-weight:900}
+.stb-exp{display:none;flex:1;min-width:0;font-size:11px;font-weight:900;color:#FFE0DC;background:rgba(200,60,50,.4);border:1px solid rgba(255,140,130,.75);border-radius:9px;padding:4px 7px;line-height:1.35;word-break:keep-all}
+.subj-timer-bar.expired .stb-meta{display:none}
+.subj-timer-bar.expired .stb-exp{display:block}
+.stb-btn{flex:0 0 auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:6px 9px;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;min-height:32px}
+.stb-btn:active{transform:scale(.97)}
+.stb-btn.paused{background:var(--gold);color:#221B00;border-color:var(--gold)}
+@media (max-width:400px){.stb-clock{font-size:18px;padding:3px 8px}.stb-meta{font-size:10.5px}.stb-btn{padding:6px 8px;font-size:11px}}
+
+.qtime-badge{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 9px;padding:7px 9px;border-radius:11px;background:#fff;border:1px solid var(--line);font-size:11.5px;font-weight:800;color:#33463F;line-height:1.45}
+.qtime-badge .qtb-main{font-variant-numeric:tabular-nums;flex:1 1 185px;min-width:0;word-break:keep-all}
+.qtime-badge .qtb-status{border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:900;white-space:nowrap;flex:0 0 auto}
+.qtime-badge.fast{border-color:#B7DFCF;background:#F5FBF8}
+.qtime-badge.fast .qtb-status{background:#E2F3EB;color:#0B6B4F;border:1px solid #B7DFCF}
+.qtime-badge.good{border-color:var(--gold-line);background:#FFFDF5}
+.qtime-badge.good .qtb-status{background:var(--gold-bg);color:#7A5A05;border:1px solid var(--gold-line)}
+.qtime-badge.over{border-color:#F3C1BD;background:#FFF7F6}
+.qtime-badge.over .qtb-status{background:#FCE5E2;color:#B3261E;border:1px solid #F3C1BD}
+
+.time-report{margin:14px 16px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 13px 13px;box-shadow:0 5px 14px rgba(8,41,35,.045)}
+.tr-head{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tr-title{font-size:14.5px;font-weight:900;color:var(--em-900);letter-spacing:-.02em}
+.tr-sub{font-size:10.5px;font-weight:800;color:var(--muted)}
+.tr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tr-stat{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:10px 9px;min-width:0}
+.tr-stat b{display:block;font-size:15.5px;font-weight:900;color:var(--em-900);font-variant-numeric:tabular-nums;line-height:1.3;word-break:keep-all}
+.tr-stat small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.35;word-break:keep-all}
+.tr-stat.over b{color:var(--bad)}
+.tr-top{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.tr-top-label{font-size:11.5px;font-weight:900;color:#5F5332;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.tr-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tr-chip{display:inline-flex;align-items:center;gap:4px;background:#FFF4F2;border:1px solid #F3C1BD;color:#9E2A22;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:900;cursor:pointer;min-height:34px}
+.tr-chip b{font-variant-numeric:tabular-nums}
+.tr-chip:active{transform:scale(.97)}
+.review-item.hl{box-shadow:0 0 0 2px var(--gold-2);border-color:var(--gold-2);animation:hlFade 1.8s ease}
+@keyframes hlFade{0%{background:#FFF6D9}100%{background:var(--paper-2)}}
+.done-time{display:inline-block;margin-top:4px;font-size:12px;font-weight:900;color:var(--em-700)}
 </style>
 </head>
 <body>
@@ -676,6 +723,42 @@ function prettyDate(ds){
   return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+wd;
 }
 function fmtTime(sec){ sec = Math.max(0, sec); const m = Math.floor(sec/60), s = sec%60; return pad2(m)+':'+pad2(s); }
+/* ===== 50분 시간안배: 문항 권장 75초 · 풀이시간 배지 · 타이머 표시 ===== */
+const RECOMMEND_SEC = 75;
+function fmtDur(sec){ sec = Math.max(0, Math.round(sec || 0)); const m = Math.floor(sec/60), s = sec%60; return m+'분 '+s+'초'; }
+function timeStatusInfo(sec){
+  sec = Math.max(0, Math.round(sec || 0));
+  if(sec > RECOMMEND_SEC) return {cls:'over', label:'🐢 시간초과 (+' + (sec - RECOMMEND_SEC) + '초)', short:'🐢 초과' };
+  if(sec < 60) return {cls:'fast', label:'⚡ 빠름', short:'⚡ 빠름'};
+  return {cls:'good', label:'✅ 적정', short:'✅ 적정'};
+}
+function timeBadgeHTML(sec){
+  if(sec == null || !isFinite(sec)) return '';
+  sec = Math.max(0, Math.round(sec));
+  const st = timeStatusInfo(sec);
+  return '<div class="qtime-badge ' + st.cls + '"><span class="qtb-main">⏱ 풀이 시간: ' + fmtDur(sec) + ' · 권장 1분 15초 (50분÷40문항)</span><span class="qtb-status">' + st.label + '</span></div>';
+}
+function timeReportHTML(r){
+  const elapsed = r.elapsedSec || 0, total = r.totalSec || 3000;
+  const totalMin = Math.round(total / 60);
+  const over = Math.max(0, elapsed - total);
+  const avg = r.avgSec || 0;
+  const avgSt = timeStatusInfo(avg);
+  const chips = (r.top3 || []).map((t, k) => {
+    const S = subjectMeta(t.q.subject);
+    const st = timeStatusInfo(t.sec);
+    return '<button type="button" class="tr-chip" data-action="res-jump-q" data-i="' + t.i + '"><span>' + (k+1) + '위 ' + esc(S.short || S.name) + ' ' + t.q.subjectNo + '번</span><b>⏱ ' + fmtDur(t.sec) + ' ' + st.short + '</b></button>';
+  }).join('');
+  return '<section class="time-report" id="timeReport" aria-label="시간안배 리포트">' +
+    '<div class="tr-head"><span class="tr-title">⏱ 시간안배 리포트</span><span class="tr-sub">과목당 ' + totalMin + '분 · 문항 권장 1분 15초</span></div>' +
+    '<div class="tr-grid">' +
+      '<div class="tr-stat' + (over > 0 ? ' over' : '') + '"><b>' + fmtDur(elapsed) + (over > 0 ? ' (+' + fmtDur(over) + ' 초과)' : '') + '</b><small>① 총 소요 시간 / ' + totalMin + '분</small></div>' +
+      '<div class="tr-stat"><b>' + fmtDur(avg) + '</b><small>② 문항당 평균 풀이 시간 · ' + avgSt.label + ' · ' + (r.measuredCount || 0) + '문항 측정</small></div>' +
+    '</div>' +
+    '<div class="tr-top"><div class="tr-top-label">🐢 시간을 가장 많이 쓴 문항 TOP ' + Math.min(3, (r.top3 || []).length) + ' <span style="font-weight:700;color:var(--muted)">— 누르면 해설로 바로갑니다</span></div>' +
+      (chips ? '<div class="tr-chips">' + chips + '</div>' : '<div class="tr-sub">측정된 풀이 시간이 아직 없습니다.</div>') +
+    '</div></section>';
+}
 function loadState(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -719,11 +802,12 @@ function wrongList(){
   });
 }
 function wrongCountTotal(){ return Object.keys(ST.wrong).length; }
-function addWrong(q, choice){
+function addWrong(q, choice, sec){
   const cur = ST.wrong[q.id] || {exam:q.exam, subject:q.subject, subjectNo:q.subjectNo, officialNo:q.officialNo, wrongCount:0};
   cur.wrongCount = (cur.wrongCount || 0) + 1;
   cur.lastChoice = choice;
   cur.lastWrong = new Date().toISOString();
+  if(sec != null && isFinite(sec)) cur.lastSec = Math.max(0, Math.round(sec));
   ST.wrong[q.id] = cur;
   saveState();
 }
@@ -759,7 +843,7 @@ function closeLightbox(){ $('#lightbox').classList.remove('show'); document.body
 
 /* navigation */
 function showScreen(name){
-  if(SCREEN === 'exam' && name !== 'exam'){ clearInterval(timerHandle); timerHandle = null; }
+  if(name !== 'exam' && name !== 'study'){ clearInterval(timerHandle); timerHandle = null; }
   SCREEN = name;
   $$('.screen').forEach(el => el.classList.toggle('active', el.id === 'screen-'+name));
   document.body.classList.toggle('with-nav', name === 'home' || name === 'wrong');
@@ -1092,6 +1176,91 @@ function answerDaily(qid, opt){
   else toast(isRight(q, opt) ? '정답이에요! 👏' : '아쉬워요. 오답노트에 저장했어요.', 1700);
 }
 
+/* ============ SESSION CLOCK (과목당 50분 시간안배 타이머 · 문항별 풀이시간) ============ */
+function initSessionClock(ses, totalSec){
+  ses.totalSec = totalSec;
+  ses.elapsedMs = 0;
+  ses.paused = false;
+  ses.expired = false;
+  ses.qTimes = new Array(ses.qs.length).fill(0);   /* 문항별 누적 풀이 ms */
+  ses.qDone = new Array(ses.qs.length).fill(false); /* 답 선택/확인 시 고정 */
+  ses.lastTickAt = Date.now();
+}
+function sessionRemainSec(ses){
+  return Math.max(0, Math.ceil((ses.totalSec * 1000 - ses.elapsedMs) / 1000));
+}
+function tickSessionClock(){
+  if(!SES || !SES.qTimes) return;
+  const now = Date.now();
+  const dt = Math.max(0, Math.min(3000, now - (SES.lastTickAt || now)));
+  SES.lastTickAt = now;
+  if(SES.paused) return;
+  SES.elapsedMs += dt;
+  if(!SES.qDone[SES.idx]) SES.qTimes[SES.idx] += dt;
+  const wasExpired = SES.expired;
+  SES.expired = SES.elapsedMs >= SES.totalSec * 1000;
+  updateTimerUI();
+  if(SES.expired && !wasExpired) onSessionExpired();
+}
+function markQuestionDone(i){
+  if(!SES || !SES.qTimes || i !== SES.idx || SES.qDone[i]) return;
+  tickSessionClock();
+  SES.qDone[i] = true;
+}
+function sessionTimeSec(i){ return (SES && SES.qTimes && SES.qTimes[i] != null) ? Math.round(SES.qTimes[i] / 1000) : null; }
+function startSessionTimer(){
+  clearInterval(timerHandle);
+  if(SES) SES.lastTickAt = Date.now();
+  timerHandle = setInterval(tickSessionClock, 250);
+}
+function updateTimerUI(){
+  if(!SES || SES.totalSec == null) return;
+  const remain = sessionRemainSec(SES);
+  const clockTxt = '⏱ ' + fmtTime(remain);
+  $$('.js-session-timer').forEach(el => {
+    el.textContent = clockTxt;
+    el.classList.toggle('warn10', !SES.expired && remain <= 600 && remain > 300);
+    el.classList.toggle('warn5', !SES.expired && remain <= 300);
+    el.classList.toggle('expired', !!SES.expired);
+    el.classList.toggle('paused', !!SES.paused);
+  });
+  $$('.js-timer-bar').forEach(bar => bar.classList.toggle('expired', !!SES.expired));
+  $$('.js-timer-toggle').forEach(btn => {
+    btn.textContent = SES.paused ? '▶ 재개' : '⏸ 일시정지';
+    btn.classList.toggle('paused', !!SES.paused);
+    btn.setAttribute('aria-pressed', SES.paused ? 'true' : 'false');
+  });
+}
+function toggleSessionTimer(){
+  if(!SES || SES.submitted) return;
+  tickSessionClock();
+  SES.paused = !SES.paused;
+  updateTimerUI();
+  if(SES.paused) toast('⏸ 타이머를 일시정지했어요. 다시 누르면 이어서 갑니다.', 1600);
+  else toast('▶ 타이머를 다시 시작했어요.', 1200);
+}
+function onSessionExpired(){
+  updateTimerUI();
+  toast('⏰ 시간이 종료됐어요! 계속 풀어도 됩니다.', 2600);
+}
+function timerBarHTML(){
+  if(!SES || SES.totalSec == null) return '';
+  const remain = sessionRemainSec(SES);
+  const totalMin = Math.round(SES.totalSec / 60);
+  const perQ = Math.round(SES.totalSec / Math.max(1, SES.qs.length));
+  const cls = (SES.expired ? ' expired' : (remain <= 300 ? ' warn5' : (remain <= 600 ? ' warn10' : ''))) + (SES.paused ? ' paused' : '');
+  const totalLabel = (SES.totalSec % 60 === 0) ? (totalMin + '분') : fmtTime(SES.totalSec);
+  const meta = (SES.qs.length === 40 && SES.totalSec === 3000)
+    ? '<b>과목 50분</b> 시간안배 · <b>문항당 75초</b> (40문항 기준)'
+    : esc(totalLabel) + ' 시간안배 · <b>문항당 ' + perQ + '초</b> (' + SES.qs.length + '문항 · 권장 75초)';
+  return '<div class="subj-timer-bar js-timer-bar' + (SES.expired ? ' expired' : '') + '" id="sessionTimerBar" role="timer" aria-label="' + esc(totalLabel) + ' 시간안배 타이머">' +
+    '<span class="stb-clock js-session-timer' + cls + '" id="examTimer">⏱ ' + fmtTime(remain) + '</span>' +
+    '<span class="stb-meta">' + meta + '</span>' +
+    '<span class="stb-exp">⏰ 시간 종료 · 계속 풀어도 됩니다</span>' +
+    '<button type="button" class="stb-btn js-timer-toggle' + (SES.paused ? ' paused' : '') + '" data-action="timer-toggle" aria-pressed="' + (SES.paused ? 'true' : 'false') + '">' + (SES.paused ? '▶ 재개' : '⏸ 일시정지') + '</button>' +
+  '</div>';
+}
+
 /* ============ EXAM ============ */
 function makeExamSession(opts){
   const qs = opts.qs;
@@ -1099,12 +1268,12 @@ function makeExamSession(opts){
     mode:'exam', groupId: opts.groupId || null, subjectId: opts.subjectId || null,
     label: opts.label, subLabel: opts.subLabel || '', qs: qs,
     answers: new Array(qs.length).fill(0),
-    idx: 0, totalSec: opts.timeMin * 60, timeLeft: opts.timeMin * 60,
-    omrOpen: false, submitted: false, result: null, startedAt: Date.now()
+    idx: 0, omrOpen: false, submitted: false, result: null, startedAt: Date.now()
   };
+  initSessionClock(SES, opts.timeMin * 60);
   showScreen('exam');
   renderExam();
-  startExamTimer();
+  startSessionTimer();
 }
 function startExamGroup(groupId){
   const g = DB.exam.groups.find(x => x.id === groupId); if(!g) return;
@@ -1115,22 +1284,6 @@ function startExamSubject(subjectId){
   const S = subjectMeta(subjectId); if(!S) return;
   const qs = DB.exam.questions.filter(q => q.subject === subjectId);
   makeExamSession({subjectId:subjectId, qs:qs, label:S.name, subLabel:S.period+' · 40문항 · 50분', timeMin:50});
-}
-function startExamTimer(){
-  clearInterval(timerHandle);
-  timerHandle = setInterval(() => {
-    if(!SES || SES.mode !== 'exam' || SES.submitted){ clearInterval(timerHandle); return; }
-    SES.timeLeft--;
-    const tEl = $('#examTimer');
-    if(tEl){
-      tEl.textContent = fmtTime(SES.timeLeft);
-      tEl.classList.toggle('warn', SES.timeLeft <= 300);
-    }
-    if(SES.timeLeft <= 0){
-      clearInterval(timerHandle);
-      submitExam(true);
-    }
-  }, 1000);
 }
 function optionButtonsHTML(q, opts){
   // opts: {selected, revealed, action, disabled, labels:boolean}
@@ -1160,7 +1313,7 @@ function questionInnerHTML(q, opts){
     (q.image ? '<div class="imgwrap"><img class="q-img" src="'+esc(q.image.src)+'" alt="'+esc(q.image.alt)+'" data-zoom="'+esc(q.image.src)+'" loading="lazy"><div class="img-hint">이미지를 누르면 크게 볼 수 있어요</div></div>' : '');
   html += '<div class="opts '+(q.optionsAreLabels?'labels':'')+'">'+optionButtonsHTML(q, {selected:sel, revealed:revealed, action:opts.action, disabled:opts.disabled})+'</div>';
   if(revealed){
-    html += '<div class="explain-box"><div class="ex-head"><span class="ans-pill">정답 '+ansLabel(q)+'</span><b>핵심 해설</b>'+(sel && !isRight(q, sel) ? '<span class="ri-wrong">내 답 '+CIRCLED[sel-1]+'</span>' : '')+'</div><div class="ex-body">'+esc(q.explain)+'</div>'+lawBoxHTML(q.lawUpdate)+'</div>';
+    html += '<div class="explain-box"><div class="ex-head"><span class="ans-pill">정답 '+ansLabel(q)+'</span><b>핵심 해설</b>'+(sel && !isRight(q, sel) ? '<span class="ri-wrong">내 답 '+CIRCLED[sel-1]+'</span>' : '')+'</div>'+(opts.timeSec != null ? timeBadgeHTML(opts.timeSec) : '')+'<div class="ex-body">'+esc(q.explain)+'</div>'+lawBoxHTML(q.lawUpdate)+'</div>';
   }
   return html;
 }
@@ -1179,7 +1332,8 @@ function renderExam(){
   root.innerHTML =
     '<div class="quiz-top"><div class="qt-row"><button class="icon-btn" data-action="exam-back" aria-label="뒤로">←</button>'+
       '<div class="qt-mid"><div class="qt-title">'+esc(SES.label)+'</div><div class="qt-sub">'+esc(SES.subLabel)+' · '+(SES.idx+1)+' / '+total+'</div></div>'+
-      '<div class="qt-right"><span class="timer'+(SES.timeLeft<=300?' warn':'')+'" id="examTimer">'+fmtTime(SES.timeLeft)+'</span></div></div>'+
+      '<div class="qt-right"><span class="mode-pill">실전 OMR</span></div></div>'+
+      timerBarHTML()+
       '<div class="qt-progress"><i style="width:'+pct+'%"></i></div></div>'+
     '<div class="qcard">'+cardInner+'</div>'+
     '<div class="omr-panel '+(SES.omrOpen?'open':'')+'" id="omrPanel"><div class="omr-head"><span class="omr-title">📝 OMR 답안지</span><span class="omr-count">응답 '+answeredCount+' / '+total+'</span></div>'+
@@ -1204,8 +1358,12 @@ function onExamClick(e){
   if(act === 'exam-opt'){
     if(SES.submitted) return;
     const n = Number(el.getAttribute('data-opt'));
-    SES.answers[SES.idx] = (SES.answers[SES.idx] === n) ? 0 : n;
+    const cur = SES.answers[SES.idx];
+    SES.answers[SES.idx] = (cur === n) ? 0 : n;
+    if(cur === 0 && n > 0) markQuestionDone(SES.idx);
     rerenderKeepScroll(() => renderExam());
+  } else if(act === 'timer-toggle'){
+    toggleSessionTimer();
   } else if(act === 'exam-prev'){
     if(SES.idx > 0){ SES.idx--; renderExam(); window.scrollTo(0,0); }
   } else if(act === 'exam-next'){
@@ -1270,19 +1428,33 @@ function computeResult(s){
   s.qs.forEach((q, i) => { const sel = s.answers[i]; if(sel && !isRight(q, sel)) wrongItems.push({q:q, sel:sel, idx:i}); });
   const blanks = subs.reduce((a,b) => a + b.blank, 0);
   const answered = s.qs.length - blanks;
-  return {subs:subs, avg:avg, verdict:verdict, tone:tone, desc:desc, wrongItems:wrongItems, blanks:blanks, answered:answered, total:s.qs.length, single:single};
+  const qSecs = (s.qTimes || []).map(ms => Math.round(ms / 1000));
+  const measured = qSecs.filter(x => x > 0);
+  const elapsedSec = Math.round((s.elapsedMs || 0) / 1000);
+  const avgSec = measured.length ? Math.round(measured.reduce((a,b) => a + b, 0) / measured.length) : 0;
+  const top3 = qSecs.map((sec, i) => ({i:i, sec:sec, q:s.qs[i]})).filter(x => x.sec > 0).sort((a,b) => b.sec - a.sec || a.i - b.i).slice(0, 3);
+  return {subs:subs, avg:avg, verdict:verdict, tone:tone, desc:desc, wrongItems:wrongItems, blanks:blanks, answered:answered, total:s.qs.length, single:single, qSecs:qSecs, elapsedSec:elapsedSec, totalSec:s.totalSec, avgSec:avgSec, measuredCount:measured.length, top3:top3};
 }
 function submitExam(auto){
   if(!SES || SES.submitted) return;
+  if(!SES.paused) tickSessionClock();
   clearInterval(timerHandle); timerHandle = null;
   SES.submitted = true;
   const res = computeResult(SES);
-  res.wrongItems.forEach(it => addWrong(it.q, it.sel));
+  res.wrongItems.forEach(it => addWrong(it.q, it.sel, res.qSecs[it.idx]));
   SES.result = res;
   showScreen('result');
   renderResult();
   window.scrollTo(0, 0);
   if(auto) setTimeout(() => toast('시험 시간이 종료되어 자동 제출했어요.', 2400), 200);
+}
+function reviewItemHTML(it, qSecs, idAttr){
+  const q = it.q, S = subjectMeta(q.subject);
+  const sec = (qSecs && qSecs[it.idx] != null) ? qSecs[it.idx] : null;
+  const selHTML = it.sel ? '<span class="ri-wrong">내 답 '+CIRCLED[it.sel-1]+'</span>' : '<span class="ri-wrong">미응답</span>';
+  return '<div class="review-item"'+(idAttr?' id="'+idAttr+'"':'')+'><div class="ri-head"><span class="ri-no">'+esc(S.short||S.name)+' '+q.subjectNo+'번</span>'+selHTML+'<span class="ri-right">정답 '+ansLabel(q)+'</span>'+(q.lawUpdate?'<span class="law-mini">⚖️ 개정법령</span>':'')+'</div>'+
+    (sec != null ? timeBadgeHTML(sec) : '')+
+    '<div class="ri-stem">'+esc(q.stem)+'</div><div class="ri-ans">'+(q.image?'<button class="btn btn-sm btn-soft" data-action="res-zoom" data-src="'+esc(q.image.src)+'" style="height:32px;margin:4px 0 6px">문제 자료 이미지 보기</button><br>':'')+'<b>핵심 해설</b> · '+esc(q.explain)+'</div>'+lawBoxHTML(q.lawUpdate)+'</div>';
 }
 function renderResult(){
   if(!SES || !SES.result) return;
@@ -1296,17 +1468,18 @@ function renderResult(){
       '<div class="rs-score-row"><div class="rs-score">'+st.score+'<small>점</small></div><div class="rs-count">정답 '+st.correct+' / '+st.total+' · 오답 '+st.wrong+' · 미응답 '+st.blank+'</div></div>'+
       '<div class="rs-bar '+(st.passed?'':'no')+'"><i style="width:'+pct+'%"></i><span class="rs-mark" title="과락 기준 40점"></span></div></div>';
   }).join('');
-  const reviewHTML = r.wrongItems.length ? r.wrongItems.map(it => {
-    const q = it.q, S = subjectMeta(q.subject);
-    return '<div class="review-item"><div class="ri-head"><span class="ri-no">'+esc(S.short||S.name)+' '+q.subjectNo+'번</span><span class="ri-wrong">내 답 '+CIRCLED[it.sel-1]+'</span><span class="ri-right">정답 '+ansLabel(q)+'</span>'+(q.lawUpdate?'<span class="law-mini">⚖️ 개정법령</span>':'')+'</div>'+
-      '<div class="ri-stem">'+esc(q.stem)+'</div><div class="ri-ans">'+(q.image?'<button class="btn btn-sm btn-soft" data-action="res-zoom" data-src="'+esc(q.image.src)+'" style="height:32px;margin:4px 0 6px">문제 자료 이미지 보기</button><br>':'')+'<b>핵심 해설</b> · '+esc(q.explain)+'</div>'+lawBoxHTML(q.lawUpdate)+'</div>';
-  }).join('') : '<div class="review-item" style="text-align:center;color:var(--ok);font-weight:800">틀린 문항이 없습니다. 완벽해요! 🎉</div>';
+  const reviewHTML = r.wrongItems.length ? r.wrongItems.map(it => reviewItemHTML(it, r.qSecs)).join('')
+    : '<div class="review-item" style="text-align:center;color:var(--ok);font-weight:800">틀린 문항이 없습니다. 완벽해요! 🎉</div>';
+  const slowItems = (r.top3 || []).map(t => ({q:t.q, sel:SES.answers[t.i], idx:t.i}));
+  const slowHTML = slowItems.length ? slowItems.map(it => reviewItemHTML(it, r.qSecs, 'slowq-'+it.idx)).join('')
+    : '<div class="review-item" style="text-align:center;color:var(--muted);font-weight:800">측정된 풀이 시간이 없습니다.</div>';
   root.innerHTML =
     '<div class="quiz-top"><div class="qt-row"><button class="icon-btn" data-action="res-home" aria-label="홈으로">←</button><div class="qt-mid"><div class="qt-title">채점 결과</div><div class="qt-sub">'+esc(DB.exam.title)+' · '+esc(SES.label)+'</div></div><div class="qt-right"><span class="mode-pill">'+esc(DB.exam.round)+'회</span></div></div></div>'+
     '<div class="result-hero"><div class="rh-top"><div class="score-ring" style="--p:'+circleVal+'"><div class="score-ring-inner"><b>'+circleVal+'</b><small>'+(r.single?'득점':'평균')+'</small></div></div>'+
       '<div class="rh-main"><span class="verdict-pill '+r.tone+'">'+toneLabel+' '+(r.single ? (r.subs[0].passed?'과락 기준 통과':'과락 기준 미달') : '평균 60 · 각 40 기준')+'</span><h2 class="rh-verdict">'+esc(r.verdict)+'</h2><div class="rh-scope">'+esc(SES.label)+' · '+r.total+'문항</div></div></div>'+
       '<p class="rh-desc">'+esc(r.desc)+'</p>'+
       '<div class="rh-stats"><div class="rh-stat"><b>'+r.answered+'</b><small>응답 문항</small></div><div class="rh-stat"><b>'+r.wrongItems.length+'</b><small>틀린 문항</small></div><div class="rh-stat"><b>'+r.blanks+'</b><small>미응답</small></div></div></div>'+
+    timeReportHTML(r)+
     '<div class="res-subj-list">'+subjHTML+'</div>'+
     '<p class="note-line">'+(r.wrongItems.length ? '틀린 '+r.wrongItems.length+'문항은 오답노트에 자동 저장되었습니다.' : '틀린 문항이 없어 오답노트에 새로 추가된 문항은 없습니다.')+(r.blanks ? ' 미응답 '+r.blanks+'문항은 오답노트에 자동 저장되지 않습니다.' : '')+'</p>'+
     '<div class="res-actions">'+
@@ -1315,6 +1488,7 @@ function renderResult(){
       '<button class="btn btn-soft'+(r.wrongItems.length?'':' full')+'" data-action="res-home">🏠 홈으로</button>'+
     '</div>'+
     '<details class="review-block" id="reviewBlock"><summary><span>틀린 문항 핵심 해설 보기 ('+r.wrongItems.length+')</span></summary><div class="review-list">'+reviewHTML+'</div></details>'+
+    '<details class="review-block" id="slowReviewBlock"><summary><span>⏱ 시간 많이 쓴 문항 TOP '+(r.top3||[]).length+' 해설 보기</span></summary><div class="review-list">'+slowHTML+'</div></details>'+
     '<section class="section">'+funnelHTML(true)+'</section>'+
     footerHTML();
 }
@@ -1330,6 +1504,12 @@ function onResultClick(e){
   }
   else if(act === 'res-retry-wrong'){ startWrongStudy(null); }
   else if(act === 'res-zoom'){ openLightbox(el.getAttribute('data-src')); }
+  else if(act === 'res-jump-q'){
+    const i = el.getAttribute('data-i');
+    const blk = $('#slowReviewBlock'); if(blk) blk.open = true;
+    const tgt = $('#slowq-' + i);
+    if(tgt){ tgt.scrollIntoView({behavior:'smooth', block:'center'}); tgt.classList.add('hl'); setTimeout(() => tgt.classList.remove('hl'), 1800); }
+  }
 }
 
 /* ============ STUDY ============ */
@@ -1338,7 +1518,8 @@ function startStudySubject(subjectId){
   const qs = DB.exam.questions.filter(q => q.subject === subjectId);
   SES = {mode:'study', source:'subject', subjectId:subjectId, title:S.name, subtitle:S.period+' · '+S.count+'문항',
     qs:qs, picks:new Array(qs.length).fill(0), revealed:new Array(qs.length).fill(false), idx:0, done:false};
-  showScreen('study'); renderStudy(); window.scrollTo(0,0);
+  initSessionClock(SES, qs.length * RECOMMEND_SEC);
+  showScreen('study'); renderStudy(); window.scrollTo(0,0); startSessionTimer();
 }
 function startWrongStudy(subjectId){
   let qs = wrongList();
@@ -1347,13 +1528,15 @@ function startWrongStudy(subjectId){
   const S = subjectId && subjectId !== 'all' ? subjectMeta(subjectId) : null;
   SES = {mode:'study', source:'wrong', subjectId: subjectId || 'all', title:'오답노트 재도전', subtitle:(S ? S.short+' · ' : '')+qs.length+'문항',
     qs:qs, picks:new Array(qs.length).fill(0), revealed:new Array(qs.length).fill(false), idx:0, done:false};
-  showScreen('study'); renderStudy(); window.scrollTo(0,0);
+  initSessionClock(SES, qs.length * RECOMMEND_SEC);
+  showScreen('study'); renderStudy(); window.scrollTo(0,0); startSessionTimer();
 }
 function retryOneWrong(qid){
   const q = findQ(qid); if(!q) return;
   SES = {mode:'study', source:'wrong', subjectId:'one', title:'오답 다시 풀기', subtitle:subjectMeta(q.subject).short+' '+q.subjectNo+'번',
     qs:[q], picks:[0], revealed:[false], idx:0, done:false};
-  showScreen('study'); renderStudy(); window.scrollTo(0,0);
+  initSessionClock(SES, RECOMMEND_SEC);
+  showScreen('study'); renderStudy(); window.scrollTo(0,0); startSessionTimer();
 }
 function renderStudy(){
   if(!SES || SES.mode !== 'study') return;
@@ -1372,7 +1555,7 @@ function renderStudy(){
     if(i === SES.idx) cls += ' cur';
     return '<button class="'+cls+'" data-action="study-jump" data-i="'+i+'">'+(i+1)+'</button>';
   }).join('');
-  const cardInner = questionInnerHTML(q, {selected:pick, revealed:revealed, action:'study-opt', disabled:false});
+  const cardInner = questionInnerHTML(q, {selected:pick, revealed:revealed, action:'study-opt', disabled:false, timeSec: revealed ? sessionTimeSec(SES.idx) : null});
   const inWrong = !!ST.wrong[q.id];
   const masterRow = revealed ? (
     (inWrong
@@ -1383,6 +1566,7 @@ function renderStudy(){
     '<div class="quiz-top"><div class="qt-row"><button class="icon-btn" data-action="study-back" aria-label="뒤로">←</button>'+
       '<div class="qt-mid"><div class="qt-title">'+esc(SES.title)+'</div><div class="qt-sub">'+esc(SES.subtitle)+' · '+(SES.idx+1)+' / '+total+'</div></div>'+
       '<div class="qt-right"><span class="mode-pill">바로 채점</span></div></div>'+
+      timerBarHTML()+
       '<div class="qt-progress"><i style="width:'+pct+'%"></i></div></div>'+
     '<div class="qnav">'+nav+'</div>'+
     '<div class="qcard">'+cardInner+masterRow+'</div>'+
@@ -1397,9 +1581,13 @@ function renderStudyDone(root){
   const correct = SES.qs.reduce((a,q,i) => a + ((SES.revealed[i] && isRight(q, SES.picks[i])) ? 1 : 0), 0);
   const remainWrong = wrongCountTotal();
   const fromWrong = SES.source === 'wrong';
+  const elapsedSec = Math.round((SES.elapsedMs || 0) / 1000);
+  const measured = (SES.qTimes || []).map(ms => Math.round(ms / 1000)).filter(x => x > 0);
+  const avgSec = measured.length ? Math.round(measured.reduce((a,b) => a+b, 0) / measured.length) : 0;
+  const timeLine = '<br><span class="done-time">⏱ 총 소요 시간 ' + fmtDur(elapsedSec) + ' / ' + fmtDur(SES.totalSec) + ' · 문항당 평균 ' + fmtDur(avgSec) + ' ' + timeStatusInfo(avgSec).short + '</span>';
   root.innerHTML =
     '<div class="quiz-top"><div class="qt-row"><button class="icon-btn" data-action="study-done-home" aria-label="홈으로">←</button><div class="qt-mid"><div class="qt-title">'+esc(SES.title)+'</div><div class="qt-sub">학습 완료</div></div><div class="qt-right"><span class="mode-pill">완료</span></div></div></div>'+
-    '<div class="done-card"><div class="done-icon">🏅</div><h2 class="done-title">학습 완료!</h2><p class="done-desc">'+esc(SES.title)+' · '+total+'문항을 끝까지 확인했어요.<br>틀린 문제는 오답노트에서 다시 풀 수 있습니다.</p>'+
+    '<div class="done-card"><div class="done-icon">🏅</div><h2 class="done-title">학습 완료!</h2><p class="done-desc">'+esc(SES.title)+' · '+total+'문항을 끝까지 확인했어요.'+timeLine+'<br>틀린 문제는 오답노트에서 다시 풀 수 있습니다.</p>'+
       '<div class="done-stats"><div class="done-stat"><b>'+answered+'</b><small>푼 문항</small></div><div class="done-stat"><b style="color:var(--ok)">'+correct+'</b><small>맞힌 문항</small></div><div class="done-stat"><b style="color:var(--bad)">'+remainWrong+'</b><small>오답노트</small></div></div>'+
       '<div class="done-actions">'+(remainWrong ? '<button class="btn btn-primary" data-action="study-done-wrong">📕 오답노트 다시 풀기</button>' : '')+
       '<button class="btn btn-outline" data-action="study-done-home">🏠 홈으로</button></div></div>'+
@@ -1411,12 +1599,14 @@ function onStudyClick(e){
   if(zoom){ e.preventDefault(); openLightbox(zoom.getAttribute('data-zoom')); return; }
   const el = e.target.closest('[data-action]'); if(!el || !SES) return;
   const act = el.getAttribute('data-action');
+  if(act === 'timer-toggle'){ toggleSessionTimer(); return; }
   if(act === 'study-opt'){
     const i = SES.idx; if(SES.revealed[i]) return;
     const n = Number(el.getAttribute('data-opt'));
+    markQuestionDone(i);
     SES.picks[i] = n; SES.revealed[i] = true;
     const q = SES.qs[i];
-    if(!isRight(q, n)) addWrong(q, n);
+    if(!isRight(q, n)) addWrong(q, n, sessionTimeSec(i));
     rerenderKeepScroll(() => renderStudy());
     if(isRight(q, n)) toast('정답! 다음 문제로 넘어가세요.', 1200);
     else toast('아쉬워요. 오답노트에 저장했어요.', 1500);
@@ -1424,7 +1614,7 @@ function onStudyClick(e){
     if(SES.idx > 0){ SES.idx--; renderStudy(); window.scrollTo(0,0); }
   } else if(act === 'study-next'){
     if(SES.idx < SES.qs.length-1){ SES.idx++; renderStudy(); window.scrollTo(0,0); }
-    else { SES.done = true; renderStudy(); window.scrollTo(0,0); }
+    else { SES.done = true; clearInterval(timerHandle); timerHandle = null; renderStudy(); window.scrollTo(0,0); }
   } else if(act === 'study-jump'){
     SES.idx = Number(el.getAttribute('data-i')); renderStudy(); window.scrollTo(0,0);
   } else if(act === 'study-master'){
@@ -1467,7 +1657,7 @@ function renderWrong(){
       const d = w.lastWrong ? new Date(w.lastWrong) : null;
       const when = d ? ((d.getMonth()+1)+'.'+d.getDate()) : '';
       return '<div class="wrong-item"><div class="wi-top"><span class="pill subj-tag">'+esc(S.short||S.name)+'</span><span class="dq-no">'+esc(q.subjectName)+' · '+q.subjectNo+'번</span><span class="wi-count">'+((w.wrongCount||1))+'회 틀림</span>'+(q.lawUpdate?'<span class="law-mini">⚖️ 개정법령</span>':'')+'</div>'+
-        '<div class="wi-stem">'+esc(q.stem)+'</div><div class="wi-meta">마지막 오답 '+esc(when)+(w.lastChoice?' · 내 답 '+CIRCLED[w.lastChoice-1]:'')+'</div>'+
+        '<div class="wi-stem">'+esc(q.stem)+'</div>'+(w.lastSec != null ? timeBadgeHTML(w.lastSec) : '')+'<div class="wi-meta">마지막 오답 '+esc(when)+(w.lastChoice?' · 내 답 '+CIRCLED[w.lastChoice-1]:'')+'</div>'+
         '<div class="wi-actions"><button class="retry" data-action="wrong-retry-one" data-qid="'+q.id+'">다시 풀기</button><button class="erase" data-action="wrong-erase" data-qid="'+q.id+'">완전 이해 — 삭제</button></div></div>';
     }).join('')+'</div>';
   }
