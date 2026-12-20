@@ -157,6 +157,17 @@ button{font-family:inherit}
 .result-line{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; color:var(--muted); font-weight:600}
 .result-line b{color:var(--em-800)}
 
+/* ── 글로벌 직구 추천 (AliExpress) ── */
+.global-sec{margin:16px 0 2px; padding:14px 13px 4px; border-radius:22px; background:linear-gradient(180deg,#FFFDF5,#FFFFFF); border:1.5px solid var(--gold); box-shadow:0 10px 24px rgba(8,41,35,.07)}
+.global-sec[hidden]{display:none}
+.global-head{display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; margin:0 2px 6px}
+.global-head h2{margin:0; font-size:17px; font-weight:900; letter-spacing:-.5px; color:var(--em-800)}
+.global-head h2 .gold{color:var(--gold-2)}
+.global-head .badge{display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; background:linear-gradient(135deg,#F7E39A,#D4AF37); color:#082923; font-size:10.5px; font-weight:900}
+.global-head small{margin-left:auto; font-size:10.5px; font-weight:700; color:var(--muted)}
+.global-sub{margin:0 2px 10px; font-size:11.5px; line-height:1.5; color:var(--ink-2); font-weight:500}
+.global-sec .grid{margin-bottom:10px}
+
 /* ── 카드 그리드 ── */
 .grid{display:grid; grid-template-columns:1fr; gap:11px}
 @media(min-width:640px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -231,9 +242,9 @@ footer{padding:18px 0 30px}
 
 <main class="wrap">
   <section class="hero">
-    <p class="eyebrow">🛍️ 유튜브 쇼핑 제휴 · 매일 업데이트</p>
+    <p class="eyebrow">🛍️ 유튜브 쇼핑 · 알리익스프레스 제휴 · 매일 업데이트</p>
     <h1>왕프로 픽 <span class="gold">쇼핑몰</span></h1>
-    <p class="hero-sub">왕교수가 고른 <b>유튜브 쇼핑 인기상품</b>을 한곳에서.<br>쇼츠로 보고, 화면 속 쇼핑 태그로 바로 확인하세요.</p>
+    <p class="hero-sub">왕교수가 고른 <b>유튜브 쇼핑 인기상품</b>과 <b>글로벌 직구 추천(AliExpress)</b>을 한곳에서.<br>쇼츠로 보고, 화면 속 쇼핑 태그·제휴 링크로 바로 확인하세요.</p>
     <a class="playlist-banner" href="https://www.youtube.com/playlist?list=PLOtfE7gYUBNg" target="_blank" rel="noopener">
       <span class="pb-play" aria-hidden="true">▶</span>
       <span class="pb-txt">
@@ -242,10 +253,12 @@ footer{padding:18px 0 30px}
       </span>
       <span class="pb-arrow" aria-hidden="true">›</span>
     </a>
-    <p class="hero-meta" id="heroMeta"><span>📅 <b>2026.12.20</b> 업데이트</span><span>·</span><span>YouTube Shopping 인기 제품(지난 28일 클릭수) + 재테크 도서</span></p>
+    <p class="hero-meta" id="heroMeta"><span>📅 <b>2026.12.21</b> 업데이트</span><span>·</span><span>YouTube Shopping 인기 제품 · 네이버 브랜드커넥트 · AliExpress 어필리에이트</span></p>
   </section>
 
   <section id="pickWrap" aria-label="오늘의 픽" hidden></section>
+
+  <section id="globalWrap" class="global-sec" aria-label="글로벌 직구 추천 (AliExpress)" hidden></section>
 
   <div class="tabsbar">
     <nav class="tabs" id="tabs" role="tablist" aria-label="상품 카테고리"></nav>
@@ -272,8 +285,8 @@ footer{padding:18px 0 30px}
 
   <section class="notice" aria-label="제휴 고지">
     <h2>ℹ️ 제휴 · 가격 안내</h2>
-    <p id="disclosure">본 페이지에는 유튜브 쇼핑 제휴 링크가 포함되어 있으며, 이를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 가격 및 재고는 판매처 기준 시점에 따라 달라질 수 있습니다.</p>
-    <p>상품 가격·구성·재고·수수료율은 YouTube Shopping 및 판매처 사정에 따라 예고 없이 달라질 수 있습니다. 상품 이미지는 연출·판매처 제공 이미지이며 실제 상품과 다를 수 있습니다.</p>
+    <p id="disclosure">본 페이지에는 유튜브 쇼핑·네이버 브랜드커넥트·알리익스프레스 어필리에이트 제휴 링크가 포함되어 있으며, 이를 통한 구매 시 일정액의 수수료를 제공받을 수 있습니다. 가격 및 재고는 판매처 기준 시점에 따라 달라질 수 있습니다.</p>
+    <p>상품 가격·구성·재고·수수료율은 YouTube Shopping·알리익스프레스 어필리에이트 및 판매처 사정에 따라 예고 없이 달라질 수 있습니다. 상품 이미지는 연출·판매처 제공 이미지이며 실제 상품과 다를 수 있습니다.</p>
   </section>
 
   <footer>
@@ -295,6 +308,7 @@ footer{padding:18px 0 30px}
   var elTabs = document.getElementById('tabs');
   var elGrid = document.getElementById('grid');
   var elPick = document.getElementById('pickWrap');
+  var elGlobal = document.getElementById('globalWrap');
   var elCount = document.getElementById('count');
   var elSort = document.getElementById('sortNote');
   var elEmpty = document.getElementById('empty');
@@ -422,6 +436,7 @@ footer{padding:18px 0 30px}
     var q = norm(state.q);
     var isDefault = (state.cat === 'all' && !q);
     var featured = state.items.filter(function(p){ return p.id === state.data.featuredId; })[0] || null;
+    var globalItems = state.items.filter(function(p){ return p.category === 'global'; });
 
     // 오늘의 픽 카드
     if(isDefault && featured){
@@ -432,12 +447,27 @@ footer{padding:18px 0 30px}
       elPick.innerHTML = '';
     }
 
+    // 글로벌 직구 추천 (AliExpress)
+    if(isDefault && globalItems.length){
+      elGlobal.innerHTML =
+        '<div class="global-head"><h2>🌍 글로벌 직구 추천 <span class="gold">AliExpress</span></h2><span class="badge">왕교수 픽</span><small>제휴 링크 · 가격 변동 가능</small></div>' +
+        '<p class="global-sub">알리익스프레스 어필리에이트 제휴 상품 — 4.9★·1만 개 이상 판매된 글로벌 인기상품 2종을 한국어·English·日本語 쇼츠로 소개합니다. 구매 링크는 AliExpress 제휴 링크입니다.</p>' +
+        '<div class="grid">' + globalItems.map(cardHtml).join('') + '</div>';
+      elGlobal.hidden = false;
+    } else {
+      elGlobal.hidden = true;
+      elGlobal.innerHTML = '';
+    }
+
     var list = state.items.filter(function(p){ return inCat(p, state.cat) && matchesQuery(p, q); });
     if(state.cat === 'popular'){
       list = list.slice().sort(function(a, b){ return (a.popularRank || 99) - (b.popularRank || 99); });
     }
     if(isDefault && featured){
       list = list.filter(function(p){ return p.id !== featured.id; });
+    }
+    if(isDefault){
+      list = list.filter(function(p){ return p.category !== 'global'; });
     }
 
     if(list.length === 0){
