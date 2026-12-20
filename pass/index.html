@@ -424,6 +424,10 @@ body.with-nav .bottom-nav{display:grid}
 .pay-price{margin-left:auto;font-size:14px;font-weight:900;color:var(--gold-2)}
 .pay-prod{display:flex;align-items:flex-start;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:9px 10px;margin-bottom:6px;cursor:pointer}
 .pay-prod.on{border-color:var(--gold);background:#FFF9E8;box-shadow:0 0 0 2px rgba(212,175,55,.25)}
+.pay-prod.vip{border-color:#D4AF37;background:linear-gradient(135deg,#FFF9E8,#FBF3D8)}
+.pay-prod.vip.on{border-color:var(--gold);background:#FFF2C9;box-shadow:0 0 0 2px rgba(212,175,55,.4)}
+.pay-prod .vip-badge{display:inline-block;font-size:9.5px;font-weight:900;color:#221B00;background:var(--gold);border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:1px;letter-spacing:.02em}
+.pay-prod.vip .vip-save{color:#8E2F2A;font-weight:800;margin-top:3px}
 .pay-prod input{margin-top:3px;accent-color:var(--em-700);width:16px;height:16px;flex:0 0 auto}
 .pay-prod .pp-main{display:block;min-width:0;flex:1}
 .pay-prod b{font-size:13px;font-weight:900;color:var(--em-900);letter-spacing:-.02em}
@@ -1349,7 +1353,7 @@ const PAY = {
   endpoint: '', /* 구글 Apps Script 웹앱 URL을 넣으면 자동 기록 (비우면 문자·이메일 원터치 접수) */
   bank: '우리은행', account: '1005-704-516027', holder: '유옥',
   phone: '01046052925', phoneLabel: '010-4605-2925', email: 'casok@naver.com',
-  singlePrice: 1000, allPrice: 9900,
+  singlePrice: 1000, allPrice: 9900, vipPrice: 30000,
   rounds: [
     {r:37,label:'제37회 (2026년)'},{r:36,label:'제36회 (2025년)'},{r:35,label:'제35회 (2024년)'},{r:34,label:'제34회 (2023년)'},{r:33,label:'제33회 (2022년)'},
     {r:32,label:'제32회 (2021년)'},{r:31,label:'제31회 (2020년)'},{r:30,label:'제30회 (2019년)'},{r:29,label:'제29회 (2018년)'},{r:28,label:'제28회 (2017년)'},
@@ -1357,6 +1361,7 @@ const PAY = {
   ],
   mnemonicFile: 'pdf/' + encodeURIComponent('공인중개사_전과목_핵심암기장_2026-12-20.pdf'),
   combinedFile: 'pdf/pass_15years_ALL_2026-12-20.pdf',
+  appraiserFile: 'pdf/pass_appraiser_10years_ALL_2026-12-20.pdf',
   fileFor: function(r){ return 'pdf/pass_r' + r + '_solution_2026-12-20.pdf'; },
   /* 해제 코드 원문 대신 SHA-256 해시만 저장 (대소문자·공백·하이픈 무관하게 정규화 후 비교) */
   unlockHashes: {
@@ -1376,7 +1381,8 @@ const PAY = {
     'r24': 'c465256f5766892f5050ee4c1d382fc10e23d5225f53863fdb1cb20cd33197ed',
     'r23': '7d863079184f07151d50a535a3af0e6bd9869a98fab211298d70489a15e45b5e',
     'memo': 'a5e5145e3c4635980abcb96f8b311c3f03731364e606a90da31bbf0467e17b90',
-    'all': '37a51cc7bd46b692bf8120015b8c8d091b8f08f864850b145b7ac13f1cd6ef55'
+    'all': '37a51cc7bd46b692bf8120015b8c8d091b8f08f864850b145b7ac13f1cd6ef55',
+    'vip': '513121ad3eb8383943d5b07d0a79c9fa5673f55f5de639f6ea1b2ec480045b72'
   }
 };
 const UNLOCK_STORE_KEY = 'wangpro_pass_unlock_v1';
@@ -1388,12 +1394,13 @@ let PAY_FORM = {name:'', email:'', phone:'', sel:'37'};
 function loadUnlocked(){
   try{
     const a = JSON.parse(localStorage.getItem(UNLOCK_STORE_KEY) || '[]');
-    return Array.isArray(a) ? a.filter(x => typeof x === 'string' && (x === 'memo' || x === 'all' || /^r(2[3-9]|3[0-7])$/.test(x))) : [];
+    return Array.isArray(a) ? a.filter(x => typeof x === 'string' && (x === 'memo' || x === 'all' || x === 'appr' || x === 'vip' || /^r(2[3-9]|3[0-7])$/.test(x))) : [];
   }catch(e){ return []; }
 }
 function saveUnlocked(){ try{ localStorage.setItem(UNLOCK_STORE_KEY, JSON.stringify(PAY_UNLOCKED)); }catch(e){} }
 function unlockedSet(){
   const s = new Set(PAY_UNLOCKED);
+  if(s.has('vip')){ s.add('all'); s.add('appr'); s.add('memo'); }
   if(s.has('all')){ PAY.rounds.forEach(x => s.add('r' + x.r)); s.add('memo'); }
   return s;
 }
@@ -1443,15 +1450,16 @@ function sha256Hex(str){
 }
 function payCtaHTML(){
   return '<button type="button" class="pay-cta" data-action="open-pay">' +
-    '<span class="pc-main"><b>📥 기출·개정해설 PDF 다운로드 (1,000원~)</b><small>단품 1,000원 · 🏆 15년치(3,000문항)+암기장 통합 9,900원 · 웹 풀이·오답노트·암기장 웹은 0원 무료</small></span>' +
+    '<span class="pc-main"><b>📥 기출·개정해설 PDF 다운로드 (1,000원~)</b><small>단품 1,000원 · 🏆 15년치(3,000문항) 통합 9,900원 · 🏆 2027 합격 VIP 올인원 30,000원 · 웹 풀이·오답노트·암기장 웹은 0원 무료</small></span>' +
     '<span class="pc-go">열기</span></button>';
 }
 function payMemoCardHTML(){
   return '<section class="section" id="home-pdf"><button type="button" class="memo-card pay-memo-card" data-action="open-pay">' +
-    '<span class="mc-ic">📥</span><span class="mc-main"><b>기출·개정해설 PDF 다운로드 (1,000원~)</b><small>단품 1,000원 · 15년치 통합 9,900원 · 입금 후 해제 코드로 즉시 다운로드</small></span><span class="mc-go">보기 →</span></button></section>';
+    '<span class="mc-ic">📥</span><span class="mc-main"><b>기출·개정해설 PDF 다운로드 (1,000원~)</b><small>단품 1,000원 · 15년치 통합 9,900원 · 🏆 VIP 올인원 30,000원 · 입금 후 해제 코드로 즉시 다운로드</small></span><span class="mc-go">보기 →</span></button></section>';
 }
 function payDlInfo(key){
   if(key === 'all'){ return {href: PAY.combinedFile, file: '공인중개사_15년치_기출개정해설_통합PDF_2026-12-20.pdf', label: '🏆 15년치 통합 PDF 다운로드 (3,000문항 + 핵심 암기장)', meta: '1,120쪽 · 약 7.3MB · 제37~23회'}; }
+  if(key === 'appr'){ return {href: PAY.appraiserFile, file: '감정평가사_1차_10년치_기출개정해설_통합PDF_2026-12-20.pdf', label: '🏅 감정평가사 1차 10년치 통합 PDF 다운로드 (800문항)', meta: '315쪽 · 약 3.5MB · 제37~28회 민법·부동산학원론'}; }
   if(key === 'memo'){ return {href: PAY.mnemonicFile, file: '공인중개사_전과목_핵심암기장_2026-12-20.pdf', label: '🧠 공인중개사 전과목 핵심 암기장 PDF', meta: '30쪽 · 두문자 107개 · 2026.12 현행 법령'}; }
   const r = Number(String(key).replace('r',''));
   const m = PAY.rounds.find(x => x.r === r) || {label: '제' + r + '회'};
@@ -1470,6 +1478,7 @@ function payApplyHTML(){
       '<label class="pay-prod"><input type="radio" name="payKind" value="single" checked><span class="pp-main"><b>단품 PDF</b> <em>1,000원</em><small>선택 1개 회차 기출·개정해설 또는 핵심 암기장</small></span></label>' +
       '<div class="pay-sub" id="paySingleWrap"><select id="paySingleSel" aria-label="단품 선택">' + opts + '</select></div>' +
       '<label class="pay-prod rec"><input type="radio" name="payKind" value="all"><span class="pp-main"><b>🏆 15년치(제37~23회 3,000문항) + 암기장 통합 PDF</b> <em>9,900원</em><small>추천 · 15개년 전 문항 핵심해설 + 개정법령 체크 + 핵심 암기장</small></span></label>' +
+      '<label class="pay-prod vip"><input type="radio" name="payKind" value="vip"><span class="pp-main"><b>🏆 2027 합격 VIP 올인원 패스</b> <em>30,000원</em> <span class="vip-badge">BEST</span><small>① 공인중개사 15년치(3,000문항) 통합 PDF + ② 감정평가사 1차(민법·부동산학원론 10년치 800문항) 통합 PDF + ③ 전과목 핵심 암기장 PDF + ④ 2027.10.30 시험일까지 개정법령·신규 제38회 업데이트 제공</small><small class="vip-save">시중 1·2차 종이책(5.2만 원)보다 40% 이상 저렴 — 분량은 2배</small></span></label>' +
     '</div>' +
     '<div class="pay-block">' +
       '<div class="pay-h">2. 입금 계좌 <span class="pay-price" id="payPrice">1,000원</span></div>' +
@@ -1493,26 +1502,34 @@ function payCodeHTML(){
   if(PAY_LAST && PAY_LAST.type === 'err'){ out = '<div class="pay-err">⚠️ ' + esc(PAY_LAST.msg) + '</div>'; }
   if(PAY_LAST && PAY_LAST.type === 'ok'){
     const key = PAY_LAST.key;
-    out = '<div class="pay-ok"><div class="po-title">🎉 해제 완료 — 아래 버튼을 눌러 PDF를 저장하세요</div>' + payDlBtn(key) + (key === 'all' ? payDlBtn('memo') : '') + '</div>';
+    if(key === 'vip'){
+      out = '<div class="pay-ok"><div class="po-title">🎉 VIP 올인원 해제 완료 — 4종 PDF를 바로 저장하세요</div>' +
+        payDlBtn('all') + payDlBtn('appr') + payDlBtn('memo') +
+        '<details class="pay-more"><summary>회차별 기출·개정해설 PDF 15개 따로 받기</summary>' + PAY.rounds.map(x => payDlBtn('r' + x.r)).join('') + '</details>' +
+        '<div class="pay-tip">2027.10.30 시험일까지 개정법령·신규 제38회 업데이트 PDF가 추가되면 같은 해제 코드로 계속 받을 수 있습니다.</div></div>';
+    } else {
+      out = '<div class="pay-ok"><div class="po-title">🎉 해제 완료 — 아래 버튼을 눌러 PDF를 저장하세요</div>' + payDlBtn(key) + (key === 'all' ? payDlBtn('memo') : '') + '</div>';
+    }
   }
   let unlockedHTML = '';
   if(set.size && !(PAY_LAST && PAY_LAST.type === 'ok')){
     const prim = [];
     if(set.has('all')){ prim.push(payDlBtn('all')); }
-    else {
+    if(set.has('appr')){ prim.push(payDlBtn('appr')); }
+    if(set.has('memo')){ prim.push(payDlBtn('memo')); }
+    if(!set.has('all')){
       PAY.rounds.forEach(x => { if(set.has('r' + x.r)) prim.push(payDlBtn('r' + x.r)); });
-      if(set.has('memo')) prim.push(payDlBtn('memo'));
     }
     let more = '';
     if(set.has('all')){
-      more = '<details class="pay-more"><summary>회차별 PDF 15개 · 핵심 암기장 따로 받기</summary>' + PAY.rounds.map(x => payDlBtn('r' + x.r)).join('') + payDlBtn('memo') + '</details>';
+      more = '<details class="pay-more"><summary>회차별 PDF 15개 따로 받기</summary>' + PAY.rounds.map(x => payDlBtn('r' + x.r)).join('') + '</details>';
     }
     unlockedHTML = '<div class="pay-unlocked"><div class="pay-h">🔓 내가 해제한 PDF</div>' + prim.join('') + more + '</div>';
   }
   return '<div class="pay-block">' +
       '<div class="pay-h">해제 코드 입력 <span class="pay-tag">즉시 다운로드</span></div>' +
       '<div class="pay-tip">입금 확인 후 문자·이메일로 받은 <b>해제 코드</b>를 그대로 입력하세요. 대소문자·하이픈은 상관없습니다. 코드 확인 즉시 아래에 다운로드 버튼이 열립니다.</div>' +
-      '<div class="pay-code-row"><input id="payCodeInput" type="text" placeholder="예: PASS37-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"><button type="button" class="btn btn-gold pay-code-btn" data-pay="unlock">🔓 확인</button></div>' +
+      '<div class="pay-code-row"><input id="payCodeInput" type="text" placeholder="예: PASS37-XXXX-XXXX · VIP2027-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"><button type="button" class="btn btn-gold pay-code-btn" data-pay="unlock">🔓 확인</button></div>' +
       '<div id="payCodeOut" class="pay-out">' + out + '</div>' +
       unlockedHTML +
     '</div>' +
@@ -1520,13 +1537,13 @@ function payCodeHTML(){
 }
 function payModalHTML(){
   return '<div class="pay-card" role="document">' +
-    '<div class="pay-head"><div><div class="pay-kicker">왕교수 공인중개사 기출 PASS · 유료 PDF</div><h3 class="pay-title" id="payTitle">📥 기출·개정해설 PDF 다운로드</h3></div><button type="button" class="pay-x" data-pay="close" aria-label="닫기">✕</button></div>' +
+    '<div class="pay-head"><div><div class="pay-kicker">왕교수 기출 PASS · 유료 PDF (공인중개사 · 감정평가사)</div><h3 class="pay-title" id="payTitle">📥 기출·개정해설 PDF 다운로드</h3></div><button type="button" class="pay-x" data-pay="close" aria-label="닫기">✕</button></div>' +
     '<div class="pay-tabs" role="tablist" aria-label="유료 PDF 메뉴">' +
       '<button type="button" class="pay-tab' + (PAY_TAB === 'apply' ? ' on' : '') + '" role="tab" aria-selected="' + (PAY_TAB === 'apply') + '" data-pay="tab" data-tab="apply">① 입금 신청하기</button>' +
       '<button type="button" class="pay-tab' + (PAY_TAB === 'code' ? ' on' : '') + '" role="tab" aria-selected="' + (PAY_TAB === 'code') + '" data-pay="tab" data-tab="code">② 해제 코드 입력</button>' +
     '</div>' +
     '<div class="pay-body">' + (PAY_TAB === 'apply' ? payApplyHTML() : payCodeHTML()) + '</div>' +
-    '<div class="pay-foot">웹 문제풀이 · 오답노트 · 오늘의 2문제 · 암기장 웹은 100% 0원 무료' + (TRACK === 'appraiser' ? ' · 유료 PDF는 공인중개사 기출 기준' : '') + '</div>' +
+    '<div class="pay-foot">웹 문제풀이 · 오답노트 · 오늘의 2문제 · 암기장 웹은 100% 0원 무료 · 🏆 VIP 올인원은 감정평가사 1차 통합 PDF 포함</div>' +
   '</div>';
 }
 function renderPayModal(){
@@ -1540,8 +1557,9 @@ function renderPayModal(){
 function updatePayPrice(){
   const kindEl = document.querySelector('input[name="payKind"]:checked');
   const kind = kindEl ? kindEl.value : 'single';
-  const wrap = $('#paySingleWrap'); if(wrap){ wrap.style.display = kind === 'all' ? 'none' : ''; }
-  const priceEl = $('#payPrice'); if(priceEl){ priceEl.textContent = (kind === 'all' ? PAY.allPrice : PAY.singlePrice).toLocaleString('ko-KR') + '원'; }
+  const wrap = $('#paySingleWrap'); if(wrap){ wrap.style.display = (kind === 'all' || kind === 'vip') ? 'none' : ''; }
+  const price = kind === 'vip' ? PAY.vipPrice : (kind === 'all' ? PAY.allPrice : PAY.singlePrice);
+  const priceEl = $('#payPrice'); if(priceEl){ priceEl.textContent = price.toLocaleString('ko-KR') + '원'; }
   $$('#payModal .pay-prod').forEach(l => { const inp = l.querySelector('input'); l.classList.toggle('on', !!(inp && inp.checked)); });
 }
 function openPayModal(tab){
@@ -1580,8 +1598,8 @@ function payFormData(){
   const name = ($('#payName') ? $('#payName').value : PAY_FORM.name || '').trim();
   const email = ($('#payEmail') ? $('#payEmail').value : PAY_FORM.email || '').trim();
   const phone = ($('#payPhone') ? $('#payPhone').value : PAY_FORM.phone || '').trim();
-  const product = kind === 'all' ? '15년치 통합 PDF (제37~23회 3,000문항 + 핵심 암기장)' : '단품 PDF · ' + (sel === 'memo' ? '전과목 핵심 암기장' : '제' + sel + '회 기출·개정해설');
-  const price = kind === 'all' ? PAY.allPrice : PAY.singlePrice;
+  const product = kind === 'vip' ? '🏆 2027 합격 VIP 올인원 패스 (공인중개사 15년치 + 감정평가사 1차 10년치 + 전과목 핵심 암기장 PDF + 2027.10.30까지 개정법령·제38회 업데이트)' : (kind === 'all' ? '15년치 통합 PDF (제37~23회 3,000문항 + 핵심 암기장)' : '단품 PDF · ' + (sel === 'memo' ? '전과목 핵심 암기장' : '제' + sel + '회 기출·개정해설'));
+  const price = kind === 'vip' ? PAY.vipPrice : (kind === 'all' ? PAY.allPrice : PAY.singlePrice);
   return {kind: kind, sel: sel, name: name, email: email, phone: phone, product: product, price: price};
 }
 function payApplyMessage(f){
