@@ -161,6 +161,8 @@
   .text-input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18);background:var(--field-focus)}
   .hint{margin:7px 2px 0;font-size:14px;color:var(--muted);font-weight:600;line-height:1.5;word-break:keep-all}
   .hint b{color:var(--gold-700)}
+  .sns-hint{margin:0 0 8px;padding:9px 11px;border-radius:12px;background:var(--gold-soft-bg);border:1.5px dashed #E0C36B;font-size:13.5px;font-weight:700;color:var(--gold-soft-ink);line-height:1.5;word-break:keep-all}
+  .sns-hint b{font-weight:900}
   .ta-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:7px;font-size:13px;color:var(--muted);font-weight:600;line-height:1.4}
   .ta-foot span:first-child{flex:0 0 auto;white-space:nowrap}
   .ta-foot span:last-child{text-align:right}
@@ -1020,7 +1022,8 @@
 
 <div class="card checker-card">
         <label class="lbl lbl-first" for="listingText">매물 제목·본문 <em>붙여넣으면 바로 점검</em></label>
-        <textarea id="listingText" placeholder="예) OO시 OO동 아파트 매매 3억 9,250만 원, 전용 84.99㎡, 12층 남향… (네이버 매물 페이지에서 Ctrl+A → Ctrl+C 한 내용을 그대로 붙여넣으세요)" aria-label="매물 문구 입력"></textarea>
+        <p class="sns-hint" id="snsHint">📱 네이버부동산뿐 아니라 <b>당근·블로그·밴드·유튜브</b>에 올린 <b>옛 매물 글</b>도 그대로 붙여넣어 점검하세요 — <b>SNS 방치 광고도 동일 과태료 대상</b></p>
+        <textarea id="listingText" placeholder="예) OO시 OO동 아파트 매매 3억 9,250만 원, 전용 84.99㎡, 12층 남향… (네이버부동산·당근·블로그·밴드·유튜브 매물 글을 Ctrl+A → Ctrl+C로 그대로 붙여넣으세요)" aria-label="매물 문구 입력"></textarea>
         <div class="ta-foot"><span id="charCount">0자</span><span>서버 저장 없음 · 브라우저에서만 점검</span></div>
         <p class="trust-line" id="privacyTrust">🔒 <b>입력한 문구는 서버에 저장하지 않고 브라우저 안에서만 점검합니다.</b> 입력하신 전화번호·상호 등도 외부로 전송·저장되지 않습니다.</p>
         <div class="err-msg" id="errMsg" role="alert" hidden></div>
@@ -1630,6 +1633,8 @@
   var PH_ADDR_G = /(^|[^0-9])(?:0{2,}|O{2,}|ㅇ{2,}|X{2,}|x{2,}|×{2,}|□{2,}|△{2,})\s*(?:동|호|리|번지|가|길|로|층)/g;
   var PH_ADDR2_G = /(?:주소|소재지|위치)\s*[:：]?\s*(?:미정|미확인|추후|협의|문의|별도|아무곳)/g;
   var VAGUE_G = /(?:가격|매매가|전세가|월세|보증금|관리비|입주\s*가능일|면적|층수|방향|소재지|위치|권리금)\s*[:：]?\s*(?:문의|협의|미정|추후|별도|상담|조율)/g;
+  var MOVEIN_NOW_G = /즉시\s*입주|바로\s*입주|당일\s*입주/g;
+  var MOVEIN_NOW_SAFE = "[공실 확인 후 '즉시입주' 유지 또는 'OO월 중순 입주 협의'로 수정]";
   var MOBILE_G = /01[016789][-. ]?\d{3,4}[-. ]?\d{4}/g;
   var MOBILE_RE = /01[016789][-. ]?\d{3,4}[-. ]?\d{4}/;
   var LANDLINE_RE = /0[2-6][0-9]?[-. ]\d{3,4}[-. ]\d{4}/;
@@ -1688,7 +1693,7 @@
     dir: function(t){ return /(?:남동향|남서향|북동향|북서향|남향|북향|동향|서향)/.test(t); },
     rooms: function(t){ return /(?:방\s*\d+\s*개|욕실\s*\d+\s*개|방\s*\d+|욕실\s*\d+|원룸|투룸|쓰리룸|방\s*수|욕실\s*수)/.test(t); },
     approval: function(t){ return /(?:사용승인|사용검사|준공검사|준공일|준공\s*일)/.test(t); },
-    movein: function(t){ return /(?:입주\s*가능|입주가능|즉시\s*입주|즉시입주|입주\s*예정|입주일|입주\s*[:：])/.test(t); },
+    movein: function(t){ return /(?:입주\s*가능|입주가능|즉시\s*입주|즉시입주|바로\s*입주|당일\s*입주|입주\s*예정|입주일|입주\s*[:：])/.test(t); },
     parking: function(t){ return /(?:주차\s*대수|주차\s*\d+\s*대|주차\s*가능|주차장|주차\s*[:：])/.test(t); },
     mgmt: function(t){ return /관리비/.test(t); },
     offname: function(t){ return /(?:공인중개사사무소|부동산중개)/.test(t); },
@@ -1836,6 +1841,20 @@
           sev: 'recommend', count: 1
         }));
       }
+    }
+
+    /* 2-3. '즉시입주·바로입주·당일입주' 정밀 경고 — 공실이 확정된 매물만 표기 가능 */
+    var moveNow = uniq(matchAll(t, MOVEIN_NOW_G));
+    if (moveNow.length){
+      addReq(mkIssueObj({
+        title: '‘즉시입주’ 표기 정밀 경고 — 공실이 확정된 매물만 가능',
+        found: moveNow, excerpts: excerptForNeedles(t, moveNow, 2),
+        basis: '공인중개사법 제18조의2 제2항·제4항 제2호(거짓·과장 표시·광고) · 시행령 제17조의2 제2항 제6호 다목 · 국토교통부 고시 제6조 제7호(입주가능일은 실제 입주 가능 여부·시기(년·월·일) 또는 초·중·하순으로 표시)',
+        penalty: '500만 원 이하 과태료 (과태료 부과기준 300만 원 — 부당한 표시·광고)',
+        fixText: "공실이 확정된 매물만 '즉시입주' 표기가 가능합니다. 세입자 협의·퇴거 예정이라면 국토부 기준에 따라 실제 가능한 'OO월 초/중/하순' 또는 구체적 날짜로 적어야 부당광고(과태료 기준 300만 원 · 상한 500만 원) 위험을 피합니다.\n\n자동 변환: 즉시입주 → " + MOVEIN_NOW_SAFE,
+        fixNote: "‘즉시입주·바로입주·당일입주’는 공실이 확정됐을 때만 사실입니다. 세입자와 협의가 필요하거나 퇴거 예정이면 실제 가능한 입주 시기(예: 2026년 1월 중순 입주 협의)로 고치세요.",
+        sev: 'required', count: moveNow.length
+      }));
     }
 
     /* 3. 모호한 표시(문의·협의·미정) */
@@ -2019,6 +2038,7 @@
     work = work.replace(PH_ADDR_G, function(m, pre){ return (pre || '') + '[실제 소재지 입력]'; });
     work = work.replace(PH_ADDR2_G, '[실제 소재지 입력]');
     work = work.replace(VAGUE_G, '[확인 후 입력]');
+    work = work.replace(MOVEIN_NOW_G, MOVEIN_NOW_SAFE);
     if (TITLE_RE.test(work)){
       work = work.replace(/[가-힣]{0,2}\s*(?:실장|팀장|과장|부장|차장|주임|사무장|소장|대리(?!석))/g, '');
     }
@@ -2052,6 +2072,7 @@
     f.rooms = pickOr(work, /방\s*\d+\s*개\s*\/?\s*욕실\s*\d+\s*개|방\s*\d+\s*개|욕실\s*\d+\s*개/);
     f.approval = pickOr(work, /(?:사용승인일?|사용검사일?|준공검사일?|준공일)\s*[:：]?\s*[^\n,]{0,20}/).replace(/^(?:사용승인일?|사용검사일?|준공검사일?|준공일)\s*[:：]?\s*/, '');
     f.movein = pickOr(work, /입주\s*가능일?\s*[:：]?\s*[^\n,]{1,24}/).replace(/^입주\s*가능일?\s*[:：]?\s*/, '');
+    if (work.indexOf(MOVEIN_NOW_SAFE) !== -1) f.movein = MOVEIN_NOW_SAFE;
     f.parking = pickOr(work, /(?:주차\s*대수|주차)\s*[:：]?\s*\d+\s*대/).replace(/^(?:주차\s*대수|주차)\s*[:：]?\s*/, '');
     if (lPark !== null) f.parking = trimNum(lPark) + '대 (건축물대장 기준)';
     else if (f.parking && f.parking !== '[확인 후 입력]' && f.parking.indexOf('기준') === -1) f.parking = f.parking + ' (건축물대장 기준)';
