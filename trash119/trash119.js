@@ -55,6 +55,9 @@
     { n: '조개·게 껍질', k: ['조개껍질', '조개 껍질', '조개껍데기', '게껍질', '꼬막껍질', '굴껍질', '홍합껍질'], cat: 'general', pop: true, disp: '물로 씻지 말고 종량제 봉투에 담아 배출합니다.', warn: '조개·게 껍질은 음식물 쓰레기가 아닌 일반 종량제입니다.' },
     { n: '달걀 껍질', k: ['달걀껍질', '계란껍질', '달걀 껍데기', '계란 껍데기', '계란껍질', '달걀껍질'], cat: 'general', pop: true, disp: '종량제 봉투에 담아 배출합니다.', warn: '달걀 껍질은 음식물 쓰레기가 아닌 일반 종량제입니다.' },
     { n: '양파·마늘·옥수수 껍질', k: ['양파껍질', '양파 껍질', '마늘껍질', '옥수수껍질', '옥수수 껍질', '옥수수대', '파뿌리', '대파뿌리'], cat: 'general', pop: true, disp: '종량제 봉투에 담아 배출합니다.', warn: '양파껍질·마늘껍질·옥수수 껍질·옥수수대는 음식물 쓰레기가 아닌 일반 종량제입니다.' },
+    { n: '파인애플·딱딱한 과일 껍질', k: ['파인애플껍질', '파인애플 껍질', '파인애플'], cat: 'general', disp: '파인애플 껍질 등 딱딱한 과일 껍데기는 일반 종량제 봉투에 배출합니다.', warn: '수박·멜론 껍질은 잘게 잘라 음식물로, 파인애플 껍질·복숭아·살구 씨는 일반 종량제입니다.' },
+    { n: '영수증·택배송장', k: ['영수증', '택배송장', '송장', '전표', '감열지', '택배전표'], cat: 'general', pop: true, disp: '종량제 봉투에 담아 배출합니다. 영수증(감열지)과 택배송장은 재활용 종이가 아닙니다.', warn: '택배 박스는 송장·테이프를 떼어 종이로 배출하고, 뗀 송장은 종량제 봉투로 배출하세요.' },
+    { n: '고추장·된장 등 장류', k: ['고추장', '된장', '장류', '쌈장', '간장', '청국장'], cat: 'general', pop: true, disp: '고추장·된장·쌈장 등 장류는 일반 종량제 봉투에 배출합니다. 소량은 키친타월에 싸서 버리면 좋습니다.', warn: '염분이 많아 음식물 쓰레기로 배출하면 안 됩니다. 일부 지자체는 음식물로 분류하므로 주민센터에 확인하세요.' },
     { n: '복숭아·살구 씨', k: ['복숭아씨', '살구씨', '과일씨', '감씨', '자두씨', '핵과류'], cat: 'general', disp: '딱딱한 씨앗은 골라내 종량제 봉투에 배출합니다.', warn: '복숭아·살구·자두 씨 같은 핵과류 씨는 일반 종량제입니다.' },
     { n: '생선 가시·생선 뼈', k: ['생선가시', '생선 가시', '생선뼈', '생선 뼈', '멸치', '북어뼈'], cat: 'general', disp: '생선 가시·뼈는 골라내 종량제 봉투에 배출합니다.', warn: '생선 가시·뼈는 음식물 쓰레기가 아닌 일반 종량제인 경우가 대부분입니다(지자체 확인).' },
     { n: '커피박(커피 찌꺼기)', k: ['커피박', '커피찌꺼기', '커피 찌꺼기', '원두찌꺼기', '커피 grounds'], cat: 'general', pop: true, disp: '물기를 빼고 종량제 봉투에 담아 배출합니다.', warn: '커피 찌꺼기는 음식물 쓰레기가 아닌 일반 종량제입니다(일부 지자체 제외).' },
@@ -68,11 +71,11 @@
     { n: '호두·견과류 껍질', k: ['호두껍질', '견과류껍질', '땅콩껍질', '코코넛껍질', '밤껍질'], cat: 'general', disp: '종량제 봉투에 담아 배출합니다.', warn: '단단한 견과류 껍질은 음식물 쓰레기가 아닌 일반 종량제입니다.' },
 
     /* ── 음식물 쓰레기 ── */
-    { n: '채소·과일 껍질', k: ['사과껍질', '바나나껍질', '감자껍질', '고구마껍질', '채소껍질', '과일껍질', '오이껍질', '수박껍질', '무껍질', '배껍질', '귤껍질'], cat: 'food', pop: true, disp: '물기를 제거해 음식물 전용 용기·봉투(RFID 종량기)에 배출합니다.', warn: '사과·바나나·감자 껍질은 음식물이지만, 양파껍질·옥수수껍질·마늘껍질은 일반 종량제입니다.' },
-    { n: '밥·빵·떡·면', k: ['밥', '빵', '떡', '국수', '라면', '면'], cat: 'food', disp: '국물·물기를 꽉 짜서 음식물 전용 용기·봉투에 배출합니다.' },
+    { n: '채소·과일 껍질', k: ['사과껍질', '바나나껍질', '감자껍질', '고구마껍질', '채소껍질', '과일껍질', '오이껍질', '수박껍질', '수박', '무껍질', '배껍질', '귤껍질'], cat: 'food', pop: true, disp: '물기를 제거해 음식물 전용 용기·봉투(RFID 종량기)에 배출합니다.', warn: '사과·바나나·감자 껍질은 음식물이지만, 양파껍질·옥수수껍질·마늘껍질은 일반 종량제입니다.' },
+    { n: '밥·빵·떡·면', k: ['밥', '빵', '떡', '국수', '라면'], cat: 'food', disp: '국물·물기를 꽉 짜서 음식물 전용 용기·봉투에 배출합니다.' },
     { n: '채소·반찬·김치', k: ['채소', '반찬', '김치', '나물', '무침'], cat: 'food', disp: '국물을 따라내고 건더기만 음식물 전용 용기·봉투에 배출합니다.' },
     { n: '생선살·고기·햄', k: ['생선살', '고기', '닭고기', '돼지고기', '소고기', '햄', '소시지', '베이컨'], cat: 'food', disp: '뼈를 골라낸 살코기만 음식물 전용 용기·봉투에 배출합니다.', warn: '닭뼈·생선 가시·오리뼈는 골라내 일반 종량제로 배출하세요.' },
-    { n: '과일·채소 내용물', k: ['수박', '참외', '사과', '바나나', '포도', '딸기', '토마토', '멜론'], cat: 'food', disp: '물기를 빼고 음식물 전용 용기·봉투에 배출합니다.' },
+    { n: '과일·채소 내용물', k: ['참외', '사과', '바나나', '포도', '딸기', '토마토', '멜론'], cat: 'food', disp: '물기를 빼고 음식물 전용 용기·봉투에 배출합니다.' },
     { n: '두부·달걀 내용물', k: ['두부', '계란흰자', '계란노른자', '달걀내용물', '순두부'], cat: 'food', disp: '물기를 빼고 음식물 전용 용기·봉투에 배출합니다.', warn: '달걀 껍질은 일반 종량제입니다.' },
     { n: '음식물 국물', k: ['국물', '음식물', '음식물쓰레기'], cat: 'food', disp: '물기를 꽉 짜서 배출하고, 남은 국물은 하수구로 흘려보내지 말고 음식물 전용 용기에 배출합니다.' },
 
@@ -86,10 +89,12 @@
     { n: '피자박스·치킨박스', k: ['피자박스', '치킨박스', '종이박스'], cat: 'recycle', pop: true, disp: '기름때가 없는 깨끗한 부분만 찢어 종이로 배출하고, 오염된 부분은 일반 종량제로 배출합니다.', warn: '기름·치즈가 묻어 씻어지지 않는 피자박스는 일반 종량제입니다.' },
     { n: '배달용기·플라스틱 뚜껑', k: ['배달용기', '용기뚜껑', '플라스틱뚜껑', '반찬용기', '밀폐용기'], cat: 'recycle', pop: true, disp: '음식물을 버리고 헹궈서 플라스틱으로 배출합니다.', warn: '기름때·양념이 남아 씻어지지 않으면 일반 종량제로 배출합니다.' },
     { n: '스티로폼·아이스박스', k: ['스티로폼', '발포스티렌', '아이스박스', '폼박스'], cat: 'recycle', pop: true, disp: '라벨·테이프를 제거하고 부서지지 않게 스티로폼으로 배출합니다.', warn: '오염되었거나 색깔이 있는 스티로폼은 일반 종량제입니다.' },
+    { n: '아이스팩 (젤·물)', k: ['아이스팩', '젤아이스팩', '물아이스팩', '젤팩'], cat: 'recycle', pop: true, disp: '물 아이스팩은 물을 비우고 비닐봉투를 비닐류로 배출합니다. 멀쩡한 젤 아이스팩은 행정복지센터 전용 수거함에 넣고, 터지거나 오염된 젤 아이스팩은 종량제 봉투에 버립니다.', warn: '젤 아이스팩은 재사용 가능하면 행정복지센터 수거함으로 — 비닐이 터졌으면 일반 종량제입니다.' },
+    { n: '커피캡슐', k: ['커피캡슐', '캡슐커피', '캡슐'], cat: 'recycle', pop: true, disp: '캡슐을 열어 커피 찌꺼기는 종량제 봉투에 담고, 플라스틱 캡슐은 헹궈 플라스틱으로, 알루미늄 캡슐은 헹궈 캔·고철로 배출합니다.', warn: '커피박(찌꺼기)은 음식물 쓰레기가 아닌 일반 종량제입니다. 캡슐 분리가 어려우면 통째로 종량제 봉투에 배출하세요.' },
     { n: '종이팩·멸균팩', k: ['종이팩', '우유팩', '멸균팩', '주스팩', '두유팩'], cat: 'recycle', disp: '헹구고 가위로 잘라 펼쳐 말린 뒤 종이팩으로 배출합니다.' },
     { n: '알루미늄 호일·은박접시', k: ['알루미늄호일', '알루미늄 호일', '호일', '은박지', '은박접시'], cat: 'recycle', disp: '음식물을 털어내고 깨끗하면 금속류로 배출합니다.', warn: '기름·음식물이 묻은 호일은 일반 종량제로 배출합니다.' },
     { n: '헌 옷·섬유·신발', k: ['헌옷', '옷', '의류', '신발', '가방', '담요', '수건'], cat: 'recycle', disp: '깨끗한 옷·신발·가방은 동네 헌옷 수거함에 넣습니다.' },
-    { n: '폐휴대폰·소형가전', k: ['휴대폰', '스마트폰', '소형가전', '이어폰', '충전기', '케이블', '보조배터리'], cat: 'recycle', disp: '휴대폰·소형가전은 주민센터·마트·판매점의 전용 수거함에 넣습니다.' },
+    { n: '폐휴대폰·소형가전', k: ['휴대폰', '스마트폰', '소형가전', '이어폰', '충전기', '케이블'], cat: 'recycle', disp: '휴대폰·소형가전은 주민센터·마트·판매점의 전용 수거함에 넣습니다.' },
 
     /* ── 대형폐기물 ── */
     { n: '가구 (소파·침대·장롱)', k: ['가구', '소파', '침대', '매트리스', '책상', '의자', '장롱', '옷장', '서랍장', '식탁', '화장대'], cat: 'bulky', pop: true, disp: '지자체 대형폐기물 신고 후 스티커(수수료)를 구입·부착해 지정 장소·시간에 배출합니다.' },
@@ -97,9 +102,11 @@
     { n: '자전거·유모차·카트', k: ['자전거', '유모차', '카트', '손수레'], cat: 'bulky', disp: '지자체 대형폐기물 신고 후 스티커를 부착해 배출합니다.' },
     { n: '카펫·매트·피아노', k: ['카펫', '매트', '피아노', '창틀', '문틀', '샷시'], cat: 'bulky', disp: '지자체 대형폐기물 신고 후 스티커를 부착해 배출합니다.' },
     { n: '대형 장난감·화분', k: ['대형장난감', '화분', '트램폴린', '미끄럼틀'], cat: 'bulky', disp: '지자체 대형폐기물 신고 대상인지 확인한 뒤 스티커를 부착해 배출합니다.' },
+    { n: '이불·베개', k: ['이불', '베개', '차렵이불', '솜이불', '쿠션', '바디필로우'], cat: 'bulky', pop: true, disp: '가벼운 천 이불은 의류 수거함에 넣을 수 있습니다. 차렵이불·솜이불·베개는 종량제 봉투에 담아 배출하고, 부피가 크면 대형폐기물로 신고 후 스티커를 부착해 배출합니다.', warn: '이불·베개는 의류 수거함에 무조건 넣지 말고 재질·부피에 따라 종량제 또는 대형폐기물로 배출하세요.' },
+    { n: '우산·행거', k: ['우산', '행거', '장우산', '접이식우산', '스탠드행거', '행거대'], cat: 'bulky', pop: true, disp: '우산·행거(옷걸이대)는 지자체 대형폐기물 품목에 해당하면 신고 후 스티커를 부착해 배출합니다. 플라스틱 단일 옷걸이는 플라스틱으로, 철제는 고철로 분리배출할 수 있습니다.', warn: '우산은 지역에 따라 대형폐기물 수수료(약 500~1,000원) 대상입니다. 지자체 품목표를 확인하세요.' },
 
     /* ── 특수·위험 폐기물 ── */
-    { n: '폐건전지', k: ['폐건전지', '건전지', '배터리', 'AA', 'AAA', '수은전지'], cat: 'hazard', pop: true, disp: '주민센터·아파트·마트의 폐건전지 전용 수거함에 넣습니다.' },
+    { n: '폐건전지·보조배터리', k: ['폐건전지', '건전지', '배터리', '보조배터리', 'AA', 'AAA', '수은전지'], cat: 'hazard', pop: true, disp: '폐건전지·보조배터리는 주민센터·아파트·마트의 전용 수거함에 넣습니다. 부풀거나 손상된 배터리는 밀봉해 주민센터·판매점에 문의하세요.', warn: '보조배터리·건전지를 종량제 봉투에 넣으면 안 됩니다. 리튬배터리는 화재 위험이 있어 절대 뚫거나 분해하지 마세요.' },
     { n: '폐형광등·전구', k: ['폐형광등', '형광등', 'LED등', '전구', '백열전구'], cat: 'hazard', pop: true, disp: '깨지지 않게 포장해 주민센터·아파트 폐형광등 수거함에 넣습니다.' },
     { n: '폐의약품', k: ['폐의약품', '의약품', '약', '알약', '물약', '연고', '안약'], cat: 'hazard', pop: true, disp: '약국·보건소·주민센터의 폐의약품 수거함에 넣습니다. 물약은 봉투에 적셔 밀봉하고, 알약은 포장을 제거해 배출합니다.' },
     { n: '폐식용유', k: ['폐식용유', '식용유', '튀김기름', '폐오일'], cat: 'hazard', disp: '식지 않은 폐식용유는 전용 수거함·주민센터에 배출합니다. 하수구에 버리면 안 됩니다.' },
@@ -157,7 +164,45 @@
 
   var QUICK = ['닭뼈', '조개껍질', '달걀껍질', '양파껍질', '피자박스', '배달용기', '스티로폼', '폐건전지', '형광등', '폐의약품', '매트리스', '냉장고'];
 
-  var state = { photo: null, exif: { found: false }, tags: [], items: [], last: null, colorHints: [] };
+  /* 가장 헷갈리는 쓰레기 TOP 12 — 원터치 바로판정 (누르면 품목 키워드에 입력→즉시 판정) */
+  var TOP12 = [
+    { id: 'icepack', ico: '🧊', label: '아이스팩 (젤/물)', kw: '아이스팩' },
+    { id: 'receipt', ico: '🧾', label: '영수증·택배송장', kw: '영수증, 택배송장' },
+    { id: 'glass', ico: '🍽️', label: '깨진 유리·사기그릇', kw: '깨진 유리, 사기그릇' },
+    { id: 'medicine', ico: '💊', label: '폐의약품', kw: '폐의약품' },
+    { id: 'oil', ico: '🛢️', label: '폐식용유', kw: '폐식용유' },
+    { id: 'blanket', ico: '🛏️', label: '이불·베개', kw: '이불, 베개' },
+    { id: 'paste', ico: '🌶️', label: '고추장·장류', kw: '고추장, 된장' },
+    { id: 'fruitpeel', ico: '🍉', label: '과일 껍질·딱딱한 씨앗', kw: '수박껍질, 파인애플껍질, 양파껍질, 복숭아씨' },
+    { id: 'toothbrush', ico: '🪥', label: '칫솔·면도기', kw: '칫솔, 면도기' },
+    { id: 'battery', ico: '🔋', label: '보조배터리·건전지', kw: '보조배터리, 건전지' },
+    { id: 'capsule', ico: '☕', label: '커피캡슐', kw: '커피캡슐' },
+    { id: 'umbrella', ico: '☂️', label: '우산·행거', kw: '우산, 행거' }
+  ];
+
+  /* 내 지역(주거 유형별) 배출 안내 */
+  var LOCAL = {
+    apartment: {
+      ico: '🏢', name: '아파트',
+      rows: [
+        ['배출 장소', '단지 안 지정 배출장소(종량제 봉투 보관함·재활용 수거함·음식물 수거함)에만 배출합니다. 관리사무소 안내를 따르세요.'],
+        ['배출 요일·시간', '단지에서 정한 요일·시간(보통 저녁~밤)에 배출합니다. 시간 외 배출은 단속 대상이며 배출시간·장소 위반은 1차 10만 원입니다.'],
+        ['재활용·음식물', '재활용은 단지 수거 요일에 맞춰 분리배출하고, 음식물은 RFID 종량기 또는 전용 수거함을 이용해 물기를 꽉 짜서 배출합니다.'],
+        ['대형폐기물·폐가전', '대형폐기물은 지자체 신고 후 스티커를 부착해 단지 지정 장소에 배출하고, 폐가전은 1599-0903 무료 방문수거를 신청합니다.']
+      ]
+    },
+    house: {
+      ico: '🏘️', name: '단독·빌라',
+      rows: [
+        ['배출 장소', '내 집·가게 앞 지자체 지정 배출장소에 배출합니다. 남의 집 앞·도로변·공터에 버리면 불법투기(20만~100만 원)입니다.'],
+        ['배출 요일·시간', '지자체 조례가 정한 배출일·시간(대부분 일몰 후~자정 전후 야간)을 지켜 배출합니다. 시간 외 배출은 1차 10만 원입니다.'],
+        ['재활용·음식물', '재활용은 지정 수거일에 맞춰 배출하고, 음식물은 전용 용기·봉투(또는 RFID 종량기)로 물기를 꽉 짜서 배출합니다.'],
+        ['대형폐기물·폐가전', '대형폐기물은 신고·스티커 부착 후 지정 장소·시간에 배출하고, 폐가전은 1599-0903 무료 방문수거를 신청합니다.']
+      ]
+    }
+  };
+
+  var state = { photo: null, exif: { found: false }, tags: [], items: [], last: null, colorHints: [], top: null, loc: 'apartment' };
 
   /* ────────────────────────────── 유틸 ────────────────────────────── */
   function toast(msg) {
@@ -441,6 +486,8 @@
     if (!q) return [];
     var res = [];
     ITEMS.forEach(function (it) {
+      /* 「깨진 유리·도자기·거울」을 검색할 때 유리병 재활용이 함께 잡히지 않도록 구분 */
+      if (String(it.n).indexOf('유리병') === 0 && /깨진\s*유리|깨진유리|유리\s*조각|사기그릇|도자기|거울/.test(q)) return;
       if (q.indexOf(String(it.n).toLowerCase()) !== -1) { res.push(it); return; }
       for (var i = 0; i < it.k.length; i++) {
         if (q.indexOf(String(it.k[i]).toLowerCase()) !== -1) { res.push(it); break; }
@@ -581,6 +628,39 @@
     var g = $('#keywordChips');
     if (!g) return;
     g.innerHTML = QUICK.map(function (q) { return '<button type="button" class="q-chip" data-q="' + esc(q) + '">+' + esc(q) + '</button>'; }).join('');
+  }
+
+  /* ────────────────────────────── 가장 헷갈리는 쓰레기 TOP 12 원터치 바로판정 ────────────────────────────── */
+  function renderTop12() {
+    var g = $('#top12Grid');
+    if (!g) return;
+    g.innerHTML = TOP12.map(function (t) {
+      var on = state.top === t.id;
+      return '<button type="button" class="top12-btn" data-top="' + t.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="t12-ico" aria-hidden="true">' + t.ico + '</span><span class="t12-tt">' + esc(t.label) + '</span></button>';
+    }).join('');
+  }
+
+  function applyTop12(id) {
+    var t = TOP12.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    state.top = id;
+    state.tags = [];
+    renderTags();
+    var inp = $('#keywordInput');
+    if (inp) inp.value = t.kw;
+    refreshKeywords();
+    renderTop12();
+    var r = $('#result');
+    if (r && !r.hidden) {
+      r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (state.last) {
+        if (state.last.level === 'violation') toast(t.ico + ' ' + t.label + ' — ⚠️ 과태료 주의 ' + state.last.top.fineText);
+        else if (state.last.level === 'caution') toast(t.ico + ' ' + t.label + ' — ♻️ 분리배출 확인 결과를 확인하세요');
+        else toast(t.ico + ' ' + t.label + ' — ✅ 과태료 0원, 올바른 배출');
+      }
+    } else {
+      toast(t.ico + ' ' + t.label + ' — 품목을 찾지 못했습니다. 키워드를 직접 입력해 주세요');
+    }
   }
 
   function renderMatched(items) {
@@ -922,6 +1002,35 @@
     if (msg) msg.textContent = n === 4 ? '✅ 4가지 모두 확인 — 올바른 분리배출 준비 완료!' : (n === 3 ? '거의 다 됐습니다 — 1개만 더 확인해 보세요.' : '버리기 전에 4가지를 확인하면 혼동 배출과 과태료를 예방할 수 있습니다.');
   }
 
+  /* ────────────────────────────── 문 앞 10초 체크리스트 (배출 4원칙) ────────────────────────────── */
+  function updateTen() {
+    var cks = ['#ten1', '#ten2', '#ten3', '#ten4'].map(function (s) { return $(s); }).filter(Boolean);
+    var n = cks.filter(function (c) { return c.checked; }).length;
+    var cnt = $('#tenCount'); if (cnt) cnt.textContent = n + ' / 4';
+    var fill = $('#tenFill'); if (fill) fill.style.width = (n * 25) + '%';
+    var done = $('#tenDone');
+    if (done) done.hidden = n !== 4;
+    var card = $('#tenCheck');
+    if (card) card.classList.toggle('ten-all', n === 4);
+  }
+
+  /* ────────────────────────────── 내 지역(주거 유형별) 배출 안내 ────────────────────────────── */
+  function renderLocal(type) {
+    var d = LOCAL[type] || LOCAL.apartment;
+    state.loc = type || 'apartment';
+    var tabs = $$('#locTabs .loc-tab');
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-loc') === state.loc;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var p = $('#locPanel');
+    if (!p) return;
+    p.innerHTML = '<div class="loc-head"><span class="loc-ico" aria-hidden="true">' + d.ico + '</span><b>' + esc(d.name) + '</b><small>배출 핵심 주의사항</small></div>' +
+      d.rows.map(function (r, i) {
+        return '<div class="loc-row"><span class="loc-k"><i class="pg-n">' + (i + 1) + '</i>' + esc(r[0]) + '</span><span class="loc-v">' + esc(r[1]) + '</span></div>';
+      }).join('');
+  }
+
   /* ────────────────────────────── 예시 사진 ────────────────────────────── */
   function drawSample(kind) {
     var c = document.createElement('canvas'); c.width = 640; c.height = 480;
@@ -1103,16 +1212,34 @@
     $('#ckList').addEventListener('change', function (e) {
       if (e.target && e.target.matches('input[type="checkbox"]')) updateChecklist();
     });
+    $('#tenList').addEventListener('change', function (e) {
+      if (e.target && e.target.matches('input[type="checkbox"]')) updateTen();
+    });
+
+    /* TOP 12 원터치 바로판정 */
+    $('#top12Grid').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-top]'); if (!b) return;
+      applyTop12(b.getAttribute('data-top'));
+    });
+
+    /* 내 지역(주거 유형) 배출 안내 */
+    $('#locTabs').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-loc]'); if (!b) return;
+      renderLocal(b.getAttribute('data-loc'));
+    });
   }
 
   /* ────────────────────────────── 초기화 ────────────────────────────── */
   function init() {
     renderTags();
     renderQuick();
+    renderTop12();
     renderGuide();
     renderDict('');
+    renderLocal('apartment');
     bind();
     updateChecklist();
+    updateTen();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
