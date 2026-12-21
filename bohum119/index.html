@@ -1569,19 +1569,24 @@
   if (!modal || !rail || !frame) return;
   // 썸네일이 아직 생성되지 않아 120px 기본 이미지일 때 로컬 대체 이미지로 교체
   try {
-    var gimgs = rail.querySelectorAll('.sg-thumb img');
-    for (var gi = 0; gi < gimgs.length; gi++){
-      (function(im){
-        function fb(){
-          if (im.naturalWidth && im.naturalWidth < 300){
-            var f = im.getAttribute('data-fb');
-            if (f){ im.removeAttribute('data-fb'); im.src = f; }
-          }
+    function sgThumbFix(){
+      var gimgs = rail.querySelectorAll('.sg-thumb img');
+      for (var gi = 0; gi < gimgs.length; gi++){
+        var im = gimgs[gi];
+        if (im.__fbDone) continue;
+        if (im.complete && im.naturalWidth > 0 && im.naturalWidth < 300){
+          var fbSrc = im.getAttribute('data-fb');
+          if (fbSrc){ im.__fbDone = 1; im.src = fbSrc; }
         }
-        im.addEventListener('load', fb);
-        if (im.complete) fb();
-      })(gimgs[gi]);
+      }
     }
+    var gimgs0 = rail.querySelectorAll('.sg-thumb img');
+    for (var gj = 0; gj < gimgs0.length; gj++){
+      (function(im){ im.addEventListener('load', sgThumbFix); })(gimgs0[gj]);
+    }
+    sgThumbFix();
+    setTimeout(sgThumbFix, 700);
+    setTimeout(sgThumbFix, 1800);
   } catch(e){}
   function openCard(btn){
     var id = btn.getAttribute('data-yt');
