@@ -1768,6 +1768,10 @@ body.adm-open{overflow:hidden}
 .wpl-btn.call{background:rgba(255,255,255,.07);background-image:none;border:1.5px solid rgba(212,175,55,.68);
   color:#FFE9A8;-webkit-text-fill-color:#FFE9A8;box-shadow:none}
 .wpl-fine{margin:8px 0 0;font-size:10.3px;font-weight:700;line-height:1.5;color:#9FD9C6;-webkit-text-fill-color:#9FD9C6;word-break:keep-all}
+/* 📱 강의 배너 아래 — 삼성증권 mPOP 비대면 계좌개설 5단계 안내(일반 이용 안내 영상) 버튼 · 딥 에메랄드 × 샴페인 골드 */
+.wpl-guide{margin:8px 0 0}
+.wpl-btn.guide{width:100%;font-family:inherit;cursor:pointer;background-color:#0B3B33;background-image:linear-gradient(135deg,#0C3F37 0%,#12594D 55%,#0E423B 100%);border:1.5px solid #E7C766;color:#FFE9A8;-webkit-text-fill-color:#FFE9A8;box-shadow:0 6px 16px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08)}
+.wpl-guide-fine{margin:7px 0 0;font-size:10.3px;font-weight:700;line-height:1.5;color:#9FD9C6;-webkit-text-fill-color:#9FD9C6;word-break:keep-all}
 @media (min-width:520px){.wpl-actions{grid-template-columns:1.3fr 1fr}.wpl-title{font-size:19px}}
 @media (prefers-color-scheme:dark){.wpl-card{border-color:#E7C766;box-shadow:0 14px 32px -20px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.09)}}
 </style>
@@ -2149,6 +2153,7 @@ body.adm-open{overflow:hidden}
     var FEED_URL_LOCAL = "../etf21-shorts-feed.json";   /* 같은 저장소의 상대 경로(백업) */
     /* 폴백 시드 — 피드를 못 불러와도(오프라인 · 앱 미니앱 · 캐시 오류) 이미 공개 확인된 영상은 항상 보입니다 (2026-12-19 oEmbed 200 확인) */
     var SEED = [
+      { id:"muWCXpCqkls", title:"삼성증권 mPOP 비대면 계좌개설 5단계 총정리 (앱 설치부터 입금까지)｜왕교수 복리 연구소", date:"2026-12-22", tag:"계좌개설" },
       { id:"mxywoS9GMTo", title:"2010년부터 매월 10만 원, 코스피 1·2·3배 비교!", date:"2026-12-16", tag:"1·2·3배 비교" },
       { id:"51ghtUhbK1k", title:"나스닥 1배·2배·3배에 매월 20만 원 16년, 결과는 8배 차이", date:"2026-12-15", tag:"1·2·3배 비교" },
       { id:"zQ2ZhlYGw0A", title:"엔비디아 1·2·3배에 매월 10만 원, 2010년부터 적립했다면?", date:"2026-12-15", tag:"1·2·3배 비교" },
@@ -2383,6 +2388,11 @@ body.adm-open{overflow:hidden}
     <div class="wpl-actions">
       <a class="wpl-btn" href="https://forms.gle/tSDnLa1L9hhQfvbJA" target="_blank" rel="noopener">🎓 무료 강의 신청 (신청서 30초)</a>
       <a class="wpl-btn call" href="tel:061-684-2220">📞 061-684-2220</a>
+    </div>
+    <!-- 📱 삼성증권 mPOP 비대면 계좌개설 5단계 안내 영상 (2026-12-22) — mPOP 앱 일반 이용 절차 안내 영상만 연결, 특정 상품 매수·계좌 개설 권유·판촉 아님 -->
+    <div class="wpl-guide">
+      <button type="button" class="wpl-btn guide" id="wplAccountGuideBtn" onclick="openEtf21AccountGuide()" aria-haspopup="dialog" aria-controls="e21gModal">📱 삼성증권 mPOP 비대면 계좌개설 5단계 안내</button>
+      <p class="wpl-guide-fine">※ mPOP 앱 일반 이용 안내 영상이며, 특정 금융상품 매수·계좌 개설 권유가 아닙니다. 개별 교육·상담 문의 061-684-2220</p>
     </div>
   </section>
 
@@ -6079,6 +6089,18 @@ function openSamsungGuideModal() {
 function closeSamsungGuideModal() {
   var el = document.getElementById("samsungGuideModal");
   if (el) el.classList.add("hidden");
+}
+/* 📱 강의 배너 → 삼성증권 mPOP 비대면 계좌개설 5단계 안내 쇼츠(일반 이용 안내): 인앱 쇼츠 모달 먼저, 안 되면 유튜브 새 탭 */
+function openEtf21AccountGuide() {
+  var id = "muWCXpCqkls";
+  try {
+    if (window.E21GALLERY && typeof window.E21GALLERY.open === "function") {
+      window.E21GALLERY.open(id);
+      var ov = document.getElementById("e21gModal");
+      if (ov && !ov.hidden) return;
+    }
+  } catch (e) {}
+  window.open("https://youtube.com/shorts/" + id, "_blank", "noopener");
 }
 
 var EB_TITLES = {
