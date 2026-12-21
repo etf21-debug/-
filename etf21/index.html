@@ -1563,6 +1563,19 @@ body.bts-open{overflow:hidden}
 /* ---------- ⚙️ 관리자 ---------- */
 .adm-open{border:1px solid rgba(255,255,255,.18);background:transparent;color:#9DB8B1;border-radius:8px;padding:5px 10px;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer}
 .adm-open:active{transform:translateY(1px)}
+/* ☕ 무료 앱 제작·운영 자율 후원 계좌 배너 (2026-12-21) */
+.supbn{margin-top:14px;padding:12px 14px 13px;border-radius:16px;background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(255,255,255,.05) 55%,rgba(212,175,55,.1));border:1.5px solid rgba(212,175,55,.5);text-align:left;line-height:1.45}
+.supbn-top{display:flex;align-items:center;gap:8px}
+.supbn-ico{flex:0 0 30px;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;background:linear-gradient(145deg,#FBEAAD,#D4AF37);box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.supbn-title{font-size:14px;font-weight:900;letter-spacing:-.02em;color:#FFF4D2;word-break:keep-all}
+.supbn-desc{margin:6px 0 0;font-size:11.5px;font-weight:700;line-height:1.55;color:#C9DAD3;word-break:keep-all}
+.supbn-acct{display:flex;align-items:center;gap:7px 8px;flex-wrap:wrap;margin-top:9px;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.24);border:1px dashed rgba(212,175,55,.55)}
+.supbn-bank{font-size:11px;font-weight:900;color:#0A302B;background:linear-gradient(145deg,#FBEAAD,#D4AF37);border-radius:999px;padding:3px 9px;white-space:nowrap;line-height:1.3}
+.supbn-num{font-size:15.5px;font-weight:900;letter-spacing:.01em;color:#FFF7DC;font-variant-numeric:tabular-nums;white-space:nowrap}
+.supbn-holder{font-size:11.5px;font-weight:800;color:#C5D9D2;white-space:nowrap}
+.supbn-btn{margin-left:auto;appearance:none;border:0;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:900;color:#082923;background:linear-gradient(145deg,#FBEAAD,#D4AF37);border-radius:999px;padding:8px 13px;white-space:nowrap;line-height:1.25;box-shadow:0 6px 14px -8px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
+.supbn-btn:active{transform:translateY(1px)}
+@media(max-width:520px){.supbn-btn{margin-left:0;width:100%;padding:10px 13px;font-size:13.5px}}
 .adm-modal{position:fixed;inset:0;z-index:10070;background:rgba(7,28,24,.88);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:14px 10px calc(24px + env(safe-area-inset-bottom))}
 .adm-modal.hidden{display:none!important}
 body.adm-open{overflow:hidden}
@@ -3318,6 +3331,17 @@ body.adm-open{overflow:hidden}
       금융투자상품의 매매·투자 자문·투자 권유를 목적으로 하지 않으며, 특정 종목·상품의 매수를 권유하지 않습니다.</div>
     <div>※ 모든 수치는 입력한 가정과 과거 데이터에 기반한 계산 결과이며, <b>미래의 수익이나 원금을 보장하지 않습니다.</b> 투자 판단과 결과의 책임은 이용자 본인에게 있습니다.</div>
     <div style="margin-top:8px;color:#9DB8B1;">무단 복제·수집·배포를 금지합니다.</div>
+    <!-- ☕ 무료 앱 제작·운영 자율 후원 계좌 배너 (2026-12-21) -->
+    <section class="supbn" id="supportBanner" aria-label="☕ 무료 앱 제작·운영 자율 후원">
+      <div class="supbn-top"><span class="supbn-ico" aria-hidden="true">☕</span><span class="supbn-title">무료 앱 제작·운영 자율 후원</span></div>
+      <p class="supbn-desc">도움이 되셨다면 커피 한 잔 응원으로 더 좋은 무료 도구를 만들겠습니다. (순수 자율 후원 · 이용과 무관)</p>
+      <div class="supbn-acct">
+        <span class="supbn-bank">농협(지역농협)</span>
+        <span class="supbn-num" id="supAcctNum">3522371258913</span>
+        <span class="supbn-holder">예금주 안왕섭</span>
+        <button type="button" class="supbn-btn" id="supAcctCopy" onclick="copySupAcct(this)">📋 계좌번호 복사</button>
+      </div>
+    </section>
     <div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
       <button type="button" class="adm-open" id="admOpenBtn" onclick="openAdmin()" aria-haspopup="dialog" aria-controls="admModal">⚙️ 관리자</button>
       <span style="font-size:10.5px;color:#7E9A93;">계좌개설 안내·문의 접수 관리 · PIN 인증</span>
@@ -6125,6 +6149,34 @@ function copyWangEmail() {
     document.body.removeChild(ta);
     done();
   }
+}
+
+/* ☕ 무료 앱 제작·운영 자율 후원 계좌번호 복사 (2026-12-21) */
+function copySupAcct(btn) {
+  var acct = "3522371258913";
+  function done() {
+    if (btn) {
+      btn.textContent = "✅ 계좌번호 복사 완료!";
+      setTimeout(function () { btn.textContent = "📋 계좌번호 복사"; }, 2200);
+    }
+    if (typeof showShareToast === "function") showShareToast("☕ 계좌번호 복사 완료! (농협 3522371258913 · 예금주 안왕섭)");
+  }
+  function legacy() {
+    var ta = document.createElement("textarea");
+    ta.value = acct;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, acct.length);
+    var ok = false;
+    try { ok = !!(document.execCommand && document.execCommand("copy")); } catch (e) { ok = false; }
+    try { document.body.removeChild(ta); } catch (e) {}
+    if (ok) done();
+    else if (typeof showShareToast === "function") showShareToast("⚠️ 복사가 막혔습니다. 계좌번호를 길게 눌러 직접 복사해 주세요: " + acct);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(acct).then(done).catch(legacy);
+  } else legacy();
 }
 
 /* 🏅 왕교수 스토리·대표 칼럼 팝업 */

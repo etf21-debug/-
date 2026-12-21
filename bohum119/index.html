@@ -360,6 +360,21 @@
   .foot-links a{font-size:13.5px;font-weight:800;color:var(--ink-2);text-decoration:none;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
   .foot-note{font-size:13.5px;color:var(--muted);line-height:1.65;margin:8px 0 0;font-weight:600;word-break:keep-all}
 
+  /* ── ☕ 무료 앱 제작·운영 자율 후원 계좌 배너 (2026-12-21) ── */
+  .supbn{margin:0 0 18px;padding:13px 15px 14px;border-radius:18px;background:linear-gradient(135deg,#0E4339 0%,#0D3B34 48%,#082923 100%);border:1.5px solid rgba(212,175,55,.62);box-shadow:var(--shadow-sm);color:#F4F0E2;position:relative;overflow:hidden}
+  .supbn::after{content:"";position:absolute;right:-42px;top:-52px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.28),transparent 70%);pointer-events:none}
+  .supbn-top{display:flex;align-items:center;gap:9px;position:relative;z-index:1}
+  .supbn-ico{flex:0 0 32px;width:32px;height:32px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;background:linear-gradient(145deg,#FBEAAD,#D4AF37);box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+  .supbn-title{font-size:15px;font-weight:900;letter-spacing:-.02em;color:#FFF4D2;line-height:1.35;word-break:keep-all}
+  .supbn-desc{margin:7px 0 0;font-size:12.5px;font-weight:700;line-height:1.55;color:#C9DAD3;word-break:keep-all;position:relative;z-index:1}
+  .supbn-acct{display:flex;align-items:center;gap:7px 8px;flex-wrap:wrap;margin-top:10px;padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.075);border:1px dashed rgba(212,175,55,.55);position:relative;z-index:1}
+  .supbn-bank{font-size:11.5px;font-weight:900;color:#0A302B;background:linear-gradient(145deg,#FBEAAD,#D4AF37);border-radius:999px;padding:3px 9px;white-space:nowrap;line-height:1.3}
+  .supbn-num{font-size:16px;font-weight:900;letter-spacing:.01em;color:#FFF7DC;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .supbn-holder{font-size:12px;font-weight:800;color:#B9CCC4;white-space:nowrap}
+  .supbn-btn{margin-left:auto;appearance:none;border:0;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:900;color:#082923;background:linear-gradient(145deg,#FBEAAD,#D4AF37);border-radius:999px;padding:8px 13px;white-space:nowrap;line-height:1.25;box-shadow:0 6px 14px -8px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
+  .supbn-btn:active{transform:translateY(1px)}
+  @media(max-width:520px){.supbn-btn{margin-left:0;width:100%;padding:10px 13px;font-size:13.5px}}
+
   /* ── 하단 바 · 토스트 ── */
   .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:rgba(250,247,242,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -8px 22px -20px rgba(8,41,35,.5)}
   .bottombar a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:52px;border-radius:14px;font-weight:900;font-size:14.5px;text-decoration:none;white-space:nowrap;letter-spacing:-.02em}
@@ -746,6 +761,17 @@
 
   <footer>
     <div class="wrap">
+      <!-- ☕ 무료 앱 제작·운영 자율 후원 계좌 배너 (2026-12-21) -->
+      <section class="supbn" id="supportBanner" aria-label="☕ 무료 앱 제작·운영 자율 후원">
+        <div class="supbn-top"><span class="supbn-ico" aria-hidden="true">☕</span><span class="supbn-title">무료 앱 제작·운영 자율 후원</span></div>
+        <p class="supbn-desc">도움이 되셨다면 커피 한 잔 응원으로 더 좋은 무료 도구를 만들겠습니다. (순수 자율 후원 · 이용과 무관)</p>
+        <div class="supbn-acct">
+          <span class="supbn-bank">농협(지역농협)</span>
+          <span class="supbn-num" id="supAcctNum">3522371258913</span>
+          <span class="supbn-holder">예금주 안왕섭</span>
+          <button type="button" class="supbn-btn" id="supAcctCopy" data-acct="3522371258913">📋 계좌번호 복사</button>
+        </div>
+      </section>
       <div class="foot-brand"><img class="foot-logo" src="./logo-192.png?v=bohum365logo20261221" alt="" width="26" height="26">보험 안심 365 <small>by wangpro · GA·보험설계사 보험광고 금소법 사전점검</small></div>
       <div class="foot-links">
         <a href="#checker">⚡ 5초 사전점검</a>
@@ -1414,6 +1440,10 @@
   if ($('bulkAcctCopy')) $('bulkAcctCopy').addEventListener('click', function(){
     var acct = this.getAttribute('data-acct') || '1005704516027';
     copyText(acct, this, '📋 계좌번호가 복사되었습니다 (숫자만)', '⚠️ 복사가 막혔습니다. 계좌번호를 길게 눌러 복사하세요');
+  });
+  /* ☕ 무료 앱 제작·운영 자율 후원 계좌 복사 (2026-12-21) */
+  if ($('supAcctCopy')) $('supAcctCopy').addEventListener('click', function(){
+    copyText(this.getAttribute('data-acct') || '3522371258913', this, '☕ 계좌번호 복사 완료! (농협 3522371258913 · 예금주 안왕섭)', '⚠️ 복사가 막혔습니다. 계좌번호를 길게 눌러 복사하세요');
   });
   try {
     var bulkFields = ['bulkName', 'bulkCount', 'bulkPhone'];
