@@ -1,5 +1,5 @@
 /*!
- * ♻️ 쓰레기 안심 119 — 다국어(한국어/English/日本語/中文) 문구 사전 (by wangpro.kr)
+ * ♻️ 쓰레기 안심 365 — 다국어(한국어/English/日本語/中文) 문구 사전 (by wangpro.kr)
  * 공익 목적 · 무료 배포. UI·안내·판정 가이드·4원칙 체크리스트를 1클릭으로 전환합니다.
  */
 (function () {
@@ -106,7 +106,7 @@
       maker_sub: 'This tool is provided free of charge <b>for pure public interest, with no commercial or promotional purpose</b>. Anyone may use it freely — no ads, sign-up or payment.',
       maker_badge: '👤 Made & planned by',
       maker_role: 'Planning & production',
-      maker_desc: 'wangpro.kr operator · creator of the Ansim 119 series',
+      maker_desc: 'wangpro.kr operator · creator of the Ansim 365 series',
       maker_note: '※ Photos are not stored on a server; results are a reference pre-check. Check your local government guide for actual disposal rules.',
       lang_note: '🌐 Interface and verdict summary are shown in English. Detailed tables, item encyclopedia and legal citations remain in Korean.',
       ckmsg_0: 'Check the 4 items before disposal to prevent mixed disposal and fines.',
@@ -134,7 +134,7 @@
       r_ok_sub_none: 'Under the selected item·tag there is no fine. If you disposed without a bag, mixed waste or by vehicle, select those tags to check.',
       r_res_copy: '📋 Copy summary', r_res_guide: '📖 Recycling guide', r_res_check: '✅ Pre-disposal check', r_res_law: '⚖️ Fine table',
       r_sum_pv: '👀 Preview of the summary to copy', r_sum_pv_s: 'Text to paste into a note or message',
-      r_sum_title: '♻️ Trash Ansim 119 — Verdict summary',
+      r_sum_title: '♻️ Trash Ansim 365 — Verdict summary',
       warn_food: 'Chicken bones, clam shells, eggshells, onion peels and corn husks are general waste, not food waste.',
       warn_recycle: 'Recyclables soiled with food or grease that cannot be rinsed go in the general volume-rate bag.',
       warn_bulky: 'Bulky waste requires a local report and fee sticker; dumping without it can result in fines up to ₩1,000,000.',
@@ -267,7 +267,7 @@
       maker_sub: 'このツールは<b>営利・宣伝を目的としない純粋な公益</b>のために無料で提供しています。広告・会員登録・有料決済なしで誰でも自由に使えます。',
       maker_badge: '👤 制作・企画',
       maker_role: '制作・企画',
-      maker_desc: 'wangpro.kr 運営・安心119シリーズ制作',
+      maker_desc: 'wangpro.kr 運営・安心365シリーズ制作',
       maker_note: '※ 写真はサーバーに保存されず、チェック結果は参考目的の事前案内です。実際の排出基準はお住まいの自治体の案内をご確認ください。',
       lang_note: '🌐 UIと判定の要約は日本語で表示しています。詳細な表・品目図鑑・法令引用は韓国語の原文のままです。',
       ckmsg_0: '捨てる前に4つを確認すると、混ぜ出しと過料を防げます。',
@@ -295,7 +295,7 @@
       r_ok_sub_none: '選択した品目・タグ基準では過料対象ではありません。指定袋なし・混ぜ出し・排出時間違反・車両投棄などがあればタグを選んで確認してください。',
       r_res_copy: '📋 判定要約をコピー', r_res_guide: '📖 分別ガイドを見る', r_res_check: '✅ 排出前チェック', r_res_law: '⚖️ 過料基準表',
       r_sum_pv: '👀 コピーされる判定要約のプレビュー', r_sum_pv_s: 'メモ帳などに貼り付ける内容',
-      r_sum_title: '♻️ ごみ安心119 — 判定要約',
+      r_sum_title: '♻️ ごみ安心365 — 判定要約',
       warn_food: '鶏の骨・貝殻・卵の殻・玉ねぎの皮・トウモロコシの皮は食品ごみではなく一般従量制です。',
       warn_recycle: '食べ物・油汚れで洗っても落ちないリサイクル品は一般従量制の袋に出します。',
       warn_bulky: '大型ごみは自治体への申告とステッカー(手数料)の貼付が必要で、無断排出は最大100万ウォンの過料です。',
@@ -428,7 +428,7 @@
       maker_sub: '本工具为<b>无营利、无宣传目的的纯公益</b>而免费提供。无广告、免注册、无付费，任何人都可自由使用。',
       maker_badge: '👤 制作·企划',
       maker_role: '制作·企划',
-      maker_desc: 'wangpro.kr 运营 · 安心119系列制作',
+      maker_desc: 'wangpro.kr 运营 · 安心365系列制作',
       maker_note: '※ 照片不会保存在服务器，检查结果仅供参考。实际投放标准请以居住地政府指南为准。',
       lang_note: '🌐 界面与判定摘要以中文显示。详细表格、物品图鉴和法规引用仍为韩文原文。',
       ckmsg_0: '投放前确认这4点，可预防混投和罚款。',
@@ -456,7 +456,7 @@
       r_ok_sub_none: '按所选物品·标签标准不属罚款对象。如有未用计量袋、混投、投放时间违规或车辆倾倒，请选择对应标签确认。',
       r_res_copy: '📋 复制判定摘要', r_res_guide: '📖 查看分类图鉴', r_res_check: '✅ 投放前检查', r_res_law: '⚖️ 罚款标准表',
       r_sum_pv: '👀 将复制的判定摘要预览', r_sum_pv_s: '可粘贴到备忘录·聊天中的内容',
-      r_sum_title: '♻️ 垃圾安心119 — 判定摘要',
+      r_sum_title: '♻️ 垃圾安心365 — 判定摘要',
       warn_food: '鸡骨头、贝壳、蛋壳、洋葱皮、玉米皮不属于厨余，而是一般计量垃圾。',
       warn_recycle: '被食物、油污污染且洗不干净的可回收物，请放入一般计量垃圾袋。',
       warn_bulky: '大型垃圾需向地方政府申报并贴费用贴纸，不贴贴纸投放最高可罚100万韩元。',
