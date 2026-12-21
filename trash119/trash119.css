@@ -196,6 +196,43 @@ button{font-family:inherit}
 .evi-chip.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn)}
 .bonus-line{margin-top:6px;padding:9px 11px;border-radius:12px;background:var(--gold-soft-bg);border:1.5px dashed #E0C36B;font-size:13.5px;font-weight:800;color:var(--gold-soft-ink);line-height:1.55;word-break:keep-all}
 .bonus-line b{font-weight:900}
+/* ── 📷 사진 기준 배출 안내 ── */
+.res-block.photo-guide{background:var(--card-2);border:1.5px solid var(--ok-line);border-radius:16px;padding:12px 12px 11px;margin-top:14px;border-top:1.5px solid var(--ok-line)}
+.res-block.photo-guide > b{color:var(--em-800);font-size:15.5px}
+.pg-photo{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px}
+@media(max-width:420px){.pg-photo{grid-template-columns:1fr}}
+.pg-file{grid-column:1 / -1;overflow-wrap:anywhere;word-break:break-all}
+.pg-noimg{margin:2px 0 0 !important}
+.pg-selected{margin-top:9px}
+.pg-selected > b{display:block;font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:.02em;margin-bottom:4px}
+.pg-chips{display:flex;flex-wrap:wrap;gap:5px}
+.pg-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.3;word-break:keep-all}
+.pg-basis{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+.pg-basis-t{display:block;font-size:14.5px;font-weight:900;color:var(--em-800);letter-spacing:-.01em;margin-bottom:6px}
+.pg-item{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;border:1px solid var(--line-2);background:var(--card);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.pg-item:last-child{margin-bottom:0}
+.pg-n{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--em-800);color:#FEF3C7;font-size:11.5px;font-weight:900;flex:0 0 auto;line-height:1}
+.pg-k{font-size:13.5px;font-weight:900;color:var(--ink);flex:0 0 auto;letter-spacing:-.01em}
+.pg-v{flex:1 1 100%;padding-left:28px;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.55;word-break:keep-all}
+@media(max-width:420px){.pg-v{padding-left:0;padding-top:2px}}
+.pg-l{position:relative;padding-left:11px;margin-top:3px}
+.pg-l:first-child{margin-top:0}
+.pg-l::before{content:"·";position:absolute;left:1px;font-weight:900;color:var(--em-700)}
+.pg-note{margin:8px 1px 0 !important;font-size:12px !important;font-weight:700 !important;color:var(--muted) !important;line-height:1.5;word-break:keep-all}
+
+/* ── 👀 판정 요약 미리보기 ── */
+.sum-pv{margin-top:9px;border:1.5px dashed var(--line);border-radius:14px;background:var(--field);overflow:hidden}
+.sum-pv summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 11px;font-size:13.5px;font-weight:900;color:var(--em-800);cursor:pointer;list-style:none;letter-spacing:-.01em}
+.sum-pv summary::-webkit-details-marker{display:none}
+.sum-pv summary small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.sum-pv summary::after{content:"▼";margin-left:auto;font-size:11px;color:var(--muted);transition:transform .15s}
+.sum-pv[open] summary::after{transform:rotate(180deg)}
+.sum-pv-pre{margin:0;border-top:1px solid var(--line-2);padding:10px 12px;max-height:280px;overflow:auto;-webkit-overflow-scrolling:touch;font-family:var(--font);font-size:12.5px;font-weight:700;line-height:1.62;color:var(--ink-2);white-space:pre-wrap;word-break:break-word;background:var(--card);user-select:text;-webkit-user-select:text}
+@media (prefers-color-scheme: dark){
+  .res-block.photo-guide{background:var(--card-2)}
+  .pg-item,.pg-chip,.sum-pv-pre{background:var(--card)}
+}
+
 .res-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 @media(max-width:380px){.res-actions{grid-template-columns:1fr}}
 .res-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--em-800);font-size:14px;font-weight:900;letter-spacing:-.02em;cursor:pointer;text-decoration:none;text-align:center;padding:7px 9px;line-height:1.3}
