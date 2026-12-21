@@ -1,7 +1,7 @@
 /*!
- * ♻️ 쓰레기 안심 119 — 사진 기반 쓰레기 종류·위반·과태료 5초 검수 (by wangpro.kr)
+ * ♻️ 쓰레기 안심 119 — 내 쓰레기, 버리기 전에 5초 사전점검 (by wangpro.kr)
  * 100% 브라우저 내 처리 — 사진·EXIF·판정 모두 서버로 전송·저장하지 않습니다.
- * 근거: 폐기물관리법 제8조·제15조·제68조, 시행령 제38조의4 별표 8, 여수시 폐기물 관리 조례 제27~29조
+ * 근거(전국 공통): 폐기물관리법 제8조·제15조·제68조, 시행령 제38조의4 별표 8
  */
 (function () {
   'use strict';
@@ -31,11 +31,11 @@
     { id: 'bulky', ico: '🛋️', label: '대형폐기물 (가구·가전)', sub: '소파·침대·냉장고·TV 등', cat: 'bulky', caution: true, fine: 0, advice: '지자체에 대형폐기물로 신고하고 스티커(수수료)를 구입·부착해 지정 장소·시간에 배출해야 합니다. 가전제품은 판매점·제조사 무상 방문수거를 신청할 수 있습니다.' },
     { id: 'recycle', ico: '♻️', label: '재활용품·비닐·플라스틱·스티로폼', sub: '깨끗한 플라스틱·캔·유리·비닐', cat: 'recycle', caution: true, fine: 0, advice: '헹구고 라벨·테이프를 제거해 종류별로 분리배출하세요. 음식물·기름때로 오염되어 씻어지지 않으면 일반 종량제 봉투로 배출합니다.' },
     { id: 'food_mix', ico: '🍚', label: '음식물·뼈·껍질 혼입', sub: '닭뼈·조개껍질·달걀껍질·양파껍질 주의', cat: 'food', caution: true, fine: 0, advice: '닭뼈·조개껍질·달걀껍질·양파껍질·옥수수껍질은 음식물 쓰레기가 아닌 일반 종량제입니다. 음식물은 물기를 꽉 짜서 음식물 전용 용기·봉투(RFID 종량기)에 배출하세요.' },
-    { id: 'cigarette', ico: '🚬', label: '담배꽁초·휴지', sub: '길에 버린 꽁초·휴지', cat: 'general', violation: true, fine: 50000, fineText: '5만 원', law: '폐기물관리법 제8조제1항·제68조제3항제1호 / 시행령 별표 8 가목 가) 담배꽁초·휴지 등 휴대하고 있는 생활폐기물 5만 원' },
-    { id: 'truck', ico: '🚛', label: '차량·트럭 투기', sub: '트럭·화물차·손수레 이용', cat: 'illegal', violation: true, fine: 500000, fineText: '50만~100만 원', law: '폐기물관리법 제8조제1항·제68조제3항제1호 / 시행령 별표 8 가목 라) 차량·손수레 등 운반장비 50만 원, 마) 사업활동 100만 원' },
-    { id: 'burn_bury', ico: '🔥', label: '불법 소각·매립', sub: '태우거나 땅에 묻는 행위', cat: 'illegal', violation: true, fine: 500000, fineText: '50만~100만 원', law: '폐기물관리법 제8조제2항·제68조제3항제1호 / 시행령 별표 8 가목 2) 매립 70~100만 원, 3) 소각 50~100만 원' },
-    { id: 'business', ico: '🏭', label: '사업장 폐기물', sub: '가게·식당·사무실 쓰레기', cat: 'illegal', violation: true, fine: 1000000, fineText: '100만 원', law: '폐기물관리법 제8조제1항·제68조제3항제1호 / 시행령 별표 8 가목 마) 사업활동 과정에서 발생되는 생활폐기물 100만 원' },
-    { id: 'night_dump', ico: '🌙', label: '배출 시간·장소 위반', sub: '지정 시간·장소가 아닌 배출', cat: 'general', violation: true, fine: 100000, fineText: '10만 원(1차)', law: '폐기물관리법 제15조제1항·제68조제3항제3호 / 시행령 별표 8 사목 1) 주거생활 관련 분리·배출 위반 1차 10만·2차 20만·3차 30만 원' }
+    { id: 'cigarette', ico: '🚬', label: '담배꽁초·휴지', sub: '길에 버린 꽁초·휴지', cat: 'general', violation: true, fine: 50000, fineText: '5만 원', law: '폐기물관리법 제8조제1항·제68조제3항제1호 / 시행령 별표 8 가목 가) 담배꽁초·휴지 등 휴대하고 있는 생활폐기물 5만 원', advice: '담배꽁초·휴지는 휴대용 재떨이에 담거나 종량제 봉투로 배출하세요. 길에 버리면 5만 원 과태료입니다.' },
+    { id: 'truck', ico: '🚛', label: '차량·트럭 투기', sub: '트럭·화물차·손수레 이용', cat: 'illegal', violation: true, fine: 500000, fineText: '50만~100만 원', law: '폐기물관리법 제8조제1항·제68조제3항제1호 / 시행령 별표 8 가목 라) 차량·손수레 등 운반장비 50만 원, 마) 사업활동 100만 원', advice: '생활폐기물은 차량·손수레에 실어 버리지 말고 종량제 봉투에 담아 지정된 시간·장소에 배출하세요. 사업장 폐기물은 지자체 허가 처리업체를 이용합니다.' },
+    { id: 'burn_bury', ico: '🔥', label: '불법 소각·매립', sub: '태우거나 땅에 묻는 행위', cat: 'illegal', violation: true, fine: 500000, fineText: '50만~100만 원', law: '폐기물관리법 제8조제2항·제68조제3항제1호 / 시행령 별표 8 가목 2) 매립 70~100만 원, 3) 소각 50~100만 원', advice: '생활폐기물은 소각·매립할 수 없습니다. 종량제 봉투·대형폐기물 절차로 배출하세요.' },
+    { id: 'business', ico: '🏭', label: '사업장 폐기물', sub: '가게·식당·사무실 쓰레기', cat: 'illegal', violation: true, fine: 1000000, fineText: '100만 원', law: '폐기물관리법 제8조제1항·제68조제3항제1호 / 시행령 별표 8 가목 마) 사업활동 과정에서 발생되는 생활폐기물 100만 원', advice: '사업활동 과정의 생활폐기물은 종량제 봉투 또는 지자체 허가 처리업체를 통해 처리해야 합니다.' },
+    { id: 'night_dump', ico: '🌙', label: '배출 시간·장소 위반', sub: '지정 시간·장소가 아닌 배출', cat: 'general', violation: true, fine: 100000, fineText: '10만 원(1차)', law: '폐기물관리법 제15조제1항·제68조제3항제3호 / 시행령 별표 8 사목 1) 주거생활 관련 분리·배출 위반 1차 10만·2차 20만·3차 30만 원', advice: '거주지 지자체가 정한 배출일·시간·장소를 지켜 배출하세요. 배출시간·장소 위반은 주거생활 1차 10만 원 과태료입니다.' }
   ];
 
   /* 품목 사전 — 종류별 분리배출 + 위반 키워드 */
@@ -117,7 +117,7 @@
       ['들어가는 것', '밥·빵·떡·면, 채소·반찬·김치, 생선살·뼈 없는 고기, 사과·바나나·감자 껍질, 수박·참외 내용물, 두부·달걀 내용물(껍질 제외)'],
       ['헷갈리는 품목 — 일반 종량제!', '닭뼈·오리뼈, 조개껍질·게껍질, 달걀껍질, 양파껍질·마늘껍질, 옥수수껍질·옥수수대, 복숭아·살구 씨, 생선 가시, 커피박, 채소 뿌리', 'warn'],
       ['올바른 배출법', '물기를 꽉 짜서 음식물 전용 용기(또는 지자체 음식물 봉투·RFID 종량기)에 배출합니다. 비닐봉지·이쑤시개·숟가락·고무줄은 넣지 않습니다.'],
-      ['기준', '지자체 조례에 따라 품목이 다를 수 있습니다. 애매한 품목은 구청 자원순환과에 확인하세요.']
+      ['기준', '지자체 조례에 따라 품목이 다를 수 있습니다. 애매한 품목은 거주지 주민센터나 시·군·구 홈페이지에서 확인하세요.']
     ]},
     { id: 'recycle', ico: '♻️', name: '③ 재활용품', sum: '깨끗하게 헹궈 종류별로 분리배출', rows: [
       ['들어가는 것', '페트병·플라스틱 용기, 깨끗한 비닐·비닐봉지, 캔·고철, 유리병(빈병), 종이·신문·골판지 박스, 깨끗한 스티로폼, 종이팩·멸균팩, 알루미늄 호일(깨끗한 것), 헌 옷·신발, 소형가전·폐휴대폰'],
@@ -135,24 +135,17 @@
       ['품목별', '폐건전지·폐형광등 → 주민센터·아파트·마트 수거함 / 폐의약품 → 약국·보건소·주민센터 / 폐식용유 → 전용 수거함 / 폐페인트·농약·화학제품 → 지자체 안내 / 수은 체온계·폐배터리 → 밀봉 후 주민센터·보건소 / 주사기 등 의료폐기물 → 보건소·주민센터 문의'],
       ['올바른 배출법', '종량제 봉투에 넣지 말고 전용 수거함에 배출합니다. 형광등은 깨지지 않게, 수은·폐배터리는 밀봉해서 가져갑니다.'],
       ['주의', '폐의약품은 변기에 버리거나 종량제 봉투에 넣으면 안 됩니다. 물약은 봉투에 적셔 밀봉하고 알약은 포장을 제거합니다.', 'warn'],
-      ['팁', '수거함 위치는 주민센터·여수시 자원순환과(061-659-3831)에 확인하세요.', 'ok']
+      ['팁', '수거함 위치는 주민센터나 거주지 지자체 홈페이지에서 확인하세요.', 'ok']
     ]},
-    { id: 'illegal', ico: '🚛', name: '⑥ 차량·사업장 불법투기·소각', sum: '과태료 최대 100만 원 — 영수증·증거가 중요한 영역', rows: [
+    { id: 'illegal', ico: '🚛', name: '⑥ 차량·사업장 불법투기·소각', sum: '과태료 최대 100만 원 — 올바른 배출로 예방하는 영역', rows: [
       ['해당 행위', '차량·트럭·손수레 등 운반장비를 이용한 생활폐기물 투기, 사업활동 과정의 생활폐기물 투기, 생활폐기물 소각·매립'],
       ['과태료', '차량·손수레 50만 원 / 사업활동 폐기물 투기·소각 100만 원 / 일반 생활폐기물 소각 50만 원 / 매립 70만 원(사업활동 100만 원) — 모두 1차 위반 기준', 'danger'],
-      ['신고 요령', '차량번호·행위 장면·시간이 명확히 찍힌 사진·영상이 가장 강력한 증거입니다. 발견일로부터 7일 이내에 실명으로 신고해야 포상금 대상이 됩니다.'],
-      ['포상금', '여수시 기준 과태료 부과액의 30%(1회 최대 30만 원, 월 50만·연 100만 원 한도) — 실제 과태료가 부과된 경우에만 지급']
+      ['올바른 배출법', '생활폐기물은 종량제 봉투에 담아 지정된 시간·장소에 배출하고, 차량·화물차·손수레에 실어 버리거나 사업활동 폐기물을 버리지 않습니다. 소각·매립은 금지입니다.'],
+      ['주의', '생활폐기물을 태우거나 땅에 묻으면 과태료 대상입니다. 사업장 폐기물은 지자체가 허가한 처리업체를 이용하세요.', 'danger']
     ]}
   ];
 
   var QUICK = ['닭뼈', '조개껍질', '달걀껍질', '양파껍질', '피자박스', '배달용기', '스티로폼', '폐건전지', '형광등', '폐의약품', '매트리스', '냉장고'];
-
-  var BONUS = [
-    { fine: 50000, label: '5만 원 (담배꽁초·휴지)' },
-    { fine: 200000, label: '20만 원 (종량제 미사용)', def: true },
-    { fine: 500000, label: '50만 원 (차량 투기)' },
-    { fine: 1000000, label: '100만 원 (사업장·소각)' }
-  ];
 
   var state = { photo: null, exif: { found: false }, tags: [], items: [], last: null, colorHints: [] };
 
@@ -192,7 +185,7 @@
 
   function copyText(text, msg) {
     var done = function (ok) {
-      toast(ok ? msg : '복사에 실패했습니다 — 초안 상자를 길게 눌러 직접 복사해 주세요');
+      toast(ok ? msg : '복사에 실패했습니다 — 화면의 내용을 길게 눌러 직접 복사해 주세요');
     };
     try {
       if (navigator.clipboard && window.isSecureContext) {
@@ -389,16 +382,14 @@
 
   /* ────────────────────────────── 상태 계산 ────────────────────────────── */
   function exifStatus() {
-    var s = { found: false, date: null, days: null, within7: null, gps: null };
+    var s = { found: false, date: null, days: null, gps: null };
     if (state.exif && state.exif.found) {
       s.found = true;
       var raw = state.exif.dateOriginal || state.exif.dateDigitized || state.exif.date;
       var d = parseExifDate(raw);
       if (d) {
         s.date = d;
-        var diffDays = (Date.now() - d.getTime()) / 86400000;
-        s.days = diffDays;
-        s.within7 = diffDays <= 7 && diffDays >= -0.5;
+        s.days = (Date.now() - d.getTime()) / 86400000;
       }
       s.gps = state.exif.gps || null;
     }
@@ -459,9 +450,7 @@
     var thumb = $('#photoThumb'); if (thumb) thumb.removeAttribute('src');
     var pi = $('#photoInput'); if (pi) pi.value = '';
     var gi = $('#galleryInput'); if (gi) gi.value = '';
-    syncAuto();
     if (state.tags.length || (($('#keywordInput') || {}).value || '').trim()) runJudge(true);
-    updateDraft();
   }
 
   function loadPhoto(file) {
@@ -499,9 +488,7 @@
         state.exif = r[0] || { found: false };
         if (!r[1]) toast('이미지를 열지 못했습니다 — JPG·PNG로 다시 시도해 주세요');
         renderPhotoBox();
-        syncAuto();
         if (state.tags.length || (($('#keywordInput') || {}).value || '').trim()) runJudge(true);
-        updateDraft();
         resolve(true);
       });
     });
@@ -516,14 +503,8 @@
     $('#photoName').textContent = p.name;
     $('#photoMeta').textContent = (p.w ? p.w + '×' + p.h + ' px · ' : '') + (p.size >= 1048576 ? (p.size / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(p.size / 1024)) + 'KB');
 
-    var dateCls, dateVal;
-    if (st.date) { dateCls = 'ok'; dateVal = fmtDateTime(st.date); }
-    else { dateCls = 'warn'; dateVal = '촬영일 메타데이터 없음'; }
-
-    var w7Cls, w7Val;
-    if (st.within7 === true) { w7Cls = 'ok'; w7Val = '✓ 7일 이내 (오늘 기준 ' + Math.max(0, Math.floor(st.days)) + '일 전)'; }
-    else if (st.within7 === false) { w7Cls = 'bad'; w7Val = '✗ 7일 경과 — 신고 기한 확인'; }
-    else { w7Cls = 'warn'; w7Val = '? 확인 불가 — 촬영일 직접 입력'; }
+    var dCls = st.date ? 'ok' : 'warn';
+    var dVal = st.date ? fmtDateTime(st.date) : '촬영일 메타데이터 없음';
 
     var gpsHtml;
     if (st.gps) {
@@ -533,8 +514,7 @@
     }
 
     $('#exifGrid').innerHTML =
-      '<div class="exif-item ' + dateCls + '"><b>📅 촬영 일시 (EXIF)</b><span class="val">' + esc(dateVal) + '</span></div>' +
-      '<div class="exif-item ' + w7Cls + '"><b>⏱ 신고 기한 (7일 이내)</b><span class="val">' + esc(w7Val) + '</span></div>' +
+      '<div class="exif-item ' + dCls + '"><b>📅 촬영 일시 (EXIF)</b><span class="val">' + esc(dVal) + '</span></div>' +
       gpsHtml +
       '<div class="exif-item"><b>🖼 해상도 · 용량</b><span class="val">' + esc((p.w ? p.w + '×' + p.h : '크기 확인 중') + ' · ' + (p.size >= 1048576 ? (p.size / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(p.size / 1024)) + 'KB')) + '</span></div>';
 
@@ -590,7 +570,6 @@
     state.items = items;
     renderMatched(items);
     if (state.tags.length || items.length) runJudge(true);
-    updateDraft();
   }
 
   /* ────────────────────────────── 판정 ────────────────────────────── */
@@ -645,7 +624,7 @@
     if (cats.indexOf('food') !== -1) addW('닭뼈·조개껍질·달걀껍질·양파껍질·옥수수껍질은 음식물 쓰레기가 아닌 일반 종량제입니다.');
     if (cats.indexOf('recycle') !== -1) addW('음식물·기름때로 오염되어 씻어지지 않는 재활용품은 일반 종량제 봉투로 배출합니다.');
     if (cats.indexOf('bulky') !== -1) addW('대형폐기물은 지자체 신고 후 스티커(수수료)를 부착해 지정 장소·시간에 배출해야 합니다. 무단 배출 시 최대 100만 원 과태료.');
-    if (cats.indexOf('illegal') !== -1) addW('소각·매립·차량 투기는 형사처벌 또는 최대 100만 원 과태료 대상입니다. 발견 즉시 촬영해 신고하세요.');
+    if (cats.indexOf('illegal') !== -1) addW('소각·매립·차량 투기는 최대 100만 원 과태료 대상입니다. 종량제 봉투 등 올바른 방법으로 배출하세요.');
 
     state.last = { level: level, cats: cats, viols: viols, top: top, items: items, advice: advice, warnings: warns };
     renderResult(tags, items, cats, viols, top, level, advice, warns);
@@ -663,47 +642,34 @@
     var bagUsed = state.tags.indexOf('bag_used') !== -1;
     /* 헤더 */
     html += '<div class="res-top">';
-    if (level === 'violation') html += '<span class="res-badge">🚨 불법투기 위반 소지</span>';
-    else if (level === 'caution') html += '<span class="res-badge">♻️ 분리배출 확인 필요</span>';
-    else if (bagUsed) html += '<span class="res-badge">✅ 적법 배출 가능성</span>';
+    if (level === 'violation') html += '<span class="res-badge">🚨 과태료 주의</span>';
+    else if (level === 'caution') html += '<span class="res-badge">♻️ 분리배출 확인</span>';
+    else if (bagUsed) html += '<span class="res-badge">✅ 올바른 배출</span>';
     else html += '<span class="res-badge">♻️ 분리배출 확인</span>';
-    html += '<span class="res-fine">' + (top ? '최고 예상 과태료 ' + esc(top.fineText) : '과태료 0원') + '</span></div>';
+    html += '<span class="res-fine">' + (top ? '과태료 주의 ' + esc(top.fineText) : '과태료 0원') + '</span></div>';
 
-    if (level === 'violation') html += '<h3 class="res-h3">사진 속 쓰레기는 불법투기로 과태료 대상이 될 수 있습니다</h3>';
+    if (level === 'violation') html += '<h3 class="res-h3">이렇게 버리면 과태료 대상입니다 — 올바른 배출법으로 바꿔 주세요</h3>';
     else if (level === 'caution') html += '<h3 class="res-h3">종류에 맞게 분리배출하면 과태료를 피할 수 있습니다</h3>';
-    else if (bagUsed) html += '<h3 class="res-h3">현재 선택한 조건만 보면 적법 배출로 보입니다</h3>';
+    else if (bagUsed) html += '<h3 class="res-h3">현재 선택한 조건만 보면 올바른 배출입니다</h3>';
     else html += '<h3 class="res-h3">과태료 대상 징후는 없습니다 — 품목에 맞게 분리배출하세요</h3>';
 
-    /* 과태료 */
-    if (level === 'violation' && top) {
-      html += '<div class="res-fine-big">예상 과태료 ' + esc(top.fineText) + '<small>근거: ' + esc(top.law) + '</small></div>';
-      if (viols.length > 1) {
-        html += '<div class="res-block"><b>⚖️ 함께 해당될 수 있는 위반</b>';
-        viols.slice(1).forEach(function (v) {
-          html += '<div class="res-list-item"><span class="rli-n">·</span><span><b>' + esc(v.label) + '</b> — ' + esc(v.fineText) + '<br><span style="font-size:12px;color:var(--muted)">' + esc(v.law) + '</span></span></div>';
-        });
-        html += '</div>';
-      }
-      html += '<p class="hint">※ 1차 위반 기준(시행령 별표 8). 최근 1년 안에 같은 위반으로 과태료를 받았다면 2차·3차로 가중되며, 사정에 따라 1/2 범위에서 감경될 수 있습니다.</p>';
-    } else if (level === 'caution') {
-      var hasBulky = cats.indexOf('bulky') !== -1;
-      html += '<div class="res-fine-big warn">' + (hasBulky ? '무단 배출 시 최대 100만 원 과태료' : '올바르게 분리배출하면 과태료 0원') + '<small>' + (hasBulky ? '대형폐기물은 지자체 신고·스티커 부착이 필수입니다. 차량 이용 투기 50만 원, 사업활동 100만 원.' : '오염·혼합배출 시 일반 종량제 봉투로 배출해야 하며, 배출시간·장소 위반은 1차 10만 원 과태료입니다.') + '</small></div>';
-    } else if (bagUsed) {
-      html += '<div class="res-fine-big ok">현재 조건 기준 과태료 0원<small>종량제 봉투 사용은 올바릅니다. 다만 봉투 안에 재활용품·음식물이 섞였거나 지정 배출일·장소를 어겼다면 1차 10만 원 과태료 대상입니다.</small></div>';
-    } else {
-      html += '<div class="res-fine-big ok">현재 조건 기준 과태료 0원<small>선택한 품목·태그 기준으로는 과태료 대상이 아닙니다. 종량제 미사용·혼합배출·배출시간·차량 투기 등 위반 상황이 있다면 태그를 선택해 확인하세요.</small></div>';
-    }
-
-    /* 분류 */
+    /* ① 쓰레기 종류 */
+    html += '<div class="res-block"><b>① 쓰레기 종류</b>';
     if (cats.length) {
       html += '<div class="res-cats" aria-label="쓰레기 종류">';
       cats.forEach(function (c) { html += '<span class="res-cat">' + CATS[c].ico + ' ' + esc(CATS[c].name) + '</span>'; });
       html += '</div>';
+    } else {
+      html += '<p>선택한 태그·품목에서 분류를 찾지 못했습니다.</p>';
     }
+    if (items.length) {
+      html += '<p>품목: ' + items.map(function (it) { return esc(it.n); }).join(', ') + '</p>';
+    }
+    html += '</div>';
 
-    /* 올바른 배출법 */
+    /* ② 올바른 분리배출법 */
     if (advice.length) {
-      html += '<div class="res-block"><b>♻️ 올바른 분리배출법</b>';
+      html += '<div class="res-block"><b>♻️ ② 올바른 분리배출법</b>';
       advice.slice(0, 6).forEach(function (a, i) {
         html += '<div class="res-list-item"><span class="rli-n">' + (i + 1) + '.</span><span>' + esc(a) + '</span></div>';
       });
@@ -719,39 +685,47 @@
       html += '</div>';
     }
 
-    /* 사진 증거 판정 */
-    html += '<div class="res-block"><b>📷 사진 증거 판정</b>';
-    if (state.photo) {
-      var w7c = st.within7 === true ? 'ok' : (st.within7 === false ? 'bad' : 'warn');
-      var w7t = st.within7 === true ? '✓ 7일 이내 (신고 기한 충족)' : (st.within7 === false ? '✗ 7일 경과 — 포상금 제외 가능' : '? 촬영일 확인 불가 — 직접 입력');
-      html += '<div class="res-evi">';
-      html += '<div class="evi-chip ' + (st.date ? 'ok' : 'warn') + '"><b>촬영 일시</b>' + esc(st.date ? fmtDateTime(st.date) : '메타데이터 없음') + '</div>';
-      html += '<div class="evi-chip ' + w7c + '"><b>7일 이내 여부</b>' + esc(w7t) + '</div>';
-      html += '<div class="evi-chip ' + (st.gps ? 'ok' : 'warn') + '"><b>GPS 위치</b>' + (st.gps ? '✓ ' + st.gps.lat.toFixed(4) + ', ' + st.gps.lon.toFixed(4) : '없음 — 주소 직접 확인') + '</div>';
-      html += '<div class="evi-chip"><b>사진 파일</b>' + esc((state.photo.w ? state.photo.w + '×' + state.photo.h + ' · ' : '') + (state.photo.size >= 1048576 ? (state.photo.size / 1048576).toFixed(1) + 'MB' : Math.round(state.photo.size / 1024) + 'KB')) + '</div>';
-      html += '</div>';
+    /* ③ 과태료 주의 법규정 */
+    html += '<div class="res-block"><b>⚖️ ③ 과태료 주의 법규정</b>';
+    if (level === 'violation' && top) {
+      html += '<div class="res-fine-big">과태료 ' + esc(top.fineText) + '<small>근거: ' + esc(top.law) + '</small></div>';
+      if (viols.length > 1) {
+        html += '<div style="margin-top:8px"><b>함께 해당될 수 있는 위반</b>';
+        viols.slice(1).forEach(function (v) {
+          html += '<div class="res-list-item"><span class="rli-n">·</span><span><b>' + esc(v.label) + '</b> — ' + esc(v.fineText) + '<br><span style="font-size:12px;color:var(--muted)">' + esc(v.law) + '</span></span></div>';
+        });
+        html += '</div>';
+      }
+      html += '<p class="hint">※ 1차 위반 기준(시행령 별표 8). 최근 1년 안에 같은 위반으로 과태료를 받았다면 2차·3차로 가중되며, 사정에 따라 1/2 범위에서 감경될 수 있습니다.</p>';
+    } else if (level === 'caution') {
+      var hasBulky = cats.indexOf('bulky') !== -1;
+      html += '<div class="res-fine-big warn">' + (hasBulky ? '무단 배출 시 최대 100만 원 과태료' : '올바르게 분리배출하면 과태료 0원') + '<small>' + (hasBulky ? '대형폐기물은 지자체 신고·스티커 부착이 필수입니다. 차량 이용 투기 50만 원, 사업활동 100만 원.' : '오염·혼합배출 시 일반 종량제 봉투로 배출해야 하며, 배출시간·장소 위반은 1차 10만 원 과태료입니다.') + '</small></div>';
+    } else if (bagUsed) {
+      html += '<div class="res-fine-big ok">현재 조건 기준 과태료 0원<small>종량제 봉투 사용은 올바릅니다. 다만 봉투 안에 재활용품·음식물이 섞였거나 지정 배출일·장소를 어겼다면 1차 10만 원 과태료 대상입니다.</small></div>';
     } else {
-      html += '<p>사진 없이 태그·품목만으로 판정했습니다. <b>신고에는 현장 사진·동영상이 필요합니다.</b> 사진을 올리면 EXIF 촬영일·GPS까지 자동으로 판정합니다.</p>';
+      html += '<div class="res-fine-big ok">현재 조건 기준 과태료 0원<small>선택한 품목·태그 기준으로는 과태료 대상이 아닙니다. 종량제 미사용·혼합배출·배출시간·차량 투기 등 위반 상황이 있다면 태그를 선택해 확인하세요.</small></div>';
     }
     html += '</div>';
 
-    /* 포상금 */
-    html += '<div class="res-block"><b>💰 신고 포상금 예상 (여수시 기준)</b>';
-    if (top) {
-      var bonus = Math.min(Math.round(top.fine * 0.3), 300000);
-      html += '<div class="bonus-line">과태료 ' + esc(top.fineText) + '의 30% → <b>예상 ' + won(bonus) + '</b> (1회 최대 30만 원 · 월 50만 원 · 연 100만 원 한도)</div>';
-      html += '<p style="margin-top:6px">실제로 과태료가 부과된 경우에만 지급됩니다. 직접 목격 후 <b>7일 이내 실명 신고</b>, 여수시 6개월 이상 주민등록, 공무원 기적발·먼저 신고한 건·분쟁 상대방은 제외됩니다.' + (state.photo && st.within7 === false ? ' <b style="color:var(--danger)">이 사진은 촬영 후 7일이 지나 포상금 대상에서 제외될 수 있습니다.</b>' : '') + '</p>';
+    /* 사진 촬영 정보 */
+    html += '<div class="res-block"><b>📷 사진 촬영 정보</b>';
+    if (state.photo) {
+      html += '<div class="res-evi">';
+      html += '<div class="evi-chip ' + (st.date ? 'ok' : 'warn') + '"><b>촬영 일시</b>' + esc(st.date ? fmtDateTime(st.date) : '메타데이터 없음') + '</div>';
+      html += '<div class="evi-chip ' + (st.gps ? 'ok' : 'warn') + '"><b>GPS 위치</b>' + (st.gps ? '✓ ' + st.gps.lat.toFixed(4) + ', ' + st.gps.lon.toFixed(4) : '없음 — 배출 장소 직접 확인') + '</div>';
+      html += '<div class="evi-chip"><b>사진 파일</b>' + esc((state.photo.w ? state.photo.w + '×' + state.photo.h + ' · ' : '') + (state.photo.size >= 1048576 ? (state.photo.size / 1048576).toFixed(1) + 'MB' : Math.round(state.photo.size / 1024) + 'KB')) + '</div>';
+      html += '</div>';
     } else {
-      html += '<p>과태료가 부과된 경우에만 포상금이 지급됩니다. 위반 가능성이 있는 상황이라면 태그를 선택해 예상 포상금을 확인하세요.</p>';
+      html += '<p>사진 없이 태그·품목만으로 판정했습니다. 사진을 올리면 EXIF 촬영일·GPS도 함께 확인합니다.</p>';
     }
     html += '</div>';
 
     /* 버튼 */
     html += '<div class="res-actions">';
-    html += '<button type="button" class="res-btn primary" data-act="toDraft">📋 신고 초안 만들기</button>';
-    html += '<button type="button" class="res-btn" data-act="copySummary">📋 판정 요약 복사</button>';
+    html += '<button type="button" class="res-btn primary" data-act="copySummary">📋 판정 요약 복사</button>';
     html += '<a class="res-btn" href="#guide">📖 분리배출 도감 보기</a>';
-    html += '<button type="button" class="res-btn" data-act="toChecklist">✅ 4대 증거 체크</button>';
+    html += '<a class="res-btn" href="#checklist">✅ 배출 전 체크</a>';
+    html += '<a class="res-btn" href="#law">⚖️ 과태료 기준표</a>';
     html += '</div>';
 
     html += '</div>';
@@ -763,22 +737,20 @@
   function summaryText() {
     var l = state.last;
     if (!l) return '아직 검수 결과가 없습니다.';
-    var lines = ['[쓰레기 안심 119 — 사진 검수 요약]'];
-    lines.push('종류: ' + (l.cats.length ? l.cats.map(function (c) { return CATS[c].name; }).join(', ') : '미분류'));
+    var lines = ['[쓰레기 안심 119 — 내 쓰레기 사전점검 요약]'];
+    lines.push('① 쓰레기 종류: ' + (l.cats.length ? l.cats.map(function (c) { return CATS[c].name; }).join(', ') : '미분류'));
+    if (l.items.length) lines.push('   품목: ' + l.items.map(function (i) { return i.n; }).join(', '));
+    if (l.advice.length) { lines.push('② 올바른 분리배출법:'); l.advice.slice(0, 4).forEach(function (a, i) { lines.push(' ' + (i + 1) + '. ' + a); }); }
     if (l.top) {
-      lines.push('판정: 불법투기 위반 소지');
-      lines.push('예상 과태료: ' + l.top.fineText);
-      lines.push('근거: ' + l.top.law);
-    } else if (l.level === 'caution') lines.push('판정: 분리배출 확인 필요 (현재 조건 기준 과태료 0원)');
-    else if (state.tags.indexOf('bag_used') !== -1) lines.push('판정: 적법 배출 가능성 (현재 조건 기준 과태료 0원)');
-    else lines.push('판정: 과태료 대상 징후 없음 — 분리배출 확인 (현재 조건 기준 과태료 0원)');
-    if (l.items.length) lines.push('품목: ' + l.items.map(function (i) { return i.n; }).join(', '));
-    if (l.advice.length) { lines.push('올바른 배출법:'); l.advice.slice(0, 4).forEach(function (a, i) { lines.push(' ' + (i + 1) + '. ' + a); }); }
+      lines.push('③ 과태료 주의: ' + l.top.fineText);
+      lines.push('   근거: ' + l.top.law);
+    } else if (l.level === 'caution') lines.push('③ 과태료 주의: 분리배출 확인 필요 (현재 조건 기준 과태료 0원)');
+    else if (state.tags.indexOf('bag_used') !== -1) lines.push('③ 과태료 주의: 올바른 배출 (현재 조건 기준 과태료 0원)');
+    else lines.push('③ 과태료 주의: 없음 — 분리배출 확인 (현재 조건 기준 과태료 0원)');
     var st = exifStatus();
     if (state.photo) {
       lines.push('사진: ' + state.photo.name + (state.photo.w ? ' (' + state.photo.w + '×' + state.photo.h + ')' : ''));
       lines.push('촬영일시(EXIF): ' + (st.date ? fmtDateTime(st.date) : '확인 불가'));
-      lines.push('7일 이내: ' + (st.within7 === true ? '예' : (st.within7 === false ? '아니오(7일 경과)' : '확인 불가')));
       lines.push('GPS: ' + (st.gps ? st.gps.lat.toFixed(4) + ', ' + st.gps.lon.toFixed(4) : '없음'));
     }
     lines.push('※ 참고용 사전 안내이며 법률 자문이 아닙니다. — wangpro.kr/trash119/');
@@ -827,111 +799,14 @@
     }).join('');
   }
 
-  function renderBonusCalc() {
-    var wrap = $('#bonusChips');
-    if (!wrap) return;
-    wrap.innerHTML = BONUS.map(function (b) {
-      return '<button type="button" class="bonus-chip" data-fine="' + b.fine + '" aria-pressed="' + (b.def ? 'true' : 'false') + '">' + esc(b.label) + '</button>';
-    }).join('');
-    setBonus(200000);
-  }
-
-  function setBonus(fine) {
-    $$('#bonusChips .bonus-chip').forEach(function (b) { b.setAttribute('aria-pressed', (+b.dataset.fine === fine) ? 'true' : 'false'); });
-    var bonus = Math.min(Math.round(fine * 0.3), 300000);
-    var out = $('#bonusOut');
-    if (out) out.innerHTML = '과태료 <b>' + won(fine) + '</b> → 예상 포상금 <b>' + won(bonus) + '</b><br><span style="font-size:12.5px;font-weight:700">여수시 기준 과태료의 30% · 1회 최대 30만 원 · 월 50만 원 · 연 100만 원 한도 · 실제 과태료 부과 시에만 지급</span>';
-  }
-
-  /* ────────────────────────────── 신고 체크리스트 · 초안 ────────────────────────────── */
-  function getPlace() { return ($('#violPlace').value || '').trim(); }
-  function getVehicle() { return ($('#violVehicle').value || '').trim(); }
-  function getMemo() { return ($('#violMemo').value || '').trim(); }
-
-  function syncAuto() {
-    var st = exifStatus();
-    var dateEl = $('#violDate');
-    if (dateEl && st.date) {
-      if (!dateEl.value || dateEl.dataset.auto === '1') {
-        dateEl.value = toLocalInputValue(st.date);
-        dateEl.dataset.auto = '1';
-      }
-    }
-    /* ① 7일 이내 자동 판정 */
-    var ck1 = $('#ck1');
-    if (ck1) {
-      if (dateEl && dateEl.value) {
-        var d = new Date(dateEl.value);
-        if (!isNaN(d.getTime())) {
-          var diff = (Date.now() - d.getTime()) / 86400000;
-          ck1.checked = diff <= 7 && diff >= -0.5;
-        }
-      } else if (st.within7 === true) ck1.checked = true;
-    }
-    /* ② 장소 입력 시 자동 체크 */
-    var ck2 = $('#ck2');
-    if (ck2 && getPlace().length >= 5) ck2.checked = true;
-    /* ③ 위반 판정 + 사진 있으면 자동 체크 */
-    var ck3 = $('#ck3');
-    if (ck3 && state.photo && state.last && state.last.level === 'violation') ck3.checked = true;
-    updateChecklist();
-  }
-
+  /* ────────────────────────────── 배출 전 셀프 체크리스트 ────────────────────────────── */
   function updateChecklist() {
     var cks = ['#ck1', '#ck2', '#ck3', '#ck4'].map(function (s) { return $(s); }).filter(Boolean);
     var n = cks.filter(function (c) { return c.checked; }).length;
     var cnt = $('#ckCount'); if (cnt) cnt.textContent = n + ' / 4';
     var fill = $('#ckFill'); if (fill) fill.style.width = (n * 25) + '%';
     var msg = $('#ckMsg');
-    if (msg) msg.textContent = n === 4 ? '✅ 4대 증거 모두 충족 — 신고·포상금 인정 가능성이 높습니다.' : (n === 3 ? '거의 다 됐습니다 — 1개만 더 확인하면 신고 준비 완료!' : '증거가 충족될수록 신고·포상금 인정 가능성이 높아집니다.');
-  }
-
-  function buildDraft(channel) {
-    var d = $('#violDate') ? $('#violDate').value : '';
-    var dateTxt = fmtInputDateTime(d) || '(위반 일시를 입력하세요 — 발견일로부터 7일 이내)';
-    var placeTxt = getPlace() || '(정확한 장소·주소를 입력하세요)';
-    var vehTxt = getVehicle() || '(행위자 외형 또는 차량번호 — 없으면 "미상")';
-    var memoTxt = getMemo();
-    var l = state.last;
-    var typeTxt = (l && l.cats.length) ? l.cats.map(function (c) { return CATS[c].name; }).join(', ') : '생활폐기물 무단투기(사진 검수 결과 미실행 — 종류를 확인해 주세요)';
-    var itemTxt = (l && l.items.length) ? l.items.map(function (i) { return i.n; }).join(', ') : '';
-    var fineTxt = (l && l.top) ? l.top.fineText + ' (' + l.top.law + ')' : '위반 유형에 따라 5만~100만 원';
-    var st = exifStatus();
-    var photoTxt = state.photo ? ('사진 1장 — ' + state.photo.name + (state.photo.w ? ' (' + state.photo.w + '×' + state.photo.h + ')' : '') + (st.date ? ' / 촬영일시 ' + fmtDateTime(st.date) : ' / 촬영일시 메타데이터 없음') + (st.gps ? ' / GPS ' + st.gps.lat.toFixed(4) + ', ' + st.gps.lon.toFixed(4) : ' / GPS 없음')) : '현장 사진·동영상 (첨부 필요)';
-    var bonusTxt = (l && l.top) ? ('과태료 부과 시 과태료의 30% — 예상 ' + won(Math.min(Math.round(l.top.fine * 0.3), 300000)) + ' (1회 최대 30만 원, 월 50만·연 100만 원 한도)') : '과태료 부과 시 과태료의 30% (1회 최대 30만 원)';
-
-    var head;
-    if (channel === 'epeople') {
-      head = '[국민신문고 민원신청 — 생활폐기물 무단투기 신고]\n접수 경로: 국민신문고(epeople.go.kr) > 민원신청 > 환경 > 폐기물 > 생활폐기물 무단투기';
-    } else if (channel === 'yeosu') {
-      head = '[여수시 자원순환과 — 생활폐기물 등의 배출방법 위반행위 신고서]\n접수: 여수시 자원순환과 061-659-3831 (신고포상금 061-659-2392) / 여수시 폐기물 관리 조례 별지 제8호 서식';
-    } else {
-      head = '[안전신문고 생활불편신고 — 생활폐기물 무단투기 신고]\n접수 경로: 안전신문고(safetyreport.go.kr) 앱·홈페이지 > 생활불편신고 > 환경 > 쓰레기 무단투기';
-    }
-
-    var lines = [];
-    lines.push(head);
-    lines.push('');
-    lines.push('1. 위반 일시: ' + dateTxt);
-    lines.push('2. 위반 장소: ' + placeTxt);
-    lines.push('3. 위반 내용: ' + typeTxt + ' 무단투기·배출방법 위반' + (itemTxt ? ' — ' + itemTxt : ''));
-    lines.push('4. 예상 과태료: ' + fineTxt);
-    lines.push('   ※ 근거: 폐기물관리법 제8조(폐기물의 투기 금지 등)·제15조(배출방법)·제68조(과태료), 시행령 제38조의4 별표 8');
-    lines.push('5. 행위자·차량: ' + vehTxt);
-    lines.push('6. 증거: ' + photoTxt);
-    lines.push('7. 신고 사유·메모: ' + (memoTxt || '직접 목격한 생활폐기물 무단투기 현장을 신고합니다.'));
-    lines.push('8. 신고인(실명 필수): 성명(            ) · 연락처(            ) · 주소(여수시            )');
-    lines.push('   ※ 여수시 조례 제27~29조 — 신고일 현재 여수시에 6개월 이상 계속 주민등록이 되어 있어야 포상금 지급 대상입니다.');
-    lines.push('   ※ 포상금: ' + bonusTxt + ' — 실제 과태료가 부과된 경우에만 지급');
-    lines.push('   ※ 지급 제외: 익명·가명, 분쟁 상대방, 공무원 기적발·먼저 신고한 건, 발견일로부터 7일 초과 신고');
-    lines.push('   ※ 첨부: 현장 사진 / 동영상 (원본 파일)');
-    return lines.join('\n');
-  }
-
-  function updateDraft() {
-    var box = $('#draftBox');
-    if (!box) return;
-    box.value = buildDraft('safety');
+    if (msg) msg.textContent = n === 4 ? '✅ 4가지 모두 확인 — 올바른 분리배출 준비 완료!' : (n === 3 ? '거의 다 됐습니다 — 1개만 더 확인해 보세요.' : '버리기 전에 4가지를 확인하면 혼동 배출과 과태료를 예방할 수 있습니다.');
   }
 
   /* ────────────────────────────── 예시 사진 ────────────────────────────── */
@@ -1008,8 +883,6 @@
             else { state.tags.push('recycle'); $('#keywordInput').value = '페트병, 스티로폼, 캔'; }
             renderTags();
             runJudge(true);
-            syncAuto();
-            updateDraft();
             toast('예시 사진을 불러왔어요 — 오늘 촬영·GPS 포함');
             var rc = $('#resCard'); if (rc) rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
           });
@@ -1075,8 +948,7 @@
         else if (id === 'no_bag' || id === 'cigarette' || id === 'truck' || id === 'burn_bury' || id === 'business' || id === 'night_dump') state.tags = state.tags.filter(function (x) { return x !== 'bag_used'; });
       } else state.tags.splice(i, 1);
       renderTags();
-      if (state.tags.length || ($('#keywordInput').value || '').trim()) { runJudge(true); syncAuto(); }
-      updateDraft();
+      if (state.tags.length || ($('#keywordInput').value || '').trim()) runJudge(true);
     });
 
     /* 키워드 */
@@ -1089,27 +961,18 @@
     $('#runBtn').addEventListener('click', function () {
       runJudge(false);
       if (state.last) {
-        syncAuto();
-        updateDraft();
         var r = $('#result');
         r.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        if (state.last.level === 'violation') toast('⚠️ 불법투기 위반 소지 — 예상 과태료 ' + state.last.top.fineText);
-        else if (state.last.level === 'caution') toast('♻️ 분리배출 확인 필요 — 올바른 배출법을 확인하세요');
-        else toast('✅ 현재 조건 기준 과태료 0원 — 적법 배출 가능성');
+        if (state.last.level === 'violation') toast('⚠️ 과태료 주의 — ' + state.last.top.fineText + ' · 올바른 배출법을 확인하세요');
+        else if (state.last.level === 'caution') toast('♻️ 분리배출 확인 — 올바른 배출법을 확인하세요');
+        else toast('✅ 현재 조건 기준 과태료 0원 — 올바른 배출');
       }
     });
 
     /* 결과 카드 버튼 */
     $('#result').addEventListener('click', function (e) {
       var b = e.target.closest('[data-act]'); if (!b) return;
-      var act = b.getAttribute('data-act');
-      if (act === 'copySummary') { copyText(summaryText(), '📋 판정 요약을 복사했습니다'); }
-      else if (act === 'toDraft' || act === 'toChecklist') {
-        updateDraft();
-        var target = act === 'toDraft' ? $('#draftBox') : $('#checklist');
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        if (act === 'toDraft' && !getPlace()) { toast('장소·주소를 입력하면 신고 초안이 완성됩니다'); }
-      }
+      if (b.getAttribute('data-act') === 'copySummary') copyText(summaryText(), '📋 판정 요약을 복사했습니다');
     });
 
     /* 도감 검색 */
@@ -1123,30 +986,9 @@
       toast('“' + name + '” 품목으로 검수 준비 — 태그를 고르고 검수 실행을 눌러 주세요');
     });
 
-    /* 포상금 계산 */
-    $('#bonusChips').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-fine]'); if (b) setBonus(+b.getAttribute('data-fine'));
-    });
-
     /* 체크리스트 */
-    ['#violDate', '#violPlace', '#violVehicle', '#violMemo'].forEach(function (s) {
-      var el = $(s); if (!el) return;
-      el.addEventListener('input', function () {
-        if (s === '#violDate') el.dataset.auto = '0';
-        syncAuto(); updateDraft();
-      });
-      el.addEventListener('change', function () { syncAuto(); updateDraft(); });
-    });
     $('#ckList').addEventListener('change', function (e) {
-      if (e.target && e.target.matches('input[type="checkbox"]')) { updateChecklist(); updateDraft(); }
-    });
-
-    /* 초안 복사 */
-    $('#draftActions').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-channel]'); if (!b) return;
-      var ch = b.getAttribute('data-channel');
-      var label = ch === 'safety' ? '안전신문고' : (ch === 'epeople' ? '국민신문고' : '여수시 자원순환과');
-      copyText(buildDraft(ch), '📋 ' + label + ' 신고 초안을 복사했습니다');
+      if (e.target && e.target.matches('input[type="checkbox"]')) updateChecklist();
     });
   }
 
@@ -1156,13 +998,8 @@
     renderQuick();
     renderGuide();
     renderDict('');
-    renderBonusCalc();
     bind();
-    /* 오늘 날짜를 기본 위반 일시로 (사용자가 수정 가능) */
-    var dEl = $('#violDate');
-    if (dEl && !dEl.value) { dEl.value = toLocalInputValue(new Date()); dEl.dataset.auto = '0'; }
     updateChecklist();
-    updateDraft();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
