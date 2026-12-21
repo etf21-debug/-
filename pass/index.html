@@ -248,6 +248,8 @@ a.fstep:active{transform:scale(.995)}
 .supbn-btn{margin-left:auto;appearance:none;border:0;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:900;color:#082923;background:linear-gradient(145deg,#FBEAAD,#D4AF37);border-radius:999px;padding:8px 13px;white-space:nowrap;line-height:1.25;box-shadow:0 6px 14px -8px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
 .supbn-btn:active{transform:translateY(1px)}
 @media(max-width:520px){.supbn-btn{margin-left:0;width:100%;padding:10px 13px;font-size:13.5px}}
+/* 모달(무료 PDF 자료실) 안 슬림 자율 후원 배너 — 흰 배경 위에서도 같은 딥 에메랄드·골드 톤 유지 */
+.supbn.supbn-modal{margin-top:10px;background:linear-gradient(145deg,#05201c,#082923 48%,#0D3B34);border-color:rgba(212,175,55,.6);box-shadow:0 10px 24px -16px rgba(5,32,28,.55)}
 
 /* quiz top */
 .quiz-top{position:sticky;top:0;z-index:42;background:linear-gradient(135deg,#082923,#0D3B34);color:#fff;border-bottom:1px solid rgba(212,175,55,.45);box-shadow:0 4px 16px rgba(5,32,28,.16)}
@@ -429,7 +431,7 @@ body.with-nav .bottom-nav{display:grid}
 .nav-btn.on .nic{filter:drop-shadow(0 0 6px rgba(212,175,55,.3))}
 
 /* toast, modal, lightbox */
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:110;background:rgba(8,41,35,.96);color:#fff;border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100vw - 32px);text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:200;background:rgba(8,41,35,.96);color:#fff;border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .modal{position:fixed;inset:0;z-index:120;background:rgba(3,19,17,.62);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex;animation:fadein .15s ease}
@@ -1964,6 +1966,17 @@ function freePdfModalHTML(){
         '<div class="pay-h">📚 회차별 기출·개정해설 PDF 15종 <span class="pay-tag">무료</span></div>' +
         rounds +
       '</div>' +
+      '<!-- ☕ 무료 PDF 자료실 모달 하단 자율 후원 계좌 배너 (2026-12-21) — 순수 자율 후원 -->' +
+      '<section class="supbn supbn-modal" id="supportBannerPdf" aria-label="☕ 무료 앱 제작·운영 자율 후원">' +
+        '<div class="supbn-top"><span class="supbn-ico" aria-hidden="true">☕</span><span class="supbn-title">무료 앱 제작·운영 자율 후원</span></div>' +
+        '<p class="supbn-desc">도움이 되셨다면 커피 한 잔 응원으로 더 좋은 무료 도구를 만들겠습니다. (순수 자율 후원 · 모든 기출·암기장 무료 이용)</p>' +
+        '<div class="supbn-acct">' +
+          '<span class="supbn-bank">농협(지역농협)</span>' +
+          '<span class="supbn-num">3522371258913</span>' +
+          '<span class="supbn-holder">예금주 안왕섭</span>' +
+          '<button type="button" class="supbn-btn" data-sup-copy="3522371258913">📋 계좌번호 복사</button>' +
+        '</div>' +
+      '</section>' +
     '</div>' +
     '<div class="pay-foot">공인중개사 15년치 3,000문항 · 감정평가사 1차 10년치 800문항 · 핵심 암기장 107카드 — 전부 무료 공개</div>' +
   '</div>';
@@ -2229,7 +2242,7 @@ async function init(){
     const b = e.target && e.target.closest ? e.target.closest('[data-sup-copy]') : null;
     if(!b) return;
     e.preventDefault();
-    copyText(b.getAttribute('data-sup-copy') || '3522371258913', '☕ 계좌번호 복사 완료! (농협 3522371258913 · 예금주 안왕섭)');
+    copyText(b.getAttribute('data-sup-copy') || '3522371258913', '☕ 계좌번호 복사 완료!');
     const orig = b.textContent;
     b.textContent = '✅ 계좌번호 복사 완료!';
     setTimeout(() => { if(b.isConnected) b.textContent = orig; }, 2200);

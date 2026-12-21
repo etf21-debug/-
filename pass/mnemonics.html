@@ -174,6 +174,21 @@ img{max-width:100%}
 .footer-src{margin-top:14px;border-top:1px solid rgba(212,175,55,.22);padding-top:12px;font-size:11px;line-height:1.65;color:#AFC7BF;position:relative;z-index:1}
 .footer-src b{color:#E9D8A5;font-weight:800}
 .footer-copy{margin-top:8px;font-size:10.5px;color:#8EA9A0;position:relative;z-index:1}
+/* ── ☕ 무료 앱 제작·운영 자율 후원 계좌 배너 (2026-12-21) — pass/index.html 푸터와 동일 구성 ── */
+.supbn{margin-top:14px;padding:12px 14px 13px;border-radius:16px;background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(255,255,255,.06) 55%,rgba(212,175,55,.1));border:1.5px solid rgba(212,175,55,.55);position:relative;z-index:1}
+.supbn-top{display:flex;align-items:center;gap:8px}
+.supbn-ico{flex:0 0 30px;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;background:linear-gradient(145deg,#FBEAAD,#D4AF37);box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.supbn-title{font-size:14px;font-weight:900;letter-spacing:-.02em;color:#FFF4D2;line-height:1.35;word-break:keep-all}
+.supbn-desc{margin:6px 0 0;font-size:12px;font-weight:700;line-height:1.55;color:#C9DAD3;word-break:keep-all}
+.supbn-acct{display:flex;align-items:center;gap:7px 8px;flex-wrap:wrap;margin-top:9px;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.22);border:1px dashed rgba(212,175,55,.55)}
+.supbn-bank{font-size:11px;font-weight:900;color:#0A302B;background:linear-gradient(145deg,#FBEAAD,#D4AF37);border-radius:999px;padding:3px 9px;white-space:nowrap;line-height:1.3}
+.supbn-num{font-size:15.5px;font-weight:900;letter-spacing:.01em;color:#FFF7DC;font-variant-numeric:tabular-nums;white-space:nowrap}
+.supbn-holder{font-size:11.5px;font-weight:800;color:#C5D9D2;white-space:nowrap}
+.supbn-btn{margin-left:auto;appearance:none;border:0;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:900;color:#082923;background:linear-gradient(145deg,#FBEAAD,#D4AF37);border-radius:999px;padding:8px 13px;white-space:nowrap;line-height:1.25;box-shadow:0 6px 14px -8px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
+.supbn-btn:active{transform:translateY(1px)}
+@media(max-width:520px){.supbn-btn{margin-left:0;width:100%;padding:10px 13px;font-size:13.5px}}
+.sup-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:200;background:rgba(8,41,35,.96);color:#fff;border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100vw - 32px);text-align:center}
+.sup-toast.show{opacity:1;transform:translate(-50%,0)}
 .noscript{margin:16px;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:13px}
 @media (min-width:680px){
   .card-list{display:grid;grid-template-columns:1fr 1fr;align-items:start}
@@ -287,6 +302,17 @@ img{max-width:100%}
         <div class="creator-bio">공인중개사·주식·부동산에 도움이 되는 무료 학습 도구를 직접 만듭니다.</div>
       </div>
     </div>
+    <!-- ☕ 무료 앱 제작·운영 자율 후원 계좌 배너 (2026-12-21) — 순수 자율 후원 -->
+    <section class="supbn" id="supportBanner" aria-label="☕ 무료 앱 제작·운영 자율 후원">
+      <div class="supbn-top"><span class="supbn-ico" aria-hidden="true">☕</span><span class="supbn-title">무료 앱 제작·운영 자율 후원</span></div>
+      <p class="supbn-desc">도움이 되셨다면 커피 한 잔 응원으로 더 좋은 무료 도구를 만들겠습니다. (순수 자율 후원 · 모든 기출·암기장 무료 이용)</p>
+      <div class="supbn-acct">
+        <span class="supbn-bank">농협(지역농협)</span>
+        <span class="supbn-num">3522371258913</span>
+        <span class="supbn-holder">예금주 안왕섭</span>
+        <button type="button" class="supbn-btn" data-sup-copy="3522371258913">📋 계좌번호 복사</button>
+      </div>
+    </section>
     <div class="footer-links">
       <a class="footer-link" href="https://wangpro.kr/pass/">📝 기출앱</a>
       <a class="footer-link" href="https://wangpro.kr/119/">⚖️ 안심매물 365</a>
@@ -300,6 +326,8 @@ img{max-width:100%}
     <div class="footer-copy">© 2026 왕교수 · wangpro.kr/pass/mnemonics.html · 진도는 이 기기에만 저장됩니다(localStorage).</div>
   </footer>
 </main>
+
+<div id="supToast" class="sup-toast" role="status" aria-live="polite"></div>
 
 <noscript><div class="noscript">암기장을 보려면 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
 
@@ -604,6 +632,46 @@ img{max-width:100%}
       listEl.innerHTML = '<div class="empty"><b>암기장 데이터를 불러오지 못했어요</b><span>잠시 후 새로고침해 주세요. (' + esc(err.message) + ')</span></div>';
       resultEl.textContent = "데이터 로드 실패";
     });
+})();
+</script>
+<script>
+/* ☕ 자율 후원 계좌번호 원터치 복사 (2026-12-21) — copy-guard 가 있는 페이지에서도 공식 복사 버튼은 정상 허용 */
+(function(){
+  "use strict";
+  var ACCOUNT = "3522371258913";
+  var toastTimer = null;
+  function supToast(msg){
+    var t = document.getElementById("supToast"); if (!t) return;
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2300);
+  }
+  function btnDone(b){
+    if (!b.getAttribute("data-orig-label")) b.setAttribute("data-orig-label", b.textContent);
+    b.textContent = "✅ 계좌번호 복사 완료!";
+    clearTimeout(b._supT);
+    b._supT = setTimeout(function(){ if (b.isConnected) b.textContent = b.getAttribute("data-orig-label"); }, 2200);
+  }
+  function fallbackCopy(txt, ok, fail){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var good = document.execCommand("copy"); ta.remove();
+      if (good) ok(); else fail();
+    } catch (e) { fail(); }
+  }
+  document.addEventListener("click", function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest("[data-sup-copy]") : null;
+    if (!b) return;
+    ev.preventDefault();
+    var txt = b.getAttribute("data-sup-copy") || ACCOUNT;
+    var ok = function(){ supToast("☕ 계좌번호 복사 완료!"); btnDone(b); };
+    var fail = function(){ supToast("복사가 안 되면 길게 눌러 직접 복사해 주세요."); };
+    if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(ok, function(){ fallbackCopy(txt, ok, fail); }); }
+    else fallbackCopy(txt, ok, fail);
+  });
 })();
 </script>
 </body>
