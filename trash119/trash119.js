@@ -24,6 +24,16 @@
     illegal: { name: '차량·사업장 불법투기·소각', ico: '🚛', howto: '생활폐기물 소각·매립·차량 투기는 금지 행위입니다. 종량제 봉투 또는 지자체 허가 처리업체를 이용해야 합니다.' }
   };
 
+  /* 사진 기준 배출 안내 — 종류별 담을 곳·배출 시간·장소·혼입 금지 품목 */
+  var BASIS = {
+    general: { bin: '지역 규격 종량제 봉투', when: '거주지 지자체가 정한 배출일·시간 · 지정 배출장소', noMix: ['재활용품·음식물 쓰레기를 섞어 넣지 마세요.', '닭뼈·조개껍질·달걀껍질·양파껍질·커피박 등 뼈·껍질·씨는 음식물이 아닌 종량제 봉투로 배출합니다.'] },
+    food: { bin: '음식물 전용 용기·봉투 (또는 아파트 RFID 종량기)', when: '거주지 지자체가 정한 음식물 배출일·시간·장소', noMix: ['닭뼈·오리뼈, 조개·게 껍질, 달걀껍질, 양파·마늘·옥수수껍질, 복숭아·살구 씨, 생선 가시, 커피박은 넣지 마세요(→ 일반 종량제).', '비닐봉지·이쑤시개·숟가락·고무줄은 넣지 마세요.'] },
+    recycle: { bin: '재활용품 종류별 수거함 — 플라스틱 / 비닐 / 캔·고철 / 유리병 / 종이 / 스티로폼', when: '거주지 지자체가 정한 재활용품 수거일·시간·장소', noMix: ['음식물·기름때로 오염되어 씻어지지 않는 용기·비닐·피자박스는 일반 종량제 봉투로 배출하세요.', '깨진 유리·도자기·거울은 유리병 재활용이 아닌 일반 종량제입니다.'] },
+    bulky: { bin: '대형폐기물 스티커(수수료)를 구입해 품목·번호를 적어 부착', when: '지자체에 배출 신고한 뒤 지정된 배출일·시간·장소', noMix: ['스티커 없이 무단 배출하지 마세요(불법투기 최대 100만 원 과태료).', '차량·손수레에 실어 버리지 마세요(차량 이용 투기 50만 원).'] },
+    hazard: { bin: '품목별 전용 수거함 — 폐건전지·폐형광등: 주민센터·아파트·마트 / 폐의약품: 약국·보건소·주민센터 / 폐식용유: 전용 수거함', when: '수거함이 있는 주민센터·약국·보건소·아파트 운영 시간에 배출(위치·운영시간은 주민센터 확인)', noMix: ['종량제 봉투·변기·하수구에 버리지 마세요.', '형광등은 깨지지 않게 포장하고, 수은 체온계·폐배터리는 밀봉해서 넣습니다.'] },
+    illegal: { bin: '종량제 봉투 또는 지자체가 허가한 처리업체', when: '거주지 지자체가 정한 배출일·시간·장소 (사업장은 처리업체 계약 일정)', noMix: ['소각·매립·차량(손수레) 투기·사업장 폐기물 무단 투기는 금지 행위입니다.'] }
+  };
+
   /* 원터치 상황 태그 */
   var TAGS = [
     { id: 'no_bag', ico: '🗑️', label: '일반·종량제 미사용', sub: '봉투 없이 쌓인 생활쓰레기', cat: 'general', violation: true, fine: 200000, fineText: '20만 원', law: '폐기물관리법 제8조제1항·제68조제3항제1호 / 시행령 별표 8 가목 나) 비닐봉지·간이보관기구 20만 원, 다) 휴식·행락 20만 원', advice: '종량제 봉투에 담아 지정된 시간·장소에 배출해야 합니다. 비닐봉지·천보자기 등 간이보관기구에 담아 버리면 20만 원 과태료입니다. 주거생활 분리배출 위반은 1차 10만 원·2차 20만 원·3차 30만 원입니다.' },
@@ -157,6 +167,36 @@
     t.classList.add('on');
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  function sizeText(bytes) {
+    bytes = bytes || 0;
+    return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(bytes / 1024)) + 'KB';
+  }
+
+  function uniqPush(arr, v) {
+    v = String(v == null ? '' : v).trim();
+    if (v && arr.indexOf(v) === -1) arr.push(v);
+  }
+
+  /* 종류별 「이 사진의 올바른 배출 기준」 줄 — 담을 곳 / 버리는 방법 / 시간·장소 / 혼입 금지 */
+  function basisLines(l) {
+    if (!l || !l.cats || !l.cats.length) return [];
+    var bins = [], hows = [], whos = [], nos = [];
+    l.cats.forEach(function (c) {
+      var b = BASIS[c] || BASIS.general;
+      uniqPush(bins, b.bin);
+      uniqPush(whos, b.when);
+      (b.noMix || []).forEach(function (x) { uniqPush(nos, x); });
+    });
+    (l.advice || []).slice(0, 4).forEach(function (a) { uniqPush(hows, a); });
+    if (!hows.length) l.cats.forEach(function (c) { uniqPush(hows, (BASIS[c] || BASIS.general).how); });
+    return [
+      { key: '담을 곳 (봉투·수거함)', lines: bins },
+      { key: '버리는 방법', lines: hows },
+      { key: '배출 시간·장소', lines: whos },
+      { key: '혼입 금지', lines: nos }
+    ];
   }
 
   function won(n) {
@@ -613,7 +653,16 @@
     var level = viols.length ? 'violation' : (caution ? 'caution' : 'ok');
 
     var advice = [];
-    function addAdv(s) { s = (s || '').trim(); if (s && advice.indexOf(s) === -1) advice.push(s); }
+    function addAdv(s) {
+      s = (s || '').trim();
+      if (!s) return;
+      var key = s.replace(/\s+/g, '');
+      for (var ai = 0; ai < advice.length; ai++) {
+        var k2 = advice[ai].replace(/\s+/g, '');
+        if (k2.indexOf(key.slice(0, 14)) !== -1 || key.indexOf(k2.slice(0, 14)) !== -1) return;
+      }
+      advice.push(s);
+    }
     tags.forEach(function (t) { addAdv(t.advice); });
     items.forEach(function (it) { addAdv(it.disp); });
     if (!advice.length && cats.length) addAdv(CATS[cats[0]].howto);
@@ -626,7 +675,7 @@
     if (cats.indexOf('bulky') !== -1) addW('대형폐기물은 지자체 신고 후 스티커(수수료)를 부착해 지정 장소·시간에 배출해야 합니다. 무단 배출 시 최대 100만 원 과태료.');
     if (cats.indexOf('illegal') !== -1) addW('소각·매립·차량 투기는 최대 100만 원 과태료 대상입니다. 종량제 봉투 등 올바른 방법으로 배출하세요.');
 
-    state.last = { level: level, cats: cats, viols: viols, top: top, items: items, advice: advice, warnings: warns };
+    state.last = { level: level, cats: cats, viols: viols, top: top, items: items, advice: advice, warnings: warns, tags: tags };
     renderResult(tags, items, cats, viols, top, level, advice, warns);
   }
 
@@ -707,17 +756,34 @@
     }
     html += '</div>';
 
-    /* 사진 촬영 정보 */
-    html += '<div class="res-block"><b>📷 사진 촬영 정보</b>';
+    /* 📷 사진 기준 배출 안내 — 사진/EXIF 확인 + 선택 태그·품목 + 이 사진의 올바른 배출 기준 */
+    html += '<div class="res-block photo-guide" id="photoGuide"><b>📷 사진 기준 배출 안내</b>';
     if (state.photo) {
-      html += '<div class="res-evi">';
-      html += '<div class="evi-chip ' + (st.date ? 'ok' : 'warn') + '"><b>촬영 일시</b>' + esc(st.date ? fmtDateTime(st.date) : '메타데이터 없음') + '</div>';
+      html += '<div class="pg-photo">';
+      html += '<div class="evi-chip pg-file"><b>사진 파일</b>' + esc(state.photo.name) + '</div>';
+      html += '<div class="evi-chip ' + (st.date ? 'ok' : 'warn') + '"><b>촬영 일시 (EXIF)</b>' + esc(st.date ? fmtDateTime(st.date) : '메타데이터 없음') + '</div>';
       html += '<div class="evi-chip ' + (st.gps ? 'ok' : 'warn') + '"><b>GPS 위치</b>' + (st.gps ? '✓ ' + st.gps.lat.toFixed(4) + ', ' + st.gps.lon.toFixed(4) : '없음 — 배출 장소 직접 확인') + '</div>';
-      html += '<div class="evi-chip"><b>사진 파일</b>' + esc((state.photo.w ? state.photo.w + '×' + state.photo.h + ' · ' : '') + (state.photo.size >= 1048576 ? (state.photo.size / 1048576).toFixed(1) + 'MB' : Math.round(state.photo.size / 1024) + 'KB')) + '</div>';
+      html += '<div class="evi-chip"><b>사진 크기</b>' + esc((state.photo.w ? state.photo.w + '×' + state.photo.h + ' · ' : '') + sizeText(state.photo.size)) + '</div>';
       html += '</div>';
     } else {
-      html += '<p>사진 없이 태그·품목만으로 판정했습니다. 사진을 올리면 EXIF 촬영일·GPS도 함께 확인합니다.</p>';
+      html += '<p class="pg-noimg">사진 없이 태그·품목만으로 판정했습니다. 사진을 올리면 파일명·촬영일시·GPS와 함께 이 사진 기준 배출 안내가 표시됩니다.</p>';
     }
+    if (tags.length || items.length) {
+      html += '<div class="pg-selected"><b>선택한 태그·품목</b><div class="pg-chips">';
+      tags.forEach(function (t) { html += '<span class="pg-chip">' + t.ico + ' ' + esc(t.label) + '</span>'; });
+      items.forEach(function (it) { html += '<span class="pg-chip">' + (CATS[it.cat] ? CATS[it.cat].ico : '·') + ' ' + esc(it.n) + '</span>'; });
+      html += '</div></div>';
+    }
+    var basis = basisLines(state.last);
+    if (basis.length) {
+      html += '<div class="pg-basis"><b class="pg-basis-t">이 사진의 올바른 배출 기준</b>';
+      basis.forEach(function (b, i) {
+        html += '<div class="pg-item"><span class="pg-n">' + (i + 1) + '</span><span class="pg-k">' + esc(b.key) + '</span>';
+        html += '<div class="pg-v">' + b.lines.map(function (x) { return '<div class="pg-l">' + esc(x) + '</div>'; }).join('') + '</div></div>';
+      });
+      html += '</div>';
+    }
+    html += '<p class="pg-note">※ 거주지 지자체 조례에 따라 배출일·시간·수수료가 다를 수 있습니다. 애매한 품목은 주민센터에 확인하세요.</p>';
     html += '</div>';
 
     /* 버튼 */
@@ -728,6 +794,9 @@
     html += '<a class="res-btn" href="#law">⚖️ 과태료 기준표</a>';
     html += '</div>';
 
+    /* 판정 요약 미리보기 — 복사될 내용을 그대로 표시 */
+    html += '<details class="sum-pv" open><summary>👀 복사될 판정 요약 미리보기<small>카톡·메모장에 붙여넣을 내용</small></summary><pre class="sum-pv-pre" id="sumPreview">' + esc(summaryText()) + '</pre></details>';
+
     html += '</div>';
     var r = $('#result');
     r.innerHTML = html;
@@ -737,24 +806,68 @@
   function summaryText() {
     var l = state.last;
     if (!l) return '아직 검수 결과가 없습니다.';
-    var lines = ['[쓰레기 안심 119 — 내 쓰레기 사전점검 요약]'];
-    lines.push('① 쓰레기 종류: ' + (l.cats.length ? l.cats.map(function (c) { return CATS[c].name; }).join(', ') : '미분류'));
-    if (l.items.length) lines.push('   품목: ' + l.items.map(function (i) { return i.n; }).join(', '));
-    if (l.advice.length) { lines.push('② 올바른 분리배출법:'); l.advice.slice(0, 4).forEach(function (a, i) { lines.push(' ' + (i + 1) + '. ' + a); }); }
-    if (l.top) {
-      lines.push('③ 과태료 주의: ' + l.top.fineText);
-      lines.push('   근거: ' + l.top.law);
-    } else if (l.level === 'caution') lines.push('③ 과태료 주의: 분리배출 확인 필요 (현재 조건 기준 과태료 0원)');
-    else if (state.tags.indexOf('bag_used') !== -1) lines.push('③ 과태료 주의: 올바른 배출 (현재 조건 기준 과태료 0원)');
-    else lines.push('③ 과태료 주의: 없음 — 분리배출 확인 (현재 조건 기준 과태료 0원)');
     var st = exifStatus();
+    var HR = '━━━━━━━━━━━━━━━━━━━━';
+    var L = [];
+    L.push(HR);
+    L.push('♻️ 쓰레기 안심 119 — 판정 요약');
+    L.push(HR);
+    L.push('');
+
+    /* ■ 사진 정보 */
+    L.push('■ 사진 정보');
     if (state.photo) {
-      lines.push('사진: ' + state.photo.name + (state.photo.w ? ' (' + state.photo.w + '×' + state.photo.h + ')' : ''));
-      lines.push('촬영일시(EXIF): ' + (st.date ? fmtDateTime(st.date) : '확인 불가'));
-      lines.push('GPS: ' + (st.gps ? st.gps.lat.toFixed(4) + ', ' + st.gps.lon.toFixed(4) : '없음'));
+      L.push('· 파일: ' + state.photo.name + (state.photo.w ? ' (' + state.photo.w + '×' + state.photo.h + ' · ' + sizeText(state.photo.size) + ')' : ''));
+      L.push('· 촬영일시: ' + (st.date ? fmtDateTime(st.date) + ' (EXIF)' : '확인 불가 (EXIF 없음)'));
+      L.push('· GPS: ' + (st.gps ? st.gps.lat.toFixed(4) + ', ' + st.gps.lon.toFixed(4) : '없음'));
+    } else {
+      L.push('· 업로드된 사진 없음 (태그·품목 기준 판정)');
     }
-    lines.push('※ 참고용 사전 안내이며 법률 자문이 아닙니다. — wangpro.kr/trash119/');
-    return lines.join('\n');
+    if (l.tags && l.tags.length) L.push('· 선택 태그: ' + l.tags.map(function (t) { return t.label; }).join(', '));
+    if (l.items.length) L.push('· 선택 품목: ' + l.items.map(function (i) { return i.n; }).join(', '));
+    L.push('');
+
+    /* ■ 쓰레기 종류 */
+    L.push('■ 쓰레기 종류');
+    L.push(l.cats.length ? l.cats.map(function (c) { return CATS[c].ico + ' ' + CATS[c].name; }).join(', ') : '미분류');
+    L.push('');
+
+    /* ■ 올바른 배출 기준 */
+    var basis = basisLines(l);
+    if (basis.length) {
+      L.push('■ 올바른 배출 기준');
+      basis.forEach(function (b, i) {
+        L.push((i + 1) + ') ' + b.key + ': ' + (b.lines[0] || ''));
+        b.lines.slice(1).forEach(function (x) { L.push('   · ' + x); });
+      });
+      (l.warnings || []).slice(0, 3).forEach(function (w) { L.push('※ 주의: ' + w); });
+      L.push('');
+    }
+
+    /* ■ 과태료 주의 */
+    L.push('■ 과태료 주의');
+    if (l.top) {
+      L.push('· 과태료: ' + l.top.fineText + ' (1차 위반 기준)');
+      L.push('· 사유: ' + l.top.label);
+      L.push('· 근거: ' + l.top.law);
+      if (l.viols.length > 1) {
+        L.push('· 함께 해당될 수 있는 위반:');
+        l.viols.slice(1).forEach(function (v) { L.push('   - ' + v.label + ' — ' + v.fineText); });
+      }
+    } else if (l.level === 'caution') {
+      L.push('· 분리배출 확인 필요 — 현재 조건 기준 과태료 0원');
+      L.push('· 올바르게 분리배출하면 과태료 대상이 아닙니다.');
+    } else if (state.tags.indexOf('bag_used') !== -1) {
+      L.push('· 올바른 배출 — 현재 조건 기준 과태료 0원');
+    } else {
+      L.push('· 없음 — 현재 조건 기준 과태료 0원 (분리배출 확인)');
+    }
+    L.push('');
+    L.push(HR);
+    L.push('※ 참고용 사전 안내이며 법률 자문이 아닙니다.');
+    L.push('※ 지자체 조례에 따라 배출일·시간·수수료가 다를 수 있습니다.');
+    L.push('출처: 쓰레기 안심 119 · wangpro.kr/trash119/');
+    return L.join('\n');
   }
 
   /* ────────────────────────────── 도감 ────────────────────────────── */
