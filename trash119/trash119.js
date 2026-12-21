@@ -8,6 +8,42 @@
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ────────────────────────────── 다국어 (KO/EN/JA/ZH) ────────────────────────────── */
+  var I18N = (window.TR119_I18N || { en: {}, ja: {}, zh: {} });
+  var I18N_KO = {};
+  var LANG = 'ko';
+  function tr(key, fallback) {
+    if (LANG === 'ko') return fallback != null ? fallback : (I18N_KO[key] != null ? I18N_KO[key] : key);
+    var d = I18N[LANG] || {};
+    if (d[key] != null) return d[key];
+    return fallback != null ? fallback : (I18N_KO[key] != null ? I18N_KO[key] : key);
+  }
+  function applyLang(lang) {
+    if (['ko', 'en', 'ja', 'zh'].indexOf(lang) === -1) lang = 'ko';
+    LANG = lang;
+    try { document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : lang; } catch (e) {}
+    $$('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (I18N_KO[k] == null) I18N_KO[k] = el.innerHTML;
+      if (lang === 'ko') { el.innerHTML = I18N_KO[k]; return; }
+      var v = (I18N[lang] || {})[k];
+      el.innerHTML = (v != null) ? v : I18N_KO[k];
+    });
+    $$('[data-i18n-ph]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-ph');
+      if (el.getAttribute('data-ko-ph') == null) el.setAttribute('data-ko-ph', el.getAttribute('placeholder') || '');
+      var ko = el.getAttribute('data-ko-ph');
+      var v = (lang !== 'ko' && (I18N[lang] || {})[k] != null) ? I18N[lang][k] : ko;
+      el.setAttribute('placeholder', v);
+    });
+    var ln = $('#langNote');
+    if (ln) { if (lang === 'ko') { ln.hidden = true; ln.textContent = ''; } else { ln.hidden = false; ln.textContent = tr('lang_note', ''); } }
+    $$('#langSwitch button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+    try { localStorage.setItem('tr119_lang', lang); } catch (e) {}
+    renderTags(); renderQuick(); renderTop12(); renderGuide(); renderDict($('#dictSearch') ? $('#dictSearch').value : ''); renderLocal(state.loc); updateChecklist(); updateTen(); renderBundle();
+    if (state.last) runJudge(true);
+  }
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
@@ -120,8 +156,21 @@
     { n: '불법 매립', k: ['매립', '묻다', '땅에묻', '땅에 묻'], cat: 'illegal', disp: '생활폐기물은 매립할 수 없습니다. 종량제 봉투·대형폐기물 절차로 배출해야 합니다.', viol: { fine: 700000, fineText: '70만~100만 원', law: '폐기물관리법 제8조제2항·제68조제3항제1호 / 시행령 별표 8 가목 2) 생활폐기물 매립 70만 원(사업활동 100만 원)' } },
     { n: '차량·손수레 투기', k: ['차량투기', '트럭', '화물차', '손수레', '차량', '운반장비'], cat: 'illegal', disp: '차량·손수레에 실어 버리면 과태료가 부과됩니다. 허가된 처리업체를 이용하세요.', viol: { fine: 500000, fineText: '50만~100만 원', law: '폐기물관리법 제8조제1항·제68조제3항제1호 / 시행령 별표 8 가목 라) 차량·손수레 50만 원, 마) 사업활동 100만 원' } },
     { n: '사업장 폐기물', k: ['사업장', '사업활동', '영업장', '공장폐기물', '사업장쓰레기'], cat: 'illegal', disp: '사업활동 과정의 생활폐기물은 지정된 방법으로 처리해야 합니다.', viol: { fine: 1000000, fineText: '100만 원', law: '폐기물관리법 제8조제1항·제68조제3항제1호 / 시행령 별표 8 가목 마) 사업활동 과정에서 발생되는 생활폐기물 100만 원' } },
-    { n: '담배꽁초·버린 휴지', k: ['담배꽁초', '꽁초', '버린휴지', '버린 휴지', '길거리휴지', '길거리 휴지', '휴지'], cat: 'general', pop: true, disp: '담배꽁초·휴지는 휴대용 재떨이·종량제 봉투에 담아 배출합니다.', warn: '길에 버린 담배꽁초·휴지는 5만 원 과태료 대상입니다.', viol: { fine: 50000, fineText: '5만 원', law: '폐기물관리법 제8조제1항·제68조제3항제1호 / 시행령 별표 8 가목 가) 담배꽁초·휴지 등 휴대하고 있는 생활폐기물 5만 원' } }
+    { n: '담배꽁초·버린 휴지', k: ['담배꽁초', '꽁초', '버린휴지', '버린 휴지', '길거리휴지', '길거리 휴지', '휴지'], cat: 'general', pop: true, disp: '담배꽁초·휴지는 휴대용 재떨이·종량제 봉투에 담아 배출합니다.', warn: '길에 버린 담배꽁초·휴지는 5만 원 과태료 대상입니다.', viol: { fine: 50000, fineText: '5만 원', law: '폐기물관리법 제8조제1항·제68조제3항제1호 / 시행령 별표 8 가목 가) 담배꽁초·휴지 등 휴대하고 있는 생활폐기물 5만 원' } },
+
+    /* ── 1인 가구·자취 묶음 판정용: 배달용기·택배 포장재 ── */
+    { n: '기름·양념 묻은 배달용기', k: ['기름묻은용기', '기름 묻은 용기', '양념용기', '양념 묻은 용기', '치킨용기', '기름기 있는 용기'], cat: 'general', pop: true, disp: '음식물·기름을 털어내고 닦아서 종량제 봉투에 배출합니다. 물로 헹궈 깨끗해지면 플라스틱·비닐 재활용으로 배출하세요.', warn: '기름·양념이 남아 씻어지지 않는 배달용기·비닐은 재활용할 수 없어 일반 종량제입니다.' },
+    { n: '일회용 젓가락·수저·빨대', k: ['젓가락', '일회용수저', '일회용 수저', '빨대', '이쑤시개', '일회용 숟가락'], cat: 'general', disp: '종량제 봉투에 담아 배출합니다. 나무·플라스틱 젓가락·빨대는 재활용되지 않습니다.' },
+    { n: '테이프·택배테이프', k: ['테이프', '택배테이프', '박스테이프', '택배 테이프'], cat: 'general', pop: true, disp: '박스에서 떼어낸 테이프는 종량제 봉투에 담아 배출합니다.', warn: '테이프는 종이·비닐 재활용이 되지 않습니다. 택배박스에서 반드시 떼어내세요.' },
+    { n: '보냉백·보온포장재', k: ['보냉백', '보냉포장', '보온팩', '보냉가방', '은박보냉'], cat: 'general', disp: '음식물을 비우고 종량제 봉투에 담아 배출합니다. 다회용으로 재사용할 수 있으면 재사용하세요.', warn: '보냉백·보온팩은 재활용이 어려워 일반 종량제가 원칙입니다(지자체 확인).' },
+    { n: '완충재·에어캡(뽁뽁이)', k: ['완충재', '에어캡', '뽁뽁이', '에어쿠션'], cat: 'recycle', pop: true, disp: '깨끗한 에어캡·비닐 완충재는 비닐류로 배출하고, 종이 완충재·스티로폼 완충재는 각각 종이·스티로폼으로 분리배출합니다.', warn: '종이 완충재는 종이류, 스티로폼 완충재는 스티로폼으로 — 섞지 마세요.' }
   ];
+
+  /* 1인 가구·자취생 원터치 묶음 판정 */
+  var BUNDLES = {
+    delivery: { tags: ['recycle'], kw: '배달용기, 기름 묻은 용기, 비닐봉지, 스티로폼, 페트병, 영수증, 음식물, 일회용 젓가락' },
+    parcel: { tags: ['recycle'], kw: '택배박스, 택배송장, 테이프, 완충재, 아이스팩, 보냉백, 스티로폼' }
+  };
 
   var GUIDE = [
     { id: 'general', ico: '🗑️', name: '① 일반 종량제', sum: '종량제 봉투에 담아 배출하는 생활쓰레기', rows: [
@@ -202,7 +251,7 @@
     }
   };
 
-  var state = { photo: null, exif: { found: false }, tags: [], items: [], last: null, colorHints: [], top: null, loc: 'apartment' };
+  var state = { photo: null, exif: { found: false }, tags: [], items: [], last: null, colorHints: [], top: null, loc: 'apartment', bundle: null };
 
   /* ────────────────────────────── 유틸 ────────────────────────────── */
   function toast(msg) {
@@ -225,22 +274,32 @@
   }
 
   /* 종류별 「이 사진의 올바른 배출 기준」 줄 — 담을 곳 / 버리는 방법 / 시간·장소 / 혼입 금지 */
+  function getBasis(c) {
+    var base = BASIS[c] || BASIS.general;
+    if (LANG === 'ko') return base;
+    var p = 'wb_' + c + '_';
+    return {
+      bin: tr(p + 'bin', base.bin),
+      when: tr(p + 'when', base.when),
+      noMix: [tr(p + 'n1', ''), tr(p + 'n2', '')].filter(function (x) { return !!x; })
+    };
+  }
   function basisLines(l) {
     if (!l || !l.cats || !l.cats.length) return [];
     var bins = [], hows = [], whos = [], nos = [];
     l.cats.forEach(function (c) {
-      var b = BASIS[c] || BASIS.general;
+      var b = getBasis(c);
       uniqPush(bins, b.bin);
       uniqPush(whos, b.when);
       (b.noMix || []).forEach(function (x) { uniqPush(nos, x); });
     });
     (l.advice || []).slice(0, 4).forEach(function (a) { uniqPush(hows, a); });
-    if (!hows.length) l.cats.forEach(function (c) { uniqPush(hows, (BASIS[c] || BASIS.general).how); });
+    if (!hows.length) l.cats.forEach(function (c) { uniqPush(hows, tr('cathow_' + c, (BASIS[c] || BASIS.general).how)); });
     return [
-      { key: '담을 곳 (봉투·수거함)', lines: bins },
-      { key: '버리는 방법', lines: hows },
-      { key: '배출 시간·장소', lines: whos },
-      { key: '혼입 금지', lines: nos }
+      { key: tr('r_basis1', '담을 곳 (봉투·수거함)'), lines: bins },
+      { key: tr('r_basis2', '버리는 방법'), lines: hows },
+      { key: tr('r_basis3', '배출 시간·장소'), lines: whos },
+      { key: tr('r_basis4', '혼입 금지'), lines: nos }
     ];
   }
 
@@ -620,7 +679,7 @@
     var g = $('#tagGrid');
     g.innerHTML = TAGS.map(function (t) {
       var on = state.tags.indexOf(t.id) !== -1;
-      return '<button type="button" class="tag-btn" data-tag="' + t.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="t-ico" aria-hidden="true">' + t.ico + '</span><span>' + esc(t.label) + '<span class="t-sub">' + esc(t.sub) + '</span></span></button>';
+      return '<button type="button" class="tag-btn" data-tag="' + t.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="t-ico" aria-hidden="true">' + t.ico + '</span><span>' + esc(tr('tag_' + t.id, t.label)) + '<span class="t-sub">' + esc(t.sub) + '</span></span></button>';
     }).join('');
   }
 
@@ -636,16 +695,44 @@
     if (!g) return;
     g.innerHTML = TOP12.map(function (t) {
       var on = state.top === t.id;
-      return '<button type="button" class="top12-btn" data-top="' + t.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="t12-ico" aria-hidden="true">' + t.ico + '</span><span class="t12-tt">' + esc(t.label) + '</span></button>';
+      return '<button type="button" class="top12-btn" data-top="' + t.id + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="t12-ico" aria-hidden="true">' + t.ico + '</span><span class="t12-tt">' + esc(tr('t12_' + t.id, t.label)) + '</span></button>';
     }).join('');
+  }
+
+  /* 1인 가구·자취생 원터치 묶음 판정 */
+  function renderBundle() {
+    $$('#bundleRow .bundle-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', state.bundle === b.getAttribute('data-bundle') ? 'true' : 'false');
+    });
+  }
+  function applyBundle(id) {
+    var b = BUNDLES[id];
+    if (!b) return;
+    state.bundle = id;
+    state.top = null;
+    state.tags = b.tags.slice();
+    var inp = $('#keywordInput');
+    if (inp) inp.value = b.kw;
+    renderTags();
+    renderTop12();
+    renderBundle();
+    refreshKeywords();
+    if (!state.last) runJudge(true);
+    var r = $('#result');
+    if (r && !r.hidden) {
+      r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (state.last && state.last.level === 'violation') toast('⚠️ ' + tr('r_badge_v', '과태료 주의') + ' — ' + (state.last.top ? state.last.top.fineText : ''));
+      else toast('🥡📦 ' + tr('bundle_toast', '묶음 판정 완료 — 결과를 확인하세요'));
+    }
   }
 
   function applyTop12(id) {
     var t = TOP12.filter(function (x) { return x.id === id; })[0];
     if (!t) return;
     state.top = id;
+    state.bundle = null;
     state.tags = [];
-    renderTags();
+    renderTags(); renderBundle();
     var inp = $('#keywordInput');
     if (inp) inp.value = t.kw;
     refreshKeywords();
@@ -681,6 +768,7 @@
     var exists = parts.some(function (p) { return p === term; });
     if (!exists) parts.push(term);
     inp.value = parts.join(', ');
+    state.bundle = null; renderBundle();
     refreshKeywords();
     if (!exists) toast('“' + term + '” 품목을 추가했습니다');
   }
@@ -743,17 +831,25 @@
       }
       advice.push(s);
     }
-    tags.forEach(function (t) { addAdv(t.advice); });
-    items.forEach(function (it) { addAdv(it.disp); });
-    if (!advice.length && cats.length) addAdv(CATS[cats[0]].howto);
+    tags.forEach(function (t) { if (LANG === 'ko') addAdv(t.advice); });
+    items.forEach(function (it) { if (LANG === 'ko') addAdv(it.disp); });
+    if (LANG === 'ko') { if (!advice.length && cats.length) addAdv(CATS[cats[0]].howto); }
+    else { cats.forEach(function (c) { addAdv(tr('cathow_' + c, CATS[c].howto)); }); }
 
     var warns = [];
     function addW(s) { s = (s || '').trim(); if (s && warns.indexOf(s) === -1) warns.push(s); }
-    items.forEach(function (it) { if (it.warn) addW(it.warn); });
-    if (cats.indexOf('food') !== -1) addW('닭뼈·조개껍질·달걀껍질·양파껍질·옥수수껍질은 음식물 쓰레기가 아닌 일반 종량제입니다.');
-    if (cats.indexOf('recycle') !== -1) addW('음식물·기름때로 오염되어 씻어지지 않는 재활용품은 일반 종량제 봉투로 배출합니다.');
-    if (cats.indexOf('bulky') !== -1) addW('대형폐기물은 지자체 신고 후 스티커(수수료)를 부착해 지정 장소·시간에 배출해야 합니다. 무단 배출 시 최대 100만 원 과태료.');
-    if (cats.indexOf('illegal') !== -1) addW('소각·매립·차량 투기는 최대 100만 원 과태료 대상입니다. 종량제 봉투 등 올바른 방법으로 배출하세요.');
+    if (LANG === 'ko') {
+      items.forEach(function (it) { if (it.warn) addW(it.warn); });
+      if (cats.indexOf('food') !== -1) addW('닭뼈·조개껍질·달걀껍질·양파껍질·옥수수껍질은 음식물 쓰레기가 아닌 일반 종량제입니다.');
+      if (cats.indexOf('recycle') !== -1) addW('음식물·기름때로 오염되어 씻어지지 않는 재활용품은 일반 종량제 봉투로 배출합니다.');
+      if (cats.indexOf('bulky') !== -1) addW('대형폐기물은 지자체 신고 후 스티커(수수료)를 부착해 지정 장소·시간에 배출해야 합니다. 무단 배출 시 최대 100만 원 과태료.');
+      if (cats.indexOf('illegal') !== -1) addW('소각·매립·차량 투기는 최대 100만 원 과태료 대상입니다. 종량제 봉투 등 올바른 방법으로 배출하세요.');
+    } else {
+      if (cats.indexOf('food') !== -1) addW(tr('warn_food', ''));
+      if (cats.indexOf('recycle') !== -1) addW(tr('warn_recycle', ''));
+      if (cats.indexOf('bulky') !== -1) addW(tr('warn_bulky', ''));
+      if (cats.indexOf('illegal') !== -1) addW(tr('warn_illegal', ''));
+    }
 
     state.last = { level: level, cats: cats, viols: viols, top: top, items: items, advice: advice, warnings: warns, tags: tags };
     renderResult(tags, items, cats, viols, top, level, advice, warns);
@@ -771,34 +867,34 @@
     var bagUsed = state.tags.indexOf('bag_used') !== -1;
     /* 헤더 */
     html += '<div class="res-top">';
-    if (level === 'violation') html += '<span class="res-badge">🚨 과태료 주의</span>';
-    else if (level === 'caution') html += '<span class="res-badge">♻️ 분리배출 확인</span>';
-    else if (bagUsed) html += '<span class="res-badge">✅ 올바른 배출</span>';
-    else html += '<span class="res-badge">♻️ 분리배출 확인</span>';
-    html += '<span class="res-fine">' + (top ? '과태료 주의 ' + esc(top.fineText) : '과태료 0원') + '</span></div>';
+    if (level === 'violation') html += '<span class="res-badge">' + esc(tr('r_badge_v', '🚨 과태료 주의')) + '</span>';
+    else if (level === 'caution') html += '<span class="res-badge">' + esc(tr('r_badge_c', '♻️ 분리배출 확인')) + '</span>';
+    else if (bagUsed) html += '<span class="res-badge">' + esc(tr('r_badge_ok', '✅ 올바른 배출')) + '</span>';
+    else html += '<span class="res-badge">' + esc(tr('r_badge_c', '♻️ 분리배출 확인')) + '</span>';
+    html += '<span class="res-fine">' + (top ? esc(tr('r_fine_warn', '과태료 주의 ')) + esc(top.fineText) : esc(tr('r_fine_zero', '과태료 0원'))) + '</span></div>';
 
-    if (level === 'violation') html += '<h3 class="res-h3">이렇게 버리면 과태료 대상입니다 — 올바른 배출법으로 바꿔 주세요</h3>';
-    else if (level === 'caution') html += '<h3 class="res-h3">종류에 맞게 분리배출하면 과태료를 피할 수 있습니다</h3>';
-    else if (bagUsed) html += '<h3 class="res-h3">현재 선택한 조건만 보면 올바른 배출입니다</h3>';
-    else html += '<h3 class="res-h3">과태료 대상 징후는 없습니다 — 품목에 맞게 분리배출하세요</h3>';
+    if (level === 'violation') html += '<h3 class="res-h3">' + esc(tr('r_h3_v', '이렇게 버리면 과태료 대상입니다 — 올바른 배출법으로 바꿔 주세요')) + '</h3>';
+    else if (level === 'caution') html += '<h3 class="res-h3">' + esc(tr('r_h3_c', '종류에 맞게 분리배출하면 과태료를 피할 수 있습니다')) + '</h3>';
+    else if (bagUsed) html += '<h3 class="res-h3">' + esc(tr('r_h3_bag', '현재 선택한 조건만 보면 올바른 배출입니다')) + '</h3>';
+    else html += '<h3 class="res-h3">' + esc(tr('r_h3_ok', '과태료 대상 징후는 없습니다 — 품목에 맞게 분리배출하세요')) + '</h3>';
 
     /* ① 쓰레기 종류 */
-    html += '<div class="res-block"><b>① 쓰레기 종류</b>';
+    html += '<div class="res-block"><b>' + esc(tr('r_blk_cat', '① 쓰레기 종류')) + '</b>';
     if (cats.length) {
-      html += '<div class="res-cats" aria-label="쓰레기 종류">';
-      cats.forEach(function (c) { html += '<span class="res-cat">' + CATS[c].ico + ' ' + esc(CATS[c].name) + '</span>'; });
+      html += '<div class="res-cats" aria-label="' + esc(tr('r_blk_cat', '쓰레기 종류')) + '">';
+      cats.forEach(function (c) { html += '<span class="res-cat">' + CATS[c].ico + ' ' + esc(tr('cat_' + c, CATS[c].name)) + '</span>'; });
       html += '</div>';
     } else {
-      html += '<p>선택한 태그·품목에서 분류를 찾지 못했습니다.</p>';
+      html += '<p>' + esc(tr('r_cat_none', '선택한 태그·품목에서 분류를 찾지 못했습니다.')) + '</p>';
     }
     if (items.length) {
-      html += '<p>품목: ' + items.map(function (it) { return esc(it.n); }).join(', ') + '</p>';
+      html += '<p>' + esc(tr('r_item_label', '품목: ')) + items.map(function (it) { return esc(it.n); }).join(', ') + '</p>';
     }
     html += '</div>';
 
     /* ② 올바른 분리배출법 */
     if (advice.length) {
-      html += '<div class="res-block"><b>♻️ ② 올바른 분리배출법</b>';
+      html += '<div class="res-block"><b>' + esc(tr('r_blk_adv', '♻️ ② 올바른 분리배출법')) + '</b>';
       advice.slice(0, 6).forEach(function (a, i) {
         html += '<div class="res-list-item"><span class="rli-n">' + (i + 1) + '.</span><span>' + esc(a) + '</span></div>';
       });
@@ -807,7 +903,7 @@
 
     /* 주의 */
     if (warns.length) {
-      html += '<div class="res-block"><b>⚠️ 헷갈리는 품목 · 주의사항</b>';
+      html += '<div class="res-block"><b>' + esc(tr('r_blk_warn', '⚠️ 헷갈리는 품목 · 주의사항')) + '</b>';
       warns.forEach(function (w) {
         html += '<div class="res-list-item warn"><span class="rli-n">!</span><span>' + esc(w) + '</span></div>';
       });
@@ -815,67 +911,67 @@
     }
 
     /* ③ 과태료 주의 법규정 */
-    html += '<div class="res-block"><b>⚖️ ③ 과태료 주의 법규정</b>';
+    html += '<div class="res-block"><b>' + esc(tr('r_blk_law', '⚖️ ③ 과태료 주의 법규정')) + '</b>';
     if (level === 'violation' && top) {
-      html += '<div class="res-fine-big">과태료 ' + esc(top.fineText) + '<small>근거: ' + esc(top.law) + '</small></div>';
+      html += '<div class="res-fine-big">' + esc(tr('r_fine_word', '과태료 ')) + esc(top.fineText) + '<small>' + esc(tr('r_evidence', '근거: ')) + esc(top.law) + '</small></div>';
       if (viols.length > 1) {
-        html += '<div style="margin-top:8px"><b>함께 해당될 수 있는 위반</b>';
+        html += '<div style="margin-top:8px"><b>' + esc(tr('r_more_viol', '함께 해당될 수 있는 위반')) + '</b>';
         viols.slice(1).forEach(function (v) {
           html += '<div class="res-list-item"><span class="rli-n">·</span><span><b>' + esc(v.label) + '</b> — ' + esc(v.fineText) + '<br><span style="font-size:12px;color:var(--muted)">' + esc(v.law) + '</span></span></div>';
         });
         html += '</div>';
       }
-      html += '<p class="hint">※ 1차 위반 기준(시행령 별표 8). 최근 1년 안에 같은 위반으로 과태료를 받았다면 2차·3차로 가중되며, 사정에 따라 1/2 범위에서 감경될 수 있습니다.</p>';
+      html += '<p class="hint">' + esc(tr('r_legal_note', '※ 1차 위반 기준(시행령 별표 8). 최근 1년 안에 같은 위반으로 과태료를 받았다면 2차·3차로 가중되며, 사정에 따라 1/2 범위에서 감경될 수 있습니다.')) + '</p>';
     } else if (level === 'caution') {
       var hasBulky = cats.indexOf('bulky') !== -1;
-      html += '<div class="res-fine-big warn">' + (hasBulky ? '무단 배출 시 최대 100만 원 과태료' : '올바르게 분리배출하면 과태료 0원') + '<small>' + (hasBulky ? '대형폐기물은 지자체 신고·스티커 부착이 필수입니다. 차량 이용 투기 50만 원, 사업활동 100만 원.' : '오염·혼합배출 시 일반 종량제 봉투로 배출해야 하며, 배출시간·장소 위반은 1차 10만 원 과태료입니다.') + '</small></div>';
+      html += '<div class="res-fine-big warn">' + esc(hasBulky ? tr('r_caution_bulky', '무단 배출 시 최대 100만 원 과태료') : tr('r_caution_other', '올바르게 분리배출하면 과태료 0원')) + '<small>' + esc(hasBulky ? tr('warn_bulky', '대형폐기물은 지자체 신고·스티커 부착이 필수입니다. 차량 이용 투기 50만 원, 사업활동 100만 원.') : tr('warn_recycle', '음식물·기름때로 오염되어 씻어지지 않는 재활용품은 일반 종량제 봉투로 배출합니다.')) + '</small></div>';
     } else if (bagUsed) {
-      html += '<div class="res-fine-big ok">현재 조건 기준 과태료 0원<small>종량제 봉투 사용은 올바릅니다. 다만 봉투 안에 재활용품·음식물이 섞였거나 지정 배출일·장소를 어겼다면 1차 10만 원 과태료 대상입니다.</small></div>';
+      html += '<div class="res-fine-big ok">' + esc(tr('r_ok_bag', '현재 조건 기준 과태료 0원')) + '<small>' + esc(tr('r_ok_sub_bag', '종량제 봉투 사용은 올바릅니다. 다만 봉투 안에 재활용품·음식물이 섞였거나 지정 배출일·장소를 어겼다면 1차 10만 원 과태료 대상입니다.')) + '</small></div>';
     } else {
-      html += '<div class="res-fine-big ok">현재 조건 기준 과태료 0원<small>선택한 품목·태그 기준으로는 과태료 대상이 아닙니다. 종량제 미사용·혼합배출·배출시간·차량 투기 등 위반 상황이 있다면 태그를 선택해 확인하세요.</small></div>';
+      html += '<div class="res-fine-big ok">' + esc(tr('r_ok_none', '현재 조건 기준 과태료 0원')) + '<small>' + esc(tr('r_ok_sub_none', '선택한 품목·태그 기준으로는 과태료 대상이 아닙니다. 종량제 미사용·혼합배출·배출시간·차량 투기 등 위반 상황이 있다면 태그를 선택해 확인하세요.')) + '</small></div>';
     }
     html += '</div>';
 
     /* 📷 사진 기준 배출 안내 — 사진/EXIF 확인 + 선택 태그·품목 + 이 사진의 올바른 배출 기준 */
-    html += '<div class="res-block photo-guide" id="photoGuide"><b>📷 사진 기준 배출 안내</b>';
+    html += '<div class="res-block photo-guide" id="photoGuide"><b>' + esc(tr('r_blk_photo', '📷 사진 기준 배출 안내')) + '</b>';
     if (state.photo) {
       html += '<div class="pg-photo">';
-      html += '<div class="evi-chip pg-file"><b>사진 파일</b>' + esc(state.photo.name) + '</div>';
-      html += '<div class="evi-chip ' + (st.date ? 'ok' : 'warn') + '"><b>촬영 일시 (EXIF)</b>' + esc(st.date ? fmtDateTime(st.date) : '메타데이터 없음') + '</div>';
-      html += '<div class="evi-chip ' + (st.gps ? 'ok' : 'warn') + '"><b>GPS 위치</b>' + (st.gps ? '✓ ' + st.gps.lat.toFixed(4) + ', ' + st.gps.lon.toFixed(4) : '없음 — 배출 장소 직접 확인') + '</div>';
-      html += '<div class="evi-chip"><b>사진 크기</b>' + esc((state.photo.w ? state.photo.w + '×' + state.photo.h + ' · ' : '') + sizeText(state.photo.size)) + '</div>';
+      html += '<div class="evi-chip pg-file"><b>' + esc(tr('r_photo_file', '사진 파일')) + '</b>' + esc(state.photo.name) + '</div>';
+      html += '<div class="evi-chip ' + (st.date ? 'ok' : 'warn') + '"><b>' + esc(tr('r_photo_date', '촬영 일시 (EXIF)')) + '</b>' + esc(st.date ? fmtDateTime(st.date) : '메타데이터 없음') + '</div>';
+      html += '<div class="evi-chip ' + (st.gps ? 'ok' : 'warn') + '"><b>' + esc(tr('r_photo_gps', 'GPS 위치')) + '</b>' + (st.gps ? '✓ ' + st.gps.lat.toFixed(4) + ', ' + st.gps.lon.toFixed(4) : '없음 — 배출 장소 직접 확인') + '</div>';
+      html += '<div class="evi-chip"><b>' + esc(tr('r_photo_size', '사진 크기')) + '</b>' + esc((state.photo.w ? state.photo.w + '×' + state.photo.h + ' · ' : '') + sizeText(state.photo.size)) + '</div>';
       html += '</div>';
     } else {
-      html += '<p class="pg-noimg">사진 없이 태그·품목만으로 판정했습니다. 사진을 올리면 파일명·촬영일시·GPS와 함께 이 사진 기준 배출 안내가 표시됩니다.</p>';
+      html += '<p class="pg-noimg">' + esc(tr('r_noimg', '사진 없이 태그·품목만으로 판정했습니다. 사진을 올리면 파일명·촬영일시·GPS와 함께 이 사진 기준 배출 안내가 표시됩니다.')) + '</p>';
     }
     if (tags.length || items.length) {
-      html += '<div class="pg-selected"><b>선택한 태그·품목</b><div class="pg-chips">';
-      tags.forEach(function (t) { html += '<span class="pg-chip">' + t.ico + ' ' + esc(t.label) + '</span>'; });
+      html += '<div class="pg-selected"><b>' + esc(tr('r_selected', '선택한 태그·품목')) + '</b><div class="pg-chips">';
+      tags.forEach(function (t) { html += '<span class="pg-chip">' + t.ico + ' ' + esc(tr('tag_' + t.id, t.label)) + '</span>'; });
       items.forEach(function (it) { html += '<span class="pg-chip">' + (CATS[it.cat] ? CATS[it.cat].ico : '·') + ' ' + esc(it.n) + '</span>'; });
       html += '</div></div>';
     }
     var basis = basisLines(state.last);
     if (basis.length) {
-      html += '<div class="pg-basis"><b class="pg-basis-t">이 사진의 올바른 배출 기준</b>';
+      html += '<div class="pg-basis"><b class="pg-basis-t">' + esc(tr('r_photo_basis', '이 사진의 올바른 배출 기준')) + '</b>';
       basis.forEach(function (b, i) {
         html += '<div class="pg-item"><span class="pg-n">' + (i + 1) + '</span><span class="pg-k">' + esc(b.key) + '</span>';
         html += '<div class="pg-v">' + b.lines.map(function (x) { return '<div class="pg-l">' + esc(x) + '</div>'; }).join('') + '</div></div>';
       });
       html += '</div>';
     }
-    html += '<p class="pg-note">※ 거주지 지자체 조례에 따라 배출일·시간·수수료가 다를 수 있습니다. 애매한 품목은 주민센터에 확인하세요.</p>';
+    html += '<p class="pg-note">' + esc(tr('r_basis_note', '※ 거주지 지자체 조례에 따라 배출일·시간·수수료가 다를 수 있습니다. 애매한 품목은 주민센터에 확인하세요.')) + '</p>';
     html += '</div>';
 
     /* 버튼 */
     html += '<div class="res-actions">';
-    html += '<button type="button" class="res-btn primary" data-act="copySummary">📋 판정 요약 복사</button>';
-    html += '<a class="res-btn" href="#guide">📖 분리배출 도감 보기</a>';
-    html += '<a class="res-btn" href="#checklist">✅ 배출 전 체크</a>';
-    html += '<a class="res-btn" href="#law">⚖️ 과태료 기준표</a>';
+    html += '<button type="button" class="res-btn primary" data-act="copySummary">' + esc(tr('r_res_copy', '📋 판정 요약 복사')) + '</button>';
+    html += '<a class="res-btn" href="#guide">' + esc(tr('r_res_guide', '📖 분리배출 도감 보기')) + '</a>';
+    html += '<a class="res-btn" href="#checklist">' + esc(tr('r_res_check', '✅ 배출 전 체크')) + '</a>';
+    html += '<a class="res-btn" href="#law">' + esc(tr('r_res_law', '⚖️ 과태료 기준표')) + '</a>';
     html += '</div>';
 
     /* 판정 요약 미리보기 — 복사될 내용을 그대로 표시 */
-    html += '<details class="sum-pv" open><summary>👀 복사될 판정 요약 미리보기<small>카톡·메모장에 붙여넣을 내용</small></summary><pre class="sum-pv-pre" id="sumPreview">' + esc(summaryText()) + '</pre></details>';
+    html += '<details class="sum-pv" open><summary>' + esc(tr('r_sum_pv', '👀 복사될 판정 요약 미리보기')) + '<small>' + esc(tr('r_sum_pv_s', '카톡·메모장에 붙여넣을 내용')) + '</small></summary><pre class="sum-pv-pre" id="sumPreview">' + esc(summaryText()) + '</pre></details>';
 
     html += '</div>';
     var r = $('#result');
@@ -999,7 +1095,7 @@
     var cnt = $('#ckCount'); if (cnt) cnt.textContent = n + ' / 4';
     var fill = $('#ckFill'); if (fill) fill.style.width = (n * 25) + '%';
     var msg = $('#ckMsg');
-    if (msg) msg.textContent = n === 4 ? '✅ 4가지 모두 확인 — 올바른 분리배출 준비 완료!' : (n === 3 ? '거의 다 됐습니다 — 1개만 더 확인해 보세요.' : '버리기 전에 4가지를 확인하면 혼동 배출과 과태료를 예방할 수 있습니다.');
+    if (msg) msg.textContent = n === 4 ? tr('ckmsg_4', '✅ 4가지 모두 확인 — 올바른 분리배출 준비 완료!') : (n === 3 ? tr('ckmsg_1', '거의 다 됐습니다 — 1개만 더 확인해 보세요.') : tr('ckmsg_0', '버리기 전에 4가지를 확인하면 혼동 배출과 과태료를 예방할 수 있습니다.'));
   }
 
   /* ────────────────────────────── 문 앞 10초 체크리스트 (배출 4원칙) ────────────────────────────── */
@@ -1025,9 +1121,15 @@
     });
     var p = $('#locPanel');
     if (!p) return;
-    p.innerHTML = '<div class="loc-head"><span class="loc-ico" aria-hidden="true">' + d.ico + '</span><b>' + esc(d.name) + '</b><small>배출 핵심 주의사항</small></div>' +
+    var isH = state.loc === 'house';
+    var pfx = isH ? 'loc_h_' : 'loc_a_';
+    var nm = tr('loc_name_' + (isH ? 'house' : 'apartment'), d.name);
+    var sm = isH ? '배출 핵심 주의사항' : tr('loc_apartment_s', '배출 핵심 주의사항');
+    p.innerHTML = '<div class="loc-head"><span class="loc-ico" aria-hidden="true">' + d.ico + '</span><b>' + esc(nm) + '</b><small>' + esc(sm) + '</small></div>' +
       d.rows.map(function (r, i) {
-        return '<div class="loc-row"><span class="loc-k"><i class="pg-n">' + (i + 1) + '</i>' + esc(r[0]) + '</span><span class="loc-v">' + esc(r[1]) + '</span></div>';
+        var kk = tr(pfx + 'k' + (i + 1), r[0]);
+        var vv = tr(pfx + 'v' + (i + 1), r[1]);
+        return '<div class="loc-row"><span class="loc-k"><i class="pg-n">' + (i + 1) + '</i>' + esc(kk) + '</span><span class="loc-v">' + esc(vv) + '</span></div>';
       }).join('');
   }
 
@@ -1101,6 +1203,7 @@
           catch (e1) { f = new Blob([out], { type: 'image/jpeg' }); f.name = '예시사진.jpg'; }
           loadPhoto(f).then(function () {
             state.tags = [];
+            state.bundle = null; renderBundle();
             if (kind === 'trash') { state.tags.push('no_bag', 'cigarette'); $('#keywordInput').value = '담배꽁초, 비닐봉지'; }
             else { state.tags.push('recycle'); $('#keywordInput').value = '페트병, 스티로폼, 캔'; }
             renderTags();
@@ -1161,6 +1264,7 @@
     /* 태그 */
     $('#tagGrid').addEventListener('click', function (e) {
       var b = e.target.closest('[data-tag]'); if (!b) return;
+      state.bundle = null; renderBundle();
       var id = b.getAttribute('data-tag');
       var i = state.tags.indexOf(id);
       if (i === -1) {
@@ -1173,8 +1277,22 @@
       if (state.tags.length || ($('#keywordInput').value || '').trim()) runJudge(true);
     });
 
+    /* 1인 가구·자취생 원터치 묶음 판정 */
+    var brow = $('#bundleRow');
+    if (brow) brow.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bundle]'); if (!b) return;
+      applyBundle(b.getAttribute('data-bundle'));
+    });
+
+    /* 언어 전환 (KO/EN/JA/ZH) */
+    var lsw = $('#langSwitch');
+    if (lsw) lsw.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lang]'); if (!b) return;
+      applyLang(b.getAttribute('data-lang'));
+    });
+
     /* 키워드 */
-    $('#keywordInput').addEventListener('input', refreshKeywords);
+    $('#keywordInput').addEventListener('input', function () { state.bundle = null; renderBundle(); refreshKeywords(); });
     $('#keywordChips').addEventListener('click', function (e) {
       var b = e.target.closest('[data-q]'); if (b) addKeyword(b.getAttribute('data-q'));
     });
@@ -1231,15 +1349,21 @@
 
   /* ────────────────────────────── 초기화 ────────────────────────────── */
   function init() {
+    /* 한국어 원문(innerHTML·placeholder) 캡처 후 렌더 */
+    $$('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (I18N_KO[k] == null) I18N_KO[k] = el.innerHTML; });
     renderTags();
     renderQuick();
     renderTop12();
     renderGuide();
     renderDict('');
     renderLocal('apartment');
+    renderBundle();
     bind();
     updateChecklist();
     updateTen();
+    var saved = 'ko';
+    try { saved = localStorage.getItem('tr119_lang') || 'ko'; } catch (e) {}
+    if (saved && saved !== 'ko') applyLang(saved);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
