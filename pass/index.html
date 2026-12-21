@@ -693,7 +693,7 @@ body.with-nav .bottom-nav{display:grid}
   <button class="nav-btn" data-nav="study"><span class="nic">⚡</span><span>바로채점</span></button>
   <button class="nav-btn" data-nav="wrong"><span class="nic">📕</span><span>오답노트</span></button>
   <a class="nav-btn" href="./mnemonics.html"><span class="nic">🧠</span><span>암기장</span></a>
-  <button class="nav-btn nav-pay" data-nav="pay"><span class="nic">📥</span><span>PDF</span></button>
+  <button class="nav-btn nav-pay" data-nav="pay"><span class="nic">📥</span><span>무료PDF</span></button>
 </nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
@@ -906,10 +906,10 @@ function footerHTML(){
   const src = DB.exam && DB.exam.source ? DB.exam.source : {};
   const round = DB.exam ? DB.exam.round : 37;
   return '<footer class="footer"><div class="creator"><div class="creator-avatar">王</div><div><div class="creator-name">안왕섭 <span>왕교수</span></div><div class="creator-bio">법대 · 공인중개사법 강사 · 전 순천/여수 제일공인중개사학원 원장</div></div></div>'+
-    '<!-- ☕ 무료 앱 제작·운영 자율 후원 계좌 배너 (2026-12-21) — 유료 PDF·VIP 결제와 무관한 순수 자율 후원 -->'+
+    '<!-- ☕ 무료 앱 제작·운영 자율 후원 계좌 배너 (2026-12-21) — 순수 자율 후원 -->'+
     '<section class="supbn" id="supportBanner" aria-label="☕ 무료 앱 제작·운영 자율 후원">'+
       '<div class="supbn-top"><span class="supbn-ico" aria-hidden="true">☕</span><span class="supbn-title">무료 앱 제작·운영 자율 후원</span></div>'+
-      '<p class="supbn-desc">도움이 되셨다면 커피 한 잔 응원으로 더 좋은 무료 도구를 만들겠습니다. (순수 자율 후원 · 유료 PDF·VIP 결제와 무관)</p>'+
+      '<p class="supbn-desc">도움이 되셨다면 커피 한 잔 응원으로 더 좋은 무료 도구를 만들겠습니다. (순수 자율 후원 · 모든 기출·암기장 무료 이용)</p>'+
       '<div class="supbn-acct">'+
         '<span class="supbn-bank">농협(지역농협)</span>'+
         '<span class="supbn-num">3522371258913</span>'+
@@ -1061,7 +1061,7 @@ function lawBannerHTML(){
 const PASS_SHORTS = [
   {id:'uQNdG1kr9lc', badge:'모의고사 10회', title:'2027 공인중개사 과목별 실전모의고사 10회｜2,000문항·정답 8-8-8-8-8·50분 타이머', date:'2026.12.20'},
   {id:'Dm_WjpRQuqg', badge:'제37회 기출 퀴즈', title:'2026 제37회 공인중개사 실제 기출 1분 퀴즈｜중개보조원 최대 몇 명?', date:'2026.12.20'},
-  {id:'lTSLEDzyP2w', badge:'PDF 1,000원~', title:'공인중개사 기출 15년치 3,000문항 + 암기장 107카드, 한 권에｜기출 PASS PDF', date:'2026.12.20'}
+  {id:'lTSLEDzyP2w', badge:'PDF 무료 공개', title:'공인중개사 기출 15년치 3,000문항 + 암기장 107카드, 한 권에｜기출 PASS PDF', date:'2026.12.20'}
 ];
 const PASS_PLAYLIST = 'https://www.youtube.com/playlist?list=PLS51xoX-CFsw';
 function shortsSectionHTML(){
@@ -1113,7 +1113,7 @@ function renderHome(preserve){
     : '<section class="section"><div class="wrong-preview"><div class="wp-icon" style="background:var(--em-50);border-color:#CFE3D9">📗</div><div class="wp-main"><div class="wp-title">오답노트가 아직 비어 있어요</div><div class="wp-sub">실전 OMR이나 바로 채점에서 틀린 문제가 자동으로 여기 쌓입니다.</div></div></div></section>';
 
   body.innerHTML =
-    '<header class="topbar"><img class="seal-logo" src="logo-pass.svg?v=passlogo20261220" width="42" height="42" alt="기출 PASS 합격 엠블럼"><div><div class="brand-title">'+T.brand+'</div><div class="brand-sub">왕교수 · wangpro.kr/pass</div></div><div class="spacer"></div><a class="top-chip top-memo" href="./mnemonics.html" aria-label="핵심 암기장 열기">🧠 암기장</a><button type="button" class="top-chip top-pay" data-action="open-pay" aria-label="기출·개정해설 PDF 다운로드">📥 PDF</button></header>'+
+    '<header class="topbar"><img class="seal-logo" src="logo-pass.svg?v=passlogo20261220" width="42" height="42" alt="기출 PASS 합격 엠블럼"><div><div class="brand-title">'+T.brand+'</div><div class="brand-sub">왕교수 · wangpro.kr/pass</div></div><div class="spacer"></div><a class="top-chip top-memo" href="./mnemonics.html" aria-label="핵심 암기장 열기">🧠 암기장</a><button type="button" class="top-chip top-pay" data-action="open-pay" aria-label="기출·개정해설 PDF 무료 다운로드">📥 무료PDF</button></header>'+
     trackSwitchHTML+
     '<div class="hero">'+
       '<span class="hero-kicker">Q-Net 공개 기출 · 공공누리 제1유형</span>'+
@@ -1751,7 +1751,10 @@ async function loadTrack(track, round){
   DB.exam = await loadExamByRound(r, m, track);
   LAST_ROUND[track] = r;
 }
-/* ============ 유료 PDF (입금 신청 · 해제 코드) ============ */
+/* ============ PDF 자료실 — 2026-12-21 사용자 결정으로 100% 무료 공개 모드 ============ */
+/* PASS_FREE_MODE = true  : 전 회차·전 과목·암기장 PDF를 결제·해제 코드 없이 100% 무료 공개 (현재 적용)
+   PASS_FREE_MODE = false : 기존 유료 PDF(입금 신청·해제 코드) 모드 복원 — PAY 설정·유료 모달 함수는 그대로 보존됨 */
+const PASS_FREE_MODE = true;
 const PAY = {
   endpoint: '', /* 구글 Apps Script 웹앱 URL을 넣으면 자동 기록 (비우면 문자·이메일 원터치 접수) */
   bank: '우리은행', account: '1005-704-516027', holder: '유옥',
@@ -1852,11 +1855,20 @@ function sha256Hex(str){
   return H.map(x => ('00000000' + (x >>> 0).toString(16)).slice(-8)).join('');
 }
 function payCtaHTML(){
+  if(PASS_FREE_MODE){
+    return '<button type="button" class="pay-cta" data-action="open-pay">' +
+      '<span class="pc-main"><b>📥 전 회차·전 과목·암기장 PDF 100% 무료 공개</b><small>공인중개사 제37~23회 15년치 3,000문항 · 감정평가사 1차 10년치 800문항 · 핵심 암기장 107카드 — 회원가입·로그인 없이 바로 다운로드</small></span>' +
+      '<span class="pc-go">열기</span></button>';
+  }
   return '<button type="button" class="pay-cta" data-action="open-pay">' +
     '<span class="pc-main"><b>📥 기출·개정해설 PDF 다운로드 (1,000원~)</b><small>단품 1,000원 · 🏆 15년치(3,000문항) 통합 9,900원 · 🏆 2027 합격 VIP 올인원 30,000원 · 웹 풀이·오답노트·암기장 웹은 0원 무료</small></span>' +
     '<span class="pc-go">열기</span></button>';
 }
 function payMemoCardHTML(){
+  if(PASS_FREE_MODE){
+    return '<section class="section" id="home-pdf"><button type="button" class="memo-card pay-memo-card" data-action="open-pay">' +
+      '<span class="mc-ic">📥</span><span class="mc-main"><b>기출·개정해설 PDF 100% 무료 다운로드</b><small>회차별 15종 · 15년치 통합 · 감정평가사 1차 · 핵심 암기장 — 전부 0원, 바로 열람·저장</small></span><span class="mc-go">보기 →</span></button></section>';
+  }
   return '<section class="section" id="home-pdf"><button type="button" class="memo-card pay-memo-card" data-action="open-pay">' +
     '<span class="mc-ic">📥</span><span class="mc-main"><b>기출·개정해설 PDF 다운로드 (1,000원~)</b><small>단품 1,000원 · 15년치 통합 9,900원 · 🏆 VIP 올인원 30,000원 · 입금 후 해제 코드로 즉시 다운로드</small></span><span class="mc-go">보기 →</span></button></section>';
 }
@@ -1938,7 +1950,26 @@ function payCodeHTML(){
     '</div>' +
     '<div class="pay-block" style="background:#F2F8F5;border-color:#B7DFCF"><div class="pay-tip" style="margin-top:0"><b>웹 문제풀이는 계속 0원 무료</b> — 실전 OMR·과락 판정·자동 오답노트·오늘의 2문제·핵심 암기장 웹은 계속 무료입니다. 유료 PDF는 내려받아 보관·출력하며 공부하는 용도입니다.</div></div>';
 }
+function freePdfModalHTML(){
+  const rounds = PAY.rounds.map(x => payDlBtn('r' + x.r)).join('');
+  return '<div class="pay-card" role="document">' +
+    '<div class="pay-head"><div><div class="pay-kicker">왕교수 기출 PASS · 무료 PDF 자료실 (공인중개사 · 감정평가사)</div><h3 class="pay-title" id="payTitle">📥 전 회차·전 과목·암기장 100% 무료 공개</h3></div><button type="button" class="pay-x" data-pay="close" aria-label="닫기">✕</button></div>' +
+    '<div class="pay-body">' +
+      '<div class="pay-block" style="background:#F2F8F5;border-color:#B7DFCF"><div class="pay-tip" style="margin-top:0;color:var(--em-800)"><b>회원가입·로그인 없이 누구나 바로 열람·다운로드</b> — 모든 기출·개정해설·핵심 암기장 PDF가 100% 무료로 공개되어 있습니다.</div></div>' +
+      '<div class="pay-block">' +
+        '<div class="pay-h">🏆 통합 PDF <span class="pay-tag">무료</span></div>' +
+        payDlBtn('all') + payDlBtn('appr') + payDlBtn('memo') +
+      '</div>' +
+      '<div class="pay-block">' +
+        '<div class="pay-h">📚 회차별 기출·개정해설 PDF 15종 <span class="pay-tag">무료</span></div>' +
+        rounds +
+      '</div>' +
+    '</div>' +
+    '<div class="pay-foot">공인중개사 15년치 3,000문항 · 감정평가사 1차 10년치 800문항 · 핵심 암기장 107카드 — 전부 무료 공개</div>' +
+  '</div>';
+}
 function payModalHTML(){
+  if(PASS_FREE_MODE){ return freePdfModalHTML(); }
   return '<div class="pay-card" role="document">' +
     '<div class="pay-head"><div><div class="pay-kicker">왕교수 기출 PASS · 유료 PDF (공인중개사 · 감정평가사)</div><h3 class="pay-title" id="payTitle">📥 기출·개정해설 PDF 다운로드</h3></div><button type="button" class="pay-x" data-pay="close" aria-label="닫기">✕</button></div>' +
     '<div class="pay-tabs" role="tablist" aria-label="유료 PDF 메뉴">' +
@@ -1952,6 +1983,7 @@ function payModalHTML(){
 function renderPayModal(){
   const m = $('#payModal'); if(!m) return;
   m.innerHTML = payModalHTML();
+  if(PASS_FREE_MODE) return;
   updatePayPrice();
   if(PAY_TAB === 'code'){
     const inp = $('#payCodeInput'); if(inp){ try{ inp.focus({preventScroll:true}); }catch(e){} }
@@ -1967,12 +1999,16 @@ function updatePayPrice(){
 }
 function openPayModal(tab){
   const m = $('#payModal'); if(!m) return;
-  PAY_TAB = tab === 'code' || tab === 'apply' ? tab : (unlockedSet().size ? 'code' : 'apply');
+  if(PASS_FREE_MODE){
+    PAY_TAB = 'free';
+  } else {
+    PAY_TAB = tab === 'code' || tab === 'apply' ? tab : (unlockedSet().size ? 'code' : 'apply');
+  }
   PAY_LAST = null;
   m.classList.add('show');
   document.body.style.overflow = 'hidden';
   renderPayModal();
-  if(tab === 'apply'){ PAY_TAB = 'apply'; renderPayModal(); }
+  if(!PASS_FREE_MODE && tab === 'apply'){ PAY_TAB = 'apply'; renderPayModal(); }
 }
 function closePayModal(){
   const m = $('#payModal'); if(!m) return;
