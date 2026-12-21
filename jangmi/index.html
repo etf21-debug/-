@@ -15802,7 +15802,7 @@ window.JMADM = (function(){
 
   /* ── 🏢 부동산 앱 모음 (장미부동산 앱 전용 · localStorage jangmi_partner_apps_v1) ──
      · 장미부동산 앱의 관리자 화면에서만 보인다(다른 중개사 사이트·고객 화면에는 없음).
-     · 기본 13개 앱은 실제 각 페이지의 상호·대표자·연락처를 확인해 시드로 넣었다(2026-12-17).
+     · 기본 12개 앱은 실제 각 페이지의 상호·대표자·연락처를 확인해 시드로 넣었다(2026-12-17 · 2026-12-21 /singi/ 삭제분 제외).
        (/lee/ 는 이영재 부장 010-6214-7900, /beommu/ 는 평택 법무사이종현사무소 031-654-7881) */
   var APP_KEY = "jangmi_partner_apps_v1";
   var APP_CATS = ["분양앱", "매물판", "기타"];
@@ -15822,9 +15822,6 @@ window.JMADM = (function(){
     { id: "app-yeoun", name: "명품여운(염창열) 우미린 분양", url: "https://wangpro.kr/yeoun/", cat: "분양앱",
       owner: "염창열 대표", tel: "061-662-9977 · 010-6460-1523", code: "",
       memo: "명품여운공인중개사사무소" },
-    { id: "app-singi", name: "신기이편한(박일순) 우미린 분양", url: "https://wangpro.kr/singi/", cat: "분양앱",
-      owner: "박일순 대표", tel: "061-683-5051 · 010-4651-4893", code: "",
-      memo: "신기이편한공인중개사사무소 · 신기동" },
     { id: "app-kakao", name: "여수카카오(육미진) 우미린 분양", url: "https://wangpro.kr/kakao/", cat: "분양앱",
       owner: "육미진 대표", tel: "061-685-0010 · 010-3066-8574", code: "",
       memo: "여수카카오공인중개사사무소" },
@@ -15869,7 +15866,7 @@ window.JMADM = (function(){
     var obj = null;
     try { obj = JSON.parse(raw); } catch (e){ obj = null; }
     if (obj && obj.items instanceof Array){
-      APP.items = obj.items.filter(function(x){ return x && String(x.name || "").trim(); }).map(appNorm);
+      APP.items = obj.items.filter(function(x){ return x && String(x.name || "").trim() && String(x.id || "") !== "app-singi"; }).map(appNorm);  /* 2026-12-21 /singi/ 삭제 — 저장된 옛 항목 제거 */
     } else {
       APP.items = APP_SEED.map(appNorm); appPersist();
     }
