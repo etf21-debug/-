@@ -462,3 +462,48 @@ footer{margin-top:30px;padding:22px 0 26px;border-top:1px solid var(--line);back
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
 }
+
+/* ── 공익판 추가: 언어 전환 · 묶음 판정 · 참고표 ── */
+.lang-switch{margin-left:8px;flex:0 0 auto;display:inline-flex;gap:3px;padding:3px;border-radius:999px;border:1.5px solid var(--line);background:var(--field)}
+.lang-switch button{min-width:36px;min-height:30px;padding:4px 7px;border-radius:999px;border:0;background:transparent;color:var(--ink-2);font-size:12px;font-weight:900;letter-spacing:0;cursor:pointer;line-height:1}
+.lang-switch button[aria-pressed="true"]{background:var(--em-800);color:#FEF3C7}
+.lang-switch button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+@media(max-width:559px){.top-mark{display:none}.lang-switch{margin-left:auto}}
+.lang-note{margin:10px 18px 0;padding:9px 12px;border-radius:12px;background:rgba(13,59,52,.06);border:1px dashed rgba(13,59,52,.35);font-size:12.5px;font-weight:800;color:var(--em-800);line-height:1.5;word-break:keep-all}
+.bundle-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.bundle-row{grid-template-columns:1fr}}
+.bundle-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:60px;padding:10px 12px;border-radius:16px;border:1.5px solid #EAD48F;background:var(--gold-soft-bg);color:var(--em-900);text-align:left;cursor:pointer;font-family:inherit}
+.bundle-btn .b-ico{font-size:19px;line-height:1}
+.bundle-btn .b-tt{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+.bundle-btn .b-sub{display:block;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.35;word-break:keep-all}
+.bundle-btn[aria-pressed="true"]{background:var(--em-800);border-color:var(--em-800)}
+.bundle-btn[aria-pressed="true"] .b-tt,.bundle-btn[aria-pressed="true"] .b-ico{color:#FEF3C7}
+.bundle-btn[aria-pressed="true"] .b-sub{color:#C7DBD1}
+.bundle-btn:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.ref-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5;table-layout:fixed}
+.ref-table th,.ref-table td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--line-2);vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.ref-table th{background:var(--em-800);color:#FEF3C7;font-weight:900;font-size:12.5px;white-space:nowrap}
+.ref-table td{font-weight:600;color:var(--ink-2)}
+.ref-table td b{font-weight:900;color:var(--ink)}
+.ref-table th:nth-child(1),.ref-table td:nth-child(1){width:24%}
+.ref-table th:nth-child(2),.ref-table td:nth-child(2){width:30%}
+.ref-table th:nth-child(3),.ref-table td:nth-child(3){width:46%}
+.ref-table tr:last-child td{border-bottom:0}
+.holiday-card{border-color:#EAD48F}
+@media (prefers-color-scheme: dark){
+  .lang-note{color:#F3D878;border-color:rgba(243,216,120,.45);background:rgba(243,216,120,.07)}
+  .lang-switch{border-color:#2a4a42}
+  .lang-switch button[aria-pressed="true"]{background:#115046;color:#FEF3C7}
+  .bundle-btn{color:var(--gold-light)}
+  .bundle-btn .b-sub{color:#C7DBD1}
+}
+
+/* ── 다국어(CJK 제외) 자동 줄바꿈 · 가로 넘침 0px 보정 ── */
+.tag-grid>*,.top12-grid>*,.loc-tabs>*,.res-actions>*,.bundle-row>*,.xlinks>*,.mp-grid>*{min-width:0}
+.tag-btn,.top12-btn,.bundle-btn,.tag-btn>span:not(.t-ico),.top12-btn .t12-tt{min-width:0;max-width:100%}
+.tag-btn,.tag-btn .t-sub,.top12-btn,.loc-v,.pg-v,.pg-l,.bundle-btn .b-tt,.bundle-btn .b-sub,.loc-tab,.res-btn{word-break:normal;overflow-wrap:anywhere}
+html:not([lang="ko"]) .hero-hook,html:not([lang="ko"]) .hero-line,html:not([lang="ko"]) .sec .sub,html:not([lang="ko"]) .lbl,html:not([lang="ko"]) .hint,html:not([lang="ko"]) .card,html:not([lang="ko"]) .res-h3,html:not([lang="ko"]) .res-list-item span,html:not([lang="ko"]) .res-fine-big,html:not([lang="ko"]) .evi-chip,html:not([lang="ko"]) .pg-note,html:not([lang="ko"]) .lang-note,html:not([lang="ko"]) .foot-note,html:not([lang="ko"]) .loc-k,html:not([lang="ko"]) .loc-head b,html:not([lang="ko"]) .holiday-card li{word-break:normal;overflow-wrap:anywhere}
+html,body{max-width:100%;overflow-x:hidden}
+html:not([lang="ko"]) .flow li{font-size:12.5px;padding:10px 8px;min-width:0}
+html:not([lang="ko"]) .flow li span:last-child{overflow-wrap:anywhere}
+html:not([lang="ko"]) .lbl em{flex:1 1 100%;margin-left:0;white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:left}
