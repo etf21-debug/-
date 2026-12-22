@@ -5658,10 +5658,195 @@ window.OFFICE_CONFIG = {
     </div>
     <div class="dbtn">
       <button type="button" class="jpsm-detailbtn" id="jsxDSvideo" onclick="jpsmFromDetail()">🎬 이 매물로 영상 만들기</button>
+      <button type="button" class="jpsm-detailbtn" id="jsxDSscan" onclick="brScanFromDetail()">🔍 구조 줌 분석</button>
     </div>
   </div>
 </div>
 <!-- JSX:DETAIL:END -->
+<!-- ══════════ 🔍 BR_SCAN:START — ‘블레이드 러너 스타일’ 실제 사진 구조 줌 분석 뷰어 (2026-12-23) ══════════
+     · 진입 : 매물 상세 모달(#jsxDetail)의 [🔍 구조 줌 분석] 버튼 → window.brScanFromDetail()
+     · 실제 매물 원본 사진 1~6장(jmPhotoList) + 기본정보(단지·동·면적·층/향·방/욕실·옵션·거래조건)를 그대로 불러옴
+     · 브라우저 안에서만 확대(1.0×~4.0×)·이동·명암/대비 보정(가시성)·설명 오버레이·구조 포인트 핀(①②③) 표시
+     · AI 인테리어 합성·가구 삭제·창문 추가 등 원본 사진 조작 없음 (공인중개사법 표시·광고 준수)
+     · 서버 저장 없음 · 뒤로가기 1번 = 매물 상세 복귀 (wp-backnav History API REG.brScanOv) -->
+<style id="brScanStyle">
+  #brScanOv{position:fixed;inset:0;z-index:10230;display:none;flex-direction:column;background:radial-gradient(120% 90% at 50% 0%,#0C3A33 0%,#03110E 58%,#010908 100%);color:#F6F1E2;overflow:hidden;font-family:inherit;-webkit-tap-highlight-color:transparent}
+  #brScanOv button{font-family:inherit}
+  .brs-shell{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%;max-width:100%;overflow-y:auto;overflow-x:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+
+  .brs-top{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:8px 10px 4px}
+  .brs-live{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:9.3px;font-weight:900;letter-spacing:.09em;color:#7CE0B0;border:1px solid rgba(124,224,176,.45);border-radius:999px;padding:3px 7px;white-space:nowrap;background:rgba(124,224,176,.06)}
+  .brs-live i{width:5px;height:5px;border-radius:50%;background:#7CE0B0;box-shadow:0 0 7px #7CE0B0;animation:brsBlink 1.4s ease-in-out infinite}
+  .brs-tt{flex:1 1 auto;min-width:0}
+  .brs-title{display:block;font-size:12.8px;font-weight:900;color:#FFF4D2;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+  .brs-sub{display:block;font-size:10px;font-weight:700;color:#B9CCC4;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+  .brs-x{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid rgba(212,175,55,.6);background:rgba(255,255,255,.07);color:#FFE9A8;font-size:15px;font-weight:900;cursor:pointer}
+
+  .brs-honest{flex:0 0 auto;margin:0 10px 6px;display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 8px;border-radius:999px;background:linear-gradient(135deg,#F7E3A0,#D4AF37 60%,#C09522);color:#082923;font-size:clamp(9.4px,2.62vw,11.6px);font-weight:900;letter-spacing:-.03em;line-height:1.25;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 14px -8px rgba(212,175,55,.9)}
+
+  .brs-stage{position:relative;flex:1 1 auto;min-height:220px;margin:0 10px;border-radius:18px;overflow:hidden;background:#01100D;border:1.5px solid rgba(212,175,55,.55);box-shadow:0 0 0 1px rgba(124,224,176,.12) inset,0 18px 40px -22px #000;touch-action:none;-webkit-user-select:none;user-select:none}
+  .brs-canvas{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
+  .brs-canvas.brs-anim{transition:transform .95s cubic-bezier(.2,.72,.25,1)}
+  .brs-canvas img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;user-select:none}
+  .brs-canvas.brs-enh img{filter:brightness(1.10) contrast(1.12) saturate(1.12)}
+  .brs-pins{position:absolute;inset:0;pointer-events:none;z-index:4}
+  .brs-pin{position:absolute;transform:translate(-50%,-100%);will-change:transform}
+  .brs-pin-in{display:flex;flex-direction:column;align-items:center;gap:1px;transform-origin:center bottom}
+  .brs-pin-in b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#FFE9A8,#D4AF37);color:#082923;font-size:12px;font-weight:900;border:1.5px solid #082923;box-shadow:0 2px 8px rgba(0,0,0,.55),0 0 0 2px rgba(255,226,138,.35)}
+  .brs-pin-in em{font-style:normal;margin-top:-1px;padding:2px 6px;border-radius:999px;background:rgba(3,20,17,.86);border:1px solid rgba(212,175,55,.7);color:#FFE28A;font-size:9.6px;font-weight:900;white-space:nowrap;line-height:1.3;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+
+  .brs-vig{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(125% 95% at 50% 50%,transparent 58%,rgba(0,8,6,.38) 100%)}
+  .brs-reticle{position:absolute;inset:0;pointer-events:none;z-index:3}
+  .brs-reticle .cn{position:absolute;width:24px;height:24px;border:1.5px solid rgba(212,175,55,.9);filter:drop-shadow(0 0 3px rgba(212,175,55,.55))}
+  .brs-reticle .cn.tl{left:9px;top:9px;border-right:0;border-bottom:0;border-top-left-radius:5px}
+  .brs-reticle .cn.tr{right:9px;top:9px;border-left:0;border-bottom:0;border-top-right-radius:5px}
+  .brs-reticle .cn.bl{left:9px;bottom:9px;border-right:0;border-top:0;border-bottom-left-radius:5px}
+  .brs-reticle .cn.br{right:9px;bottom:9px;border-left:0;border-top:0;border-bottom-right-radius:5px}
+  .brs-reticle .ring{position:absolute;left:50%;top:50%;width:68px;height:68px;border:1px solid rgba(124,224,176,.38);border-radius:50%;transform:translate(-50%,-50%)}
+  .brs-reticle .ch{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%)}
+  .brs-reticle .ch::before,.brs-reticle .ch::after{content:"";position:absolute}
+  .brs-reticle .ch::before{left:50%;top:0;bottom:0;width:1px;transform:translateX(-50%);background:linear-gradient(transparent,rgba(255,226,138,.85) 30% 70%,transparent)}
+  .brs-reticle .ch::after{top:50%;left:0;right:0;height:1px;transform:translateY(-50%);background:linear-gradient(90deg,transparent,rgba(255,226,138,.85) 30% 70%,transparent)}
+  .brs-reticle .scan{position:absolute;left:6%;right:6%;top:12%;height:1.5px;background:linear-gradient(90deg,transparent,rgba(124,224,176,.85),transparent);box-shadow:0 0 8px rgba(124,224,176,.5);opacity:.7;animation:brsScan 4.2s linear infinite}
+  @keyframes brsScan{0%{top:10%}50%{top:88%}100%{top:10%}}
+  @keyframes brsBlink{0%,100%{opacity:1}50%{opacity:.3}}
+
+  .brs-tl,.brs-tr{position:absolute;top:8px;display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:8px;background:rgba(3,20,17,.74);border:1px solid rgba(212,175,55,.45);font-size:9.8px;font-weight:900;letter-spacing:.02em;color:#FFE28A;pointer-events:none;z-index:5;white-space:nowrap;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .brs-tl{left:38px}
+  .brs-tl b{color:#FFF4D2;font-size:10.6px}
+  .brs-tl span{color:#9BEBC8;font-weight:800}
+  .brs-tr{right:38px;color:#9BEBC8;border-color:rgba(124,224,176,.42)}
+  .brs-tap{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);max-width:88%;padding:5px 10px;border-radius:999px;background:rgba(3,20,17,.84);border:1px solid rgba(124,224,176,.45);color:#CFF3E2;font-size:10px;font-weight:800;line-height:1.35;text-align:center;opacity:0;transition:opacity .35s;pointer-events:none;z-index:6}
+  .brs-tap.show{opacity:1}
+
+  .brs-hud{flex:0 0 auto;margin:8px 10px 0;padding:8px 10px;border-radius:14px;background:linear-gradient(150deg,rgba(17,84,63,.88),rgba(6,32,25,.96));border:1px solid rgba(212,175,55,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .brs-hud-k{display:flex;justify-content:space-between;gap:6px;font-size:9.4px;font-weight:900;letter-spacing:.03em;color:#7CE0B0;white-space:nowrap;overflow:hidden}
+  .brs-hud-k span:last-child{color:#8FA9A0;font-weight:800;flex:0 0 auto}
+  .brs-hud-t{margin-top:2px;font-size:13px;font-weight:900;color:#FFF4D2;line-height:1.32;letter-spacing:-.03em;word-break:keep-all}
+  .brs-hud-b{margin-top:2px;font-size:11.2px;font-weight:700;color:#D5E4DC;line-height:1.45;letter-spacing:-.02em;word-break:keep-all}
+  .brs-hud-pin{display:none;margin-top:3px;font-size:10.2px;font-weight:800;color:#9BEBC8;line-height:1.4;word-break:keep-all}
+
+  .brs-ctrl{flex:0 0 auto;padding:8px 10px 4px;display:flex;flex-direction:column;gap:5px}
+  .brs-row{display:flex;gap:5px;min-width:0}
+  .brs-btn{flex:1 1 0;min-width:0;min-height:36px;padding:6px 4px;border-radius:10px;border:1px solid rgba(212,175,55,.42);background:rgba(255,255,255,.055);color:#EAF2ED;font-size:11.2px;font-weight:900;letter-spacing:-.03em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent}
+  .brs-btn:active{transform:translateY(1px)}
+  .brs-btn.on{background:linear-gradient(135deg,#F7E3A0,#D4AF37 60%,#C09522);color:#082923;border-color:#FFE28A}
+  #brsEnhBtn{flex:1.28 1 0;font-size:10.8px}
+  #brsEnhBtn.on{flex:1.48 1 0}
+  .brs-btn.brs-main{background:linear-gradient(135deg,#0D3B34,#155A4C 55%,#0D3B34);color:#FFE28A;border:1.5px solid rgba(212,175,55,.85)}
+  .brs-btn.brs-main.on{background:linear-gradient(135deg,#F7E3A0,#D4AF37 60%,#C09522);color:#082923}
+  .brs-zrow{align-items:center}
+  .brs-zbtn{flex:0 0 42px;min-height:34px;font-size:16px;line-height:1}
+  #brsZoomRange{flex:1 1 auto;min-width:0;-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:linear-gradient(90deg,#D4AF37,#7CE0B0);outline:none;margin:0 4px}
+  #brsZoomRange::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#FFE28A;border:2px solid #0D3B34;box-shadow:0 0 8px rgba(212,175,55,.85)}
+  #brsZoomRange::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#FFE28A;border:2px solid #0D3B34}
+  .brs-pinpanel{margin-top:6px;display:flex;flex-direction:column;gap:5px}
+  .brs-pinpanel[hidden]{display:none}
+  .brs-chips{display:flex;gap:4px;overflow-x:auto;padding-bottom:1px;scrollbar-width:none}
+  .brs-chips::-webkit-scrollbar{display:none}
+  .brs-chip{flex:0 0 auto;padding:6px 9px;border-radius:999px;border:1px solid rgba(212,175,55,.42);background:rgba(255,255,255,.05);color:#EAF2ED;font-size:10.8px;font-weight:900;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .brs-chip.on{background:linear-gradient(135deg,#F7E3A0,#D4AF37);color:#082923;border-color:#FFE28A}
+  .brs-pininput{width:100%;min-height:34px;border-radius:10px;border:1px solid rgba(212,175,55,.42);background:#062019;color:#FFF4D2;font-size:11.5px;font-weight:800;padding:6px 9px;outline:none;font-family:inherit}
+  .brs-pininput:focus{border-color:#FFE28A}
+  .brs-thumbs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 2px;scrollbar-width:none}
+  .brs-thumbs::-webkit-scrollbar{display:none}
+  .brs-thumb{flex:0 0 auto;position:relative;width:56px;height:42px;border-radius:9px;overflow:hidden;border:1.5px solid rgba(212,175,55,.35);background:#02100D;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .brs-thumb.on{border-color:#FFE28A;box-shadow:0 0 0 1px #FFE28A,0 0 12px rgba(212,175,55,.45)}
+  .brs-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .brs-thumb b{position:absolute;left:3px;bottom:2px;font-size:9px;font-weight:900;color:#FFE28A;text-shadow:0 1px 3px #000}
+  .brs-foot{flex:0 0 auto;padding:2px 10px 7px;font-size:9.2px;font-weight:700;line-height:1.4;color:#8FA9A0;text-align:center;letter-spacing:-.02em;word-break:keep-all}
+  @media(max-width:359px){
+    .brs-btn{font-size:10.4px;min-height:34px}
+    .brs-hud-t{font-size:12.2px}
+    .brs-hud-b{font-size:10.6px}
+    .brs-tl,.brs-tr{font-size:9.1px}
+  }
+  @media(min-width:800px){
+    .brs-shell{max-width:560px;margin:0 auto;border-left:1px solid rgba(212,175,55,.2);border-right:1px solid rgba(212,175,55,.2)}
+  }
+  @media print{#brScanOv{display:none !important}}
+</style>
+<div id="brScanOv" hidden role="dialog" aria-modal="true" aria-label="🔍 구조 줌 분석 — 실제 원본 사진 확대 뷰어">
+  <div class="brs-shell">
+
+    <div class="brs-top">
+      <span class="brs-live" aria-hidden="true"><i></i>LIVE SCAN</span>
+      <div class="brs-tt">
+        <b class="brs-title" id="brsTitle">매물</b>
+        <span class="brs-sub" id="brsSub"></span>
+      </div>
+      <button type="button" class="brs-x" id="brsClose" aria-label="구조 줌 분석 닫기">✕</button>
+    </div>
+
+    <div class="brs-honest" id="brsHonestTop">🛡️ 실제 원본 사진 · 인테리어 조작 없음 (표시·광고법 준수)</div>
+
+    <div class="brs-stage" id="brsStage" aria-label="매물 실제 사진 확대 화면">
+      <div class="brs-canvas" id="brsCanvas">
+        <img id="brsImg" alt="매물 실제 원본 사진" draggable="false" decoding="async">
+        <div class="brs-pins" id="brsPins" aria-hidden="true"></div>
+      </div>
+      <div class="brs-vig" aria-hidden="true"></div>
+      <div class="brs-reticle" aria-hidden="true">
+        <span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span>
+        <span class="ring"></span>
+        <span class="ch"></span>
+        <span class="scan"></span>
+      </div>
+      <div class="brs-tl"><span>ZOOM <b id="brsZoomLbl">1.0x</b></span><span id="brsZoneLbl">전체</span><span id="brsCoordLbl">50,50</span><span id="brsEnhLbl" hidden>✨보정</span></div>
+      <div class="brs-tr">📷 <span id="brsIdxLbl">1 / 1</span></div>
+      <div class="brs-tap" id="brsTapHint" aria-hidden="true">두 손가락으로 벌려 확대 · 끌어서 이동 · 📍 핀 찍기 ON 후 탭하면 구조 포인트</div>
+    </div>
+
+    <div class="brs-hud" id="brsHud">
+      <div class="brs-hud-k"><span id="brsHudTag">SCAN</span><span>실제 원본 사진 기준</span></div>
+      <div class="brs-hud-t" id="brsHudT">매물 구조 설명</div>
+      <div class="brs-hud-b" id="brsHudB"></div>
+      <div class="brs-hud-pin" id="brsHudPin"></div>
+    </div>
+
+    <div class="brs-ctrl">
+      <div class="brs-row">
+        <button type="button" class="brs-btn on" data-brs-zone="all">전체</button>
+        <button type="button" class="brs-btn" data-brs-zone="tl">좌상</button>
+        <button type="button" class="brs-btn" data-brs-zone="ct">중앙</button>
+        <button type="button" class="brs-btn" data-brs-zone="br">우하</button>
+        <button type="button" class="brs-btn" id="brsEnhBtn" aria-pressed="false">✨ 선명 보정</button>
+      </div>
+      <div class="brs-row brs-zrow">
+        <button type="button" class="brs-btn brs-zbtn" id="brsZoomOut" aria-label="축소">−</button>
+        <input type="range" id="brsZoomRange" min="100" max="400" step="10" value="100" aria-label="확대 배율 1.0배에서 4.0배">
+        <button type="button" class="brs-btn brs-zbtn" id="brsZoomIn" aria-label="확대">＋</button>
+      </div>
+      <div class="brs-row">
+        <button type="button" class="brs-btn brs-main" id="brsTourBtn">▶ 자동 구조 투어</button>
+        <button type="button" class="brs-btn" id="brsVoiceBtn" aria-pressed="false">🔊 음성 설명</button>
+      </div>
+      <div class="brs-row">
+        <button type="button" class="brs-btn" id="brsPinModeBtn" aria-pressed="false">📍 핀 찍기</button>
+        <button type="button" class="brs-btn" id="brsPinUndo">↩ 핀 지우기</button>
+        <button type="button" class="brs-btn" id="brsPinClear">🧹 핀 초기화</button>
+      </div>
+      <div class="brs-pinpanel" id="brsPinPanel" hidden>
+        <div class="brs-chips" id="brsPinChips" role="group" aria-label="핀 라벨 선택">
+          <button type="button" class="brs-chip on" data-brs-pin="채광창">채광창</button>
+          <button type="button" class="brs-chip" data-brs-pin="수납">수납</button>
+          <button type="button" class="brs-chip" data-brs-pin="현관 동선">현관 동선</button>
+          <button type="button" class="brs-chip" data-brs-pin="주방">주방</button>
+          <button type="button" class="brs-chip" data-brs-pin="욕실">욕실</button>
+          <button type="button" class="brs-chip" data-brs-pin="베란다">베란다</button>
+          <button type="button" class="brs-chip" data-brs-pin="방">방</button>
+          <button type="button" class="brs-chip" data-brs-pin="거실">거실</button>
+        </div>
+        <input type="text" id="brsPinCustom" class="brs-pininput" maxlength="12" placeholder="직접 입력 라벨 (비우면 위 선택값)" autocomplete="off">
+      </div>
+      <div class="brs-thumbs" id="brsThumbs" aria-label="매물 사진 썸네일"></div>
+    </div>
+
+    <div class="brs-foot">🛡️ 실제 원본 사진 · 인테리어 조작 없음 (표시·광고법 준수) · 확대·이동·명암 보정만 표시 · 문의 061-684-2220</div>
+  </div>
+</div>
+<!-- ══════════ 🔍 BR_SCAN:END ══════════ -->
+
 <!-- ══════════ 🚶 360° 거리뷰(로드뷰) — 2026-12-20 ══════════
      · 100% 무료 · API 키 불필요 — 카카오맵·네이버 지도의 공개 링크만 씁니다.
      · 카카오 로드뷰 : 카카오맵에서 장소ID를 확인한 단지(힐스테이트 죽림 더 프라우드 2·4단지 등)는
@@ -27479,6 +27664,617 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
 <!-- ══════════ ‹ 이전 / 다음 매물 › 바 — 매물 상세(jsxDetail) 안에서 현재 필터된 목록 기준 이동 (2026-12-22) ══════════
      · 같은 모달에서 내용만 바꿔 끼운다(jsxDetail(it) 재호출) → history.pushState 없음
      · 아무리 여러 매물을 넘겨도 history 스택은 1단계 그대로 → [뒤로가기] 한 번이면 목록(스크롤 유지)으로 복귀 -->
+<script id="wp-brscan">
+/* ══════════ 🔍 BR_SCAN — ‘블레이드 러너 스타일’ 실제 사진 구조 줌 분석 뷰어 (2026-12-23) ══════════
+   · 실제 원본 사진만 사용 — AI 합성·가구 삭제·창문 추가 없음 (공인중개사법 표시·광고 준수)
+   · 브라우저 안에서 확대(1.0×~4.0×)·이동·명암/대비 보정·설명 오버레이만 수행
+   · 서버 저장 없음 · 구조 포인트 핀은 화면 안에서만 · History API(wp-backnav) 연동: 뒤로가기 1번 → 매물 상세 복귀 */
+(function(){
+  "use strict";
+  var MAX_PH = 6, MINZ = 1, MAXZ = 4;
+  var CIRCLED = ["①","②","③","④","⑤","⑥","⑦","⑧","⑨"];
+  var ZONES = {
+    all: { zoom: 1.0, cx: 0.5,  cy: 0.5,  name: "전체" },
+    tl:  { zoom: 2.2, cx: 0.31, cy: 0.31, name: "좌상" },
+    ct:  { zoom: 2.2, cx: 0.5,  cy: 0.5,  name: "중앙" },
+    br:  { zoom: 2.2, cx: 0.69, cy: 0.69, name: "우하" },
+    tr:  { zoom: 2.2, cx: 0.69, cy: 0.31, name: "우상" },
+    bl:  { zoom: 2.2, cx: 0.31, cy: 0.69, name: "좌하" }
+  };
+  var OPT_WORDS = ["풀옵션","올리모델링","전체 리모델링","부분 리모델링","올수리","부분수리","시스템에어컨","시스템 에어컨","에어컨","붙박이장","인덕션","식기세척기","세탁기","냉장고","신발장","확장","복층","테라스","4BAY","포베이","커튼월룩"];
+  var BR = {
+    open: false, item: null, photos: [], idx: 0, steps: [],
+    zoom: 1, cx: 0.5, cy: 0.5, enhance: false, pinMode: false,
+    pins: {}, pinSeq: 0, pinLabel: "채광창",
+    tourOn: false, tourStep: -1, tourTimer: 0, tourGuard: 0,
+    voiceOn: false, speaking: false, hudSay: "",
+    info: null, hintT: 0, moved: false
+  };
+  var ptrs = {}, dragStart = null, pinchStart = null;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+
+  /* ── 매물 실제 데이터 → 구조 안내 문장 (지어내지 않고 매물 필드만 사용) ── */
+  function buildInfo(it){
+    var spec = String(it && it.spec || "");
+    var sp = {};
+    try { if (typeof jsxSpecInfo === "function") sp = jsxSpecInfo(it) || {}; } catch(eSp){ sp = {}; }
+    var supply = (spec.match(/공급\s*([\d.,]+)\s*㎡/) || [])[1] || "";
+    var excl = (spec.match(/전용\s*([\d.,]+)\s*㎡/) || [])[1] || (!supply && sp.area ? String(sp.area) : "");
+    var fl = spec.match(/((?:\d{1,3}|중|저|고))\s*\/\s*(\d{1,3})\s*층/);
+    var dirM = spec.match(/(남|동|서|북)(동|서)?향/);
+    var f = {
+      title: String(it.title || "").trim(),
+      dong: String(it.dong || "").trim(),
+      region: String(it.area || "").trim(),
+      type: String(it.type || "").trim(),
+      price: String(it.price || "").trim(),
+      spec: spec.trim(),
+      supply: supply, excl: excl,
+      floor: fl ? (fl[1] + "/" + fl[2] + "층") : String(sp.floor || ""),
+      dir: dirM ? dirM[0] : String(sp.dir || ""),
+      room: String(it.room || "").trim(),
+      fee: String(it.fee || "").trim(),
+      approve: String(it.approve || "").trim(),
+      park: String(it.park || "").trim(),
+      move: String(it.move || "").trim(),
+      reason: String(it.reason || "").trim(),
+      feature: String(it.feature || "").trim(),
+      date: String(it.date || "").trim(),
+      code: ""
+    };
+    try { if (typeof jmCodeOf === "function") f.code = String(jmCodeOf(it) || "").trim(); } catch(eC){}
+    var area = [];
+    if (f.supply) area.push("공급 " + f.supply + "㎡");
+    if (f.excl) area.push("전용 " + f.excl + "㎡");
+    f.areaLine = area.length ? area.join(" / ") : (f.spec ? String(f.spec.split("·")[0]).trim() : "면적 정보 미기재");
+    f.floorLine = [f.floor, f.dir].filter(Boolean).join(" · ") || "층·향 정보 미기재";
+    f.roomLine = f.room ? ("방/욕실 " + f.room) : "방/욕실 정보 미기재";
+    f.optionLine = optionText(it, f);
+    f.feeLine = f.fee ? ("관리비 " + f.fee) : "관리비 정보 미기재";
+    f.dealLine = (f.type || "거래") + " " + (f.price || "가격 문의") + (f.move ? " · 입주 " + f.move : "");
+    f.addrLine = [f.region ? "여수 " + f.region : "", f.dong].filter(Boolean).join(" ");
+    f.codeLine = f.code ? ("매물번호 " + f.code) : "";
+    return f;
+  }
+  function optionText(it, f){
+    var t = [f.spec, f.feature, f.reason, String(it && it.memo || "")].join(" ");
+    var out = [];
+    var om = t.match(/옵션(?:금액)?\s*([\d,.]+)\s*만/);
+    if (om) out.push("옵션금액 " + om[1] + "만원");
+    for (var i = 0; i < OPT_WORDS.length; i++){
+      var w = OPT_WORDS[i];
+      if (t.indexOf(w) < 0) continue;
+      var nw = w.replace(/\s+/g, ""), dup = false;
+      for (var j = 0; j < out.length; j++){
+        var no = out[j].replace(/\s+/g, "");
+        if (no.indexOf(nw) >= 0 || nw.indexOf(no) >= 0) { dup = true; break; }
+      }
+      if (!dup) out.push(w);
+    }
+    return out.length ? out.join(" · ") : "옵션 정보 미기재 (전화 확인)";
+  }
+
+  /* ── 자동 구조 투어 대본 : 면적 → 층/향 → 방/욕실 → 옵션 → 거래 조건 → 추가 사진 확대 스캔 ── */
+  function buildSteps(){
+    var f = BR.info, n = BR.photos.length, st = [];
+    var adr = f.addrLine || "여수";
+    st.push({ photo: 0, zone: "all", zoom: 1.0, tag: "SCAN 01 · 매물 개요",
+      title: f.title + (f.dong ? " " + f.dong : "") + " · " + f.type + " " + f.price,
+      body: "📍 " + adr + " · " + f.areaLine + " · " + f.floorLine + (f.codeLine ? " · " + f.codeLine : ""),
+      say: f.title + " " + f.dong + " 매물입니다. " + adr + ". " + f.areaLine + ". " + f.floorLine + ". " + f.type + " " + f.price + "입니다." });
+    st.push({ photo: 0, zone: "tl", zoom: 2.2, tag: "SCAN 02 · 면적 · 층/향",
+      title: f.areaLine + " · " + f.floorLine,
+      body: f.roomLine + (f.date ? " · 확인일 " + f.date : "") + " · 채광·조망은 실제 사진과 현장 방문으로 확인하세요",
+      say: "면적은 " + f.areaLine + "이고 " + f.floorLine + "입니다. " + f.roomLine + "입니다." });
+    st.push({ photo: 0, zone: "ct", zoom: 2.4, tag: "SCAN 03 · 방 · 욕실",
+      title: f.roomLine,
+      body: (f.feature || f.reason || f.spec || "실제 사진에서 확인하는 구조") + " · 원본 사진 그대로 표시",
+      say: f.roomLine + "입니다. " + (f.feature || f.reason || "") });
+    st.push({ photo: 0, zone: "br", zoom: 2.4, tag: "SCAN 04 · 옵션 · 관리비",
+      title: f.optionLine,
+      body: f.feeLine + (f.park ? " · 주차 " + f.park : "") + " · 옵션·관리비는 중개사무소 확인 필요",
+      say: "옵션은 " + f.optionLine + ". " + f.feeLine + "." });
+    st.push({ photo: 0, zone: "all", zoom: 1.15, tag: "SCAN 05 · 거래 조건",
+      title: f.type + " " + f.price,
+      body: f.dealLine + " · 사용승인 " + (f.approve || "확인 필요") + " · " + f.feeLine,
+      say: "거래 조건은 " + f.dealLine + "입니다. 사용승인 " + (f.approve || "확인 필요") + ". " + f.feeLine + "." });
+    var zones = ["ct", "tl", "br", "tr", "bl"];
+    for (var k = 1; k < n; k++){
+      st.push({ photo: k, zone: "all", zoom: 1.0, tag: "SCAN " + pad2(st.length + 1) + " · 사진 " + (k + 1) + " / " + n,
+        title: f.title + (f.dong ? " " + f.dong : "") + " · 실제 사진 " + (k + 1),
+        body: "실제 원본 사진 그대로 · 확대·이동만 표시 (인테리어 조작 없음)",
+        say: "사진 " + (k + 1) + "번째입니다. 실제 매물 사진을 그대로 보여 드립니다." });
+      st.push({ photo: k, zone: zones[(k - 1) % zones.length], zoom: 2.2, tag: "SCAN " + pad2(st.length + 1) + " · 확대 스캔 " + (k + 1),
+        title: (f.reason || f.feature || f.title),
+        body: f.areaLine + " · " + f.floorLine + " · " + f.roomLine + " · " + f.dealLine,
+        say: (f.reason || f.feature || f.title) + ". " + f.areaLine + ". " + f.floorLine + "." });
+    }
+    return st;
+  }
+
+  /* ── 화면(확대·이동) ── */
+  function stageSize(){
+    var st = $("brsStage");
+    return { w: Math.max(1, (st && st.clientWidth) || 1), h: Math.max(1, (st && st.clientHeight) || 1) };
+  }
+  function clampView(){
+    var z = BR.zoom, m = 0.5 / z;
+    if (z <= 1.001){ BR.cx = 0.5; BR.cy = 0.5; return; }
+    BR.cx = Math.min(1 - m, Math.max(m, BR.cx));
+    BR.cy = Math.min(1 - m, Math.max(m, BR.cy));
+  }
+  function applyView(anim){
+    var c = $("brsCanvas"); if (!c) return;
+    var sv = stageSize(), z = BR.zoom;
+    var tx = sv.w * (0.5 - z * BR.cx), ty = sv.h * (0.5 - z * BR.cy);
+    if (anim) c.classList.add("brs-anim"); else c.classList.remove("brs-anim");
+    c.style.transform = "translate(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px) scale(" + z.toFixed(4) + ")";
+    var zl = $("brsZoomLbl"); if (zl) zl.textContent = z.toFixed(1) + "x";
+    var cl = $("brsCoordLbl"); if (cl) cl.textContent = Math.round(BR.cx * 100) + "," + Math.round(BR.cy * 100);
+    var rg = $("brsZoomRange"); if (rg) rg.value = String(Math.round(z * 100));
+    var k = 1 / z, ins = document.querySelectorAll("#brsPins .brs-pin-in");
+    for (var i = 0; i < ins.length; i++) ins[i].style.transform = "scale(" + k.toFixed(3) + ")";
+  }
+  function paintZoneBtns(active){
+    var bs = document.querySelectorAll("#brScanOv [data-brs-zone]");
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i].getAttribute("data-brs-zone") === active);
+  }
+  function goZone(key, opts){
+    opts = opts || {};
+    var z = ZONES[key] || ZONES.all;
+    BR.zoom = (typeof opts.zoom === "number") ? opts.zoom : z.zoom;
+    BR.cx = z.cx; BR.cy = z.cy;
+    clampView(); applyView(true);
+    var zl = $("brsZoneLbl"); if (zl) zl.textContent = z.name;
+    paintZoneBtns(key);
+    if (!opts.silent){
+      stopTour();
+      var tag = ZONES[key] ? ("SCAN · " + z.name + " 확대") : "SCAN";
+      hudForZone(key);
+      if (BR.voiceOn) speak(BR.hudSay);
+    }
+  }
+  function setZoom(z, fromRange){
+    BR.zoom = Math.max(MINZ, Math.min(MAXZ, Math.round(z * 100) / 100));
+    clampView(); applyView(!fromRange);
+    var zl = $("brsZoneLbl"); if (zl) zl.textContent = BR.zoom <= 1.001 ? "전체" : "수동 확대";
+    if (BR.zoom <= 1.001) paintZoneBtns("all"); else paintZoneBtns("");
+  }
+
+  /* ── HUD 구조 설명 카드 ── */
+  function setHud(tag, title, body, say){
+    var a = $("brsHudTag"), b = $("brsHudT"), c = $("brsHudB");
+    if (a) a.textContent = tag || "";
+    if (b) b.textContent = title || "";
+    if (c) c.textContent = body || "";
+    BR.hudSay = String(say || ((title || "") + ". " + (body || ""))).replace(/\s+/g, " ").trim();
+    paintPinHud();
+  }
+  function hudForZone(key){
+    var f = BR.info; if (!f) return;
+    var tag, title, body;
+    if (key === "tl"){ tag = "SCAN · 좌상 확대 — 면적 · 층/향"; title = f.areaLine + " · " + f.floorLine; body = f.roomLine + (f.date ? " · 확인일 " + f.date : "") + " · 채광·조망은 현장 확인"; }
+    else if (key === "ct"){ tag = "SCAN · 중앙 확대 — 방 · 욕실"; title = f.roomLine; body = (f.feature || f.reason || f.spec || "실제 사진에서 확인하는 구조"); }
+    else if (key === "br"){ tag = "SCAN · 우하 확대 — 옵션 · 관리비"; title = f.optionLine; body = f.feeLine + (f.park ? " · 주차 " + f.park : ""); }
+    else if (key === "tr" || key === "bl"){ tag = "SCAN · " + ZONES[key].name + " 확대 — 구조 확인"; title = f.title + (f.dong ? " " + f.dong : ""); body = f.areaLine + " · " + f.floorLine + " · " + f.roomLine; }
+    else { tag = "SCAN · 사진 " + (BR.idx + 1) + " / " + BR.photos.length + " — 매물 개요"; title = f.title + (f.dong ? " " + f.dong : "") + " · " + f.type + " " + f.price; body = f.areaLine + " · " + f.floorLine + " · " + f.roomLine + " · " + f.dealLine; }
+    setHud(tag, title, body, title + ". " + body);
+  }
+
+  /* ── 사진 전환 + 썸네일 ── */
+  function setPhoto(i, keepView){
+    var n = BR.photos.length; if (!n) return;
+    i = Math.max(0, Math.min(n - 1, i));
+    BR.idx = i;
+    var img = $("brsImg");
+    if (img){
+      img.src = BR.photos[i];
+      img.alt = (BR.info ? (BR.info.title + " " + BR.info.dong) : "매물") + " 실제 원본 사진 " + (i + 1);
+    }
+    var il = $("brsIdxLbl"); if (il) il.textContent = (i + 1) + " / " + n;
+    renderPins();
+    paintThumbs();
+    if (!keepView){
+      BR.zoom = 1; BR.cx = 0.5; BR.cy = 0.5;
+      applyView(false);
+      paintZoneBtns("all");
+      var zl = $("brsZoneLbl"); if (zl) zl.textContent = "전체";
+    } else {
+      applyView(false);
+    }
+  }
+  function paintThumbs(){
+    var box = $("brsThumbs"); if (!box) return;
+    var h = "";
+    for (var i = 0; i < BR.photos.length; i++){
+      h += '<button type="button" class="brs-thumb' + (i === BR.idx ? " on" : "") + '" data-brs-th="' + i + '" aria-label="사진 ' + (i + 1) + ' 보기">' +
+           '<img src="' + esc(BR.photos[i]) + '" alt=""><b>' + (i + 1) + '</b></button>';
+    }
+    box.innerHTML = h;
+    var act = box.querySelector(".brs-thumb.on");
+    if (act) box.scrollLeft = Math.max(0, act.offsetLeft - box.clientWidth / 2 + act.clientWidth / 2);
+  }
+
+  /* ── 구조 포인트 핀(①②③) ── */
+  function renderPins(){
+    var box = $("brsPins"); if (!box) return;
+    var arr = BR.pins[BR.idx] || [], h = "";
+    for (var i = 0; i < arr.length; i++){
+      var p = arr[i];
+      h += '<div class="brs-pin" style="left:' + (p.x * 100).toFixed(2) + '%;top:' + (p.y * 100).toFixed(2) + '%">' +
+           '<div class="brs-pin-in"><b>' + CIRCLED[i % CIRCLED.length] + '</b><em>' + esc(p.label) + '</em></div></div>';
+    }
+    box.innerHTML = h;
+    var k = 1 / BR.zoom, ins = box.querySelectorAll(".brs-pin-in");
+    for (var j = 0; j < ins.length; j++) ins[j].style.transform = "scale(" + k.toFixed(3) + ")";
+    paintPinHud();
+  }
+  function paintPinHud(){
+    var el = $("brsHudPin"); if (!el) return;
+    var arr = BR.pins[BR.idx] || [];
+    if (!arr.length){ el.style.display = "none"; el.textContent = ""; return; }
+    var parts = [];
+    for (var i = 0; i < arr.length; i++) parts.push(CIRCLED[i % CIRCLED.length] + " " + arr[i].label);
+    el.style.display = "block";
+    el.textContent = "📍 구조 포인트 " + arr.length + "개: " + parts.join(" · ");
+  }
+  function imageDrawRect(sv){
+    var img = $("brsImg"), iw = img ? img.naturalWidth : 0, ih = img ? img.naturalHeight : 0;
+    if (!iw || !ih) return { x: 0, y: 0, w: sv.w, h: sv.h };
+    var s = Math.min(sv.w / iw, sv.h / ih);
+    var w = iw * s, h = ih * s;
+    return { x: (sv.w - w) / 2, y: (sv.h - h) / 2, w: w, h: h };
+  }
+  function addPinAt(clientX, clientY){
+    var st = $("brsStage"), r = st.getBoundingClientRect(), sv = stageSize(), z = BR.zoom;
+    var tx = sv.w * (0.5 - z * BR.cx), ty = sv.h * (0.5 - z * BR.cy);
+    var lx = (clientX - r.left - tx) / z, ly = (clientY - r.top - ty) / z;
+    var dr = imageDrawRect(sv);
+    if (lx < dr.x || lx > dr.x + dr.w || ly < dr.y || ly > dr.y + dr.h) return false;
+    var arr = BR.pins[BR.idx] || (BR.pins[BR.idx] = []);
+    if (arr.length >= 9) return false;
+    var lab = "";
+    var ci = $("brsPinCustom"); if (ci) lab = String(ci.value || "").trim();
+    if (!lab) lab = BR.pinLabel || "포인트";
+    arr.push({ x: lx / sv.w, y: ly / sv.h, label: lab.slice(0, 14) });
+    BR.pinSeq++;
+    renderPins();
+    return true;
+  }
+  function undoPin(){
+    var arr = BR.pins[BR.idx] || [];
+    if (!arr.length) return;
+    arr.pop();
+    renderPins();
+  }
+  function clearPins(){
+    BR.pins = {}; BR.pinSeq = 0;
+    renderPins();
+  }
+  function paintPinMode(){
+    var b = $("brsPinModeBtn");
+    if (b){
+      b.classList.toggle("on", BR.pinMode);
+      b.setAttribute("aria-pressed", BR.pinMode ? "true" : "false");
+      b.textContent = BR.pinMode ? "📍 핀 찍기 ON" : "📍 핀 찍기";
+    }
+    var p = $("brsPinPanel"); if (p) p.hidden = !BR.pinMode;
+    var st = $("brsStage"); if (st) st.style.cursor = BR.pinMode ? "crosshair" : "";
+  }
+
+  /* ── 음성 설명 (speechSynthesis 한국어) ── */
+  function koVoice(){
+    try {
+      var vs = window.speechSynthesis.getVoices() || [], i;
+      for (i = 0; i < vs.length; i++) if (/^ko([-_]|$)/i.test(vs[i].lang || "")) return vs[i];
+      for (i = 0; i < vs.length; i++) if (/Korean|한국/i.test(vs[i].name || "")) return vs[i];
+    } catch(eV){}
+    return null;
+  }
+  function paintVoiceBtn(){
+    var b = $("brsVoiceBtn"); if (!b) return;
+    b.textContent = BR.voiceOn ? "🔇 음성 설명 끄기" : "🔊 음성 설명";
+    b.classList.toggle("on", !!BR.voiceOn);
+    b.setAttribute("aria-pressed", BR.voiceOn ? "true" : "false");
+  }
+  function speak(text, onEnd){
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === "undefined") return false;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text || "").slice(0, 420));
+      u.lang = "ko-KR";
+      var v = koVoice(); if (v) u.voice = v;
+      u.rate = 1.0; u.pitch = 1.02; u.volume = 1;
+      u.onend = u.onerror = function(){ BR.speaking = false; if (onEnd) onEnd(); };
+      BR.speaking = true;
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch(eS){ BR.speaking = false; return false; }
+  }
+  function stopSpeak(){
+    if (BR.speaking){ try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch(eC){} }
+    BR.speaking = false;
+  }
+
+  /* ── 자동 구조 투어 ── */
+  function paintTourBtn(){
+    var b = $("brsTourBtn"); if (!b) return;
+    b.textContent = BR.tourOn ? "⏹ 투어 멈추기" : "▶ 자동 구조 투어";
+    b.classList.toggle("on", !!BR.tourOn);
+  }
+  function stopTour(quiet){
+    if (BR.tourTimer){ clearTimeout(BR.tourTimer); BR.tourTimer = 0; }
+    if (BR.tourGuard){ clearTimeout(BR.tourGuard); BR.tourGuard = 0; }
+    if (BR.tourOn){ BR.tourOn = false; paintTourBtn(); }
+    if (!quiet) stopSpeak();
+  }
+  function afterSpeak(){
+    if (BR.tourGuard){ clearTimeout(BR.tourGuard); BR.tourGuard = 0; }
+    if (!BR.tourOn || BR.tourTimer) return;
+    BR.tourTimer = setTimeout(function(){ BR.tourTimer = 0; tourNext(); }, 1300);
+  }
+  function tourNext(){
+    if (!BR.tourOn) return;
+    if (BR.tourTimer){ clearTimeout(BR.tourTimer); BR.tourTimer = 0; }
+    if (BR.tourGuard){ clearTimeout(BR.tourGuard); BR.tourGuard = 0; }
+    BR.tourStep++;
+    if (BR.tourStep >= BR.steps.length){ stopTour(true); hudTourDone(); return; }
+    var st = BR.steps[BR.tourStep];
+    if (st.photo !== BR.idx) setPhoto(st.photo, true);
+    var z = ZONES[st.zone] || ZONES.all;
+    BR.zoom = (typeof st.zoom === "number") ? st.zoom : z.zoom;
+    BR.cx = z.cx; BR.cy = z.cy;
+    clampView(); applyView(true);
+    var zl = $("brsZoneLbl"); if (zl) zl.textContent = z.name;
+    paintZoneBtns(st.zone);
+    setHud(st.tag, st.title, st.body, st.say);
+    paintThumbs();
+    var spoke = BR.voiceOn ? speak(st.say || BR.hudSay, afterSpeak) : false;
+    if (spoke){
+      BR.tourGuard = setTimeout(function(){ BR.tourGuard = 0; if (BR.tourOn && !BR.tourTimer) afterSpeak(); }, 10000);
+    } else {
+      BR.tourTimer = setTimeout(function(){ BR.tourTimer = 0; tourNext(); }, 3600);
+    }
+  }
+  function hudTourDone(){
+    BR.zoom = 1; BR.cx = 0.5; BR.cy = 0.5;
+    clampView(); applyView(true);
+    var zl = $("brsZoneLbl"); if (zl) zl.textContent = "전체";
+    paintZoneBtns("all");
+    setHud("SCAN 완료 · 구조 투어", "구조 투어 완료 — 실제 원본 사진 기준",
+      "궁금한 점은 장미공인중개사사무소 061-684-2220 · 유옥 대표 010-4605-2925로 문의하세요",
+      "구조 투어를 마쳤습니다. 궁금한 점은 장미공인중개사사무소 061-684-2220으로 전화 주세요.");
+    if (BR.voiceOn) speak(BR.hudSay);
+  }
+
+  /* ── 열기 / 닫기 ── */
+  function showHint(){
+    var h = $("brsTapHint"); if (!h) return;
+    h.classList.add("show");
+    if (BR.hintT) clearTimeout(BR.hintT);
+    BR.hintT = setTimeout(function(){ h.classList.remove("show"); BR.hintT = 0; }, 4200);
+  }
+  function noPhoto(){
+    var b = $("jsxDSscan");
+    if (!b) return;
+    if (b._brsT) clearTimeout(b._brsT);
+    b.textContent = "📷 등록 사진 없음 · 061-684-2220";
+    b._brsT = setTimeout(function(){ b.textContent = "🔍 구조 줌 분석"; b._brsT = 0; }, 2600);
+  }
+  function openItem(it){
+    if (!it) return;
+    var ps = [];
+    try { ps = (typeof window.jmPhotoList === "function") ? window.jmPhotoList(it) : (it.photos || []); } catch(eP){ ps = []; }
+    ps = (ps || []).filter(Boolean).slice(0, MAX_PH);
+    if (!ps.length){ noPhoto(); return; }
+    stopTour(true); stopSpeak();
+    BR.open = true; BR.item = it; BR.photos = ps; BR.idx = 0;
+    BR.zoom = 1; BR.cx = 0.5; BR.cy = 0.5;
+    BR.enhance = false; BR.pinMode = false; BR.pins = {}; BR.pinSeq = 0;
+    BR.tourOn = false; BR.tourStep = -1;
+    BR.info = buildInfo(it);
+    BR.steps = buildSteps();
+    var f = BR.info;
+    var tl = $("brsTitle"), sb = $("brsSub");
+    if (tl) tl.textContent = f.title + (f.dong ? " " + f.dong : "");
+    if (sb) sb.textContent = [f.type + " " + f.price, f.areaLine, f.floorLine, f.codeLine].filter(Boolean).join(" · ");
+    var cv = $("brsCanvas"); if (cv) cv.classList.remove("brs-enh");
+    var eb = $("brsEnhBtn"); if (eb){ eb.classList.remove("on"); eb.setAttribute("aria-pressed", "false"); eb.textContent = "✨ 선명 보정"; }
+    var el = $("brsEnhLbl"); if (el) el.hidden = true;
+    var ci = $("brsPinCustom"); if (ci) ci.value = "";
+    var chips = document.querySelectorAll("#brsPinChips .brs-chip");
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle("on", chips[i].getAttribute("data-brs-pin") === "채광창");
+    BR.pinLabel = "채광창";
+    paintPinMode(); paintTourBtn(); paintVoiceBtn();
+    var ov = $("brScanOv"); if (!ov) return;
+    ov.hidden = false; ov.style.display = "flex";
+    if (document.body) document.body.style.overflow = "hidden";
+    setPhoto(0, false);
+    hudForZone("all");
+    paintZoneBtns("all");
+    showHint();
+  }
+  function closeViewer(){
+    stopTour(true); stopSpeak();
+    if (BR.hintT){ clearTimeout(BR.hintT); BR.hintT = 0; }
+    var ov = $("brScanOv");
+    if (!ov || ov.hidden) return;
+    ov.hidden = true; ov.style.display = "none";
+    BR.open = false;
+    var d = $("jsxDetail");
+    var detailOpen = false;
+    try { detailOpen = !!d && window.getComputedStyle(d).display !== "none"; } catch(eD){ detailOpen = false; }
+    if (!detailOpen && document.body) document.body.style.overflow = "";
+  }
+
+  /* ── 포인터(드래그·핀치·탭) ── */
+  function bindStage(){
+    var st = $("brsStage"); if (!st) return;
+    st.addEventListener("pointerdown", function(e){
+      if (!BR.open) return;
+      ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(ptrs);
+      if (ids.length === 2){
+        var a = ptrs[ids[0]], b = ptrs[ids[1]];
+        pinchStart = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z: BR.zoom };
+        dragStart = null; BR.moved = true;
+        stopTour(true);
+      } else if (ids.length === 1){
+        dragStart = { x: e.clientX, y: e.clientY, cx: BR.cx, cy: BR.cy, moved: false };
+        BR.moved = false;
+      }
+      try { st.setPointerCapture(e.pointerId); } catch(eCap){}
+    });
+    st.addEventListener("pointermove", function(e){
+      if (!BR.open || !ptrs[e.pointerId]) return;
+      ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(ptrs);
+      if (ids.length >= 2 && pinchStart){
+        var a = ptrs[ids[0]], b = ptrs[ids[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        BR.zoom = Math.max(MINZ, Math.min(MAXZ, pinchStart.z * d / pinchStart.d));
+        clampView(); applyView(false);
+        return;
+      }
+      if (dragStart){
+        var dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+        if (!dragStart.moved && Math.abs(dx) + Math.abs(dy) > 7){ dragStart.moved = true; BR.moved = true; stopTour(true); }
+        if (dragStart.moved && BR.zoom > 1.001){
+          var sv = stageSize();
+          BR.cx = dragStart.cx - dx / (BR.zoom * sv.w);
+          BR.cy = dragStart.cy - dy / (BR.zoom * sv.h);
+          clampView(); applyView(false);
+        }
+      }
+    });
+    function endPtr(e){
+      if (!ptrs[e.pointerId]) return;
+      var tap = dragStart && !dragStart.moved;
+      delete ptrs[e.pointerId];
+      if (Object.keys(ptrs).length < 2) pinchStart = null;
+      if (Object.keys(ptrs).length === 0){
+        dragStart = null;
+        if (tap && e.type === "pointerup" && BR.pinMode){
+          if (addPinAt(e.clientX, e.clientY) && BR.voiceOn) speak("구조 포인트를 찍었습니다.");
+        }
+      }
+    }
+    st.addEventListener("pointerup", endPtr);
+    st.addEventListener("pointercancel", endPtr);
+    st.addEventListener("dblclick", function(e){
+      if (!BR.open || BR.pinMode) return;
+      stopTour();
+      if (BR.zoom > 1.2){ BR.zoom = 1; BR.cx = 0.5; BR.cy = 0.5; }
+      else {
+        var sv = stageSize(), r = st.getBoundingClientRect();
+        var tx = sv.w * (0.5 - BR.zoom * BR.cx), ty = sv.h * (0.5 - BR.zoom * BR.cy);
+        var lx = (e.clientX - r.left - tx) / BR.zoom / sv.w, ly = (e.clientY - r.top - ty) / BR.zoom / sv.h;
+        BR.zoom = 2.4; BR.cx = lx; BR.cy = ly;
+      }
+      clampView(); applyView(true);
+      paintZoneBtns("");
+      var zl = $("brsZoneLbl"); if (zl) zl.textContent = BR.zoom > 1.2 ? "확대" : "전체";
+    });
+  }
+
+  /* ── 버튼·이벤트 연결 ── */
+  function init(){
+    var closeB = $("brsClose"); if (closeB) closeB.addEventListener("click", closeViewer);
+    var zbs = document.querySelectorAll("#brScanOv [data-brs-zone]");
+    for (var i = 0; i < zbs.length; i++){
+      (function(b){ b.addEventListener("click", function(){ goZone(b.getAttribute("data-brs-zone")); }); })(zbs[i]);
+    }
+    var zi = $("brsZoomIn"), zo = $("brsZoomOut"), zr = $("brsZoomRange");
+    if (zi) zi.addEventListener("click", function(){ stopTour(); setZoom(BR.zoom + 0.4); });
+    if (zo) zo.addEventListener("click", function(){ stopTour(); setZoom(BR.zoom - 0.4); });
+    if (zr) zr.addEventListener("input", function(){ stopTour(); setZoom((parseInt(zr.value, 10) || 100) / 100, true); });
+    var enh = $("brsEnhBtn"), enhLbl = $("brsEnhLbl");
+    if (enh) enh.addEventListener("click", function(){
+      BR.enhance = !BR.enhance;
+      var cv = $("brsCanvas"); if (cv) cv.classList.toggle("brs-enh", BR.enhance);
+      enh.classList.toggle("on", BR.enhance);
+      enh.setAttribute("aria-pressed", BR.enhance ? "true" : "false");
+      enh.textContent = BR.enhance ? "✨ 보정 ON" : "✨ 선명 보정";
+      if (enhLbl) enhLbl.hidden = !BR.enhance;
+    });
+    var tb = $("brsTourBtn");
+    if (tb) tb.addEventListener("click", function(){
+      if (BR.tourOn){ stopTour(); return; }
+      stopSpeak();
+      BR.tourOn = true; BR.tourStep = -1;
+      paintTourBtn();
+      tourNext();
+    });
+    var vb = $("brsVoiceBtn");
+    if (vb) vb.addEventListener("click", function(){
+      BR.voiceOn = !BR.voiceOn;
+      paintVoiceBtn();
+      if (BR.voiceOn){
+        var ok = speak(BR.hudSay);
+        if (!ok){
+          BR.voiceOn = false; paintVoiceBtn();
+          var ht = $("brsHudTag"); if (ht) ht.textContent = "🔇 이 브라우저는 음성 설명을 지원하지 않습니다";
+        }
+      } else {
+        stopSpeak();
+      }
+    });
+    var pm = $("brsPinModeBtn");
+    if (pm) pm.addEventListener("click", function(){ BR.pinMode = !BR.pinMode; paintPinMode(); });
+    var pu = $("brsPinUndo"); if (pu) pu.addEventListener("click", undoPin);
+    var pc = $("brsPinClear"); if (pc) pc.addEventListener("click", clearPins);
+    var chips = document.querySelectorAll("#brsPinChips .brs-chip");
+    for (var c = 0; c < chips.length; c++){
+      (function(ch){ ch.addEventListener("click", function(){
+        BR.pinLabel = ch.getAttribute("data-brs-pin") || "포인트";
+        var ci = $("brsPinCustom"); if (ci) ci.value = "";
+        for (var k = 0; k < chips.length; k++) chips[k].classList.toggle("on", chips[k] === ch);
+      }); })(chips[c]);
+    }
+    var ci2 = $("brsPinCustom");
+    if (ci2) ci2.addEventListener("input", function(){
+      if (String(ci2.value || "").trim()){
+        for (var k = 0; k < chips.length; k++) chips[k].classList.remove("on");
+      }
+    });
+    var tb2 = $("brsThumbs");
+    if (tb2) tb2.addEventListener("click", function(e){
+      var b = (e.target && e.target.closest) ? e.target.closest("[data-brs-th]") : null;
+      if (!b) return;
+      stopTour();
+      var idx = parseInt(b.getAttribute("data-brs-th"), 10) || 0;
+      setPhoto(idx, false);
+      hudForZone("all");
+      if (BR.voiceOn) speak(BR.hudSay);
+    });
+    bindStage();
+    window.addEventListener("resize", function(){ if (BR.open) applyView(false); });
+    try { if (window.ResizeObserver) new ResizeObserver(function(){ if (BR.open) applyView(false); }).observe($("brsStage")); } catch(eRO){}
+    document.addEventListener("keydown", function(e){
+      if (!BR.open) return;
+      if (e.key === "Escape"){ closeViewer(); }
+      else if (e.key === "ArrowRight" && BR.photos.length > 1){ stopTour(); setPhoto(BR.idx + 1, false); hudForZone("all"); }
+      else if (e.key === "ArrowLeft" && BR.photos.length > 1){ stopTour(); setPhoto(BR.idx - 1, false); hudForZone("all"); }
+    });
+  }
+
+  window.brScanFromDetail = function(){
+    var it = null;
+    try { if (typeof jsxV !== "undefined" && jsxV && jsxV.detailItem) it = jsxV.detailItem; } catch(e1){}
+    if (!it){ try { if (typeof jsxV !== "undefined" && jsxV && jsxV.detailKey && typeof jsxByKey === "function") it = jsxByKey(jsxV.detailKey); } catch(e2){} }
+    if (it) openItem(it);
+  };
+  window.brScanOpenFromItem = openItem;
+  window.brScanClose = closeViewer;
+  window.BR_SCAN = { open: openItem, close: closeViewer, isOpen: function(){ return !!BR.open; } };
+
+  init();
+})();
+</script>
+
 <script id="wp-detailnav">
 function jmDetailFiltered() {
   try {
@@ -27544,6 +28340,7 @@ function jmDetailStep(d) {
     jsxDetail:     { close: function () { if (typeof window.jsxDetailClose === "function") window.jsxDetailClose(); } },
     jsxModal:      { close: function () { if (typeof window.jsxClose === "function") window.jsxClose(); } },
     jpsmModal:     { close: function () { if (typeof window.jpsmClose === "function") window.jpsmClose(); } },
+    brScanOv:      { close: function () { if (typeof window.brScanClose === "function") window.brScanClose(); } },
     jmNdaOv:       { sel: "#jmNdaNo" },
     cmpOv:         { sel: "#cmpClose" },
     toolOv:        { sel: "#toolClose" },
