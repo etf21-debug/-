@@ -1581,6 +1581,17 @@
     padding:10px 6px;font-family:inherit;-webkit-tap-highlight-color:transparent;
   }
   .lbtn.jpsm-cardbtn:active{transform:translateY(1px)}
+  /* 🔍 매물 카드(.lcard/.bcard)에서 바로 구조 줌 분석(BR_SCAN) — 🎬 쇼츠 만들기와 2열 나란히 (2026-12-23 추가) */
+  .lpair{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+  .lpair .lbtn.jpsm-cardbtn{grid-column:auto;min-width:0}
+  .lbtn.brs-cardbtn{
+    grid-column:auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;
+    background:linear-gradient(135deg,#062E2B,#0E5A52 70%,#062E2B);
+    color:#D6F5E6;border:1.5px solid rgba(124,224,176,.8);font-weight:900;font-size:13px;
+    padding:10px 6px;font-family:inherit;-webkit-tap-highlight-color:transparent;
+    white-space:nowrap;overflow:hidden;
+  }
+  .lbtn.brs-cardbtn:active{transform:translateY(1px)}
   /* 매물 선택 · 목소리 (JSX2) */
   .jsx-pickbox{margin:0 0 9px;border:1px solid rgba(212,175,55,.32);border-radius:12px;background:#08261F;padding:9px}
   .jsx-pickhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:900;color:#EAF2ED;margin-bottom:7px}
@@ -5664,7 +5675,8 @@ window.OFFICE_CONFIG = {
 </div>
 <!-- JSX:DETAIL:END -->
 <!-- ══════════ 🔍 BR_SCAN:START — ‘블레이드 러너 스타일’ 실제 사진 구조 줌 분석 뷰어 (2026-12-23) ══════════
-     · 진입 : 매물 상세 모달(#jsxDetail)의 [🔍 구조 줌 분석] 버튼 → window.brScanFromDetail()
+     · 진입 : ① 매물 상세 모달(#jsxDetail)의 [🔍 구조 줌 분석] 버튼 → window.brScanFromDetail()
+     ·        ② 목록 카드(.lcard/.bcard) 바깥 [🔍 구조 줌 분석] 버튼 → window.brScanFromCard(btn) — 상세 모달 없이 바로 뷰어 (2026-12-23 추가)
      · 실제 매물 원본 사진 1~6장(jmPhotoList) + 기본정보(단지·동·면적·층/향·방/욕실·옵션·거래조건)를 그대로 불러옴
      · 브라우저 안에서만 확대(1.0×~4.0×)·이동·명암/대비 보정(가시성)·설명 오버레이·구조 포인트 핀(①②③) 표시
      · AI 인테리어 합성·가구 삭제·창문 추가 등 원본 사진 조작 없음 (공인중개사법 표시·광고 준수)
@@ -8929,7 +8941,10 @@ function render(){
           ${(typeof jsxPickBtn === "function" ? jsxPickBtn(item) : "")}
         </div>
         <div class="lactions">
-          <button class="lbtn jpsm-cardbtn" type="button" data-jpsm-idx="${LISTINGS.indexOf(item)}" data-jpsm-card="${(typeof jsxAttr === "function" && typeof jsxKey === "function") ? jsxAttr(jsxKey(item)) : ""}" onclick="event.stopPropagation(); jpsmFromCard(this)">🎬 쇼츠 만들기</button>
+          <div class="lpair">
+            <button class="lbtn jpsm-cardbtn" type="button" data-jpsm-idx="${LISTINGS.indexOf(item)}" data-jpsm-card="${(typeof jsxAttr === "function" && typeof jsxKey === "function") ? jsxAttr(jsxKey(item)) : ""}" onclick="event.stopPropagation(); jpsmFromCard(this)">🎬 쇼츠 만들기</button>
+            <button class="lbtn brs-cardbtn" type="button" data-brs-cardbtn="1" data-brs-card="${(typeof jsxAttr === "function" && typeof jsxKey === "function") ? jsxAttr(jsxKey(item)) : ""}" onclick="event.stopPropagation(); brScanFromCard(this)">🔍 구조 줌 분석</button>
+          </div>
           <button class="lbtn lbtn-inq" type="button" onclick="inquireItem('${label.replace(/'/g,"\\'")}')">📋 이 매물 문의</button>
           <a class="lbtn lbtn-tel" href="tel:0616842220">📞 전화 문의</a>
         </div>
@@ -8966,7 +8981,10 @@ function renderBargains(){
           ${ltoolsHtml(b, true)}
         </div>
         <div class="lactions">
-          <button class="lbtn jpsm-cardbtn" type="button" data-jpsm-card="${(typeof jsxAttr === "function" && typeof jsxKey === "function") ? jsxAttr(jsxKey(b)) : ""}" onclick="event.stopPropagation(); jpsmFromCard(this)">🎬 쇼츠 만들기</button>
+          <div class="lpair">
+            <button class="lbtn jpsm-cardbtn" type="button" data-jpsm-card="${(typeof jsxAttr === "function" && typeof jsxKey === "function") ? jsxAttr(jsxKey(b)) : ""}" onclick="event.stopPropagation(); jpsmFromCard(this)">🎬 쇼츠 만들기</button>
+            <button class="lbtn brs-cardbtn" type="button" data-brs-cardbtn="1" data-brs-card="${(typeof jsxAttr === "function" && typeof jsxKey === "function") ? jsxAttr(jsxKey(b)) : ""}" onclick="event.stopPropagation(); brScanFromCard(this)">🔍 구조 줌 분석</button>
+          </div>
           <button class="lbtn jsx-sbtn" type="button" data-jsx-item="${i}">🎬 이 급매물 쇼츠</button>
           <button class="lbtn lbtn-inq" type="button" onclick="inquireItem('${label.replace(/'/g,"\\'")}')">📋 이 매물 문의</button>
           <a class="lbtn lbtn-tel" href="tel:0616842220">📞 전화 문의</a>
@@ -27668,7 +27686,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
 /* ══════════ 🔍 BR_SCAN — ‘블레이드 러너 스타일’ 실제 사진 구조 줌 분석 뷰어 (2026-12-23) ══════════
    · 실제 원본 사진만 사용 — AI 합성·가구 삭제·창문 추가 없음 (공인중개사법 표시·광고 준수)
    · 브라우저 안에서 확대(1.0×~4.0×)·이동·명암/대비 보정·설명 오버레이만 수행
-   · 서버 저장 없음 · 구조 포인트 핀은 화면 안에서만 · History API(wp-backnav) 연동: 뒤로가기 1번 → 매물 상세 복귀 */
+   · 서버 저장 없음 · 구조 포인트 핀은 화면 안에서만 · History API(wp-backnav) 연동: 뒤로가기 1번 → 닫힘(상세에서 열면 매물 상세 복귀, 카드에서 열면 목록 유지) */
 (function(){
   "use strict";
   var MAX_PH = 6, MINZ = 1, MAXZ = 4;
@@ -28057,19 +28075,41 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     if (BR.hintT) clearTimeout(BR.hintT);
     BR.hintT = setTimeout(function(){ h.classList.remove("show"); BR.hintT = 0; }, 4200);
   }
-  function noPhoto(){
+  function brsToast(msg){
+    var t = $("brsToast");
+    if (!t){
+      t = document.createElement("div");
+      t.id = "brsToast";
+      t.setAttribute("role", "status");
+      t.setAttribute("aria-live", "polite");
+      t.style.cssText = "position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10240;max-width:86vw;padding:10px 14px;border-radius:12px;background:rgba(8,38,33,.96);border:1px solid rgba(212,175,55,.7);color:#FFE28A;font-size:12.5px;font-weight:900;line-height:1.45;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45);opacity:0;transition:opacity .18s;pointer-events:none";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = "1";
+    if (t._tm) clearTimeout(t._tm);
+    t._tm = setTimeout(function(){ t.style.opacity = "0"; t._tm = 0; }, 2600);
+  }
+  function noPhoto(btn){
+    if (btn && btn.getAttribute && btn.getAttribute("data-brs-cardbtn")){
+      brsToast("📷 이 매물은 등록된 사진이 없어 구조 분석을 열 수 없어요 · 061-684-2220");
+      if (btn._brsT) clearTimeout(btn._brsT);
+      btn.textContent = "📷 등록 사진 없음";
+      btn._brsT = setTimeout(function(){ btn.textContent = "🔍 구조 줌 분석"; btn._brsT = 0; }, 2600);
+      return;
+    }
     var b = $("jsxDSscan");
     if (!b) return;
     if (b._brsT) clearTimeout(b._brsT);
     b.textContent = "📷 등록 사진 없음 · 061-684-2220";
     b._brsT = setTimeout(function(){ b.textContent = "🔍 구조 줌 분석"; b._brsT = 0; }, 2600);
   }
-  function openItem(it){
+  function openItem(it, btn){
     if (!it) return;
     var ps = [];
     try { ps = (typeof window.jmPhotoList === "function") ? window.jmPhotoList(it) : (it.photos || []); } catch(eP){ ps = []; }
     ps = (ps || []).filter(Boolean).slice(0, MAX_PH);
-    if (!ps.length){ noPhoto(); return; }
+    if (!ps.length){ noPhoto(btn); return; }
     stopTour(true); stopSpeak();
     BR.open = true; BR.item = it; BR.photos = ps; BR.idx = 0;
     BR.zoom = 1; BR.cx = 0.5; BR.cy = 0.5;
@@ -28266,6 +28306,29 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     try { if (typeof jsxV !== "undefined" && jsxV && jsxV.detailItem) it = jsxV.detailItem; } catch(e1){}
     if (!it){ try { if (typeof jsxV !== "undefined" && jsxV && jsxV.detailKey && typeof jsxByKey === "function") it = jsxByKey(jsxV.detailKey); } catch(e2){} }
     if (it) openItem(it);
+  };
+  /* 🔍 매물 카드(.lcard/.bcard) 바깥 버튼 → 상세 모달을 거치지 않고 곧바로 이 매물의 구조 줌 분석 뷰어 (2026-12-23 추가) */
+  function brScanItemFromCard(btn){
+    var it = null;
+    try {
+      var k = (btn && btn.getAttribute) ? String(btn.getAttribute("data-brs-card") || "") : "";
+      if (k && typeof window.jsxByKey === "function") it = window.jsxByKey(k);
+    } catch (e1) {}
+    if (!it){
+      try {
+        var card = (btn && btn.closest) ? btn.closest(".lcard, .bcard") : null;
+        var idx = card ? parseInt(card.getAttribute("data-jm-idx"), 10) : -1;
+        if (card && card.classList.contains("bcard")){
+          if (idx >= 0 && typeof TODAY_BARGAINS !== "undefined" && TODAY_BARGAINS[idx]) it = TODAY_BARGAINS[idx];
+        } else if (idx >= 0 && typeof LISTINGS !== "undefined" && LISTINGS[idx]) it = LISTINGS[idx];
+      } catch (e2) {}
+    }
+    return it;
+  }
+  window.brScanFromCard = function(btn){
+    var it = brScanItemFromCard(btn);
+    if (!it){ brsToast("매물 정보를 찾을 수 없어요. 잠시 후 다시 시도해 주세요."); return; }
+    openItem(it, btn);
   };
   window.brScanOpenFromItem = openItem;
   window.brScanClose = closeViewer;
