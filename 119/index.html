@@ -1079,9 +1079,34 @@
   .cs-join-note{margin:9px 2px 0;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5;word-break:keep-all}
   .cs-legal{margin:0;padding:12px 13px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.6;word-break:keep-all}
   .cs-legal a{color:var(--em-800);font-weight:900;text-decoration:underline;text-underline-offset:2px}
+
+  /* ── 📩 고객 매물 점검 요청 올리기 (비공개 접수 · 공개 게시판 아님) ── */
+  .cs-req-card{background:var(--card);border:2px solid var(--em-800);border-radius:22px;padding:16px 14px 14px;box-shadow:var(--shadow)}
+  .cs-req-kicker{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:var(--em-800);color:#FEF3C7;font-size:12.5px;font-weight:900;line-height:1.3}
+  .cs-req-warn{margin:0 0 12px;padding:10px 11px;border-radius:12px;background:var(--warn-bg);border:1.5px solid var(--warn-line);color:var(--warn);font-size:13px;font-weight:800;line-height:1.55;word-break:keep-all}
+  .cs-req-lbl{display:flex;align-items:baseline;gap:6px;margin:12px 0 5px;font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.01em;line-height:1.4}
+  .cs-req-lbl em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--muted)}
+  .cs-req-input{display:block;width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 13px;font-family:inherit;font-size:16px;font-weight:700;line-height:1.5;color:var(--ink);background:var(--field);outline:none;min-height:50px}
+  .cs-req-input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18);background:var(--field-focus)}
+  .cs-req-input::placeholder{color:var(--muted);opacity:.78;font-weight:600}
+  .cs-req-ta{min-height:108px;resize:vertical}
+  .cs-req-check{display:flex;align-items:flex-start;gap:8px;margin-top:14px;padding:11px 12px;border-radius:14px;background:var(--bg-2);border:1.5px solid var(--line);font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.55;word-break:keep-all;cursor:pointer}
+  .cs-req-check input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:#0D3B34}
+  .cs-req-err{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--warn-bg);border:1.5px solid var(--warn-line);color:var(--warn);font-size:13.5px;font-weight:900;line-height:1.5;word-break:keep-all}
+  .cs-req-btns{display:grid;gap:8px;margin-top:14px}
+  .cs-req-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;border-radius:15px;font-family:inherit;font-size:15.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3;text-align:center;padding:10px 12px;cursor:pointer;word-break:keep-all}
+  .cs-req-btn.main{border:0;background:linear-gradient(135deg,#F7E3A0,#D4AF37 58%,#C09522);color:#082923;box-shadow:0 12px 22px -14px rgba(170,130,30,.85)}
+  .cs-req-btn.side{border:1.5px solid var(--em-800);background:var(--card);color:var(--em-800)}
+  .cs-req-btn.ghost{border:1.5px dashed var(--line);background:var(--bg-2);color:var(--ink-2)}
+  .cs-req-btn:active{transform:translateY(1px)}
+  .cs-req-btn:focus-visible{outline:3px solid var(--em-800);outline-offset:2px}
+  .cs-req-hint{margin:10px 0 0;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.55;word-break:keep-all}
+  .cs-req-hint.ok{color:var(--ok);font-weight:900}
+  .cs-req-preview{margin-top:10px;min-height:130px;font-size:13.5px;font-weight:600}
   @media (prefers-color-scheme: dark){
-    .cs-desc b,.cs-facts dd a,.cs-btn.side,.cs-guide summary,.cs-legal a{color:#F3D878}
+    .cs-desc b,.cs-facts dd a,.cs-btn.side,.cs-guide summary,.cs-legal a,.cs-req-btn.side{color:#F3D878}
     .cs-chk-box{border-color:var(--gold)}
+    .cs-req-btn.side{border-color:var(--gold)}
   }
 </style>
 <!-- 🛡️ 365 시리즈 복사방지·저작권 보호 (2026-12-21) — 드래그·우클릭·소스열람 차단 + 법적 경고 모달 · 입력란/공식 복사버튼은 정상 허용 -->
@@ -1272,6 +1297,53 @@
             <label class="cs-chk"><input type="checkbox" data-cs-chk><span class="cs-chk-box" aria-hidden="true"></span><span class="cs-chk-tx"><b>⑤ 특약 문구 확인</b><small>계약금·잔금·입주일·하자 책임이 특약에 분명히 적혀 있는지 확인</small></span></label>
           </div>
           <p class="cs-chk-done" id="csChkDone" hidden>✅ 5가지를 모두 확인했습니다. 계약 직전에도 최신 등기부등본·건축물대장과 브이월드 등록 상태를 한 번 더 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⓪-4.5 📩 고객 매물 점검 요청 올리기 (비공개 접수 전용 · 공개 게시판 아님 · 2026-12-22) -->
+    <section class="cs-sec" id="csRequest" aria-labelledby="csReqTitle">
+      <div class="wrap">
+        <div class="cs-req-card">
+          <span class="cs-req-kicker">📩 고객 매물 점검 요청 올리기</span>
+          <h2 id="csReqTitle">궁금한 매물, 비공개로 점검 요청 올리기</h2>
+          <p class="cs-desc">네이버·당근에서 본 매물 문구나 링크를 올려 주시면, <b>즉시 자동 점검</b>뿐 아니라 추가 확인이 필요한 건은 <b>비공개 접수</b>로 받아 개인정보·실명 비방을 제외한 뒤 <b>익명 사례</b>로만 반영합니다.</p>
+          <p class="cs-req-warn" id="csReqWarn">※ 입력하신 내용은 공개 게시판에 바로 노출되지 않습니다. 특정 중개사무소·대표 실명, 연락처, 주민번호 등 개인정보, 확인되지 않은 비방 내용은 적지 말아 주세요.</p>
+
+          <form class="cs-req-form" id="csReqForm" novalidate>
+            <label class="cs-req-lbl" for="csReqPlatform">어디서 본 매물인가요? <em>필수</em></label>
+            <select id="csReqPlatform" class="cs-req-input">
+              <option value="">선택해 주세요</option>
+              <option value="네이버부동산">네이버부동산</option>
+              <option value="당근마켓">당근마켓</option>
+              <option value="직방·다방·기타">직방·다방·기타</option>
+              <option value="기타">기타</option>
+            </select>
+
+            <label class="cs-req-lbl" for="csReqRegion">지역 <em>시·군·구만 (선택)</em></label>
+            <input id="csReqRegion" class="cs-req-input" type="text" autocomplete="off" placeholder="예) 전남 여수시 — 동·번지·아파트명은 쓰지 마세요">
+
+            <label class="cs-req-lbl" for="csReqBody">매물 문구 또는 링크 <em>필수</em></label>
+            <textarea id="csReqBody" class="cs-req-input cs-req-ta" rows="4" placeholder="네이버·당근 매물의 문구를 그대로 붙여넣거나 링크를 적어 주세요. 중개사무소·대표 실명은 지워 주세요."></textarea>
+
+            <label class="cs-req-lbl" for="csReqAsk">궁금한 점 <em>선택</em></label>
+            <input id="csReqAsk" class="cs-req-input" type="text" autocomplete="off" placeholder="예) 이 문구가 과태료 대상인지 궁금해요">
+
+            <label class="cs-req-check">
+              <input type="checkbox" id="csReqSafe">
+              <span>확인했습니다 — 특정 중개사무소·대표 실명, 연락처, 주민번호 등 개인정보와 확인되지 않은 비방 내용을 적지 않았습니다.</span>
+            </label>
+
+            <div class="cs-req-err" id="csReqErr" role="alert" hidden></div>
+
+            <div class="cs-req-btns">
+              <button type="button" class="cs-req-btn main" id="csReqGoCheck">⚡ 내 화면에서 5초 무료 점검하기</button>
+              <button type="button" class="cs-req-btn side" id="csReqMail">✉️ 비공개 접수 메일 열기 (etf21@naver.com)</button>
+              <button type="button" class="cs-req-btn ghost" id="csReqCopy">📋 복사용 문구 만들기·복사</button>
+            </div>
+            <p class="cs-req-hint" id="csReqHint" role="status" aria-live="polite">① 버튼은 이 화면에서 바로 5초 점검기로 넘어가며 서버에 아무것도 저장하지 않습니다. ②·③ 버튼은 이메일 앱으로만 전달됩니다 — <b>메일 전송을 눌러야 접수</b>됩니다.</p>
+            <textarea id="csReqPreview" class="cs-req-input cs-req-preview" readonly hidden aria-label="복사용 비공개 접수 문구"></textarea>
+          </form>
         </div>
       </div>
     </section>
@@ -3571,6 +3643,121 @@
       });
     });
   }
+
+  /* 📩 고객 매물 점검 요청 올리기 — ① 즉시 점검기로 전달 ② mailto 비공개 접수 ③ 복사용 문구 (서버 저장·공개 게시 없음) */
+  var reqPlatform = document.getElementById('csReqPlatform');
+  var reqRegion = document.getElementById('csReqRegion');
+  var reqBody = document.getElementById('csReqBody');
+  var reqAsk = document.getElementById('csReqAsk');
+  var reqSafe = document.getElementById('csReqSafe');
+  var reqErr = document.getElementById('csReqErr');
+  var reqHint = document.getElementById('csReqHint');
+  var reqPreview = document.getElementById('csReqPreview');
+  function reqShowMsg(msg, ok){
+    if (!reqHint) return;
+    reqHint.innerHTML = msg;
+    reqHint.classList.toggle('ok', !!ok);
+  }
+  function reqErrShow(msg, el){
+    if (!reqErr) return;
+    reqErr.textContent = msg;
+    reqErr.hidden = false;
+    if (el && el.focus){ try{ el.focus(); }catch(e){} }
+  }
+  function reqValidate(){
+    if (reqErr) reqErr.hidden = true;
+    if (!reqPlatform || !reqPlatform.value){ reqErrShow('⚠️ ① 어디서 본 매물인지 골라 주세요.', reqPlatform); return false; }
+    if (!reqBody || !reqBody.value.replace(/\s/g, '')){ reqErrShow('⚠️ ② 매물 문구나 링크를 적어 주세요.', reqBody); return false; }
+    if (!reqSafe || !reqSafe.checked){ reqErrShow('⚠️ ③ 개인정보·실명 비방을 적지 않았다는 확인에 체크해 주세요.', reqSafe); return false; }
+    return true;
+  }
+  function reqCompose(){
+    var lines = [];
+    lines.push('[중개사 안심 365] 고객 매물 점검 요청 (비공개 접수)');
+    lines.push('· 매물 플랫폼: ' + reqPlatform.value);
+    lines.push('· 지역(시·군·구): ' + ((reqRegion && reqRegion.value.trim()) || '(미입력)'));
+    lines.push('· 궁금한 점: ' + ((reqAsk && reqAsk.value.trim()) || '(없음)'));
+    lines.push('');
+    lines.push('· 매물 문구/링크:');
+    lines.push(reqBody.value.trim());
+    lines.push('');
+    lines.push('※ 본 요청은 비공개 접수용이며 공개 게시판에 노출되지 않습니다.');
+    lines.push('※ 특정 중개사무소·대표 실명, 연락처 등 개인정보와 확인되지 않은 비방은 제외 후 익명 사례로만 반영됩니다.');
+    return lines.join('\n');
+  }
+  function reqFallbackCopy(str){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = str;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  var reqGo = document.getElementById('csReqGoCheck');
+  if (reqGo) reqGo.addEventListener('click', function(){
+    if (!reqValidate()) return;
+    var ta = document.getElementById('listingText');
+    var nv = document.getElementById('naverNo');
+    var txt = reqBody.value.trim();
+    if (ta){
+      ta.value = txt;
+      try{ ta.dispatchEvent(new Event('input', { bubbles:true })); }catch(e){}
+    }
+    var um = txt.match(/https?:\/\/[^\s]+/);
+    if (nv && um && /naver\.(com|me)/i.test(um[0]) && !nv.value){
+      nv.value = um[0];
+      try{ nv.dispatchEvent(new Event('input', { bubbles:true })); }catch(e){}
+    }
+    if (reqErr) reqErr.hidden = true;
+    setTab('checker', { hash:true, keepScroll:true });
+    var target = document.getElementById('checker');
+    window.requestAnimationFrame(function(){
+      window.requestAnimationFrame(function(){
+        if (target && target.scrollIntoView){
+          try{ target.scrollIntoView({ behavior:'smooth', block:'start' }); }
+          catch(err){ target.scrollIntoView(); }
+        }
+        window.setTimeout(function(){
+          var rb = document.getElementById('runBtn');
+          if (rb) rb.click();
+          if (ta){ try{ ta.focus({ preventScroll:true }); }catch(err){ try{ ta.focus(); }catch(err2){} } }
+        }, 420);
+      });
+    });
+  });
+  var reqMail = document.getElementById('csReqMail');
+  if (reqMail) reqMail.addEventListener('click', function(){
+    if (!reqValidate()) return;
+    var body = reqCompose();
+    if (reqPreview){ reqPreview.value = body; reqPreview.hidden = false; }
+    var href = 'mailto:etf21@naver.com?subject=' + encodeURIComponent('[중개사 안심 365] 고객 매물 점검 요청 (비공개)') + '&body=' + encodeURIComponent(body);
+    try{ window.location.href = href; }catch(e){}
+    reqShowMsg('✉️ 메일 앱이 열렸습니다. <b>실제 접수는 메일 앱에서 [보내기]를 눌러야</b> 완료됩니다. 메일 앱이 안 열리면 아래 문구를 복사해 <b>etf21@naver.com</b>으로 보내 주세요. (서버 자동 전송·저장 없음)', true);
+  });
+  var reqCopy = document.getElementById('csReqCopy');
+  if (reqCopy) reqCopy.addEventListener('click', function(){
+    if (!reqValidate()) return;
+    var body = reqCompose();
+    if (reqPreview){ reqPreview.value = body; reqPreview.hidden = false; }
+    function reqDone(ok){
+      if (ok) reqShowMsg('📋 복사용 문구를 복사했습니다. 메일·문자에 붙여넣어 <b>etf21@naver.com</b>으로 보내 주세요. (아직 접수되지 않았습니다 — 보내기를 눌러야 접수)', true);
+      else reqShowMsg('⚠️ 자동 복사가 막혔습니다. 아래 문구를 길게 눌러 직접 복사한 뒤 <b>etf21@naver.com</b>으로 보내 주세요.', false);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      try{
+        var pr = navigator.clipboard.writeText(body);
+        if (pr && pr.then) pr.then(function(){ reqDone(true); }, function(){ reqDone(reqFallbackCopy(body)); });
+        else reqDone(reqFallbackCopy(body));
+      }catch(e){ reqDone(reqFallbackCopy(body)); }
+    } else { reqDone(reqFallbackCopy(body)); }
+  });
 
   /* 방문·계약 전 고객 5초 체크리스트 */
   var chks = Array.prototype.slice.call(document.querySelectorAll('[data-cs-chk]'));
