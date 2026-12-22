@@ -974,6 +974,26 @@
   .tg-tx small{margin-top:1px;font-size:10px;font-weight:800;letter-spacing:-.015em;line-height:1.25;opacity:.86;word-break:keep-all}
   .tg-req{display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;margin-top:6px;padding:5px 8px;border-radius:12px;background:rgba(255,255,255,.08);border:1px dashed rgba(212,175,55,.60);color:#F6EFDC;font-size:clamp(12px,3.3vw,13px);font-weight:900;letter-spacing:-.02em;line-height:1.25;text-decoration:none;text-align:center}
 
+  /* ══════════ 2026-12-22 ⚖️ 민·형사상 책임 안내 — 상단 콤팩트 고지 + 접수 폼 체크박스 위 강조 고지 ══════════ */
+  .liab-notice{padding:8px 0 0}
+  .liab-box{padding:7px 10px 8px;border-radius:14px;background:var(--gold-soft-bg);border:1.5px solid #E0C36B;box-shadow:var(--shadow-sm)}
+  .liab-ttl{display:block;margin:0 0 1px;font-size:12.5px;font-weight:900;color:var(--gold-soft-ink);letter-spacing:-.02em;line-height:1.45}
+  .liab-tx{margin:0;font-size:11.8px;font-weight:700;color:var(--ink-2);line-height:1.5;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+  .liab-tx b{color:var(--em-800);font-weight:900}
+  @media (min-width:520px){
+    .liab-box{display:flex;align-items:baseline;gap:8px;padding:7px 11px}
+    .liab-ttl{flex:0 0 auto;margin:0;font-size:12.5px;white-space:nowrap}
+    .liab-tx{font-size:12.2px;line-height:1.55}
+  }
+  .cs-req-liab{margin:14px 0 0;padding:12px 13px 11px;border-radius:14px;background:var(--danger-bg);border:2px solid var(--danger-line);border-left:5px solid var(--danger)}
+  .cs-req-liab-ttl{display:flex;align-items:center;gap:5px;margin:0 0 4px;font-size:15.5px;font-weight:900;color:var(--danger);letter-spacing:-.02em;line-height:1.35}
+  .cs-req-liab p{margin:0;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+  .cs-req-liab p b{color:var(--danger);font-weight:900}
+  @media (prefers-color-scheme: dark){
+    .liab-box{border-color:rgba(212,175,55,.55)}
+    .liab-tx b{color:#F3D878}
+  }
+
   /* ══════════ 2026-12-22 안심 365 무료 공익 시리즈 4종 빠른 이동 바 (series-*) ══════════ */
   .series-bar{padding:9px 0 2px}
   .series-bar-in{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -1186,6 +1206,16 @@
     </div>
   </nav>
 
+  <!-- ══════════ 2026-12-22 ⚖️ 민·형사상 책임 안내 (상단 콤팩트 고지) ══════════ -->
+  <section class="liab-notice" id="liabilityNotice" aria-label="민·형사상 책임 안내">
+    <div class="wrap">
+      <div class="liab-box" role="note">
+        <b class="liab-ttl"><span aria-hidden="true">⚖️</span> 민·형사상 책임 안내</b>
+        <p class="liab-tx">허위 사실 유포, 특정 중개사·개인의 실명 비방, 개인정보(성명·연락처·주소 등) 무단 게시·전달 시 <b>정보통신망법·형법·개인정보보호법 등에 따라 민·형사상 책임</b>이 발생할 수 있습니다. 본 서비스의 자동 점검 결과는 <b>참고용</b>이며 법률 자문·공식 판정이 아닙니다.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ── 안심 365 무료 공익 시리즈 4종 빠른 이동 바 (2026-12-22) ── -->
   <nav class="series-bar" id="seriesBar" aria-label="안심 365 무료 공익 시리즈 4종">
     <div class="wrap">
@@ -1362,6 +1392,12 @@
 
             <label class="cs-req-lbl" for="csReqAsk">궁금한 점 <em>선택</em></label>
             <input id="csReqAsk" class="cs-req-input" type="text" autocomplete="off" placeholder="예) 이 문구가 과태료 대상인지 궁금해요">
+
+            <!-- ⚖️ 민·형사상 책임 안내 (접수 전 필독 · 체크박스 바로 위) -->
+            <div class="cs-req-liab" id="csReqLiab" role="note" aria-label="민·형사상 책임 안내">
+              <b class="cs-req-liab-ttl"><span aria-hidden="true">⚖️</span> 민·형사상 책임 안내</b>
+              <p>허위 사실 유포, 특정 중개사·개인의 실명 비방, 개인정보(성명·연락처·주소 등) 무단 게시·전달 시 <b>정보통신망법·형법·개인정보보호법 등에 따라 민·형사상 책임</b>이 발생할 수 있습니다. 본 서비스의 자동 점검 결과는 <b>참고용</b>이며 법률 자문·공식 판정이 아닙니다.</p>
+            </div>
 
             <label class="cs-req-check">
               <input type="checkbox" id="csReqSafe">
