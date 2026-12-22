@@ -241,7 +241,41 @@ footer{background:#08241d;color:#dbe5df;padding:24px 0 34px;border-top:2px solid
 .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 8px}
 .fnav a{color:#e6cf8f;font-weight:800;text-decoration:none}
 .fcopy{margin:0;color:#9fb4aa;font-size:12.5px}
+/* ── 생활 절약·환급 3분 체크 ── */
+#saving,#saving-sub,#saving-telecom,#saving-refund{scroll-margin-top:72px}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;align-items:stretch}
+.sv{display:flex;flex-direction:column;gap:10px}
+.sv-head{display:flex;gap:10px;align-items:flex-start}
+.sv-num{flex:0 0 auto;font-size:20px;font-weight:900;line-height:1.15;color:#0c3329;background:linear-gradient(145deg,#f3e3b0,#c8a24a);border-radius:11px;padding:5px 9px}
+.sv h3{margin:0;font-size:17px;line-height:1.35;font-weight:900;letter-spacing:-.02em}
+.sv-sub{margin:3px 0 0;font-size:13.6px;line-height:1.58;color:var(--muted);font-weight:600}
+.sv-cklist{display:flex;flex-direction:column;gap:2px;margin:0}
+.sv-ck{display:flex;gap:9px;align-items:flex-start;padding:7px 6px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;line-height:1.5}
+.sv-ck input{flex:0 0 auto;width:22px;height:22px;accent-color:#c8a24a;margin:1px 0 0}
+.sv-ck.on{background:rgba(200,162,74,.15)}
+.sv-bar{display:flex;align-items:center;gap:10px;margin-top:2px}
+.sv-cnt{font-weight:900;color:var(--gold-ink);font-size:14px}
+.sv-done{margin:2px 0 0;font-size:13.2px;font-weight:800;color:var(--acc);line-height:1.55}
+.sv-done[hidden]{display:none}
+.sv-tip{background:rgba(200,162,74,.1);border:1px solid rgba(200,162,74,.35);border-radius:12px;padding:10px 11px}
+.sv-tip .lbl{margin-bottom:3px}
+.sv-ul{margin:4px 0 0;padding:0 0 0 17px;display:flex;flex-direction:column;gap:3px}
+.sv-ul li{font-size:13px;font-weight:600;line-height:1.52}
+.sv-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:sv}
+.sv-steps li{counter-increment:sv;position:relative;padding-left:27px;font-size:13.8px;font-weight:700;line-height:1.5}
+.sv-steps li::before{content:counter(sv);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:linear-gradient(145deg,#0f3d31,#0c3329);color:#e6cf8f;font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.sv-links{display:flex;flex-direction:column;gap:7px;margin-top:auto}
+.sv-go{display:flex;align-items:center;gap:9px;text-decoration:none;background:linear-gradient(160deg,#155a4a,#0c3329);color:#f3e9cb;border:1px solid rgba(200,162,74,.5);border-radius:13px;padding:10px 12px;min-width:0}
+.sv-go:active{transform:translateY(1px)}
+.sv-go-ico{flex:0 0 auto;font-size:18px;line-height:1.2}
+.sv-go-tx{min-width:0;display:block}
+.sv-go-tx b{display:block;font-size:13.8px;font-weight:900;line-height:1.38}
+.sv-go-tx small{display:block;font-size:11.5px;font-weight:700;color:#d9cfa9;line-height:1.35;overflow-wrap:anywhere}
+.sv-note{margin:0;font-size:12.2px;color:var(--muted);font-weight:600;line-height:1.5}
+.sv-warn{margin:0;background:rgba(184,124,114,.14);border:1.5px solid var(--rose);border-radius:12px;padding:10px 11px;font-size:13px;font-weight:900;line-height:1.52;color:var(--ink)}
+.sv-foot{margin:12px 0 0;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.55}
 @media(max-width:560px){
+  .sv-grid{grid-template-columns:1fr}
   body{font-size:16.5px}
   .hero{padding:26px 0 24px}
   .hero .slogan{font-size:16px}
@@ -308,7 +342,7 @@ footer{background:#08241d;color:#dbe5df;padding:24px 0 34px;border-top:2px solid
              data-i18n-ph="find.placeholder" aria-label="내 상황 검색" data-i18n-aria="find.aria">
       <button type="button" id="qClr" class="qclr" hidden aria-label="검색어 지우기" data-i18n-aria="find.clear">✕</button>
     </div>
-    <div class="qchips" id="qchips"><button type="button" class="qc" data-q="전세">전세</button><button type="button" class="qc" data-q="광고">광고</button><button type="button" class="qc" data-q="보험">보험</button><button type="button" class="qc" data-q="학원">학원</button><button type="button" class="qc" data-q="쓰레기">쓰레기</button><button type="button" class="qc" data-q="알바">알바</button><button type="button" class="qc" data-q="임금">임금</button><button type="button" class="qc" data-q="사기">사기</button><button type="button" class="qc" data-q="분양">분양</button><button type="button" class="qc" data-q="주식">주식</button></div>
+    <div class="qchips" id="qchips"><button type="button" class="qc" data-q="전세">전세</button><button type="button" class="qc" data-q="광고">광고</button><button type="button" class="qc" data-q="보험">보험</button><button type="button" class="qc" data-q="학원">학원</button><button type="button" class="qc" data-q="쓰레기">쓰레기</button><button type="button" class="qc" data-q="알바">알바</button><button type="button" class="qc" data-q="임금">임금</button><button type="button" class="qc" data-q="사기">사기</button><button type="button" class="qc" data-q="분양">분양</button><button type="button" class="qc" data-q="주식">주식</button><button type="button" class="qc" data-q="구독">구독</button><button type="button" class="qc" data-q="통신비">통신비</button><button type="button" class="qc" data-q="환급금">환급금</button></div>
     <div id="qres" class="qres" hidden aria-live="polite"></div>
   </div>
 </section>
@@ -365,6 +399,84 @@ footer{background:#08241d;color:#dbe5df;padding:24px 0 34px;border-top:2px solid
   </div>
 </section>
 
+<section class="sec" id="saving">
+  <div class="wrap">
+    <h2 data-i18n="saving.title">💰 생활 절약·환급 3분 체크</h2>
+    <p class="lead" data-i18n="saving.lead">100% 무료 공익 · 공식 공공기관 링크만 사용합니다. 가입·결제 없이 지금 3분이면 내 돈을 지킬 수 있습니다.</p>
+    <div class="sv-grid">
+      <article class="card sv" id="saving-sub">
+        <div class="sv-head"><span class="sv-num" aria-hidden="true">①</span><div>
+          <h3 data-i18n="saving.sub.title">안 쓰는 정기구독 1분 정리</h3>
+          <p class="sv-sub" data-i18n="saving.sub.sub">카드사·구글플레이·애플 구독 내역을 확인하고, 안 쓰는 구독은 갱신일 전에 해지하세요.</p>
+        </div></div>
+        <div class="sv-cklist">
+          <label class="sv-ck"><input type="checkbox" data-svck="1"><span data-i18n="saving.sub.ck1">카드사 앱·홈페이지에서 최근 3개월 ‘자동결제(정기결제)’ 내역 확인</span></label>
+          <label class="sv-ck"><input type="checkbox" data-svck="2"><span data-i18n="saving.sub.ck2">Google Play → 결제 및 구독 → 정기결제 내역 확인</span></label>
+          <label class="sv-ck"><input type="checkbox" data-svck="3"><span data-i18n="saving.sub.ck3">Apple 설정 → Apple 계정 → 구독 내역 확인</span></label>
+          <label class="sv-ck"><input type="checkbox" data-svck="4"><span data-i18n="saving.sub.ck4">네이버페이·카카오페이 등 간편결제 ‘자동결제’ 목록 확인</span></label>
+          <label class="sv-ck"><input type="checkbox" data-svck="5"><span data-i18n="saving.sub.ck5">안 쓰는 구독은 해지하고 ‘해지 완료’ 문자·이메일 캡처 보관</span></label>
+        </div>
+        <div class="sv-bar"><span class="sv-cnt" id="svCnt">0 / 5 확인</span>
+          <button type="button" class="ckrst" id="svRst" data-i18n="saving.rst">초기화</button></div>
+        <p class="sv-done" id="svDone" hidden data-i18n="saving.sub.done">5가지를 모두 확인했습니다. 이제 매달 빠져나가는 구독료를 지킬 수 있습니다.</p>
+        <div class="sv-tip"><span class="lbl" data-i18n="saving.tipLbl">해지 전 꼭 확인</span>
+          <ul class="sv-ul">
+            <li data-i18n="saving.sub.tip1">다음 갱신일(결제일) 며칠 전까지 해지해야 하는지 확인 — 보통 갱신 1~3일 전</li>
+            <li data-i18n="saving.sub.tip2">중도 해지 위약금·잔여 기간이 있는지 약관 확인</li>
+            <li data-i18n="saving.sub.tip3">무료 체험은 종료 24시간 전에 해지해야 결제를 막을 수 있음</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card sv" id="saving-telecom">
+        <div class="sv-head"><span class="sv-num" aria-hidden="true">②</span><div>
+          <h3 data-i18n="saving.tel.title">통신비 25% 선택약정 할인 확인</h3>
+          <p class="sv-sub" data-i18n="saving.tel.sub">약정이 끝났거나 자급제·중고폰이라면 선택약정 할인(월정액 25%)을 다시 받을 수 있는지 확인하세요.</p>
+        </div></div>
+        <ol class="sv-steps">
+          <li data-i18n="saving.tel.step1">스마트초이스에서 내 휴대폰 약정 만료일·선택약정 할인 가능 여부 확인</li>
+          <li data-i18n="saving.tel.step2">통신사 고객센터(114) 또는 공식 대리점에서 가입</li>
+          <li data-i18n="saving.tel.step3">위약금이 남아 있으면 약정 만료 후 신청이 유리</li>
+        </ol>
+        <div class="sv-links">
+          <a class="sv-go" href="https://www.smartchoice.or.kr/" target="_blank" rel="noopener noreferrer">
+            <span class="sv-go-ico" aria-hidden="true">📶</span>
+            <span class="sv-go-tx"><b data-i18n="saving.tel.btn">스마트초이스 공식 조회 →</b><small>www.smartchoice.or.kr</small></span>
+          </a>
+        </div>
+        <p class="sv-note" data-i18n="saving.tel.note">※ 공식 주소를 직접 눌러 접속하세요. 할인율·가입 조건은 통신사·요금제에 따라 달라질 수 있습니다.</p>
+      </article>
+
+      <article class="card sv" id="saving-refund">
+        <div class="sv-head"><span class="sv-num" aria-hidden="true">③</span><div>
+          <h3 data-i18n="saving.ref.title">숨은 미환급금 찾기</h3>
+          <p class="sv-sub" data-i18n="saving.ref.sub">국세환급금·건강보험 과납액·잠든 휴면계좌(카드포인트)를 아래 공식 사이트에서 직접 확인하세요.</p>
+        </div></div>
+        <div class="sv-links">
+          <a class="sv-go" href="https://www.gov.kr/" target="_blank" rel="noopener noreferrer">
+            <span class="sv-go-ico" aria-hidden="true">🏛️</span>
+            <span class="sv-go-tx"><b data-i18n="saving.ref.gov">정부24 — 보조금·환급금 통합 조회 →</b><small>www.gov.kr</small></span>
+          </a>
+          <a class="sv-go" href="https://www.hometax.go.kr/" target="_blank" rel="noopener noreferrer">
+            <span class="sv-go-ico" aria-hidden="true">🧾</span>
+            <span class="sv-go-tx"><b data-i18n="saving.ref.ht">홈택스 — 국세환급금 조회 →</b><small>www.hometax.go.kr</small></span>
+          </a>
+          <a class="sv-go" href="https://www.nhis.or.kr/" target="_blank" rel="noopener noreferrer">
+            <span class="sv-go-ico" aria-hidden="true">🏥</span>
+            <span class="sv-go-tx"><b data-i18n="saving.ref.nh">국민건강보험 — 보험료 과납·환급 확인 →</b><small>www.nhis.or.kr</small></span>
+          </a>
+          <a class="sv-go" href="https://www.payinfo.or.kr/" target="_blank" rel="noopener noreferrer">
+            <span class="sv-go-ico" aria-hidden="true">🔎</span>
+            <span class="sv-go-tx"><b data-i18n="saving.ref.pi">어카운트인포 — 잠든 계좌·포인트 찾기 →</b><small>www.payinfo.or.kr</small></span>
+          </a>
+        </div>
+        <p class="sv-warn" data-i18n="saving.ref.warn">※ 문자 링크로 주민번호·비밀번호 요구 시 100% 사기 — 반드시 위 공식 주소로 직접 접속!</p>
+      </article>
+    </div>
+    <p class="sv-foot" data-i18n="saving.foot">모든 조회는 각 공식 사이트에서 무료로 진행됩니다. 이 페이지는 안내만 할 뿐 개인정보를 수집·저장하지 않습니다. 체크 표시는 내 브라우저에만 저장됩니다.</p>
+  </div>
+</section>
+
 <section class="sec" id="tree">
   <div class="wrap">
     <h2 data-i18n="tree.title">🌳 wangpro.kr 전체 하위 트리</h2>
@@ -397,6 +509,7 @@ footer{background:#08241d;color:#dbe5df;padding:24px 0 34px;border-top:2px solid
       <a href="#find" data-i18n="footer.nav1">내 상황 5초 찾기</a>
       <a href="#steps" data-i18n="footer.nav2">3단계 안내</a>
       <a href="#tree" data-i18n="footer.nav3">하위 트리</a>
+      <a href="#saving" data-i18n="footer.navSaving">생활 절약 3분 체크</a>
       <a href="#vision" data-i18n="footer.nav4">세계관</a>
     </div>
     <p class="fcopy" data-i18n="footer.copy">© 2026 wangpro.kr · 궁금해 · 알려줘 · 지켜줘 365 · 생활 투명성 플랫폼</p>
@@ -430,6 +543,39 @@ var I18N_KO = {
   "find.placeholder": "키워드 입력 (예: 전세·보험·알바)",
   "find.clear": "검색어 지우기",
   "find.aria": "내 상황 검색",
+  "saving.title": "💰 생활 절약·환급 3분 체크",
+  "saving.lead": "100% 무료 공익 · 공식 공공기관 링크만 사용합니다. 가입·결제 없이 지금 3분이면 내 돈을 지킬 수 있습니다.",
+  "saving.rst": "초기화",
+  "saving.tipLbl": "해지 전 꼭 확인",
+  "saving.cnt": "{n} / {total} 확인",
+  "saving.foot": "모든 조회는 각 공식 사이트에서 무료로 진행됩니다. 이 페이지는 안내만 할 뿐 개인정보를 수집·저장하지 않습니다. 체크 표시는 내 브라우저에만 저장됩니다.",
+  "saving.sub.title": "안 쓰는 정기구독 1분 정리",
+  "saving.sub.sub": "카드사·구글플레이·애플 구독 내역을 확인하고, 안 쓰는 구독은 갱신일 전에 해지하세요.",
+  "saving.sub.ck1": "카드사 앱·홈페이지에서 최근 3개월 ‘자동결제(정기결제)’ 내역 확인",
+  "saving.sub.ck2": "Google Play → 결제 및 구독 → 정기결제 내역 확인",
+  "saving.sub.ck3": "Apple 설정 → Apple 계정 → 구독 내역 확인",
+  "saving.sub.ck4": "네이버페이·카카오페이 등 간편결제 ‘자동결제’ 목록 확인",
+  "saving.sub.ck5": "안 쓰는 구독은 해지하고 ‘해지 완료’ 문자·이메일 캡처 보관",
+  "saving.sub.done": "5가지를 모두 확인했습니다. 이제 매달 빠져나가는 구독료를 지킬 수 있습니다.",
+  "saving.sub.tip1": "다음 갱신일(결제일) 며칠 전까지 해지해야 하는지 확인 — 보통 갱신 1~3일 전",
+  "saving.sub.tip2": "중도 해지 위약금·잔여 기간이 있는지 약관 확인",
+  "saving.sub.tip3": "무료 체험은 종료 24시간 전에 해지해야 결제를 막을 수 있음",
+  "saving.tel.title": "통신비 25% 선택약정 할인 확인",
+  "saving.tel.sub": "약정이 끝났거나 자급제·중고폰이라면 선택약정 할인(월정액 25%)을 다시 받을 수 있는지 확인하세요.",
+  "saving.tel.step1": "스마트초이스에서 내 휴대폰 약정 만료일·선택약정 할인 가능 여부 확인",
+  "saving.tel.step2": "통신사 고객센터(114) 또는 공식 대리점에서 가입",
+  "saving.tel.step3": "위약금이 남아 있으면 약정 만료 후 신청이 유리",
+  "saving.tel.btn": "스마트초이스 공식 조회 →",
+  "saving.tel.note": "※ 공식 주소를 직접 눌러 접속하세요. 할인율·가입 조건은 통신사·요금제에 따라 달라질 수 있습니다.",
+  "saving.ref.title": "숨은 미환급금 찾기",
+  "saving.ref.sub": "국세환급금·건강보험 과납액·잠든 휴면계좌(카드포인트)를 아래 공식 사이트에서 직접 확인하세요.",
+  "saving.ref.gov": "정부24 — 보조금·환급금 통합 조회 →",
+  "saving.ref.ht": "홈택스 — 국세환급금 조회 →",
+  "saving.ref.nh": "국민건강보험 — 보험료 과납·환급 확인 →",
+  "saving.ref.pi": "어카운트인포 — 잠든 계좌·포인트 찾기 →",
+  "saving.ref.warn": "※ 문자 링크로 주민번호·비밀번호 요구 시 100% 사기 — 반드시 위 공식 주소로 직접 접속!",
+  "search.grpGuide": "💰 생활 절약·환급 3분 체크",
+  "footer.navSaving": "생활 절약 3분 체크",
   "steps.title": "🪜 3단계 호흡 — 궁금해 · 알려줘 · 지켜줘",
   "steps.lead": "계약 전에는 ① 궁금해, 규정이 궁금하면 ② 알려줘, 억울한 일이 생기면 ③ 지켜줘.",
   "tab1.b": "궁금해",
@@ -528,6 +674,20 @@ function t(key, vars){
 }
 
 /* REGISTRY_365 는 이 스크립트 앞에서 선언된다 (단일 데이터 구조) */
+
+/* ── 왕365 생활 절약·환급 3분 체크 (정적 섹션 검색 연결 — REGISTRY_365 10개 LIVE 카드는 변경 없음) ── */
+var GUIDE_365 = [
+  {id: "sub", emoji: "🧾", title: "안 쓰는 정기구독 1분 정리", anchor: "#saving-sub",
+   desc: "카드사·구글플레이·애플 구독 내역을 확인하고 갱신일 전에 해지하는 체크리스트.",
+   keywords: ["구독", "정기구독", "구독해지", "해지", "자동결제", "정기결제", "카드", "카드사", "구글플레이", "플레이스토어", "애플", "앱스토어", "멤버십", "위약금", "갱신일"]},
+  {id: "telecom", emoji: "📶", title: "통신비 25% 선택약정 할인 확인", anchor: "#saving-telecom",
+   desc: "스마트초이스 공식 조회로 약정 만료·자급제폰 선택약정 할인 대상 여부를 확인.",
+   keywords: ["통신비", "통신요금", "휴대폰", "선택약정", "약정", "할인", "스마트초이스", "자급제", "자급제폰", "요금제", "알뜰폰", "114"]},
+  {id: "refund", emoji: "💸", title: "숨은 미환급금 찾기", anchor: "#saving-refund",
+   desc: "정부24·홈택스·국민건강보험·어카운트인포 공식 사이트에서 국세환급금·보험료 과납액·잠든 계좌 확인.",
+   keywords: ["환급금", "미환급금", "국세환급금", "숨은돈", "정부24", "홈택스", "건강보험", "국민건강보험", "어카운트인포", "휴면계좌", "보험료", "과납", "포인트", "스미싱", "사기"]}
+];
+
 
 /* ── 법역 필터 · 헬퍼 ── */
 function byJurisdiction(list){
@@ -654,6 +814,44 @@ for (var ci = 0; ci < chks.length; ci++) chks[ci].addEventListener('change', upd
 var ckRst = document.getElementById('ckRst');
 if (ckRst) ckRst.addEventListener('click', function(){ for (var i = 0; i < chks.length; i++) chks[i].checked = false; updChk(); });
 
+/* ══════════════ 생활 절약·환급 3분 체크 — 정기구독 체크리스트(내 브라우저에만 저장) ══════════════ */
+var svChks = Array.prototype.slice.call(document.querySelectorAll('[data-svck]'));
+var SV_KEY = 'wp365_sv_chk';
+function saveSvChk(){
+  try {
+    var st = [];
+    for (var i = 0; i < svChks.length; i++) st.push(svChks[i].checked ? '1' : '0');
+    localStorage.setItem(SV_KEY, st.join(''));
+  } catch(e){}
+}
+function updSvChk(){
+  if (!svChks.length) return;
+  var n = 0;
+  for (var i = 0; i < svChks.length; i++){
+    var c = svChks[i];
+    if (c.checked) n++;
+    if (c.parentNode) c.parentNode.classList.toggle('on', c.checked);
+  }
+  var cnt = document.getElementById('svCnt');
+  if (cnt) cnt.textContent = t('saving.cnt', {n: n, total: svChks.length});
+  var done = document.getElementById('svDone');
+  if (done) done.hidden = (n !== svChks.length);
+}
+try {
+  var saved = localStorage.getItem(SV_KEY);
+  if (saved && saved.length === svChks.length) {
+    for (var si = 0; si < svChks.length; si++) svChks[si].checked = (saved.charAt(si) === '1');
+  }
+} catch(e){}
+for (var svi = 0; svi < svChks.length; svi++){
+  svChks[svi].addEventListener('change', function(){ updSvChk(); saveSvChk(); });
+}
+var svRst = document.getElementById('svRst');
+if (svRst) svRst.addEventListener('click', function(){
+  for (var i = 0; i < svChks.length; i++) svChks[i].checked = false;
+  updSvChk(); saveSvChk();
+});
+
 /* ══════════════ 렌더 : 하위 트리 (REGISTRY_365 로 자동) ══════════════ */
 function treeItem(s){
   var soon = !s.live;
@@ -697,10 +895,16 @@ function hlResult(h){
   return '<a class="qcard pcard" href="tel:' + E(h.num) + '"><span class="pnum">' + E(h.num) + '</span>' +
     '<span class="qbody"><b>' + E(h.name) + '</b><span class="qtl">' + E(h.desc) + '</span></span></a>';
 }
+function guideResult(g){
+  return '<a class="qcard" href="' + E(g.anchor) + '"><span class="ico" aria-hidden="true">' + g.emoji + '</span>' +
+    '<span class="qbody"><b>' + E(g.title) + '</b><span class="qpath">생활 절약·환급 3분 체크 · 이 페이지</span>' +
+    '<span class="qtl">' + E(g.desc) + '</span></span></a>';
+}
 
 var SVC_HAY = DATA.svc.map(function(s){ return hay([s.name, s.desc, (s.points || []).join(' '), (s.keywords || []).join(' '), s.path, s.id]); });
 var RULE_HAY = DATA.rules.map(function(l){ return hay([l.title, l.law, l.plain, l.check, (l.keywords || []).join(' '), l.id]); });
 var HL_HAY = DATA.helplines.map(function(h){ return hay([h.name, h.desc, (h.keywords || []).join(' '), h.num]); });
+var GUIDE_HAY = GUIDE_365.map(function(g){ return hay([g.title, g.desc, (g.keywords || []).join(' '), g.id]); });
 function norm(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
 function hay(arr){ return norm(arr.join(' ')); }
 
@@ -716,10 +920,12 @@ function runSearch(raw){
   var toks = q.toLowerCase().split(/\s+/).map(norm).filter(Boolean);
   function ok(h){ for (var i = 0; i < toks.length; i++){ if (h.indexOf(toks[i]) < 0) return false; } return true; }
   var sv = DATA.svc.filter(function(s, i){ return ok(SVC_HAY[i]); });
+  var gd = GUIDE_365.filter(function(g, i){ return ok(GUIDE_HAY[i]); });
   var lw = DATA.rules.filter(function(l, i){ return ok(RULE_HAY[i]); });
   var hl = DATA.helplines.filter(function(h, i){ return ok(HL_HAY[i]); });
   var html = '';
   if (sv.length) html += '<div class="qgrp"><h3>' + E(t('search.grpSvc')) + ' <em>' + sv.length + '</em></h3><div class="qgrid">' + sv.map(svcResult).join('') + '</div></div>';
+  if (gd.length) html += '<div class="qgrp"><h3>' + E(t('search.grpGuide')) + ' <em>' + gd.length + '</em></h3><div class="qgrid">' + gd.map(guideResult).join('') + '</div></div>';
   if (lw.length) html += '<div class="qgrp"><h3>' + E(t('search.grpRule')) + ' <em>' + lw.length + '</em></h3><div class="qgrid">' + lw.map(ruleResult).join('') + '</div></div>';
   if (hl.length) html += '<div class="qgrp"><h3>' + E(t('search.grpHl')) + ' <em>' + hl.length + '</em></h3><div class="qgrid">' + hl.map(hlResult).join('') + '</div></div>';
   if (!html){
@@ -768,6 +974,7 @@ renderRules();
 renderHelplines();
 renderTree();
 updChk();
+updSvChk();
 updThmBtn();
 
 </script>
