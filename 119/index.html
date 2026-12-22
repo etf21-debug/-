@@ -1408,7 +1408,7 @@
 
             <div class="cs-req-btns">
               <button type="button" class="cs-req-btn main" id="csReqGoCheck">⚡ 내 화면에서 5초 무료 점검하기</button>
-              <button type="button" class="cs-req-btn side" id="csReqMail">✉️ 비공개 접수 메일 열기 (etf21@naver.com)</button>
+              <button type="button" class="cs-req-btn side" id="csReqMail">✉️ 비공개 접수 메일 열기 (casok@naver.com)</button>
               <button type="button" class="cs-req-btn ghost" id="csReqCopy">📋 복사용 문구 만들기·복사</button>
             </div>
             <p class="cs-req-hint" id="csReqHint" role="status" aria-live="polite">① 버튼은 이 화면에서 바로 5초 점검기로 넘어가며 서버에 아무것도 저장하지 않습니다. ②·③ 버튼은 이메일 앱으로만 전달됩니다 — <b>메일 전송을 눌러야 접수</b>됩니다.</p>
@@ -3811,9 +3811,9 @@
     if (!reqValidate()) return;
     var body = reqCompose();
     if (reqPreview){ reqPreview.value = body; reqPreview.hidden = false; }
-    var href = 'mailto:etf21@naver.com?subject=' + encodeURIComponent('[중개사 사전점검 365] 고객 매물 점검 요청 (비공개)') + '&body=' + encodeURIComponent(body);
+    var href = 'mailto:casok@naver.com?subject=' + encodeURIComponent('[중개사 사전점검 365] 고객 매물 점검 요청 (비공개)') + '&body=' + encodeURIComponent(body);
     try{ window.location.href = href; }catch(e){}
-    reqShowMsg('✉️ 메일 앱이 열렸습니다. <b>실제 접수는 메일 앱에서 [보내기]를 눌러야</b> 완료됩니다. 메일 앱이 안 열리면 아래 문구를 복사해 <b>etf21@naver.com</b>으로 보내 주세요. (서버 자동 전송·저장 없음)', true);
+    reqShowMsg('✉️ 메일 앱이 열렸습니다. <b>실제 접수는 메일 앱에서 [보내기]를 눌러야</b> 완료됩니다. 메일 앱이 안 열리면 아래 문구를 복사해 <b>casok@naver.com</b>으로 보내 주세요. (서버 자동 전송·저장 없음)', true);
   });
   var reqCopy = document.getElementById('csReqCopy');
   if (reqCopy) reqCopy.addEventListener('click', function(){
@@ -3821,8 +3821,8 @@
     var body = reqCompose();
     if (reqPreview){ reqPreview.value = body; reqPreview.hidden = false; }
     function reqDone(ok){
-      if (ok) reqShowMsg('📋 복사용 문구를 복사했습니다. 메일·문자에 붙여넣어 <b>etf21@naver.com</b>으로 보내 주세요. (아직 접수되지 않았습니다 — 보내기를 눌러야 접수)', true);
-      else reqShowMsg('⚠️ 자동 복사가 막혔습니다. 아래 문구를 길게 눌러 직접 복사한 뒤 <b>etf21@naver.com</b>으로 보내 주세요.', false);
+      if (ok) reqShowMsg('📋 복사용 문구를 복사했습니다. 메일·문자에 붙여넣어 <b>casok@naver.com</b>으로 보내 주세요. (아직 접수되지 않았습니다 — 보내기를 눌러야 접수)', true);
+      else reqShowMsg('⚠️ 자동 복사가 막혔습니다. 아래 문구를 길게 눌러 직접 복사한 뒤 <b>casok@naver.com</b>으로 보내 주세요.', false);
     }
     if (navigator.clipboard && navigator.clipboard.writeText){
       try{
