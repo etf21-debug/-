@@ -3671,6 +3671,10 @@
     if (!reqSafe || !reqSafe.checked){ reqErrShow('⚠️ ③ 개인정보·실명 비방을 적지 않았다는 확인에 체크해 주세요.', reqSafe); return false; }
     return true;
   }
+  function reqClearErr(){ if (reqErr) reqErr.hidden = true; }
+  if (reqPlatform) reqPlatform.addEventListener('change', reqClearErr);
+  if (reqBody) reqBody.addEventListener('input', reqClearErr);
+  if (reqSafe) reqSafe.addEventListener('change', function(){ if (reqSafe.checked) reqClearErr(); });
   function reqCompose(){
     var lines = [];
     lines.push('[중개사 안심 365] 고객 매물 점검 요청 (비공개 접수)');
