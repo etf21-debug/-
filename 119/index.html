@@ -3482,10 +3482,11 @@
     var k = e.key;
     if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'Home' && k !== 'End') return;
     e.preventDefault();
+    var cur = (e.currentTarget === tabK) ? 'checker' : 'customer';
     var next;
     if (k === 'Home') next = 'customer';
     else if (k === 'End') next = 'checker';
-    else next = (mode === 'customer') ? 'checker' : 'customer';
+    else next = (cur === 'customer') ? 'checker' : 'customer';
     setTab(next);
     focusTab(next);
   }
