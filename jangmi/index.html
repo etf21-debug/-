@@ -917,9 +917,11 @@
   .lcard{
     background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;
     display:flex;flex-direction:column;justify-content:space-between;gap:11px;
-    transition:transform .15s, box-shadow .15s;
+    transition:transform .15s, box-shadow .15s, border-color .15s;
+    cursor:pointer;
   }
-  .lcard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(8,41,35,.06)}
+  .lcard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(8,41,35,.06);border-color:#D4AF37}
+  .lcard:active{border-color:#D4AF37;box-shadow:0 0 0 2px rgba(212,175,55,.35)}
   .ltop{display:flex;align-items:center;justify-content:space-between;gap:6px}
   .badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
   .b-type{font-size:11.5px;font-weight:900;padding:3px 8px;border-radius:6px}
@@ -987,6 +989,18 @@
   .lgal-dots i.on{width:14px;background:#F0DC9A}
   .lgal-badge{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:99px;background:rgba(6,26,22,.62);
     color:#FFF3CF;font-size:10.5px;font-weight:900;letter-spacing:.2px}
+  /* 👆 매물 카드 '상세보기' 클릭 표시 (2026-12-23) — 50·60·70 고객도 한눈에 누르도록 고대비 골드 배지 */
+  .jm-dbadge{display:inline-flex;align-items:center;gap:2px;vertical-align:2px;margin:0 6px 2px 0;
+    background:linear-gradient(135deg,#F5E3AB,#D4AF37 62%,#A9822C);color:#08231D;border:1px solid #8A6A1E;
+    font-size:11.5px;font-weight:800;line-height:1.15;letter-spacing:-.2px;padding:4px 8px;border-radius:999px;
+    white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px -2px rgba(8,41,35,.35);font-family:inherit}
+  .jm-dbadge:active{transform:translateY(1px)}
+  .bcard .jm-dbadge{font-size:10.5px;padding:3px 7px}
+  /* 사진 왼쪽 위 모서리 클릭 유도(사진을 가리지 않는 작은 배지, 누르면 사진 영역 클릭과 같은 동작) */
+  .lgal-go{position:absolute;left:8px;top:8px;z-index:1;pointer-events:none;
+    background:linear-gradient(135deg,#F5E3AB,#D4AF37 70%,#A9822C);color:#08231D;border:1px solid #8A6A1E;
+    font-size:11px;font-weight:800;letter-spacing:-.2px;padding:4px 9px;border-radius:999px;
+    box-shadow:0 3px 10px -4px rgba(0,0,0,.6);white-space:nowrap}
   .lgal-none{height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
     background:repeating-linear-gradient(135deg,#F7F2E7,#F7F2E7 9px,#F1EBDD 9px,#F1EBDD 18px);
     border-bottom:1px dashed var(--line);color:#7A7568}
@@ -1084,7 +1098,9 @@
     min-width:0;background:rgba(255,255,255,.98);border:1px solid rgba(224,201,133,.5);border-top:3px solid #D4AF37;
     border-radius:14px;padding:11px 11px 10px;
     display:flex;flex-direction:column;justify-content:space-between;gap:9px;
+    cursor:pointer;transition:box-shadow .15s, border-color .15s;
   }
+  .bcard:hover,.bcard:active{border-color:#D4AF37;box-shadow:0 0 0 2px rgba(212,175,55,.35),0 8px 20px rgba(8,41,35,.08)}
   .bcard .btop{display:flex;align-items:center;justify-content:space-between;gap:6px}
   .bcard .brank{
     display:inline-flex;align-items:center;gap:3px;
@@ -8713,7 +8729,7 @@ function jmLgalHtml(item){
     return '<div class="lgal lgal-none"><span>📷 현장 사진 준비 중</span><em>유옥 대표 061-684-2220 · 사진 요청 시 바로 올려 드립니다</em></div>';
   }
   for (k = 0; k < n; k++){
-    slides += '<div class="lgal-slide" data-si="' + k + '" role="button" tabindex="0" aria-label="' + (k + 1) + '번째 사진 크게 보기">' +
+    slides += '<div class="lgal-slide" data-si="' + k + '" role="button" tabindex="0" aria-label="' + (k + 1) + '번째 사진 · 눌러서 매물 상세 보기">' +
       '<img src="' + jmPhotoEsc(ps[k]) + '" alt="' + title + ' 매물 사진 ' + (k + 1) + '"' + (k ? ' loading="lazy"' : '') + ' decoding="async"></div>';
     dots += '<i' + (k ? '' : ' class="on"') + '></i>';
   }
@@ -8724,6 +8740,7 @@ function jmLgalHtml(item){
         '<button class="lgal-ar next" type="button" data-nav="1" aria-label="다음 사진">▶</button>' +
         '<div class="lgal-dots" data-dots>' + dots + '</div>'
       : '') +
+    '<span class="lgal-go" aria-hidden="true">👆 눌러서 상세보기 ›</span>' +
     '<span class="lgal-badge" data-badge>' + (n > 1 ? ('📷 1 / ' + n) : '📷 사진 1장') + '</span>' +
     '</div>';
 }
@@ -8809,22 +8826,24 @@ function jmLgalHtml(item){
         try { v2.scrollTo({ left: (Math.round(v2.scrollLeft / w) + d) * w, behavior: "smooth" }); }
         catch (e2) { v2.scrollLeft = (Math.round(v2.scrollLeft / w) + d) * w; }
       }
+      e.stopPropagation();   /* 2026-12-23 : 사진 ◀ ▶ 화살표는 카드 상세 열기와 독립 */
       return;
     }
     var slide = t.closest(".lgal-slide");
     if (slide){
       e.preventDefault();
-      /* 2026-12-18 : 둘러보기(입장 전)에서 사진을 누르면 통합 확인 모달 → 확인 후 이 사진을 바로 크게 연다
-         (카드 클릭 = 쇼츠 상세 시트가 뒤에 함께 열리지 않도록 전파를 막는다) */
+      /* 2026-12-18 : 둘러보기(입장 전)에서 매물을 누르면 통합 확인 모달 → 확인 후 이 매물 상세를 바로 연다
+         2026-12-23 : 사진 영역을 눌러도 같은 매물 상세 모달(#jsxDetail)이 열린다 (상세 안 사진 슬라이드에서 크게 보기 가능) */
       e.stopPropagation();
       var card = slide.closest(".lcard");
       var gi = card ? parseInt(card.getAttribute("data-jm-idx"), 10) : -1;
       if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()) {
-        try { window.jmAskCode("listing", gi >= 0 ? {t:"photo", i: gi, s: slide.getAttribute("data-si")} : ""); } catch (err) {}
+        try { window.jmAskCode("listing", gi >= 0 ? {t:"detail", i: gi} : ""); } catch (err) {}
         return;
       }
       var it = (gi >= 0 && typeof LISTINGS !== "undefined") ? LISTINGS[gi] : null;
-      if (it) open(it, slide.getAttribute("data-si"));
+      if (it && typeof window.jsxDetail === "function") { try { window.jsxDetail(it); } catch (err) {} }
+      else if (it) open(it, slide.getAttribute("data-si"));
     }
   }, true);
   document.addEventListener("keydown", function(e){
@@ -8836,11 +8855,12 @@ function jmLgalHtml(item){
     var card = t.closest(".lcard");
     var gi = card ? parseInt(card.getAttribute("data-jm-idx"), 10) : -1;
     if (typeof JM_SEC !== "undefined" && !JM_SEC.isOpen()) {
-      try { window.jmAskCode("listing", gi >= 0 ? {t:"photo", i: gi, s: t.getAttribute("data-si")} : ""); } catch (err) {}
+      try { window.jmAskCode("listing", gi >= 0 ? {t:"detail", i: gi} : ""); } catch (err) {}
       return;
     }
     var it = (gi >= 0 && typeof LISTINGS !== "undefined") ? LISTINGS[gi] : null;
-    if (it) open(it, t.getAttribute("data-si"));
+    if (it && typeof window.jsxDetail === "function") { try { window.jsxDetail(it); } catch (err) {} }
+    else if (it) open(it, t.getAttribute("data-si"));
   }, true);
   document.addEventListener("scroll", function(e){
     var t = e.target;
@@ -8929,7 +8949,7 @@ function render(){
             </div>
             <span class="b-date">${item.date} 확인</span>
           </div>
-          <div class="ltitle">${(item.src && (typeof jmCoShowSrc !== "function" || jmCoShowSrc(item)))?`<span class="b-src">${item.src}</span>`:""}${item.title} · ${item.dong}</div>
+          <div class="ltitle"><span class="jm-dbadge" aria-label="상세 보기">👆 상세보기 ›</span>${(item.src && (typeof jmCoShowSrc !== "function" || jmCoShowSrc(item)))?`<span class="b-src">${item.src}</span>`:""}${item.title} · ${item.dong}</div>
           <div class="lprice">${item.price}</div>
           <div class="lspec">${item.spec}</div>
           ${lawBoxHtml(item)}
@@ -8965,13 +8985,13 @@ function renderBargains(){
   grid.innerHTML = _bargains.map((b, i) => {
     const label = `${(typeof jmCodeOf === "function" && jmCodeOf(b)) ? "[매물번호 " + jmCodeOf(b) + "] " : ""}[오늘의 급매] [${b.area}] ${b.title} ${b.dong} (${b.type} ${b.price})`;
     return `
-      <article class="bcard" data-jm-idx="${i}">
+      <article class="bcard" data-jm-idx="${i}"${(typeof jsxAttr === "function" && typeof jsxKey === "function") ? ` data-jsx-card="${jsxAttr(jsxKey(b))}"` : ""}>
         <div>
           <div class="btop">
             <span class="brank">🔥 급매 ${i + 1}</span>
             <span class="b-type ${typeClass(b.type)}">${b.type}</span>
           </div>
-          <h4>${(typeof jmCodeOf === "function" && jmCodeOf(b)) ? `<span class="b-jmcode">매물번호 ${jmCodeOf(b)}</span> ` : ""}${b.title} · ${b.dong}</h4>
+          <h4><span class="jm-dbadge" aria-label="상세 보기">👆 상세보기 ›</span>${(typeof jmCodeOf === "function" && jmCodeOf(b)) ? `<span class="b-jmcode">매물번호 ${jmCodeOf(b)}</span> ` : ""}${b.title} · ${b.dong}</h4>
           ${(typeof jmAdminSrcBadge === "function") ? jmAdminSrcBadge(b, "blk") : ""}
           <div class="bprice">${b.price}</div>
           <div class="bspec">${b.spec}</div>
@@ -12444,6 +12464,8 @@ document.addEventListener("click", function (e) {
   try { jsxYtBtnSetup(); } catch (e) {}
   /* 매물 카드의 담기 버튼은 두 번째 스크립트에 정의되므로 한 번 다시 그린다 */
   try { if (typeof render === "function") render(); } catch (e) {}
+  /* 2026-12-23 : 급매 카드(.bcard)도 데이터 속성(data-jsx-card · data-jpsm-card · data-brs-card)을 채워 다시 그린다 */
+  try { if (typeof renderBargains === "function") renderBargains(); } catch (e) {}
 })();
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") {
@@ -25569,7 +25591,11 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
       if (e && e.stopPropagation) e.stopPropagation();
       if (e && e.stopImmediatePropagation) e.stopImmediatePropagation();
       showGate(function(){
-        try { if (it && typeof window.jmGalOpen === "function") window.jmGalOpen(it, si); } catch(err){}
+        /* 2026-12-23 : 카드 사진을 눌러도 이 매물의 상세 모달(#jsxDetail)을 연다 */
+        try {
+          if (it && typeof window.jsxDetail === "function") window.jsxDetail(it);
+          else if (it && typeof window.jmGalOpen === "function") window.jmGalOpen(it, si);
+        } catch(err){}
       });
       return true;
     } catch(err){ return false; }
