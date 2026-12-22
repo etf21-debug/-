@@ -1573,6 +1573,14 @@
     grid-column:1/-1;background:linear-gradient(135deg,#0D3B34,#155A4C 70%,#0D3B34);
     color:#FFE28A;border:1px solid rgba(212,175,55,.7);font-weight:900;
   }
+  /* 🎬 매물 카드에서 바로 쇼츠 만들기 (2026-12-22 추가) */
+  .lbtn.jpsm-cardbtn{
+    grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:5px;
+    background:linear-gradient(135deg,#0D3B34,#155A4C 70%,#0D3B34);
+    color:#FFE28A;border:1.5px solid rgba(212,175,55,.85);font-weight:900;font-size:13px;
+    padding:10px 6px;font-family:inherit;-webkit-tap-highlight-color:transparent;
+  }
+  .lbtn.jpsm-cardbtn:active{transform:translateY(1px)}
   /* 매물 선택 · 목소리 (JSX2) */
   .jsx-pickbox{margin:0 0 9px;border:1px solid rgba(212,175,55,.32);border-radius:12px;background:#08261F;padding:9px}
   .jsx-pickhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:900;color:#EAF2ED;margin-bottom:7px}
@@ -1636,6 +1644,17 @@
   #jsxDetail{display:none;position:fixed;inset:0;z-index:140;background:rgba(4,17,15,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   #jsxDetail .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:#0B2E29;border-top:1.5px solid rgba(212,175,55,.6);border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));color:#EAF2ED;box-shadow:0 -12px 40px rgba(0,0,0,.5);max-width:560px;margin:0 auto}
   #jsxDetail .dh{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  /* ↩️ 목록으로 버튼 (뒤로가기 연동 — 2026-12-22) */
+  #jsxDetail .jmdb-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  #jsxDetail .jmdb-back{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid #E8CE86;background:linear-gradient(135deg,#F5E3AB,#D4AF37 62%,#A9822C);color:#08231D;font-family:inherit;font-size:13.5px;font-weight:900;letter-spacing:-.2px;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+  #jsxDetail .jmdb-back:active{transform:translateY(1px)}
+  #jsxDetail .jmdb-hint{font-size:10.5px;font-weight:700;color:#93A9A1;letter-spacing:-.2px}
+  /* ‹ 이전 매물 / 다음 매물 › 바 (현재 필터된 목록 기준 — 2026-12-22) */
+  #jsxDetail .jmnv-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 10px}
+  #jsxDetail .jmnv-btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:38px;padding:0 8px;border-radius:10px;border:1px solid rgba(212,175,55,.55);background:#0E3A33;color:#EAF2ED;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.2px;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+  #jsxDetail .jmnv-btn:active{transform:translateY(1px)}
+  #jsxDetail .jmnv-btn[disabled]{opacity:.35;cursor:default}
+  #jsxDetail .jmnv-cnt{flex:0 0 auto;min-width:66px;text-align:center;font-size:12px;font-weight:900;color:#FFE28A;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
   #jsxDetail h3{margin:0;font-size:17px;font-weight:900;letter-spacing:-.3px;line-height:1.35}
   #jsxDetail .sub{font-size:12px;font-weight:800;color:#B9CCC4;margin:4px 0 0}
   #jsxDetail .bigprice{font-size:26px;font-weight:900;color:#FFE28A;margin:10px 0 4px;letter-spacing:-.5px}
@@ -5530,12 +5549,23 @@ window.OFFICE_CONFIG = {
 <!-- JSX:DETAIL:START 매물 특징 시트 -->
 <div id="jsxDetail" onclick="if(event.target===this)jsxDetailClose()">
   <div class="sheet">
+    <!-- ↩️ 목록으로 돌아가기 (뒤로가기 연동 — 2026-12-22) -->
+    <div class="jmdb-row">
+      <button type="button" class="jmdb-back" id="jsxDBack" onclick="jsxDetailClose()" aria-label="매물 목록으로 돌아가기">← 목록으로</button>
+      <span class="jmdb-hint">휴대폰 뒤로가기 버튼도 목록으로 돌아갑니다</span>
+    </div>
     <div class="dh">
       <div>
         <h3 id="jsxDTitle">매물</h3>
         <div class="sub" id="jsxDSsub"></div>
       </div>
       <button type="button" onclick="jsxDetailClose()" style="border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 11px;font-weight:800;font-size:12.5px;cursor:pointer;">✕</button>
+    </div>
+    <!-- ‹ 이전 매물 / 다음 매물 › — 현재 필터된 목록 기준, 같은 모달에서 내용만 교체(히스토리 추가 없음) -->
+    <div class="jmnv-bar" id="jsxDNav">
+      <button type="button" class="jmnv-btn" id="jsxDNavPrev" onclick="jmDetailStep(-1)" aria-label="이전 매물 보기">‹ 이전 매물</button>
+      <span class="jmnv-cnt" id="jsxDNavCnt" aria-live="polite"></span>
+      <button type="button" class="jmnv-btn" id="jsxDNavNext" onclick="jmDetailStep(1)" aria-label="다음 매물 보기">다음 매물 ›</button>
     </div>
     <div id="jsxDSphotos"></div>
     <div class="bigprice" id="jsxDSprice"></div>
@@ -8646,6 +8676,7 @@ function render(){
           ${(typeof jsxPickBtn === "function" ? jsxPickBtn(item) : "")}
         </div>
         <div class="lactions">
+          <button class="lbtn jpsm-cardbtn" type="button" data-jpsm-idx="${LISTINGS.indexOf(item)}" data-jpsm-card="${(typeof jsxAttr === "function" && typeof jsxKey === "function") ? jsxAttr(jsxKey(item)) : ""}" onclick="event.stopPropagation(); jpsmFromCard(this)">🎬 쇼츠 만들기</button>
           <button class="lbtn lbtn-inq" type="button" onclick="inquireItem('${label.replace(/'/g,"\\'")}')">📋 이 매물 문의</button>
           <a class="lbtn lbtn-tel" href="tel:0616842220">📞 전화 문의</a>
         </div>
@@ -8682,6 +8713,7 @@ function renderBargains(){
           ${ltoolsHtml(b, true)}
         </div>
         <div class="lactions">
+          <button class="lbtn jpsm-cardbtn" type="button" data-jpsm-card="${(typeof jsxAttr === "function" && typeof jsxKey === "function") ? jsxAttr(jsxKey(b)) : ""}" onclick="event.stopPropagation(); jpsmFromCard(this)">🎬 쇼츠 만들기</button>
           <button class="lbtn jsx-sbtn" type="button" data-jsx-item="${i}">🎬 이 급매물 쇼츠</button>
           <button class="lbtn lbtn-inq" type="button" onclick="inquireItem('${label.replace(/'/g,"\\'")}')">📋 이 매물 문의</button>
           <a class="lbtn lbtn-tel" href="tel:0616842220">📞 전화 문의</a>
@@ -11881,6 +11913,7 @@ function jsxDetail(it) {
     try { inquireItem(label); } catch (e) {}
   };
   try { if (window.JM_RV && typeof window.JM_RV.paintDetail === "function") window.JM_RV.paintDetail(it); } catch (eRv) {}
+  try { if (typeof window.jmDetailPaintNav === "function") window.jmDetailPaintNav(); } catch (eNv) {}
   var d = document.getElementById("jsxDetail");
   if (d) { d.style.display = "block"; document.body.style.overflow = "hidden"; }
 }
@@ -26826,6 +26859,22 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     }
     jpsmOpenFromItem(it);
   }
+  /* 🎬 매물 카드(.lcard/.bcard)에서 바로 이 매물로 쇼츠 만들기 — 2026-12-22 */
+  function jpsmFromCard(btn) {
+    var it = null;
+    try {
+      var k = (btn && btn.getAttribute) ? String(btn.getAttribute("data-jpsm-card") || "") : "";
+      if (k && typeof window.jsxByKey === "function") it = window.jsxByKey(k);
+    } catch (e) {}
+    if (!it) {
+      try {
+        var idx = btn ? parseInt(btn.getAttribute("data-jpsm-idx"), 10) : -1;
+        if (idx >= 0 && typeof LISTINGS !== "undefined" && LISTINGS[idx]) it = LISTINGS[idx];
+      } catch (e2) {}
+    }
+    if (it) jpsmOpenFromItem(it);
+    else jpsmOpen();
+  }
 
   /* ---------- 열기 / 닫기 ---------- */
   function jpsmOpen() {
@@ -27030,6 +27079,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
   window.jpsmCopyDesc = jpsmCopyDesc;
   window.jpsmFromDetail = jpsmFromDetail;
   window.jpsmOpenFromItem = jpsmOpenFromItem;
+  window.jpsmFromCard = jpsmFromCard;
   window.JPSM = {
     open: jpsmOpen, close: jpsmClose, draw: jpsmDraw, preview: jpsmPreview, record: jpsmRecord,
     desc: jpsmDescText, ready: readyPhotos,
@@ -27039,6 +27089,257 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
 </script>
 <!-- JPSM:END -->
 
+
+
+<!-- ══════════ ‹ 이전 / 다음 매물 › 바 — 매물 상세(jsxDetail) 안에서 현재 필터된 목록 기준 이동 (2026-12-22) ══════════
+     · 같은 모달에서 내용만 바꿔 끼운다(jsxDetail(it) 재호출) → history.pushState 없음
+     · 아무리 여러 매물을 넘겨도 history 스택은 1단계 그대로 → [뒤로가기] 한 번이면 목록(스크롤 유지)으로 복귀 -->
+<script id="wp-detailnav">
+function jmDetailFiltered() {
+  try {
+    var q = String(qText || "").trim().toLowerCase();
+    var pool = publicPool().filter(function (item) { return passesBase(item, q) && pickPass(item); });
+    if (PICK.mode) pool = pool.slice().sort(function (a, b) { return pickScore(b) - pickScore(a); });
+    return jmcSortList(pool);
+  } catch (e) { return []; }
+}
+function jmDetailK(it) {
+  try { return jsxKey(it); }
+  catch (e) { return String(it && it.title || "") + "|" + String(it && it.dong || "") + "|" + String(it && it.price || ""); }
+}
+function jmDetailNavList(it) {
+  var list = null, idx = -1, i, k = jmDetailK(it);
+  var inHsz = false;
+  try { inHsz = !!(window.JMHist && JMHist.stack().indexOf("hszTableModal") >= 0); } catch (e) {}
+  if (inHsz) { try { if (window.HSZ && typeof HSZ.pool === "function") list = HSZ.pool(); } catch (e1) {} }
+  if (!list) list = jmDetailFiltered();
+  for (i = 0; i < list.length; i++) { if (list[i] === it || jmDetailK(list[i]) === k) { idx = i; break; } }
+  if (idx < 0) {
+    list = (typeof publicPool === "function") ? publicPool() : [];
+    for (i = 0; i < list.length; i++) { if (list[i] === it || jmDetailK(list[i]) === k) { idx = i; break; } }
+  }
+  return { list: list || [], idx: idx };
+}
+function jmDetailPaintNav() {
+  var bar = document.getElementById("jsxDNav"); if (!bar) return;
+  var it = (typeof jsxV !== "undefined" && jsxV) ? jsxV.detailItem : null;
+  var nv = it ? jmDetailNavList(it) : { list: [], idx: -1 };
+  if (!nv.list.length || nv.idx < 0) { bar.style.display = "none"; return; }
+  bar.style.display = "flex";
+  var c = document.getElementById("jsxDNavCnt"); if (c) c.textContent = (nv.idx + 1) + " / " + nv.list.length;
+  var p = document.getElementById("jsxDNavPrev"), n = document.getElementById("jsxDNavNext");
+  if (p) p.disabled = (nv.idx <= 0);
+  if (n) n.disabled = (nv.idx >= nv.list.length - 1);
+}
+function jmDetailStep(d) {
+  var it = (typeof jsxV !== "undefined" && jsxV) ? jsxV.detailItem : null;
+  if (!it) return;
+  var nv = jmDetailNavList(it);
+  var j = nv.idx + d;
+  if (nv.idx < 0 || j < 0 || j >= nv.list.length) return;
+  try { jsxDetail(nv.list[j]); } catch (e) { return; }   /* 같은 모달에서 내용만 교체 — history 추가 없음 */
+  try { var sh = document.querySelector("#jsxDetail .sheet"); if (sh) sh.scrollTop = 0; } catch (e2) {}
+  try { if (window.JMHist && JMHist.stack().indexOf("jsxDetail") >= 0) history.replaceState({ jmModal: "jsxDetail" }, ""); } catch (e3) {}
+}
+</script>
+
+<!-- ══════════ ↩️ 뒤로가기(목록 복귀) 히스토리 연동 — 2026-12-22 ══════════
+     · 모달이 열리면 history.pushState({ jmModal: id }) → 휴대폰/브라우저 [뒤로가기]로
+       페이지를 떠나지 않고 열린 모달만 닫으며, 보던 목록의 스크롤 위치를 그대로 지킨다.
+     · 화면의 ✕ / 닫기 / ← 목록으로 로 닫을 때는 pushState로 쌓인 히스토리 1단계를
+       history.go(-n) 로 정리해 중복 히스토리가 남지 않게 한다(무한 루프·이중 닫힘 없음).
+     · 매물 데이터(DATA)는 건드리지 않는다. -->
+<script id="wp-backnav">
+(function () {
+  "use strict";
+  if (window.JMHist) return;
+
+  /* 모달 id → 닫기 동작 (실제 닫기 함수 / 닫기 버튼 클릭 = 사용자가 ✕ 누른 것과 동일) */
+  var REG = {
+    jsxDetail:     { close: function () { if (typeof window.jsxDetailClose === "function") window.jsxDetailClose(); } },
+    jsxModal:      { close: function () { if (typeof window.jsxClose === "function") window.jsxClose(); } },
+    jpsmModal:     { close: function () { if (typeof window.jpsmClose === "function") window.jpsmClose(); } },
+    jmNdaOv:       { sel: "#jmNdaNo" },
+    cmpOv:         { sel: "#cmpClose" },
+    toolOv:        { sel: "#toolClose" },
+    hszTableModal: { sel: "#hszmClose" },
+    jmsModal:      { sel: "#jmsClose" },
+    rpOv:          { sel: "#rpClose" },
+    phxOv:         { sel: "#phxClose" },
+    vipOv:         { sel: "#vipClose" },
+    vidModal:      { sel: "#vidClose" },
+    rtModal:       { sel: "#rtClose" },
+    ichingModal:   { sel: "#ichingClose" },
+    cashCalcModal: { sel: "#jmcCashClose" },
+    alertReqModal: { sel: "#jmcAlertClose" },
+    clOv:          { sel: "#clSheetClose" },
+    rptOv:         { sel: "#rptClose" },
+    mgmOv:         { sel: "#mgmClose" },
+    j4MapOv:       { sel: "#j4MapClose" },
+    j4LoanOv:      { sel: "#j4LoanClose" },
+    j4TourOv:      { sel: "#j4TourClose" },
+    jmGalOv:       { sel: "#jmGalOv [data-gclose]" },
+    jmfAiOv:       { sel: "#jmfAiClose" },
+    jmfPop:        { sel: "#jmfPopClose" },
+    jptHugOv:      { sel: '[data-jpt-close="jptHugOv"]' },
+    jptWolOv:      { sel: '[data-jpt-close="jptWolOv"]' },
+    jptSmsOv:      { sel: '[data-jpt-close="jptSmsOv"]' }
+  };
+
+  var stack = [];          /* 열려 있는 추적 모달 id (아래 → 위) */
+  var pendingBack = 0;     /* 화면에서 닫은 뒤 정리할 히스토리 단계 */
+  var flushT = 0, restoreT = 0, selfNav = 0;
+  var savedY = 0;          /* 모달을 열기 직전 목록 스크롤 위치 */
+
+  function byId(id) { return document.getElementById(id); }
+  function nowY() { return Math.round(window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0); }
+
+  function visible(id) {
+    var el = byId(id);
+    if (!el || el.hidden) return false;
+    try {
+      var cs = window.getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden") return false;
+    } catch (e) { return false; }
+    return true;
+  }
+  function zOf(id) {
+    var el = byId(id); if (!el) return 0;
+    try { return parseInt(window.getComputedStyle(el).zIndex, 10) || 0; } catch (e) { return 0; }
+  }
+
+  function flush() {
+    flushT = 0;
+    if (pendingBack <= 0) return;
+    var n = pendingBack; pendingBack = 0;
+    selfNav = n;
+    try { history.go(-n); } catch (e) { selfNav = 0; }
+  }
+  function scheduleFlush() {
+    if (flushT) return;
+    flushT = setTimeout(flush, 0);
+  }
+
+  /* 모달을 연 동안에는 브라우저 자동 스크롤 복원을 끈다 →
+     닫힘 정리용 history.go(-n) 가 진행 중인 smooth 스크롤(문의 폼 이동 등)을 끊지 않게.
+     모달이 다 닫히면(auto) 원래대로 돌려놓는다. */
+  function setManual(on) {
+    try { if ("scrollRestoration" in history) history.scrollRestoration = on ? "manual" : "auto"; } catch (e) {}
+  }
+
+  /* html{scroll-behavior:smooth} 가 걸려 있어도 즉시 이동하는 스크롤 복원용 */
+  function setScrollInstant(y) {
+    try { window.scrollTo({ top: y, left: 0, behavior: "instant" }); }
+    catch (e) { try { window.scrollTo(0, y); } catch (e2) {} }
+  }
+
+  function restoreLater() {
+    if (restoreT) clearTimeout(restoreT);
+    var y0 = nowY();
+    restoreT = setTimeout(function () {
+      restoreT = 0;
+      if (stack.length) return;                 /* 이어서 다른 모달이 열렸으면 그대로 둔다 */
+      var cur = nowY();
+      if (Math.abs(cur - y0) < 2 && Math.abs(cur - savedY) >= 2) {
+        setScrollInstant(savedY);
+      }
+      setManual(false);
+    }, 60);
+  }
+
+  /* 사용자가 누른 뒤로가기: 브라우저가 되돌린 스크롤을 보던 목록 위치(savedY)로 고정 */
+  function enforceScroll() {
+    if (stack.length) return;
+    try { if (Math.abs(nowY() - savedY) >= 2) setScrollInstant(savedY); } catch (e) {}
+  }
+  function enforceLater() {
+    try { requestAnimationFrame(enforceScroll); } catch (e) {}
+    setTimeout(enforceScroll, 80);
+    setTimeout(enforceScroll, 250);
+    setTimeout(function () { enforceScroll(); if (!stack.length) setManual(false); }, 500);
+  }
+
+  function onOpen(id) {
+    if (stack.indexOf(id) >= 0) return;
+    if (!stack.length) { savedY = nowY(); setManual(true); }
+    stack.push(id);
+    try {
+      if (pendingBack > 0) { pendingBack--; history.replaceState({ jmModal: id }, ""); }
+      else { history.pushState({ jmModal: id }, ""); }
+    } catch (e) {}
+  }
+
+  function onClose(id) {
+    var i = stack.indexOf(id);
+    if (i < 0) return;
+    var top = (i === stack.length - 1);
+    stack.splice(i, 1);
+    if (!top) return;
+    var st = null; try { st = history.state; } catch (e) {}
+    if (st && st.jmModal === id) { pendingBack++; scheduleFlush(); }
+    if (!stack.length) restoreLater();
+  }
+
+  function closeTop(id) {
+    var r = REG[id]; if (!r) return;
+    try {
+      if (r.close) { r.close(); return; }
+      var el = r.sel ? document.querySelector(r.sel) : null;
+      if (el) { el.click(); return; }
+      var m = byId(id);
+      if (m) { m.hidden = true; if (m.style.display) m.style.display = "none"; }
+    } catch (e) {}
+  }
+
+  function sync() {
+    var i;
+    /* 1) 추적 중인데 안 보이게 된 모달 → 닫힘 처리 */
+    for (i = stack.length - 1; i >= 0; i--) {
+      if (!visible(stack[i])) onClose(stack[i]);
+    }
+    /* 2) 새로 보이게 된 모달 → z-index 오름차순으로 열림 처리 */
+    var news = [];
+    for (var id in REG) {
+      if (stack.indexOf(id) < 0 && visible(id)) news.push(id);
+    }
+    if (!news.length) return;
+    if (news.length > 1) news.sort(function (a, b) { return zOf(a) - zOf(b); });
+    for (i = 0; i < news.length; i++) onOpen(news[i]);
+  }
+
+  /* 휴대폰/브라우저 뒤로가기 → 페이지 이탈 대신 열린 모달만 닫기 */
+  window.addEventListener("popstate", function (e) {
+    var want = null;
+    try { if (e && e.state && typeof e.state === "object" && e.state.jmModal) want = String(e.state.jmModal); } catch (err) {}
+    var keep = want ? stack.lastIndexOf(want) : -1;
+    var own = selfNav > 0;
+    if (own) selfNav = 0;
+    for (var i = stack.length - 1; i > keep; i--) {
+      var id = stack[i];
+      stack.splice(i, 1);       /* 먼저 빼서 닫힘 관찰이 다시 history 를 건드리지 않게 */
+      closeTop(id);
+    }
+    if (!stack.length) {
+      if (own) restoreLater();  /* 화면 닫기 정리용 go(-n) — 뒤따르는 앱 스크롤(문의 이동 등)은 그대로 둔다 */
+      else enforceLater();      /* 사용자가 누른 뒤로가기 — 보던 목록 스크롤 위치 고정 */
+    }
+  });
+
+  var mo = new MutationObserver(function (recs) {
+    for (var i = 0; i < recs.length; i++) {
+      var t = recs[i].target;
+      if (t && t.nodeType === 1 && t.id && REG[t.id]) { sync(); return; }
+    }
+  });
+  if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ["hidden", "style", "class"], subtree: true });
+
+  /* 새로고침으로 모달 흔적이 남은 히스토리 상태에서 시작하면 정리(모달은 화면에 없음) */
+  try { if (history.state && history.state.jmModal) history.replaceState(null, "", location.pathname + location.search + location.hash); } catch (e) {}
+  try { if (!stack.length) setManual(false); } catch (e) {}
+
+  window.JMHist = { stack: function () { return stack.slice(); }, open: onOpen, close: onClose, sync: sync };
+})();
+</script>
 
 </body>
 </html>
