@@ -2417,6 +2417,516 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
   </section>
 
   <!-- 🏢 중흥 분양판 하위 그룹 : 일반 고객 화면에서 제거(2026-12-18) — 관리자 모드(🔑 PIN 확인) 패널 전용, 아래 UMADM 영역에서만 관리 -->
+
+  <!-- ══════════ 🧰 분양상담사 전용 도구함 (롤플레잉 9선 · 문자·블로그 초안 1분 생성) — 2026-12-23 ══════════
+       · 고객 상단 화면과 완전히 분리 — 맨 아래(푸터 바로 위)에 기본 '접힘' 상태로만 존재
+       · 2026.4.24 입주자모집공고 기준 사실만 사용 · 시세 차익·수익 보장 표현 금지 -->
+  <style id="salesToolboxStyle">
+    /* ══════════ 🧰 분양상담사 전용 도구함 (2026-12-23) ══════════ */
+    .stbx-sec{padding:16px 0 26px}
+    .stbx{background:linear-gradient(160deg,#0D3B34 0%,#0B3B2E 46%,#062019 100%);border:1.5px solid rgba(212,175,55,.55);border-radius:18px;
+      box-shadow:0 18px 40px -24px rgba(8,41,35,.65);color:#EAF0EC;overflow:hidden}
+    .stbx > summary{list-style:none;display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+    .stbx > summary::-webkit-details-marker{display:none}
+    .stbx > summary:focus-visible{outline:2px solid #D4AF37;outline-offset:-2px}
+    .stbx-ico{flex:0 0 38px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+      background:linear-gradient(145deg,#FBEAAD,#D4AF37);border:1px solid rgba(255,255,255,.4);box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+    .stbx-sumtx{flex:1;min-width:0;text-align:left}
+    .stbx-sumtx b{display:block;font-size:14px;font-weight:900;letter-spacing:-.03em;color:#FFF4D2;line-height:1.3}
+    .stbx-sumtx small{display:block;margin-top:2px;font-size:11.2px;font-weight:700;color:#B9CCC4;line-height:1.4;word-break:keep-all}
+    .stbx-sumgo{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#082923;background:linear-gradient(145deg,#FBEAAD,#D4AF37);border-radius:999px;padding:7px 10px;white-space:nowrap}
+    .stbx-sumgo::after{content:"펼치기 ▾"}
+    .stbx[open] .stbx-sumgo::after{content:"접기 ▴"}
+    .stbx[open] > summary{border-bottom:1px solid rgba(212,175,55,.28)}
+    .stbx-body{padding:11px 11px 13px}
+    .stbx-tabs{display:flex;gap:6px;margin:1px 0 10px}
+    .stbx-tabs button{flex:1 1 0;min-width:0;font-family:inherit;cursor:pointer;border:1.5px solid rgba(212,175,55,.34);background:rgba(255,255,255,.05);color:#D5E2DC;border-radius:12px;padding:9px 6px;font-size:12.4px;font-weight:900;letter-spacing:-.03em;line-height:1.25}
+    .stbx-tabs button small{display:block;font-size:10.5px;font-weight:700;color:#9FB7AD;margin-top:1px}
+    .stbx-tabs button.on{background:linear-gradient(145deg,#FBEAAD,#D4AF37);border-color:#F1D79B;color:#082923}
+    .stbx-tabs button.on small{color:#0B3B2E;opacity:.82}
+    .stbx-panel[hidden]{display:none}
+    .stbx-note{margin:0 0 9px;font-size:11.4px;line-height:1.55;color:#9DB5AC;word-break:keep-all}
+    .stbx-note b{color:#E8CE86}
+    .stbx-card{background:rgba(255,255,255,.055);border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:11px 11px 10px;margin:0 0 9px}
+    .stbx-card:last-child{margin-bottom:0}
+    .stbx-q{display:flex;gap:7px;align-items:flex-start;margin:0 0 5px}
+    .stbx-no{flex:0 0 auto;width:21px;height:21px;border-radius:7px;background:linear-gradient(145deg,#FBEAAD,#D4AF37);color:#082923;font-size:11.5px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+    .stbx-q h3{margin:0;font-size:14px;font-weight:900;letter-spacing:-.03em;line-height:1.38;color:#FFF4D2;word-break:keep-all}
+    .stbx-emp{margin:0 0 7px;font-size:12.2px;line-height:1.55;color:#B9CCC4;word-break:keep-all}
+    .stbx-emp b{color:#E8CE86;font-weight:900}
+    .stbx-ans{background:rgba(4,24,19,.55);border:1px solid rgba(212,175,55,.22);border-left:3px solid #D4AF37;border-radius:10px;padding:9px 10px}
+    .stbx-lbl{display:inline-block;font-size:10.8px;font-weight:900;letter-spacing:.02em;color:#F1D79B;margin-bottom:3px}
+    .stbx-ans p{margin:0;font-size:12.6px;line-height:1.7;color:#E9EFEA;word-break:keep-all;overflow-wrap:anywhere}
+    .stbx-ans p b{color:#F6DF9A;font-weight:900}
+    .stbx-ansfoot{display:flex;justify-content:flex-end;margin-top:7px}
+    .stbx-copy{font-family:inherit;cursor:pointer;border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.14);color:#F6DF9A;border-radius:999px;padding:6px 11px;font-size:11.4px;font-weight:900;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+    .stbx-copy:active{transform:translateY(1px)}
+    .stbx-copy.done{background:linear-gradient(145deg,#FBEAAD,#D4AF37);color:#082923;border-color:#F1D79B}
+    .stbx-ban{margin:8px 0 0;padding-top:7px;border-top:1px dashed rgba(212,175,55,.26);font-size:11.4px;line-height:1.55;color:#F0B9AC;word-break:keep-all}
+    .stbx-ban b{color:#F7C9B8;font-weight:900}
+    .stbx-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+    .stbx-link{display:inline-flex;align-items:center;font-size:11.3px;font-weight:900;color:#F6DF9A;text-decoration:underline;text-underline-offset:2px;border:1px solid rgba(212,175,55,.5);background:rgba(212,175,55,.1);border-radius:999px;padding:6px 10px;line-height:1.25}
+    .stbx-link:active{transform:translateY(1px)}
+    .stbx-foot{margin:9px 0 0;font-size:10.9px;line-height:1.6;color:#8FA9A0;word-break:keep-all}
+    /* ── ② 초안 생성기 ── */
+    .stbx-f{display:block;margin:0 0 9px;min-width:0}
+    .stbx-f > span, .stbx-f legend, .stbx-checks legend{display:block;font-size:11.6px;font-weight:900;color:#E8CE86;margin-bottom:4px;letter-spacing:-.01em;padding:0}
+    .stbx-f small{font-weight:700;color:#8FA9A0;font-size:10.8px}
+    .stbx-f input[type=text]{width:100%;min-width:0;box-sizing:border-box;font-family:inherit;font-size:13.5px;font-weight:700;padding:10px 11px;border-radius:10px;border:1px solid rgba(212,175,55,.4);background:#FFFDF7;color:#12251E}
+    .stbx-f input[type=text]:focus{border-color:#D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.25);background:#fff}
+    .stbx-checks{border:0;padding:0;margin:0 0 9px;min-width:0}
+    .stbx-chkgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .stbx-chk{display:flex;align-items:flex-start;gap:6px;background:rgba(255,255,255,.055);border:1px solid rgba(212,175,55,.26);border-radius:10px;padding:7px 8px;font-size:11.5px;font-weight:800;line-height:1.35;color:#DDE8E3;word-break:keep-all;cursor:pointer}
+    .stbx-chk input{flex:0 0 auto;width:16px;height:16px;margin:1px 0 0;accent-color:#D4AF37;cursor:pointer}
+    .stbx-chk:has(input:checked){background:rgba(212,175,55,.2);border-color:#D4AF37;color:#FFF4D2}
+    .stbx-chips{display:flex;gap:6px}
+    .stbx-chips button{flex:1 1 0;font-family:inherit;cursor:pointer;border:1.5px solid rgba(212,175,55,.34);background:rgba(0,0,0,.18);color:#D5E2DC;border-radius:999px;padding:8px 6px;font-size:12.6px;font-weight:900;-webkit-tap-highlight-color:transparent}
+    .stbx-chips button.on{background:linear-gradient(145deg,#FBEAAD,#D4AF37);border-color:#F1D79B;color:#082923}
+    .stbx-genbtn{width:100%;font-family:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 10px;font-size:14px;font-weight:900;letter-spacing:-.02em;color:#082923;
+      background:linear-gradient(145deg,#FBEAAD,#E3C25A 55%,#D4AF37);box-shadow:0 12px 22px -16px rgba(212,175,55,.8);-webkit-tap-highlight-color:transparent}
+    .stbx-genbtn:active{transform:translateY(1px)}
+    .stbx-genmsg{margin:7px 0 0;font-size:11.4px;font-weight:800;color:#F1D79B;min-height:16px;line-height:1.4}
+    .stbx-out{margin-top:12px;display:grid;gap:9px}
+    .stbx-outbox{background:rgba(4,24,19,.55);border:1px solid rgba(212,175,55,.28);border-radius:12px;padding:9px 10px}
+    .stbx-outh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+    .stbx-outh b{font-size:12.2px;font-weight:900;color:#FFF4D2;letter-spacing:-.02em}
+    .stbx-pre{margin:0;font-family:inherit;font-size:12.2px;line-height:1.68;color:#E9EFEA;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-height:340px;overflow:auto;-webkit-user-select:text;user-select:text}
+    @media (max-width:350px){
+      .stbx-ico{flex-basis:34px;width:34px;height:34px;font-size:17px}
+      .stbx-sumtx b{font-size:13px}
+      .stbx-sumgo{padding:6px 8px;font-size:10.8px}
+      .stbx-q h3{font-size:13.2px}
+    }
+    @media print{.stbx-sec{display:none !important}}
+  </style>
+  <section id="salesToolbox" class="stbx-sec" aria-labelledby="stbxTitle">
+    <div class="wrap">
+      <details class="stbx" id="stbxDetails">
+        <summary class="stbx-sum">
+          <span class="stbx-ico" aria-hidden="true">🧰</span>
+          <span class="stbx-sumtx">
+            <b id="stbxTitle">🧰 분양상담사 전용 도구함</b>
+            <small>고객 화면 방해 X · 반론 9선 롤플레잉 · 문자·블로그 초안 1분 생성</small>
+          </span>
+          <span class="stbx-sumgo" aria-hidden="true"></span>
+        </summary>
+        <div class="stbx-body">
+          <div class="stbx-tabs" role="tablist" aria-label="분양상담사 전용 도구">
+            <button type="button" id="stbxTab1" role="tab" aria-selected="true" aria-controls="stbxP1" class="on">① 반론 응대 연습<small>단골 질문 9선</small></button>
+            <button type="button" id="stbxTab2" role="tab" aria-selected="false" aria-controls="stbxP2" tabindex="-1">② 초안 1분 생성기<small>문자·블로그</small></button>
+          </div>
+
+          <!-- ① 롤플레잉 9선 -->
+          <div class="stbx-panel" id="stbxP1" role="tabpanel" aria-labelledby="stbxTab1">
+            <p class="stbx-note">📌 <b>2026.4.24 입주자모집공고 기준 사실</b>만으로 답합니다. 공인중개사는 시세 차익·수익을 약속하지 않으며, 아래 <b>⚠️ 피해야 할 표현</b>은 절대 쓰지 않습니다. 인구·입주·경기 숫자는 지어내지 않고 <b>공식 확인 링크(행안부·KOSIS·부동산지인)</b>로 고객 앞에서 직접 열어 보여 주세요.</p>
+
+            <article class="stbx-card">
+              <div class="stbx-q"><span class="stbx-no">1</span><h3>계약금 1,000만 원 외 추가 비용이 왕창 드는 거 아닌가요?</h3></div>
+              <p class="stbx-emp"><b>공감 </b><span class="stbx-emp-t">초기 비용이 생각보다 많이 나올까 봐 걱정되시는 마음 충분히 이해합니다.</span></p>
+              <div class="stbx-ans">
+                <span class="stbx-lbl">✅ 법규 안전 핵심 답변</span>
+                <p class="stbx-ans-t">계약금은 <b>1,000만 원 정액</b>으로, 계약할 때 1,000만 원을 내면 <b>입주까지 추가 계약금은 없습니다</b>. 다만 계약 시 <b>발코니 확장비의 20%(84㎡ 기준 1,600,000원)</b>와 <b>인지세(84㎡ 기준 75,000원·공급가 구간에 따라 달라질 수 있음)</b>가 별도로 들며, 84㎡ 기준 계약 시 초기 비용은 <b>약 1,167만 5,000원</b>입니다. 중도금 60%는 6회 분납이고, 계약금 납부 후 1~6회차 중도금 대출 시 <b>무이자 조건 융자 알선 예정</b>입니다(2026.4.24 입주자모집공고 기준·지정 금융기관 대출 알선 시). 유상옵션·취득세·등기비용은 별도입니다.</p>
+                <div class="stbx-ansfoot"><button type="button" class="stbx-copy" data-copy="card">📋 답변 복사</button></div>
+              </div>
+              <p class="stbx-ban"><b>⚠️ 피해야 할 표현</b> · ‘추가 비용은 전혀 없다’ · ‘1,000만 원이면 계약 끝’처럼 단정하는 표현</p>
+            </article>
+
+            <article class="stbx-card">
+              <div class="stbx-q"><span class="stbx-no">2</span><h3>중도금 60% 무이자, 진짜 조건이 뭔가요?</h3></div>
+              <p class="stbx-emp"><b>공감 </b><span class="stbx-emp-t">‘무이자’라는 말만 믿었다가 조건이 다르면 곤란하시겠죠.</span></p>
+              <div class="stbx-ans">
+                <span class="stbx-lbl">✅ 법규 안전 핵심 답변</span>
+                <p class="stbx-ans-t">중도금 60%는 <b>6회 분납</b>이고, <b>계약금 1,000만 원을 납부한 뒤 1~6회차 중도금 대출 시 무이자 조건으로 융자 알선 예정</b>입니다(2026.4.24 입주자모집공고 기준). <b>지정 금융기관 대출을 알선해 드리는 방식</b>이며, <b>보증수수료·인지세는 계약자 부담</b>입니다. 대출 심사·한도·금융기관에 따라 조건이 달라지고, 대출이 안 되거나 한도가 부족하면 계약자가 현금으로 납부해야 합니다. <b>대출 한도는 개인 조건에 따라 다릅니다.</b></p>
+                <div class="stbx-ansfoot"><button type="button" class="stbx-copy" data-copy="card">📋 답변 복사</button></div>
+              </div>
+              <p class="stbx-ban"><b>⚠️ 피해야 할 표현</b> · ‘누구나 무이자 확정’ · ‘심사 없이 100% 대출’ · ‘평생 이자 0원’</p>
+            </article>
+
+            <article class="stbx-card">
+              <div class="stbx-q"><span class="stbx-no">3</span><h3>전매제한은 언제 풀리나요?</h3></div>
+              <p class="stbx-emp"><b>공감 </b><span class="stbx-emp-t">언제까지 묶여 있고 언제부터 매매할 수 있는지가 궁금하신 거 당연합니다.</span></p>
+              <div class="stbx-ans">
+                <span class="stbx-lbl">✅ 법규 안전 핵심 답변</span>
+                <p class="stbx-ans-t">전매제한은 <b>입주자로 선정된 날(당첨자 발표일)부터 1년</b>입니다. 2026.4.24 입주자모집공고 기준 <b>A3BL은 2026.5.14 → 2027.5.14 이후</b>, <b>A4BL은 2026.5.15 → 2027.5.15 이후</b> 전매 제한 해제 예정입니다. 실제 일정은 <b>변동될 수 있고</b>, 잔여 세대·선착순 계약자의 전매 가능 시점은 계약 전 분양사무실에서 확인하셔야 합니다. 분양권 매매 중개는 장미공인중개사사무소(등록번호 46130-2022-00047)에서 진행합니다.</p>
+                <div class="stbx-ansfoot"><button type="button" class="stbx-copy" data-copy="card">📋 답변 복사</button></div>
+              </div>
+              <p class="stbx-ban"><b>⚠️ 피해야 할 표현</b> · ‘2027년 5월이면 누구나 바로 판다’ · ‘단기 차익 보장’</p>
+            </article>
+
+            <article class="stbx-card">
+              <div class="stbx-q"><span class="stbx-no">4</span><h3>2029년 입주 전 자금 계획이 부담돼요</h3></div>
+              <p class="stbx-emp"><b>공감 </b><span class="stbx-emp-t">입주 때 목돈이 가장 걱정되시는 마음 충분히 이해합니다.</span></p>
+              <div class="stbx-ans">
+                <span class="stbx-lbl">✅ 법규 안전 핵심 답변</span>
+                <p class="stbx-ans-t">입주 시기는 <b>2029년 4월(A4블록)·6월(A3블록)</b> 예정입니다. 계약금은 <b>1,000만 원 정액</b>으로 입주까지 추가 계약금이 없고, <b>중도금 60%는 6회 분납</b>이라 목돈이 한꺼번에 들지 않고 기간에 나눠 분산됩니다. 잔금은 입주 시에 분양가에서 계약금·중도금을 뺀 나머지를 내시면 됩니다. 다만 대출 조건·한도는 개인 상황과 금융기관에 따라 달라지므로, 무리한 계획보다 여유 있게 상담해 드리겠습니다.</p>
+                <div class="stbx-ansfoot"><button type="button" class="stbx-copy" data-copy="card">📋 답변 복사</button></div>
+              </div>
+              <p class="stbx-ban"><b>⚠️ 피해야 할 표현</b> · ‘잔금 대출은 무조건 나온다’ · ‘월 부담 0원’ · ‘돈 안 들고 입주’</p>
+            </article>
+
+            <article class="stbx-card">
+              <div class="stbx-q"><span class="stbx-no">5</span><h3>모델하우스 가면 계약하라고 잡을까 봐 부담스러워요</h3></div>
+              <p class="stbx-emp"><b>공감 </b><span class="stbx-emp-t">첫 방문 전에 부담 느끼시는 거 정말 자연스러운 마음입니다.</span></p>
+              <div class="stbx-ans">
+                <span class="stbx-lbl">✅ 법규 안전 핵심 답변</span>
+                <p class="stbx-ans-t"><b>편하게 설명만 듣고 나오셔도 괜찮습니다.</b> 방문 전에 <b>‘유옥 팀장’을 지명</b>해 주시면 부담 없는 브리핑으로 안내해 드립니다. 계약 여부는 고객님의 선택이며, 견본주택은 여수시 웅천동 1807-3번지에 있습니다. 방문·상담 완료 고객께는 다이소 1만 원 기프트카드를 드립니다(1인 1회·현장 재고 소진 시 동등 혜택).</p>
+                <div class="stbx-ansfoot"><button type="button" class="stbx-copy" data-copy="card">📋 답변 복사</button></div>
+              </div>
+              <p class="stbx-ban"><b>⚠️ 피해야 할 표현</b> · ‘오늘 안 하면 혜택 없어요’ · ‘방문하면 계약 필수’ 같은 압박 표현</p>
+            </article>
+
+            <article class="stbx-card">
+              <div class="stbx-q"><span class="stbx-no">6</span><h3>가격이 비싸다</h3></div>
+              <p class="stbx-emp"><b>공감 </b><span class="stbx-emp-t">최근 원자재·공사비가 많이 올라서 아파트 가격이 부담스러우신 거 충분히 이해합니다.</span></p>
+              <div class="stbx-ans">
+                <span class="stbx-lbl">✅ 법규 안전 핵심 답변</span>
+                <p class="stbx-ans-t">이 단지는 <b>분양가 상한제</b>가 적용된 단지로, <b>84㎡ 기준 3억 9,250만 원부터</b>입니다(2026.4.24 입주자모집공고·공고 최저가). 분양가 상한제는 택지비·공사비 등 원가를 기준으로 분양가를 정하는 제도여서, 최근 <b>원자재·공사비 상승</b> 흐름이 반영될 수밖에 없는 구조입니다. 주변 시세와 비교는 <b>국토교통부 실거래가 공개시스템 같은 공개 자료</b>로 직접 확인해 보시길 권해드립니다. 초기 부담이 걱정되시면 <b>계약금 1,000만 원 정액(입주까지)</b>과 <b>중도금 60% 6회 무이자*(지정 금융기관 대출 알선 시)</b> 구조를 함께 안내해 드립니다.</p>
+                <div class="stbx-ansfoot"><button type="button" class="stbx-copy" data-copy="card">📋 답변 복사</button></div>
+              </div>
+              <p class="stbx-ban"><b>⚠️ 피해야 할 표현</b> · ‘오르는 게 확실하다’ · ‘시세 차익 확정’ · ‘주변보다 무조건 싸다’ 같은 투자 수익 보장 표현</p>
+            </article>
+
+            <article class="stbx-card">
+              <div class="stbx-q"><span class="stbx-no">7</span><h3>여수 인구가 준다</h3></div>
+              <p class="stbx-emp"><b>공감 </b><span class="stbx-emp-t">지방 도시 인구 감소 걱정은 실제로 충분히 공감되는 부분입니다.</span></p>
+              <div class="stbx-ans">
+                <span class="stbx-lbl">✅ 법규 안전 핵심 답변</span>
+                <p class="stbx-ans-t"><b>총인구</b>와 <b>집이 필요한 세대수</b>는 따로 봐야 합니다. 1~2인 가구 증가·분가·노후 구축 이탈로 <b>총인구가 줄어도 세대수는 다르게 움직일 수</b> 있습니다. 인구 변화는 신생아 수와 사망자 수의 차이인 <b>자연감소</b>와 전입·전출 같은 <b>사회적 이동</b>으로 나눠 봐야 하고, 전국 공통의 저출생·고령화(자연감소)가 총인구 하락을 키우지만 <b>부동산 실수요는 세대수·신축 교체 수요·경제활동 연령 이동</b>으로 봐야 합니다. 여수↔순천 신대지구 이동은 신축·학군·정주여건을 따른 <b>생활권 유출</b>이자 더 나은 주거로 옮겨 가려는 <b>주거 상향 이동 수요</b>의 단면입니다. 이 단지는 <b>A3 1,095세대 + A4 584세대 = 총 1,679세대(21개동)</b>·주차 <b>A3 1.59대 / A4 1.54대</b>입니다. 숫자는 아래 공식 사이트에서 직접 확인해 보여 드리겠습니다.</p>
+                <div class="stbx-links">
+                  <a class="stbx-link" href="https://jumin.mois.go.kr/" target="_blank" rel="noopener noreferrer">🏛️ 행안부 주민등록 인구·세대현황</a>
+                  <a class="stbx-link" href="https://kosis.kr/" target="_blank" rel="noopener noreferrer">📊 통계청 KOSIS</a>
+                </div>
+                <div class="stbx-ansfoot"><button type="button" class="stbx-copy" data-copy="card">📋 답변 복사</button></div>
+              </div>
+              <p class="stbx-ban"><b>⚠️ 피해야 할 표현</b> · ‘인구가 줄어도 여기는 오를 수밖에 없다’ · ‘통계로 증명된 수요’ 같은 과장·단정 · 출처 없는 인구·세대 숫자</p>
+            </article>
+
+            <article class="stbx-card">
+              <div class="stbx-q"><span class="stbx-no">8</span><h3>여수에 아파트 많다</h3></div>
+              <p class="stbx-emp"><b>공감 </b><span class="stbx-emp-t">요즘 여수에 새 아파트 입주와 매물이 많아 고민되시는 거 압니다.</span></p>
+              <div class="stbx-ans">
+                <span class="stbx-lbl">✅ 법규 안전 핵심 답변</span>
+                <p class="stbx-ans-t">입주 물량과 매물이 많은 건 사실입니다. 다만 <b>단기 입주 몰림(과잉 체감)</b>과 <b>입주 시점(2029년 예정) 이후의 공급 흐름</b>은 다릅니다. 고객 앞에서 <b>부동산지인 ‘수요·입주’ 그래프</b>를 직접 열어 여수 수요와 입주(공급) 시점을 숫자로 비교해 보시길 권해드립니다. 그 위에 ① <b>연식</b> — 분양가 상한제가 적용된 신축 ② <b>주차</b> — A3 1.59대 / A4 1.54대(총 1,741대) ③ <b>단지 규모</b> — A3 1,095세대 + A4 584세대 = 총 1,679세대·21개동·지상 1~25층 ④ <b>분양가</b> — 84㎡ 3억 9,250만 원부터(2026.4.24 입주자모집공고 기준)를 비교 기준으로 삼아 보세요.</p>
+                <div class="stbx-links">
+                  <a class="stbx-link" href="https://aptgin.com/home/gin05/gin0501" target="_blank" rel="noopener noreferrer">📈 부동산지인 수요·입주 실시간 비교</a>
+                </div>
+                <div class="stbx-ansfoot"><button type="button" class="stbx-copy" data-copy="card">📋 답변 복사</button></div>
+              </div>
+              <p class="stbx-ban"><b>⚠️ 피해야 할 표현</b> · ‘여수에서 여기보다 좋은 아파트는 없다’ · ‘무조건 여기가 낫다’ 같은 단정 · 출처 없는 입주 물량 숫자</p>
+            </article>
+
+            <article class="stbx-card">
+              <div class="stbx-q"><span class="stbx-no">9</span><h3>여수 경기가 좋지 않다</h3></div>
+              <p class="stbx-emp"><b>공감 </b><span class="stbx-emp-t">지역 경기 체감이 어려우신 점 충분히 공감합니다.</span></p>
+              <div class="stbx-ans">
+                <span class="stbx-lbl">✅ 법규 안전 핵심 답변</span>
+                <p class="stbx-ans-t">지역 경기 체감이 어려우신 점 충분히 공감합니다. 여수산단 <b>석유화학</b>은 글로벌 유가·수급·중국 증설 등에 따라 <b>하강·구조조정·회복 사이클이 반복되는 경기민감 장치산업</b>입니다. 현재 업황 부진은 <b>사실로 인정</b>하고, <b>무리한 투자 권유나 ‘반등 보장’ 같은 확정 표현은 드리지 않습니다.</b> 대신 단기 경기 저점 체감 시기에 <b>초기 현금 1,000만 원 정액(입주까지)</b>과 <b>중도금 60% 6회 무이자*</b>(지정 금융기관 대출 알선 시)로 부담을 낮추고, <b>2029년 4월(A4)·6월(A3) 입주까지 시간 여유를 갖는 실거주·갈아타기 선택</b>을 차분히 검토해 보시길 권해드립니다.</p>
+                <div class="stbx-links">
+                  <a class="stbx-link" href="https://aptgin.com/home/gin05/gin0501" target="_blank" rel="noopener noreferrer">📈 부동산지인 수요·입주 실시간 비교</a>
+                  <a class="stbx-link" href="https://kosis.kr/" target="_blank" rel="noopener noreferrer">📊 통계청 KOSIS</a>
+                </div>
+                <div class="stbx-ansfoot"><button type="button" class="stbx-copy" data-copy="card">📋 답변 복사</button></div>
+              </div>
+              <p class="stbx-ban"><b>⚠️ 피해야 할 표현</b> · ‘경기가 나빠도 이곳은 반등 확정’ · ‘지금 안 사면 후회’ · 수익률 약속</p>
+            </article>
+
+            <p class="stbx-foot">* 중도금 무이자는 계약금 1,000만 원 납부 후 <b>지정 금융기관 대출 알선 시</b> 조건이며, 대출 심사·한도·금융기관에 따라 달라집니다. 모든 수치는 2026.4.24 입주자모집공고 기준이고 조건·일정은 변동될 수 있습니다.</p>
+          </div>
+
+          <!-- ② 초안 1분 생성기 -->
+          <div class="stbx-panel" id="stbxP2" role="tabpanel" aria-labelledby="stbxTab2" hidden>
+            <p class="stbx-note">📝 고객과 통화·상담한 내용을 고르고 누르면 <b>① 고객 발송용 문자</b>와 <b>② 네이버 블로그·밴드 초안</b>이 바로 만들어집니다. 입력은 이 브라우저에서만 처리되고 서버로 전송되지 않습니다.</p>
+
+            <label class="stbx-f" for="stbxName"><span>고객명 <small>선택</small></span>
+              <input type="text" id="stbxName" maxlength="20" placeholder="예: 김○○" autocomplete="off">
+            </label>
+
+            <div class="stbx-f">
+              <span id="stbxUnitLbl">관심 평형</span>
+              <div class="stbx-chips" id="stbxUnit" role="group" aria-labelledby="stbxUnitLbl">
+                <button type="button" data-v="84" class="on" aria-pressed="true">84㎡</button>
+                <button type="button" data-v="109" aria-pressed="false">109㎡</button>
+                <button type="button" data-v="135" aria-pressed="false">135㎡</button>
+              </div>
+            </div>
+
+            <fieldset class="stbx-checks">
+              <legend>고객 걱정 <small>9선 중 해당 항목 모두 선택</small></legend>
+              <div class="stbx-chkgrid">
+                <label class="stbx-chk"><input type="checkbox" data-c="1"><span>추가 비용 부담</span></label>
+                <label class="stbx-chk"><input type="checkbox" data-c="2"><span>중도금 무이자 조건</span></label>
+                <label class="stbx-chk"><input type="checkbox" data-c="3"><span>전매제한 시점</span></label>
+                <label class="stbx-chk"><input type="checkbox" data-c="4"><span>2029년 입주 자금</span></label>
+                <label class="stbx-chk"><input type="checkbox" data-c="5"><span>모델하우스 방문 부담</span></label>
+                <label class="stbx-chk"><input type="checkbox" data-c="6"><span>가격이 비싸다</span></label>
+                <label class="stbx-chk"><input type="checkbox" data-c="7"><span>여수 인구가 준다</span></label>
+                <label class="stbx-chk"><input type="checkbox" data-c="8"><span>여수에 아파트 많다</span></label>
+                <label class="stbx-chk"><input type="checkbox" data-c="9"><span>여수 경기가 좋지 않다</span></label>
+              </div>
+            </fieldset>
+
+            <label class="stbx-f" for="stbxMemo"><span>한 줄 메모 <small>선택</small></span>
+              <input type="text" id="stbxMemo" maxlength="120" placeholder="예: 토요일 오전 방문 희망 · 10층대 희망">
+            </label>
+
+            <button type="button" class="stbx-genbtn" id="stbxGenBtn">✨ 문자·블로그 초안 1분 생성</button>
+            <p class="stbx-genmsg" id="stbxGenMsg" aria-live="polite"></p>
+
+            <div class="stbx-out">
+              <div class="stbx-outbox">
+                <div class="stbx-outh"><b>① 고객 발송용 문자 초안</b><button type="button" class="stbx-copy" data-copy="sms">📋 복사</button></div>
+                <pre class="stbx-pre" id="stbxSmsOut"></pre>
+              </div>
+              <div class="stbx-outbox">
+                <div class="stbx-outh"><b>② 네이버 블로그·밴드용 초안</b><button type="button" class="stbx-copy" data-copy="blog">📋 복사</button></div>
+                <pre class="stbx-pre" id="stbxBlogOut"></pre>
+              </div>
+            </div>
+            <p class="stbx-foot">※ 두 초안 모두 <b>장미공인중개사사무소 · 대표 유옥 · 등록번호 46130-2022-00047 · 유옥 팀장 010-4605-2925 · 061-684-2220</b>, 슬로건 <b>AI 공부하고 활용하는 여수장미부동산 061.684.2220</b>, <b>2026.4.24 입주자모집공고 기준</b> 표기를 자동으로 넣습니다. 보내기 전 사실관계와 일정은 한 번 더 확인하세요.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+  <script id="salesToolboxScript">
+  /* ══════════ 🧰 분양상담사 전용 도구함 — 탭 · 복사 · 초안 생성기 (2026-12-23) ══════════ */
+  (function(){
+    "use strict";
+    var sec = document.getElementById("salesToolbox");
+    if (!sec) return;
+
+    /* ?p= 파트너·하위그룹 모드에서는 숨김 — 법정 표기가 장미공인중개사사무소·유옥 팀장 기준이므로 */
+    try {
+      var qs = new URLSearchParams(location.search || "");
+      if (qs.get("p") || window.WANGPRO_PARTNER_OVERRIDE || window.USM_OWNER) { sec.hidden = true; return; }
+    } catch (e){}
+
+    function $(id){ return document.getElementById(id); }
+
+    var LEGAL = "장미공인중개사사무소 · 대표 유옥 · 등록번호 46130-2022-00047 · 유옥 팀장 010-4605-2925 · 061-684-2220";
+    var SLOGAN = "AI 공부하고 활용하는 여수장미부동산 061.684.2220";
+    var BASE = "2026.4.24 입주자모집공고 기준";
+
+    var UNITS = {
+      "84": { label: "84㎡", from: "3억 9,250만 원부터", range: "3억 9,250만 ~ 4억 9,300만 원", block: "A3블록 1,095세대 + A4블록 584세대 = 총 1,679세대" },
+      "109": { label: "109㎡", from: "5억 2,500만 원부터", range: "5억 2,500만 ~ 6억 5,200만 원", block: "A3블록 1,095세대 (109㎡)" },
+      "135": { label: "135㎡", from: "7억 800만 원부터", range: "7억 800만 ~ 8억 6,400만 원", block: "A3블록 1,095세대 (135㎡)" }
+    };
+
+    var CONCERNS = {
+      "1": { label: "추가 비용 부담", a: "계약금 1,000만 원 정액(입주까지 추가 없음)이고, 계약 시 발코니 확장비 20%(84㎡ 1,600,000원)·인지세(84㎡ 75,000원)가 별도입니다. 84㎡ 기준 계약 시 초기 비용은 약 1,167만 5,000원입니다." },
+      "2": { label: "중도금 무이자 조건", a: "중도금 60%는 6회 분납이고, 계약금 1,000만 원 납부 후 1~6회차 중도금 대출 시 무이자 조건 융자 알선 예정입니다(지정 금융기관 대출 알선 시). 보증수수료·인지세는 계약자 부담이며 대출 한도는 개인 조건에 따라 다릅니다." },
+      "3": { label: "전매제한 시점", a: "전매제한은 입주자로 선정된 날부터 1년으로, 2027년 5월 이후 해제 예정입니다(A3BL 2027.5.14 이후·A4BL 2027.5.15 이후·2026.4.24 입주자모집공고 기준). 일정은 변동될 수 있고, 선착순 계약자의 전매 가능 시점은 계약 전 분양사무실에서 확인하시면 됩니다." },
+      "4": { label: "2029년 입주 자금", a: "입주는 2029년 4월(A4)·6월(A3) 예정입니다. 계약금 1,000만 원 정액으로 입주까지 추가 계약금은 없고, 중도금 60%는 6회 분납으로 나눠 내는 구조입니다. 잔금은 입주 시에 냅니다." },
+      "5": { label: "모델하우스 방문 부담", a: "설명만 듣고 나오셔도 괜찮습니다. 방문 전 ‘유옥 팀장’을 지명해 주시면 부담 없이 브리핑해 드립니다. 견본주택은 여수시 웅천동 1807-3번지입니다." },
+      "6": { label: "가격이 비싸다", a: "분양가 상한제가 적용돼 84㎡ 3억 9,250만 원부터입니다(2026.4.24 입주자모집공고 기준). 최근 원자재·공사비 상승으로 부담이 크신 점 공감하며, 주변 시세는 국토교통부 실거래가 공개시스템 등 공개 자료로 함께 비교해 보시길 권해드립니다. 계약금 1,000만 원 정액(입주까지)·중도금 60% 6회 무이자*(지정 금융기관 대출 알선 시) 구조로 초기 부담을 낮출 수 있습니다." },
+      "7": { label: "여수 인구가 준다", a: "총인구와 집이 필요한 세대수는 따로 봐야 합니다. 1~2인 가구·분가·노후 구축 이탈로 총인구가 줄어도 세대수는 다르게 움직일 수 있고, 인구 변화는 자연감소(신생아 수-사망자 수)와 사회적 이동(전입·전출)으로 나눠 봐야 합니다. 부동산 실수요는 세대수·신축 교체 수요·경제활동 연령 이동으로 보시면 되고, 여수↔순천 신대지구 이동은 생활권 유출이자 주거 상향 이동 수요입니다. A3 1,095세대 + A4 584세대 = 총 1,679세대, 주차 A3 1.59대 / A4 1.54대 단지입니다.", links: ["행안부 주민등록 인구·세대현황 https://jumin.mois.go.kr/", "통계청 KOSIS https://kosis.kr/"] },
+      "8": { label: "여수에 아파트 많다", a: "여수에 입주 물량이 많은 건 사실입니다. 다만 단기 입주 몰림(과잉 체감)과 입주 시점(2029년 예정) 이후의 공급 흐름은 다르므로, 부동산지인 ‘수요·입주’ 그래프로 여수 수요와 입주(공급) 시점을 숫자로 함께 비교해 보시길 권해드립니다. 연식(분양가 상한제 적용 신축)·주차(A3 1.59대 / A4 1.54대)·단지 규모(총 1,679세대·21개동·지상 1~25층)·분양가(84㎡ 3억 9,250만 원부터)도 비교 기준입니다.", links: ["부동산지인 수요·입주 https://aptgin.com/home/gin05/gin0501"] },
+      "9": { label: "여수 경기가 좋지 않다", a: "지역 경기 체감이 어려우신 점 공감합니다. 여수산단 석유화학은 글로벌 유가·수급·중국 증설 등에 따라 하강·구조조정·회복 사이클이 반복되는 경기민감 장치산업이라 현재 업황 부진은 사실로 말씀드립니다. 무리한 투자 권유나 반등 보장 같은 확정 표현은 드리지 않고, 단기 경기 저점 체감 시기에 초기 현금 1,000만 원 정액(입주까지)·중도금 60% 6회 무이자*(지정 금융기관 대출 알선 시)로 부담을 낮추고 2029년 입주까지 시간 여유를 갖는 실거주·갈아타기 선택을 안내해 드립니다.", links: ["부동산지인 수요·입주 https://aptgin.com/home/gin05/gin0501", "통계청 KOSIS https://kosis.kr/"] }
+    };
+
+    /* ── 탭 ── */
+    var tab1 = $("stbxTab1"), tab2 = $("stbxTab2"), p1 = $("stbxP1"), p2 = $("stbxP2");
+    function setTab(i){
+      var on = (i === 0);
+      tab1.classList.toggle("on", on); tab2.classList.toggle("on", !on);
+      tab1.setAttribute("aria-selected", on ? "true" : "false");
+      tab2.setAttribute("aria-selected", on ? "false" : "true");
+      tab1.setAttribute("tabindex", on ? "0" : "-1");
+      tab2.setAttribute("tabindex", on ? "-1" : "0");
+      p1.hidden = !on; p2.hidden = on;
+    }
+    if (tab1 && tab2) {
+      tab1.addEventListener("click", function(){ setTab(0); });
+      tab2.addEventListener("click", function(){ setTab(1); });
+    }
+
+    /* ── 클립보드 복사 (navigator.clipboard → textarea 폴백) ── */
+    function fallbackCopy(txt){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        try { ta.setSelectionRange(0, txt.length); } catch (e){}
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e){ return false; }
+    }
+    function copyText(txt, btn){
+      function done(ok){
+        if (!btn) return;
+        if (!btn.getAttribute("data-lbl")) btn.setAttribute("data-lbl", btn.textContent);
+        if (ok){
+          btn.textContent = "✓ 복사됨"; btn.classList.add("done");
+        } else {
+          btn.textContent = "복사 실패 — 길게 눌러 복사"; btn.classList.remove("done");
+        }
+        clearTimeout(btn._stbxT);
+        btn._stbxT = setTimeout(function(){
+          btn.textContent = btn.getAttribute("data-lbl") || "📋 복사";
+          btn.classList.remove("done");
+        }, 1800);
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(fallbackCopy(txt)); });
+          return;
+        }
+      } catch (e){}
+      done(fallbackCopy(txt));
+    }
+
+    /* ── ① 카드 복사 ── */
+    function cardText(card){
+      var q = card.querySelector(".stbx-q h3");
+      var emp = card.querySelector(".stbx-emp-t");
+      var ans = card.querySelector(".stbx-ans-t");
+      return "Q. " + (q ? q.textContent.trim() : "") + "\n공감: " + (emp ? emp.textContent.trim() : "") + "\n답변: " + (ans ? ans.textContent.replace(/\s+/g, " ").trim() : "");
+    }
+    document.addEventListener("click", function(e){
+      var btn = e.target && e.target.closest ? e.target.closest(".stbx-copy") : null;
+      if (!btn) return;
+      var kind = btn.getAttribute("data-copy");
+      if (kind === "card"){
+        var card = btn.closest(".stbx-card");
+        if (card) copyText(cardText(card), btn);
+      } else if (kind === "sms"){
+        copyText(($("stbxSmsOut") || {}).textContent || "", btn);
+      } else if (kind === "blog"){
+        copyText(($("stbxBlogOut") || {}).textContent || "", btn);
+      }
+    });
+
+    /* ── ② 초안 생성기 ── */
+    var unit = "84";
+    var unitBox = $("stbxUnit");
+    if (unitBox) unitBox.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("button[data-v]") : null;
+      if (!b) return;
+      unit = b.getAttribute("data-v");
+      var all = unitBox.querySelectorAll("button");
+      for (var i = 0; i < all.length; i++){
+        var on = (all[i] === b);
+        all[i].classList.toggle("on", on);
+        all[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      generate(false);
+    });
+
+    function pickedIds(){
+      var arr = [], boxes = document.querySelectorAll("#stbxP2 .stbx-chk input[data-c]");
+      for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) arr.push(boxes[i].getAttribute("data-c"));
+      return arr;
+    }
+
+    function buildSms(name, u, ids, memo){
+      var U = UNITS[u] || UNITS["84"];
+      var who = name ? (name + "님") : "고객님";
+      var L = [];
+      L.push("안녕하세요, " + who + "! 여수 소제지구 중흥S-클래스 우미린 분양 상담 유옥 팀장입니다.");
+      L.push("");
+      L.push("[문의하신 " + U.label + " 안내]");
+      L.push("· 분양가: " + U.label + " " + U.from + " (" + U.range + " · 분양가 상한제 · " + BASE + ")");
+      L.push("· 계약금 1,000만 원 정액(입주까지 추가 없음)");
+      L.push("· 중도금 60% 6회 분납 · 무이자 조건 융자 알선 예정*(지정 금융기관 대출 알선 시)");
+      L.push("· 계약 시 발코니 확장비 20%(84㎡ 1,600,000원)·인지세(84㎡ 75,000원) 별도");
+      L.push("· 단지: " + U.block + " · 입주 2029년 4월(A4)·6월(A3)");
+      if (ids.length){
+        L.push("");
+        L.push("[걱정하신 부분]");
+        for (var i = 0; i < ids.length; i++){
+          var c = CONCERNS[ids[i]];
+          if (c) L.push("· " + c.label + " → " + c.a);
+        }
+      }
+      if (memo){ L.push(""); L.push("· 메모: " + memo); }
+      L.push("");
+      L.push("편하게 회신 주시면 잔여 동·호와 방문 일정을 맞춰 드리겠습니다.");
+      L.push("유옥 팀장 010-4605-2925 · 061-684-2220");
+      L.push(LEGAL);
+      L.push(SLOGAN);
+      L.push("※ " + BASE + "이며 조건·일정은 변동될 수 있습니다.");
+      return L.join("\n");
+    }
+
+    function buildBlog(name, u, ids, memo){
+      var U = UNITS[u] || UNITS["84"];
+      var who = name ? (name + "님") : "고객님";
+      var L = [];
+      L.push("🏢 여수 소제지구 중흥S-클래스 우미린 " + U.label + " 분양 안내");
+      L.push("");
+      L.push(who + ", 안녕하세요. " + SLOGAN + "입니다.");
+      L.push("");
+      L.push("■ 여수 소제지구 중흥S-클래스 우미린");
+      L.push("· 규모: A3블록 1,095세대 + A4블록 584세대 = 총 1,679세대 · 21개동 · 지상 1~25층");
+      L.push("· 평형: 84·109·135㎡ (A4블록은 84㎡ 단일)");
+      L.push("· 분양가: " + U.label + " " + U.range + " — 분양가 상한제 적용(" + BASE + ")");
+      L.push("· 계약금 1,000만 원 정액(입주까지 추가 없음) · 중도금 60% 6회 분납 · 무이자 조건 융자 알선 예정*(지정 금융기관 대출 알선 시)");
+      L.push("· 계약 시 발코니 확장비 20%(84㎡ 1,600,000원)·인지세(84㎡ 75,000원) 별도");
+      L.push("· 입주: 2029년 4월(A4블록)·6월(A3블록) · 주차 1,741대(A3 1.59대 / A4 1.54대)");
+      L.push("· 전매제한: 2027년 5월 이후 해제 예정(A3BL 2027.5.14 이후 · A4BL 2027.5.15 이후 · 변동 가능)");
+      L.push("");
+      if (ids.length){
+        L.push("■ " + who + " 걱정하신 부분");
+        for (var i = 0; i < ids.length; i++){
+          var c = CONCERNS[ids[i]];
+          if (!c) continue;
+          L.push("· " + c.label + ": " + c.a);
+          if (c.links) for (var k = 0; k < c.links.length; k++) L.push("  ↳ 확인 링크: " + c.links[k]);
+        }
+        L.push("");
+      }
+      if (memo){ L.push("■ 현장 메모"); L.push(memo); L.push(""); }
+      L.push("■ 상담·방문 예약");
+      L.push("· 유옥 팀장 010-4605-2925 · 061-684-2220");
+      L.push("· " + LEGAL);
+      L.push("· " + SLOGAN);
+      L.push("· 견본주택: 여수시 웅천동 1807-3번지 (방문 전 ‘유옥 팀장’ 지명)");
+      L.push("※ 위 조건은 " + BASE + "이며, 잔여 세대·계약 조건은 현장 상담과 계약서로 확인하시기 바랍니다.");
+      L.push("#여수중흥클래스 #여수소제지구 #중흥S클래스우미린 #여수분양 #여수장미부동산");
+      return L.join("\n");
+    }
+
+    function generate(flash){
+      var nameEl = $("stbxName"), memoEl = $("stbxMemo");
+      var name = nameEl ? nameEl.value.trim() : "";
+      var memo = memoEl ? memoEl.value.trim() : "";
+      var ids = pickedIds();
+      var sms = buildSms(name, unit, ids, memo);
+      var blog = buildBlog(name, unit, ids, memo);
+      var so = $("stbxSmsOut"), bo = $("stbxBlogOut");
+      if (so) so.textContent = sms;
+      if (bo) bo.textContent = blog;
+      if (flash){
+        var m = $("stbxGenMsg");
+        if (m) m.textContent = "✅ 초안을 만들었습니다 — 각 상자의 [📋 복사]로 붙여넣으세요.";
+      }
+    }
+
+    var genBtn = $("stbxGenBtn");
+    if (genBtn) genBtn.addEventListener("click", function(){ generate(true); });
+
+    var live = [$("stbxName"), $("stbxMemo")];
+    for (var i = 0; i < live.length; i++){
+      if (live[i]) live[i].addEventListener("input", function(){ generate(false); });
+    }
+    var chks = document.querySelectorAll("#stbxP2 .stbx-chk input[data-c]");
+    for (var j = 0; j < chks.length; j++) chks[j].addEventListener("change", function(){ generate(false); });
+
+    /* 탭 키보드 이동(←/→) */
+    if (tab1 && tab2) document.querySelector(".stbx-tabs").addEventListener("keydown", function(e){
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var to = (document.activeElement === tab1) ? tab2 : tab1;
+      setTab(to === tab1 ? 0 : 1); to.focus();
+    });
+
+    /* 첫 초안 미리 만들기 */
+    generate(false);
+  })();
+  </script>
+
 </main>
 
 <footer>
