@@ -26206,7 +26206,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
 
 
 <!-- ══════════ 🎬 매물 사진 → 15초 쇼츠 영상 생성기 (JPSM · 2026-12-22) ══════════ -->
-<!-- ══════════ 🎬 매물 사진 → 15초 쇼츠 영상 생성기 (JPSM:STYLE · 2026-12-22) ══════════ -->
+<!-- ══════════ 🎬 매물 사진 → 룸투어 쇼츠 영상 생성기 (JPSM:STYLE · 2026-12-22 v2) ══════════ -->
 <style id="jpsm-style">
   #jpsmModal{display:none;position:fixed;inset:0;z-index:10210;background:rgba(4,17,15,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow-y:auto;overflow-x:hidden;padding:14px 12px calc(22px + env(safe-area-inset-bottom));}
   #jpsmModal *{box-sizing:border-box}
@@ -26255,22 +26255,32 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
   .jpsm-cta:active{transform:translateY(1px)}
   .jpsm-cta .jpsm-cta-sub{font-weight:700;font-size:11.5px;color:#D9C89A}
   #jsxDetail .dbtn .jpsm-detailbtn{background:linear-gradient(135deg,#0D3B34,#155A4C 55%,#0D3B34);color:#FFE28A;border:1.5px solid rgba(212,175,55,.85);font-weight:900}
+
+  /* JPSM v2: 나레이션 미리 듣기·대본 복사 박스 */
+  .jpsm-voice{margin:0 0 9px;border:1px solid rgba(212,175,55,.32);border-radius:12px;background:#08261F;padding:9px}
+  .jpsm-voice .jpsm-row2{gap:6px}
+  .jpsm-note{font-size:10.5px;line-height:1.55;color:#B9CCC4;margin:7px 0 0}
+  .jpsm-note b{color:#FFE28A}
+  #jpsmNarrBox{display:none;width:100%;margin-top:7px;padding:9px;border-radius:9px;border:1px solid rgba(212,175,55,.4);background:#061F1B;color:#EAF2ED;font-size:11.5px;line-height:1.55;font-family:inherit;resize:vertical}
+  .jpsm-btn:disabled{opacity:.55}
 </style>
 
-<!-- ══════════ 🎬 매물 사진 → 15초 쇼츠 영상 생성기 (JPSM:MODAL:START · 2026-12-22) ══════════
-     · 실제 매물 사진 1~6장 + 기본사항(매물명·거래유형·가격·면적·층·핵심 장점) → 9:16(720×1280) 15~18초 세로 쇼츠
-     · 브라우저(Canvas + MediaRecorder) 안에서만 처리 — 서버 저장 없음 · 비용 0원 · 허위 인테리어 AI 조작 없음
-     · 0.0초부터 밝은 풀화면 사진(페이드인 없음) · 상단 배지 'AI 공부하고 활용하는 여수장미부동산' · 하단 법정 표기 상시 -->
+<!-- ══════════ 🎬 매물 사진 → 룸투어 쇼츠 영상 생성기 (JPSM:MODAL:START · 2026-12-22 v2) ══════════
+     · 실제 매물 사진 1~6장 + 기본사항 → 9:16(720×1280) 30fps 15~18초 세로 룸투어 쇼츠
+     · 브라우저 안에서만 처리 — 서버 저장 없음 · 비용 0원 · 허위 인테리어 AI 조작 없음
+     · v2: WebCodecs+MP4 로 '진짜 세로 720×1280 · 고정 30fps · 정확한 길이' 생성(실패 시 MediaRecorder 대체)
+     · 0.0초부터 밝은 풀화면 사진(페이드인 없음) · 상단 배지 'AI 공부하고 활용하는 여수장미부동산' · 하단 법정 표기 상시
+     · 음성: 브라우저 TTS 는 파일에 담을 수 없으므로 '나레이션 미리 듣기 + 대본 복사'만 제공(파일은 무음임을 명시) -->
 <div id="jpsmModal" role="dialog" aria-modal="true" aria-label="매물 사진 영상 제작" onclick="if(event.target===this)jpsmClose()">
   <div class="jpsm-card">
     <div class="jpsm-head">
       <div>
-        <strong>🎬 매물 사진 영상 제작</strong>
-        <small id="jpsmHeadSub">실제 매물 사진 1~6장 → 15초 9:16 세로 쇼츠 · 0원</small>
+        <strong>🎬 매물 사진 룸투어 영상 제작</strong>
+        <small id="jpsmHeadSub">실제 매물 사진 1~6장 → 15초 9:16 세로 쇼츠 · 30fps · 0원</small>
       </div>
       <button type="button" class="jpsm-x" onclick="jpsmClose()">✕ 닫기</button>
     </div>
-    <p class="jpsm-lead">중개사가 올린 <b>실제 매물 사진</b>과 기본사항만으로 <b>15~18초 세로 쇼츠</b>를 만듭니다. 사진은 서버로 올리지 않고 이 브라우저 안에서만 처리됩니다(비용 0원 · 없는 인테리어를 꾸며내는 AI 조작 없음).</p>
+    <p class="jpsm-lead">중개사가 올린 <b>실제 매물 사진</b>과 기본사항만으로 <b>고객이 방 안을 둘러보는 룸투어</b> 15~18초 세로 쇼츠를 만듭니다. 사진마다 <b>좌→우 패닝 · 천천히 줌인/줌아웃 · 위→아래 틸트</b>가 들어가고, <b>9:16 세로 720×1280 · 고정 30fps · 정확한 길이</b>의 MP4로 저장됩니다. 사진은 서버로 올리지 않고 이 브라우저 안에서만 처리됩니다(비용 0원 · 없는 인테리어를 꾸며내는 AI 조작 없음).</p>
 
     <div class="jpsm-box">
       <div class="jpsm-boxhead"><span>📷 매물 사진 (1~6장)</span><span class="cnt" id="jpsmPhotoCnt">0/6장</span></div>
@@ -26317,7 +26327,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     <div class="jpsm-stage">
       <canvas id="jpsmCanvas" width="720" height="1280" aria-label="매물 사진 영상 미리보기"></canvas>
     </div>
-    <div class="jpsm-info" id="jpsmInfo">15초 · 사진 0장 · 9:16 (720×1280)</div>
+    <div class="jpsm-info" id="jpsmInfo">15초 · 사진 0장 · 9:16 (720×1280) · 30fps</div>
 
     <div class="jpsm-ctrls">
       <select id="jpsmDur" aria-label="영상 길이">
@@ -26328,24 +26338,46 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
       <button type="button" class="jpsm-rec" id="jpsmRecBtn" onclick="jpsmRecord()">🎬 영상 파일 만들기</button>
     </div>
     <div class="jpsm-status" id="jpsmStatus">사진 1~6장과 기본사항을 확인한 뒤 [▶️ 미리보기] → [🎬 영상 파일 만들기] 순서로 누르세요.</div>
+
+    <div class="jpsm-voice">
+      <div class="jpsm-boxhead"><span>🔊 나레이션 (한국어 안내 멘트)</span><span class="cnt" id="jpsmVoiceState" style="font-weight:800;font-size:10.5px;color:#B9CCC4">영상 파일에는 음성 없음</span></div>
+      <div class="jpsm-row2">
+        <button type="button" class="jpsm-btn" id="jpsmNarrBtn" onclick="jpsmNarrate()">🔊 나레이션 미리 듣기</button>
+        <button type="button" class="jpsm-btn" id="jpsmNarrCopyBtn" onclick="jpsmCopyNarr()">📝 나레이션 대본 복사</button>
+      </div>
+      <p class="jpsm-note">※ 휴대폰 브라우저의 한국어 안내 음성(TTS)은 보안 구조상 <b>영상 파일 안에 직접 담을 수 없어</b>, 저장되는 MP4는 <b>무음</b>입니다(거짓으로 “음성 포함”이라고 표기하지 않습니다). 위 <b>[🔊 나레이션 미리 듣기]</b>로 안내 멘트를 들려드리고, <b>[📝 나레이션 대본 복사]</b>로 복사해 <b>캡컷·유튜브 쇼츠·피클</b>에서 음성을 입혀 주세요.<br>🎬 <b>음성까지 들어간 완성 룸투어 MP4가 필요하면 피클에게 매물번호만 말해 주세요</b>(예: “JM-001 룸투어 영상”) — 실제 사진 6장으로 나레이션·배경음까지 넣은 1080×1920 세로 MP4를 만들어 드립니다.</p>
+      <textarea id="jpsmNarrBox" readonly rows="4" aria-label="나레이션 대본"></textarea>
+    </div>
+
     <a id="jpsmDl" href="#" download>⬇ 영상 파일 저장 (다운로드)</a>
-    <button type="button" class="jpsm-copy" id="jpsmCopyBtn" onclick="jpsmCopyDesc()">📋 유튜브·틱톡·밴드용 설명 복사 (법정 표기·링크 포함)</button>
+    <button type="button" class="jpsm-copy" id="jpsmCopyBtn" onclick="jpsmCopyDesc()">📋 유튜브·틱톡·밴드용 설명 복사 (법정 표기·나레이션 대본 포함)</button>
     <textarea id="jpsmDescBox" readonly rows="8" aria-label="유튜브·틱톡·밴드용 설명"></textarea>
-    <p class="jpsm-foot">※ 영상 하단에 <b>장미공인중개사사무소 · 유옥 대표 · 등록번호 46130-2022-00047 · 061-684-2220</b>, 상단에 <b>AI 공부하고 활용하는 여수장미부동산</b> 배지가 자동으로 들어갑니다. 0.0초부터 밝은 실제 사진으로 바로 시작합니다(페이드인 없음).</p>
+    <p class="jpsm-foot">※ 영상 하단에 <b>장미공인중개사사무소 · 유옥 대표 · 등록번호 46130-2022-00047 · 061-684-2220</b>, 상단에 <b>AI 공부하고 활용하는 여수장미부동산</b> 배지가 자동으로 들어갑니다. 0.0초부터 밝은 실제 사진으로 바로 시작합니다(페이드인 없음). 영상은 <b>세로 720×1280 · 고정 30fps</b>로 저장됩니다.</p>
   </div>
 </div>
 <!-- JPSM:MODAL:END -->
 
 <script id="jpsm-script">
-/* ===== JPSM:START 🎬 매물 사진 → 15초 쇼츠 영상 생성기 (2026-12-22) =====
+/* ===== JPSM:START 🎬 매물 사진 → 룸투어 쇼츠 영상 생성기 (2026-12-22 v2) =====
    · 실제 매물 사진 1~6장 + 기본사항(매물명·거래유형·가격·면적·층·핵심 장점)으로
-     9:16(720×1280) 15~18초 세로 쇼츠를 브라우저(Canvas + MediaRecorder) 안에서 0원으로 만든다.
+     9:16(720×1280) 고정 30fps 15/18초 룸투어 세로 쇼츠를 브라우저 안에서 0원으로 만든다.
    · 사진은 서버로 저장·전송하지 않는다. 허위·AI 내부 조작 없음 — 실제 매물 사진만 사용.
    · 0.0초부터 밝은 풀화면 사진으로 즉시 시작한다(페이드인 금지 규칙).
-   · 영상 상단 배지 'AI 공부하고 활용하는 여수장미부동산' · 하단 법정 표기 상시 표시. */
+   · 영상 상단 배지 'AI 공부하고 활용하는 여수장미부동산' · 하단 법정 표기 상시 표시.
+   · v2 개선(2026-12-22):
+     ① (원인) 안드로이드 Chrome 의 MediaRecorder + canvas.captureStream(30) 은
+        실제로는 1280×720 가로 + 회전(rotation -90) 메타데이터 · 가변 프레임 타임스탬프(stts 441개/451프레임) ·
+        H.264 High@L6.0 · 오디오 트랙 0개 로 저장돼, 삼성 갤러리에서 길이가 '0:03'으로 잘못 보였다.
+     ② (수정) WebCodecs VideoEncoder + 자체 MP4 muxer 로 '물리적으로 세로 720×1280 · 회전 메타데이터 없음 ·
+        고정 30fps(stts 1개 항목) · 정확한 길이 · yuv420p H.264 + avcC · faststart(moov 먼저)' MP4를 만든다.
+        WebCodecs 를 쓸 수 없거나 실패하면 MediaRecorder 로 자동 대체한다.
+     ③ (룸투어) 사진마다 줌인·좌→우 패닝·위→아래 틸트·줌아웃 카메라 이동을 이징과 함께 넣고 장면 사이는 크로스 전환.
+     ④ (목소리) 브라우저의 speechSynthesis(TTS) 소리는 MediaRecorder/WebCodecs 로 가로챌 수 없으므로
+        MP4 에는 음성이 담기지 않는다고 솔직히 표시하고, '나레이션 미리 듣기(한국어 TTS)' 와
+        '나레이션 대본 복사'(캡컷·유튜브·피클에서 음성 입히기)를 제공한다. */
 (function () {
   "use strict";
-  var W = 720, H = 1280, MAX_PH = 6, MAX_SIDE = 1440;
+  var W = 720, H = 1280, FPS = 30, MAX_PH = 6, MAX_SIDE = 1440;
   var FONT = "Pretendard, 'Noto Sans KR', sans-serif";
   var LEGAL1 = "장미공인중개사사무소 · 유옥 대표 · 등록번호 46130-2022-00047";
   var LEGAL2 = "061-684-2220 · wangpro.kr/jangmi/";
@@ -26353,7 +26385,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
   var SITE = "wangpro.kr/jangmi/";
   var JPSM = {
     photos: [], raf: 0, rec: null, chunks: [], recording: false,
-    url: "", blob: null, blobName: "", curT: 0.9, open: false
+    url: "", blob: null, blobName: "", curT: 0.9, open: false, speaking: false
   };
 
   function $(id) { return document.getElementById(id); }
@@ -26384,7 +26416,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
   }
   function jpsmRefreshInfo() {
     var el = $("jpsmInfo"); if (!el) return;
-    el.textContent = durVal() + "초 · 사진 " + readyPhotos().length + "장 · 9:16 (720×1280)";
+    el.textContent = durVal() + "초 · 사진 " + readyPhotos().length + "장 · 9:16 (720×1280) · 30fps";
     var cnt = $("jpsmPhotoCnt"); if (cnt) cnt.textContent = JPSM.photos.length + "/" + MAX_PH + "장";
   }
 
@@ -26444,22 +26476,31 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     return parts;
   }
 
-  /* ---------- 그리기 : 사진(Ken Burns) ---------- */
-  function kenSpec(i) {
-    var v = i % 4;
-    if (v === 0) return [1.00, 1.14, 0.50, 0.50, 0.50, 0.50];   /* 줌인 */
-    if (v === 1) return [1.15, 1.02, 0.50, 0.50, 0.50, 0.50];   /* 줌아웃 */
-    if (v === 2) return [1.13, 1.13, 0.46, 0.54, 0.50, 0.50];   /* 좌→우 팬 */
-    return [1.09, 1.15, 0.50, 0.50, 0.46, 0.54];               /* 위→아래 팬 + 줌 */
+  /* ---------- 그리기 : 룸투어 카메라(켄번즈 · 이징) ---------- */
+  /* 6장 주기 카메라 이동 — [줌0,줌1, 중심x0,중심x1, 중심y0,중심y1] (0~1 정규화) */
+  function tourSpec(i) {
+    var v = i % 6;
+    if (v === 0) return [1.00, 1.14, 0.46, 0.54, 0.50, 0.50];  /* 문 열고 들어오듯 줌인 + 좌→우 */
+    if (v === 1) return [1.16, 1.16, 0.36, 0.64, 0.45, 0.45];  /* 창문→벽걸이 에어컨 좌→우 패닝 */
+    if (v === 2) return [1.12, 1.10, 0.50, 0.50, 0.46, 0.54];  /* 천장 조명→바닥 위→아래 틸트 */
+    if (v === 3) return [1.03, 1.16, 0.46, 0.42, 0.54, 0.52];  /* 주방으로 천천히 줌인 */
+    if (v === 4) return [1.16, 1.14, 0.60, 0.40, 0.50, 0.50];  /* 주방 오른→왼 패닝 */
+    return [1.20, 1.02, 0.50, 0.50, 0.46, 0.52];               /* 마당·외관 줌아웃 */
   }
+  function easeTour(u) {
+    u = Math.min(1, Math.max(0, u));
+    var s = u * u * (3 - 2 * u);
+    return 0.3 * u + 0.7 * s;
+  }
+  function smoothStep(u) { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); }
   function drawKen(ctx, ph, u, i, per) {
     var im = ph.img;
     if (!im || !im.naturalWidth) return;
-    var s = kenSpec(i);
-    var amt = Math.max(0.75, Math.min(1.25, per / 2.5));
-    var z = s[0] + (s[1] - s[0]) * amt * u;
-    var cx = s[2] + (s[3] - s[2]) * u;
-    var cy = s[4] + (s[5] - s[4]) * u;
+    var s = tourSpec(i);
+    var e = easeTour(u);
+    var z = s[0] + (s[1] - s[0]) * e;
+    var cx = s[2] + (s[3] - s[2]) * e;
+    var cy = s[4] + (s[5] - s[4]) * e;
     var base = Math.max(W / im.naturalWidth, H / im.naturalHeight);
     var dw = im.naturalWidth * base * z, dh = im.naturalHeight * base * z;
     var minCx = W / (2 * dw), maxCx = 1 - minCx;
@@ -26493,7 +26534,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     ctx.fillText(BADGE, x + padX, y + h / 2 + 1);
   }
   function drawCounter(ctx, i, n) {
-    var txt = (i + 1) + " / " + n;
+    var txt = "룸투어 " + (i + 1) + " / " + n;
     ctx.font = "800 21px " + FONT;
     var tw = ctx.measureText(txt).width;
     var w = tw + 28, h = 40, x = W - 24 - w, y = 27;
@@ -26624,7 +26665,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     ctx.fillText("매물 사진 1~6장", W / 2, 570);
     ctx.fillStyle = "#CFE0D7"; ctx.font = "700 28px " + FONT;
     ctx.fillText("사진을 추가하면 여기에", W / 2, 660);
-    ctx.fillText("15초 세로 쇼츠가 만들어집니다", W / 2, 704);
+    ctx.fillText("룸투어 15초 세로 쇼츠가 만들어집니다", W / 2, 704);
     ctx.textAlign = "left";
   }
 
@@ -26651,7 +26692,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     if (i > 0 && local < tr) {
       drawKen(ctx, ps[i - 1], 1, i - 1, per);
       ctx.save();
-      ctx.globalAlpha = Math.max(0, local / tr);
+      ctx.globalAlpha = smoothStep(local / tr);
       drawKen(ctx, ps[i], u, i, per);
       ctx.restore();
     } else {
@@ -26666,8 +26707,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     var htxt = chunks.length ? chunks[i % chunks.length] : (i === 0 ? (v.title || "") : "");
     var a = 1, rise = 0;
     if (i > 0) {
-      var e = Math.min(1, Math.max(0, local / 0.32));
-      e = 1 - Math.pow(1 - e, 3);
+      var e = smoothStep(local / 0.32);
       a = e; rise = (1 - e) * 24;
     }
     var bottom = htxt ? drawHeadline(ctx, htxt, a, rise) : 232;
@@ -26888,6 +26928,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
   }
   function jpsmClose() {
     jpsmStop();
+    jpsmNarrStop();
     if (JPSM.rec && JPSM.rec.state === "recording") { try { JPSM.rec.stop(); } catch (e) {} }
     var m = $("jpsmModal"); if (m) m.style.display = "none";
     JPSM.open = false;
@@ -26903,9 +26944,9 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
   function jpsmPreview() {
     if (JPSM.recording) return;
     if (!readyPhotos().length) { setStatus("먼저 매물 사진을 1장 이상 추가해 주세요."); return; }
-    jpsmStop();
+    jpsmStop(); jpsmNarrStop();
     var dur = durVal(), t0 = performance.now();
-    setStatus("▶️ 미리보기 재생 중... " + dur + "초");
+    setStatus("▶️ 룸투어 미리보기 재생 중... " + dur + "초");
     function step(now) {
       var t = Math.min(dur, Math.max(0, (now - t0) / 1000));
       jpsmDraw(t);
@@ -26915,40 +26956,290 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     JPSM.raf = requestAnimationFrame(step);
   }
 
+  /* ---------- 나레이션 (한국어 TTS 미리 듣기 · 대본 복사) ---------- */
+  function jpsmNarrParts() {
+    var v = vals(), out = [];
+    out.push("안녕하세요, AI 공부하고 활용하는 여수장미부동산입니다.");
+    if (v.title) out.push("오늘 소개할 매물은 " + v.title + "입니다.");
+    var p = [v.type, v.price].filter(Boolean).join(", ");
+    if (p) out.push(p + " 매물입니다.");
+    var s = [v.area, v.floor].filter(Boolean).join(", ");
+    if (s) out.push(s + "입니다.");
+    if (v.feat) {
+      var fs = chunksOf(v.feat);
+      if (fs.length) out.push(fs.join(", ") + " 조건입니다.");
+    }
+    out.push("실제 사진으로 방 안을 둘러보셨습니다. 자세한 문의는 061-684-2220으로 전화 주세요.");
+    return out;
+  }
+  function jpsmNarrationText() { return jpsmNarrParts().join(" "); }
+  function jpsmKoVoice() {
+    try {
+      var vs = window.speechSynthesis.getVoices() || [], i;
+      for (i = 0; i < vs.length; i++) if (/^ko([-_]|$)/i.test(vs[i].lang || "")) return vs[i];
+      for (i = 0; i < vs.length; i++) if (/Korean|한국/i.test(vs[i].name || "")) return vs[i];
+    } catch (e) {}
+    return null;
+  }
+  function jpsmNarrBtnLabel() {
+    var b = $("jpsmNarrBtn");
+    if (b) b.textContent = JPSM.speaking ? "⏹ 나레이션 멈추기" : "🔊 나레이션 미리 듣기";
+  }
+  function jpsmNarrStop() {
+    try { if (window.speechSynthesis && JPSM.speaking) window.speechSynthesis.cancel(); } catch (e) {}
+    JPSM.speaking = false; jpsmNarrBtnLabel();
+  }
+  function jpsmNarrate() {
+    var box = $("jpsmNarrBox");
+    var txt = jpsmNarrationText();
+    if (box) { box.value = txt; box.style.display = "block"; }
+    var st = $("jpsmVoiceState");
+    if (JPSM.speaking) { jpsmNarrStop(); setStatus("⏹ 나레이션 미리 듣기를 멈췄어요."); return; }
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === "undefined") {
+      setStatus("이 브라우저는 음성 미리 듣기를 지원하지 않아요. [📝 나레이션 대본 복사]로 대본을 복사해 캡컷·유튜브·피클에서 음성을 입혀 주세요.");
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var parts = jpsmNarrParts(), voice = jpsmKoVoice();
+      JPSM.speaking = true; jpsmNarrBtnLabel();
+      for (var i = 0; i < parts.length; i++) {
+        (function (k, last) {
+          var u = new SpeechSynthesisUtterance(parts[k]);
+          u.lang = "ko-KR"; if (voice) u.voice = voice;
+          u.rate = 1.0; u.pitch = 1.05; u.volume = 1;
+          if (last) {
+            u.onend = u.onerror = function () {
+              JPSM.speaking = false; jpsmNarrBtnLabel();
+              if (st) st.textContent = "미리 듣기 완료 · 파일은 무음";
+              setStatus("🔊 나레이션 미리 듣기 완료 — 이 멘트는 영상 파일에 담기지 않습니다. [📝 나레이션 대본 복사] 후 캡컷·유튜브·피클에서 음성을 입혀 주세요.");
+            };
+          }
+          window.speechSynthesis.speak(u);
+        })(i, i === parts.length - 1);
+      }
+      setStatus("🔊 한국어 나레이션을 미리 듣는 중... (영상 파일에는 담기지 않습니다)");
+      if (st) st.textContent = "미리 듣는 중";
+    } catch (e) {
+      JPSM.speaking = false; jpsmNarrBtnLabel();
+      setStatus("음성 미리 듣기를 시작하지 못했어요. [📝 나레이션 대본 복사]로 대본을 복사해 사용해 주세요.");
+    }
+  }
+  function jpsmCopyText(txt, okMsg, failMsg) {
+    function done(ok) { setStatus(ok ? okMsg : failMsg); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { done(true); }, function () {
+        var ok = false;
+        try { var t = document.createElement("textarea"); t.value = txt; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.focus(); t.select(); ok = document.execCommand("copy"); document.body.removeChild(t); } catch (e) { ok = false; }
+        done(ok);
+      });
+    } else {
+      var ok2 = false;
+      try { var t2 = document.createElement("textarea"); t2.value = txt; t2.style.position = "fixed"; t2.style.opacity = "0"; document.body.appendChild(t2); t2.focus(); t2.select(); ok2 = document.execCommand("copy"); document.body.removeChild(t2); } catch (e) { ok2 = false; }
+      done(ok2);
+    }
+  }
+  function jpsmCopyNarr() {
+    var box = $("jpsmNarrBox"), txt = jpsmNarrationText();
+    if (box) { box.value = txt; box.style.display = "block"; }
+    jpsmCopyText(txt, "📝 나레이션 대본을 복사했어요. 캡컷·유튜브 쇼츠·피클의 음성(TTS) 칸에 붙여넣어 주세요.",
+      "☝ 나레이션 대본을 아래 칸에 담았어요. 길게 눌러 전체 복사해 주세요.");
+  }
+
+  /* ---------- MP4 muxer (H.264 단일 트랙 · 고정 30fps · 세로 720×1280 · 회전 메타데이터 없음) ---------- */
+  function jpsmU32(n) { return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]; }
+  function jpsmU16(n) { return [(n >>> 8) & 255, n & 255]; }
+  function jpsmStr(s) { var a = [], i; for (i = 0; i < s.length; i++) a.push(s.charCodeAt(i) & 255); return a; }
+  function jpsmCat(parts) {
+    /* 중첩 배열(Uint8Array 포함)을 모두 펼쳐서 하나의 Uint8Array 로 */
+    var flat = [];
+    (function walk(p) {
+      if (p instanceof ArrayBuffer) { flat.push(new Uint8Array(p)); return; }
+      if (p instanceof Uint8Array) { flat.push(p); return; }
+      if (Array.isArray(p)) {
+        var allNum = true, i;
+        for (i = 0; i < p.length; i++) if (typeof p[i] !== "number") { allNum = false; break; }
+        if (allNum) { flat.push(new Uint8Array(p)); return; }
+        for (i = 0; i < p.length; i++) walk(p[i]);
+        return;
+      }
+      throw new Error("jpsmCat: bad part");
+    })(parts);
+    var len = 0, k = 0, j;
+    for (j = 0; j < flat.length; j++) len += flat[j].length;
+    var out = new Uint8Array(len);
+    for (j = 0; j < flat.length; j++) { out.set(flat[j], k); k += flat[j].length; }
+    return out;
+  }
+  function jpsmBox(type, parts) {
+    var body = jpsmCat(parts);
+    var out = new Uint8Array(8 + body.length);
+    var n = out.length;
+    out[0] = (n >>> 24) & 255; out[1] = (n >>> 16) & 255; out[2] = (n >>> 8) & 255; out[3] = n & 255;
+    out[4] = type.charCodeAt(0); out[5] = type.charCodeAt(1); out[6] = type.charCodeAt(2); out[7] = type.charCodeAt(3);
+    out.set(body, 8);
+    return out;
+  }
+  function jpsmFull(type, ver, flags, parts) {
+    return jpsmBox(type, [[ver & 255, (flags >>> 16) & 255, (flags >>> 8) & 255, flags & 255]].concat(parts || []));
+  }
+  var JPSM_MATRIX = [0x00010000, 0, 0, 0, 0x00010000, 0, 0, 0, 0x40000000]; /* 회전 없는 단위 행렬 */
+  function jpsmMp4(chunks, desc, durSec) {
+    var N = chunks.length, i;
+    var TS = 90000, delta = TS / FPS; /* 3000 → 정확히 30fps 고정 */
+    var durMs = Math.round(durSec * 1000);
+    var sizes = [], keys = [], total = 0;
+    for (i = 0; i < N; i++) {
+      sizes.push(chunks[i].data.length); total += chunks[i].data.length;
+      if (chunks[i].key) keys.push(i + 1);
+    }
+    if (!keys.length) keys.push(1);
+    var stts = jpsmFull("stts", 0, 0, [jpsmU32(1), jpsmU32(N), jpsmU32(delta)]);
+    var stss = jpsmFull("stss", 0, 0, [jpsmU32(keys.length)].concat(keys.map(jpsmU32)));
+    var stsc = jpsmFull("stsc", 0, 0, [jpsmU32(1), jpsmU32(1), jpsmU32(N), jpsmU32(1)]);
+    var stsz = jpsmFull("stsz", 0, 0, [jpsmU32(0), jpsmU32(N)].concat(sizes.map(jpsmU32)));
+    var compName = [10].concat(jpsmStr("AVC Coding"));
+    while (compName.length < 32) compName.push(0);
+    var avcC = jpsmBox("avcC", [desc]);
+    var avc1 = jpsmBox("avc1", [
+      [0, 0, 0, 0, 0, 0], jpsmU16(1), /* reserved + data_reference_index */
+      jpsmU16(0), jpsmU16(0), [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], /* pre_defined, reserved, pre_defined[3] */
+      jpsmU16(W), jpsmU16(H),
+      jpsmU32(0x00480000), jpsmU32(0x00480000), jpsmU32(0), jpsmU16(1),
+      compName, jpsmU16(0x0018), jpsmU16(0xFFFF),
+      avcC, jpsmBox("pasp", [jpsmU32(1), jpsmU32(1)])
+    ]);
+    var stsd = jpsmFull("stsd", 0, 0, [jpsmU32(1), avc1]);
+    var dinf = jpsmBox("dinf", [jpsmFull("dref", 0, 0, [jpsmU32(1), jpsmFull("url ", 0, 1, [])])]);
+    var ftyp = jpsmBox("ftyp", [jpsmStr("isom"), jpsmU32(512), jpsmStr("isom"), jpsmStr("iso2"), jpsmStr("avc1"), jpsmStr("mp41")]);
+    function buildMoov(offset) {
+      var stco = jpsmFull("stco", 0, 0, [jpsmU32(1), jpsmU32(offset)]);
+      var stbl = jpsmBox("stbl", [stsd, stts, stss, stsc, stsz, stco]);
+      var minf = jpsmBox("minf", [jpsmFull("vmhd", 0, 1, [jpsmU16(0), jpsmU16(0), jpsmU16(0), jpsmU16(0)]), dinf, stbl]);
+      var mdhd = jpsmFull("mdhd", 0, 0, [jpsmU32(0), jpsmU32(0), jpsmU32(TS), jpsmU32(N * delta), jpsmU16(0x55C4), jpsmU16(0)]);
+      var hdlr = jpsmFull("hdlr", 0, 0, [jpsmU32(0), jpsmStr("vide"), jpsmU32(0), jpsmU32(0), jpsmU32(0), jpsmStr("VideoHandler\0")]);
+      var mdia = jpsmBox("mdia", [mdhd, hdlr, minf]);
+      var tkhd = jpsmFull("tkhd", 0, 3, [jpsmU32(0), jpsmU32(0), jpsmU32(1), jpsmU32(0), jpsmU32(durMs),
+        jpsmU32(0), jpsmU32(0), jpsmU16(0), jpsmU16(0), jpsmU16(0), jpsmU16(0),
+        JPSM_MATRIX.map(jpsmU32), jpsmU32((W * 65536) >>> 0), jpsmU32((H * 65536) >>> 0)]);
+      var trak = jpsmBox("trak", [tkhd, mdia]);
+      var mvhd = jpsmFull("mvhd", 0, 0, [jpsmU32(0), jpsmU32(0), jpsmU32(1000), jpsmU32(durMs),
+        jpsmU32(0x00010000), jpsmU16(0x0100), jpsmU16(0), jpsmU32(0), jpsmU32(0),
+        JPSM_MATRIX.map(jpsmU32), jpsmU32(0), jpsmU32(0), jpsmU32(0), jpsmU32(0), jpsmU32(0), jpsmU32(0), jpsmU32(2)]);
+      return jpsmBox("moov", [mvhd, trak]);
+    }
+    var moov0 = buildMoov(0);
+    var offset = ftyp.length + moov0.length + 8; /* ftyp + moov + mdat 헤더(8) */
+    var moov = buildMoov(offset);
+    if (moov.length !== moov0.length) throw new Error("moov size");
+    var mdatHdr = new Uint8Array(8);
+    var msize = 8 + total;
+    mdatHdr[0] = (msize >>> 24) & 255; mdatHdr[1] = (msize >>> 16) & 255; mdatHdr[2] = (msize >>> 8) & 255; mdatHdr[3] = msize & 255;
+    mdatHdr[4] = 109; mdatHdr[5] = 100; mdatHdr[6] = 97; mdatHdr[7] = 116; /* 'mdat' */
+    var parts = [ftyp, moov, mdatHdr];
+    for (i = 0; i < N; i++) parts.push(chunks[i].data);
+    return new Blob(parts, { type: "video/mp4" });
+  }
+
+  /* ---------- WebCodecs VideoEncoder (고정 30fps · 진짜 세로 720×1280) ---------- */
+  function jpsmSleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function jpsmHasWebCodecs() {
+    return typeof window.VideoEncoder !== "undefined" && typeof window.VideoFrame !== "undefined" &&
+           typeof window.VideoEncoder.isConfigSupported === "function";
+  }
+  function jpsmAvcCands() {
+    /* 720×1280@30 → level 3.1 이상. 지원되는 것 중 첫 번째 사용 */
+    return ["avc1.42001F", "avc1.4D401F", "avc1.640028", "avc1.4D4028", "avc1.42001E", "avc1.4D401E"];
+  }
+  async function jpsmPickAvc() {
+    var list = jpsmAvcCands();
+    for (var i = 0; i < list.length; i++) {
+      var cfg = { codec: list[i], width: W, height: H, bitrate: 3200000, framerate: FPS, avc: { format: "avc" }, latencyMode: "quality" };
+      try {
+        var r = await window.VideoEncoder.isConfigSupported(cfg);
+        if (r && r.supported) return cfg;
+      } catch (e) {}
+    }
+    return null;
+  }
+  async function jpsmEncodeWebCodecs() {
+    var cv = $("jpsmCanvas"); if (!cv) return null;
+    var cfg = await jpsmPickAvc(); if (!cfg) return null;
+    var dur = durVal(), N = Math.round(dur * FPS);
+    var chunks = [], desc = null, failed = false, lastTs = -1, enc = null;
+    try {
+      enc = new window.VideoEncoder({
+        output: function (chunk, meta) {
+          try {
+            if (meta && meta.decoderConfig && meta.decoderConfig.description && !desc) {
+              var dd = meta.decoderConfig.description;
+              desc = (dd instanceof ArrayBuffer) ? new Uint8Array(dd.slice(0))
+                : new Uint8Array(dd.buffer.slice(dd.byteOffset, dd.byteOffset + dd.byteLength));
+            }
+            if (chunk.timestamp <= lastTs) failed = true; /* B프레임 등 순서 뒤바뀜 → 대체 경로 */
+            lastTs = chunk.timestamp;
+            var buf = new Uint8Array(chunk.byteLength);
+            chunk.copyTo(buf);
+            chunks.push({ key: chunk.type === "key", data: buf, ts: chunk.timestamp });
+          } catch (e) { failed = true; }
+        },
+        error: function () { failed = true; }
+      });
+      enc.configure(cfg);
+    } catch (e) { try { if (enc) enc.close(); } catch (e2) {} return null; }
+
+    for (var i = 0; i < N; i++) {
+      if (failed || !JPSM.open) break;
+      jpsmDraw(i / FPS);
+      var vf = new window.VideoFrame(cv, { timestamp: Math.round(i * 1000000 / FPS), duration: Math.round(1000000 / FPS) });
+      enc.encode(vf, { keyFrame: (i % (FPS * 2) === 0) });
+      vf.close();
+      while (enc.encodeQueueSize > 6) { await jpsmSleep(4); if (failed) break; }
+      if (i % 10 === 0) {
+        setStatus("🎬 룸투어 영상 만드는 중... " + Math.round((i / N) * 100) + "% (9:16 720×1280 · 30fps · " + dur + "초 · 화면을 닫지 마세요)");
+        await jpsmSleep(0);
+      }
+    }
+    try { await enc.flush(); } catch (e) { failed = true; }
+    try { enc.close(); } catch (e) {}
+    if (failed || !desc || chunks.length !== N || !JPSM.open) return null;
+    try { return jpsmMp4(chunks, desc, dur); } catch (e) { return null; }
+  }
+
   /* ---------- 녹화 · 파일 만들기 ---------- */
   function jpsmStamp() {
     try { if (typeof jsxStamp === "function") return jsxStamp(); } catch (e) {}
     var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
     return "" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes());
   }
-  function jpsmFinish(blob, ext) {
+  function jpsmFinish(blob, ext, note) {
     JPSM.recording = false;
     JPSM.rec = null;
     if (JPSM.url) { try { URL.revokeObjectURL(JPSM.url); } catch (e) {} }
     JPSM.url = URL.createObjectURL(blob);
     JPSM.blob = blob;
-    var name = "장미부동산_매물사진영상_" + durVal() + "s_" + jpsmStamp() + "." + ext;
+    var name = "장미부동산_매물룸투어_" + durVal() + "s_" + jpsmStamp() + "." + ext;
     JPSM.blobName = name;
     var a = $("jpsmDl");
     if (a) { a.href = JPSM.url; a.download = name; a.style.display = "flex"; }
     var mb = (blob.size / 1048576).toFixed(1);
-    setStatus("🎉 " + durVal() + "초 " + ext.toUpperCase() + " 완성 (" + mb + "MB) — [⬇ 영상 파일 저장]으로 저장하거나, 아래 [📋 설명 복사]로 유튜브·틱톡·밴드에 올려 주세요.");
+    setStatus("🎉 " + durVal() + "초 룸투어 " + ext.toUpperCase() + " 완성 (" + mb + "MB · 9:16 720×1280 · 30fps)" +
+      (note ? " — " + note : "") +
+      " [⬇ 영상 파일 저장]으로 저장하세요. ※ 파일에는 음성이 없습니다(나레이션은 [🔊 미리 듣기]·[📝 대본 복사]).");
     var btn = $("jpsmRecBtn"); if (btn) btn.disabled = false;
     if (JPSM.open) { try { if (a) a.click(); } catch (e) {} }
   }
-  function jpsmRecord() {
-    if (JPSM.recording) return;
+  function jpsmRecordMr() {
     var cv = $("jpsmCanvas");
-    if (!readyPhotos().length) { setStatus("먼저 매물 사진을 1장 이상 추가해 주세요."); return; }
+    var btn = $("jpsmRecBtn");
     if (!cv || !cv.captureStream || typeof MediaRecorder === "undefined") {
-      setStatus("이 브라우저는 영상 녹화를 지원하지 않아요. [▶️ 미리보기]로 재생한 뒤 휴대폰 화면 녹화를 이용해 주세요.");
+      JPSM.recording = false;
+      if (btn) btn.disabled = false;
+      setStatus("이 브라우저는 영상 만들기를 지원하지 않아요. [▶️ 미리보기]로 재생한 뒤 휴대폰 화면 녹화를 이용해 주세요.");
       return;
     }
-    jpsmStop();
-    var dur = durVal();
-    var btn = $("jpsmRecBtn"); if (btn) btn.disabled = true;
-    var vstream = cv.captureStream(30);
-    var cands = ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+    var vstream = cv.captureStream(FPS);
+    var cands = ["video/mp4;codecs=avc1.42E01E", "video/mp4;codecs=avc1.4D401E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
     var ci = 0;
     function tryNext() {
       if (ci >= cands.length) {
@@ -26958,7 +27249,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
         return;
       }
       var mime = cands[ci++], rec = null;
-      try { rec = new MediaRecorder(vstream, { mimeType: mime, videoBitsPerSecond: 5000000 }); } catch (e) { return tryNext(); }
+      try { rec = new MediaRecorder(vstream, { mimeType: mime, videoBitsPerSecond: 4000000 }); } catch (e) { return tryNext(); }
       var got = false;
       JPSM.chunks = [];
       rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) { got = true; JPSM.chunks.push(e.data); } };
@@ -26968,12 +27259,14 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
         if (!got && ci < cands.length) { tryNext(); return; }
         var type = rec.mimeType || mime;
         var blob = new Blob(JPSM.chunks, { type: type || "video/webm" });
-        jpsmFinish(blob, type.indexOf("mp4") >= 0 ? "mp4" : "webm");
+        var isMp4 = type.indexOf("mp4") >= 0;
+        jpsmFinish(blob, isMp4 ? "mp4" : "webm",
+          "기본 녹화 방식(MediaRecorder)으로 저장 — 이 기기에서는 새 고정 30fps 방식(WebCodecs)을 쓸 수 없어 예전 방식으로 만들었습니다. 갤러리에서 길이·방향이 다르게 보이면 공유하기로 열어 보세요.");
       };
       try { rec.start(200); } catch (e) { return tryNext(); }
       JPSM.rec = rec; JPSM.recording = true;
       var dl = $("jpsmDl"); if (dl) { dl.style.display = "none"; dl.removeAttribute("href"); }
-      var t0 = performance.now();
+      var t0 = performance.now(), dur = durVal();
       setStatus("🎬 영상 녹화 중... (" + dur + "초, 화면을 닫지 마세요)");
       function step(now) {
         if (JPSM.rec !== rec) return;
@@ -26981,14 +27274,33 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
         jpsmDraw(t);
         setStatus("🎬 영상 녹화 중... " + Math.round((t / dur) * 100) + "% (화면을 닫지 마세요)");
         if (t < dur) JPSM.raf = requestAnimationFrame(step);
-        else {
-          JPSM.raf = 0;
-          setTimeout(function () { try { if (rec.state === "recording") rec.stop(); } catch (e) {} }, 250);
-        }
+        else { JPSM.raf = 0; setTimeout(function () { try { if (rec.state === "recording") rec.stop(); } catch (e) {} }, 150); }
       }
       JPSM.raf = requestAnimationFrame(step);
     }
     tryNext();
+  }
+  async function jpsmRecord() {
+    if (JPSM.recording) return;
+    var cv = $("jpsmCanvas");
+    if (!readyPhotos().length) { setStatus("먼저 매물 사진을 1장 이상 추가해 주세요."); return; }
+    jpsmStop(); jpsmNarrStop();
+    var btn = $("jpsmRecBtn"); if (btn) btn.disabled = true;
+    var dl = $("jpsmDl"); if (dl) { dl.style.display = "none"; dl.removeAttribute("href"); }
+    JPSM.recording = true;
+    var blob = null;
+    if (jpsmHasWebCodecs()) {
+      setStatus("🎬 룸투어 영상 만드는 중... (9:16 720×1280 · 고정 30fps · " + durVal() + "초)");
+      try { blob = await jpsmEncodeWebCodecs(); } catch (e) { blob = null; }
+    }
+    if (blob) {
+      jpsmFinish(blob, "mp4", "새 방식(WebCodecs) — 진짜 세로 720×1280 · 고정 30fps · " + durVal() + "초 정확 · 회전 메타데이터 없음 · 음성 없음");
+      return;
+    }
+    JPSM.recording = false;
+    var d2 = $("jpsmDl"); if (d2) { d2.style.display = "none"; d2.removeAttribute("href"); }
+    if (JPSM.open) setStatus("기본 녹화 방식(MediaRecorder)으로 전환합니다...");
+    jpsmRecordMr();
   }
 
   /* ---------- 유튜브·틱톡·밴드용 설명 ---------- */
@@ -27002,12 +27314,14 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     if (l2) L.push("· " + l2);
     if (v.feat) L.push("· " + v.feat);
     L.push("");
-    L.push("실제 매물 사진과 등록 정보를 바탕으로 만든 15초 영상입니다.");
+    L.push("실제 매물 사진과 등록 정보를 바탕으로 만든 " + durVal() + "초 룸투어 영상입니다.");
     L.push("매물 사진·전체 매물 보기: https://" + SITE);
     L.push("");
     L.push("📍 장미공인중개사사무소 · 유옥 대표 · 등록번호 46130-2022-00047");
     L.push("📞 061-684-2220 · 유옥 대표 010-4605-2925");
     L.push("🏢 소제지구 중흥S-클래스 우미린 분양·전매 상담도 함께 받습니다.");
+    L.push("");
+    L.push("🎙 나레이션 대본(캡컷·유튜브 TTS에 붙여넣기): " + jpsmNarrationText());
     L.push("");
     L.push("※ 표시 금액은 확인일 기준이며, 계약 전 최신 조건을 전화로 확인해 드립니다.");
     L.push("");
@@ -27064,6 +27378,7 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
     var d = $("jpsmDur");
     if (d) d.addEventListener("change", function () { jpsmDirty(); jpsmRefreshInfo(); jpsmDraw(0.9); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && JPSM.open) jpsmClose(); });
+    try { if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = function () {}; } catch (e) {}
     jpsmRenderThumbs();
     jpsmRefreshInfo();
     try { jpsmDraw(0.9); } catch (e) {}
@@ -27080,9 +27395,11 @@ body:not(.jm-admin) #phxShorts, body:not(.jm-admin) #phvShorts{ display:none !im
   window.jpsmFromDetail = jpsmFromDetail;
   window.jpsmOpenFromItem = jpsmOpenFromItem;
   window.jpsmFromCard = jpsmFromCard;
+  window.jpsmNarrate = jpsmNarrate;
+  window.jpsmCopyNarr = jpsmCopyNarr;
   window.JPSM = {
     open: jpsmOpen, close: jpsmClose, draw: jpsmDraw, preview: jpsmPreview, record: jpsmRecord,
-    desc: jpsmDescText, ready: readyPhotos,
+    desc: jpsmDescText, ready: readyPhotos, narrText: jpsmNarrationText,
     state: JPSM, legal: LEGAL1 + " · 061-684-2220", badge: BADGE, site: SITE
   };
 })();
