@@ -286,6 +286,29 @@ details.unit-box[open] summary::after{content:"▴"}
 .tr-chip b{font-variant-numeric:tabular-nums}
 .tr-chip:active{transform:scale(.97)}
 .qcard.review.hl{box-shadow:0 0 0 2px var(--gold-2);border-color:var(--gold-2);transition:box-shadow .2s}
+/* ===== 1차·2차 시험 구분 세그먼트 탭 · 배지 (2026-12-23) ===== */
+.part-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:5px;box-shadow:var(--shadow)}
+.pt-btn{border:0;background:none;border-radius:13px;padding:9px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:15.5px;font-weight:900;color:var(--muted);cursor:pointer;line-height:1.15;min-height:58px;letter-spacing:-.02em}
+.pt-btn small{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pt-btn.on{color:#fff;box-shadow:0 4px 12px rgba(5,32,28,.22)}
+.pt-btn.on small{color:rgba(255,255,255,.92)}
+.pt-btn[data-part="all"].on{background:linear-gradient(135deg,#082923,#0D3B34)}
+.pt-btn[data-part="1"].on{background:linear-gradient(135deg,#0E6E54,#159474)}
+.pt-btn[data-part="2"].on{background:linear-gradient(135deg,#8A4B08,#C17B15)}
+.pbadge{display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;line-height:1.25;border-radius:999px;padding:2px 6px;white-space:nowrap;letter-spacing:-.01em;vertical-align:middle;flex:0 0 auto}
+.pbadge.p1{background:#E3F4EC;color:#0A6B4A;border:1px solid #A6DCC5}
+.pbadge.p2{background:#FFF1DD;color:#8A4B08;border:1px solid #EFC78D}
+.group-block{margin-top:14px}
+.group-block:first-of-type{margin-top:2px}
+.group-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 9px;padding-left:9px;border-left:4px solid var(--gold-2);font-size:14px;font-weight:900;color:var(--em-900);letter-spacing:-.02em;line-height:1.35}
+.group-head.p1{border-left-color:#159474}
+.group-head.p2{border-left-color:#C17B15}
+.group-head .gh-desc{font-size:12px;font-weight:800;color:var(--ink-2)}
+.group-head .gh-sub{margin-left:auto;font-size:10.5px;font-weight:900;color:var(--muted);white-space:nowrap}
+.part-legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1.5}
+.part-legend .pl-item{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.dist tr.dist-group td{background:var(--em-50);color:var(--em-900);font-weight:900;font-size:11.5px;text-align:left;padding:6px 8px}
+.part-tabs{margin:12px 14px 0}
 </style>
 </head>
 <body>
@@ -327,6 +350,21 @@ const SUBJ_MAP = {}; SUBJECTS.forEach(s => SUBJ_MAP[s.id] = s);
 const ROUND_INFO = [];
 for (let r = 1; r <= 10; r++) ROUND_INFO.push(r);
 const SKEY = 'wangpro_pass_mock_v1';
+const PART_KEY = 'wangpro_pass_mock_part_v1';
+let PART = (function(){ try{ const v = sessionStorage.getItem(PART_KEY); return (v === '1' || v === '2') ? v : 'all'; }catch(e){ return 'all'; } })();
+function subjectPart(s){ if(!s) return ''; const g = String(s.group || s.period || ''); return g.indexOf('1차') === 0 ? '1' : (g.indexOf('2차') === 0 ? '2' : ''); }
+function partBadge(s){ const p = subjectPart(s); return p ? '<span class="pbadge p' + p + '">' + p + '차</span>' : ''; }
+function partDesc(ps){ return ps.map(s => s.id === 'realty' ? '부동산학개론' : (s.short || s.name)).join(' · '); }
+function setPart(p){
+  p = (p === '1' || p === '2') ? p : 'all';
+  if (p === PART) return;
+  PART = p;
+  try{ sessionStorage.setItem(PART_KEY, PART); }catch(e){}
+  const y = window.scrollY;
+  if (DB) renderRound(); else renderHome();
+  requestAnimationFrame(() => window.scrollTo(0, y));
+  toast(p === 'all' ? '전체 5과목을 표시합니다' : (p + '차 과목만 표시합니다'), 1700);
+}
 const $ = (s, root) => (root || document).querySelector(s);
 const pad2 = n => String(n).padStart(2, '0');
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -406,7 +444,8 @@ function renderHome(){
       '<p class="hero-sub">15개년(제37회~제23회) 실제 기출 3,000문항에서 <b>실제 시험의 단원별 출제 비중</b>대로 선별해 10회차를 구성했습니다. 과목별 40문항 정답은 국가직 시험 배분에 맞춰 <b>①·②·③·④·⑤ 각 8개(8-8-8-8-8)</b>입니다.</p>' +
       '<div class="hero-stats"><div class="hstat"><b>10</b>회차</div><div class="hstat"><b>2,000</b>문항</div><div class="hstat"><b>5</b>과목</div><div class="hstat"><b>8-8-8-8-8</b>정답 배분</div><div class="hstat"><b>0원</b>무료</div></div>' +
     '</div>' +
-    '<section class="section"><div class="sec-head"><h2 class="sec-title">회차 선택 <small>1회 ~ 10회 · 회차마다 5과목 200문항</small></h2><p class="sec-sub">회차를 누르면 과목별 실전 OMR·바로채점과 8-8-8-8-8 정답 분포표를 볼 수 있어요.</p></div>' +
+    '<section class="section"><div class="sec-head"><h2 class="sec-title">회차 선택 <small>1회 ~ 10회 · 회차마다 5과목 200문항</small></h2><p class="sec-sub">회차를 누르면 1차·2차 과목별 실전 OMR·바로채점과 8-8-8-8-8 정답 분포표를 볼 수 있어요.</p></div>' +
+      '<div class="part-legend"><span class="pl-item"><span class="pbadge p1">1차</span> 부동산학개론 · 민법 (2과목 · 80문항)</span><span class="pl-item"><span class="pbadge p2">2차</span> 중개사법 · 부동산공법 · 공시·세법 (3과목 · 120문항)</span></div>' +
       '<div class="round-grid" id="roundGrid">' + cards + '</div></section>' +
     '<section class="section"><div class="card gold"><div class="tip"><b>◆ 8-8-8-8-8 정답 배분이란?</b><br>공인중개사 국가시험은 과목마다 40문항입니다. 10회차 × 5과목 = <b>50개 과목 세트 전부</b>에서 정답이 ①~⑤ 각 <b>8개씩</b>으로 배분되도록 문항을 구성했습니다. 원본 기출의 정답 번호를 유지해 해설·개정법령 설명과 함께 정확합니다.<br>' +
       '<b>◆ 2027년 개정법령 반영</b> — 2026년 12월 현행 법령(2027년 시행 개정 포함) 기준으로 정답이 달라지거나 전제가 바뀐 문항은 배정에서 제외했고, 정답이 유지되는 개정법령 문항은 <b>개정법령 체크</b> 해설을 붙였습니다.</div>' +
@@ -428,13 +467,22 @@ function renderRound(){
   const d = DB, r = d.mock;
   const body = $('#roundBody');
   const subs = subjectsOf(d);
-  const subjCards = subs.map((s, i) => {
+  const inPart = s => PART === 'all' || subjectPart(s) === PART;
+  const shownSubs = subs.filter(inPart);
+  const tabsHTML = (function(){
+    const c1 = subs.filter(s => subjectPart(s) === '1');
+    const c2 = subs.filter(s => subjectPart(s) === '2');
+    return [['all','전체',subs.length + '과목 · ' + (subs.length * 40) + '문항'],['1','1차',c1.length + '과목 · ' + (c1.length * 40) + '문항'],['2','2차',c2.length + '과목 · ' + (c2.length * 40) + '문항']]
+      .map(([p, label, sub]) => '<button type="button" class="pt-btn' + (PART === p ? ' on' : '') + '" role="tab" aria-selected="' + (PART === p) + '" data-act="set-part" data-part="' + p + '">' + label + '<small>' + sub + '</small></button>').join('');
+  })();
+  const partTabsHTML = '<div class="part-tabs" id="partTabs" role="tablist" aria-label="1차·2차 시험 구분" data-active="' + PART + '">' + tabsHTML + '</div>';
+  function subjCard(s, i){
     const res = getResult(r, s.id);
     const qs = qsOf(d, s.id);
     const ans = getAnswers(r, s.id);
     const answered = Object.keys(ans).length;
     const unitNames = [...new Set(qs.map(q => q.unitName))];
-    return '<article class="subj-card"><div class="subj-top"><span class="subj-idx">' + pad2(i + 1) + '</span><span class="subj-name">' + esc(s.icon + ' ' + s.name) + '</span><span class="subj-period">' + esc(s.period) + ' · 과목 ' + (s.minutes || 50) + '분</span>' +
+    return '<article class="subj-card" data-subject="' + s.id + '" data-part="' + subjectPart(s) + '"><div class="subj-top"><span class="subj-idx">' + pad2(i + 1) + '</span>' + partBadge(s) + '<span class="subj-name">' + esc(s.icon + ' ' + s.name) + '</span><span class="subj-period">' + esc(s.period) + ' · 과목 ' + (s.minutes || 50) + '분</span>' +
       (res ? '<span class="subj-done">' + res.score + '점' + (res.score < 40 ? ' 과락' : '') + '</span>' : (answered ? '<span class="subj-done" style="background:var(--gold-bg);color:var(--gold-2);border-color:var(--gold-line)">' + answered + '/40 작성중</span>' : '')) + '</div>' +
       '<div class="subj-meta">40문항 · 과목 50분(문항당 75초) · 정답 ①~⑤ 각 8개(8-8-8-8-8) · ' + unitNames.length + '개 단원<br>' + esc(unitNames.join(' · ')) + '</div>' +
       '<div class="subj-actions">' +
@@ -442,34 +490,56 @@ function renderRound(){
         '<button type="button" class="mini-btn omr" data-act="start-omr" data-subject="' + s.id + '">📝 실전 OMR' + (answered && !res ? ' 이어풀기' : '') + '</button>' +
         '<button type="button" class="mini-btn study" data-act="start-study" data-subject="' + s.id + '">⚡ 바로채점</button>' +
       '</div></article>';
-  }).join('');
+  }
+  const cardsByPart = { '1': '', '2': '' };
+  subs.forEach((s, i) => { if (inPart(s)) cardsByPart[subjectPart(s)] += subjCard(s, i); });
+  let subjCards = '';
+  ['1', '2'].forEach(p => {
+    if (PART !== 'all' && PART !== p) return;
+    if (!cardsByPart[p]) return;
+    const ps = subs.filter(s => subjectPart(s) === p);
+    subjCards += '<div class="group-block" data-group-part="' + p + '">' +
+      '<div class="group-head p' + p + '"><span class="pbadge p' + p + '">' + p + '차</span>' + p + '차 과목 <span class="gh-desc">' + esc(partDesc(ps)) + '</span><span class="gh-sub">' + ps.length + '과목 · ' + (ps.length * 40) + '문항</span></div>' +
+      cardsByPart[p] + '</div>';
+  });
 
   const dist = d.answerDistribution || {};
-  const distRows = subs.map(s => {
+  const distCell = s => {
     const c = (dist[s.id] && (dist[s.id].counts || [8,8,8,8,8])) || [8,8,8,8,8];
-    return '<tr><td class="subj">' + esc(s.short) + '</td>' + c.map(n => '<td><b>' + n + '</b></td>').join('') + '<td><b>' + c.reduce((a,b) => a + b, 0) + '</b></td></tr>';
-  }).join('');
+    return '<tr><td class="subj">' + partBadge(s) + ' ' + esc(s.short) + '</td>' + c.map(n => '<td><b>' + n + '</b></td>').join('') + '<td><b>' + c.reduce((a,b) => a + b, 0) + '</b></td></tr>';
+  };
+  let distRows = '';
+  if (PART === 'all'){
+    distRows += '<tr class="dist-group"><td colspan="7"><span class="pbadge p1">1차</span> 1차 과목 — 부동산학개론 · 민법</td></tr>';
+    distRows += subs.filter(s => subjectPart(s) === '1').map(distCell).join('');
+    distRows += '<tr class="dist-group"><td colspan="7"><span class="pbadge p2">2차</span> 2차 과목 — 중개사법 · 부동산공법 · 공시·세법</td></tr>';
+    distRows += subs.filter(s => subjectPart(s) === '2').map(distCell).join('');
+  } else {
+    distRows = shownSubs.map(distCell).join('');
+  }
 
-  const unitBoxes = subs.map(s => {
+  const unitBoxes = shownSubs.map(s => {
     const plan = (d.unitPlan && d.unitPlan[s.id]) || [];
     const lines = plan.map(u => '<div class="unit-line"><span class="un">' + esc(u.unitName) + '</span><span class="uc-count">' + u.count + '문항</span></div>').join('');
     return '<details class="unit-box"><summary>' + esc(s.icon + ' ' + s.name) + ' — 단원별 ' + plan.reduce((a,u) => a + u.count, 0) + '문항 배정</summary><div class="unit-body">' + lines + '</div></details>';
   }).join('');
 
-  const lawCount = d.questions.filter(q => q.lawUpdate).length;
+  const shownIds = {}; shownSubs.forEach(s => shownIds[s.id] = true);
+  const lawCount = d.questions.filter(q => q.lawUpdate && shownIds[q.subject]).length;
   body.innerHTML =
-    '<div class="exam-top"><button type="button" class="back-btn" data-act="go-home">← 회차 목록</button><div class="ex-title">' + esc(d.title || ('과목별 실전모의고사 제' + r + '회')) + '</div><span class="ex-count" style="margin-left:auto">' + esc(d.lawBasis || '2026년 12월 현행 법령 기준') + '</span></div>' +
+    '<div class="exam-top"><button type="button" class="back-btn" data-act="go-home">← 회차 목록</button><div class="ex-title">' + esc(d.title || (('과목별 실전모의고사 제' + r + '회'))) + '</div><span class="ex-count" style="margin-left:auto">' + esc(d.lawBasis || '2026년 12월 현행 법령 기준') + '</span></div>' +
     '<section class="section"><div class="hero" style="margin:12px 0 0;padding:18px 16px 15px">' +
       '<span class="hero-kicker">2027년 제38회 대비 · 과목별 실전모의고사 제' + r + '회</span>' +
-      '<h1 style="font-size:21px">5과목 × 40문항 = <em>200문항</em><br>과목별 정답 <em>8-8-8-8-8</em></h1>' +
+      '<h1 style="font-size:21px">' + ((PART === 'all' ? '5과목 × 40문항 = <em>200문항</em>' : (PART + '차 ' + shownSubs.length + '과목 × 40문항 = <em>' + (shownSubs.length * 40) + '문항</em>'))) + '<br>과목별 정답 <em>8-8-8-8-8</em></h1>' +
       '<p class="hero-sub">실제 기출에서 단원별 출제 비중에 맞춰 뽑은 문항입니다. 모든 문항에 원본 출처(예: 제35회 12번 · 단원명)와 개정법령 체크를 표시했습니다.</p>' +
-      '<div class="hero-stats"><div class="hstat"><b>5</b>과목</div><div class="hstat"><b>40</b>문항/과목</div><div class="hstat"><b>' + lawCount + '</b>개정법령 체크</div><div class="hstat"><b>8-8-8-8-8</b>정답 배분</div></div>' +
+      '<div class="hero-stats"><div class="hstat"><b>' + shownSubs.length + '</b>과목</div><div class="hstat"><b>40</b>문항/과목</div><div class="hstat"><b>' + lawCount + '</b>개정법령 체크</div><div class="hstat"><b>8-8-8-8-8</b>정답 배분</div></div>' +
     '</div></section>' +
-    '<section class="section"><div class="sec-head"><h2 class="sec-title">과목별로 풀기</h2><p class="sec-sub">실전 OMR(타이머·OMR 답안지·제출 후 채점) 또는 바로채점(한 문제씩 해설 확인) 중에 고르세요.</p></div>' + subjCards + '</section>' +
-    '<section class="section" id="mock-dist"><div class="sec-head"><h2 class="sec-title">8-8-8-8-8 정답 분포표<span class="bal-badge">✓ 50세트 전부 8-8-8-8-8 검증</span></h2><p class="sec-sub">제' + r + '회 모든 과목 40문항의 정답 ①~⑤ 개수입니다.</p></div>' +
+    partTabsHTML +
+    '<section class="section" id="round-subjects"><div class="sec-head"><h2 class="sec-title">과목별로 풀기' + (PART !== 'all' ? ' <span class="pbadge p' + PART + '">' + PART + '차</span>' : '') + '<small>1차 2과목 · 2차 3과목</small></h2><p class="sec-sub">1차(부동산학개론 · 민법)와 2차(중개사법 · 부동산공법 · 공시·세법)로 나누어 표시합니다. 실전 OMR(타이머·OMR 답안지·제출 후 채점) 또는 바로채점(한 문제씩 해설 확인) 중에 고르세요.</p></div>' + subjCards + '</section>' +
+    '<section class="section" id="mock-dist"><div class="sec-head"><h2 class="sec-title">8-8-8-8-8 정답 분포표<span class="bal-badge">✓ 50세트 전부 8-8-8-8-8 검증</span></h2><p class="sec-sub">제' + r + '회 ' + (PART === 'all' ? '모든' : PART + '차') + ' 과목 40문항의 정답 ①~⑤ 개수입니다.</p></div>' +
       '<div class="card"><div class="dist-wrap"><table class="dist" aria-label="제' + r + '회 과목별 정답 분포"><thead><tr><th style="text-align:left">과목</th><th>①</th><th>②</th><th>③</th><th>④</th><th>⑤</th><th>합계</th></tr></thead><tbody>' + distRows + '</tbody></table></div>' +
       '<div class="tip" style="margin-top:8px">※ 모든 과목에서 ①·②·③·④·⑤가 정확히 <b>8개씩</b>이 되도록 문항을 선별·검증했습니다. 과목별 상세 정답표와 해설은 채점 결과 화면에서 확인하실 수 있어요.</div></div></section>' +
-    '<section class="section"><div class="sec-head"><h2 class="sec-title">단원별 배정표 <small>실제 시험 출제 비중</small></h2><p class="sec-sub">' + esc(d.unitPlanLabel && typeof d.unitPlanLabel === 'string' ? d.unitPlanLabel : '15개년 실제 시험의 단원별 출제 비중을 평균내어 배정했습니다.') + '</p></div>' + unitBoxes + '</section>' +
+    '<section class="section"><div class="sec-head"><h2 class="sec-title">단원별 배정표 <small>' + (PART === 'all' ? '실제 시험 출제 비중' : PART + '차 ' + shownSubs.length + '과목') + '</small></h2><p class="sec-sub">' + esc(d.unitPlanLabel && typeof d.unitPlanLabel === 'string' ? d.unitPlanLabel : '15개년 실제 시험의 단원별 출제 비중을 평균내어 배정했습니다.') + '</p></div>' + unitBoxes + '</section>' +
     '<div class="footer"><a href="./">← 기출 PASS 홈</a> · <a href="./units.html">📚 단원별 문제풀이</a> · <a href="./mock2.html">🔥 2편 고난도 모의고사 10회</a> · <a href="./mnemonics.html">핵심 암기장</a></div>';
 }
 
@@ -847,6 +917,7 @@ document.addEventListener('click', async (e) => {
   if (!t) return;
   const act = t.dataset.act;
   if (act === 'open-round'){ openRound(Number(t.dataset.round)); }
+  else if (act === 'set-part'){ setPart(t.dataset.part); }
   else if (act === 'go-home'){ renderHome(); show('scr-home'); }
   else if (act === 'go-round'){ openRound(Number(t.dataset.round || CUR.mock)); }
   else if (act === 'start-omr'){ startOMR(CUR.mock, t.dataset.subject); }
@@ -891,9 +962,15 @@ $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') clos
 
 /* ---------- boot ---------- */
 if (window.PassSimilar) PassSimilar.loadFixes().catch(() => {});
-loadState();
-renderHome();
-show('scr-home');
+try{
+  const qp = new URLSearchParams(location.search);
+  const exq = qp.get('exam');
+  if (exq === '1' || exq === '2'){ PART = exq; sessionStorage.setItem(PART_KEY, PART); }
+  loadState();
+  renderHome();
+  show('scr-home');
+  if (qp.get('round')) openRound(Number(qp.get('round')));
+}catch(e){ loadState(); renderHome(); show('scr-home'); }
 })();
 </script>
 </body>

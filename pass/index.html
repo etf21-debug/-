@@ -70,6 +70,21 @@ a.top-chip{text-decoration:none}
 .ts-btn small{font-size:10px;font-weight:700;color:var(--muted);opacity:.9}
 .ts-btn.on{background:linear-gradient(135deg,#082923,#0D3B34);color:var(--gold);box-shadow:0 4px 12px rgba(5,32,28,.22)}
 .ts-btn.on small{color:#C8DBD4}
+
+/* ===== 1차·2차 시험 구분 세그먼트 탭 · 배지 (2026-12-23) ===== */
+.part-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:5px;box-shadow:var(--shadow)}
+.pt-btn{border:0;background:none;border-radius:13px;padding:9px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:15.5px;font-weight:900;color:var(--muted);cursor:pointer;line-height:1.15;min-height:58px;letter-spacing:-.02em}
+.pt-btn small{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pt-btn.on{color:#fff;box-shadow:0 4px 12px rgba(5,32,28,.22)}
+.pt-btn.on small{color:rgba(255,255,255,.92)}
+.pt-btn[data-part="all"].on{background:linear-gradient(135deg,#082923,#0D3B34)}
+.pt-btn[data-part="1"].on{background:linear-gradient(135deg,#0E6E54,#159474)}
+.pt-btn[data-part="2"].on{background:linear-gradient(135deg,#8A4B08,#C17B15)}
+.pbadge{display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;line-height:1.25;border-radius:999px;padding:2px 6px;white-space:nowrap;letter-spacing:-.01em;vertical-align:middle;flex:0 0 auto}
+.pbadge.p1{background:#E3F4EC;color:#0A6B4A;border:1px solid #A6DCC5}
+.pbadge.p2{background:#FFF1DD;color:#8A4B08;border:1px solid #EFC78D}
+.part-tabs{margin:10px 16px 0}
+.group-grid.single{grid-template-columns:1fr}
 /* memo shortcut card */
 .memo-card{display:flex;align-items:center;gap:11px;text-decoration:none;background:linear-gradient(135deg,#FFF8E1,#F7EBC6);border:1px solid #E4CF90;border-radius:18px;padding:13px 14px;box-shadow:var(--shadow)}
 .mc-ic{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#082923;display:flex;align-items:center;justify-content:center;font-size:19px}
@@ -596,7 +611,8 @@ body.with-nav .bottom-nav{display:grid}
 .quick-title{font-size:13px;font-weight:900;color:var(--em-900);letter-spacing:-.02em}
 .quick-sub{font-size:10.5px;font-weight:700;color:var(--muted)}
 .quick-subj{display:flex;flex-wrap:wrap;gap:6px}
-.qsubj{flex:1 1 auto;min-width:calc(33.33% - 4px);border:1.5px solid var(--gold-line);background:linear-gradient(135deg,#FFF9E8,#FBF3D8);color:var(--em-900);border-radius:14px;padding:11px 8px;font:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 4px 12px rgba(184,138,30,.12);white-space:nowrap}
+.qsubj{flex:1 1 auto;min-width:calc(33.33% - 4px);display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1.5px solid var(--gold-line);background:linear-gradient(135deg,#FFF9E8,#FBF3D8);color:var(--em-900);border-radius:14px;padding:11px 5px;font:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 4px 12px rgba(184,138,30,.12);white-space:nowrap}
+.qsubj .pbadge{font-size:9.5px;padding:1px 5px}
 .qsubj:active{transform:scale(.97)}
 .quick-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .qnet{flex:1 1 100%;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;border:1.5px solid var(--em-700);background:var(--em-900);color:var(--gold-soft);border-radius:13px;padding:10px 8px;font-size:12px;font-weight:900;letter-spacing:-.01em;text-align:center}
@@ -739,6 +755,27 @@ const TRACKS = {
     sub:(exam)=>esc(exam.title)+' · 민법·부동산학원론 전 문항 핵심 해설 · 2026년 12월 현행 개정법령 체크', groupEm:(g)=>g.id==='g1'?'1차 과목 기준(평균 60·각 40)':''}
 };
 let TRACK = 'broker';
+const PART_KEY = 'wangpro_pass_part_v1';
+let PART = (function(){ try{ const v = sessionStorage.getItem(PART_KEY); return (v === '1' || v === '2') ? v : 'all'; }catch(e){ return 'all'; } })();
+function subjectPart(S){ if(!S) return ''; const g = String(S.group || S.period || ''); return g.indexOf('1차') === 0 ? '1' : (g.indexOf('2차') === 0 ? '2' : ''); }
+function effPart(){ return TRACK === 'broker' ? PART : 'all'; }
+function partBadge(S){
+  if(TRACK !== 'broker') return '';
+  const p = subjectPart(S);
+  if(!p) return '';
+  return '<span class="pbadge p' + p + '">' + p + '차</span>';
+}
+function setPart(p){
+  p = (p === '1' || p === '2') ? p : 'all';
+  if(p === PART){ return; }
+  PART = p;
+  try{ sessionStorage.setItem(PART_KEY, PART); }catch(e){}
+  rerenderKeepScroll(() => renderHome(true));
+  if(DB.exam){
+    const list = DB.exam.subjects.filter(S => PART === 'all' || subjectPart(S) === PART);
+    toast(PART === 'all' ? '전체 5과목을 표시합니다' : (PART + '차 ' + list.length + '과목(' + list.map(S => S.short || S.name).join('·') + ')만 표시합니다'), 1900);
+  }
+}
 const LAST_ROUND = {broker:37, appraiser:37};
 const FUNNEL_STEPS = [
   {step:1, title:'합격', place:'지금 여기 · wangpro.kr/pass/', desc:'큐넷 기출·최신 개정법령 무료 풀이', href:null, cta:'현재 단계'},
@@ -1032,14 +1069,21 @@ const QUICK_SUBJECTS = {
   appraiser: [['civil','민법'],['realty','부동산학원론']]
 };
 function subjectQuickHTML(){
-  const list = QUICK_SUBJECTS[TRACK] || QUICK_SUBJECTS.broker;
-  const chips = list.map(([id, label]) => '<button type="button" class="qsubj" data-action="study-subject" data-subject="' + esc(id) + '" aria-label="' + esc(label + ' 바로 채점 시작') + '">⚡ ' + esc(label) + '</button>').join('');
+  const ep = effPart();
+  const baseList = QUICK_SUBJECTS[TRACK] || QUICK_SUBJECTS.broker;
+  const list = ep === 'all' ? baseList : baseList.filter(([id]) => subjectPart(subjectMeta(id)) === ep);
+  const chips = list.map(([id, label]) => {
+    const S = subjectMeta(id);
+    return '<button type="button" class="qsubj" data-action="study-subject" data-subject="' + esc(id) + '" data-part="' + esc(subjectPart(S)) + '" aria-label="' + esc(label + ' 바로 채점 시작') + '">' + partBadge(S) + '<span>' + esc(label) + '</span></button>';
+  }).join('');
   const links = TRACK === 'appraiser'
     ? '<a class="qnet" href="https://www.q-net.or.kr/" target="_blank" rel="noopener">🏛️ 큐넷(Q-Net) 감정평가사 시험정보 바로가기 ↗</a>'
     : '<a class="qnet" href="https://www.q-net.or.kr/cst003.do?id=cst00309&gSite=L&gId=08" target="_blank" rel="noopener">🏛️ 큐넷(Q-Net) 공인중개사 기출문제 바로가기 ↗</a>' +
       '<a class="qnet ghost" href="https://www.q-net.or.kr/crf005.do?id=crf00503&gSite=L&gId=08&jmCd=9630" target="_blank" rel="noopener">📅 큐넷 공인중개사 시험일정·원서접수 ↗</a>';
+  const qTitle = ep === 'all' ? '⚡ 과목별 원클릭 풀기' : ('⚡ ' + ep + '차 과목 원클릭 풀기');
+  const qSub = (ep === 'all' ? '' : (ep + '차 ' + list.length + '과목 · ')) + '누르면 바로 채점 · 제' + (DB.exam ? DB.exam.round : 37) + '회';
   return '<section class="section" id="home-quick">' +
-    '<div class="quick-head"><span class="quick-title">⚡ 과목별 원클릭 풀기</span><span class="quick-sub">누르면 바로 채점 · 제' + (DB.exam ? DB.exam.round : 37) + '회</span></div>' +
+    '<div class="quick-head"><span class="quick-title">' + qTitle + '</span><span class="quick-sub">' + qSub + '</span></div>' +
     '<div class="quick-subj">' + chips + '</div>' +
     '<div class="quick-links">' + links + '</div></section>';
 }
@@ -1110,9 +1154,27 @@ function renderHome(preserve){
   const round = exam.round;
 
   const T = TRACKS[TRACK];
-  const groupsHTML = exam.groups.map(g => {
+  const EP = effPart();
+  const partSubs = exam.subjects.filter(S => EP === 'all' || subjectPart(S) === EP);
+  const partGroups = exam.groups.filter(g => {
+    if(EP === 'all') return true;
+    const gs = g.subjects.map(id => subjectMeta(id, exam));
+    return gs.length > 0 && gs.every(S => subjectPart(S) === EP);
+  });
+  const partTabsHTML = TRACK === 'broker' ? (function(){
+    const p1 = exam.subjects.filter(S => subjectPart(S) === '1');
+    const p2 = exam.subjects.filter(S => subjectPart(S) === '2');
+    const q1 = p1.reduce((a,S) => a + (S.count || 0), 0);
+    const q2 = p2.reduce((a,S) => a + (S.count || 0), 0);
+    const tabs = [['all','전체',exam.subjects.length + '과목 · ' + exam.questions.length + '문항'],['1','1차',p1.length + '과목 · ' + q1 + '문항'],['2','2차',p2.length + '과목 · ' + q2 + '문항']]
+      .map(([p, label, sub]) => '<button type="button" class="pt-btn' + (EP === p ? ' on' : '') + '" role="tab" aria-selected="' + (EP === p) + '" data-action="set-part" data-part="' + p + '">' + label + '<small>' + sub + '</small></button>').join('');
+    return '<div class="part-tabs" id="partTabs" role="tablist" aria-label="1차·2차 시험 구분" data-active="' + EP + '">' + tabs + '</div>';
+  })() : '';
+  const groupsHTML = partGroups.map(g => {
     const em = T.groupEm(g);
-    return '<button class="group-card" data-action="exam-group" data-group="'+g.id+'"><strong>'+esc(g.name)+'</strong><span>'+esc(g.desc)+'</span><em>'+esc(em)+'</em></button>';
+    const gs = g.subjects.map(id => subjectMeta(id, exam));
+    const gPart = (gs.length && gs.every(S => subjectPart(S) === '1')) ? '1' : ((gs.length && gs.every(S => subjectPart(S) === '2')) ? '2' : '');
+    return '<button class="group-card" data-action="exam-group" data-group="'+g.id+'" data-part="'+gPart+'"><strong>'+esc(g.name)+'</strong><span>'+esc(g.desc)+'</span><em>'+esc(em)+'</em></button>';
   }).join('');
   const trackSwitchHTML = '<div class="track-switch" role="tablist" aria-label="시험 트랙 선택">'+
     '<button class="ts-btn '+(TRACK==='broker'?'on':'')+'" role="tab" aria-selected="'+(TRACK==='broker')+'" data-action="switch-track" data-track="broker">🏛️ 공인중개사<small>1·2차 5과목 · 15개년</small></button>'+
@@ -1124,20 +1186,28 @@ function renderHome(preserve){
   const mock2CardHTML = '<section class="section" id="home-mock2"><a class="mock-card" href="./mock2.html" style="background:linear-gradient(135deg,#3B1D12,#5A2A18 60%,#7A3B1F);border-color:rgba(255,170,90,.65)"><span class="mk-ic" style="background:rgba(255,170,90,.18);border-color:rgba(255,170,90,.5)">🔥</span><span class="mk-main"><b>2편 고난도 과목별 실전모의고사 10회</b><small>고난도 우선 선발 2,000문항 · 1편과 중복 최소화 · 큐넷 단원 비중 · 8-8-8-8-8</small></span><span class="mk-go" style="color:#FFC97A">열기 →</span></a></section>';
 
   const subjectsHTML = exam.subjects.map((S, i) => {
+    if(EP !== 'all' && subjectPart(S) !== EP) return '';
     const wc = wBySub[S.id] || 0;
-    return '<article class="subj-card"><div class="subj-idx">'+pad2(i+1)+'</div><div class="subj-main">'+
-      '<div class="subj-top"><span class="subj-name">'+esc(S.name)+'</span><span class="subj-period">'+esc(S.period)+'</span>'+(wc ? '<span class="subj-wrong-badge">오답 '+wc+'</span>' : '')+'</div>'+
+    return '<article class="subj-card" data-part="'+subjectPart(S)+'"><div class="subj-idx">'+pad2(i+1)+'</div><div class="subj-main">'+
+      '<div class="subj-top">'+partBadge(S)+'<span class="subj-name">'+esc(S.name)+'</span><span class="subj-period">'+esc(S.period)+'</span>'+(wc ? '<span class="subj-wrong-badge">오답 '+wc+'</span>' : '')+'</div>'+
       '<div class="subj-tagline">'+esc(S.tagline || '')+' · '+S.count+'문항</div>'+
       '<div class="subj-actions"><button class="mini-btn exam" data-action="exam-subject" data-subject="'+S.id+'">📝 실전 OMR</button><button class="mini-btn study" data-action="study-subject" data-subject="'+S.id+'">⚡ 바로 채점</button></div>'+
     '</div></article>';
   }).join('');
 
+  const groupsSubTxt = EP === 'all'
+    ? '실제 시험처럼 타이머·OMR 답안지로 풀고 과락까지 판정해요.'
+    : (EP + '차 — ' + partGroups.filter(g => g.id !== 'g2').map(g => g.desc + ' (' + g.subjects.map(id => (subjectMeta(id, exam).short || subjectMeta(id, exam).name)).join('·') + ')').join(' / ') + ' · 실제 시험처럼 타이머·OMR 답안지로 풀고 과락까지 판정해요.');
+  const subsSubTxt = EP === 'all'
+    ? '실전 OMR 또는 한 문제씩 바로 채점 중에 골라서 시작하세요.'
+    : (EP + '차 ' + partSubs.length + '과목(' + partSubs.map(S => S.short || S.name).join('·') + ' · ' + partSubs.reduce((a,S) => a + (S.count || 0), 0) + '문항)만 표시 — 실전 OMR 또는 한 문제씩 바로 채점으로 풀어보세요.');
   const wrongPreview = wCount ? '<section class="section"><div class="wrong-preview"><div class="wp-icon">📕</div><div class="wp-main"><div class="wp-title">내 오답노트 · '+wCount+'문항</div><div class="wp-sub">틀린 문제만 모아 다시 풀고, 완전히 이해한 문항은 삭제하세요.</div></div><div class="wp-actions"><button class="wp-btn primary" data-action="wrong-retry">다시 풀기</button><button class="wp-btn ghost" data-action="go-wrong">목록 보기</button></div></div></section>'
     : '<section class="section"><div class="wrong-preview"><div class="wp-icon" style="background:var(--em-50);border-color:#CFE3D9">📗</div><div class="wp-main"><div class="wp-title">오답노트가 아직 비어 있어요</div><div class="wp-sub">실전 OMR이나 바로 채점에서 틀린 문제가 자동으로 여기 쌓입니다.</div></div></div></section>';
 
   body.innerHTML =
     '<header class="topbar"><img class="seal-logo" src="logo-pass.svg?v=passlogo20261220" width="42" height="42" alt="기출 PASS 합격 엠블럼"><div><div class="brand-title">'+T.brand+'</div><div class="brand-sub">왕교수 · wangpro.kr/pass</div></div><div class="top-right"><a class="top-chip top-memo" href="./mnemonics.html" aria-label="핵심 암기장 열기">🧠 암기장</a><button type="button" class="top-chip top-pay" data-action="open-pay" aria-label="기출·개정해설 PDF 무료 다운로드">📥 무료PDF</button></div>'+(TRACK==='broker' ? '<div class="top-quick"><a class="tq-btn" href="./units.html" aria-label="단원별 문제풀이 열기">📚 단원별 문제풀이</a><a class="tq-btn" href="./mock2.html" aria-label="2편 고난도 모의고사 10회 열기">🔥 2편 고난도 모의고사 10회</a></div>' : '')+'</header>'+
     trackSwitchHTML+
+    partTabsHTML+
     '<div class="hero">'+
       '<span class="hero-kicker">Q-Net 공개 기출 · 공공누리 제1유형</span>'+
       '<h1>제'+round+'회 '+(TRACK==='appraiser'?'민법·학원론 ':'기출 ')+exam.questions.length+'문항,<br><em>오늘 2문제</em>로 합격까지</h1>'+
@@ -1152,8 +1222,8 @@ function renderHome(preserve){
     payCtaHTML()+
     memoCardHTML+
     payMemoCardHTML()+
-    '<section class="section" id="home-groups"><div class="sec-head"><div><h2 class="sec-title">실전 OMR로 풀기</h2><p class="sec-sub">실제 시험처럼 타이머·OMR 답안지로 풀고 과락까지 판정해요.</p></div></div><div class="group-grid">'+groupsHTML+'</div></section>'+
-    '<section class="section" id="home-subjects"><div class="sec-head"><div><h2 class="sec-title">과목별로 풀기</h2><p class="sec-sub">실전 OMR 또는 한 문제씩 바로 채점 중에 골라서 시작하세요.</p></div></div><div class="subject-list">'+subjectsHTML+'</div></section>'+
+    '<section class="section" id="home-groups"><div class="sec-head"><div><h2 class="sec-title">실전 OMR로 풀기'+(EP!=='all'?' <span class="pbadge p'+EP+'">'+EP+'차</span>':'')+'</h2><p class="sec-sub">'+esc(groupsSubTxt)+'</p></div></div><div class="group-grid'+(TRACK==='broker' && partGroups.length===1?' single':'')+'">'+groupsHTML+'</div></section>'+
+    '<section class="section" id="home-subjects"><div class="sec-head"><div><h2 class="sec-title">과목별로 풀기'+(EP!=='all'?' <span class="pbadge p'+EP+'">'+EP+'차</span>':'')+'</h2><p class="sec-sub">'+esc(subsSubTxt)+'</p></div></div><div class="subject-list">'+subjectsHTML+'</div></section>'+
     videoSectionHTML()+
     lawBannerHTML()+
     shortsSectionHTML()+
@@ -1171,6 +1241,7 @@ function onHomeClick(e){
   if(!el) return;
   const act = el.getAttribute('data-action');
   if(act === 'switch-track'){ switchTrack(el.getAttribute('data-track')); }
+  else if(act === 'set-part'){ setPart(el.getAttribute('data-part')); }
   else if(act === 'exam-group'){ startExamGroup(el.getAttribute('data-group')); }
   else if(act === 'exam-subject'){ startExamSubject(el.getAttribute('data-subject')); }
   else if(act === 'study-subject'){ startStudySubject(el.getAttribute('data-subject')); }
@@ -2307,6 +2378,7 @@ async function init(){
   if(window.PassSimilar){ PassSimilar.loadFixes().catch(() => {}); }
   try{
     const qp0 = new URLSearchParams(location.search);
+    if(qp0.get('exam') === '1' || qp0.get('exam') === '2'){ PART = qp0.get('exam'); try{ sessionStorage.setItem(PART_KEY, PART); }catch(e){} }
     const wantTrack = qp0.get('track') === 'appraiser' ? 'appraiser' : 'broker';
     try{ await loadVideoGuides(); }catch(e){}
     await loadTrack(wantTrack, wantTrack === 'appraiser' ? 37 : 37);

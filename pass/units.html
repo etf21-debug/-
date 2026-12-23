@@ -327,6 +327,20 @@ details.unit-box[open] summary::after{content:"▴"}
 .qt-pill{font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 8px;background:var(--em-50);color:var(--em-700);border:1px solid #CFE3D9;white-space:nowrap}
 .q-note{margin:0 12px 10px;font-size:11px;color:var(--muted);font-weight:700}
 
+/* ===== 1차·2차 시험 구분 세그먼트 탭 · 배지 (2026-12-23) ===== */
+.part-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:5px;box-shadow:var(--shadow)}
+.pt-btn{border:0;background:none;border-radius:13px;padding:9px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:15.5px;font-weight:900;color:var(--muted);cursor:pointer;line-height:1.15;min-height:58px;letter-spacing:-.02em}
+.pt-btn small{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pt-btn.on{color:#fff;box-shadow:0 4px 12px rgba(5,32,28,.22)}
+.pt-btn.on small{color:rgba(255,255,255,.92)}
+.pt-btn[data-part="all"].on{background:linear-gradient(135deg,#082923,#0D3B34)}
+.pt-btn[data-part="1"].on{background:linear-gradient(135deg,#0E6E54,#159474)}
+.pt-btn[data-part="2"].on{background:linear-gradient(135deg,#8A4B08,#C17B15)}
+.pbadge{display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;line-height:1.25;border-radius:999px;padding:2px 6px;white-space:nowrap;letter-spacing:-.01em;vertical-align:middle;flex:0 0 auto}
+.pbadge.p1{background:#E3F4EC;color:#0A6B4A;border:1px solid #A6DCC5}
+.pbadge.p2{background:#FFF1DD;color:#8A4B08;border:1px solid #EFC78D}
+.part-tabs{margin:12px 14px 0}
+.area-sub .pbadge{margin-right:4px}
 </style>
 </head>
 <body>
@@ -371,6 +385,19 @@ const UNIT_AREA_NAME = {};
 const EX = {};                        // round -> exam json (question content)
 let CUR = null;                       // unit detail state
 let QZ = null;                        // quiz state
+const PART_KEY = 'wangpro_pass_units_part_v1';
+let PART = (function(){ try{ const v = sessionStorage.getItem(PART_KEY); return (v === '1' || v === '2') ? v : 'all'; }catch(e){ return 'all'; } })();
+function areaPart(a){ const g = String((a && a.group) || ''); return g.indexOf('1차') === 0 ? '1' : (g.indexOf('2차') === 0 ? '2' : ''); }
+function setPart(p){
+  p = (p === '1' || p === '2') ? p : 'all';
+  if (p === PART) return;
+  PART = p;
+  try{ sessionStorage.setItem(PART_KEY, PART); }catch(e){}
+  const y = window.scrollY;
+  renderHome();
+  requestAnimationFrame(() => window.scrollTo(0, y));
+  toast(p === 'all' ? '전체 6과목 · 3,000문항을 표시합니다' : (p + '차 과목·세부 단원만 표시합니다'), 1800);
+}
 
 function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id)); window.scrollTo(0, 0); }
 
@@ -387,20 +414,38 @@ function renderHome(){
   const areas = meta.areas || [];
   const unitCount = (meta.units || []).length;
   const unitById = {}; (meta.units || []).forEach(u => unitById[u.id] = u);
-  let areaHTML = '';
-  areas.forEach((a, ai) => {
+  const allAreas = areas.map(a => {
     const units = a.units.filter(u => unitById[u.id]);
-    const areaTotal = units.reduce((s, u) => s + unitById[u.id].count, 0);
-    areaHTML += '<article class="area-card" id="area-' + a.id + '">' +
-      '<div class="area-head"><span class="area-ic">' + esc(a.icon || '📚') + '</span><div class="area-main"><div class="area-name">' + esc(a.name) + '</div><div class="area-sub">' + esc(a.group) + ' · ' + esc(a.period) + ' · ' + units.length + '개 세부 단원</div></div><span class="area-cnt">' + areaTotal + '문항</span></div>';
+    return { area: a, units: units, count: units.reduce((s, u) => s + unitById[u.id].count, 0), unitN: units.length, part: areaPart(a) };
+  });
+  const sumCount = list => list.reduce((s, x) => s + x.count, 0);
+  const p1Areas = allAreas.filter(x => x.part === '1');
+  const p2Areas = allAreas.filter(x => x.part === '2');
+  const shown = PART === 'all' ? allAreas : allAreas.filter(x => x.part === PART);
+  const shownQ = sumCount(shown);
+  const shownUnits = shown.reduce((s, x) => s + x.unitN, 0);
+  const partName = PART === 'all' ? '전체' : PART + '차';
+  const baseTotal = PART === 'all' ? total : shownQ;
+  const listLine = shown.map(x => esc(x.area.name) + ' ' + x.unitN + '단원').join(' · ');
+  const tabsHTML = [['all','전체',allAreas.length + '과목 · ' + total.toLocaleString() + '문항'],
+                    ['1','1차',p1Areas.length + '과목 · ' + sumCount(p1Areas).toLocaleString() + '문항'],
+                    ['2','2차',p2Areas.length + '과목 · ' + sumCount(p2Areas).toLocaleString() + '문항']]
+    .map(([p, label, sub]) => '<button type="button" class="pt-btn' + (PART === p ? ' on' : '') + '" role="tab" aria-selected="' + (PART === p) + '" data-act="set-part" data-part="' + p + '">' + label + '<small>' + sub + '</small></button>').join('');
+  let areaHTML = '';
+  shown.forEach(x => {
+    const a = x.area;
+    const units = x.units;
+    const areaTotal = x.count;
+    areaHTML += '<article class="area-card" id="area-' + a.id + '" data-part="' + x.part + '">' +
+      '<div class="area-head"><span class="area-ic">' + esc(a.icon || '📚') + '</span><div class="area-main"><div class="area-name">' + esc(a.name) + '</div><div class="area-sub">' + (x.part ? '<span class="pbadge p' + x.part + '">' + esc(a.group) + '</span> ' : '') + esc(a.period) + ' · ' + units.length + '개 세부 단원</div></div><span class="area-cnt">' + areaTotal + '문항</span></div>';
     units.forEach(u => {
       const info = unitById[u.id];
       const pct = Math.max(4, Math.round(info.count / areaTotal * 100));
-      const share = (info.count / total * 100).toFixed(1);
+      const share = (info.count / baseTotal * 100).toFixed(1);
       areaHTML += '<button type="button" class="unit-row" data-act="open-unit" data-unit="' + u.id + '" aria-label="' + esc(u.name) + ' 단원 열기">' +
         '<span class="unit-idx">' + String(units.indexOf(u) + 1).padStart(2, '0') + '</span>' +
         '<span class="unit-main"><span class="unit-name">' + esc(u.name) + '</span><span class="unit-bar" style="display:block"><i style="width:' + pct + '%"></i></span>' +
-        '<span class="unit-meta">15개년 ' + info.count + '문항 · 전체의 ' + share + '% · ' + Object.keys(info.byRound || {}).filter(k => info.byRound[k] > 0).length + '개 회차 출제</span></span>' +
+        '<span class="unit-meta">15개년 ' + info.count + '문항 · ' + (PART === 'all' ? '전체의 ' : partName + '의 ') + share + '% · ' + Object.keys(info.byRound || {}).filter(k => info.byRound[k] > 0).length + '개 회차 출제</span></span>' +
         '<span class="unit-go">풀기 →</span></button>';
     });
     areaHTML += '</article>';
@@ -409,11 +454,12 @@ function renderHome(){
     '<div class="hero">' +
       '<span class="hero-kicker">Q-Net 공식 과목 체계 · 15개년(제37회~제23회) 3,000문항</span>' +
       '<h1>공인중개사 <em>단원별 문제풀이</em><br>Q-Net 공식 과목·단원 분류로 골라 풀기</h1>' +
-      '<p class="hero-sub">15개년 기출 3,000문항을 <b>6과목 · ' + unitCount + '개 세부 단원</b>으로 분류했습니다. 부동산학개론 8단원 · 민법 4단원 · 공인중개사법 3단원 · 부동산공법 6법 · 부동산공시법 2법 · 부동산세법 8단원 — 단원별 문항 수 통계를 보고, <b>랜덤/순서</b>로 풀고 <b>즉시 채점</b>합니다.</p>' +
-      '<div class="hero-stats"><div class="hstat"><b>' + total.toLocaleString() + '</b>문항</div><div class="hstat"><b>' + areas.length + '</b>과목</div><div class="hstat"><b>' + unitCount + '</b>세부 단원</div><div class="hstat"><b>15</b>개년</div><div class="hstat"><b>0원</b>무료</div></div>' +
+      '<p class="hero-sub">15개년 기출 ' + total.toLocaleString() + '문항을 <b>' + (PART === 'all' ? (allAreas.length + '과목 · ' + unitCount + '개') : (partName + ' ' + shown.length + '과목 · ' + shownUnits + '개')) + ' 세부 단원</b>으로 분류했습니다. ' + listLine + ' — 단원별 문항 수 통계를 보고, <b>랜덤/순서</b>로 풀고 <b>즉시 채점</b>합니다.</p>' +
+      '<div class="hero-stats"><div class="hstat"><b id="heroQCount">' + shownQ.toLocaleString() + '</b>문항</div><div class="hstat"><b id="heroSubjCount">' + shown.length + '</b>과목</div><div class="hstat"><b id="heroUnitCount">' + shownUnits + '</b>세부 단원</div><div class="hstat"><b>15</b>개년</div><div class="hstat"><b>0원</b>무료</div></div>' +
       '<p class="hero-tip">📝 제37회 200문항은 「❌ 틀린 지문 → ⭕ 옳은 지문」 변환 해설 적용 · 틀린 문제는 🔁 유사문제 5문항 집중풀기</p>' +
     '</div>' +
-    '<section class="section"><div class="sec-head"><h2 class="sec-title">과목 · 세부 단원 지도 <small>문항 수 3,000 합계 · 단원을 누르면 바로 풀이</small></h2><p class="sec-sub">큐넷 공개 과목 체계에 맞춘 분류입니다. 단원별 문항 수와 비중을 확인하고 원하는 단원만 골라 푸세요.</p></div>' + areaHTML + '</section>' +
+    '<div class="part-tabs" id="partTabs" role="tablist" aria-label="1차·2차 시험 구분" data-active="' + PART + '">' + tabsHTML + '</div>' +
+    '<section class="section" id="unitMap"><div class="sec-head"><h2 class="sec-title">과목 · 세부 단원 지도 <small id="mapSummary">' + (PART === 'all' ? ('문항 수 ' + shownQ.toLocaleString() + ' 합계') : (partName + ' ' + shown.length + '과목 · ' + shownUnits + '단원 · ' + shownQ.toLocaleString() + '문항')) + ' · 단원을 누르면 바로 풀이</small></h2><p class="sec-sub">큐넷 공개 과목 체계에 맞춘 분류입니다. ' + (PART === 'all' ? '' : partName + ' 과목·세부 단원만 표시 중입니다. ') + '단원별 문항 수와 비중을 확인하고 원하는 단원만 골라 푸세요.</p></div>' + areaHTML + '</section>' +
     '<section class="section"><div class="card gold"><div class="tip"><b>◆ 랜덤/순서 풀이 · 즉시 채점</b><br>단원을 열면 <b>범위(전체 15개년 / 특정 회차)</b>, <b>순서(랜덤 / 번호순)</b>, <b>문항 수(전체 / 20문항 / 10문항)</b>를 고를 수 있습니다. 문제를 고르면 바로 채점되고 핵심 해설·개정법령 체크·옳은 지문 변환 해설이 열립니다.</div>' +
       '<div class="pill-row"><span class="pill">과목별 단원 분류</span><span class="pill">문항 수 통계</span><span class="pill">랜덤 · 순서</span><span class="pill">즉시 채점</span><span class="pill">🔁 유사문제 5문항</span></div></div></section>' +
     '<div class="footer">왕교수 · 공인중개사 기출 PASS — <a href="./">기출 PASS 홈</a> · <a href="./mock.html">📝 1편 과목별 실전모의고사 10회</a> · <a href="./mock2.html">🔥 2편 고난도 모의고사 10회</a> · <a href="./mnemonics.html">핵심 암기장</a><br>문항·정답은 한국산업인력공단(Q-Net) 공개 기출문제(공공누리 제1유형)를 바탕으로 하며, 단원 분류·해설은 왕교수가 작성했습니다. 한국산업인력공단과 무관합니다.</div>';
@@ -590,6 +636,7 @@ document.addEventListener('click', e => {
   if (!t) return;
   const act = t.getAttribute('data-act');
   if (act === 'open-unit'){ openUnit(t.getAttribute('data-unit')); }
+  else if (act === 'set-part'){ setPart(t.getAttribute('data-part')); }
   else if (act === 'go-home'){ if (IDX) { renderHome(); show('scr-home'); } }
   else if (act === 'back-unit'){ if (CUR) { openUnit(CUR.unit); } }
   else if (act === 'set-order'){ CUR.order = t.getAttribute('data-order'); document.querySelectorAll('[data-act="set-order"]').forEach(b => b.classList.toggle('on', b === t)); updateSummary(); }
@@ -614,9 +661,11 @@ async function boot(){
     const meta = IDX.meta;
     (meta.units || []).forEach(u => { UNIT[u.id] = u; });
     (meta.areas || []).forEach(a => { AREA[a.id] = a; a.units.forEach(u => { UNIT_AREA_NAME[u.id] = a.name; }); });
+    const qp = new URLSearchParams(location.search);
+    const exq = qp.get('exam');
+    if (exq === '1' || exq === '2'){ PART = exq; try{ sessionStorage.setItem(PART_KEY, PART); }catch(e){} }
     renderHome();
     show('scr-home');
-    const qp = new URLSearchParams(location.search);
     if (qp.get('unit') && UNIT[qp.get('unit')]){ openUnit(qp.get('unit')); }
   } catch(e){
     $('#homeBody').innerHTML = '<div style="padding:40px 20px;text-align:center"><div style="font-size:36px">⚠️</div><div style="font-weight:900;color:#082923;margin:8px 0 4px">단원 분류 인덱스를 불러오지 못했어요</div><div style="font-size:13px;color:#66736E">잠시 후 다시 열거나 wangpro.kr/pass/ 로 접속해 주세요.</div></div>';
