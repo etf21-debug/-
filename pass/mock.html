@@ -311,6 +311,7 @@ details.unit-box[open] summary::after{content:"▴"}
   <img id="lightboxImg" alt="문제 이미지 확대">
 </div>
 
+<script src="assets/similar.js?v=passup1223"></script>
 <script>
 (function(){
 'use strict';
@@ -409,9 +410,9 @@ function renderHome(){
       '<div class="round-grid" id="roundGrid">' + cards + '</div></section>' +
     '<section class="section"><div class="card gold"><div class="tip"><b>◆ 8-8-8-8-8 정답 배분이란?</b><br>공인중개사 국가시험은 과목마다 40문항입니다. 10회차 × 5과목 = <b>50개 과목 세트 전부</b>에서 정답이 ①~⑤ 각 <b>8개씩</b>으로 배분되도록 문항을 구성했습니다. 원본 기출의 정답 번호를 유지해 해설·개정법령 설명과 함께 정확합니다.<br>' +
       '<b>◆ 2027년 개정법령 반영</b> — 2026년 12월 현행 법령(2027년 시행 개정 포함) 기준으로 정답이 달라지거나 전제가 바뀐 문항은 배정에서 제외했고, 정답이 유지되는 개정법령 문항은 <b>개정법령 체크</b> 해설을 붙였습니다.</div>' +
-      '<div class="pill-row"><span class="pill">실전 OMR · 50분 타이머</span><span class="pill">바로채점 · 풀이시간</span><span class="pill">단원·원본 회차 표시</span><span class="pill">개정법령 체크</span><span class="pill">8-8-8-8-8 분포표</span></div></div></section>' +
+      '<div class="pill-row"><span class="pill">실전 OMR · 50분 타이머</span><span class="pill">바로채점 · 풀이시간</span><span class="pill">단원·원본 회차 표시</span><span class="pill">개정법령 체크</span><span class="pill">8-8-8-8-8 분포표</span><span class="pill">🔁 틀린 문제 유사문제 5문항</span><span class="pill">❌→⭕ 제37회 옳은 지문 변환</span></div></div></section>' +
     '<section class="section"><div class="card"><div class="tip"><b>공부 순서 추천</b><br>① 회차 하나를 골라 <b>실전 OMR</b>로 <b>과목당 50분(문항당 75초)</b> 시간안배를 재며 풉니다. ② 채점 후 과락(과목 40점) 여부와 단원별 약점, <b>시간을 많이 쓴 문항 TOP 3</b>를 확인합니다. ③ <b>바로채점</b>으로 약한 단원을 한 문제씩 풀며 <b>⏱ 풀이 시간</b> 배지와 해설을 읽습니다.</div></div></section>' +
-    '<div class="footer">왕교수 · 공인중개사 기출 PASS — <a href="./">기출 PASS 홈</a> · <a href="./mnemonics.html">핵심 암기장</a><br>문항·정답은 한국산업인력공단(Q-Net) 공개 기출문제(공공누리 제1유형)를 바탕으로 하며, 해설과 개정법령 정리는 왕교수가 작성했습니다. 한국산업인력공단과 무관합니다.</div>';
+    '<div class="footer">왕교수 · 공인중개사 기출 PASS — <a href="./">기출 PASS 홈</a> · <a href="./units.html">📚 단원별 문제풀이</a> · <a href="./mock2.html">🔥 2편 고난도 모의고사 10회</a> · <a href="./mnemonics.html">핵심 암기장</a><br>문항·정답은 한국산업인력공단(Q-Net) 공개 기출문제(공공누리 제1유형)를 바탕으로 하며, 해설과 개정법령 정리는 왕교수가 작성했습니다. 한국산업인력공단과 무관합니다.</div>';
 }
 
 /* ---------- ROUND ---------- */
@@ -469,7 +470,7 @@ function renderRound(){
       '<div class="card"><div class="dist-wrap"><table class="dist" aria-label="제' + r + '회 과목별 정답 분포"><thead><tr><th style="text-align:left">과목</th><th>①</th><th>②</th><th>③</th><th>④</th><th>⑤</th><th>합계</th></tr></thead><tbody>' + distRows + '</tbody></table></div>' +
       '<div class="tip" style="margin-top:8px">※ 모든 과목에서 ①·②·③·④·⑤가 정확히 <b>8개씩</b>이 되도록 문항을 선별·검증했습니다. 과목별 상세 정답표와 해설은 채점 결과 화면에서 확인하실 수 있어요.</div></div></section>' +
     '<section class="section"><div class="sec-head"><h2 class="sec-title">단원별 배정표 <small>실제 시험 출제 비중</small></h2><p class="sec-sub">' + esc(d.unitPlanLabel && typeof d.unitPlanLabel === 'string' ? d.unitPlanLabel : '15개년 실제 시험의 단원별 출제 비중을 평균내어 배정했습니다.') + '</p></div>' + unitBoxes + '</section>' +
-    '<div class="footer"><a href="./">← 기출 PASS 홈</a> · <a href="./mnemonics.html">핵심 암기장</a></div>';
+    '<div class="footer"><a href="./">← 기출 PASS 홈</a> · <a href="./units.html">📚 단원별 문제풀이</a> · <a href="./mock2.html">🔥 2편 고난도 모의고사 10회</a> · <a href="./mnemonics.html">핵심 암기장</a></div>';
 }
 
 /* ---------- question renderer ---------- */
@@ -502,6 +503,12 @@ function optionsHTML(q, opts){
     return '<button type="button" class="' + cls + '" data-act="pick" data-n="' + n + '"' + (opts.disabled ? ' disabled' : '') + '><span class="mark">' + mark + '</span><span>' + escBr(o) + '</span></button>';
   }).join('') + '</div>';
 }
+function srcQid(q){ return (q && q.sourceExam && q.subject && q.sourceNo) ? (q.sourceExam + '-' + q.subject + '-' + q.sourceNo) : null; }
+function fixHtmlFor(q){
+  if (!window.PassSimilar) return '';
+  const qid = srcQid(q); if (!qid) return '';
+  try { return PassSimilar.optionFixHTML(qid) || PassSimilar.optionFixPendingHTML(qid) || ''; } catch(e){ return ''; }
+}
 function explainHTML(q, selected, showWrongNote, timeSec){
   const ok = selected === q.answer;
   let h = '<div class="q-exp"><div class="ex-head">' + (showWrongNote ? (ok ? '<span style="color:var(--ok)">✓ 정답</span>' : '<span style="color:var(--bad)">✕ 오답</span> · ') : '') +
@@ -511,6 +518,7 @@ function explainHTML(q, selected, showWrongNote, timeSec){
     h += '<div class="q-law"><div class="law-head">◆ 개정법령 체크 — ' + esc(lw.title || '') + '</div><div class="law-eff">' + esc(lw.effective || '') + '</div>' + escBr(lw.detail || '') + '</div>';
   }
   if (q.answerNote) h += '<div class="q-exp" style="background:var(--gold-bg);border-color:var(--gold-line)"><span class="ex-note">※ ' + escBr(q.answerNote) + '</span></div>';
+  h += fixHtmlFor(q);
   return h;
 }
 
@@ -728,9 +736,11 @@ function renderResult(mock, subj, res, filterWrong){
     const sel = answers[q.id] || 0;
     const qi = qs.indexOf(q);
     const tsec = (res.qTimes && res.qTimes[qi] != null) ? res.qTimes[qi] : null;
+    const isWrongQ = sel !== q.answer;
     return '<div class="qcard review" id="rq-' + q.subjectNo + '">' + qHeadHTML(q) + qBodyHTML(q) +
       optionsHTML(q, { selected: sel, answered: true, disabled: true }) +
-      explainHTML(q, sel, true, tsec) + '</div>';
+      explainHTML(q, sel, true, tsec) +
+      (isWrongQ ? '<button type="button" class="sim-btn" data-act="res-similar" data-qid="' + esc(srcQid(q) || '') + '">🔁 유사문제 5문항 집중풀기</button>' : '') + '</div>';
   }).join('');
 
   const unitRows = Object.keys(unitStat).map(k => {
@@ -860,6 +870,7 @@ document.addEventListener('click', async (e) => {
   else if (act === 'submit-omr'){ submitExam(false); }
   else if (act === 'omr-back'){ examBack(); }
   else if (act === 'res-filter'){ const res = getResult(CUR.mock, CUR.subj) || (CUR.resultShown || null); if (res) { renderResult(CUR.mock, CUR.subj, res, t.dataset.wrong === '1'); window.scrollTo(0, 0); } }
+  else if (act === 'res-similar'){ if (window.PassSimilar && t.dataset.qid) PassSimilar.open({ qid: t.dataset.qid }); }
   else if (act === 'res-jump'){
     const res = getResult(CUR.mock, CUR.subj); if (!res) return;
     const idx = Number(t.dataset.idx);
@@ -879,6 +890,7 @@ $('#lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox'
 $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
 
 /* ---------- boot ---------- */
+if (window.PassSimilar) PassSimilar.loadFixes().catch(() => {});
 loadState();
 renderHome();
 show('scr-home');
