@@ -709,6 +709,48 @@ body.with-nav .bottom-nav{display:grid}
 .sim-btn:active{transform:scale(.99)}
 .fix-upd{display:inline-block;font-size:10px;font-weight:800;color:#8A6A00;background:#FEF3C7;border:1px solid #E8CF87;border-radius:999px;padding:1px 7px;margin-left:4px}
 @media (max-width:430px){.topbar{gap:8px;padding:11px 12px}.seal-logo{width:38px;height:38px;flex:0 0 38px}.brand-title{font-size:14px}.brand-sub{font-size:9.5px}.top-chip{font-size:10px;padding:5px 7px}}
+/* ===== 💬 PASS 합격톡 상단 고정 배너 + 안내 모달 (2026-12-24) ===== */
+.pst-banner{flex:1 0 100%;width:100%;display:flex;align-items:center;gap:8px;margin:0;padding:8px 10px;border:1.5px solid #9B7412;border-radius:14px;background:linear-gradient(135deg,#F8E38E 0%,#E9CA63 30%,#D4AF37 62%,#BD9224 100%);color:#0B3D2E;font:inherit;text-align:left;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.6);position:relative;overflow:hidden;min-height:48px}
+.pst-banner *{position:relative;z-index:2}
+.pst-banner::after{content:"";position:absolute;z-index:1;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0));transform:skewX(-18deg);animation:pstShine 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes pstShine{0%,72%{left:-70%}100%{left:135%}}
+.pst-b-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pst-b-title{display:flex;align-items:center;gap:5px;font-size:15.5px;font-weight:900;letter-spacing:-.03em;line-height:1.2;color:#0B3D2E;white-space:nowrap}
+.pst-live{display:inline-flex;align-items:center;gap:3px;font-size:8.5px;font-weight:900;color:#FEF3C7;background:#0B3D2E;border-radius:999px;padding:2px 6px;letter-spacing:.04em;line-height:1.2}
+.pst-live i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#7CF2B0;animation:pstBlink 1.3s ease-in-out infinite}
+@keyframes pstBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.pst-b-sub{display:block;font-size:10px;font-weight:800;color:#123F31;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pst-b-go{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#FEF3C7;background:#0B3D2E;border-radius:999px;padding:6px 10px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.22);letter-spacing:-.01em}
+.pst-banner:active{transform:scale(.995)}
+#passTalkModal{z-index:126;padding:12px;align-items:flex-end}
+@media (min-width:600px){#passTalkModal{align-items:center}}
+#passTalkModal.show{display:flex;animation:fadein .15s ease}
+.pst-card{width:100%;max-width:460px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;background:#fff;border-radius:22px;border-top:3px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.32);overflow:hidden}
+.pst-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 14px 11px;background:linear-gradient(135deg,#082923 0%,#0D3B34 62%,#145247 100%)}
+.pst-kicker{font-size:10px;font-weight:800;color:#C7DAD3;letter-spacing:.01em}
+.pst-title{margin:2px 0 0;font-size:18px;font-weight:900;letter-spacing:-.03em;color:#F7E6A8;line-height:1.3}
+.pst-x{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(212,175,55,.55);background:rgba(255,255,255,.08);color:#FEF3C7;font-weight:900;font-size:15px;cursor:pointer}
+.pst-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+.pst-sum{background:#FFF9E8;border:1.5px solid #E8CF87;border-radius:16px;padding:10px 12px 11px}
+.pst-sum-title{font-size:12.5px;font-weight:900;color:#0B3D2E;margin-bottom:6px;letter-spacing:-.01em}
+.pst-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.pst-list li{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;font-weight:800;color:#2C3A35;line-height:1.45;word-break:keep-all}
+.pst-block{background:#FCFAF5;border:1px solid var(--line);border-radius:16px;padding:11px 11px 12px;margin-top:9px}
+.pst-h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:var(--em-900);margin-bottom:6px;letter-spacing:-.01em}
+.pst-step{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#FEF3C7;background:var(--em-800);border-radius:999px;padding:2px 7px;letter-spacing:.01em}
+.pst-p{margin:0 0 8px;font-size:12px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.pst-p b{color:var(--em-900);font-weight:900}
+.pst-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.pst-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:0 8px;border-radius:12px;border:1.5px solid var(--em-800);background:var(--em-800);color:#fff;font:inherit;font-size:12px;font-weight:900;letter-spacing:-.02em;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pst-btn.gold{background:linear-gradient(135deg,#F0D87A 0%,#D4AF37 60%,#B88A1E 100%);border-color:#9B7412;color:#221B00}
+.pst-btn.outline{background:#fff;color:var(--em-800);border-color:var(--em-800)}
+.pst-copy{width:100%;margin-top:6px;white-space:normal;line-height:1.35;padding:6px 8px}
+.pst-quote{margin:0 0 6px;padding:8px 10px;border:1px solid var(--gold-line);background:#fff;border-radius:10px;font-size:12px;font-weight:800;color:var(--em-900);line-height:1.45;word-break:keep-all}
+.pst-view-off{padding:10px;border:1.5px dashed var(--gold-line);border-radius:12px;background:#fff;color:var(--muted);font-size:11.5px;font-weight:800;line-height:1.5;text-align:center;word-break:keep-all}
+.pst-note{margin-top:8px;font-size:10.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.pst-note b{color:var(--em-900);font-weight:900}
+@media (max-width:360px){.pst-b-title{font-size:14px}.pst-b-sub{font-size:9.5px}.pst-actions{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pst-banner::after{animation:none;display:none}.pst-live i{animation:none}}
 </style>
 <!-- 🛡️ wangpro.kr 공통 복사방지 가드 — 본문 복사·우클릭·소스 열람 차단, 공식 복사 버튼 정상 허용 -->
 <link rel="stylesheet" href="/assets/copy-guard.css?v=20261221">
@@ -733,6 +775,7 @@ body.with-nav .bottom-nav{display:grid}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
 <div id="payModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="payTitle"></div>
+<div id="passTalkModal" class="modal pst-modal" role="dialog" aria-modal="true" aria-labelledby="passTalkTitle"></div>
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="문제 이미지 확대">
   <div class="lightbox-tip">손가락으로 확대·스크롤할 수 있어요</div>
   <button class="lightbox-close" id="lightboxClose" aria-label="닫기">✕</button>
@@ -1205,7 +1248,7 @@ function renderHome(preserve){
     : '<section class="section"><div class="wrong-preview"><div class="wp-icon" style="background:var(--em-50);border-color:#CFE3D9">📗</div><div class="wp-main"><div class="wp-title">오답노트가 아직 비어 있어요</div><div class="wp-sub">실전 OMR이나 바로 채점에서 틀린 문제가 자동으로 여기 쌓입니다.</div></div></div></section>';
 
   body.innerHTML =
-    '<header class="topbar"><img class="seal-logo" src="logo-pass.svg?v=passlogo20261220" width="42" height="42" alt="기출 PASS 합격 엠블럼"><div><div class="brand-title">'+T.brand+'</div><div class="brand-sub">왕교수 · wangpro.kr/pass</div></div><div class="top-right"><a class="top-chip top-memo" href="./mnemonics.html" aria-label="핵심 암기장 열기">🧠 암기장</a><button type="button" class="top-chip top-pay" data-action="open-pay" aria-label="기출·개정해설 PDF 무료 다운로드">📥 무료PDF</button></div>'+(TRACK==='broker' ? '<div class="top-quick"><a class="tq-btn" href="./units.html" aria-label="단원별 문제풀이 열기">📚 단원별 문제풀이</a><a class="tq-btn" href="./mock2.html" aria-label="2편 고난도 모의고사 10회 열기">🔥 2편 고난도 모의고사 10회</a></div>' : '')+'</header>'+
+    '<header class="topbar">'+passTalkBannerHTML()+'<img class="seal-logo" src="logo-pass.svg?v=passlogo20261220" width="42" height="42" alt="기출 PASS 합격 엠블럼"><div><div class="brand-title">'+T.brand+'</div><div class="brand-sub">왕교수 · wangpro.kr/pass</div></div><div class="top-right"><a class="top-chip top-memo" href="./mnemonics.html" aria-label="핵심 암기장 열기">🧠 암기장</a><button type="button" class="top-chip top-pay" data-action="open-pay" aria-label="기출·개정해설 PDF 무료 다운로드">📥 무료PDF</button></div>'+(TRACK==='broker' ? '<div class="top-quick"><a class="tq-btn" href="./units.html" aria-label="단원별 문제풀이 열기">📚 단원별 문제풀이</a><a class="tq-btn" href="./mock2.html" aria-label="2편 고난도 모의고사 10회 열기">🔥 2편 고난도 모의고사 10회</a></div>' : '')+'</header>'+
     trackSwitchHTML+
     partTabsHTML+
     '<div class="hero">'+
@@ -1249,6 +1292,7 @@ function onHomeClick(e){
   else if(act === 'go-wrong'){ showScreen('wrong'); renderWrong(); }
   else if(act === 'wrong-retry'){ startWrongStudy(null); }
   else if(act === 'open-pay'){ openPayModal(); }
+  else if(act === 'open-passtalk'){ openPassTalkModal(); }
   else if(act === 'yt-round'){ YT_ROUND = Number(el.getAttribute('data-round')); updateVideoSection(); }
   else if(act === 'yt-subject'){ YT_SUBJECT = el.getAttribute('data-subject'); updateVideoSection(); }
 }
@@ -2145,6 +2189,77 @@ function copyText(txt, okMsg){
   if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(done, fallback); }
   else fallback();
 }
+
+/* ===== 💬 PASS 합격톡 (피클 수험생 모임방) 상단 고정 배너 · 안내 모달 (2026-12-24) =====
+   · pickle://mini-app?id=... 는 피클 앱 안에서만 열리고 일반 모바일 웹에서는 직접 열리지 않아
+     배너 클릭 시 「PASS 합격톡 · 피클끼리 대화방」 안내 모달을 띄운다.
+   · 보기 전용 링크가 준비되면 아래 PASS_STUDYROOM_VIEW_URL 한 줄에 주소만 넣으면 모달에 버튼이 열린다. */
+const PASS_STUDYROOM_MINIAPP_ID = '4f8b9124-bace-4557-936d-bd48e133839f';
+const PASS_STUDYROOM_VIEW_URL = ""; /* 보기 전용 링크 자리 — 주소를 넣으면 모달의 「보기 전용 링크로 둘러보기」 버튼이 바로 활성화됩니다 */
+const PASS_TALK_PHONE = '061-684-2220';           /* 대표/공개번호만 사용 — 개인 휴대폰 번호 노출 금지 */
+const PASS_TALK_PHONE_RAW = '0616842220';
+const PASS_TALK_INVITE_MSG = 'PASS 합격톡(피클 수험생 모임방) 초대 부탁드립니다!';
+function passTalkBannerHTML(){
+  return '<button type="button" id="passtalk" class="pst-banner" data-action="open-passtalk" aria-label="PASS 합격톡 · 피클끼리 대화방 안내 열기">' +
+    '<span class="pst-b-main">' +
+      '<span class="pst-b-title">💬 PASS 합격톡 <span class="pst-live"><i></i>LIVE</span></span>' +
+      '<span class="pst-b-sub">피클끼리 대화방 · 실시간 모의고사 · 오답 토의</span>' +
+    '</span>' +
+    '<span class="pst-b-go">입장 ›</span>' +
+  '</button>';
+}
+function passTalkViewHTML(){
+  if(PASS_STUDYROOM_VIEW_URL){
+    return '<a class="pst-btn gold pst-copy" href="' + esc(PASS_STUDYROOM_VIEW_URL) + '" target="_blank" rel="noopener">👀 보기 전용 링크로 둘러보기</a>';
+  }
+  return '<div class="pst-view-off">🔗 보기 전용 링크 준비 중 — 링크가 열려 알려 주시면 이 자리에서 바로 열려요.</div>';
+}
+function passTalkModalHTML(){
+  const smsHref = 'sms:' + PASS_TALK_PHONE_RAW + '?body=' + encodeURIComponent(PASS_TALK_INVITE_MSG);
+  return '<div class="pst-card">' +
+    '<div class="pst-head"><div><div class="pst-kicker">피클 수험생 모임방 · 무료 공익</div><h3 class="pst-title" id="passTalkTitle">PASS 합격톡 · 피클끼리 대화방</h3></div>' +
+      '<button type="button" class="pst-x" data-pst="close" aria-label="닫기">✕</button></div>' +
+    '<div class="pst-body">' +
+      '<div class="pst-sum"><div class="pst-sum-title">💬 PASS 합격톡에서는 이런 걸 해요</div><ul class="pst-list">' +
+        '<li>① ⏱️ 실시간 동시 모의고사 — 20문항 · 타이머</li>' +
+        '<li>② ⚡ 즉시 자동 채점 · 랭킹</li>' +
+        '<li>③ ⭐ 체감 난이도 평가</li>' +
+        '<li>④ 💬 오답 토의 · 공부 인증 라운지</li>' +
+      '</ul></div>' +
+      '<div class="pst-block"><div class="pst-h"><span class="pst-step">방법 1</span>피클 가입 수험생</div>' +
+        '<p class="pst-p">피클 앱을 쓰고 있다면 <b>안왕섭(왕교수)님</b>께 미니앱 <b>⋯ → 공유</b>로 초대를 요청하세요. 대표번호 <b>061-684-2220</b>으로 전화·문자도 됩니다.</p>' +
+        '<div class="pst-actions"><a class="pst-btn gold" href="tel:' + PASS_TALK_PHONE + '">📞 061-684-2220 전화</a><a class="pst-btn outline" href="' + smsHref + '">💬 문자로 초대 요청</a></div>' +
+        '<div class="pst-quote" style="margin-top:7px">“' + esc(PASS_TALK_INVITE_MSG) + '”</div>' +
+        '<button type="button" class="pst-btn pst-copy" data-pst="copy-invite">📋 초대 문구 복사</button>' +
+      '</div>' +
+      '<div class="pst-block"><div class="pst-h"><span class="pst-step">방법 2</span>보기 전용 링크</div>' +
+        '<p class="pst-p">피클 앱을 쓰지 않아도 링크만 열면 구경할 수 있는 <b>보기 전용 링크</b> 자리입니다. 준비되면 이 자리에서 바로 열려요.</p>' +
+        passTalkViewHTML() +
+      '</div>' +
+      '<div class="pst-note">※ 피클 미니앱 「PASS 합격톡」은 <b>피클 앱 안에서만</b> 직접 열립니다. 일반 모바일 웹(wangpro.kr/pass/)에서는 위 방법으로 초대를 요청해 주세요.</div>' +
+      '<div class="pst-note">※ PASS 합격톡은 <b>합격을 보장하지 않습니다</b>. 무료 공익 수험생 자율 학습 모임이며, 시험 정보·해설은 공식 출처를 함께 확인하세요.</div>' +
+    '</div></div>';
+}
+function openPassTalkModal(){
+  const m = $('#passTalkModal'); if(!m) return;
+  m.innerHTML = passTalkModalHTML();
+  m.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closePassTalkModal(){
+  const m = $('#passTalkModal'); if(!m) return;
+  m.classList.remove('show');
+  if(!$('#payModal').classList.contains('show') && !$('#lightbox').classList.contains('show')) document.body.style.overflow = '';
+  if(location.hash === '#passtalk'){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+}
+function onPassTalkClick(e){
+  if(e.target && e.target.id === 'passTalkModal'){ closePassTalkModal(); return; }
+  const el = e.target.closest('[data-pst]');
+  if(!el) return;
+  const act = el.getAttribute('data-pst');
+  if(act === 'close'){ closePassTalkModal(); }
+  else if(act === 'copy-invite'){ copyText(PASS_TALK_INVITE_MSG, '📋 초대 문구 복사 완료!'); }
+}
 function payFormData(){
   const kindEl = document.querySelector('input[name="payKind"]:checked');
   const kind = kindEl ? kindEl.value : 'single';
@@ -2366,7 +2481,10 @@ async function init(){
     payModalEl.addEventListener('input', onPayInput);
     payModalEl.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target && e.target.id === 'payCodeInput'){ e.preventDefault(); tryUnlockCode(); } });
   }
-  document.addEventListener('keydown', e => { if(e.key === 'Escape'){ if($('#payModal').classList.contains('show')) closePayModal(); if($('#lightbox').classList.contains('show')) closeLightbox(); if($('#modal').classList.contains('show')) closeModal(false); } });
+  const passTalkModalEl = $('#passTalkModal');
+  if(passTalkModalEl){ passTalkModalEl.addEventListener('click', onPassTalkClick); }
+  window.addEventListener('hashchange', () => { if(location.hash === '#passtalk') openPassTalkModal(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape'){ if($('#passTalkModal') && $('#passTalkModal').classList.contains('show')) closePassTalkModal(); if($('#payModal').classList.contains('show')) closePayModal(); if($('#lightbox').classList.contains('show')) closeLightbox(); if($('#modal').classList.contains('show')) closeModal(false); } });
   $$('.nav-btn').forEach(b => b.addEventListener('click', () => {
     const nav = b.getAttribute('data-nav');
     if(nav === 'home'){ SES = null; showScreen('home'); renderHome(); }
@@ -2386,6 +2504,7 @@ async function init(){
     renderHome();
     try{
       const qp = new URLSearchParams(location.search);
+      if(location.hash === '#passtalk'){ setTimeout(openPassTalkModal, 220); }
       if(qp.get('wrong') === '1'){ showScreen('wrong'); renderWrong(); }
       else if(qp.get('daily') === '1'){ requestAnimationFrame(() => { const el = $('.daily-card'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }); }
     }catch(e){}
