@@ -86,6 +86,21 @@ img{max-width:100%}
 #searchInput::placeholder{color:#98A6A1;font-weight:600}
 #searchClear{flex:0 0 30px;width:30px;height:30px;border:0;border-radius:50%;background:#F0ECE3;color:#6B7773;font-weight:900;font-size:13px;cursor:pointer;display:none}
 #searchClear.show{display:inline-flex;align-items:center;justify-content:center}
+
+/* ===== 1차·2차 시험 구분 세그먼트 탭 · 배지 (2026-12-23) ===== */
+.part-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:5px;box-shadow:var(--shadow)}
+.pt-btn{border:0;background:none;border-radius:13px;padding:9px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:15.5px;font-weight:900;color:var(--muted);cursor:pointer;line-height:1.15;min-height:58px;letter-spacing:-.02em}
+.pt-btn small{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
+.pt-btn.on{color:#fff;box-shadow:0 4px 12px rgba(5,32,28,.22)}
+.pt-btn.on small{color:rgba(255,255,255,.92)}
+.pt-btn[data-part="all"].on{background:linear-gradient(135deg,#082923,#0D3B34)}
+.pt-btn[data-part="1"].on{background:linear-gradient(135deg,#0E6E54,#159474)}
+.pt-btn[data-part="2"].on{background:linear-gradient(135deg,#8A4B08,#C17B15)}
+.pbadge{display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;line-height:1.25;border-radius:999px;padding:2px 6px;white-space:nowrap;letter-spacing:-.01em;vertical-align:middle;flex:0 0 auto}
+.pbadge.p1{background:#E3F4EC;color:#0A6B4A;border:1px solid #A6DCC5}
+.pbadge.p2{background:#FFF1DD;color:#8A4B08;border:1px solid #EFC78D}
+.part-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 2px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px;box-shadow:0 4px 12px rgba(8,41,35,.05)}
+.mcard-head .pbadge{font-size:9.5px;padding:1px 5px}
 .chip-row{display:flex;gap:6px;overflow-x:auto;padding:11px 0 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chip-row::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;min-height:36px}
@@ -232,6 +247,7 @@ img{max-width:100%}
       <input id="searchInput" type="search" placeholder="두문자·제목·내용 검색 (예: 건폐율, 유치권)" autocomplete="off" enterkeyhint="search" aria-label="암기장 검색">
       <button id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
     </div>
+    <div class="part-tabs" id="partTabs" role="tablist" aria-label="1차·2차 시험 구분" data-active="all"></div>
     <div class="chip-row" id="subjectTabs" role="tablist" aria-label="과목 필터"></div>
     <div class="tool-row">
       <button id="testModeBtn" class="tool-btn" type="button" aria-pressed="false">🙈 뜻 가리기 테스트</button>
@@ -344,6 +360,7 @@ img{max-width:100%}
     items: [],
     byId: {},
     subject: "all",
+    part: "all",
     query: "",
     testMode: false,
     hideDone: false,
@@ -353,7 +370,7 @@ img{max-width:100%}
   };
 
   var $ = function(id){ return document.getElementById(id); };
-  var listEl = $("list"), emptyEl = $("empty"), tabsEl = $("subjectTabs"),
+  var listEl = $("list"), emptyEl = $("empty"), tabsEl = $("subjectTabs"), partTabsEl = $("partTabs"),
       searchEl = $("searchInput"), clearEl = $("searchClear"),
       testBtn = $("testModeBtn"), hideDoneBtn = $("hideDoneBtn"), resetBtn = $("resetBtn"),
       resultEl = $("resultLine");
@@ -383,6 +400,14 @@ img{max-width:100%}
     for (var i=0; i<s.length; i++) if (s[i].id === id) return s[i];
     return null;
   }
+  function subjectPart(s){
+    if (!s) return "";
+    var g = String(s.group || "");
+    return g.indexOf("1차") === 0 ? "1" : (g.indexOf("2차") === 0 ? "2" : "");
+  }
+  function partOfItem(it){
+    return subjectPart(subjectById(it.subject));
+  }
 
   function doneCount(){
     var n = 0;
@@ -404,10 +429,11 @@ img{max-width:100%}
   }
 
   function renderTabs(){
-    var subs = state.data.subjects || [];
+    var subs = (state.data.subjects || []).filter(function(s){ return state.part === "all" || subjectPart(s) === state.part; });
     var html = "";
-    var totalDone = doneCount();
-    html += '<button class="chip' + (state.subject === "all" ? " on" : "") + '" role="tab" aria-selected="' + (state.subject === "all") + '" data-subject="all">전체 <span class="cnt">' + state.items.length + '</span></button>';
+    var partN = 0;
+    for (var k=0; k<state.items.length; k++) if (state.part === "all" || partOfItem(state.items[k]) === state.part) partN++;
+    html += '<button class="chip' + (state.subject === "all" ? " on" : "") + '" role="tab" aria-selected="' + (state.subject === "all") + '" data-subject="all">' + (state.part === "all" ? "전체" : state.part + "차 전체") + ' <span class="cnt">' + partN + '</span></button>';
     for (var i=0; i<subs.length; i++){
       var s = subs[i];
       var cnt = 0, dn = 0;
@@ -419,7 +445,25 @@ img{max-width:100%}
     tabsEl.innerHTML = html;
   }
 
+  function renderPartTabs(){
+    if (!partTabsEl) return;
+    var c = { all: state.items.length, "1": 0, "2": 0 };
+    for (var i=0; i<state.items.length; i++){
+      var p = partOfItem(state.items[i]);
+      if (p === "1" || p === "2") c[p]++;
+    }
+    var tabs = [["all", "전체", c.all], ["1", "1차", c["1"]], ["2", "2차", c["2"]]];
+    var html = "";
+    for (var t=0; t<tabs.length; t++){
+      var x = tabs[t];
+      html += '<button type="button" class="pt-btn' + (state.part === x[0] ? " on" : "") + '" role="tab" aria-selected="' + (state.part === x[0]) + '" data-part="' + x[0] + '">' + x[1] + '<small>' + x[2] + '개 카드</small></button>';
+    }
+    partTabsEl.innerHTML = html;
+    partTabsEl.setAttribute("data-active", state.part);
+  }
+
   function matches(it){
+    if (state.part !== "all" && partOfItem(it) !== state.part) return false;
     if (state.subject !== "all" && it.subject !== state.subject) return false;
     if (state.hideDone && state.done[it.id]) return false;
     var q = state.query.trim().toLowerCase();
@@ -436,8 +480,10 @@ img{max-width:100%}
     var locked = state.testMode && !state.revealed[it.id];
     var cls = "mcard" + (it.revised ? " revised" : "") + (isDone ? " done" : "") + (locked ? " locked" : "");
     var h = "";
-    h += '<article class="' + cls + '" data-id="' + esc(it.id) + '">';
+    var pTag = partOfItem(it);
+    h += '<article class="' + cls + '" data-id="' + esc(it.id) + '" data-part="' + pTag + '">';
     h +=   '<div class="mcard-head">';
+    if (pTag) h += '<span class="pbadge p' + pTag + '">' + pTag + '차</span>';
     h +=     '<span class="subj-chip">' + esc((s && s.icon) || "") + ' ' + esc(it.subjectShort) + '</span>';
     h +=     '<span class="unit-tag">' + esc(it.unit) + '</span>';
     if (it.revised) h += '<span class="rev-badge">2026 현행 교정·반영</span>';
@@ -474,12 +520,13 @@ img{max-width:100%}
       for (var k=0; k<filtered.length; k++) parts[k] = cardHtml(filtered[k]);
       listEl.innerHTML = parts.join("");
     }
-    var label = (state.subject === "all" ? "전체" : ((subjectById(state.subject) || {}).short || ""));
+    var label = (state.part === "all" ? "" : state.part + "차 · ") + (state.subject === "all" ? "전체" : ((subjectById(state.subject) || {}).short || ""));
     var extra = state.query.trim() ? ' · 검색어 "' + esc(state.query.trim()) + '"' : '';
     resultEl.innerHTML = "<b>" + esc(label) + "</b> " + filtered.length + "개 카드" + extra + (state.testMode ? " · 테스트 모드(두문자만 표시)" : "");
   }
 
   function renderAll(){
+    renderPartTabs();
     renderTabs();
     renderList();
     updateProgress();
@@ -553,6 +600,21 @@ img{max-width:100%}
     }
   }, false);
 
+  if (partTabsEl){
+    partTabsEl.addEventListener("click", function(ev){
+      var b = ev.target.closest ? ev.target.closest("[data-part]") : null;
+      if (!b) return;
+      var p = b.getAttribute("data-part");
+      if (p === state.part) return;
+      state.part = p;
+      if (state.subject !== "all"){
+        var cur = subjectById(state.subject);
+        if (p !== "all" && cur && subjectPart(cur) !== p) state.subject = "all";
+      }
+      renderAll();
+    }, false);
+  }
+
   tabsEl.addEventListener("click", function(ev){
     var b = ev.target.closest ? ev.target.closest("[data-subject]") : null;
     if (!b) return;
@@ -610,13 +672,14 @@ img{max-width:100%}
   });
 
   $("emptyReset").addEventListener("click", function(){
-    state.subject = "all"; state.query = ""; searchEl.value = ""; clearEl.classList.remove("show");
+    state.part = "all"; state.subject = "all"; state.query = ""; searchEl.value = ""; clearEl.classList.remove("show");
     renderAll();
   });
 
   loadState();
   syncToolButtons();
   if (state.testMode) testBtn.textContent = "🙉 테스트 모드 켜짐";
+  try{ var _exq = new URLSearchParams(location.search).get("exam"); if (_exq === "1" || _exq === "2") state.part = _exq; }catch(e){}
 
   fetch(DATA_URL, {cache: "no-cache"})
     .then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
