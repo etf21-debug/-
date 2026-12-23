@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#082923">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://*.ytimg.com; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; object-src 'none'; base-uri 'self'">
 <title>💬 PASS 합격톡 | 왕교수 기출 PASS</title>
 <meta name="description" content="PASS 합격톡 — 입장코드 한 번 입력하면 수험생 아이디가 자동 발급되는 원클릭 웹 대화방. 제37회 대표 20문항 실시간 모의고사·즉시 채점·체감 난이도 평가·오답 토의 라운지. 왕교수 무료 공익 수험생 학습 모임.">
 <link rel="manifest" href="manifest.json?v=passlogo20261220">
@@ -62,9 +65,12 @@ img{max-width:100%}
 @keyframes gtShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .gate-msg{min-height:20px;margin:2px 0 8px;text-align:center;font-size:12.5px;font-weight:800;color:#FFB4AC}
 .gate-msg.ok{color:#9DF5C6}
+.gate-msg.lock{color:#FFD27A}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pad-btn{height:54px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.09);color:#fff;font-size:23px;font-weight:900;cursor:pointer;line-height:1}
 .pad-btn:active{background:rgba(212,175,55,.34);transform:scale(.98)}
+.pad-btn:disabled,.pad-btn[disabled]{opacity:.3;cursor:not-allowed;filter:grayscale(.4)}
+.pad-btn:disabled:active,.pad-btn[disabled]:active{background:rgba(255,255,255,.09);transform:none}
 .pad-btn.del{font-size:15px;color:#FEF3C7}
 .pad-btn.blank{border:0;background:none;pointer-events:none}
 .gate-note{margin:12px 0 0;font-size:11.5px;line-height:1.6;color:#C7DAD3;text-align:center;word-break:keep-all}
@@ -269,6 +275,9 @@ textarea.field{resize:vertical;line-height:1.55}
   html{scroll-behavior:auto}
 }
 </style>
+<!-- 🛡️ 기출 PASS 공용 보안 가드 (2026-12-24) — 복사·드래그·단축키 차단, 공식 [복사] 버튼 정상 허용, 인쇄 워터마크 -->
+<link rel="stylesheet" href="assets/pass-shield.css?v=passshield1224">
+<script src="assets/pass-shield.js?v=passshield1224"></script>
 </head>
 <body>
 
@@ -350,6 +359,8 @@ var K_PROFILE = 'passtalk_profile_v1';
 var K_RECORDS = 'passtalk_records_v1';
 var K_LOUNGE = 'passtalk_lounge_v1';
 var K_EXAM = 'passtalk_exam_v1';      /* sessionStorage */
+var K_GATE_FAIL = 'passtalk_gate_fail_v1';  /* 연속 오입력 횟수 (브루트포스 방지) */
+var K_GATE_LOCK = 'passtalk_gate_lock_v1';  /* 30초 입력 대기 종료 시각(ms) */
 var EXAM_URL = 'data/exam37.json';
 
 /* 제37회 공인중개사 대표 20문항 — 과목별 4문항씩 5과목 */
@@ -451,6 +462,62 @@ function isAuthed(){ return lsGet(K_AUTH)==='ok' || ssGet(K_AUTH)==='ok'; }
 function setAuthed(){ lsSet(K_AUTH,'ok'); ssSet(K_AUTH,'ok'); }
 
 var gateInput = '', gateBusy = false;
+/* ── 연속 오입력 브루트포스 방지 (2026-12-24): 5회 연속 오입력 → 30초 입력 대기 ── */
+var GATE_MAX_FAIL = 5;
+var GATE_LOCK_MS = 30000;
+var gateFails = 0, gateLockUntil = 0, gateLockTimer = null;
+
+function gateLocked(){ return gateLockUntil > Date.now(); }
+function setPadDisabled(dis){
+  var pad = $('pad'); if(!pad) return;
+  var btns = pad.querySelectorAll('button[data-key]');
+  for(var i=0;i<btns.length;i++){
+    if(dis){ btns[i].setAttribute('disabled','disabled'); btns[i].setAttribute('aria-disabled','true'); }
+    else { btns[i].removeAttribute('disabled'); btns[i].removeAttribute('aria-disabled'); }
+  }
+}
+function loadGateGuard(){
+  gateLockUntil = parseInt(lsGet(K_GATE_LOCK) || '0', 10) || 0;
+  gateFails = parseInt(lsGet(K_GATE_FAIL) || '0', 10) || 0;
+  if(!isFinite(gateLockUntil) || gateLockUntil < 0) gateLockUntil = 0;
+  if(gateLockUntil > Date.now() + GATE_LOCK_MS) gateLockUntil = Date.now() + GATE_LOCK_MS;
+  if(gateLockUntil <= Date.now()){
+    gateLockUntil = 0;
+    if(gateFails >= GATE_MAX_FAIL) gateFails = 0;
+  }
+  if(!isFinite(gateFails) || gateFails < 0 || gateFails > GATE_MAX_FAIL) gateFails = 0;
+}
+function startGateLock(){
+  gateLockUntil = Date.now() + GATE_LOCK_MS;
+  lsSet(K_GATE_LOCK, String(gateLockUntil));
+  lsSet(K_GATE_FAIL, String(gateFails));
+  gateInput = ''; updateGateDots();
+  tickGateLock();
+  if(gateLockTimer) clearInterval(gateLockTimer);
+  gateLockTimer = setInterval(tickGateLock, 250);
+}
+function tickGateLock(){
+  var left = gateLockUntil - Date.now();
+  var msg = $('gateMsg');
+  if(left > 0){
+    var sec = Math.max(1, Math.ceil(left / 1000));
+    if(msg){
+      msg.textContent = '🚫 5회 연속 오입력 — ' + sec + '초 후 다시 입력할 수 있어요';
+      msg.classList.remove('ok');
+      msg.classList.add('lock');
+    }
+    setPadDisabled(true);
+    return;
+  }
+  if(gateLockTimer){ clearInterval(gateLockTimer); gateLockTimer = null; }
+  gateLockUntil = 0; gateFails = 0;
+  lsSet(K_GATE_LOCK, '0'); lsSet(K_GATE_FAIL, '0');
+  setPadDisabled(false);
+  if(msg && $('gate') && !$('gate').hidden){
+    msg.classList.remove('lock');
+    msg.textContent = '다시 입력해 주세요';
+  }
+}
 function updateGateDots(){
   var dots = $('gateDots').querySelectorAll('.dot');
   for(var i=0;i<dots.length;i++){
@@ -464,11 +531,21 @@ function showGate(){
   gateInput = ''; gateBusy = false;
   $('gateDots').classList.remove('ok','shake');
   $('gateMsg').textContent = '';
-  $('gateMsg').classList.remove('ok');
+  $('gateMsg').classList.remove('ok','lock');
   updateGateDots();
+  loadGateGuard();
+  if(gateLocked()){
+    tickGateLock();
+    if(gateLockTimer) clearInterval(gateLockTimer);
+    gateLockTimer = setInterval(tickGateLock, 250);
+  } else {
+    setPadDisabled(false);
+    if(gateFails > 0) $('gateMsg').textContent = '입장코드를 다시 확인해 주세요 (' + gateFails + '/' + GATE_MAX_FAIL + ')';
+  }
 }
 function gateKey(k){
   if(gateBusy) return;
+  if(gateLocked()){ tickGateLock(); return; }
   if(k==='del'){ gateInput = gateInput.slice(0,-1); updateGateDots(); return; }
   if(!/^[0-9]$/.test(k) || gateInput.length >= 4) return;
   gateInput += k;
@@ -483,10 +560,15 @@ function gateKey(k){
 function checkGate(){
   var msg = $('gateMsg'), dots = $('gateDots');
   if(gateInput === ENTRY_CODE){
+    gateFails = 0; gateLockUntil = 0;
+    lsSet(K_GATE_FAIL, '0'); lsSet(K_GATE_LOCK, '0');
+    if(gateLockTimer){ clearInterval(gateLockTimer); gateLockTimer = null; }
+    setPadDisabled(false);
     setAuthed();
     dots.classList.add('ok');
     msg.textContent = '✅ 확인되었습니다. 입장 중…';
     msg.classList.add('ok');
+    msg.classList.remove('lock');
     var me = getProfile();
     setTimeout(function(){
       gateBusy = false; gateInput = '';
@@ -495,13 +577,20 @@ function checkGate(){
     }, 650);
   } else {
     gateBusy = false;
-    msg.textContent = '입장코드를 다시 확인해 주세요';
-    msg.classList.remove('ok');
+    gateFails++;
+    lsSet(K_GATE_FAIL, String(gateFails));
     dots.classList.remove('ok','shake');
     void dots.offsetWidth;
     dots.classList.add('shake');
     gateInput = '';
     updateGateDots();
+    if(gateFails >= GATE_MAX_FAIL){
+      msg.classList.remove('ok');
+      startGateLock();
+    } else {
+      msg.textContent = '입장코드를 다시 확인해 주세요 (' + gateFails + '/' + GATE_MAX_FAIL + ')';
+      msg.classList.remove('ok','lock');
+    }
     try{ if(navigator.vibrate) navigator.vibrate(90); }catch(e){}
   }
 }
