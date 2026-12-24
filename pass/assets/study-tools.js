@@ -21,7 +21,7 @@
   var CIRCLED = ['①', '②', '③', '④', '⑤'];
   var SKEY = 'pass_study_settings_v1';
   var NKEY = 'pass_study_notes_v1';
-  var V = '?v=studytools1224g';
+  var V = '?v=studytools1224h';
   var SI_PARTS = ['data/search-index-1.json', 'data/search-index-2.json', 'data/search-index-3.json'];
   var IDX_URL = 'data/units-index.json';
   var ROUND_MIN = 23, ROUND_MAX = 37;
@@ -100,7 +100,7 @@
   }
 
   /* ================= 2) 데이터 — 기출·인덱스 ================= */
-  var EC = {}, QC = {}, IDXMETA = null, IDX_P = null, SI = null, SI_P = null, BYQ = {};
+  var EC = {}, QC = {}, IDXMETA = null, IDX_P = null, SI = null, SI_P = null, SI_DONE = 0, BYQ = {};
   var DBG = { boot: 0, err: null, err2: null, siErr: null, siAt: 0, timer: 0, tries: 0, started: 0, parts: '', failed: 0, fallback: 0, status: 0, rej: null };
   try { window.addEventListener('unhandledrejection', function (e) { DBG.rej = String((e.reason && (e.reason.stack || e.reason.message)) || e.reason); }); } catch (e) {}
   var AREA_NAME = {}, UNIT_NAME = {}, UNIT_AREA = {};
@@ -185,7 +185,7 @@
   function finishSI(done, total, failed) {
     SI_DONE = 1;
     DBG.parts = done + '/' + total; DBG.failed = failed;
-    if (SHEET) paintSheet();
+    refreshSheet();
     scheduleDecorate();
   }
   /* 대체 경로 — PassSimilar.loadIndex()가 이미 받아 둔 units-index.json(키워드 포함)로 검색·건수 계산 */
@@ -222,7 +222,7 @@
         .catch(function (e) { failed++; DBG.siErr = String(e && (e.message || e)); })
         .then(function () {
           done++; DBG.parts = done + '/' + total;
-          if (SHEET) paintSheet();
+          refreshSheet();
           scheduleDecorate();
         });
     })).then(function () {
@@ -311,6 +311,17 @@
   function sheetHead(title, sub) {
     $('#pstShTitle').innerHTML = title;
     $('#pstShSub').innerHTML = sub || '';
+  }
+  /* 열린 시트의 내용만 다시 그립니다(검색 입력 중 포커스·글자를 잃지 않도록) */
+  function refreshSheet() {
+    if (!SHEET) return;
+    if (SHEET.kind === 'search') { renderSearchOut(); return; }
+    if (SHEET.kind === 'board') { renderBoardOut(); return; }
+    if (SHEET.kind === 'modes') {
+      var box = $('#pstShBody'); var pos = box ? box.scrollTop : 0;
+      paintModes();
+      var box2 = $('#pstShBody'); if (box2) box2.scrollTop = pos;
+    }
   }
   function paintSheet() {
     if (!SHEET) return;
