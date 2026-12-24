@@ -323,8 +323,8 @@ details.unit-box[open] summary::after{content:"▴"}
 <link rel="stylesheet" href="assets/pass-shield.css?v=passshield1224">
 <script src="assets/pass-shield.js?v=passshield1224"></script>
 <!-- ⚙️ 학습 설정 7종 · 🎯 풀이 모드 13종 · 🔎 검색 · 📝 메모 · 🌙 다크 (2026-12-24) -->
-<link rel="stylesheet" href="assets/study-tools.css?v=studytools1224k">
-<script src="assets/study-tools.js?v=studytools1224k" defer></script>
+<link rel="stylesheet" href="assets/study-tools.css?v=studytools1224m">
+<script src="assets/study-tools.js?v=studytools1224m" defer></script>
 </head>
 <body>
 <script>try{if(location.hash==="#passtalk")location.replace("./talk.html");window.addEventListener("hashchange",function(){if(location.hash==="#passtalk")location.replace("./talk.html");});}catch(e){}</script>
@@ -351,6 +351,8 @@ details.unit-box[open] summary::after{content:"▴"}
   <img id="lightboxImg" alt="문제 이미지 확대">
 </div>
 
+<link rel="stylesheet" href="assets/textbook-badge.css?v=tb1224">
+<script src="assets/textbook-badge.js?v=tb1224"></script>
 <script src="assets/similar.js?v=passup1223"></script>
 <script>
 (function(){
@@ -561,11 +563,12 @@ function renderRound(){
 }
 
 /* ---------- question renderer ---------- */
+function tbBadge(qid){ return (window.PassTextbook && PassTextbook.badge) ? PassTextbook.badge(qid) : ''; }
 function qHeadHTML(q, showAnswer){
   const sy = Number(q.sourceExam || q.exam || 0);
   return '<div class="q-head"><span class="qno">' + pad2(q.subjectNo) + '</span><span>번</span>' +
     (sy ? '<span class="qyear">' + (1989 + sy) + '년 · 제' + sy + '회</span>' : '') +
-    '<span class="qunit">' + esc(q.unitName || '') + '</span>' +
+    '<span class="qunit">' + esc(q.unitName || '') + '</span>' + tbBadge(srcQid(q)) +
     (q.lawUpdate ? '<span class="qlaw">◆ 개정법령 체크</span>' : '') +
     '<span class="qsrc">원본 ' + esc(q.sourceLabel || ('제' + q.sourceExam + '회 ' + q.sourceNo + '번')) + '</span></div>';
 }
@@ -602,7 +605,7 @@ function fixHtmlFor(q){
 function explainHTML(q, selected, showWrongNote, timeSec){
   const ok = selected === q.answer;
   let h = '<div class="q-exp"><div class="ex-head">' + (showWrongNote ? (ok ? '<span style="color:var(--ok)">✓ 정답</span>' : '<span style="color:var(--bad)">✕ 오답</span> · ') : '') +
-    '정답 <span class="ans">' + CIRCLED[q.answer - 1] + '</span>' + (selected ? ' · 내 답 ' + (selected ? CIRCLED[selected - 1] : '-') : '') + '</div>' + (timeSec != null ? timeBadgeHTML(timeSec) : '') + escBr(q.explain || '') + '</div>';
+    '정답 <span class="ans">' + CIRCLED[q.answer - 1] + '</span>' + (selected ? ' · 내 답 ' + (selected ? CIRCLED[selected - 1] : '-') : '') + tbBadge(srcQid(q)) + '</div>' + (timeSec != null ? timeBadgeHTML(timeSec) : '') + escBr(q.explain || '') + '</div>';
   if (q.lawUpdate){
     const lw = q.lawUpdate;
     h += '<div class="q-law"><div class="law-head">◆ 개정법령 체크 — ' + esc(lw.title || '') + '</div><div class="law-eff">' + esc(lw.effective || '') + '</div>' + escBr(lw.detail || '') + '</div>';

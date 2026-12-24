@@ -398,8 +398,8 @@ details.unit-box[open] summary::after{content:"▴"}
 <link rel="stylesheet" href="assets/pass-shield.css?v=passshield1224">
 <script src="assets/pass-shield.js?v=passshield1224"></script>
 <!-- ⚙️ 학습 설정 7종 · 🎯 풀이 모드 13종 · 🔎 검색 · 📝 메모 · 🌙 다크 (2026-12-24) -->
-<link rel="stylesheet" href="assets/study-tools.css?v=studytools1224k">
-<script src="assets/study-tools.js?v=studytools1224k" defer></script>
+<link rel="stylesheet" href="assets/study-tools.css?v=studytools1224m">
+<script src="assets/study-tools.js?v=studytools1224m" defer></script>
 </head>
 <body>
 <script>try{if(location.hash==="#passtalk")location.replace("./talk.html");window.addEventListener("hashchange",function(){if(location.hash==="#passtalk")location.replace("./talk.html");});}catch(e){}</script>
@@ -425,6 +425,8 @@ details.unit-box[open] summary::after{content:"▴"}
   <img id="lightboxImg" alt="문제 이미지 확대">
 </div>
 
+<link rel="stylesheet" href="assets/textbook-badge.css?v=tb1224">
+<script src="assets/textbook-badge.js?v=tb1224"></script>
 <script src="assets/similar.js?v=passup1223"></script>
 <script>
 (function(){
@@ -675,13 +677,14 @@ async function startQuiz(){
   if (window.PassStudyTools) PassStudyTools.setPool(qs.map(x => x.id), (UNIT[CUR.unit] ? UNIT[CUR.unit].name : '단원') + ' · ' + scopeShort(CUR.range));
   renderQuiz();
 }
+function tbBadge(qid){ return (window.PassTextbook && PassTextbook.badge) ? PassTextbook.badge(qid) : ''; }
 function qHead(q){
   const u = UNIT[QZ.unit] || {};
   const area = AREA[u.area] || {};
   const rd = Number(q._round || q.exam);
   return '<div class="q-head"><span class="qno">' + pad2(q.subjectNo) + '번</span>' +
     '<span class="qyear" aria-label="출제 연도 및 회차">' + esc(yearRoundLabel(rd)) + '</span>' +
-    '<span class="qsubjunit" aria-label="과목 및 단원"><b>' + esc(area.name || area.short || '') + '</b> · ' + esc(u.name || '') + '</span>' +
+    '<span class="qsubjunit" aria-label="과목 및 단원"><b>' + esc(area.name || area.short || '') + '</b> · ' + esc(u.name || '') + '</span>' + tbBadge(q.id) +
     (q.lawUpdate ? '<span class="qlaw">◆ 개정법령 체크</span>' : '') +
     '<span class="qsrc">원본 제' + rd + '회 ' + q.subjectNo + '번</span></div>';
 }
@@ -702,7 +705,7 @@ function optsHTML(q, sel, answered){
 }
 function explainHTML(q, sel){
   let h = '<div class="q-exp"><div class="ex-head">' + (sel === q.answer ? '<span style="color:var(--ok)">✓ 정답</span> · ' : '<span style="color:var(--bad)">✕ 오답</span> · ') +
-    '정답 <span class="ans">' + CIRCLED[q.answer - 1] + '</span>' + (sel ? ' · 내 답 ' + CIRCLED[sel - 1] : '') + '</div>' + escBr(q.explain || '') + '</div>';
+    '정답 <span class="ans">' + CIRCLED[q.answer - 1] + '</span>' + (sel ? ' · 내 답 ' + CIRCLED[sel - 1] : '') + tbBadge(q.id) + '</div>' + escBr(q.explain || '') + '</div>';
   if (q.lawUpdate) h += '<div class="q-law"><div class="law-head">◆ 개정법령 체크 — ' + esc(q.lawUpdate.title || '') + '</div><div class="law-eff">' + esc(q.lawUpdate.effective || '') + '</div>' + escBr(q.lawUpdate.detail || '') + '</div>';
   if (q.answerNote) h += '<div class="q-exp" style="background:var(--gold-bg);border-color:var(--gold-line)"><span class="ex-note">※ ' + escBr(q.answerNote) + '</span></div>';
   return h;
