@@ -27,7 +27,58 @@
   function clampInt(v,min,max){ v=Math.round(+v||0); if(!isFinite(v)) v=min; if(v<min) v=min; if(v>max) v=max; return v; }
   function circle(v){ return ['','①','②','③','④','⑤'][+v] || String(v==null?'—':v); }
 
-  var GRADES=['중1','중2','중3','고1','고2','고3'];
+  /* ── 여수시 전체 학교 96곳 (2026 교육부 나이스 NEIS 학교기본정보 기준 · 분교장 포함) ──
+     초등학교 55 · 중학교 25 · 고등학교 15 · 특수학교 1 = 96곳 (중복·오타 0) */
+  var YEOSU_SCHOOLS={
+    elem:['거문초등학교','경호초등학교','관기초등학교','나진초등학교','도원초등학교','돌산초등학교','돌산초등학교두라분교장','돌산초등학교월호분교장','동백초등학교','무선초등학교','백초초등학교','봉덕초등학교','상암초등학교','상암초등학교묘도분교장','성산초등학교','소라초등학교','소라초등학교사곡분교장','소라초등학교소라남분교장','소호초등학교','시전초등학교','신기초등학교','신풍초등학교','쌍봉초등학교','안심초등학교','안일초등학교','안일초등학교백야분교장','여남초등학교','여도초등학교','여수구봉초등학교','여수남산초등학교','여수남초등학교','여수동초등학교','여수문수초등학교','여수미평초등학교','여수봉산초등학교','여수부영초등학교','여수북초등학교','여수서초등학교','여수송현초등학교','여수신월초등학교','여수양지초등학교','여수여문초등학교','여수종고초등학교','여수좌수영초등학교','여수중앙초등학교','여수진남초등학교','여수한려초등학교','여천초등학교','예울초등학교','웅천초등학교','율촌초등학교','율촌초등학교상봉분교장','죽림초등학교','화양초등학교','화정초등학교'],
+    mid:['거문중학교','돌산중앙중학교','돌산중학교','무선중학교','안산중학교','여남중학교','여도중학교','여선중학교','여수개도중학교','여수구봉중학교','여수문수중학교','여수삼일중학교','여수아리울중학교','여수웅천중학교','여수종고중학교','여수중앙중학교','여수중학교','여수진남중학교','여수진성중학교','여양중학교','여천중학교','율촌중학교','충덕중학교','화양중학교','화양중학교화양남분교장'],
+    high:['부영여자고등학교','여남고등학교','여수고등학교','여수공업고등학교','여수석유화학고등학교','여수여자고등학교','여수정보과학고등학교','여수중앙여자고등학교','여수충무고등학교','여수해양과학고등학교','여수화양고등학교','여양고등학교','여천고등학교','진성여자고등학교','한영고등학교'],
+    spec:['여수여명학교']
+  };
+  var SCHOOL_TYPE_META=[
+    { key:'all', short:'전체', full:'전체', group:'전체' },
+    { key:'elem', short:'초등', full:'초등학교', group:'초등학교' },
+    { key:'mid', short:'중등', full:'중학교', group:'중학교' },
+    { key:'high', short:'고등', full:'고등학교', group:'고등학교' },
+    { key:'spec', short:'특수', full:'특수학교', group:'특수학교' }
+  ];
+  var SCHOOL_TYPE_KEYS=['elem','mid','high','spec'];
+  var GRADE_GROUPS=[
+    { key:'elem', label:'초등학교', list:['초1','초2','초3','초4','초5','초6'] },
+    { key:'mid', label:'중학교', list:['중1','중2','중3'] },
+    { key:'high', label:'고등학교', list:['고1','고2','고3'] }
+  ];
+  var GRADES=['초1','초2','초3','초4','초5','초6','중1','중2','중3','고1','고2','고3','기타'];
+  function schoolTypeCount(k){ return (YEOSU_SCHOOLS[k]||[]).length; }
+  function schoolTypeTotal(){ var n=0; SCHOOL_TYPE_KEYS.forEach(function(k){ n+=schoolTypeCount(k); }); return n; }
+  function schoolTypeMeta(k){ for(var i=0;i<SCHOOL_TYPE_META.length;i++) if(SCHOOL_TYPE_META[i].key===k) return SCHOOL_TYPE_META[i]; return null; }
+  function schoolTypeOf(name){
+    var n=String(name||'');
+    if(n.indexOf('초등학교')>=0) return 'elem';
+    if(n.indexOf('중학교')>=0) return 'mid';
+    if(n.indexOf('고등학교')>=0) return 'high';
+    if(n.indexOf('여명학교')>=0) return 'spec';
+    return '';
+  }
+  function defaultGradeFor(schoolName){
+    var t=schoolTypeOf(schoolName);
+    return t==='elem'? '초1' : (t==='mid'? '중1' : (t==='high'? '고1' : (t==='spec'? '기타' : '고2')));
+  }
+  function gradeOpts(schoolName, sel){
+    var t=schoolTypeOf(schoolName);
+    var order = t==='high'? ['high','mid','elem'] : (t==='mid'? ['mid','elem','high'] : ['elem','mid','high']);
+    var h='', found=false;
+    order.forEach(function(k){
+      var g=null; for(var i=0;i<GRADE_GROUPS.length;i++) if(GRADE_GROUPS[i].key===k) g=GRADE_GROUPS[i];
+      if(!g) return;
+      h+='<optgroup label="'+esc(g.label)+'">'+g.list.map(function(x){ var on=(x===sel); if(on) found=true; return '<option value="'+esc(x)+'"'+(on?' selected':'')+'>'+esc(x)+'</option>'; }).join('')+'</optgroup>';
+    });
+    var extra=(sel && !found && GRADES.indexOf(sel)<0)? sel : '';
+    h+='<optgroup label="기타">';
+    if(extra) h+='<option value="'+esc(extra)+'" selected>'+esc(extra)+'</option>';
+    h+='<option value="기타"'+(sel==='기타'?' selected':'')+'>기타 (특수·자유 입력)</option></optgroup>';
+    return h;
+  }
   var TERMS=['1학기 중간','1학기 기말','2학기 중간','2학기 기말','기타'];
   var SUBJECTS=['수학','영어','국어','과학','사회','한국사','기타'];
   var REASONS=['계산 실수','개념 부족','시간 부족','선지 함정','기타'];
@@ -398,6 +449,62 @@
     return f;
   }
 
+  /* ══════════════ 3-B. 여수시 학교 빠른 선택 (검색·구분 탭·드롭다운·퀵칩) ══════════════ */
+  var schoolPick={ type:'all', q:'' };
+  function filteredYeosuSchools(){
+    var q=normName(schoolPick.q).replace(/\s+/g,'').toLowerCase();
+    var types = schoolPick.type==='all'? SCHOOL_TYPE_KEYS : [schoolPick.type];
+    var out=[];
+    types.forEach(function(k){ (YEOSU_SCHOOLS[k]||[]).forEach(function(nm){ if(!q || nm.replace(/\s+/g,'').toLowerCase().indexOf(q)>=0) out.push({ name:nm, type:k }); }); });
+    return out;
+  }
+  function renderSchoolPicker(){
+    var sel=$('#schoolPick'), box=$('#schoolQuick'), cnt=$('#schoolPickCount');
+    var list=filteredYeosuSchools();
+    var total=schoolTypeTotal();
+    var tabs=$$('#schoolTypeTabs [data-stype]');
+    tabs.forEach(function(b){
+      var k=b.getAttribute('data-stype');
+      var n=(k==='all')? total : schoolTypeCount(k);
+      var bEl=b.querySelector('b'); if(bEl) bEl.textContent=String(n);
+      var on=(k===schoolPick.type);
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false');
+    });
+    if(sel){
+      var cur=sel.value;
+      var h='<option value="">여수시 학교 선택 — '+list.length+'곳</option>';
+      if(schoolPick.type==='all'){
+        SCHOOL_TYPE_KEYS.forEach(function(k){
+          var meta=schoolTypeMeta(k);
+          var arr=list.filter(function(x){ return x.type===k; });
+          if(!arr.length) return;
+          h+='<optgroup label="'+esc(meta.full)+' '+arr.length+'곳">'+arr.map(function(x){ return '<option value="'+esc(x.name)+'">'+esc(x.name)+'</option>'; }).join('')+'</optgroup>';
+        });
+      }else{
+        list.forEach(function(x){ h+='<option value="'+esc(x.name)+'">'+esc(x.name)+'</option>'; });
+      }
+      sel.innerHTML=h;
+      var keep=false; for(var i=0;i<sel.options.length;i++) if(sel.options[i].value===cur){ keep=true; break; }
+      sel.value = keep? cur : '';
+    }
+    if(box){
+      if(!list.length) box.innerHTML='<span class="qc-lab">검색 결과가 없어요 — 위 “학교명” 칸에 직접 입력해 추가하세요.</span>';
+      else box.innerHTML=list.map(function(x){ return '<button type="button" class="qchip" data-name="'+esc(x.name)+'" data-type="'+esc(x.type)+'">'+esc(x.name)+'</button>'; }).join('');
+    }
+    if(cnt){
+      var meta2=schoolTypeMeta(schoolPick.type);
+      cnt.textContent='표시 '+(schoolPick.type==='all'? '전체 ' : (meta2? meta2.short+' ' : ''))+list.length+' / '+total+'곳'+(schoolPick.q? ' · “'+schoolPick.q+'” 검색' : '');
+    }
+  }
+  function quickAddSchool(name){
+    name=normName(name); if(!name) return;
+    var key=name.replace(/\s+/g,'').toLowerCase();
+    var ex=null; state.schools.forEach(function(s){ if(s.name.replace(/\s+/g,'').toLowerCase()===key) ex=s; });
+    if(ex){ ui.addFolderFor=ex.id; ui.editSchool=null; refreshAll(); toast('이미 등록된 학교예요 — “'+ex.name+'” 폴더를 열었어요'); return; }
+    var sc=addSchool(name);
+    if(sc){ ui.addFolderFor=sc.id; refreshAll(); toast('“'+sc.name+'” 학교를 추가했어요 — 학년·학기·과목 폴더를 추가하세요'); }
+  }
+
   /* ══════════════ 4. 학교 폴더 렌더링 ══════════════ */
   function renderSchools(){
     var box=$('#schoolList'); if(!box) return;
@@ -413,7 +520,7 @@
         h+='<input class="inp sm sch-edit-inp" data-role="sch-name-inp" value="'+esc(sc.name)+'" maxlength="40" aria-label="학교명 수정">';
         h+='<div class="sch-btns"><button type="button" class="mini gold" data-act="save-school">저장</button><button type="button" class="mini ghost" data-act="cancel-school">취소</button></div>';
       }else{
-        h+='<div class="sch-title"><span class="sch-ic" aria-hidden="true">🏫</span><div><b class="sch-name">'+esc(sc.name)+'</b><span class="sch-meta">폴더 '+sc.folders.length+' · 오답 '+noteCnt+' · 채점 '+examCnt+'</span></div></div>';
+        h+='<div class="sch-title"><span class="sch-ic" aria-hidden="true">🏫</span><div><b class="sch-name">'+esc(sc.name)+'</b><span class="sch-meta">'+(schoolTypeMeta(schoolTypeOf(sc.name))? esc(schoolTypeMeta(schoolTypeOf(sc.name)).short)+' · ' : '')+'폴더 '+sc.folders.length+' · 오답 '+noteCnt+' · 채점 '+examCnt+'</span></div></div>';
         h+='<div class="sch-btns"><button type="button" class="mini ghost" data-act="edit-school" aria-label="'+esc(sc.name)+' 이름 수정">✎ 수정</button><button type="button" class="mini ghost danger" data-act="del-school" aria-label="'+esc(sc.name)+' 삭제">삭제</button></div>';
       }
       h+='</div>';
@@ -425,7 +532,7 @@
           if(ui.editFolder===fkey){
             h+='<li class="fld-row editing" data-fid="'+esc(f.id)+'"><div class="fld-edit">'
               +'<div class="fld-frow">'
-              +'<select class="inp sm" data-role="ef-grade" aria-label="학년">'+opts(GRADES,f.grade)+'</select>'
+              +'<select class="inp sm" data-role="ef-grade" aria-label="학년">'+gradeOpts(sc.name, f.grade||defaultGradeFor(sc.name))+'</select>'
               +'<select class="inp sm" data-role="ef-term" aria-label="학기">'+opts(TERMS,f.term)+'</select>'
               +'<select class="inp sm" data-role="ef-subject" aria-label="과목">'+opts(SUBJECTS,f.subject)+'</select>'
               +'</div>'
@@ -451,7 +558,7 @@
       if(ui.addFolderFor===sc.id){
         h+='<div class="fld-form">'
           +'<div class="fld-frow">'
-          +'<select class="inp sm" data-role="nf-grade" aria-label="학년">'+opts(GRADES,'고2')+'</select>'
+          +'<select class="inp sm" data-role="nf-grade" aria-label="학년">'+gradeOpts(sc.name, defaultGradeFor(sc.name))+'</select>'
           +'<select class="inp sm" data-role="nf-term" aria-label="학기">'+opts(TERMS,'1학기 기말')+'</select>'
           +'<select class="inp sm" data-role="nf-subject" aria-label="과목">'+opts(SUBJECTS,'수학')+'</select>'
           +'</div>'
@@ -483,10 +590,23 @@
   }
   $('#schoolAdd').addEventListener('click', addSchoolFromInput);
   $('#schoolName').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); addSchoolFromInput(); } });
+  var typeTabs=$('#schoolTypeTabs');
+  if(typeTabs) typeTabs.addEventListener('click', function(e){
+    var b=e.target.closest('[data-stype]'); if(!b) return;
+    schoolPick.type=b.getAttribute('data-stype')||'all';
+    renderSchoolPicker();
+  });
+  var sFilter=$('#schoolFilter');
+  if(sFilter) sFilter.addEventListener('input', function(){ schoolPick.q=this.value||''; renderSchoolPicker(); });
+  var sPick=$('#schoolPick');
+  if(sPick) sPick.addEventListener('change', function(){
+    var v=this.value; if(!v) return;
+    this.value='';
+    quickAddSchool(v);
+  });
   $('#schoolQuick').addEventListener('click', function(e){
     var b=e.target.closest('.qchip'); if(!b) return;
-    var sc=addSchool(b.getAttribute('data-name'));
-    if(sc){ ui.addFolderFor=sc.id; refreshAll(); toast('“'+sc.name+'” 학교를 추가했어요 — 학년·학기·과목 폴더를 추가하세요'); }
+    quickAddSchool(b.getAttribute('data-name')||'');
   });
 
   $('#schoolList').addEventListener('click', function(e){
@@ -1916,6 +2036,7 @@
   /* ══════════════ 13. 초기화 ══════════════ */
   function init(){
     $('#nSubject').innerHTML=opts(SUBJECTS,'수학');
+    renderSchoolPicker();
     $('#qCountInput').value=omr.qCount;
     renderTimer();
     renderOmr(); renderKey();
