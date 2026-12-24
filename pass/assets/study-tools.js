@@ -21,7 +21,7 @@
   var CIRCLED = ['①', '②', '③', '④', '⑤'];
   var SKEY = 'pass_study_settings_v1';
   var NKEY = 'pass_study_notes_v1';
-  var V = '?v=studytools1224n';
+  var V = '?v=studytools1224p';
   var SI_PARTS = ['data/search-index-p1.json', 'data/search-index-p2.json', 'data/search-index-p3.json'];
   var IDX_URL = 'data/units-index.json';
   var ROUND_MIN = 23, ROUND_MAX = 37;
@@ -680,7 +680,7 @@
     if (decoTimer) return;
     decoTimer = requestAnimationFrame(function () {
       decoTimer = null;
-      try { decorateCards(document); } catch (e) {}
+      try { decorateCards(document); decorateUnitRows(document); } catch (e) {}
     });
   }
 
@@ -767,6 +767,99 @@
     };
     if (BYQ[qid]) run(); else loadSI().then(run);
   }, false);
+
+  /* ================= 6-b) 🧩 다중 단원 선택 (units.html) ================= */
+  var PICKED = {};   // unitId -> 1
+  function isUnitsPage() {
+    return !!(document.getElementById('homeBody') && document.querySelector('.unit-row[data-act="open-unit"]'));
+  }
+  function pickedCount() { return Object.keys(PICKED).length; }
+  function pickedQids() {
+    var uids = Object.keys(PICKED), out = [];
+    if (!SI) return out;
+    for (var i = 0; i < SI.length; i++) { if (PICKED[SI[i].u]) out.push(SI[i].q); }
+    return out;
+  }
+  function decorateUnitRows(root) {
+    if (!isUnitsPage()) return;
+    $$('.unit-row[data-act="open-unit"]', root || document).forEach(function (row) {
+      if (row.getAttribute('data-pst-uchk') === '1') return;
+      var uid = row.getAttribute('data-unit');
+      if (!uid) return;
+      row.setAttribute('data-pst-uchk', '1');
+      var el = document.createElement('span');
+      el.className = 'pst-uchk' + (PICKED[uid] ? ' on' : '');
+      el.setAttribute('role', 'checkbox');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-checked', PICKED[uid] ? 'true' : 'false');
+      el.setAttribute('aria-label', '이 단원 묶음에 담기');
+      el.setAttribute('data-pst-uchk-for', uid);
+      row.insertBefore(el, row.firstChild);
+    });
+    paintPickBar();
+  }
+  function paintPickBar() {
+    if (!isUnitsPage()) return;
+    var n = pickedCount();
+    var bar = document.getElementById('pstPickBar');
+    if (!n) { if (bar) bar.remove(); return; }
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'pstPickBar';
+      bar.className = 'pst-pickbar';
+      document.body.appendChild(bar);
+    }
+    var qn = pickedQids().length;
+    bar.innerHTML = '<span class="pst-pick-txt">🧩 선택 단원 <b>' + n + '개</b> · <b>' + qn + '</b>문항</span>' +
+      '<button type="button" class="pst-pick-go" data-pst-pickgo="1">묶음 풀기 →</button>' +
+      '<button type="button" class="pst-pick-clr" data-pst-pickclr="1" aria-label="선택 해제">✕</button>';
+  }
+  function togglePick(uid) {
+    if (!uid) return;
+    if (PICKED[uid]) delete PICKED[uid]; else PICKED[uid] = 1;
+    $$('[data-pst-uchk-for="' + uid + '"]').forEach(function (el) {
+      var on = !!PICKED[uid];
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    paintPickBar();
+  }
+  function startPicked() {
+    var ids = pickedQids();
+    if (!ids.length) { toast('먼저 단원을 체크해 주세요.'); return; }
+    if (!SI_READY) { loadSI().then(startPicked); return; }
+    var uids = Object.keys(PICKED);
+    var label = '선택 단원 ' + uids.length + '개 묶음';
+    var lookup = {};
+    (SI || []).forEach(function (it) { lookup[it.u] = UNIT_NAME[it.u] || it.u; });
+    label += ' (' + uids.map(function (u) { return lookup[u] || u; }).join(' · ') + ')';
+    openPlayer(ids.slice().sort(function (a, b) {
+      var A = parseQid(a), B = parseQid(b);
+      if (!A || !B) return 0;
+      var SA = SUBJECT_ORDER[A.subject] || 9, SB = SUBJECT_ORDER[B.subject] || 9;
+      return (B.round - A.round) || (SA - SB) || (A.no - B.no);
+    }), 'study', label);
+  }
+  /* 단원 행 안의 체크 칩 — 단원 열기를 막고 선택만 토글합니다 */
+  document.addEventListener('click', function (e) {
+    var chk = e.target.closest ? e.target.closest('[data-pst-uchk-for]') : null;
+    if (chk) {
+      e.preventDefault(); e.stopPropagation();
+      togglePick(chk.getAttribute('data-pst-uchk-for'));
+      return;
+    }
+    if (e.target.closest && e.target.closest('[data-pst-pickgo]')) { startPicked(); return; }
+    if (e.target.closest && e.target.closest('[data-pst-pickclr]')) {
+      Object.keys(PICKED).forEach(function (u) { delete PICKED[u]; });
+      $$('[data-pst-uchk-for]').forEach(function (el) { el.classList.remove('on'); el.setAttribute('aria-checked', 'false'); });
+      paintPickBar();
+    }
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var chk = e.target && e.target.getAttribute && e.target.getAttribute('data-pst-uchk-for');
+    if (chk) { e.preventDefault(); e.stopPropagation(); togglePick(chk); }
+  }, true);
 
   /* ================= 7) 풀이 플레이어 ================= */
   var PL = null, PL_ROOTS = null;
@@ -1036,6 +1129,9 @@
     notes: function () { return NOTES; },
     settings: function () { return SET; },
     decorate: function () { scheduleDecorate(); },
+    selectUnit: function (uid) { togglePick(uid); },
+    pickedUnits: function () { return Object.keys(PICKED); },
+    pickedQuestions: function () { return pickedQids(); },
     _debug: { modes: MODES, count: modeCount, pool: function () { return POOL; }, si: function () { return SI; }, dbg: function () { return DBG; } }
   };
 
