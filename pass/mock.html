@@ -322,6 +322,9 @@ details.unit-box[open] summary::after{content:"▴"}
 <!-- 🛡️ 기출 PASS 공용 보안 가드 (2026-12-24) — 복사·드래그·단축키 차단, 공식 [복사] 버튼 정상 허용, 인쇄 워터마크 -->
 <link rel="stylesheet" href="assets/pass-shield.css?v=passshield1224">
 <script src="assets/pass-shield.js?v=passshield1224"></script>
+<!-- ⚙️ 학습 설정 7종 · 🎯 풀이 모드 13종 · 🔎 검색 · 📝 메모 · 🌙 다크 (2026-12-24) -->
+<link rel="stylesheet" href="assets/study-tools.css?v=studytools1224">
+<script src="assets/study-tools.js?v=studytools1224" defer></script>
 </head>
 <body>
 <script>try{if(location.hash==="#passtalk")location.replace("./talk.html");window.addEventListener("hashchange",function(){if(location.hash==="#passtalk")location.replace("./talk.html");});}catch(e){}</script>
@@ -866,6 +869,7 @@ function renderResult(mock, subj, res, filterWrong){
 function startStudy(mock, subj, dIdx){
   const d = CACHE[mock] || DB; if (!d) return;
   CUR = { mock, subj, qs: qsOf(d, subj), idx: (dIdx || 0), mode:'study', answers:null, timer:null, study: { picked: null, answered:false, ok:0, done:0, timeSec:null } };
+  if (window.PassStudyTools) PassStudyTools.setPool(CUR.qs.map(srcQid).filter(Boolean), '제' + mock + '회 ' + (SUBJ_MAP[subj] ? SUBJ_MAP[subj].short : ''));
   initMockClock((SUBJ_MAP[subj].minutes || 50) * 60, CUR.qs, null);
   renderStudy();
   show('scr-exam');
@@ -875,7 +879,7 @@ function renderStudy(){
   const qs = CUR.qs, q = qs[CUR.idx], meta = SUBJ_MAP[CUR.subj];
   const st = CUR.study;
   const head = '<div class="exam-top"><button type="button" class="back-btn" data-act="study-back">← 나가기</button><div class="ex-title">제' + CUR.mock + '회 · ' + esc(meta.short) + ' · 바로채점</div>' + mockHeaderTimerHTML(meta) + '<span class="ex-count">' + (CUR.idx + 1) + '/' + qs.length + '</span><span class="ex-count" style="color:var(--em-700)">정답 ' + st.ok + '</span></div>';
-  const card = '<div class="qcard" id="qCard">' + qHeadHTML(q) + qBodyHTML(q) +
+  const card = '<div class="qcard" id="qCard" data-qid="' + esc(srcQid(q) || '') + '">' + qHeadHTML(q) + qBodyHTML(q) +
     optionsHTML(q, { selected: st.picked, answered: st.answered, disabled: st.answered }) +
     (st.answered ? explainHTML(q, st.picked, true, st.timeSec) : '') + '</div>';
   const bar = '<div class="action-bar">' +

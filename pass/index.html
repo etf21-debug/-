@@ -737,6 +737,9 @@ a.pst-banner{text-decoration:none}
 <!-- 🛡️ 기출 PASS 공용 보안 가드 (2026-12-24) — 복사·드래그·단축키 차단, 공식 [복사] 버튼 정상 허용, 인쇄 워터마크 -->
 <link rel="stylesheet" href="assets/pass-shield.css?v=passshield1224">
 <script src="assets/pass-shield.js?v=passshield1224"></script>
+<!-- ⚙️ 학습 설정 7종 · 🎯 풀이 모드 13종 · 🔎 검색 · 📝 메모 · 🌙 다크 (2026-12-24) -->
+<link rel="stylesheet" href="assets/study-tools.css?v=studytools1224">
+<script src="assets/study-tools.js?v=studytools1224" defer></script>
 <script src="assets/result-bar.js?v=resbar1224" defer></script>
 </head>
 <body>
@@ -1710,6 +1713,7 @@ function startStudySubject(subjectId){
   const qs = DB.exam.questions.filter(q => q.subject === subjectId);
   SES = {mode:'study', source:'subject', subjectId:subjectId, title:S.name, subtitle:S.period+' · '+S.count+'문항',
     qs:qs, picks:new Array(qs.length).fill(0), revealed:new Array(qs.length).fill(false), idx:0, done:false};
+  if(window.PassStudyTools) PassStudyTools.setPool(qs.map(function(q){return q.id;}), '제'+(DB.exam?DB.exam.round:'')+'회 '+S.short);
   initSessionClock(SES, qs.length * RECOMMEND_SEC);
   showScreen('study'); renderStudy(); window.scrollTo(0,0); startSessionTimer();
 }
@@ -1720,6 +1724,7 @@ function startWrongStudy(subjectId){
   const S = subjectId && subjectId !== 'all' ? subjectMeta(subjectId) : null;
   SES = {mode:'study', source:'wrong', subjectId: subjectId || 'all', title:'오답노트 재도전', subtitle:(S ? S.short+' · ' : '')+qs.length+'문항',
     qs:qs, picks:new Array(qs.length).fill(0), revealed:new Array(qs.length).fill(false), idx:0, done:false};
+  if(window.PassStudyTools) PassStudyTools.setPool(qs.map(function(q){return q.id;}), '오답노트 '+(S?S.short:'전체'));
   initSessionClock(SES, qs.length * RECOMMEND_SEC);
   showScreen('study'); renderStudy(); window.scrollTo(0,0); startSessionTimer();
 }
@@ -1762,7 +1767,7 @@ function renderStudy(){
       timerBarHTML()+
       '<div class="qt-progress"><i style="width:'+pct+'%"></i></div></div>'+
     '<div class="qnav">'+nav+'</div>'+
-    '<div class="qcard">'+cardInner+masterRow+simRow+'</div>'+
+    '<div class="qcard" data-qid="'+esc(q.id)+'">'+cardInner+masterRow+simRow+'</div>'+
     '<div class="quizbar">'+
       '<button class="btn btn-outline btn-sm" data-action="study-prev" '+(SES.idx===0?'disabled':'')+'>← 이전</button>'+
       '<button class="btn btn-primary" data-action="study-next">'+(SES.idx === total-1 ? '학습 완료 ✓' : '다음 문제 →')+'</button>'+
