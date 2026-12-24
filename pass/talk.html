@@ -261,6 +261,9 @@ textarea.field{resize:vertical;line-height:1.55}
 .link-main b{font-size:13.5px;font-weight:900;color:var(--em-900);letter-spacing:-.01em;word-break:keep-all}
 .link-main small{font-size:10.5px;font-weight:700;color:var(--muted);word-break:keep-all}
 .link-go{font-size:11.5px;font-weight:900;color:var(--gold-2);white-space:nowrap}
+.code-chip{display:inline-flex;align-items:center;justify-content:center;margin:0 2px;padding:1px 9px;border-radius:999px;background:linear-gradient(135deg,#F8E38E 0%,#E9CA63 32%,#D4AF37 64%,#BD9224 100%);color:#0B3D2E;border:1px solid #9B7412;font-size:13px;font-weight:900;letter-spacing:.08em;line-height:1.4;box-shadow:0 2px 6px rgba(184,138,30,.22);vertical-align:baseline;user-select:text;-webkit-user-select:text}
+.lead.note{margin-bottom:10px;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.pip-entry-btns{display:flex;flex-direction:column;gap:8px}
 
 @media (max-width:360px){
   .hd-title{font-size:13.5px}
@@ -353,7 +356,7 @@ textarea.field{resize:vertical;line-height:1.55}
 
 /* ================= 상수 ================= */
 var ENTRY_CODE = '6386';
-var PHONE_DISPLAY = '061-684-2220';   /* 대표/공개번호만 표기 — 개인 휴대폰 번호 노출 금지 */
+var PHONE_DISPLAY = '061-684-2220';   /* 대표/공개번호 — 게이트 안내 문구에만 사용, 피클 탭 카드에는 미노출 */
 var K_AUTH = 'passtalk_auth_v1';
 var K_PROFILE = 'passtalk_profile_v1';
 var K_RECORDS = 'passtalk_records_v1';
@@ -1369,6 +1372,51 @@ function renderLounge(){
 }
 
 /* ================= 탭 4 · 피클 · 기출 PASS ================= */
+function copyTextFallback(txt){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly','readonly');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+function copyEntryCode(){
+  var code = ENTRY_CODE;
+  var done = function(){ toast('📋 입장코드 ' + code + '이 복사되었습니다.'); };
+  var fail = function(){
+    if(copyTextFallback(code)) done();
+    else toast('입장코드 ' + code + '을 직접 입력해 주세요.');
+  };
+  try{
+    if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+      var pr = navigator.clipboard.writeText(code);
+      if(pr && typeof pr.then === 'function') pr.then(done, fail);
+      else done();
+    } else fail();
+  }catch(e){ fail(); }
+}
+function enterWithCode(){
+  /* 미입장 게이트 상태 → 6386 자동 채움 후 입장 연결 (30초 잠금은 그대로 존중) */
+  if(!$('gate').hidden){
+    if(gateLocked()){ tickGateLock(); toast('🚫 잠시 후 다시 시도해 주세요'); return; }
+    gateInput = ENTRY_CODE;
+    updateGateDots();
+    $('gateMsg').textContent = '✅ 입장코드 ' + ENTRY_CODE + ' 확인 중…';
+    $('gateMsg').classList.remove('lock','ok');
+    gateBusy = true;
+    setTimeout(checkGate, 120);
+    return;
+  }
+  /* 이미 입장한 상태 → 라운지 탭으로 즉시 이동 + 입장코드 안내 토스트 */
+  showTab('lounge');
+  toast('✅ 입장코드 ' + ENTRY_CODE + '으로 입장 완료 — 합격톡 라운지로 이동했어요');
+}
 function renderPip(){
   var host = $('view-pip'); if(!host) return;
   clear(host);
@@ -1394,9 +1442,13 @@ function renderPip(){
   });
   host.appendChild(lc);
 
-  var invite = h('section',{class:'card mt9'}, h('h3',{class:'card-h', text:'💌 피클 앱 미니앱 초대'}));
-  invite.appendChild(h('p',{class:'lead tight', text:'피클 앱 사용자라면 왕교수님께 미니앱 초대도 요청할 수 있어요. 대표번호 061-684-2220으로 전화·문자로 요청해 주세요.'}));
-  invite.appendChild(h('a',{class:'btn key big', href:'tel:' + PHONE_DISPLAY, text:'📞 061-684-2220 전화'}));
+  var invite = h('section',{class:'card mt9', id:'pipEntryCard'}, h('h3',{class:'card-h', text:'🔑 입장코드 6386 바로 입장'}));
+  invite.appendChild(h('p',{class:'lead tight'}, '웹에서는 입장코드 ', h('span',{class:'code-chip allow-select', 'aria-label':'입장코드 6386', text:'6386'}), '으로 바로 입장해 실시간 모의고사와 합격톡 라운지를 이용할 수 있어요.'));
+  invite.appendChild(h('p',{class:'lead note', text:'※ 피클 앱 내 실시간 스터디룸은 앱 공유 링크로 연결되며, 일반 웹 링크로는 직접 열 수 없습니다.'}));
+  invite.appendChild(h('div',{class:'pip-entry-btns'},
+    h('button',{type:'button', class:'btn key big', id:'pipEnterBtn', text:'🚀 6386으로 바로 입장', onclick:enterWithCode}),
+    h('button',{type:'button', class:'btn ghost big', id:'pipCopyBtn', text:'📋 입장코드 6386 복사', onclick:copyEntryCode})
+  ));
   host.appendChild(invite);
 
   var me = getProfile();
