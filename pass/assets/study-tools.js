@@ -21,7 +21,7 @@
   var CIRCLED = ['①', '②', '③', '④', '⑤'];
   var SKEY = 'pass_study_settings_v1';
   var NKEY = 'pass_study_notes_v1';
-  var V = '?v=studytools1224k';
+  var V = '?v=studytools1224m';
   var SI_PARTS = ['data/search-index-p1.json', 'data/search-index-p2.json', 'data/search-index-p3.json'];
   var IDX_URL = 'data/units-index.json';
   var ROUND_MIN = 23, ROUND_MAX = 37;
@@ -400,6 +400,7 @@
   function isSeen(qid) { var n = NOTES[qid]; return !!(n && n.seen); }
   function isCalc(qid) { var it = BYQ[qid]; return !!(it && it.c); }
 
+  var SUBJECT_ORDER = { realty: 1, civil: 2, broker: 3, publiclaw: 4, registry: 5 };
   var MODES = [
     { k: 'seq', ic: '📋', nm: '번호순 집중 풀이', ord: 'seq', f: null },
     { k: 'rand', ic: '🔀', nm: '전 문항 셔플 도전', ord: 'rand', f: null },
@@ -466,7 +467,8 @@
     else list = ids.slice().sort(function (a, b) {
       var A = parseQid(a), B = parseQid(b);
       if (!A || !B) return 0;
-      return (B.round - A.round) || (A.no - B.no);
+      var SA = SUBJECT_ORDER[A.subject] || 9, SB = SUBJECT_ORDER[B.subject] || 9;
+      return (B.round - A.round) || (SA - SB) || (A.no - B.no);
     });
     closeSheet();
     openPlayer(list, def.review ? 'review' : 'study', def.nm + ' · ' + scopeLabel(), def.review);
