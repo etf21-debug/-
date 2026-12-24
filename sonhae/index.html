@@ -50,6 +50,18 @@
 
 <main class="wrap" id="top">
 
+  <!-- ================= 2차 기본서 · 농금원(APFS) 배너 ================= -->
+  <section class="apfs-banner" aria-label="2차 기본서 · 농금원(APFS) 공식 기준서 안내">
+    <div class="apfs-body">
+      <div class="apfs-title">📚 2차 기본서 · 농금원(APFS) 공식 기준서</div>
+      <div class="apfs-sub"><b>농업재해보험·손해평가의 이론과 실무</b> (큐넷 공고 제2026-018호 2차 답안 작성 기준)</div>
+    </div>
+    <div class="apfs-btns">
+      <a class="apfs-btn apfs-btn-gold" href="https://www.apfs.kr/front/contents/sub.do?contId=57&amp;menuId=5327" target="_blank" rel="noopener noreferrer">농금원 손해평가사 안내 →</a>
+      <a class="apfs-btn" href="https://edu.apfs.kr/" target="_blank" rel="noopener noreferrer">농금원 아카데미 →</a>
+    </div>
+  </section>
+
   <!-- ================= HERO ================= -->
   <section class="hero" aria-label="손해평가사 2차 매일 1서술형 챌린지">
     <div class="hero-glow" aria-hidden="true"></div>
@@ -119,6 +131,32 @@
       <div class="streak-pill" id="streakPill">🔥 연속 학습 <b id="streakNum">0</b>일</div>
     </div>
 
+    <!-- 구독 학습 설정 -->
+    <section class="pref-bar" aria-label="오늘의 구독 학습 설정">
+      <div class="pref-head">
+        <span class="pref-title">📋 오늘의 구독 학습 설정</span>
+        <span class="pref-saved" id="prefSaved">이 브라우저에 자동 저장</span>
+      </div>
+      <div class="pref-row">
+        <span class="pref-k" id="prefScopeK">대상 과목</span>
+        <div class="pref-opts" role="group" aria-labelledby="prefScopeK">
+          <button type="button" class="pref-btn" data-pref="scope" data-val="1" aria-pressed="false">1차 과목</button>
+          <button type="button" class="pref-btn is-on" data-pref="scope" data-val="2" aria-pressed="true">2차 과목</button>
+          <button type="button" class="pref-btn" data-pref="scope" data-val="both" aria-pressed="false">1·2차 둘 다</button>
+        </div>
+      </div>
+      <div class="pref-row">
+        <span class="pref-k" id="prefTypeK">문항 구성</span>
+        <div class="pref-opts" role="group" aria-labelledby="prefTypeK">
+          <button type="button" class="pref-btn pref-btn-short" data-pref="type" data-val="short5" aria-pressed="false">단답형 5문항</button>
+          <button type="button" class="pref-btn is-on" data-pref="type" data-val="essay1" aria-pressed="true">서술형 1문항 (15분)</button>
+          <button type="button" class="pref-btn" data-pref="type" data-val="essay2" aria-pressed="false">서술형 2문항 (30분)</button>
+        </div>
+      </div>
+      <p class="pref-note" id="prefNote" role="status" hidden></p>
+      <p class="pref-summary" id="prefSummary">오늘 배정: 2차 과목 · 서술형 1문항 · 15분</p>
+    </section>
+
     <div class="daychips" id="dayChips" role="tablist" aria-label="연습문제 Day 선택"></div>
 
     <article class="card drill-card" aria-live="polite">
@@ -131,14 +169,22 @@
         <span id="drillMeta">배점 15점 · 제한시간 15분 · 단답형·서술형</span>
       </div>
 
-      <div class="qbox">
-        <p class="qtext" id="drillQuestion">종합위험 수확감소보장방식(논작물 벼)을 기준으로 다음 물음에 답하시오.</p>
-        <ol class="asks" id="drillAsks"></ol>
+      <div class="qbox" id="qbox">
+        <div class="qitem" id="qItem1">
+          <div class="qitem-head" id="qHead1" hidden></div>
+          <p class="qtext" id="drillQuestion">종합위험 수확감소보장방식(논작물 벼)을 기준으로 다음 물음에 답하시오.</p>
+          <ol class="asks" id="drillAsks"></ol>
+        </div>
+        <div class="qitem qitem-2" id="qItem2" hidden>
+          <div class="qitem-head" id="qHead2"></div>
+          <p class="qtext" id="drillQuestion2"></p>
+          <ol class="asks" id="drillAsks2"></ol>
+        </div>
       </div>
 
       <div class="tool-grid">
         <div class="tool-card timer-card">
-          <div class="tool-k">⏱️ 실전 타이머 <span class="tool-k-sub">15:00</span></div>
+          <div class="tool-k">⏱️ 실전 타이머 <span class="tool-k-sub" id="timerLimit">15:00</span></div>
           <div class="timer-display" id="timerDisplay" role="timer" aria-live="off">15:00</div>
           <div class="timer-btns">
             <button type="button" class="btn btn-primary" id="btnTimerStart">▶ 타이머 시작</button>
@@ -155,7 +201,7 @@
       </div>
 
       <div class="answer-head">
-        <label class="answer-label" for="answer">내 답안 <small>— 타이핑·자동 저장 OK · 붙여넣기(paste)는 감지됩니다</small></label>
+        <label class="answer-label" for="answer"><span id="answerLabelMain">내 답안</span> <small>— 타이핑·자동 저장 OK · 붙여넣기(paste)는 감지됩니다</small></label>
         <span class="save-state" id="saveState">아직 작성 전</span>
       </div>
       <textarea id="answer" class="answer" rows="11" spellcheck="false" autocomplete="off" placeholder="시험 답안처럼 (1) (2) (3) 번호를 붙여 서술하세요. 핵심 용어와 숫자를 정확히 적으면 키워드 채점에서 점수가 올라갑니다."></textarea>
@@ -163,6 +209,19 @@
         <span id="charCount">0자</span>
         <span class="foot-sep">·</span>
         <span>이 브라우저에만 자동 저장됩니다</span>
+      </div>
+
+      <div class="answer-extra" id="answerExtra" hidden>
+        <div class="answer-head">
+          <label class="answer-label" for="answer2"><span id="answer2LabelMain">문항 2 답안</span> <small>— 타이핑·자동 저장 OK · 붙여넣기(paste)는 감지됩니다</small></label>
+          <span class="save-state" id="saveState2">아직 작성 전</span>
+        </div>
+        <textarea id="answer2" class="answer" rows="9" spellcheck="false" autocomplete="off" placeholder="문항 2 답안을 (1) (2) (3) 번호를 붙여 서술하세요."></textarea>
+        <div class="answer-foot">
+          <span id="charCount2">0자</span>
+          <span class="foot-sep">·</span>
+          <span>이 브라우저에만 자동 저장됩니다</span>
+        </div>
       </div>
 
       <div class="flag-banner" id="flagBanner" role="status" hidden>

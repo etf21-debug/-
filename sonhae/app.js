@@ -11,6 +11,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var KEY_ANS = 'sonhae.v1.answers';
   var KEY_PROG = 'sonhae.v1.progress';
+  var KEY_PREF = 'sonhae.v1.prefs';
   var START = { y: 2026, m: 12, d: 25 };
   var EXAM1 = { y: 2027, m: 5, d: 8 };
   var EXAM2 = { y: 2027, m: 8, d: 14 };
@@ -23,6 +24,7 @@
     answers: {},
     progress: { completedDates: [], best: {} },
     timer: { remain: 900, running: false, tickId: null, endAt: 0 },
+    prefs: { scope: '2', type: 'essay1' },
     session: freshSession()
   };
 
@@ -100,7 +102,21 @@
     for (var i = 0; i < days.length; i++) if (days[i].day === state.day) return days[i];
     return days[0] || null;
   }
-  function limitSec() { var d = currentDay(); return (d ? d.limitMin : 15) * 60; }
+  function essayCount() { return state.prefs.type === 'essay2' ? 2 : 1; }
+  function pairDays() {
+    var days = (state.data && state.data.days) || [];
+    if (!days.length) return [];
+    var idx = 0;
+    for (var i = 0; i < days.length; i++) if (days[i].day === state.day) idx = i;
+    var out = [], n = essayCount();
+    for (var k = 0; k < n; k++) out.push(days[(idx + k) % days.length]);
+    return out;
+  }
+  function limitSec() {
+    var p = pairDays(), m = 0;
+    for (var i = 0; i < p.length; i++) m += (p[i].limitMin || 15);
+    return (m || 15) * 60;
+  }
 
   /* ---------- storage ---------- */
   function loadStore() {
@@ -112,9 +128,17 @@
         best: (p.best && typeof p.best === 'object') ? p.best : {}
       };
     } catch (e) { state.progress = { completedDates: [], best: {} }; }
+    try {
+      var pr = JSON.parse(localStorage.getItem(KEY_PREF) || '{}') || {};
+      state.prefs = {
+        scope: (pr.scope === '1' || pr.scope === '2' || pr.scope === 'both') ? pr.scope : '2',
+        type: (pr.type === 'short5' || pr.type === 'essay1' || pr.type === 'essay2') ? pr.type : 'essay1'
+      };
+    } catch (e) { state.prefs = { scope: '2', type: 'essay1' }; }
   }
   function saveAnswers() { try { localStorage.setItem(KEY_ANS, JSON.stringify(state.answers)); } catch (e) {} }
   function saveProgress() { try { localStorage.setItem(KEY_PROG, JSON.stringify(state.progress)); } catch (e) {} }
+  function savePrefs() { try { localStorage.setItem(KEY_PREF, JSON.stringify(state.prefs)); } catch (e) {} }
 
   /* ---------- toast ---------- */
   var toastTimer = null;
@@ -285,6 +309,8 @@
     if (!host || !state.data) return;
     host.textContent = '';
     var tn = todayDayNum();
+    var pair = pairDays();
+    var secondNo = pair.length > 1 ? pair[1].day : 0;
     state.data.days.forEach(function (day) {
       var b = h('button', 'daychip' + (day.day === state.day ? ' is-active' : ''));
       b.type = 'button';
@@ -292,6 +318,7 @@
       b.setAttribute('aria-selected', day.day === state.day ? 'true' : 'false');
       var top = h('div', 'dc-top', 'DAY ' + day.day);
       if (day.day === tn) top.appendChild(h('span', 'dc-today', '오늘의 추천'));
+      if (day.day === secondNo) top.appendChild(h('span', 'dc-today dc-pair', '문항 2'));
       b.appendChild(top);
       b.appendChild(h('div', 'dc-title', day.title));
       var best = state.progress.best && state.progress.best[day.day];
@@ -301,14 +328,7 @@
     });
   }
 
-  function renderDayCard() {
-    var day = currentDay();
-    if (!day) return;
-    $('drillSubject').textContent = day.subject;
-    $('drillTitle').textContent = 'Day ' + day.day + '. ' + day.title;
-    $('drillMeta').textContent = '배점 ' + day.points + '점 · 제한시간 ' + day.limitMin + '분 · 단답형·서술형 · ' + day.topic;
-    $('drillQuestion').textContent = day.question;
-    var ol = $('drillAsks');
+  function fillAsks(ol, day) {
     ol.textContent = '';
     (day.asks || []).forEach(function (a) {
       var li = document.createElement('li');
@@ -317,6 +337,39 @@
       li.appendChild(h('span', 'ask-pts', a.pts + '점'));
       ol.appendChild(li);
     });
+  }
+
+  function renderDayCard() {
+    var day = currentDay();
+    if (!day) return;
+    var pair = pairDays();
+    var many = pair.length > 1;
+    var d2 = many ? pair[1] : null;
+    var totalPts = 0, totalMin = 0;
+    pair.forEach(function (d) { totalPts += d.points; totalMin += d.limitMin; });
+    $('drillSubject').textContent = day.subject;
+    $('drillTitle').textContent = 'Day ' + day.day + '. ' + day.title;
+    $('drillMeta').textContent = (many ? '2문항 · ' : '') + '배점 ' + totalPts + '점 · 제한시간 ' + totalMin + '분 · 단답형·서술형 · ' + day.topic;
+    $('drillQuestion').textContent = day.question;
+    fillAsks($('drillAsks'), day);
+    $('qHead1').hidden = !many;
+    if (many) $('qHead1').textContent = '문항 1 / 2 · Day ' + day.day + ' · ' + day.title;
+    $('qItem2').hidden = !many;
+    $('answerExtra').hidden = !many;
+    if (many && d2) {
+      $('qHead2').textContent = '문항 2 / 2 · Day ' + d2.day + ' · ' + d2.title;
+      $('drillQuestion2').textContent = d2.question;
+      fillAsks($('drillAsks2'), d2);
+      var v2 = state.answers[d2.day] || '';
+      $('answer2').value = v2;
+      $('charCount2').textContent = v2.length + '자';
+      $('saveState2').textContent = v2 ? '자동 저장된 답안 있음' : '아직 작성 전';
+      $('answerLabelMain').textContent = '문항 1 답안';
+      $('answer2LabelMain').textContent = '문항 2 답안 (Day ' + d2.day + ')';
+    } else {
+      $('answerLabelMain').textContent = '내 답안';
+    }
+    $('timerLimit').textContent = pad(Math.floor(totalMin / 60)) + ':' + pad(totalMin % 60);
   }
 
   function resetSessionForDay() {
@@ -350,12 +403,22 @@
   }
 
   /* ---------- result ---------- */
-  function renderResult(day, g) {
-    $('scoreNum').textContent = String(g.got);
-    $('matchCount').textContent = '필수 키워드 ' + g.matched + ' / ' + g.items.length + ' 매칭';
-    var verdict = g.got >= 80 ? '합격권 답안 — 핵심 키워드를 거의 다 잡았습니다!'
-      : g.got >= 60 ? '조금만 더 — 빠진 키워드를 모범답안에서 확인하세요.'
-      : g.got >= 40 ? '기본 골격은 잡힘 — 빠진 키워드를 채워 넣으세요.'
+  function renderResult(list) {
+    var many = list.length > 1;
+    var sum = 0;
+    list.forEach(function (it) { sum += it.g.got; });
+    var score = Math.round(sum / list.length);
+    $('scoreNum').textContent = String(score);
+    if (many) {
+      $('matchCount').textContent = list.map(function (it, i) {
+        return '문항 ' + (i + 1) + ' ' + it.g.matched + '/' + it.g.items.length;
+      }).join(' · ') + ' 매칭 (2문항 평균 ' + score + '점)';
+    } else {
+      $('matchCount').textContent = '필수 키워드 ' + list[0].g.matched + ' / ' + list[0].g.items.length + ' 매칭';
+    }
+    var verdict = score >= 80 ? '합격권 답안 — 핵심 키워드를 거의 다 잡았습니다!'
+      : score >= 60 ? '조금만 더 — 빠진 키워드를 모범답안에서 확인하세요.'
+      : score >= 40 ? '기본 골격은 잡힘 — 빠진 키워드를 채워 넣으세요.'
       : '처음이면 정상 — 모범답안을 펼쳐 핵심 용어부터 익히세요.';
     $('verdict').textContent = verdict;
 
@@ -377,31 +440,45 @@
 
     var ul = $('rubricList');
     ul.textContent = '';
-    g.items.forEach(function (it) {
-      var li = h('li', it.hit ? 'hit' : 'miss');
-      li.appendChild(h('span', 'rub-mark', it.hit ? '✓' : '–'));
-      var tx = h('span', 'rub-text');
-      tx.appendChild(h('b', '', it.k));
-      tx.appendChild(h('small', '', it.hint));
-      li.appendChild(tx);
-      li.appendChild(h('span', 'rub-pts', it.hit ? '+' + it.pts + '점' : '0 / ' + it.pts + '점'));
-      ul.appendChild(li);
+    list.forEach(function (it, idx) {
+      if (many) ul.appendChild(h('li', 'rub-head', '문항 ' + (idx + 1) + ' · Day ' + it.day.day + ' — ' + it.day.title));
+      it.g.items.forEach(function (item) {
+        var li = h('li', item.hit ? 'hit' : 'miss');
+        li.appendChild(h('span', 'rub-mark', item.hit ? '✓' : '–'));
+        var tx = h('span', 'rub-text');
+        tx.appendChild(h('b', '', item.k));
+        tx.appendChild(h('small', '', item.hint));
+        li.appendChild(tx);
+        li.appendChild(h('span', 'rub-pts', item.hit ? '+' + item.pts + '점' : '0 / ' + item.pts + '점'));
+        ul.appendChild(li);
+      });
     });
 
-    $('modelText').textContent = day.model;
-    $('tipText').textContent = day.tip;
+    $('modelText').textContent = many
+      ? list.map(function (it, i) { return '문항 ' + (i + 1) + ' · Day ' + it.day.day + ' — ' + it.day.title + '\n' + it.day.model; }).join('\n\n────────────\n\n')
+      : list[0].day.model;
+    $('tipText').textContent = many
+      ? list.map(function (it, i) { return '문항 ' + (i + 1) + ': ' + it.day.tip; }).join('  /  ')
+      : list[0].day.tip;
     $('modelBox').hidden = true;
     $('btnModel').textContent = '모범답안 펼치기';
     $('btnModel').setAttribute('aria-expanded', 'false');
   }
 
   function submit() {
-    var day = currentDay();
-    if (!day) return;
-    var text = $('answer').value;
-    if (!text.trim()) {
-      $('submitMsg').textContent = '답안을 먼저 작성해 주세요.';
+    var pair = pairDays();
+    if (!pair.length) return;
+    var many = pair.length > 1;
+    var t1 = $('answer').value;
+    var t2 = many ? $('answer2').value : '';
+    if (!t1.trim()) {
+      $('submitMsg').textContent = many ? '문항 1 답안을 먼저 작성해 주세요.' : '답안을 먼저 작성해 주세요.';
       try { $('answer').focus(); } catch (e) {}
+      return;
+    }
+    if (many && !t2.trim()) {
+      $('submitMsg').textContent = '문항 2 답안도 작성해 주세요.';
+      try { $('answer2').focus(); } catch (e) {}
       return;
     }
     $('submitMsg').textContent = '';
@@ -411,9 +488,10 @@
       if (state.session.submitElapsed < FAST_SUBMIT_SEC) flag('fast');
       state.session.submitted = true;
     }
-    var g = grade(text, day.rubric);
-    renderResult(day, g);
-    recordCompletion(day.day, g.got);
+    var texts = many ? [t1, t2] : [t1];
+    var list = pair.map(function (d, i) { return { day: d, g: grade(texts[i], d.rubric) }; });
+    renderResult(list);
+    list.forEach(function (it) { recordCompletion(it.day.day, it.g.got); });
     updateMonitor();
     $('resultCard').hidden = false;
     $('flagBanner').hidden = !state.session.flagged;
@@ -448,10 +526,60 @@
     }
   }
 
+  /* ---------- 구독 학습 설정 ---------- */
+  function applyPrefsUI() {
+    var btns = document.querySelectorAll('.pref-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i], kind = b.getAttribute('data-pref'), val = b.getAttribute('data-val');
+      var on = (kind === 'scope') ? (state.prefs.scope === val) : (state.prefs.type === val);
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var msg = '';
+    if (state.prefs.type === 'short5') {
+      msg = '📝 단답형 5문항 — 용어·핵심 수치·산식 짧은 답안 집중 훈련 (정식 오픈 시 자동 활성화). 지금은 서술형 1문항으로 학습합니다.';
+    }
+    if (state.prefs.scope === '1') {
+      msg = (msg ? msg + ' ' : '') + '📘 1차 과목(객관식 3과목 75문항) — 큐넷 제1~12회(900문항) 순차 탑재 예정, 오픈 시 자동 활성화.';
+    } else if (state.prefs.scope === 'both') {
+      msg = (msg ? msg + ' ' : '') + '1·2차 둘 다 — 1차 객관식은 큐넷 제1~12회(900문항) 순차 탑재 예정(오픈 시 자동 활성화). 지금은 2차 서술형으로 학습합니다.';
+    }
+    var note = $('prefNote');
+    if (note) { note.textContent = msg; note.hidden = !msg; }
+    var scopeTxt = state.prefs.scope === '1' ? '1차 과목' : state.prefs.scope === 'both' ? '1·2차 둘 다' : '2차 과목';
+    var typeTxt = state.prefs.type === 'short5' ? '단답형 5문항(오픈 예정) + 서술형 1문항 · 15분'
+      : state.prefs.type === 'essay2' ? '서술형 2문항 · 30분' : '서술형 1문항 · 15분';
+    var sum = $('prefSummary');
+    if (sum) sum.textContent = '오늘 배정: ' + scopeTxt + ' · ' + typeTxt;
+  }
+
+  function setPref(kind, val) {
+    if (kind === 'scope') {
+      if (state.prefs.scope === val) return;
+      state.prefs.scope = val;
+      savePrefs();
+      applyPrefsUI();
+      showToast('📋 대상 과목: ' + (val === '1' ? '1차 과목' : val === 'both' ? '1·2차 둘 다' : '2차 과목') + ' — 저장됨');
+      return;
+    }
+    if (state.prefs.type === val) return;
+    state.prefs.type = val;
+    savePrefs();
+    applyPrefsUI();
+    resetSessionForDay();
+    renderDayChips();
+    renderDayCard();
+    updateMonitor();
+    showToast(val === 'essay2' ? '📋 서술형 2문항 · 30분 — 저장됨'
+      : val === 'short5' ? '📝 단답형 5문항 — 정식 오픈 시 자동 활성화'
+      : '📋 서술형 1문항 · 15분 — 저장됨');
+  }
+
   /* ---------- bindings ---------- */
   function bind() {
     var ans = $('answer');
     var saveTimer = null;
+    var saveTimer2 = null;
 
     ans.addEventListener('input', function () {
       markStarted();
@@ -490,6 +618,40 @@
     $('btnTimerReset').addEventListener('click', timerReset);
     $('btnSubmit').addEventListener('click', submit);
 
+    var ans2 = $('answer2');
+    if (ans2) {
+      ans2.addEventListener('input', function () {
+        markStarted();
+        var pair = pairDays();
+        var d2 = pair.length > 1 ? pair[1] : null;
+        if (!d2) return;
+        state.answers[d2.day] = ans2.value;
+        $('charCount2').textContent = ans2.value.length + '자';
+        $('saveState2').textContent = '저장 중…';
+        if (saveTimer2) clearTimeout(saveTimer2);
+        saveTimer2 = setTimeout(function () {
+          saveAnswers();
+          var p = kstParts();
+          $('saveState2').textContent = '자동 저장됨 ' + pad(p.hh) + ':' + pad(p.mm) + ':' + pad(p.ss);
+        }, 350);
+        renderElapsed();
+      });
+      ans2.addEventListener('paste', function () {
+        markStarted();
+        state.session.pasted++;
+        updateMonitor();
+        flag('paste');
+        showToast('📋 붙여넣기(paste) 감지 — 이벤트 순위 보류 대상입니다. 학습은 계속 가능!');
+      });
+    }
+
+    var pbtns = document.querySelectorAll('.pref-btn');
+    for (var j = 0; j < pbtns.length; j++) {
+      (function (b) {
+        b.addEventListener('click', function () { setPref(b.getAttribute('data-pref'), b.getAttribute('data-val')); });
+      })(pbtns[j]);
+    }
+
     $('btnModel').addEventListener('click', function () {
       var box = $('modelBox');
       var open = box.hidden;
@@ -510,6 +672,7 @@
   function init() {
     loadStore();
     bind();
+    applyPrefsUI();
     renderHeroDates();
     setInterval(renderHeroDates, 500);
     setInterval(function () { if (!state.timer.running) renderElapsed(); }, 500);
@@ -533,7 +696,8 @@
     // 검증·디버그용 (읽기 전용 노출)
     window.SONHAE = {
       state: state, grade: grade, norm: norm, dailyCode: dailyCode,
-      computeStreak: computeStreak, todayDayNum: todayDayNum
+      computeStreak: computeStreak, todayDayNum: todayDayNum,
+      pairDays: pairDays, essayCount: essayCount
     };
   }
 
