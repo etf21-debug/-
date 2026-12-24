@@ -21,7 +21,7 @@
   var CIRCLED = ['①', '②', '③', '④', '⑤'];
   var SKEY = 'pass_study_settings_v1';
   var NKEY = 'pass_study_notes_v1';
-  var V = '?v=studytools1224d';
+  var V = '?v=studytools1224e';
   var SI_URL = 'data/search-index.json' + V;
   var IDX_URL = 'data/units-index.json';
   var ROUND_MIN = 23, ROUND_MAX = 37;
@@ -101,7 +101,8 @@
 
   /* ================= 2) 데이터 — 기출·인덱스 ================= */
   var EC = {}, QC = {}, IDXMETA = null, IDX_P = null, SI = null, SI_P = null, BYQ = {};
-  var DBG = { boot: 0, err: null, siErr: null, siAt: 0, timer: 0 };
+  var DBG = { boot: 0, err: null, siErr: null, siAt: 0, timer: 0, tries: 0, url: null, status: 0, rej: null };
+  try { window.addEventListener('unhandledrejection', function (e) { DBG.rej = String((e.reason && (e.reason.stack || e.reason.message)) || e.reason); }); } catch (e) {}
   var AREA_NAME = {}, UNIT_NAME = {}, UNIT_AREA = {};
 
   function parseQid(qid) {
@@ -146,10 +147,13 @@
     return IDX_P;
   }
   function loadSI() {
+    DBG.tries = (DBG.tries || 0) + 1;
     if (SI) return Promise.resolve(SI);
     if (SI_P) return SI_P;
+    DBG.url = SI_URL;
     SI_P = fetch(SI_URL, { cache: 'force-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('search-index'); return r.json();
+      DBG.status = r.status;
+      if (!r.ok) throw new Error('search-index ' + r.status); return r.json();
     }).then(function (d) {
       var items = (d.items || []).map(function (row) {
         return {
