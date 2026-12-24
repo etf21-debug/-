@@ -21,7 +21,7 @@
   var CIRCLED = ['①', '②', '③', '④', '⑤'];
   var SKEY = 'pass_study_settings_v1';
   var NKEY = 'pass_study_notes_v1';
-  var V = '?v=studytools1224i';
+  var V = '?v=studytools1224j';
   var SI_PARTS = ['data/search-index-p1.json', 'data/search-index-p2.json', 'data/search-index-p3.json'];
   var IDX_URL = 'data/units-index.json';
   var ROUND_MIN = 23, ROUND_MAX = 37;
@@ -100,7 +100,7 @@
   }
 
   /* ================= 2) 데이터 — 기출·인덱스 ================= */
-  var EC = {}, QC = {}, IDXMETA = null, IDX_P = null, SI = null, SI_P = null, SI_DONE = 0, BYQ = {};
+  var EC = {}, QC = {}, IDXMETA = null, IDX_P = null, SI = null, SI_P = null, SI_READY = 0, SI_DONE = 0, BYQ = {};
   var DBG = { boot: 0, err: null, err2: null, siErr: null, siAt: 0, timer: 0, tries: 0, started: 0, parts: '', failed: 0, fallback: 0, status: 0, rej: null };
   try { window.addEventListener('unhandledrejection', function (e) { DBG.rej = String((e.reason && (e.reason.stack || e.reason.message)) || e.reason); }); } catch (e) {}
   var AREA_NAME = {}, UNIT_NAME = {}, UNIT_AREA = {};
@@ -173,7 +173,19 @@
         q: row[0], a: row[1], u: row[2], ar: row[3], c: !!row[4],
         no: row[5], r: row[6], stem: row[7] || '', body: row[8] || '', kw: row[9] || ''
       };
-      if (BYQ[it.q]) return;
+      var pre = BYQ[it.q];
+      if (pre) {
+        /* 1단계(단원 인덱스) 항목을 지문·정답·계산 플래그로 보강 */
+        if (it.stem) pre.stem = it.stem;
+        if (it.body) pre.body = it.body;
+        if (it.a) pre.a = it.a;
+        if (typeof it.c === 'boolean') pre.c = it.c;
+        if (it.kw) pre.kw = it.kw;
+        pre.a = pre.a || it.a || 0;
+        pre.hay = (pre.stem + ' ' + pre.body + ' ' + pre.kw + ' ' + (UNIT_NAME[pre.u] || '') + ' ' + (AREA_NAME[pre.ar] || '') + ' ' + (1989 + pre.r) + ' ' + pre.r).toLowerCase();
+        add++;
+        return;
+      }
       BYQ[it.q] = it;
       it.hay = (it.stem + ' ' + it.body + ' ' + it.kw + ' ' + (UNIT_NAME[it.u] || '') + ' ' + (AREA_NAME[it.ar] || '') + ' ' + (1989 + it.r) + ' ' + it.r).toLowerCase();
       SI.push(it); add++;
@@ -183,7 +195,7 @@
   }
   var CALC_RE = /(얼마|구하면|구하시오|계산|㎡|제곱미터|평방|평당|비율|증가율|감소율|수익률|환산|세액|원리금|몇\s*%|몇\s*배|\d[\d,]*\s*원|\d+(\.\d+)?\s*%)/;
   function finishSI(done, total, failed) {
-    SI_DONE = 1;
+    SI_READY = 1; SI_DONE = 1;
     DBG.parts = done + '/' + total; DBG.failed = failed;
     refreshSheet();
     scheduleDecorate();
@@ -210,13 +222,11 @@
       return add;
     }).catch(function () { return 0; });
   }
-  function loadSI() {
-    DBG.tries = (DBG.tries || 0) + 1;
-    if (SI_DONE) return Promise.resolve(SI || []);
-    if (SI_P) return SI_P;
-    if (!SI) SI = [];
+  function loadParts() {
+    if (DBG.partsRun) return;
+    DBG.partsRun = 1;
     var done = 0, failed = 0, total = SI_PARTS.length;
-    SI_P = Promise.all(SI_PARTS.map(function (u) {
+    Promise.all(SI_PARTS.map(function (u) {
       DBG.started = (DBG.started || 0) + 1;
       return fetchJSON(u, 9000, 1).then(function (d) { absorbSI(d); })
         .catch(function (e) { failed++; DBG.siErr = String(e && (e.message || e)); })
@@ -226,13 +236,27 @@
           scheduleDecorate();
         });
     })).then(function () {
-      if (!SI || !SI.length) {
-        // 인덱스 조각을 하나도 못 받았을 때 — 이미 받아 둔 단원 인덱스로 최소 검색을 살립니다
-        return loadSIFromIndex().then(function () { finishSI(done, total, failed); return SI; });
-      }
       finishSI(done, total, failed);
       return SI;
     });
+    return Promise.resolve();
+  }
+  function loadSI() {
+    DBG.tries = (DBG.tries || 0) + 1;
+    if (SI_READY) return Promise.resolve(SI || []);
+    if (SI_P) return SI_P;
+    if (!SI) SI = [];
+    /* 1단계 — 이미 받아 둔 단원 인덱스(키워드·단원·연도)로 바로 검색·건수 계산이 가능해집니다.
+       2단계 — 지문·정답·계산 플래그가 담긴 조각 3개를 뒤에서 받아 채웁니다(화면을 붙잡지 않음). */
+    SI_P = loadSIFromIndex().catch(function (e) { DBG.siErr = String(e && e.message || e); return 0; })
+      .then(function () {
+        SI_READY = 1;
+        DBG.siAt = Date.now();
+        refreshSheet();
+        scheduleDecorate();
+        loadParts();
+        return SI;
+      });
     return SI_P;
   }
   function allIds() {
@@ -394,7 +418,7 @@
   function modeCount(def) {
     var ids = scopeIds(), n = 0;
     if (!ids.length) return -1;
-    if (def.needSI && !SI_DONE) return -2;   // 계산 문제는 인덱스 준비 후
+    if (def.needSI && !SI_READY) return -2;   // 계산 문제는 인덱스 준비 후
     for (var i = 0; i < ids.length; i++) { if (!def.f || def.f(ids[i])) n++; }
     return n;
   }
@@ -417,7 +441,7 @@
     h += '</div><p class="pst-mode-note">🧮 계산·수치 집중은 지문의 <b>숫자·원·%·㎡·“얼마”·“구하면”</b> 표현을 자동 감지합니다(부동산학개론에 특히 유용).<br>오답·새 문항은 <b>이 기기에서 푼 기록</b> 기준입니다 — 바로 채점·단원 풀이·맞춤 출제에서 고른 답이 쌓입니다.</p>';
     $('#pstShBody').innerHTML = h;
     $('#pstShFoot').innerHTML = '<button type="button" class="primary" data-pst-sh="close">닫기</button>';
-    if (!SI_DONE) {
+    if (!SI_READY) {
       loadSI().then(function () {
         if (SHEET && SHEET.kind === 'modes') {
           var pos = $('#pstShBody').scrollTop;
@@ -431,7 +455,7 @@
     var def = null;
     MODES.forEach(function (m) { if (m.k === k) def = m; });
     if (!def) return;
-    if (!SI_DONE && (def.needSI || MODE_SCOPE === 'all' || !POOL)) {
+    if (!SI_READY && (def.needSI || MODE_SCOPE === 'all' || !POOL)) {
       loadSI().then(function () { startMode(k); });
       return;
     }
@@ -471,7 +495,7 @@
     renderSearchOut();
   }
   function searchMatches() {
-    if (!SI_DONE && !(SI && SI.length)) return null;
+    if (!SI_READY && !(SI && SI.length)) return null;
     var q = String(SEARCH_Q || '').trim().toLowerCase();
     var toks = q ? q.split(/\s+/).filter(Boolean) : [];
     var out = [];
@@ -506,10 +530,10 @@
     if (!out) return;
     var q = String(SEARCH_Q || '').trim();
     var toks = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
-    if (!SI || (!SI.length && !SI_DONE)) { out.innerHTML = '<div class="pst-empty">검색 인덱스를 불러오는 중…' + (DBG.parts ? ' (' + DBG.parts + ')' : '') + '</div>'; return; }
+    if (!SI_READY || (!SI.length)) { out.innerHTML = '<div class="pst-empty">검색 인덱스를 불러오는 중…' + (DBG.parts ? ' (' + DBG.parts + ')' : '') + '</div>'; return; }
     var list = searchMatches() || [];
     var shown = list.slice(0, 60);
-    var h = '<div class="pst-res-info">' + (q ? '“' + esc(q) + '” ' : '') + '결과 <b>' + list.length.toLocaleString() + '</b>문항' + (list.length > shown.length ? ' · 상위 ' + shown.length + '문항 표시' : '') + (SI_DONE ? '' : ' · 인덱스 ' + (DBG.parts || '0/3') + ' 불러오는 중') + '</div>';
+    var h = '<div class="pst-res-info">' + (q ? '“' + esc(q) + '” ' : '') + '결과 <b>' + list.length.toLocaleString() + '</b>문항' + (list.length > shown.length ? ' · 상위 ' + shown.length + '문항 표시' : '') + (SI_READY ? '' : ' · 인덱스 불러오는 중') + '</div>';
     if (!shown.length) {
       out.innerHTML = h + '<div class="pst-empty">검색 결과가 없어요.<br>짧은 낱말(예: 취득세, 임대차, ㎡)로 다시 찾아보세요.</div>';
       return;
