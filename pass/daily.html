@@ -581,9 +581,21 @@ function bookSubHTML(q){
   if (!m) return '';
   return '<div class="book-sub">' + esc(m.chapter || '') + ' · ' + esc(m.sectionNo || '') + ' ' + esc(m.sectionTitle || '') + '</div>';
 }
-function lawHTML(lu){
+/* 선지 순서를 섞었을 때 해설·개정법령·정답메모의 ①②③④⑤(원래 기출 번호)를 현재 화면의 선지 번호로 바꿔 준다 */
+function shiftText(txt, it){
+  if (!txt) return '';
+  let same = true;
+  for (let i = 0; i < it.order.length; i++){ if (it.order[i] !== i + 1){ same = false; break; } }
+  if (same) return String(txt);
+  const map = {};
+  it.order.forEach((orig, pos) => { map[CIRCLED[orig - 1]] = CIRCLED[pos]; });
+  return String(txt).replace(/[①②③④⑤]/g, ch => (map[ch] || ch));
+}
+function lawHTML(lu, it){
   if (!lu) return '';
-  return '<div class="law-box"><div class="law-head">⚖️ 개정법령 체크 · ' + esc(lu.title || '') + '</div>' + (lu.effective ? '<div class="law-eff">' + esc(lu.effective) + '</div>' : '') + (lu.detail ? '<div class="law-detail">' + esc(lu.detail) + '</div>' : '') + '</div>';
+  const t = it ? shiftText(lu.title || '', it) : (lu.title || '');
+  const d = it ? shiftText(lu.detail || '', it) : (lu.detail || '');
+  return '<div class="law-box"><div class="law-head">⚖️ 개정법령 체크 · ' + esc(t) + '</div>' + (lu.effective ? '<div class="law-eff">' + esc(lu.effective) + '</div>' : '') + (d ? '<div class="law-detail">' + esc(d) + '</div>' : '') + '</div>';
 }
 function correctPositions(it){
   const out = [];
@@ -614,9 +626,9 @@ function reviewCardHTML(it, idx, picked, ok){
   if (picked != null && !ok) h += '<span class="my-ans bad">내 답 ' + pickedLabel(it, picked) + '</span>';
   else if (picked == null) h += '<span class="my-ans">미응답</span>';
   h += '<b class="ex-title">핵심 해설</b></div>';
-  h += '<div class="ex-body">' + esc(q.explain || '') + '</div>';
-  if (q.answerNote) h += '<div class="ans-note">📌 ' + esc(q.answerNote) + '</div>';
-  h += lawHTML(q.lawUpdate);
+  h += '<div class="ex-body">' + esc(shiftText(q.explain || '', it)) + '</div>';
+  if (q.answerNote) h += '<div class="ans-note">📌 ' + esc(shiftText(q.answerNote, it)) + '</div>';
+  h += lawHTML(q.lawUpdate, it);
   h += '</div></article>';
   return h;
 }
