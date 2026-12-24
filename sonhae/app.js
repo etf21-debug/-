@@ -441,10 +441,9 @@
       el.hidden = !show;
     });
     if (fromClick) {
-      var tabsEl = document.querySelector('.tabs');
-      var top = tabsEl ? tabsEl.offsetTop - (window.innerWidth <= 520 ? 57 : 63) - 6 : 0;
-      if (window.scrollY > top) {
-        try { window.scrollTo({ top: top, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, top); }
+      var pane = $('panel-' + name);
+      if (pane && pane.scrollIntoView) {
+        try { pane.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { pane.scrollIntoView(); }
       }
     }
   }
