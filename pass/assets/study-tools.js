@@ -1,5 +1,5 @@
 /* ============================================================================
-   기출 PASS — ⚙️ 학습 설정 · 🎯 풀이 모드 · 🔎 검색 · 📝 메모 · 🌙 다크 (2026-12-24)
+   기출 PASS — ⚙️ 풀이 설정 · 🎯 맞춤 출제 · 🔎 검색 · 📝 메모 · 🌙 다크 (2026-12-24)
    ---------------------------------------------------------------------------
    공용 모듈: index.html · units.html · mock.html · mock2.html
      <link rel="stylesheet" href="assets/study-tools.css?v=studytools1224">
@@ -9,7 +9,7 @@
        pass_study_settings_v1 — 학습 설정 7종 + 다크·도구바 접힘
        pass_study_notes_v1    — 문항별 O/X/V · ⭐ · ❓ · 🎲 · 한줄 메모 · 푼 횟수/오답
    · 문제 카드(.qcard[data-qid])마다 작은 기록 바를 자동으로 붙입니다(페이지 코드 수정 없음).
-   · 🎯 풀이 모드 13종은 현재 풀이 범위(또는 전체 3,000문항)에서 실시간 (N) 건수를 계산해
+   · 🎯 맞춤 출제 13종은 현재 풀이 범위(또는 전체 3,000문항)에서 실시간 (N) 건수를 계산해
      그 문항만 순서·랜덤·리뷰 모드로 풀게 합니다.
    · 기출 원문은 Q-Net 공개문제(공공누리 제1유형) 기반, 개인 메모는 이 기기에만 저장됩니다.
    · pass-shield.js(복사·드래그 차단)와 충돌하지 않도록 입력칸은 input/textarea 만 사용합니다.
@@ -188,11 +188,11 @@
     d.className = 'pst-dock' + (SET.mini ? ' mini' : '');
     d.id = 'pstDock';
     d.setAttribute('role', 'toolbar');
-    d.setAttribute('aria-label', '기출 PASS 학습 도구 — 설정·검색·풀이 모드·메모·다크');
+    d.setAttribute('aria-label', '기출 PASS 학습 도구 — 풀이 설정·검색·맞춤 출제·메모·다크');
     d.innerHTML =
       '<button type="button" class="pst-dock-btn toggle" data-pst-dock="mini" aria-label="학습 도구 접기·펼치기">🧰</button>' +
       '<button type="button" class="pst-dock-btn" data-pst-dock="settings" aria-label="학습 설정 7종"><span>⚙️</span><small>설정</small></button>' +
-      '<button type="button" class="pst-dock-btn" data-pst-dock="modes" aria-label="풀이 모드 13종"><span>🎯</span><small>풀이</small></button>' +
+      '<button type="button" class="pst-dock-btn" data-pst-dock="modes" aria-label="맞춤 출제 13종"><span>🎯</span><small>출제</small></button>' +
       '<button type="button" class="pst-dock-btn" data-pst-dock="search" aria-label="키워드 검색"><span>🔎</span><small>검색</small></button>' +
       '<button type="button" class="pst-dock-btn" data-pst-dock="board" aria-label="내 기록 모아보기"><span>📝</span><small>모아</small></button>' +
       '<button type="button" class="pst-dock-btn' + (SET.dark ? ' on' : '') + '" data-pst-dock="dark" aria-label="다크 모드 전환"><span>🌙</span><small>다크</small></button>';
@@ -252,16 +252,16 @@
 
   /* ---------- 5-a) ⚙️ 학습 설정 7종 ---------- */
   var SET_ROWS = [
-    { k: 'together', t: '문제/해설 함께 보기', d: '문제 아래 해설을 펼친 채로 공부합니다.' },
-    { k: 'autoNext', t: '정답 체크시 다음 문제로', d: '보기를 고르면 약 0.55초 뒤 다음 문제로 넘어갑니다.' },
-    { k: 'showAnswer', t: '문제에 정답 표시하기', d: '회독·눈팅 암기용 — 정답 보기를 골드로 미리 표시합니다.' },
-    { k: 'blind', t: 'OX/정답 표시 안하기', d: '실전 블라인드 — 채점 표시와 해설을 숨기고 [해설 보기]로 확인합니다.' },
-    { k: 'compact', t: '박스형 문제 줄간격 축소', d: 'ㄱ·ㄴ·ㄷ·ㄹ 박스형 지문의 줄간격·여백을 좁혀 더 많이 봅니다.' },
-    { k: 'shuffle', t: '지문 순서 랜덤 나열', d: '보기 ①~⑤ 순서를 문항마다 섞어 번호 암기를 막습니다(정답 매핑 유지).' },
-    { k: 'land', t: '가로모드', d: '넓게 보기 — 본문 폭을 화면 전체로 늘립니다. 휴대폰은 가로로 돌려 주세요.' }
+    { k: 'together', t: '해설 바로 펼치기', d: '문제 아래 해설을 펼친 채로 공부합니다.' },
+    { k: 'autoNext', t: '선택 후 자동 다음 문항', d: '보기를 고르면 약 0.55초 뒤 다음 문항으로 넘어갑니다.' },
+    { k: 'showAnswer', t: '정답 미리 하이라이트 (회독용)', d: '회독·눈팅 암기용 — 정답 보기를 골드로 미리 표시합니다.' },
+    { k: 'blind', t: '실전 블라인드 모드 (채점 숨김)', d: '채점 표시와 해설을 숨기고 [해설 보기]를 눌러 확인합니다.' },
+    { k: 'compact', t: '보기·박스 압축 레이아웃', d: 'ㄱ·ㄴ·ㄷ·ㄹ 박스형 지문의 줄간격·여백을 좁혀 더 많이 봅니다.' },
+    { k: 'shuffle', t: '선지 ①~⑤ 무작위 섞기', d: '보기 순서를 문항마다 섞어 번호 암기를 막습니다(정답 위치는 자동 보정).' },
+    { k: 'land', t: '와이드·가로 화면 보기', d: '본문 폭을 화면 전체로 늘립니다. 휴대폰은 가로로 돌려 주세요.' }
   ];
   function paintSettings() {
-    sheetHead('⚙️ <em>학습 설정</em> 7종', '공스모와 같은 학습 환경 — 설정은 이 기기에 자동 저장됩니다.');
+    sheetHead('⚙️ <em>풀이 설정</em> 7종', '나에게 맞는 학습 환경을 한 곳에서 — 설정은 이 기기에 자동 저장됩니다.');
     var h = '<div class="pst-set-list" role="group" aria-label="학습 설정 7종">';
     SET_ROWS.forEach(function (r) {
       var on = !!SET[r.k];
@@ -276,7 +276,7 @@
       '<button type="button" data-pst-sh="close">닫기</button>';
   }
 
-  /* ---------- 5-b) 🎯 풀이 모드 13종 ---------- */
+  /* ---------- 5-b) 🎯 맞춤 출제 13종 ---------- */
   var MODE_SCOPE = 'pool';
   function scopeIds() {
     if (MODE_SCOPE === 'pool' && POOL && POOL.ids.length) return POOL.ids;
@@ -296,19 +296,19 @@
   function isCalc(qid) { var it = BYQ[qid]; return !!(it && it.c); }
 
   var MODES = [
-    { k: 'seq', ic: '📋', nm: '순서대로 풀기', ord: 'seq', f: null },
-    { k: 'rand', ic: '🎲', nm: '랜덤으로 풀기', ord: 'rand', f: null },
-    { k: 'checked', ic: '☑️', nm: '체크문제 풀기', ord: 'seq', f: isChecked },
-    { k: 'unchecked', ic: '⬜', nm: '체크안된 문제', ord: 'seq', f: function (id) { return !isChecked(id); } },
-    { k: 'star', ic: '⭐', nm: '별표문제 풀기', ord: 'seq', f: isStar },
-    { k: 'quest', ic: '❓', nm: '물음표시 풀기', ord: 'seq', f: isQuest },
-    { k: 'memo', ic: '📝', nm: '메모문제 풀기', ord: 'seq', f: hasMemo },
-    { k: 'wrong', ic: '❌', nm: '틀린문제 풀기', ord: 'seq', f: lastWrong },
-    { k: 'wrongrev', ic: '🔍', nm: '틀린문제 리뷰', ord: 'seq', f: lastWrong, review: true },
-    { k: 'guessrev', ic: '🎯', nm: '찍은문제 리뷰', ord: 'seq', f: isGuess, review: true },
-    { k: 'todo', ic: '🆕', nm: '안푼문제 풀기', ord: 'seq', f: function (id) { return !isSeen(id); } },
-    { k: 'todorand', ic: '🎰', nm: '안푼문제 랜덤', ord: 'rand', f: function (id) { return !isSeen(id); } },
-    { k: 'calc', ic: '🧮', nm: '계산문제 풀기', ord: 'seq', f: isCalc, needSI: true }
+    { k: 'seq', ic: '📋', nm: '번호순 집중 풀이', ord: 'seq', f: null },
+    { k: 'rand', ic: '🔀', nm: '전 문항 셔플 도전', ord: 'rand', f: null },
+    { k: 'checked', ic: '☑️', nm: '내가 찜한 문항', ord: 'seq', f: isChecked },
+    { k: 'unchecked', ic: '⬜', nm: '미확인 문항', ord: 'seq', f: function (id) { return !isChecked(id); } },
+    { k: 'star', ic: '⭐', nm: '⭐ 핵심 단골 문항', ord: 'seq', f: isStar },
+    { k: 'quest', ic: '❓', nm: '❓ 헷갈린 문항', ord: 'seq', f: isQuest },
+    { k: 'memo', ic: '📝', nm: '📝 내 메모 있는 문항', ord: 'seq', f: hasMemo },
+    { k: 'wrong', ic: '❌', nm: '오답 다시 풀기', ord: 'seq', f: lastWrong },
+    { k: 'wrongrev', ic: '🔍', nm: '오답 해설 집중 복습', ord: 'seq', f: lastWrong, review: true },
+    { k: 'guessrev', ic: '🎯', nm: '🎲 감으로 맞힌 문항', ord: 'seq', f: isGuess, review: true },
+    { k: 'todo', ic: '🆕', nm: '새 문항 순서대로', ord: 'seq', f: function (id) { return !isSeen(id); } },
+    { k: 'todorand', ic: '🎰', nm: '새 문항 무작위', ord: 'rand', f: function (id) { return !isSeen(id); } },
+    { k: 'calc', ic: '🧮', nm: '🧮 계산·수치 집중', ord: 'seq', f: isCalc, needSI: true }
   ];
   function modeCount(def) {
     var ids = scopeIds(), n = 0;
@@ -318,12 +318,12 @@
     return n;
   }
   function paintModes() {
-    sheetHead('🎯 <em>풀이 모드</em> 13종', '조건에 맞는 문항만 골라 바로 풉니다 · (N)은 지금 기준 실시간 건수');
+    sheetHead('🎯 <em>맞춤 출제</em> 13종', '내 기록으로 조건에 맞는 문항만 골라 바로 풉니다 · (N)은 지금 기준 실시간 건수');
     var poolN = POOL ? POOL.ids.length : 0;
     var h = '<div class="pst-range" role="group" aria-label="풀이 범위">' +
       '<button type="button" class="' + (MODE_SCOPE === 'pool' && poolN ? 'on' : '') + '" data-pst-scope="pool"' + (poolN ? '' : ' disabled') + '>현재 범위 · ' + (poolN ? esc(POOL.label) + ' ' + poolN + '문항' : '없음') + '</button>' +
       '<button type="button" class="' + (MODE_SCOPE === 'all' || !poolN ? 'on' : '') + '" data-pst-scope="all">전체 15개년 3,000문항</button>' +
-      '</div><div class="pst-mode-list" role="group" aria-label="풀이 모드 13종">';
+      '</div><div class="pst-mode-list" role="group" aria-label="맞춤 출제 13종">';
     MODES.forEach(function (def) {
       var c = modeCount(def);
       var label = c === -1 ? '…' : (c === -2 ? '…' : String(c));
@@ -333,7 +333,7 @@
         '<span class="pst-mode-nm">' + esc(def.nm) + '</span>' +
         '<span class="pst-mode-ct">(' + label + ')</span></button>';
     });
-    h += '</div><p class="pst-mode-note">🧮 계산문제는 지문의 <b>숫자·원·%·㎡·“얼마”·“구하면”</b> 표현을 자동 감지합니다(부동산학개론에 특히 유용).<br>❌ 틀린문제·🆕 안푼문제는 <b>이 기기에서 푼 기록</b> 기준입니다 — 바로 채점·단원 풀이·풀이 모드에서 고른 답이 쌓입니다.</p>';
+    h += '</div><p class="pst-mode-note">🧮 계산·수치 집중은 지문의 <b>숫자·원·%·㎡·“얼마”·“구하면”</b> 표현을 자동 감지합니다(부동산학개론에 특히 유용).<br>오답·새 문항은 <b>이 기기에서 푼 기록</b> 기준입니다 — 바로 채점·단원 풀이·맞춤 출제에서 고른 답이 쌓입니다.</p>';
     $('#pstShBody').innerHTML = h;
     $('#pstShFoot').innerHTML = '<button type="button" class="primary" data-pst-sh="close">닫기</button>';
     if (!SI) {
@@ -811,7 +811,7 @@
   function plNext() {
     if (!PL) return;
     if (PL.idx >= PL.ids.length - 1) {
-      toast('마지막 문항이에요. 🎯 풀이 모드에서 다른 조건으로 이어 풀 수 있어요.', 2000);
+      toast('마지막 문항이에요. 🎯 맞춤 출제에서 다른 조건으로 이어 풀 수 있어요.', 2000);
       return;
     }
     PL.idx++;
@@ -904,7 +904,7 @@
     } catch (e) {}
     scheduleDecorate();
     loadMeta();
-    // 인덱스는 화면이 한가해진 뒤 미리 받아 둡니다(검색·풀이 모드 즉시 반응)
+    // 인덱스는 화면이 한가해진 뒤 미리 받아 둡니다(검색·맞춤 출제 즉시 반응)
     var warm = function () { loadSI().then(function () { scheduleDecorate(); }); };
     if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 });
     else setTimeout(warm, 1500);
