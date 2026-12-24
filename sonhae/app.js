@@ -2,7 +2,9 @@
  * 기출 PASS · 손해평가사 — wangpro.kr/sonhae/ (2026-12-25)
  * 매일 1서술형 챌린지(D-232) 0원 체험 MVP
  * · 2차 서술형 3문항(drills.json) · 15분 타이머 · 당일 인증코드 · 답안 localStorage 자동 저장
- * · 키워드 자가 채점 루브릭 · 모범답안 토글 · Streak · 복붙/탭 이탈/초고속 제출 감지
+ * · 키워드 자가 채점 루브릭 · 참고 답안 토글 · Streak · 복붙/탭 이탈/초고속 제출 감지
+ * · 농금원(APFS) 2차 기본서 배너 · 구독 학습 설정(대상 과목·단답형5·서술형1/2) · 빈출 5품목 필터
+ * · 계산형 3칸 작성 보조(산식·대입값·최종값·단위) · AI 질문 복사
  * · 사용자 입력을 innerHTML 로 넣지 않음 — 모든 값은 textContent 로만 출력
  */
 (function () {
@@ -12,6 +14,8 @@
   var KEY_ANS = 'sonhae.v1.answers';
   var KEY_PROG = 'sonhae.v1.progress';
   var KEY_PREF = 'sonhae.v1.prefs';
+  var KEY_STEP = 'sonhae.v1.steps';
+  var CROPS = { all: '전체', '벼': 22, '사과': 18, '마늘': 15, '감자': 13, '소': 12 };
   var START = { y: 2026, m: 12, d: 25 };
   var EXAM1 = { y: 2027, m: 5, d: 8 };
   var EXAM2 = { y: 2027, m: 8, d: 14 };
@@ -24,7 +28,9 @@
     answers: {},
     progress: { completedDates: [], best: {} },
     timer: { remain: 900, running: false, tickId: null, endAt: 0 },
-    prefs: { scope: '2', type: 'essay1' },
+    prefs: { scope: '2', type: 'essay1', crop: 'all' },
+    steps: {},
+    stepsOpen: false,
     session: freshSession()
   };
 
@@ -103,12 +109,18 @@
     return days[0] || null;
   }
   function essayCount() { return state.prefs.type === 'essay2' ? 2 : 1; }
-  function pairDays() {
+  function poolDays() {
     var days = (state.data && state.data.days) || [];
+    var c = state.prefs.crop || 'all';
+    if (c === 'all') return days;
+    return days.filter(function (d) { return d.crop === c; });
+  }
+  function pairDays() {
+    var days = poolDays();
     if (!days.length) return [];
     var idx = 0;
     for (var i = 0; i < days.length; i++) if (days[i].day === state.day) idx = i;
-    var out = [], n = essayCount();
+    var out = [], n = Math.min(essayCount(), days.length);
     for (var k = 0; k < n; k++) out.push(days[(idx + k) % days.length]);
     return out;
   }
@@ -132,13 +144,16 @@
       var pr = JSON.parse(localStorage.getItem(KEY_PREF) || '{}') || {};
       state.prefs = {
         scope: (pr.scope === '1' || pr.scope === '2' || pr.scope === 'both') ? pr.scope : '2',
-        type: (pr.type === 'short5' || pr.type === 'essay1' || pr.type === 'essay2') ? pr.type : 'essay1'
+        type: (pr.type === 'short5' || pr.type === 'essay1' || pr.type === 'essay2') ? pr.type : 'essay1',
+        crop: (typeof pr.crop === 'string' && CROPS.hasOwnProperty(pr.crop)) ? pr.crop : 'all'
       };
-    } catch (e) { state.prefs = { scope: '2', type: 'essay1' }; }
+    } catch (e) { state.prefs = { scope: '2', type: 'essay1', crop: 'all' }; }
+    try { state.steps = JSON.parse(localStorage.getItem(KEY_STEP) || '{}') || {}; } catch (e) { state.steps = {}; }
   }
   function saveAnswers() { try { localStorage.setItem(KEY_ANS, JSON.stringify(state.answers)); } catch (e) {} }
   function saveProgress() { try { localStorage.setItem(KEY_PROG, JSON.stringify(state.progress)); } catch (e) {} }
   function savePrefs() { try { localStorage.setItem(KEY_PREF, JSON.stringify(state.prefs)); } catch (e) {} }
+  function saveSteps() { try { localStorage.setItem(KEY_STEP, JSON.stringify(state.steps)); } catch (e) {} }
 
   /* ---------- toast ---------- */
   var toastTimer = null;
@@ -311,7 +326,7 @@
     var tn = todayDayNum();
     var pair = pairDays();
     var secondNo = pair.length > 1 ? pair[1].day : 0;
-    state.data.days.forEach(function (day) {
+    poolDays().forEach(function (day) {
       var b = h('button', 'daychip' + (day.day === state.day ? ' is-active' : ''));
       b.type = 'button';
       b.setAttribute('role', 'tab');
@@ -369,7 +384,19 @@
     } else {
       $('answerLabelMain').textContent = '내 답안';
     }
-    $('timerLimit').textContent = pad(Math.floor(totalMin / 60)) + ':' + pad(totalMin % 60);
+    $('timerLimit').textContent = totalMin + ':00';
+    var st1 = state.steps[day.day] || {};
+    $('stepFormula').value = st1.f || '';
+    $('stepSubst').value = st1.s || '';
+    $('stepUnit').value = st1.u || '';
+    if (many && d2) {
+      var st2 = state.steps[d2.day] || {};
+      $('stepFormula2').value = st2.f || '';
+      $('stepSubst2').value = st2.s || '';
+      $('stepUnit2').value = st2.u || '';
+      $('stepGrid2K').textContent = '문항 2 · Day ' + d2.day + ' · 3칸';
+    }
+    renderStepUI();
   }
 
   function resetSessionForDay() {
@@ -385,7 +412,7 @@
     $('resultFlags').textContent = '';
     $('submitMsg').textContent = '';
     $('modelBox').hidden = true;
-    $('btnModel').textContent = '모범답안 펼치기';
+    $('btnModel').textContent = '참고 답안 펼치기';
     $('btnModel').setAttribute('aria-expanded', 'false');
     $('btnSubmit').disabled = false;
   }
@@ -417,9 +444,9 @@
       $('matchCount').textContent = '필수 키워드 ' + list[0].g.matched + ' / ' + list[0].g.items.length + ' 매칭';
     }
     var verdict = score >= 80 ? '합격권 답안 — 핵심 키워드를 거의 다 잡았습니다!'
-      : score >= 60 ? '조금만 더 — 빠진 키워드를 모범답안에서 확인하세요.'
+      : score >= 60 ? '조금만 더 — 빠진 키워드를 참고 답안에서 확인하세요.'
       : score >= 40 ? '기본 골격은 잡힘 — 빠진 키워드를 채워 넣으세요.'
-      : '처음이면 정상 — 모범답안을 펼쳐 핵심 용어부터 익히세요.';
+      : '처음이면 정상 — 참고 답안을 펼쳐 핵심 용어부터 익히세요.';
     $('verdict').textContent = verdict;
 
     var fl = $('resultFlags');
@@ -437,6 +464,12 @@
     } else {
       fl.appendChild(h('span', 'rflag ok', '✅ 클린 제출'));
     }
+    list.forEach(function (it, i) {
+      if (!it.chk) return;
+      var lab = many ? '문항 ' + (i + 1) + ' ' : '';
+      fl.appendChild(h('span', it.chk.f ? 'rflag ok' : 'rflag warn', (it.chk.f ? '✅ ' : '⚠️ ') + lab + '산식 ' + (it.chk.f ? '확인' : '미확인')));
+      fl.appendChild(h('span', it.chk.u ? 'rflag ok' : 'rflag warn', (it.chk.u ? '✅ ' : '⚠️ ') + lab + '단위 ' + (it.chk.u ? '확인' : '미확인')));
+    });
 
     var ul = $('rubricList');
     ul.textContent = '';
@@ -461,7 +494,7 @@
       ? list.map(function (it, i) { return '문항 ' + (i + 1) + ': ' + it.day.tip; }).join('  /  ')
       : list[0].day.tip;
     $('modelBox').hidden = true;
-    $('btnModel').textContent = '모범답안 펼치기';
+    $('btnModel').textContent = '참고 답안 펼치기';
     $('btnModel').setAttribute('aria-expanded', 'false');
   }
 
@@ -488,8 +521,9 @@
       if (state.session.submitElapsed < FAST_SUBMIT_SEC) flag('fast');
       state.session.submitted = true;
     }
-    var texts = many ? [t1, t2] : [t1];
-    var list = pair.map(function (d, i) { return { day: d, g: grade(texts[i], d.rubric) }; });
+    var raw = many ? [t1, t2] : [t1];
+    var texts = pair.map(function (d, i) { return combinedAnswer(d.day, raw[i]); });
+    var list = pair.map(function (d, i) { return { day: d, g: grade(texts[i], d.rubric), chk: unitChecks(texts[i]) }; });
     renderResult(list);
     list.forEach(function (it) { recordCompletion(it.day.day, it.g.got); });
     updateMonitor();
@@ -524,6 +558,126 @@
         try { pane.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { pane.scrollIntoView(); }
       }
     }
+  }
+
+  /* ---------- 빈출 5품목 필터 ---------- */
+  function renderCropChips() {
+    var chips = document.querySelectorAll('.crop-chip');
+    var cur = state.prefs.crop || 'all';
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute('data-crop') === cur;
+      chips[i].classList.toggle('is-on', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function applyCrop() {
+    renderCropChips();
+    var pool = poolDays();
+    var empty = $('cropEmpty'), card = $('drillCard');
+    if (!pool.length) {
+      var c = state.prefs.crop;
+      $('cropEmptyTitle').textContent = c + ' 문항은 아직 준비 중입니다';
+      $('cropEmptyCount').textContent = '출제 횟수 참고 — ' + c + ' ' + (CROPS[c] || 0) + '회 · 빈출 5품목: 벼 22 · 사과 18 · 마늘 15 · 감자 13 · 소 12';
+      if (empty) empty.hidden = false;
+      if (card) card.hidden = true;
+      $('resultCard').hidden = true;
+      $('dayChips').textContent = '';
+      return false;
+    }
+    if (empty) empty.hidden = true;
+    if (card) card.hidden = false;
+    return true;
+  }
+  function setCrop(c) {
+    if (state.prefs.crop === c) return;
+    if (!CROPS.hasOwnProperty(c)) return;
+    state.prefs.crop = c;
+    savePrefs();
+    var ok = applyCrop();
+    if (!ok) { showToast('🌱 ' + c + ' 문항은 제1~12회 기출 탑재 시 자동 연결됩니다', 3000); return; }
+    var pool = poolDays(), inPool = false;
+    for (var i = 0; i < pool.length; i++) if (pool[i].day === state.day) inPool = true;
+    if (!inPool) state.day = pool[0].day;
+    switchDay(state.day);
+    showToast('🌾 ' + (c === 'all' ? '전체 품목' : c) + ' — ' + pool.length + '문항');
+  }
+
+  /* ---------- 계산형 3칸 작성 보조 ---------- */
+  function stepVals(dayNo) {
+    var s = state.steps[dayNo] || {};
+    return { f: s.f || '', s: s.s || '', u: s.u || '' };
+  }
+  function stepTextFor(dayNo) {
+    var v = stepVals(dayNo), parts = [];
+    if (v.f) parts.push('산식: ' + v.f);
+    if (v.s) parts.push('대입값: ' + v.s);
+    if (v.u) parts.push('최종값·단위: ' + v.u);
+    return parts.join(' ');
+  }
+  function combinedAnswer(dayNo, text) {
+    var st = stepTextFor(dayNo);
+    return st ? (String(text || '') + '\n' + st) : String(text || '');
+  }
+  function unitChecks(text) {
+    var t = String(text || '');
+    return {
+      f: /[=×÷]|산식|피해율\s*[-−]\s*자기부담비율/.test(t),
+      u: /%|원|kg|㎡|마리|영업일|톤|포기|그루|평|ha|명|두|일/.test(t)
+    };
+  }
+  function renderStepUI() {
+    var open = !!state.stepsOpen;
+    var pair = pairDays();
+    $('stepGrid').hidden = !open;
+    $('stepGrid2').hidden = !(open && pair.length > 1);
+    $('stepToggle').classList.toggle('is-on', open);
+    $('stepToggle').setAttribute('aria-pressed', open ? 'true' : 'false');
+    $('stepToggle').textContent = open ? '3칸 쓰기 끄기' : '3칸 쓰기 켜기';
+  }
+
+  /* ---------- 외부 AI 질문 복사 ---------- */
+  function aiPromptText() {
+    var pair = pairDays(), lines = [];
+    lines.push('[손해평가사 2차 주관식 연습문제 · 자체 제작 오리지널]');
+    pair.forEach(function (d, i) {
+      lines.push('');
+      lines.push('문항 ' + (i + 1) + ' · Day ' + d.day + ' — ' + d.title);
+      lines.push('과목: ' + d.subject);
+      lines.push(d.question);
+      (d.asks || []).forEach(function (a) { lines.push(a.no + ' ' + a.text + ' (' + a.pts + '점)'); });
+    });
+    lines.push('');
+    lines.push('위 문제의 답안을 손해평가사 2차 시험 답안 형식((1)(2)(3) 번호)으로 작성하고, 핵심 채점 키워드와 산식·대입값·최종값(단위)을 함께 짚어 주세요.');
+    lines.push('※ 참고: 큐넷은 손해평가사 2차 확정답안을 공개하지 않습니다. 농금원 이론서·법령은 연도별로 개정될 수 있으니 구기준 주의 — 최신 개정판·현행 법령 기준으로 확인해 주세요.');
+    return lines.join('\n');
+  }
+  function fallbackCopy(text, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      done(!!ok);
+    } catch (e) { done(false); }
+  }
+  function copyAiPrompt() {
+    var text = aiPromptText();
+    var done = function (ok) {
+      showToast(ok ? '🤖 AI 질문 복사 완료 — GPT·제미나이·클로드에 붙여넣으세요' : '복사 실패 — 길게 눌러 직접 복사해 주세요', 3200);
+    };
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text, done);
   }
 
   /* ---------- 구독 학습 설정 ---------- */
@@ -652,11 +806,43 @@
       })(pbtns[j]);
     }
 
+    var cchips = document.querySelectorAll('.crop-chip');
+    for (var k = 0; k < cchips.length; k++) {
+      (function (b) {
+        b.addEventListener('click', function () { setCrop(b.getAttribute('data-crop')); });
+      })(cchips[k]);
+    }
+
+    $('stepToggle').addEventListener('click', function () {
+      state.stepsOpen = !state.stepsOpen;
+      renderStepUI();
+    });
+
+    var stepTimer = null;
+    var stepBind = function (id, idx, key) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        var pair = pairDays();
+        var d = pair[idx];
+        if (!d) return;
+        if (!state.steps[d.day]) state.steps[d.day] = { f: '', s: '', u: '' };
+        state.steps[d.day][key] = el.value;
+        if (stepTimer) clearTimeout(stepTimer);
+        stepTimer = setTimeout(saveSteps, 300);
+        markStarted();
+      });
+    };
+    stepBind('stepFormula', 0, 'f'); stepBind('stepSubst', 0, 's'); stepBind('stepUnit', 0, 'u');
+    stepBind('stepFormula2', 1, 'f'); stepBind('stepSubst2', 1, 's'); stepBind('stepUnit2', 1, 'u');
+
+    $('btnAiCopy').addEventListener('click', copyAiPrompt);
+
     $('btnModel').addEventListener('click', function () {
       var box = $('modelBox');
       var open = box.hidden;
       box.hidden = !open;
-      $('btnModel').textContent = open ? '모범답안 가리기' : '모범답안 펼치기';
+      $('btnModel').textContent = open ? '참고 답안 가리기' : '참고 답안 펼치기';
       $('btnModel').setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
@@ -685,8 +871,14 @@
       .then(function (data) {
         state.data = data;
         state.day = 1;
-        renderDayChips();
-        switchDay(1);
+        var ok = applyCrop();
+        if (ok) {
+          var pool = poolDays(), inPool = false;
+          for (var i = 0; i < pool.length; i++) if (pool[i].day === state.day) inPool = true;
+          if (!inPool && pool.length) state.day = pool[0].day;
+          renderDayChips();
+          switchDay(state.day);
+        }
         renderStreak();
       })
       .catch(function () {
@@ -697,7 +889,8 @@
     window.SONHAE = {
       state: state, grade: grade, norm: norm, dailyCode: dailyCode,
       computeStreak: computeStreak, todayDayNum: todayDayNum,
-      pairDays: pairDays, essayCount: essayCount
+      pairDays: pairDays, poolDays: poolDays, essayCount: essayCount,
+      combinedAnswer: combinedAnswer, unitChecks: unitChecks, aiPromptText: aiPromptText
     };
   }
 
