@@ -183,6 +183,31 @@
 .pst-memo-box .pst-memo-act button.primary{background:#082923;color:#fff;border-color:#082923}
 .pst-memo-prev{font-size:11px;font-weight:800;color:#7A5A05;margin:4px 12px 10px;line-height:1.45;word-break:break-word}
 
+/* ---------- 6-b) 🧩 다중 단원 선택 (units.html) ---------- */
+.pst-uchk{
+  flex:0 0 22px;width:22px;height:22px;border-radius:6px;border:2px solid #C9C2B3;background:#fff;
+  display:inline-flex;align-items:center;justify-content:center;margin-right:2px;position:relative;cursor:pointer;
+}
+.pst-uchk::after{content:"";display:block;width:11px;height:11px;border-radius:3px;background:transparent}
+.pst-uchk.on{border-color:#0F7A5A;background:#0F7A5A}
+.pst-uchk.on::after{background:#fff}
+.pst-pickbar{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(134px + env(safe-area-inset-bottom,0px));z-index:61;
+  display:flex;align-items:center;gap:7px;padding:7px 9px 7px 12px;border-radius:999px;
+  background:linear-gradient(135deg,#05201c,#0B3D2E 60%,#145244);color:#FEF3C7;
+  border:1px solid rgba(212,175,55,.6);box-shadow:0 10px 24px rgba(4,26,22,.38);max-width:calc(100vw - 24px);
+}
+.pst-pick-txt{font-size:12px;font-weight:800;white-space:nowrap}
+.pst-pick-txt b{color:#D4AF37;font-weight:900}
+.pst-pick-go{
+  border:0;border-radius:999px;padding:8px 12px;font:inherit;font-size:12px;font-weight:900;
+  background:linear-gradient(135deg,#F8E38E,#D4AF37 60%,#B88A1E);color:#221B00;cursor:pointer;white-space:nowrap;
+}
+.pst-pick-clr{border:0;background:rgba(255,255,255,.14);color:#fff;width:30px;height:30px;border-radius:50%;font-size:12px;font-weight:900;cursor:pointer}
+html[data-pst-dark="1"] .pst-uchk{background:#14261F;border-color:#3B5C52}
+html[data-pst-dark="1"] .pst-uchk.on{background:#17967A;border-color:#17967A}
+
 /* ---------- 7) 풀이 플레이어 ---------- */
 .pst-player{position:fixed;inset:0;z-index:96;display:none;background:#F4EFE6}
 .pst-player.open{display:block}
