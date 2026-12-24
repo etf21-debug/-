@@ -44,7 +44,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"학교별 내신 마스터 — 학원 안심 365","alternateName":"학교별 내신 마스터 (합법형 · 내 기기 전용 OMR·타이머·오답노트)","url":"https://wangpro.kr/hakwon119/exam.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ko","isAccessibleForFree":true,"description":"내 기기의 시험지 PDF·사진을 브라우저에서만 열어 학교·학년·학기·과목 폴더로 정리하고 실전 OMR·타이머·즉시 자동 채점·오답노트·약점 단원 TOP 3·CSV/JSON 백업을 제공하는 개인 학습 도구. 기출 원문을 배포·저장하지 않으며, 불러온 파일은 외부 서버로 전송되지 않습니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Person","name":"안왕섭","alternateName":"왕교수"},"provider":{"@type":"Organization","name":"장미공인중개사사무소","url":"https://wangpro.kr/hakwon119/","telephone":"061-684-2220","email":"casok@naver.com","founder":{"@type":"Person","name":"유옥","jobTitle":"대표 — 실무 검수 감수"}},"publisher":{"@type":"Organization","name":"wangpro","url":"https://wangpro.kr/"}}
 </script>
-<link rel="stylesheet" href="./exam.css?v=sec20261224">
+<link rel="stylesheet" href="./exam.css?v=schools96-20261224">
 </head>
 <body>
 
@@ -93,18 +93,27 @@
       <div class="sec">
         <div class="sec-head"><h2 class="sec-title">학교 추가</h2></div>
         <div class="card">
-          <label class="lbl" for="schoolName">학교명</label>
+          <label class="lbl" for="schoolName">학교명 <em>직접 입력 — 여수시 외 학교·학원도 자유롭게</em></label>
           <div class="inrow">
             <input id="schoolName" class="inp" type="text" placeholder="예) 여수고, 여수여고, 강서고" autocomplete="off" maxlength="40">
             <button type="button" class="btn" id="schoolAdd">＋ 추가</button>
           </div>
-          <div class="quickchips" id="schoolQuick">
-            <span class="qc-lab">예시 빠른 추가:</span>
-            <button type="button" class="qchip" data-name="여수고">여수고</button>
-            <button type="button" class="qchip" data-name="여수여고">여수여고</button>
-            <button type="button" class="qchip" data-name="강서고">강서고</button>
+
+          <label class="lbl" for="schoolPick">여수시 학교 빠른 선택 <em>2026 NEIS 96곳 · 분교장 포함</em></label>
+          <div class="sch-typebar" id="schoolTypeTabs" role="group" aria-label="학교 구분">
+            <button type="button" class="fchipb on" data-stype="all" aria-pressed="true">전체 <b>96</b></button>
+            <button type="button" class="fchipb" data-stype="elem" aria-pressed="false">초등 <b>55</b></button>
+            <button type="button" class="fchipb" data-stype="mid" aria-pressed="false">중등 <b>25</b></button>
+            <button type="button" class="fchipb" data-stype="high" aria-pressed="false">고등 <b>15</b></button>
+            <button type="button" class="fchipb" data-stype="spec" aria-pressed="false">특수 <b>1</b></button>
           </div>
-          <p class="hint">학교명은 내가 정하는 <b>폴더 이름</b>일 뿐, 어떤 시험지·문제도 이 앱에 저장되어 있지 않습니다. 폴더를 누르면 그 학년·학기·과목으로 <b>OMR 시험을 바로 시작</b>할 수 있어요.</p>
+          <div class="sch-searchrow">
+            <input id="schoolFilter" class="inp sm" type="search" placeholder="여수시 학교명 검색 (예: 소호, 여수고, 죽림)" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" aria-label="여수시 학교명 검색">
+          </div>
+          <select id="schoolPick" class="inp sch-pick" aria-label="여수시 학교 빠른 선택"></select>
+          <div class="quickchips sch-chips" id="schoolQuick" aria-label="여수시 학교 빠른 선택 목록"></div>
+          <div class="sch-pickfoot"><span class="src" id="schoolPickCount"></span><span class="sch-src">출처: 교육부 나이스(NEIS) 학교기본정보 2026</span></div>
+          <p class="hint">여수시 학교는 위 <b>구분 탭·검색·드롭다운·빠른 선택</b>에서 한 번 누르면 바로 학교 폴더가 추가되고 <b>학년·학기·과목 폴더</b> 입력칸이 열립니다. 초등학교는 <b>초1~초6</b> 학년이 자동으로 선택지에 나와요. 학교명은 내가 정하는 <b>폴더 이름</b>일 뿐, 어떤 시험지·문제도 이 앱에 저장되어 있지 않습니다. 폴더를 누르면 그 학년·학기·과목으로 <b>OMR 시험을 바로 시작</b>할 수 있어요.</p>
         </div>
       </div>
 
@@ -439,6 +448,6 @@
   </div>
 </div>
 
-<script src="./exam.js?v=sec20261224c"></script>
+<script src="./exam.js?v=schools96-20261224"></script>
 </body>
 </html>
