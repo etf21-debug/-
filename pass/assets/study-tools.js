@@ -21,7 +21,7 @@
   var CIRCLED = ['①', '②', '③', '④', '⑤'];
   var SKEY = 'pass_study_settings_v1';
   var NKEY = 'pass_study_notes_v1';
-  var V = '?v=studytools1224j';
+  var V = '?v=studytools1224k';
   var SI_PARTS = ['data/search-index-p1.json', 'data/search-index-p2.json', 'data/search-index-p3.json'];
   var IDX_URL = 'data/units-index.json';
   var ROUND_MIN = 23, ROUND_MAX = 37;
@@ -116,7 +116,7 @@
   }
   function loadExam(round) {
     if (EC[round]) return Promise.resolve(EC[round]);
-    return fetch('data/exam' + round + '.json' + V, { cache: 'force-cache' })
+    return fetch('data/exam' + round + '.json', { cache: 'force-cache' })
       .then(function (r) { if (!r.ok) throw new Error('exam ' + round); return r.json(); })
       .then(function (d) { EC[round] = d; return d; });
   }
@@ -134,7 +134,7 @@
   function loadMeta() {
     if (IDXMETA) return Promise.resolve(IDXMETA);
     if (IDX_P) return IDX_P;
-    IDX_P = fetch(IDX_URL + V, { cache: 'force-cache' }).then(function (r) {
+    IDX_P = fetch(IDX_URL, { cache: 'force-cache' }).then(function (r) {
       if (!r.ok) throw new Error('index'); return r.json();
     }).then(function (d) {
       IDXMETA = d;
@@ -405,15 +405,15 @@
     { k: 'rand', ic: '🔀', nm: '전 문항 셔플 도전', ord: 'rand', f: null },
     { k: 'checked', ic: '☑️', nm: '내가 찜한 문항', ord: 'seq', f: isChecked },
     { k: 'unchecked', ic: '⬜', nm: '미확인 문항', ord: 'seq', f: function (id) { return !isChecked(id); } },
-    { k: 'star', ic: '⭐', nm: '⭐ 핵심 단골 문항', ord: 'seq', f: isStar },
-    { k: 'quest', ic: '❓', nm: '❓ 헷갈린 문항', ord: 'seq', f: isQuest },
-    { k: 'memo', ic: '📝', nm: '📝 내 메모 있는 문항', ord: 'seq', f: hasMemo },
+    { k: 'star', ic: '⭐', nm: '핵심 단골 문항', ord: 'seq', f: isStar },
+    { k: 'quest', ic: '❓', nm: '헷갈린 문항', ord: 'seq', f: isQuest },
+    { k: 'memo', ic: '📝', nm: '내 메모 있는 문항', ord: 'seq', f: hasMemo },
     { k: 'wrong', ic: '❌', nm: '오답 다시 풀기', ord: 'seq', f: lastWrong },
     { k: 'wrongrev', ic: '🔍', nm: '오답 해설 집중 복습', ord: 'seq', f: lastWrong, review: true },
-    { k: 'guessrev', ic: '🎯', nm: '🎲 감으로 맞힌 문항', ord: 'seq', f: isGuess, review: true },
+    { k: 'guessrev', ic: '🎲', nm: '감으로 맞힌 문항', ord: 'seq', f: isGuess, review: true },
     { k: 'todo', ic: '🆕', nm: '새 문항 순서대로', ord: 'seq', f: function (id) { return !isSeen(id); } },
     { k: 'todorand', ic: '🎰', nm: '새 문항 무작위', ord: 'rand', f: function (id) { return !isSeen(id); } },
-    { k: 'calc', ic: '🧮', nm: '🧮 계산·수치 집중', ord: 'seq', f: isCalc, needSI: true }
+    { k: 'calc', ic: '🧮', nm: '계산·수치 집중', ord: 'seq', f: isCalc, needSI: true }
   ];
   function modeCount(def) {
     var ids = scopeIds(), n = 0;
