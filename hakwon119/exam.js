@@ -1418,7 +1418,7 @@
     try{
       var blob=new Blob([text], { type:mime });
       var url=URL.createObjectURL(blob);
-      var a=document.createElement('a'); a.href=url; a.download=name; a.rel='noopener'; a.style.display='none';
+      var a=document.createElement('a'); a.href=url; a.download=name; a.rel='noopener noreferrer'; a.style.display='none';
       document.body.appendChild(a); a.click();
       setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 5000);
     }catch(e){ toast('⚠️ 내보내기를 지원하지 않는 브라우저예요'); }
