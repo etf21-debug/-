@@ -21,8 +21,8 @@
   var CIRCLED = ['①', '②', '③', '④', '⑤'];
   var SKEY = 'pass_study_settings_v1';
   var NKEY = 'pass_study_notes_v1';
-  var V = '?v=studytools1224h';
-  var SI_PARTS = ['data/search-index-1.json', 'data/search-index-2.json', 'data/search-index-3.json'];
+  var V = '?v=studytools1224i';
+  var SI_PARTS = ['data/search-index-p1.json', 'data/search-index-p2.json', 'data/search-index-p3.json'];
   var IDX_URL = 'data/units-index.json';
   var ROUND_MIN = 23, ROUND_MAX = 37;
 
@@ -153,9 +153,9 @@
     var attempt = function (n) {
       var ctl = ('AbortController' in window) ? new AbortController() : null;
       var timer = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) {} }, timeoutMs || 9000);
-      var opt = { cache: 'force-cache' };
+      var opt = {};
       if (ctl) opt.signal = ctl.signal;
-      return fetch(url + V, opt).then(function (r) {
+      return fetch(url, opt).then(function (r) {
         DBG.status = r.status;
         if (!r.ok) throw new Error('http ' + r.status);
         return r.json();
