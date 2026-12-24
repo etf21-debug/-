@@ -114,30 +114,63 @@ img{max-width:100%}
 .trust-item b{display:block;font-size:12.5px;color:#f6ecd0;letter-spacing:-.01em}
 .trust-item small{display:block;font-size:11px;color:#a9c6bc;line-height:1.45;word-break:keep-all}
 
-/* ---------- 2차 기본서 · 농금원(APFS) 배너 ---------- */
+/* ---------- 상단 3종 직관 배너 (1차·2차 기출문제 + 농금원 기본서) ---------- */
 .apfs-banner{
-  display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;
-  margin:0 0 12px;padding:10px 14px;border-radius:18px;
+  margin:0 0 12px;padding:9px;border-radius:20px;
   background:linear-gradient(135deg,#07231c 0%,#0f3b2e 55%,#15503f 100%);
   border:1px solid rgba(201,162,75,.6);
-  box-shadow:0 8px 20px rgba(7,35,28,.16);
+  box-shadow:0 10px 24px rgba(7,35,28,.18);
   color:#f4fbf8;
 }
-.apfs-body{flex:1 1 300px;min-width:0}
-.apfs-title{font-size:14px;font-weight:900;letter-spacing:-.02em;line-height:1.35;color:var(--gold);word-break:keep-all}
-.apfs-sub{margin-top:1px;font-size:11.5px;line-height:1.5;color:#c7dad3;word-break:keep-all}
-.apfs-sub b{color:#fff;font-weight:800}
-.apfs-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.apfs-btn{
-  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;
-  border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;line-height:1.25;
-  color:#f4e7bf;background:rgba(255,255,255,.08);border:1px solid rgba(201,162,75,.5);
-  transition:background .15s,border-color .15s,filter .15s;
+.tb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tb-card{
+  position:relative;display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-decoration:none;
+  border-radius:14px;padding:10px 11px 10px 14px;
+  background:linear-gradient(160deg,rgba(201,162,75,.24) 0%,rgba(201,162,75,.06) 100%);
+  border:1px solid rgba(201,162,75,.62);
+  transition:background .15s,border-color .15s,transform .15s,box-shadow .15s;
 }
-.apfs-btn:hover{background:rgba(201,162,75,.22);border-color:var(--gold)}
-.apfs-btn-gold{background:linear-gradient(140deg,#e2c06c,#c9a24b);color:#221b00;border-color:#a8822f}
-.apfs-btn-gold:hover{filter:brightness(1.05);background:linear-gradient(140deg,#e2c06c,#c9a24b)}
-.apfs-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tb-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#e2c06c,#c9a24b);opacity:.9}
+.tb-card:hover{background:linear-gradient(160deg,rgba(201,162,75,.38) 0%,rgba(201,162,75,.14) 100%);border-color:var(--gold);transform:translateY(-1px);box-shadow:0 8px 18px rgba(3,20,16,.30)}
+.tb-card:active{transform:translateY(0)}
+.tb-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tb-txt{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+.tb-title{display:block;font-size:14px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:var(--gold);word-break:keep-all}
+.tb-sub{display:block;margin-top:1px;font-size:11px;font-weight:700;line-height:1.4;color:#c7dad3;word-break:keep-all}
+.tb-go{flex:0 0 auto;font-size:20px;font-weight:900;line-height:1;color:var(--gold);opacity:.9}
+.tb-go-ext{font-size:15px}
+.tb-foot{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-top:7px;padding:0 3px 1px}
+.tb-foot-note{flex:1 1 240px;min-width:0;font-size:10.5px;line-height:1.5;color:#a9c6bc;word-break:keep-all}
+.tb-academy{
+  flex:0 0 auto;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;
+  font-size:11.5px;font-weight:800;color:#f4e7bf;border-radius:999px;padding:3px 10px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(201,162,75,.55);
+  transition:background .15s,border-color .15s;
+}
+.tb-academy:hover{background:rgba(201,162,75,.24);border-color:var(--gold)}
+.tb-academy:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:640px){
+  .tb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tb-card-wide{grid-column:1 / -1}
+  .tb-card{padding:9px 8px 9px 12px;gap:5px}
+  .tb-title{font-size:13.5px}
+  .tb-sub{font-size:10.5px}
+  .tb-go{font-size:18px}
+  .tb-foot-note{flex:1 1 100%;font-size:10px}
+  .tb-foot{justify-content:flex-end}
+}
+@media (max-width:359px){
+  .tb-title{font-size:12.5px}
+  .tb-sub{font-size:10px}
+}
+
+/* ---------- 1차 기출문제 진행 안내 줄 ---------- */
+.exam1-progress{
+  margin:0 0 10px;padding:8px 12px;border-radius:12px;
+  font-size:12px;font-weight:800;line-height:1.5;color:#6d4c05;
+  background:var(--gold-soft);border:1px solid var(--gold-line);border-left:4px solid var(--gold);
+  word-break:keep-all;
+}
 
 /* ---------- fact strip ---------- */
 .factstrip{

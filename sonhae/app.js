@@ -538,6 +538,13 @@
   }
 
   /* ---------- tabs ---------- */
+  function tabFromHash() {
+    var raw = (location.hash || '').replace('#', '').toLowerCase();
+    if (raw === 'exam1' || raw === 'tab-exam1' || raw === 'panel-exam1') return 'exam1';
+    if (raw === 'schedule' || raw === 'tab-schedule' || raw === 'panel-schedule') return 'schedule';
+    if (raw === 'drill' || raw === 'practice' || raw === 'tab-practice' || raw === 'tab-drill' || raw === 'panel-drill') return 'drill';
+    return '';
+  }
   function activateTab(name, fromClick) {
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) {
@@ -849,8 +856,33 @@
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) {
       (function (t) {
-        t.addEventListener('click', function () { activateTab(t.getAttribute('data-tab'), true); });
+        t.addEventListener('click', function () {
+          var name = t.getAttribute('data-tab');
+          activateTab(name, true);
+          /* 탭을 직접 눌렀을 때도 주소의 #해시를 맞춰 둠(새로고침·공유 링크가 같은 탭으로 열림) */
+          if (window.history && history.replaceState) {
+            var hh = name === 'drill' ? '#tab-practice' : (name === 'exam1' ? '#tab-exam1' : '#tab-schedule');
+            try { history.replaceState(null, '', location.pathname + location.search + hh); } catch (e) {}
+          }
+        });
       })(tabs[i]);
+    }
+
+    /* 상단 3종 배너 — 1차 기출문제(#tab-exam1) · 2차 기출문제(#tab-practice) 탭 즉시 전환 */
+    var jumpers = document.querySelectorAll('[data-goto-tab]');
+    for (var ji = 0; ji < jumpers.length; ji++) {
+      (function (a) {
+        a.addEventListener('click', function (ev) {
+          var target = a.getAttribute('data-goto-tab');
+          if (!target || !document.getElementById('panel-' + target)) return;
+          if (ev && ev.preventDefault) ev.preventDefault();
+          var h = a.getAttribute('href') || '';
+          if (h.charAt(0) === '#' && window.history && history.replaceState) {
+            try { history.replaceState(null, '', h); } catch (e) {}
+          }
+          activateTab(target, true);
+        });
+      })(jumpers[ji]);
     }
   }
 
@@ -863,8 +895,17 @@
     setInterval(renderHeroDates, 500);
     setInterval(function () { if (!state.timer.running) renderElapsed(); }, 500);
 
-    var hash = (location.hash || '').replace('#', '');
-    if (hash === 'exam1' || hash === 'schedule' || hash === 'drill') activateTab(hash);
+    var htab = tabFromHash();
+    if (htab) {
+      activateTab(htab);
+      setTimeout(function () { activateTab(htab, true); }, 60);
+      /* 직접 링크(#tab-exam1 · #tab-practice)로 열었을 때 브라우저의 앵커 스크롤이 뒤늦게 덮어쓰는 것까지 막기 위해 load 뒤 한 번 더 맞춘다 */
+      window.addEventListener('load', function () { setTimeout(function () { activateTab(htab, true); }, 80); });
+    }
+    window.addEventListener('hashchange', function () {
+      var t = tabFromHash();
+      if (t) activateTab(t, true);
+    });
 
     fetch('drills.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
@@ -880,6 +921,7 @@
           switchDay(state.day);
         }
         renderStreak();
+        if (htab) setTimeout(function () { activateTab(htab, true); }, 80);
       })
       .catch(function () {
         $('drillQuestion').textContent = '연습문제를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
