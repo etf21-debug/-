@@ -1,0 +1,136 @@
+/*!
+ * 🛡️ 기출 PASS · 손해평가사 공용 보안 가드 — sonhae/assets/sonhae-shield.css (2026-12-24)
+ * ---------------------------------------------------------------------------
+ * · sonhae/ 페이지 전용 (index)
+ * · 본문 선택 차단 (입력칸 input·textarea·select·option·contenteditable·.allow-select 만 허용)
+ * · 무단 복제·인쇄 제한 토스트 (#sonhaeShieldToast) — "🔒 무단 복제·인쇄가 제한됩니다"
+ * · 인쇄(@media print) 시 본문 위에 저작권 고지 배너 + 대각선 반복 워터마크
+ * · 합법적 저작권 보호 고지 (가짜 바이러스·악성코드 경고 아님)
+ */
+
+/* ① 본문 텍스트 선택 차단 — 입력칸과 .allow-select 만 예외 */
+html body{
+  -webkit-user-select:none !important;
+  -moz-user-select:none !important;
+  -ms-user-select:none !important;
+  user-select:none !important;
+  -webkit-touch-callout:none;
+}
+html body input,
+html body textarea,
+html body select,
+html body option,
+html body [contenteditable=""],
+html body [contenteditable="true"],
+html body .allow-select,
+html body .allow-select *,
+html body .supbn-num{
+  -webkit-user-select:text !important;
+  -moz-user-select:text !important;
+  -ms-user-select:text !important;
+  user-select:text !important;
+  -webkit-touch-callout:default;
+}
+
+/* ② 차단 토스트 — 1줄 안내 (합법적 저작권 고지) */
+#sonhaeShieldToast{
+  position:fixed !important;
+  left:50% !important;
+  bottom:calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index:2147483646 !important;
+  display:block !important;
+  box-sizing:border-box !important;
+  width:max-content !important;
+  max-width:calc(100vw - 28px) !important;
+  margin:0 !important;
+  padding:10px 16px !important;
+  border-radius:999px !important;
+  border:1px solid rgba(212,175,55,.72) !important;
+  background:rgba(8,41,35,.97) !important;
+  color:#FEF3C7 !important;
+  font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif !important;
+  font-size:13px !important;
+  font-weight:800 !important;
+  line-height:1.35 !important;
+  letter-spacing:-.01em !important;
+  text-align:center !important;
+  white-space:nowrap !important;
+  box-shadow:0 10px 26px rgba(0,0,0,.32) !important;
+  opacity:0 !important;
+  transform:translate(-50%, 8px) !important;
+  transition:opacity .16s ease, transform .16s ease !important;
+  pointer-events:none !important;
+  -webkit-user-select:none !important;
+  user-select:none !important;
+}
+#sonhaeShieldToast.on{
+  opacity:1 !important;
+  transform:translate(-50%, 0) !important;
+}
+@media (max-width:360px){
+  #sonhaeShieldToast{font-size:12px !important; padding:9px 13px !important; white-space:normal !important}
+}
+@media (prefers-reduced-motion:reduce){
+  #sonhaeShieldToast{transition:none !important}
+}
+
+/* ③ 인쇄·PDF 저장 시 저작권 워터마크 (본문 위에 선명히 표시) */
+@media print{
+  @page{
+    margin:12mm 10mm 12mm 10mm;
+  }
+  html body{
+    -webkit-user-select:text !important;
+    user-select:text !important;
+  }
+  html body::before{
+    content:"wangpro.kr/sonhae · 왕교수 무료 공익 자료 · 무단 복제·상업적 재배포 금지" !important;
+    position:fixed !important;
+    top:0 !important;
+    left:0 !important;
+    right:0 !important;
+    display:block !important;
+    z-index:2147483647 !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    padding:7px 8px !important;
+    text-align:center !important;
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif !important;
+    font-size:10.5pt !important;
+    font-weight:900 !important;
+    line-height:1.35 !important;
+    letter-spacing:-.02em !important;
+    color:#000000 !important;
+    background:#F3DF9A !important;
+    border-bottom:2.5px solid #000000 !important;
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+  }
+  html body::after{
+    content:"wangpro.kr/sonhae · 왕교수 무료 공익 자료 · 무단 복제·상업적 재배포 금지\A wangpro.kr/sonhae · 왕교수 무료 공익 자료 · 무단 복제·상업적 재배포 금지\A wangpro.kr/sonhae · 왕교수 무료 공익 자료 · 무단 복제·상업적 재배포 금지\A wangpro.kr/sonhae · 왕교수 무료 공익 자료 · 무단 복제·상업적 재배포 금지\A wangpro.kr/sonhae · 왕교수 무료 공익 자료 · 무단 복제·상업적 재배포 금지\A wangpro.kr/sonhae · 왕교수 무료 공익 자료 · 무단 복제·상업적 재배포 금지\A wangpro.kr/sonhae · 왕교수 무료 공익 자료 · 무단 복제·상업적 재배포 금지\A wangpro.kr/sonhae · 왕교수 무료 공익 자료 · 무단 복제·상업적 재배포 금지" !important;
+    position:fixed !important;
+    top:22% !important;
+    left:-18% !important;
+    width:136% !important;
+    display:block !important;
+    z-index:2147483646 !important;
+    margin:0 !important;
+    padding:0 !important;
+    white-space:pre !important;
+    text-align:center !important;
+    transform:rotate(-24deg) !important;
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif !important;
+    font-size:15pt !important;
+    font-weight:900 !important;
+    line-height:3.6 !important;
+    letter-spacing:-.02em !important;
+    color:rgba(0,0,0,.14) !important;
+    pointer-events:none !important;
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+  }
+  #sonhaeShieldToast,
+  #sonhaeShieldToast.on{
+    display:none !important;
+  }
+}
