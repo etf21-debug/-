@@ -21,7 +21,7 @@
   var CIRCLED = ['①', '②', '③', '④', '⑤'];
   var SKEY = 'pass_study_settings_v1';
   var NKEY = 'pass_study_notes_v1';
-  var V = '?v=studytools1224f';
+  var V = '?v=studytools1224g';
   var SI_PARTS = ['data/search-index-1.json', 'data/search-index-2.json', 'data/search-index-3.json'];
   var IDX_URL = 'data/units-index.json';
   var ROUND_MIN = 23, ROUND_MAX = 37;
@@ -101,7 +101,7 @@
 
   /* ================= 2) 데이터 — 기출·인덱스 ================= */
   var EC = {}, QC = {}, IDXMETA = null, IDX_P = null, SI = null, SI_P = null, BYQ = {};
-  var DBG = { boot: 0, err: null, siErr: null, siAt: 0, timer: 0, tries: 0, parts: '', failed: 0, status: 0, rej: null };
+  var DBG = { boot: 0, err: null, err2: null, siErr: null, siAt: 0, timer: 0, tries: 0, started: 0, parts: '', failed: 0, fallback: 0, status: 0, rej: null };
   try { window.addEventListener('unhandledrejection', function (e) { DBG.rej = String((e.reason && (e.reason.stack || e.reason.message)) || e.reason); }); } catch (e) {}
   var AREA_NAME = {}, UNIT_NAME = {}, UNIT_AREA = {};
 
@@ -181,6 +181,35 @@
     DBG.siAt = Date.now();
     return add;
   }
+  var CALC_RE = /(얼마|구하면|구하시오|계산|㎡|제곱미터|평방|평당|비율|증가율|감소율|수익률|환산|세액|원리금|몇\s*%|몇\s*배|\d[\d,]*\s*원|\d+(\.\d+)?\s*%)/;
+  function finishSI(done, total, failed) {
+    SI_DONE = 1;
+    DBG.parts = done + '/' + total; DBG.failed = failed;
+    if (SHEET) paintSheet();
+    scheduleDecorate();
+  }
+  /* 대체 경로 — PassSimilar.loadIndex()가 이미 받아 둔 units-index.json(키워드 포함)로 검색·건수 계산 */
+  function loadSIFromIndex() {
+    if (!(window.PassSimilar && PassSimilar.loadIndex)) return Promise.resolve(0);
+    return PassSimilar.loadIndex().then(function (idx) {
+      if (!idx || !idx.byQid) return 0;
+      if (!SI) SI = [];
+      var add = 0;
+      idx.byQid.forEach(function (rec) {
+        if (BYQ[rec.qid]) return;
+        var kw = Array.prototype.slice.call(rec.kw || []).join(' ');
+        var it = { q: rec.qid, a: 0, u: rec.u, ar: rec.area, c: CALC_RE.test(kw) ? true : false, no: 0, r: 0, stem: '', body: '', kw: kw };
+        var pq = parseQid(rec.qid);
+        if (pq) { it.r = pq.round; it.no = pq.no; }
+        BYQ[it.q] = it;
+        it.hay = (kw + ' ' + (UNIT_NAME[it.u] || '') + ' ' + (AREA_NAME[it.ar] || '') + ' ' + (1989 + it.r) + ' ' + it.r).toLowerCase();
+        SI.push(it); add++;
+      });
+      DBG.fallback = add;
+      DBG.siAt = Date.now();
+      return add;
+    }).catch(function () { return 0; });
+  }
   function loadSI() {
     DBG.tries = (DBG.tries || 0) + 1;
     if (SI_DONE) return Promise.resolve(SI || []);
@@ -188,6 +217,7 @@
     if (!SI) SI = [];
     var done = 0, failed = 0, total = SI_PARTS.length;
     SI_P = Promise.all(SI_PARTS.map(function (u) {
+      DBG.started = (DBG.started || 0) + 1;
       return fetchJSON(u, 9000, 1).then(function (d) { absorbSI(d); })
         .catch(function (e) { failed++; DBG.siErr = String(e && (e.message || e)); })
         .then(function () {
@@ -196,9 +226,11 @@
           scheduleDecorate();
         });
     })).then(function () {
-      SI_DONE = 1;
-      DBG.parts = done + '/' + total; DBG.failed = failed;
-      if (SHEET) paintSheet();
+      if (!SI || !SI.length) {
+        // 인덱스 조각을 하나도 못 받았을 때 — 이미 받아 둔 단원 인덱스로 최소 검색을 살립니다
+        return loadSIFromIndex().then(function () { finishSI(done, total, failed); return SI; });
+      }
+      finishSI(done, total, failed);
       return SI;
     });
     return SI_P;
@@ -482,7 +514,7 @@
       if (n.q) b += '<span class="pst-bdg star">❓</span>';
       h += '<button type="button" class="pst-res" data-pst-open="' + esc(it.q) + '">' +
         '<span class="pst-res-top">' + b + '</span>' +
-        '<span class="pst-res-stem">' + it.no + '번 · ' + markStem(it.stem, toks) + '</span></button>';
+        '<span class="pst-res-stem">' + (it.no ? it.no + '번 · ' : '') + (it.stem ? markStem(it.stem, toks) : esc(it.kw || (UNIT_NAME[it.u] || '기출 문항'))) + '</span></button>';
     });
     h += '</div>';
     out.innerHTML = h;
@@ -692,7 +724,7 @@
     if (!qid || !n) return;
     var run = function () {
       var it = BYQ[qid];
-      if (it) recordAnswer(qid, n, it.a);
+      if (it && it.a) recordAnswer(qid, n, it.a);
       else getQuestion(qid).then(function (q) { if (q) recordAnswer(qid, n, q.answer); });
       setTimeout(function () { paintStrip(document, qid); }, 30);
     };
@@ -949,7 +981,9 @@
     // 인덱스는 첫 화면이 뜬 뒤 미리 받아 둡니다(검색·맞춤 출제 즉시 반응)
     DBG.timer = 1;
     setTimeout(function () {
-      loadSI().then(function () { scheduleDecorate(); }).catch(function (e) { DBG.siErr = String(e); });
+      try {
+        loadSI().then(function () { scheduleDecorate(); }).catch(function (e) { DBG.siErr = String(e); });
+      } catch (e) { DBG.err2 = String(e && (e.stack || e.message) || e); }
     }, 1200);
   }
 
