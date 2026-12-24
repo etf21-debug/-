@@ -21,7 +21,7 @@
   var CIRCLED = ['①', '②', '③', '④', '⑤'];
   var SKEY = 'pass_study_settings_v1';
   var NKEY = 'pass_study_notes_v1';
-  var V = '?v=studytools1224m';
+  var V = '?v=studytools1224n';
   var SI_PARTS = ['data/search-index-p1.json', 'data/search-index-p2.json', 'data/search-index-p3.json'];
   var IDX_URL = 'data/units-index.json';
   var ROUND_MIN = 23, ROUND_MAX = 37;
@@ -551,7 +551,7 @@
       if (n.q) b += '<span class="pst-bdg star">❓</span>';
       h += '<button type="button" class="pst-res" data-pst-open="' + esc(it.q) + '">' +
         '<span class="pst-res-top">' + b + '</span>' +
-        '<span class="pst-res-stem">' + (it.no ? it.no + '번 · ' : '') + (it.stem ? markStem(it.stem, toks) : esc(it.kw || (UNIT_NAME[it.u] || '기출 문항'))) + '</span></button>';
+        '<span class="pst-res-stem">' + (it.no ? it.no + '번 · ' : '') + markStem(it.stem || it.body || (it.kw ? it.kw.replace(/\|/g, ' · ') : (UNIT_NAME[it.u] || '기출 문항')), toks) + '</span></button>';
     });
     h += '</div>';
     out.innerHTML = h;
@@ -599,7 +599,7 @@
       if (n.g) b += '<span class="pst-bdg calc">🎲</span>';
       h += '<button type="button" class="pst-board" data-pst-open="' + esc(o.id) + '">' +
         '<span class="pst-bd-top">' + b + '</span>' +
-        '<span class="pst-bd-stem">' + o.no + '번 · ' + esc(it ? it.stem : (o.id)) + '</span>' +
+        '<span class="pst-bd-stem">' + o.no + '번 · ' + esc(it ? (it.stem || it.body || (it.kw || '').replace(/\|/g, ' · ') || o.id) : o.id) + '</span>' +
         (n.memo ? '<span class="pst-bd-memo">📝 ' + esc(n.memo) + '</span>' : '') + '</button>';
     });
     h += '</div>';
