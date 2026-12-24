@@ -1,0 +1,287 @@
+/* ══════════ 🧰 장미앱 중개사 실전 도구 — 공용 스타일 (JMAT:2026-12-24)
+   · 매물함(보기 모드) · 찾기 · 야간 · 설정 도구와 카드 상태 칩(⭐ 추천 · ❓ 확인 · ✅ 완료 · 📝 메모)
+   · 왕교수 브랜드 딥 에메랄드(#0D3B34) + 샴페인 골드(#D4AF37) 톤
+   · 기존 장미앱 화면(카드·모달·배너)의 클래스와 겹치지 않도록 jmat- 접두사만 씁니다. ══════════ */
+
+/* ── 플로팅 도구 (왼쪽 아래 · AI 비서 버튼 위) ── */
+#jmatDock{
+  position:fixed;left:10px;bottom:calc(128px + env(safe-area-inset-bottom));
+  z-index:20060;display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+  font-family:inherit;-webkit-tap-highlight-color:transparent;max-width:calc(100vw - 20px)
+}
+#jmatDock .jmat-launch{
+  display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(212,175,55,.9);cursor:pointer;
+  background:linear-gradient(135deg,#0B3229,#14594B 60%,#0B3229);color:#FFE28A;border-radius:999px;
+  padding:9px 13px;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:-.3px;
+  box-shadow:0 10px 24px -12px rgba(4,17,15,.85);white-space:nowrap;line-height:1.15
+}
+#jmatDock .jmat-launch:active{transform:scale(.97)}
+#jmatDock .jmat-launch em{
+  font-style:normal;font-size:10.5px;font-weight:900;color:#0A302B;letter-spacing:-.2px;
+  background:linear-gradient(135deg,#F5E3AB,#D4AF37);border-radius:999px;padding:2px 7px;line-height:1.3
+}
+#jmatDock .jmat-launch em[hidden]{display:none!important}
+#jmatDock.jmat-guest .jmat-launch{
+  border-color:rgba(255,255,255,.55);background:rgba(13,59,52,.92);color:#EAF2ED
+}
+#jmatMenu{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#jmatMenu[hidden]{display:none!important}
+#jmatMenu .jmat-mbtn{
+  display:inline-flex;align-items:center;gap:5px;border:1px solid #DCCFAE;cursor:pointer;
+  background:#FFFDF7;color:#0D3B34;border-radius:999px;padding:8px 12px;
+  font-family:inherit;font-size:12px;font-weight:900;letter-spacing:-.3px;white-space:nowrap;
+  box-shadow:0 8px 18px -14px rgba(4,17,15,.9);line-height:1.15
+}
+#jmatMenu .jmat-mbtn:active{transform:translateY(1px)}
+#jmatMenu .jmat-mbtn.on{background:linear-gradient(135deg,#0D3B34,#155A4C);color:#FFE28A;border-color:#D4AF37}
+
+/* ── 시트(모달) ── */
+#jmatOv{
+  position:fixed;inset:0;z-index:20080;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(4,17,15,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)
+}
+#jmatOv[hidden]{display:none!important}
+.jmat-sheet{
+  width:100%;max-width:560px;max-height:86vh;display:flex;flex-direction:column;
+  background:#FBF8F1;border-top:1.5px solid rgba(212,175,55,.75);border-radius:18px 18px 0 0;
+  overflow:hidden;box-shadow:0 -18px 46px -18px rgba(3,20,17,.9);font-family:inherit;color:#1B241F
+}
+.jmat-hd{
+  flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:13px 14px 11px;
+  background:linear-gradient(140deg,#0B3229,#0D3B34 58%,#16564A);color:#F6EFD8;
+  border-bottom:1px solid rgba(212,175,55,.45)
+}
+.jmat-hd .ico{font-size:19px;line-height:1}
+.jmat-hd b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.4px;color:#FFF0BE}
+.jmat-hd small{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#CFE0D6;line-height:1.4}
+.jmat-x{
+  margin-left:auto;flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.13);color:#fff;font-size:12px;font-weight:900;cursor:pointer;font-family:inherit
+}
+.jmat-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 13px calc(18px + env(safe-area-inset-bottom))}
+.jmat-note{margin:8px 0 0;font-size:10.5px;font-weight:700;color:#7E7A6D;line-height:1.6}
+.jmat-note b{color:#0B6B4F}
+
+/* ── 매물함(보기 모드) ── */
+.jmat-modes{display:flex;flex-direction:column;gap:6px}
+.jmat-mode{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;cursor:pointer;font-family:inherit;
+  border:1.5px solid #E3DAC6;background:#fff;border-radius:12px;padding:10px 12px;color:#1B241F
+}
+.jmat-mode:active{transform:translateY(1px)}
+.jmat-mode .mi{font-size:15px;flex:0 0 auto;width:20px;text-align:center;line-height:1}
+.jmat-mode .mt{flex:1 1 auto;min-width:0;font-size:13px;font-weight:900;letter-spacing:-.3px;color:#0D3B34}
+.jmat-mode .mn{
+  flex:0 0 auto;font-size:11.5px;font-weight:900;color:#7A5C15;background:#F7EDD2;
+  border:1px solid #E7D6A8;border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums
+}
+.jmat-mode.on{background:linear-gradient(135deg,#0D3B34,#155A4C);border-color:#D4AF37}
+.jmat-mode.on .mt{color:#FFE28A}
+.jmat-mode.on .mn{background:rgba(255,255,255,.16);border-color:rgba(212,175,55,.7);color:#FFF0BE}
+.jmat-row{display:flex;gap:7px;margin-top:10px}
+.jmat-btn{
+  flex:1 1 0;min-width:0;border:1.5px solid #DCCFAE;background:#fff;color:#0D3B34;cursor:pointer;font-family:inherit;
+  font-size:12px;font-weight:900;border-radius:11px;padding:10px 8px;letter-spacing:-.3px;white-space:nowrap
+}
+.jmat-btn:active{transform:translateY(1px)}
+.jmat-btn.gold{background:linear-gradient(180deg,#F5E7B4,#D4AF37);border-color:#C9A94A;color:#0A302B}
+.jmat-btn.dark{background:linear-gradient(180deg,#155A4C,#0B322A);border-color:#0B322A;color:#FFF0BE}
+
+/* ── 찾기 ── */
+.jmat-find{display:flex;gap:7px}
+.jmat-find input{
+  flex:1 1 auto;min-width:0;border:1.5px solid #E0D8C6;border-radius:11px;padding:11px;
+  font-family:inherit;font-size:13px;font-weight:800;background:#fff;color:#1B241F
+}
+.jmat-find input:focus{outline:none;border-color:#0D3B34}
+.jmat-find .go{flex:0 0 auto;border:0;border-radius:11px;padding:0 14px;background:linear-gradient(180deg,#155A4C,#0B322A);color:#FFEFC2;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+.jmat-hint{margin:9px 0 0;font-size:11.5px;font-weight:800;color:#5B6157;line-height:1.6}
+.jmat-hint b{color:#A8433C}
+.jmat-res{margin-top:9px;border:1px solid #E7DFCC;border-radius:12px;background:#fff;max-height:38vh;overflow-y:auto}
+.jmat-res .r{
+  display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #F1EAD9;background:#fff;
+  padding:9px 11px;cursor:pointer;font-family:inherit
+}
+.jmat-res .r:last-child{border-bottom:0}
+.jmat-res .r b{display:block;font-size:12.5px;font-weight:900;color:#0D3B34;letter-spacing:-.3px}
+.jmat-res .r i{display:block;font-style:normal;margin-top:2px;font-size:11px;font-weight:800;color:#7A7568}
+.jmat-res .r em{display:block;font-style:normal;margin-top:3px;font-size:11px;font-weight:800;color:#7A5C15}
+.jmat-res .none{padding:14px;text-align:center;font-size:12px;font-weight:800;color:#7A7568}
+
+/* ── 설정 ── */
+.jmat-set{display:flex;flex-direction:column;gap:6px}
+.jmat-srow{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;font-family:inherit;
+  border:1.5px solid #E3DAC6;background:#fff;border-radius:12px;padding:10px 11px;color:#1B241F
+}
+.jmat-srow .st{flex:1 1 auto;min-width:0}
+.jmat-srow .st b{display:block;font-size:12.8px;font-weight:900;color:#0D3B34;letter-spacing:-.3px;line-height:1.35}
+.jmat-srow .st i{display:block;font-style:normal;margin-top:2px;font-size:10.5px;font-weight:700;color:#7A7568;line-height:1.45}
+.jmat-sw{
+  flex:0 0 auto;width:44px;height:26px;border-radius:999px;border:1.5px solid #D9CFB8;background:#EFE7D6;position:relative;
+  transition:background .16s,border-color .16s
+}
+.jmat-sw::after{
+  content:"";position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(8,41,35,.35);transition:left .16s
+}
+.jmat-srow.on{border-color:#0D3B34;background:#F4F8F5}
+.jmat-srow.on .jmat-sw{background:#0D3B34;border-color:#0D3B34}
+.jmat-srow.on .jmat-sw::after{left:21px;background:#F5E3AB}
+.jmat-bk{margin-top:12px;border:1.5px solid #E3DAC6;border-radius:12px;background:#fff;padding:11px}
+.jmat-bk h4{margin:0 0 3px;font-size:12.8px;font-weight:900;color:#0D3B34;letter-spacing:-.3px}
+.jmat-bk p{margin:0 0 8px;font-size:10.5px;font-weight:700;color:#7A7568;line-height:1.5}
+.jmat-bk textarea{
+  width:100%;min-height:78px;border:1.5px solid #E0D8C6;border-radius:10px;padding:8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,'Malgun Gothic',monospace;font-size:10.5px;line-height:1.5;
+  background:#FFFDF8;color:#1B241F;resize:vertical
+}
+.jmat-bk .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.jmat-bk .grid2 .jmat-btn{font-size:11.5px;padding:9px 6px}
+.jmat-file{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;width:100%}
+.jmat-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* ── 카드 상태 칩 ── */
+.jmat-mark{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.jmat-chip{
+  display:inline-flex;align-items:center;gap:3px;border:1px solid #E3D9C2;background:#FFFDF7;color:#5C6157;
+  border-radius:999px;padding:3px 8px;font-family:inherit;font-size:10.5px;font-weight:900;letter-spacing:-.2px;
+  cursor:pointer;line-height:1.25;white-space:nowrap
+}
+.jmat-chip:active{transform:translateY(1px)}
+.jmat-chip.on{background:linear-gradient(135deg,#0D3B34,#155A4C);border-color:#D4AF37;color:#FFE28A}
+.jmat-chip[data-jmat-f="q"].on{background:linear-gradient(135deg,#A8423A,#C85A53);border-color:#E06D5A;color:#fff}
+.jmat-chip[data-jmat-f="d"].on{background:linear-gradient(135deg,#0B6B4F,#0F8A64);border-color:#12A66F;color:#EAFFF6}
+
+/* ── 카드 핵심 스펙 / 메모 ── */
+.jmat-spec{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 2px}
+.jmat-spec[hidden]{display:none!important}
+.jmat-spec span{
+  font-size:10.5px;font-weight:800;color:#3E4B44;background:#F3EEE1;border:1px solid #E6DDC8;
+  border-radius:7px;padding:2px 7px;line-height:1.4;white-space:nowrap
+}
+.jmat-spec span b{color:#0D3B34;font-weight:900}
+.jmat-spec span.w{white-space:normal;max-width:100%;word-break:keep-all}
+.jmat-memo{
+  margin:5px 0 2px;padding:7px 9px;border-radius:10px;background:#FFF7E2;border:1px dashed #E0C97E;
+  color:#5B4A14;font-size:11.5px;font-weight:800;line-height:1.5;cursor:pointer;word-break:keep-all
+}
+.jmat-memo[hidden]{display:none!important}
+.jmat-memo b{color:#8A6A1E}
+.jmat-edit{margin:6px 0 4px}
+.jmat-edit textarea{
+  width:100%;min-height:56px;border:1.5px solid #E0D8C6;border-radius:10px;padding:8px;
+  font-family:inherit;font-size:12px;font-weight:700;background:#fff;color:#1B241F;resize:vertical
+}
+.jmat-edit .row{display:flex;gap:6px;margin-top:5px}
+.jmat-edit .row button{
+  flex:1 1 0;border:1.5px solid #DCCFAE;background:#fff;color:#0D3B34;border-radius:9px;padding:7px 6px;
+  font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer
+}
+.jmat-edit .row button.pri{background:linear-gradient(180deg,#155A4C,#0B322A);border-color:#0B322A;color:#FFF0BE}
+
+/* ── 카드 상태 강조 ── */
+.lcard.jmat-star{box-shadow:inset 3px 0 0 #D4AF37}
+.lcard.jmat-done{box-shadow:inset 3px 0 0 #0F8A64}
+.lcard.jmat-star.jmat-done{box-shadow:inset 3px 0 0 #D4AF37,inset 6px 0 0 #0F8A64}
+
+/* ── 찾기 결과에서 이동한 카드 강조 ── */
+.lcard.jmat-flash{animation:jmatFlash 1.7s ease}
+@keyframes jmatFlash{0%{box-shadow:0 0 0 3px rgba(212,175,55,.9)}70%{box-shadow:0 0 0 3px rgba(212,175,55,.45)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}
+
+/* ── 보기 모드로 가려진 카드 · 빈 안내 ── */
+.jmat-hide{display:none!important}
+.jmat-empty{
+  grid-column:1/-1;background:#fff;border:1px dashed #D9CFB8;border-radius:14px;padding:22px 16px;
+  text-align:center;color:#6B6A60;font-size:12.5px;font-weight:800;line-height:1.6
+}
+.jmat-empty b{display:block;font-size:13.5px;color:#0D3B34;margin-bottom:4px}
+.jmat-empty button{
+  margin-top:9px;border:1.5px solid #DCCFAE;background:#FFFDF7;color:#0D3B34;border-radius:999px;
+  padding:7px 13px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer
+}
+
+/* ── 한 화면 많이 보기 (좁은 줄간격) ── */
+body.jmat-compact .grid{gap:8px}
+body.jmat-compact .lcard{padding:11px;gap:7px;border-radius:12px}
+body.jmat-compact .lgal{margin:-11px -11px 8px}
+body.jmat-compact .ltop{gap:4px}
+body.jmat-compact .ltitle{font-size:14px;margin:3px 0 1px;line-height:1.3}
+body.jmat-compact .lprice{font-size:16.5px;margin-bottom:3px}
+body.jmat-compact .lspec{font-size:12px}
+body.jmat-compact .lawbox{padding:6px 8px!important;gap:3px!important;font-size:10.5px!important}
+body.jmat-compact .lsrc{font-size:10px;margin-top:3px}
+body.jmat-compact .ltools,body.jmat-compact .lactions{gap:5px;padding-top:6px;margin-top:5px}
+body.jmat-compact .lbtn{font-size:11.5px;padding:7px 5px}
+body.jmat-compact .jmat-mark{margin-bottom:4px}
+body.jmat-compact .jmat-chip{font-size:10px;padding:2px 7px}
+
+/* ── 태블릿·가로 2열 보기 ── */
+body.jmat-wide #listingGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+body.jmat-wide .lcard{padding:11px}
+body.jmat-wide .lgal{margin:-11px -11px 8px}
+body.jmat-wide .ltitle{font-size:13.5px;line-height:1.3}
+body.jmat-wide .lprice{font-size:16.5px}
+body.jmat-wide .lspec{font-size:11.5px}
+body.jmat-wide .lbtn{font-size:11px;padding:7px 4px}
+body.jmat-wide .lactions{grid-template-columns:1fr!important}
+body.jmat-wide .jmat-chip{font-size:10px;padding:2px 6px}
+body.jmat-wide .lawbox{font-size:10.5px!important;padding:6px 7px!important}
+
+/* ── 손님 화면 모드 (내 메모·체크 숨김) ── */
+body.jmat-guest .jmat-mark,
+body.jmat-guest .jmat-memo,
+body.jmat-guest .jmat-edit,
+body.jmat-guest .jmat-spec{display:none!important}
+body.jmat-guest .lcard.jmat-star,
+body.jmat-guest .lcard.jmat-done,
+body.jmat-guest .lcard.jmat-star.jmat-done{box-shadow:none}
+
+/* ── 야간 상담 모드 (다크) ── */
+body.jmat-dark{
+  --bg:#101815;--card:#16241F;--ink:#E7EFEA;--muted:#9FB4AA;--line:#2B3B34;
+  background:#101815;color:#E7EFEA
+}
+body.jmat-dark .topbar{background:rgba(6,20,17,.97)}
+body.jmat-dark .filter-box,
+body.jmat-dark .lcard,
+body.jmat-dark .empty,
+body.jmat-dark .saju-panel{background:#16241F;border-color:#2B3B34;color:#E7EFEA}
+body.jmat-dark .lcard:hover{border-color:#D4AF37}
+body.jmat-dark .ltitle,
+body.jmat-dark .lprice,
+body.jmat-dark .section h2,
+body.jmat-dark .sp-head h2{color:#F3F8F4}
+body.jmat-dark .lspec,
+body.jmat-dark .b-date,
+body.jmat-dark .ds-hint{color:#A9BFB4}
+body.jmat-dark .b-area{background:#22332B;color:#CFE0D6}
+body.jmat-dark .search-input{background:#16241F;border-color:#2B3B34;color:#E7EFEA}
+body.jmat-dark .chip{background:#1B2B25;color:#CFE0D6;border-color:#2B3B34}
+body.jmat-dark .chip.active{background:linear-gradient(135deg,#0D3B34,#155A4C);color:#FFE28A;border-color:#D4AF37}
+body.jmat-dark .chip.qt{background:#16241F;border-color:#2B3B34;color:#CFE0D6}
+body.jmat-dark .lawbox{background:#132019;border-color:#2B3B34;color:#CFE0D6}
+body.jmat-dark .lawbox em{color:#8FA79C}
+body.jmat-dark .lsrc{color:#8FA79C}
+body.jmat-dark .ltool{background:#1B2B25;border-color:#3E5248;color:#FFE28A}
+body.jmat-dark .lbtn-tel{background:#22332B;color:#E7EFEA}
+body.jmat-dark .lbtn-inq{background:#0D3B34;color:#FFF0BE}
+body.jmat-dark .dock{background:rgba(10,24,20,.97);border-top-color:#2B3B34}
+body.jmat-dark footer{background:#0A1512}
+body.jmat-dark .jmat-sheet{background:#121E1A;color:#E7EFEA}
+body.jmat-dark .jmat-mode,
+body.jmat-dark .jmat-srow,
+body.jmat-dark .jmat-res,
+body.jmat-dark .jmat-bk{background:#182722;border-color:#2E403A;color:#E7EFEA}
+body.jmat-dark .jmat-mode .mt,
+body.jmat-dark .jmat-srow .st b,
+body.jmat-dark .jmat-bk h4{color:#F3F8F4}
+body.jmat-dark .jmat-mode .mn{background:#26372F;border-color:#3E5248;color:#FFE28A}
+body.jmat-dark .jmat-srow.on{background:#1E332B;border-color:#D4AF37}
+body.jmat-dark .jmat-res .r{background:#182722;border-color:#2E403A}
+body.jmat-dark .jmat-res .r b{color:#FFE9A8}
+body.jmat-dark .jmat-bk textarea,body.jmat-dark .jmat-find input,body.jmat-dark .jmat-edit textarea{background:#0F1A16;border-color:#2E403A;color:#E7EFEA}
+body.jmat-dark .jmat-btn{background:#1B2B25;border-color:#3E5248;color:#E7EFEA}
+body.jmat-dark .jmat-btn.gold{background:linear-gradient(180deg,#F5E7B4,#D4AF37);color:#0A302B;border-color:#C9A94A}
+body.jmat-dark .jmat-empty{background:#16241F;border-color:#2E403A;color:#A9BFB4}
+body.jmat-dark .jmat-empty b{color:#FFE9A8}
