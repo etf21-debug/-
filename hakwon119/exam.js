@@ -237,6 +237,7 @@
       if(rec && rec.kdf && rec.ct){
         vault.exists = true; vault.locked = true; vault.rec = rec; vault.updatedAt = rec.updatedAt || '';
         vault.kdfMeta = { iterations: Math.max(150000, +rec.kdf.iterations||VAULT.KDF_ITER), salt: rec.kdf.salt };
+        sec.lastLockAt = new Date().toISOString(); saveSec();   /* 페이지를 열면 잠금 상태로 시작 → 마지막 잠금 시각 기록 */
         try{ legacyLeftover = !!localStorage.getItem(LS_KEY); }catch(e){}
       }else{
         vault.exists = false; vault.locked = false;
