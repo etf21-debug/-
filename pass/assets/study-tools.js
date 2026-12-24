@@ -191,7 +191,7 @@
     d.setAttribute('aria-label', '기출 PASS 학습 도구 — 풀이 설정·검색·맞춤 출제·메모·다크');
     d.innerHTML =
       '<button type="button" class="pst-dock-btn toggle" data-pst-dock="mini" aria-label="학습 도구 접기·펼치기">🧰</button>' +
-      '<button type="button" class="pst-dock-btn" data-pst-dock="settings" aria-label="학습 설정 7종"><span>⚙️</span><small>설정</small></button>' +
+      '<button type="button" class="pst-dock-btn" data-pst-dock="settings" aria-label="풀이 설정 7종"><span>⚙️</span><small>설정</small></button>' +
       '<button type="button" class="pst-dock-btn" data-pst-dock="modes" aria-label="맞춤 출제 13종"><span>🎯</span><small>출제</small></button>' +
       '<button type="button" class="pst-dock-btn" data-pst-dock="search" aria-label="키워드 검색"><span>🔎</span><small>검색</small></button>' +
       '<button type="button" class="pst-dock-btn" data-pst-dock="board" aria-label="내 기록 모아보기"><span>📝</span><small>모아</small></button>' +
@@ -262,7 +262,7 @@
   ];
   function paintSettings() {
     sheetHead('⚙️ <em>풀이 설정</em> 7종', '나에게 맞는 학습 환경을 한 곳에서 — 설정은 이 기기에 자동 저장됩니다.');
-    var h = '<div class="pst-set-list" role="group" aria-label="학습 설정 7종">';
+    var h = '<div class="pst-set-list" role="group" aria-label="풀이 설정 7종">';
     SET_ROWS.forEach(function (r) {
       var on = !!SET[r.k];
       h += '<button type="button" class="pst-set-row" role="checkbox" aria-checked="' + on + '" data-pst-set="' + r.k + '">' +
@@ -904,10 +904,8 @@
     } catch (e) {}
     scheduleDecorate();
     loadMeta();
-    // 인덱스는 화면이 한가해진 뒤 미리 받아 둡니다(검색·맞춤 출제 즉시 반응)
-    var warm = function () { loadSI().then(function () { scheduleDecorate(); }); };
-    if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 4000 });
-    else setTimeout(warm, 1500);
+    // 인덱스는 첫 화면이 뜬 뒤 미리 받아 둡니다(검색·맞춤 출제 즉시 반응)
+    setTimeout(function () { loadSI().then(function () { scheduleDecorate(); }); }, 1200);
   }
 
   window.PassStudyTools = {
