@@ -370,7 +370,7 @@
     try {
       decorateAll();
       var n = filterCards();
-      var cap = Math.max(0, Math.min(opts.cap == null ? 20 : opts.cap, 30));
+      var cap = Math.max(0, Math.min(opts.cap == null ? 12 : opts.cap, 30));
       var t = 0;
       while (opts.load && n === 0 && cap > 0 && t < cap && hasMore()) {
         t++;
@@ -424,7 +424,7 @@
     }
   }
   function stateText() {
-    if (S.guest) return "손님 화면";
+    if (S.guest) return "";
     if (q) return "찾기 " + searchCount();
     if (mode() === "all") return "";
     var m = MODE_BY[mode()];
