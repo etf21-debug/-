@@ -426,7 +426,7 @@
   }
 
   /* ---------- tabs ---------- */
-  function activateTab(name) {
+  function activateTab(name, fromClick) {
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) {
       var on = tabs[i].getAttribute('data-tab') === name;
@@ -440,6 +440,13 @@
       el.classList.toggle('is-active', show);
       el.hidden = !show;
     });
+    if (fromClick) {
+      var tabsEl = document.querySelector('.tabs');
+      var top = tabsEl ? tabsEl.offsetTop - (window.innerWidth <= 520 ? 57 : 63) - 6 : 0;
+      if (window.scrollY > top) {
+        try { window.scrollTo({ top: top, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, top); }
+      }
+    }
   }
 
   /* ---------- bindings ---------- */
@@ -495,7 +502,7 @@
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) {
       (function (t) {
-        t.addEventListener('click', function () { activateTab(t.getAttribute('data-tab')); });
+        t.addEventListener('click', function () { activateTab(t.getAttribute('data-tab'), true); });
       })(tabs[i]);
     }
   }
