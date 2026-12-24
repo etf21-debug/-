@@ -457,6 +457,7 @@ function titleForPlan(plan){
 function showScreen(name){
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'scr-' + name));
 }
+function jumpTop(){ try { window.scrollTo({ top:0, left:0, behavior:'instant' }); } catch(e){ try { window.scrollTo(0, 0); } catch(e2){} } }
 
 /* ---------- setup ---------- */
 function modeBtnHTML(m){
@@ -557,7 +558,7 @@ function beginQuiz(items, meta){
   showScreen('quiz');
   renderQuiz();
   startTimer();
-  window.scrollTo(0, 0);
+  jumpTop();
 }
 
 /* ---------- badges ---------- */
@@ -653,7 +654,7 @@ function doSubmit(){
   LAST = { items:CUR.items, picks:Object.assign({}, CUR.picks), results:results, elapsedSec:elapsed, dateStr:dateStr, meta:CUR.meta, wrongCount:wrongCount, noteCount:Object.keys(st.w).length };
   renderResult();
   showScreen('result');
-  window.scrollTo(0, 0);
+  jumpTop();
 }
 function renderResult(){
   const L = LAST; if (!L) return;
@@ -752,7 +753,7 @@ document.addEventListener('click', function(e){
   else if (act === 'submit') trySubmit();
   else if (act === 'retry-wrong') retryWrongFromLast();
   else if (act === 'new-set') newSetSameConfig(actEl);
-  else if (act === 'to-setup'){ stopTimer(); showScreen('setup'); renderSetup(); window.scrollTo(0, 0); }
+  else if (act === 'to-setup'){ stopTimer(); showScreen('setup'); renderSetup(); jumpTop(); }
 });
 document.addEventListener('change', function(e){
   const t = e.target;
