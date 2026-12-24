@@ -177,6 +177,7 @@ details.unit-box[open] summary::after{content:"▴"}
 .q-head .qno{color:var(--gold);font-weight:900;font-size:12.5px}
 .q-head .qsrc{margin-left:auto;color:#C9DCD5;font-size:10.5px;font-weight:700;text-align:right}
 .q-head .qunit{color:#FEF3C7;background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.4);border-radius:999px;padding:2px 7px;font-size:10.5px}
+.q-head .qyear{display:inline-flex;align-items:center;background:linear-gradient(135deg,#F8E38E 0%,#E9CA63 35%,#D4AF37 68%,#BD9224 100%);color:#241C00;border:1px solid #9B7412;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;line-height:1.5}
 .q-head .qlaw{color:#FFD9D4;background:rgba(200,90,83,.28);border:1px solid rgba(243,201,195,.5);border-radius:999px;padding:2px 7px;font-size:10.5px}
 .q-body{padding:12px 12px 4px}
 .q-stem{font-size:14.5px;font-weight:800;line-height:1.62;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
@@ -558,7 +559,10 @@ function renderRound(){
 
 /* ---------- question renderer ---------- */
 function qHeadHTML(q, showAnswer){
-  return '<div class="q-head"><span class="qno">' + pad2(q.subjectNo) + '</span><span>번</span><span class="qunit">' + esc(q.unitName || '') + '</span>' +
+  const sy = Number(q.sourceExam || q.exam || 0);
+  return '<div class="q-head"><span class="qno">' + pad2(q.subjectNo) + '</span><span>번</span>' +
+    (sy ? '<span class="qyear">' + (1989 + sy) + '년 · 제' + sy + '회</span>' : '') +
+    '<span class="qunit">' + esc(q.unitName || '') + '</span>' +
     (q.lawUpdate ? '<span class="qlaw">◆ 개정법령 체크</span>' : '') +
     '<span class="qsrc">원본 ' + esc(q.sourceLabel || ('제' + q.sourceExam + '회 ' + q.sourceNo + '번')) + '</span></div>';
 }

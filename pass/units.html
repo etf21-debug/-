@@ -348,6 +348,50 @@ details.unit-box[open] summary::after{content:"▴"}
 .pbadge.p2{background:#FFF1DD;color:#8A4B08;border:1px solid #EFC78D}
 .part-tabs{margin:12px 14px 0}
 .area-sub .pbadge{margin-right:4px}
+
+/* ===== 2026-12-24 출제 연도·회차 · 과목·단원 배지 & 연도별 분포/필터 ===== */
+.q-head .qyear{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(135deg,#F8E38E 0%,#E9CA63 35%,#D4AF37 68%,#BD9224 100%);color:#241C00;border:1px solid #9B7412;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;line-height:1.5}
+.q-head .qsubjunit{display:inline-flex;align-items:center;gap:3px;max-width:100%;background:rgba(255,255,255,.10);border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:900;color:#FFFFFF;white-space:normal;line-height:1.45}
+.q-head .qsubjunit b{color:#9FE7CC;font-weight:900}
+
+/* 홈 연도 필터 */
+.year-bar{margin:12px 14px 0;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:11px 12px 12px}
+.yb-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.yb-head b{font-size:13px;font-weight:900;color:var(--em-900);letter-spacing:-.01em}
+.yb-head span{font-size:10.5px;font-weight:800;color:var(--muted)}
+.yb-chips{display:flex;flex-wrap:wrap;gap:5px}
+.ychip{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);background:var(--paper-2);border-radius:999px;padding:5px 9px;font-size:11.5px;font-weight:900;color:var(--ink-2);cursor:pointer;white-space:nowrap;min-height:32px;line-height:1.35}
+.ychip small{font-size:9.5px;font-weight:800;color:var(--muted);margin-left:2px}
+.ychip.on{border-color:var(--gold-2);background:var(--gold-bg);color:#5A4300;box-shadow:0 0 0 2px rgba(212,175,55,.18)}
+.ychip.on small{color:#7A5A05}
+.ychip.rec{border-color:#A6DCC5;background:#F1FAF6;color:#0A6B4A}
+.ychip.rec.on{background:linear-gradient(135deg,#F8E38E 0%,#E9CA63 35%,#D4AF37 68%,#BD9224 100%);color:#241C00;border-color:#9B7412;box-shadow:0 0 0 2px rgba(212,175,55,.18)}
+.ychip.rec.on small{color:#5A4300}
+.ychip:active{transform:scale(.97)}
+.yb-note{font-size:10.5px;color:var(--muted);font-weight:700;margin-top:6px;line-height:1.5}
+
+/* 단원 행 연도 분포 */
+.unit-years{display:flex;align-items:center;gap:6px;margin-top:4px}
+.unit-dist{display:flex;align-items:flex-end;gap:2px;height:16px;flex:0 0 112px;width:112px}
+.unit-dist i{display:block;flex:1 1 0;min-width:0;border-radius:2px 2px 0 0;background:#D5E5DE}
+.unit-dist i.hi{background:var(--gold-2)}
+.unit-dist-lab{font-size:9.5px;font-weight:800;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.unit-row.zero{opacity:.55}
+.unit-row.zero .unit-go{color:var(--muted)}
+
+/* 단원 상세 연도 분포 */
+.uh-dist{font-size:11.5px;color:#D3E3DD;margin:7px 0 0;line-height:1.55}
+.uh-dist b{color:#FEF3C7}
+.uh-dist .uh-recent{color:#9FE7CC;font-weight:800}
+.uh-label{font-size:10.5px;font-weight:900;color:#FEF3C7;margin:9px 0 0}
+.round-chips button.rchip{cursor:pointer;border:1.5px solid rgba(255,255,255,.55);background:#fff;color:var(--em-900);font-size:11px;font-weight:900;border-radius:999px;padding:4px 9px;white-space:nowrap;min-height:32px;font-family:inherit;line-height:1.3}
+.round-chips button.rchip small{font-weight:800;color:var(--muted);margin-left:2px}
+.round-chips button.rchip.on{background:linear-gradient(135deg,#F8E38E 0%,#E9CA63 35%,#D4AF37 68%,#BD9224 100%);color:#241C00;border-color:#9B7412;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.round-chips button.rchip.on small{color:#5A4300}
+.round-chips button.rchip.rec{border-color:#A6DCC5;background:#EAF7F1;color:#0A6B4A}
+.round-chips button.rchip.rec.on{background:linear-gradient(135deg,#F8E38E 0%,#E9CA63 35%,#D4AF37 68%,#BD9224 100%);color:#241C00;border-color:#9B7412}
+.round-chips span.rchip.zero{opacity:.45}
+.round-chips button.rchip:active{transform:scale(.97)}
 </style>
 <script src="assets/result-bar.js?v=resbar1224" defer></script>
 <!-- 🛡️ 기출 PASS 공용 보안 가드 (2026-12-24) — 복사·드래그·단축키 차단, 공식 [복사] 버튼 정상 허용, 인쇄 워터마크 -->
@@ -401,6 +445,36 @@ let QZ = null;                        // quiz state
 const PART_KEY = 'wangpro_pass_units_part_v1';
 let PART = (function(){ try{ const v = sessionStorage.getItem(PART_KEY); return (v === '1' || v === '2') ? v : 'all'; }catch(e){ return 'all'; } })();
 function areaPart(a){ const g = String((a && a.group) || ''); return g.indexOf('1차') === 0 ? '1' : (g.indexOf('2차') === 0 ? '2' : ''); }
+/* ---------- 출제 연도·회차 도우미 (2026-12-24) ----------
+ * 회차↔연도 매핑은 data/exams.json(제37회=2026년 … 제23회=2012년)과 일치합니다: 연도 = 1989 + 회차 */
+const YEAR_KEY = 'wangpro_pass_units_year_v1';
+let YEAR = (function(){ try{ const v = String(sessionStorage.getItem(YEAR_KEY) || 'all'); if (v === '5y') return '5y'; if (/^\d+$/.test(v) && Number(v) >= 23 && Number(v) <= 37) return v; }catch(e){} return 'all'; })();
+const ROUND_MIN = 23, ROUND_MAX = 37, RECENT5_MIN = 33;   // 최근 5년 = 제37~33회 (2026~2022년)
+const ROUNDS_DESC = []; for (let r = ROUND_MAX; r >= ROUND_MIN; r--) ROUNDS_DESC.push(r);
+const ROUNDS_ASC = ROUNDS_DESC.slice().reverse();
+function roundYear(r){ r = Number(r); return (r >= ROUND_MIN && r <= ROUND_MAX) ? 1989 + r : 0; }
+function yearRoundLabel(r){ r = Number(r); const y = roundYear(r); return (y ? y + '년 · ' : '') + '제' + r + '회'; }
+function roundInScope(r, scope){ r = Number(r); if (scope === 'all') return true; if (scope === '5y') return r >= RECENT5_MIN; return r === Number(scope); }
+function scopeName(scope){ if (scope === 'all') return '전체 15개년'; if (scope === '5y') return '최근 5년(2022~2026)'; const r = Number(scope); return yearRoundLabel(r); }
+function scopeShort(scope){ if (scope === 'all') return '15개년'; if (scope === '5y') return '최근 5년'; return roundYear(scope) + '년'; }
+function countInScope(byRound, scope){ const br = byRound || {}; if (scope === 'all'){ let s = 0; for (const k in br) s += br[k] || 0; return s; } if (scope === '5y'){ let s = 0; for (const k in br) if (Number(k) >= RECENT5_MIN) s += br[k] || 0; return s; } return br[scope] || 0; }
+function setYear(v){
+  v = (v === '5y' || (/^\d+$/.test(String(v)) && Number(v) >= ROUND_MIN && Number(v) <= ROUND_MAX)) ? String(v) : 'all';
+  if (v === YEAR) return;
+  YEAR = v;
+  try{ sessionStorage.setItem(YEAR_KEY, YEAR); }catch(e){}
+  const y = window.scrollY;
+  renderHome();
+  requestAnimationFrame(() => window.scrollTo(0, y));
+  toast(YEAR === 'all' ? '전체 15개년 기준으로 다시 집계했어요' : scopeShort(YEAR) + ' 기준으로 다시 집계했어요', 1700);
+}
+function setRange(v){
+  if (!CUR) return;
+  CUR.range = String(v);
+  const sel = $('#rangeSel'); if (sel && sel.value !== CUR.range) sel.value = CUR.range;
+  document.querySelectorAll('[data-act="set-range"]').forEach(b => { const on = b.getAttribute('data-range') === CUR.range; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  updateSummary();
+}
 function setPart(p){
   p = (p === '1' || p === '2') ? p : 'all';
   if (p === PART) return;
@@ -435,31 +509,56 @@ function renderHome(){
   const p1Areas = allAreas.filter(x => x.part === '1');
   const p2Areas = allAreas.filter(x => x.part === '2');
   const shown = PART === 'all' ? allAreas : allAreas.filter(x => x.part === PART);
-  const shownQ = sumCount(shown);
+  const shownAllQ = sumCount(shown);
   const shownUnits = shown.reduce((s, x) => s + x.unitN, 0);
   const partName = PART === 'all' ? '전체' : PART + '차';
-  const baseTotal = PART === 'all' ? total : shownQ;
+  // 출제 연도 필터(YEAR: all | 5y | 회차) 기준 집계
+  const roundTotals = {}; ROUNDS_DESC.forEach(r => roundTotals[r] = 0);
+  let shownQ = 0;
+  shown.forEach(x => x.units.forEach(u => { const br = (unitById[u.id] || {}).byRound || {}; ROUNDS_DESC.forEach(r => roundTotals[r] += br[r] || 0); shownQ += countInScope(br, YEAR); }));
+  const recent5Q = ROUNDS_DESC.reduce((s, r) => s + (r >= RECENT5_MIN ? roundTotals[r] : 0), 0);
+  const baseTotal = shownQ || 1;
+  const scopeLabel = scopeName(YEAR);
   const listLine = shown.map(x => esc(x.area.name) + ' ' + x.unitN + '단원').join(' · ');
   const tabsHTML = [['all','전체',allAreas.length + '과목 · ' + total.toLocaleString() + '문항'],
                     ['1','1차',p1Areas.length + '과목 · ' + sumCount(p1Areas).toLocaleString() + '문항'],
                     ['2','2차',p2Areas.length + '과목 · ' + sumCount(p2Areas).toLocaleString() + '문항']]
     .map(([p, label, sub]) => '<button type="button" class="pt-btn' + (PART === p ? ' on' : '') + '" role="tab" aria-selected="' + (PART === p) + '" data-act="set-part" data-part="' + p + '">' + label + '<small>' + sub + '</small></button>').join('');
+  const yrChips = '<button type="button" class="ychip' + (YEAR === 'all' ? ' on' : '') + '" data-act="set-year" data-year="all" aria-pressed="' + (YEAR === 'all') + '">전체 15개년 <small>' + shownAllQ.toLocaleString() + '문항</small></button>' +
+    '<button type="button" class="ychip rec' + (YEAR === '5y' ? ' on' : '') + '" data-act="set-year" data-year="5y" aria-pressed="' + (YEAR === '5y') + '">최근 5년 <small>2022~2026 · ' + recent5Q.toLocaleString() + '</small></button>' +
+    ROUNDS_DESC.map(r => '<button type="button" class="ychip' + (String(YEAR) === String(r) ? ' on' : '') + '" data-act="set-year" data-year="' + r + '" aria-pressed="' + (String(YEAR) === String(r)) + '">' + roundYear(r) + ' <small>제' + r + '회 · ' + roundTotals[r] + '</small></button>').join('');
+  const yearBarHTML =
+    '<div class="year-bar" id="yearBar" role="group" aria-label="출제 연도 필터">' +
+      '<div class="yb-head"><b>📅 출제 연도 필터</b><span>' + (YEAR === 'all' ? '전체 15개년(2012~2026)' : scopeLabel + '만 보기') + ' · 연도를 누르면 그 해 기준으로 집계</span></div>' +
+      '<div class="yb-chips">' + yrChips + '</div>' +
+      '<div class="yb-note">연도를 고르면 단원별 문항 수·분포가 그 해 기준으로 바뀌고, 단원을 열면 그 해 문제만 골라 풉니다. ‘최근 5년’ = 제37~33회(2026~2022년).</div>' +
+    '</div>';
   let areaHTML = '';
   shown.forEach(x => {
     const a = x.area;
     const units = x.units;
-    const areaTotal = x.count;
+    const areaTotal = units.reduce((s, u) => s + countInScope((unitById[u.id] || {}).byRound, YEAR), 0);
     areaHTML += '<article class="area-card" id="area-' + a.id + '" data-part="' + x.part + '">' +
-      '<div class="area-head"><span class="area-ic">' + esc(a.icon || '📚') + '</span><div class="area-main"><div class="area-name">' + esc(a.name) + '</div><div class="area-sub">' + (x.part ? '<span class="pbadge p' + x.part + '">' + esc(a.group) + '</span> ' : '') + esc(a.period) + ' · ' + units.length + '개 세부 단원</div></div><span class="area-cnt">' + areaTotal + '문항</span></div>';
+      '<div class="area-head"><span class="area-ic">' + esc(a.icon || '📚') + '</span><div class="area-main"><div class="area-name">' + esc(a.name) + '</div><div class="area-sub">' + (x.part ? '<span class="pbadge p' + x.part + '">' + esc(a.group) + '</span> ' : '') + esc(a.period) + ' · ' + units.length + '개 세부 단원' + (YEAR === 'all' ? '' : ' · ' + esc(scopeShort(YEAR))) + '</div></div><span class="area-cnt">' + areaTotal + '문항</span></div>';
     units.forEach(u => {
       const info = unitById[u.id];
-      const pct = Math.max(4, Math.round(info.count / areaTotal * 100));
-      const share = (info.count / baseTotal * 100).toFixed(1);
-      areaHTML += '<button type="button" class="unit-row" data-act="open-unit" data-unit="' + u.id + '" aria-label="' + esc(u.name) + ' 단원 열기">' +
+      const br = info.byRound || {};
+      const uCount = countInScope(br, YEAR);
+      const pct = areaTotal ? Math.max(4, Math.round(uCount / areaTotal * 100)) : 4;
+      const share = (uCount / baseTotal * 100).toFixed(1);
+      const maxBr = Math.max(1, ...ROUNDS_DESC.map(r => br[r] || 0));
+      const dist = ROUNDS_ASC.map(r => { const c = br[r] || 0; const h = c ? Math.max(14, Math.round(c / maxBr * 100)) : 7; return '<i' + (YEAR !== 'all' && roundInScope(r, YEAR) ? ' class="hi"' : '') + ' style="height:' + h + '%" title="' + roundYear(r) + '년 제' + r + '회 ' + c + '문항"></i>'; }).join('');
+      const firstR = ROUNDS_ASC.find(r => br[r] > 0) || ROUND_MIN, lastR = ROUNDS_DESC.find(r => br[r] > 0) || ROUND_MAX;
+      const metaTxt = YEAR === 'all'
+        ? (roundYear(firstR) + '~' + roundYear(lastR) + ' · 15개년 ' + info.count + '문항 · ' + (PART === 'all' ? '전체의 ' : partName + '의 ') + share + '% · ' + ROUNDS_DESC.filter(r => br[r] > 0).length + '개 회차 출제')
+        : (uCount ? (scopeLabel + ' · ' + uCount + '문항 · ' + (PART === 'all' ? '전체의 ' : partName + '의 ') + share + '%') : (scopeLabel + ' · 0문항 — 이 해에는 출제되지 않았어요'));
+      const zero = YEAR !== 'all' && uCount === 0;
+      areaHTML += '<button type="button" class="unit-row' + (zero ? ' zero' : '') + '" data-act="open-unit" data-unit="' + u.id + '"' + (zero ? ' data-zero="1"' : '') + ' aria-label="' + esc(u.name) + (zero ? ' — 이 해 미출제' : ' 단원 열기') + '">' +
         '<span class="unit-idx">' + String(units.indexOf(u) + 1).padStart(2, '0') + '</span>' +
         '<span class="unit-main"><span class="unit-name">' + esc(u.name) + '</span><span class="unit-bar" style="display:block"><i style="width:' + pct + '%"></i></span>' +
-        '<span class="unit-meta">15개년 ' + info.count + '문항 · ' + (PART === 'all' ? '전체의 ' : partName + '의 ') + share + '% · ' + Object.keys(info.byRound || {}).filter(k => info.byRound[k] > 0).length + '개 회차 출제</span></span>' +
-        '<span class="unit-go">풀기 →</span></button>';
+        '<span class="unit-meta">' + metaTxt + '</span>' +
+        '<span class="unit-years"><span class="unit-dist" role="img" aria-label="2012~2026 연도별 출제 문항 수 막대">' + dist + '</span><span class="unit-dist-lab">2012 → 2026</span></span></span>' +
+        '<span class="unit-go">' + (zero ? '미출제' : '풀기 →') + '</span></button>';
     });
     areaHTML += '</article>';
   });
@@ -468,51 +567,65 @@ function renderHome(){
       '<span class="hero-kicker">Q-Net 공식 과목 체계 · 15개년(제37회~제23회) 3,000문항</span>' +
       '<h1>공인중개사 <em>단원별 문제풀이</em><br>Q-Net 공식 과목·단원 분류로 골라 풀기</h1>' +
       '<p class="hero-sub">15개년 기출 ' + total.toLocaleString() + '문항을 <b>' + (PART === 'all' ? (allAreas.length + '과목 · ' + unitCount + '개') : (partName + ' ' + shown.length + '과목 · ' + shownUnits + '개')) + ' 세부 단원</b>으로 분류했습니다. ' + listLine + ' — 단원별 문항 수 통계를 보고, <b>랜덤/순서</b>로 풀고 <b>즉시 채점</b>합니다.</p>' +
-      '<div class="hero-stats"><div class="hstat"><b id="heroQCount">' + shownQ.toLocaleString() + '</b>문항</div><div class="hstat"><b id="heroSubjCount">' + shown.length + '</b>과목</div><div class="hstat"><b id="heroUnitCount">' + shownUnits + '</b>세부 단원</div><div class="hstat"><b>15</b>개년</div><div class="hstat"><b>0원</b>무료</div></div>' +
-      '<p class="hero-tip">📝 제37회 200문항은 「❌ 틀린 지문 → ⭕ 옳은 지문」 변환 해설 적용 · 틀린 문제는 🔁 유사문제 5문항 집중풀기</p>' +
+      '<div class="hero-stats"><div class="hstat"><b id="heroQCount">' + shownQ.toLocaleString() + '</b>문항</div><div class="hstat"><b id="heroSubjCount">' + shown.length + '</b>과목</div><div class="hstat"><b id="heroUnitCount">' + shownUnits + '</b>세부 단원</div><div class="hstat"><b>' + (YEAR === 'all' ? '15' : (YEAR === '5y' ? '5' : String(roundYear(YEAR)))) + '</b>' + (YEAR === 'all' ? '개년' : (YEAR === '5y' ? '개년' : '년 · 제' + YEAR + '회')) + '</div><div class="hstat"><b>0원</b>무료</div></div>' +
+      '<p class="hero-tip">📝 제37회 200문항은 「❌ 틀린 지문 → ⭕ 옳은 지문」 변환 해설 적용 · 문제 카드 상단에 출제 연도·회차와 과목·단원을 표시 · 틀린 문제는 🔁 유사문제 5문항 집중풀기</p>' +
     '</div>' +
     '<div class="part-tabs" id="partTabs" role="tablist" aria-label="1차·2차 시험 구분" data-active="' + PART + '">' + tabsHTML + '</div>' +
-    '<section class="section" id="unitMap"><div class="sec-head"><h2 class="sec-title">과목 · 세부 단원 지도 <small id="mapSummary">' + (PART === 'all' ? ('문항 수 ' + shownQ.toLocaleString() + ' 합계') : (partName + ' ' + shown.length + '과목 · ' + shownUnits + '단원 · ' + shownQ.toLocaleString() + '문항')) + ' · 단원을 누르면 바로 풀이</small></h2><p class="sec-sub">큐넷 공개 과목 체계에 맞춘 분류입니다. ' + (PART === 'all' ? '' : partName + ' 과목·세부 단원만 표시 중입니다. ') + '단원별 문항 수와 비중을 확인하고 원하는 단원만 골라 푸세요.</p></div>' + areaHTML + '</section>' +
-    '<section class="section"><div class="card gold"><div class="tip"><b>◆ 랜덤/순서 풀이 · 즉시 채점</b><br>단원을 열면 <b>범위(전체 15개년 / 특정 회차)</b>, <b>순서(랜덤 / 번호순)</b>, <b>문항 수(전체 / 20문항 / 10문항)</b>를 고를 수 있습니다. 문제를 고르면 바로 채점되고 핵심 해설·개정법령 체크·옳은 지문 변환 해설이 열립니다.</div>' +
-      '<div class="pill-row"><span class="pill">과목별 단원 분류</span><span class="pill">문항 수 통계</span><span class="pill">랜덤 · 순서</span><span class="pill">즉시 채점</span><span class="pill">🔁 유사문제 5문항</span></div></div></section>' +
+    yearBarHTML +
+    '<section class="section" id="unitMap"><div class="sec-head"><h2 class="sec-title">과목 · 세부 단원 지도 <small id="mapSummary">' + (PART === 'all' ? ('문항 수 ' + shownQ.toLocaleString() + ' 합계') : (partName + ' ' + shown.length + '과목 · ' + shownUnits + '단원 · ' + shownQ.toLocaleString() + '문항')) + (YEAR === 'all' ? '' : ' · ' + esc(scopeLabel)) + ' · 단원을 누르면 바로 풀이</small></h2><p class="sec-sub">큐넷 공개 과목 체계에 맞춘 분류입니다. ' + (PART === 'all' ? '' : partName + ' 과목·세부 단원만 표시 중입니다. ') + (YEAR === 'all' ? '' : '<b>' + esc(scopeLabel) + '</b> 기준으로 문항 수와 분포를 다시 계산했습니다. ') + '단원별 문항 수와 연도별 분포를 확인하고 원하는 단원만 골라 푸세요.</p></div>' + areaHTML + '</section>' +
+    '<section class="section"><div class="card gold"><div class="tip"><b>◆ 랜덤/순서 풀이 · 즉시 채점</b><br>단원을 열면 <b>범위(전체 15개년 / 최근 5년 / 특정 연도)</b>, <b>순서(랜덤 / 번호순)</b>, <b>문항 수(전체 / 20문항 / 10문항)</b>를 고를 수 있습니다. 문제 카드 맨 위에 <b>출제 연도·회차(예: 2026년 · 제37회)</b>와 <b>과목 · 단원명</b>이 표시됩니다. 문제를 고르면 바로 채점되고 핵심 해설·개정법령 체크·옳은 지문 변환 해설이 열립니다.</div>' +
+      '<div class="pill-row"><span class="pill">과목별 단원 분류</span><span class="pill">출제 연도 필터</span><span class="pill">연도별 분포</span><span class="pill">문항 수 통계</span><span class="pill">랜덤 · 순서</span><span class="pill">즉시 채점</span><span class="pill">🔁 유사문제 5문항</span></div></div></section>' +
     '<div class="footer">왕교수 · 공인중개사 기출 PASS — <a href="./">기출 PASS 홈</a> · <a href="./mock.html">📝 1편 과목별 실전모의고사 10회</a> · <a href="./mock2.html">🔥 2편 고난도 모의고사 10회</a> · <a href="./mnemonics.html">핵심 암기장</a><br>문항·정답은 한국산업인력공단(Q-Net) 공개 기출문제(공공누리 제1유형)를 바탕으로 하며, 단원 분류·해설은 왕교수가 작성했습니다. 한국산업인력공단과 무관합니다.</div>';
 }
 
 /* ---------- UNIT DETAIL ---------- */
-function openUnit(unitId){
+function openUnit(unitId, presetRange){
   const info = UNIT[unitId]; if (!info) return;
   const meta = IDX.meta; const area = AREA[info.area] || {};
   const byRound = info.byRound || {};
-  const rounds = Object.keys(byRound).map(Number).sort((a,b) => b - a);
-  const chips = rounds.filter(r => byRound[r] > 0).map(r => '<span class="rchip">제' + r + '회 ' + byRound[r] + '문항</span>').join('');
-  CUR = { unit: unitId, range: 'all', order: 'random', limit: '20' };
-  const roundOpts = ['<option value="all">전체 15개년 (랜덤으로 고름)</option>'].concat(rounds.filter(r => byRound[r] > 0).map(r => '<option value="' + r + '">제' + r + '회 (' + byRound[r] + '문항)</option>')).join('');
+  const years = ROUNDS_DESC.filter(r => byRound[r] > 0);          // 출제된 회차(최신순)
+  const firstR = years[years.length - 1] || ROUND_MIN, lastR = years[0] || ROUND_MAX;
+  const counts = years.map(r => byRound[r]);
+  const minC = Math.min.apply(null, counts), maxC = Math.max.apply(null, counts);
+  const recent5 = countInScope(byRound, '5y');
+  // 범위 초기값: 뒤로가기로 넘긴 범위 → 없으면 홈에서 고른 연도 필터(YEAR)
+  let r0 = (presetRange != null && presetRange !== '') ? String(presetRange) : YEAR;
+  if (r0 !== 'all' && r0 !== '5y' && !(Number(r0) >= ROUND_MIN && Number(r0) <= ROUND_MAX && byRound[r0] > 0)) r0 = 'all';
+  CUR = { unit: unitId, range: r0, order: 'random', limit: '20' };
+  const chips = '<button type="button" class="rchip' + (CUR.range === 'all' ? ' on' : '') + '" data-act="set-range" data-range="all" aria-pressed="' + (CUR.range === 'all') + '">전체 15개년 <small>' + info.count + '문항</small></button>' +
+    '<button type="button" class="rchip rec' + (CUR.range === '5y' ? ' on' : '') + '" data-act="set-range" data-range="5y" aria-pressed="' + (CUR.range === '5y') + '">최근 5년 <small>2022~2026 · ' + recent5 + '문항</small></button>' +
+    ROUNDS_DESC.map(r => {
+      const c = byRound[r] || 0; const on = String(CUR.range) === String(r);
+      if (!c) return '<span class="rchip zero" aria-disabled="true">' + roundYear(r) + ' <small>제' + r + '회 · 0문항</small></span>';
+      return '<button type="button" class="rchip' + (on ? ' on' : '') + '" data-act="set-range" data-range="' + r + '" aria-pressed="' + on + '">' + roundYear(r) + ' <small>제' + r + '회 · ' + c + '문항</small></button>';
+    }).join('');
+  const roundOpts = ['<option value="all">전체 15개년 · 2012~2026 (' + info.count + '문항)</option>', '<option value="5y">최근 5년 · 2022~2026 (' + recent5 + '문항)</option>']
+    .concat(years.map(r => '<option value="' + r + '">' + roundYear(r) + '년 · 제' + r + '회 (' + byRound[r] + '문항)</option>')).join('');
   $('#unitBody').innerHTML =
     '<div class="exam-top"><button type="button" class="back-btn" data-act="go-home">← 단원 목록</button><div class="ex-title">' + esc((area.short || area.name || '') + ' · ' + info.name) + '</div></div>' +
     '<div class="unit-hero"><span class="uh-kicker">' + esc(area.group || '') + ' · ' + esc(area.period || '') + ' · ' + esc(area.name || '') + '</span>' +
-      '<h1>' + esc(info.name) + '</h1><p>15개년 <b>' + info.count + '문항</b> · 전체의 ' + (info.count / meta.totalQuestions * 100).toFixed(1) + '% — 회차별 출제 문항 수를 확인하고 원하는 범위로 풀어보세요.</p>' +
-      '<div class="round-chips">' + chips + '</div></div>' +
-    '<section class="section"><div class="sec-head"><h2 class="sec-title">풀이 설정</h2><p class="sec-sub">범위·순서·문항 수를 고르고 시작하세요. 문제를 고르면 즉시 채점됩니다.</p></div>' +
+      '<h1>' + esc(info.name) + '</h1><p>15개년 <b>' + info.count + '문항</b> · 전체의 ' + (info.count / meta.totalQuestions * 100).toFixed(1) + '% — 출제 연도별 문항 수를 확인하고 원하는 범위로 풀어보세요.</p>' +
+      '<p class="uh-dist">📅 출제 연도 분포 <b>' + roundYear(firstR) + '~' + roundYear(lastR) + ' · ' + years.length + '개년</b> · <span class="uh-recent">최근 5년 ' + recent5 + '문항</span> · 한 해 ' + minC + '~' + maxC + '문항</p>' +
+      '<div class="uh-label">연도를 누르면 그 해 문항만 골라 풉니다</div>' +
+      '<div class="round-chips" role="group" aria-label="출제 연도 선택">' + chips + '</div></div>' +
+    '<section class="section"><div class="sec-head"><h2 class="sec-title">풀이 설정</h2><p class="sec-sub">범위(연도)·순서·문항 수를 고르고 시작하세요. 문제를 고르면 즉시 채점됩니다.</p></div>' +
       '<div class="set-card">' +
-        '<div class="set-row"><span class="set-label">범위</span><select id="rangeSel" aria-label="풀이 범위 선택">' + roundOpts + '</select></div>' +
+        '<div class="set-row"><span class="set-label">범위</span><select id="rangeSel" aria-label="풀이 범위(출제 연도) 선택">' + roundOpts + '</select></div>' +
         '<div class="set-row"><span class="set-label">순서</span><div class="seg" role="group" aria-label="풀이 순서"><button type="button" class="on" data-act="set-order" data-order="random">🎲 랜덤</button><button type="button" data-act="set-order" data-order="seq">🔢 번호순</button></div></div>' +
-        '<div class="set-row"><span class="set-label">문항 수</span><div class="seg" role="group" aria-label="문항 수"><button type="button" data-act="set-limit" data-limit="20">20문항</button><button type="button" data-act="set-limit" data-limit="10">10문항</button><button type="button" data-act="set-limit" data-limit="all">전체</button></div></div>' +
+        '<div class="set-row"><span class="set-label">문항 수</span><div class="seg" role="group" aria-label="문항 수"><button type="button" class="on" data-act="set-limit" data-limit="20">20문항</button><button type="button" data-act="set-limit" data-limit="10">10문항</button><button type="button" data-act="set-limit" data-limit="all">전체</button></div></div>' +
         '<div id="setSummary" class="tip" style="margin:4px 0 10px;color:var(--ink-2)"></div>' +
         '<button type="button" class="btn btn-primary" style="width:100%;border:0;border-radius:13px;padding:13px;font-size:14.5px;font-weight:900;background:var(--em-900);color:#fff;cursor:pointer;min-height:48px" data-act="start-quiz" id="startQuizBtn">이 단원 풀기 →</button>' +
       '</div></section>' +
-    '<section class="section"><div class="card"><div class="tip"><b>◆ 이 단원 학습 포인트</b><br>· 15개년 출제 문항 수: <b>' + info.count + '문항</b> (' + rounds.filter(r => byRound[r] > 0).length + '개 회차)<br>· 한 회차에 1~6문항꼴로 꾸준히 출제되는 단원입니다.<br>· 틀린 문제는 해설 아래 <b>🔁 유사문제 5문항 집중풀기</b>로 같은 단원의 비슷한 문항을 바로 복습하세요.</div></div></section>' +
+    '<section class="section"><div class="card"><div class="tip"><b>◆ 이 단원 학습 포인트</b><br>· 15개년 출제 문항 수: <b>' + info.count + '문항</b> (' + years.length + '개 회차 출제)<br>· 출제 연도: <b>' + roundYear(firstR) + '년(제' + firstR + '회)~' + roundYear(lastR) + '년(제' + lastR + '회)</b> · 한 해 ' + minC + '~' + maxC + '문항꼴로 출제<br>· 문제 카드 맨 위에 <b>출제 연도·회차</b>와 <b>과목 · 단원명</b>을 표시합니다.<br>· 틀린 문제는 해설 아래 <b>🔁 유사문제 5문항 집중풀기</b>로 같은 단원의 비슷한 문항을 바로 복습하세요.</div></div></section>' +
     '<div class="footer"><a href="./">← 기출 PASS 홈</a> · <a href="./units.html">📚 단원별 문제풀이</a> · <a href="./mock2.html">🔥 2편 고난도 모의고사 10회</a></div>';
-  const sel = $('#rangeSel'); if (sel) sel.addEventListener('change', () => { CUR.range = sel.value; updateSummary(); });
+  const sel = $('#rangeSel'); if (sel){ sel.value = CUR.range; sel.addEventListener('change', () => setRange(sel.value)); }
   updateSummary();
   show('scr-unit');
 }
 function filteredQids(){
   const ids = (IDX.byUnit.get(CUR.unit) || []).map(x => x.qid);
-  if (CUR.range !== 'all'){
-    const r = Number(CUR.range);
-    return ids.filter(id => PassSimilar.parseQid(id).round === r);
-  }
-  return ids;
+  if (CUR.range === 'all') return ids;
+  return ids.filter(id => roundInScope(PassSimilar.parseQid(id).round, CUR.range));
 }
 function updateSummary(){
   const all = filteredQids();
@@ -520,9 +633,9 @@ function updateSummary(){
   if (CUR.limit !== 'all') n = Math.min(Number(CUR.limit), all.length);
   let txt = '이 단원에서 풀 수 있는 문항: <b>' + all.length + '문항</b> · 이번 풀이 <b>' + n + '문항</b> · ';
   txt += CUR.order === 'random' ? '🎲 랜덤 순서' : '🔢 회차·번호순';
-  txt += ' · ' + (CUR.range === 'all' ? '전체 15개년' : '제' + CUR.range + '회');
+  txt += ' · ' + esc(scopeName(CUR.range));
   const el = $('#setSummary'); if (el) el.innerHTML = txt;
-  const b = $('#startQuizBtn'); if (b) b.textContent = '이 단원 ' + n + '문항 풀기 →';
+  const b = $('#startQuizBtn'); if (b){ b.textContent = n ? ('이 단원 ' + n + '문항 풀기 →') : '이 범위에는 문항이 없어요'; b.disabled = !n; }
 }
 
 /* ---------- QUIZ ---------- */
@@ -560,9 +673,13 @@ async function startQuiz(){
 }
 function qHead(q){
   const u = UNIT[QZ.unit] || {};
+  const area = AREA[u.area] || {};
+  const rd = Number(q._round || q.exam);
   return '<div class="q-head"><span class="qno">' + pad2(q.subjectNo) + '번</span>' +
-    '<span class="qunit">' + esc(u.name || '') + '</span>' + (q.lawUpdate ? '<span class="qlaw">◆ 개정법령 체크</span>' : '') +
-    '<span class="qsrc">원본 제' + (q._round || q.exam) + '회 ' + q.subjectNo + '번</span></div>';
+    '<span class="qyear" aria-label="출제 연도 및 회차">' + esc(yearRoundLabel(rd)) + '</span>' +
+    '<span class="qsubjunit" aria-label="과목 및 단원"><b>' + esc(area.name || area.short || '') + '</b> · ' + esc(u.name || '') + '</span>' +
+    (q.lawUpdate ? '<span class="qlaw">◆ 개정법령 체크</span>' : '') +
+    '<span class="qsrc">원본 제' + rd + '회 ' + q.subjectNo + '번</span></div>';
 }
 function qBody(q){
   let h = '<div class="q-body" style="padding:11px 12px 0"><div class="q-stem">' + escBr(q.stem) + '</div>';
@@ -628,7 +745,7 @@ function renderDone(){
   const wrongs = qs.map((q, i) => ({q, i, sel: QZ.picks[i]})).filter(x => !QZ.revealed[x.i] || x.sel !== x.q.answer);
   const u = UNIT[QZ.unit] || {};
   const wrongHTML = wrongs.length ? wrongs.map(w =>
-      '<div class="wrong-card"><div class="wc-top"><span class="qt-pill">' + esc(u.name || '') + '</span><span class="qt-pill" style="background:#FCEDED;color:#8A3A3A;border-color:#F0C0C0">제' + (w.q._round || w.q.exam) + '회 ' + w.q.subjectNo + '번</span></div>' +
+      '<div class="wrong-card"><div class="wc-top"><span class="qt-pill">' + esc(u.name || '') + '</span><span class="qt-pill" style="background:#FCEDED;color:#8A3A3A;border-color:#F0C0C0">' + esc(yearRoundLabel(w.q._round || w.q.exam)) + ' · ' + w.q.subjectNo + '번</span></div>' +
       '<div class="wc-stem">' + esc(w.q.stem) + '</div><div class="wc-ans">정답 ' + CIRCLED[w.q.answer - 1] + (w.sel ? ' · 내 답 ' + CIRCLED[w.sel - 1] : ' · 미응답') + '</div>' + simBtn(w.q.id) + '</div>').join('')
     : '<div class="card"><div class="tip">틀린 문항이 없습니다. 완벽해요! 🎉 이 단원의 유사문제로 실력을 더 다져보세요.</div></div>';
   $('#doneBody').innerHTML =
@@ -648,10 +765,12 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]');
   if (!t) return;
   const act = t.getAttribute('data-act');
-  if (act === 'open-unit'){ openUnit(t.getAttribute('data-unit')); }
+  if (act === 'open-unit'){ if (t.getAttribute('data-zero') === '1'){ toast(scopeName(YEAR) + '에는 출제되지 않은 단원이에요. 다른 연도나 전체를 골라 보세요.', 2000); } else { openUnit(t.getAttribute('data-unit')); } }
   else if (act === 'set-part'){ setPart(t.getAttribute('data-part')); }
+  else if (act === 'set-year'){ setYear(t.getAttribute('data-year')); }
+  else if (act === 'set-range'){ setRange(t.getAttribute('data-range')); }
   else if (act === 'go-home'){ if (IDX) { renderHome(); show('scr-home'); } }
-  else if (act === 'back-unit'){ if (CUR) { openUnit(CUR.unit); } }
+  else if (act === 'back-unit'){ if (CUR) { openUnit(CUR.unit, CUR.range); } }
   else if (act === 'set-order'){ CUR.order = t.getAttribute('data-order'); document.querySelectorAll('[data-act="set-order"]').forEach(b => b.classList.toggle('on', b === t)); updateSummary(); }
   else if (act === 'set-limit'){ CUR.limit = t.getAttribute('data-limit'); document.querySelectorAll('[data-act="set-limit"]').forEach(b => b.classList.toggle('on', b === t)); updateSummary(); }
   else if (act === 'start-quiz'){ startQuiz(); }
@@ -659,8 +778,8 @@ document.addEventListener('click', e => {
   else if (act === 'next'){ next(); }
   else if (act === 'prev'){ prev(); }
   else if (act === 'similar'){ if (window.PassSimilar) PassSimilar.open({ qid: t.getAttribute('data-qid') }); }
-  else if (act === 'retry-unit'){ openUnit(QZ.unit); startQuiz(); }
-  else if (act === 'open-unit-again'){ openUnit(QZ.unit); }
+  else if (act === 'retry-unit'){ const rr = CUR ? CUR.range : 'all'; openUnit(QZ.unit, rr); startQuiz(); }
+  else if (act === 'open-unit-again'){ openUnit(QZ.unit, CUR ? CUR.range : 'all'); }
   else if (act === 'zoom'){ $('#lightboxImg').src = t.getAttribute('data-src'); $('#lightbox').classList.add('open'); }
 });
 $('#lightboxClose').addEventListener('click', () => $('#lightbox').classList.remove('open'));
@@ -677,6 +796,8 @@ async function boot(){
     const qp = new URLSearchParams(location.search);
     const exq = qp.get('exam');
     if (exq === '1' || exq === '2'){ PART = exq; try{ sessionStorage.setItem(PART_KEY, PART); }catch(e){} }
+    const yq = qp.get('year');
+    if (yq && (yq === '5y' || (/^\d+$/.test(yq) && Number(yq) >= ROUND_MIN && Number(yq) <= ROUND_MAX))){ YEAR = yq; try{ sessionStorage.setItem(YEAR_KEY, YEAR); }catch(e){} }
     renderHome();
     show('scr-home');
     if (qp.get('unit') && UNIT[qp.get('unit')]){ openUnit(qp.get('unit')); }
