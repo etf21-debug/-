@@ -101,6 +101,7 @@
 
   /* ================= 2) 데이터 — 기출·인덱스 ================= */
   var EC = {}, QC = {}, IDXMETA = null, IDX_P = null, SI = null, SI_P = null, BYQ = {};
+  var DBG = { boot: 0, err: null, siErr: null, siAt: 0, timer: 0 };
   var AREA_NAME = {}, UNIT_NAME = {}, UNIT_AREA = {};
 
   function parseQid(qid) {
@@ -160,9 +161,9 @@
         BYQ[it.q] = it;
         it.hay = (it.stem + ' ' + it.body + ' ' + it.kw + ' ' + (UNIT_NAME[it.u] || '') + ' ' + (AREA_NAME[it.ar] || '') + ' ' + (1989 + it.r) + ' ' + it.r).toLowerCase();
       });
-      SI = items;
+      SI = items; DBG.siAt = Date.now();
       return items;
-    }).catch(function () { SI_P = null; return []; });
+    }).catch(function (e) { DBG.siErr = String(e && (e.stack || e.message) || e); SI_P = null; return []; });
     return SI_P;
   }
   function allIds() {
@@ -895,6 +896,10 @@
 
   /* ================= 9) 부팅 ================= */
   function boot() {
+    DBG.boot++;
+    try { bootInner(); } catch (e) { DBG.err = String(e && (e.stack || e.message) || e); }
+  }
+  function bootInner() {
     applyGlobalClasses();
     buildDock();
     paintDock();
@@ -905,7 +910,10 @@
     scheduleDecorate();
     loadMeta();
     // 인덱스는 첫 화면이 뜬 뒤 미리 받아 둡니다(검색·맞춤 출제 즉시 반응)
-    setTimeout(function () { loadSI().then(function () { scheduleDecorate(); }); }, 1200);
+    DBG.timer = 1;
+    setTimeout(function () {
+      loadSI().then(function () { scheduleDecorate(); }).catch(function (e) { DBG.siErr = String(e); });
+    }, 1200);
   }
 
   window.PassStudyTools = {
@@ -920,7 +928,7 @@
     notes: function () { return NOTES; },
     settings: function () { return SET; },
     decorate: function () { scheduleDecorate(); },
-    _debug: { modes: MODES, count: modeCount, pool: function () { return POOL; }, si: function () { return SI; } }
+    _debug: { modes: MODES, count: modeCount, pool: function () { return POOL; }, si: function () { return SI; }, dbg: function () { return DBG; } }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
