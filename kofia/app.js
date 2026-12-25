@@ -1,5 +1,5 @@
 /* =====================================================================
-   금투협 PASS — wangpro.kr/kofia/ app.js (2026-12-25)
+   금융자격증 PASS — wangpro.kr/kofia/ app.js (2026-12-25)
    · 4종 자격시험 탭 · D-DAY 목표 · 무료 빈칸 암기노트 60문항(100% 자체 작성)
    · 과목별 정답률·약점 진단 · 2027 예측 보드(가상 포인트 1,000 P)
    · 유료 구독 수강 코드(KF-XXXX-XXXX) 잠금 · 관리자 모드(공용 PIN 해시)
@@ -1577,7 +1577,7 @@
 
   function guideText(cd) {
     var lines = [];
-    lines.push('[금투협 PASS] 유료 콘텐츠 수강 코드 안내');
+    lines.push('[금융자격증 PASS] 유료 콘텐츠 수강 코드 안내');
     lines.push('');
     lines.push('· 수강 코드 : ' + cd.code);
     if (cd.productLabel) lines.push('· 상품 : ' + cd.productLabel);
@@ -1920,7 +1920,7 @@
      ===================================================================== */
   function paidConfirmText() {
     return [
-      '[금투협 PASS] 입금 확인 요청',
+      '[금융자격증 PASS] 입금 확인 요청',
       '· 상품 : (예: 통합 월간 19,900원)',
       '· 입금자명 : (수험생 본인 이름)',
       '· 입금일 : ' + kstToday(),
