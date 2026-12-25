@@ -115,6 +115,9 @@
   .chips.row-scroll .chip{flex:0 0 auto;white-space:nowrap}
   /* 지역 칩 6곳은 한눈에 보이도록 줄바꿈 */
   .chips.row-scroll#areaChips{flex-wrap:wrap;overflow-x:visible}
+  /* 🏷️ '기타' 칩 선택 시 포함된 동 이름·건수 안내 한 줄 */
+  .area-etc-note{margin:-2px 0 9px;padding:6px 10px;border-radius:9px;background:#FBF8F2;border:1px dashed #D9CDB4;font-size:11.5px;font-weight:700;color:#5C5A50;line-height:1.45;letter-spacing:-.01em}
+  .area-etc-note b{color:#0D3B34;font-weight:900}
   /* 화면에는 보이지 않고 검색·스크린리더에만 남기는 제목 */
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .chip{
@@ -5241,7 +5244,9 @@ window.OFFICE_CONFIG = {
       <button class="chip" data-area="신기동">신기동</button>
       <button class="chip" data-area="죽림">소라면(죽림)</button>
       <button class="chip" data-area="소제지구">소제지구</button>
+      <button class="chip" data-area="기타">기타</button>
     </div>
+    <p class="area-etc-note" id="areaEtcNote" hidden></p>
     <div class="chips row-scroll" id="typeChips">
       <button class="chip type-chip active" data-type="전체">거래 전체</button>
       <button class="chip type-chip" data-type="매매">매매</button>
@@ -7752,6 +7757,8 @@ function rtSyncChip(){
 ;
 
 let selArea = "전체";
+/* 🏷️ 지역 칩 6곳 — 이 밖의 동 매물은 '기타' 칩에 모은다 (기타 클릭 = 6곳에 없는 모든 동) */
+const JM_NAMED_AREAS = ["웅천동", "소호동", "학동", "신기동", "죽림", "소제지구"];
 let selType = "전체";
 let qText = "";
 let under3 = false;   /* ⚡ 인기 태그 '💎 3억 이하' */
@@ -9439,7 +9446,11 @@ function typeClass(t){
 }
 
 function passesBase(item, q){
-  if(selArea !== "전체" && item.area !== selArea) return false;
+  if(selArea !== "전체"){
+    const _ar = String(item.area || "").trim();
+    if(selArea === "기타"){ if(JM_NAMED_AREAS.indexOf(_ar) >= 0) return false; }
+    else if(_ar !== selArea) return false;
+  }
   if(selType !== "전체" && item.type !== selType) return false;
   if(onlyTrade && !rtNearSale(item)) return false;
   if(under3){
@@ -9655,6 +9666,24 @@ function jmLgalHtml(item){
 })();
 /* ══════════ 📷 JM-PHOTO:END ══════════ */
 
+/* 🏷️ '기타' 칩 선택 시 — 포함된 동 이름과 건수를 한 줄로 안내 (기타 = 지역 칩 6곳 밖의 모든 동) */
+function jmEtcNoteSync(){
+  var el = document.getElementById("areaEtcNote");
+  if(!el) return;
+  if(selArea !== "기타"){ el.hidden = true; el.innerHTML = ""; return; }
+  var cnt = {}, total = 0;
+  var arr = (typeof publicPool === "function") ? publicPool() : [];
+  for(var i = 0; i < arr.length; i++){
+    var a = String(arr[i].area || "").trim() || "지역 미기재";
+    if(JM_NAMED_AREAS.indexOf(a) >= 0) continue;
+    cnt[a] = (cnt[a] || 0) + 1; total++;
+  }
+  var names = Object.keys(cnt).sort(function(x, y){ return cnt[y] - cnt[x] || x.localeCompare(y, "ko"); });
+  var head = names.slice(0, 3).join("·");
+  var txt = (!names.length) ? "해당 동 없음" : (names.length > 3 ? head + " 등 " + names.length + "개 동" : head);
+  el.innerHTML = "🏷️ <b>기타 지역</b> · " + txt + " · <b>" + total + "건</b>";
+  el.hidden = false;
+}
 function render(){
   const grid = document.getElementById("listingGrid");
   /* 🛡️ 입장코드 인증 전 : 공개 매물판 데이터가 아직 없을 때만 잠금 안내(누르면 코드 모달)를 그린다.
@@ -9674,6 +9703,7 @@ function render(){
   let pool = publicPool().filter(item => passesBase(item, q) && pickPass(item));
   if(PICK.mode) pool = pool.slice().sort((a, b) => pickScore(b) - pickScore(a));
   const filtered = jmcSortList(pool);
+  jmEtcNoteSync();
 
   /* 🛡️ 10건 제한 : 필터가 바뀌면 1페이지부터 */
   const _sig = [selArea, selType, qText, onlyTrade, under3, selSort, PICK.mode, JSON.stringify(PICK.sel || {})].join("|");
