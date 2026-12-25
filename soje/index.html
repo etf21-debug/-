@@ -262,6 +262,9 @@
   .brand-tx b{font-weight:900}
   .bar-call{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 15px;border-radius:999px;background:var(--emerald);color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 10px 22px -14px rgba(15,92,73,.9)}
   .bar-call:active{transform:translateY(1px)}
+  .bar-act{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .bar .admkey{flex:0 0 auto;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid #C9B885;background:#fff;color:#7A5B12;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+  .bar .admkey.on{background:linear-gradient(145deg,#F1D79B,#D4AF37);color:#143A31;border-color:#F1D79B}
 
   /* ── 버튼 ── */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:54px;padding:0 22px;border-radius:999px;font-weight:800;font-size:15.5px;letter-spacing:-.02em;border:0;cursor:pointer;text-align:center;line-height:1.25}
@@ -781,7 +784,10 @@
       <span class="brand-mark" aria-hidden="true">🌊</span>
       <span class="brand-tx">여수 소제지구 <b>중흥S-클래스 · 우미린</b></span>
     </a>
-    <a class="bar-call" href="tel:01046052925">📞 전화</a>
+    <div class="bar-act">
+      <a class="bar-call" href="tel:01046052925">📞 전화</a>
+      <button type="button" class="admkey" id="sojeAdmBtn" aria-label="관리자 모드 열기" title="관리자 모드">🔑</button>
+    </div>
   </div>
 </header>
 
@@ -1710,6 +1716,12 @@
   if (el.calcFold) el.calcFold.open = (state.role === "buyer");
   render();
   renderList();
+
+  /* 🔒 관리자 모달(호가창)에서 같은 localStorage를 고친 뒤 다시 읽도록 공개 */
+  window.SOJERESALE = {
+    key: KEY,
+    reload: function(){ st = loadStore(); render(); renderList(); }
+  };
 })();
 </script>
 <!-- ══════════ 🤝 2027.5.15 전매 시세 참고 · 희망가 접점 찾기 (RESALE:END) ══════════ -->
@@ -2356,5 +2368,567 @@
   }
 })();
 </script>
+<!-- ══════════ 🔑 소제앱 관리자 모드 · 🔒 매도자 비공개 호가창 (SOJEADM:START) — 2026-12-25 ══════════ -->
+<style>
+/* ══════════ 🔑 소제앱 관리자 모드 (SOJEADM) — PIN 확인 후에만 🔒 매도자 비공개 호가창 표시 ══════════ */
+.uadm-ov{position:fixed;inset:0;z-index:10080;background:rgba(8,25,21,.82);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);padding:10px;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center}
+.uadm-ov[hidden]{display:none!important}
+.uadm-box{width:100%;max-width:600px;margin:6px auto 24px;background:#FFFDF7;border:2px solid #D4AF37;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.48);color:#1B241F}
+.uadm-head{position:relative;padding:15px 48px 14px 16px;background:radial-gradient(320px 140px at 100% 0%,rgba(212,175,55,.30),transparent 70%),linear-gradient(145deg,#0B322B,#14503F 68%,#1C6355);color:#fff}
+.uadm-kicker{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.04em;color:#F3D878;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:3px 9px;margin-bottom:6px;background:rgba(212,175,55,.16)}
+.uadm-head h2{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.uadm-head p{margin:4px 0 0;font-size:11.3px;color:#C7DBD1;line-height:1.5}
+.uadm-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.36);color:#fff;font-size:15px;font-weight:900;line-height:1;cursor:pointer}
+.uadm-body{padding:12px 12px 16px}
+.uadm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.uadm-stat{font-size:11.5px;font-weight:800;color:#4B5347}
+.uadm-stat b{color:#0D3B34}
+.uadm-btn{font-family:inherit;font-size:12px;font-weight:900;border-radius:10px;padding:9px 11px;cursor:pointer;border:1px solid #C9B885;background:#fff;color:#143A31;white-space:nowrap}
+.uadm-btn.gold{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-color:#B8962B;color:#2A2306}
+.uadm-btn.dark{background:#0D3B34;border-color:#0D3B34;color:#F3D878}
+.uadm-btn.danger{background:#fff;border-color:#E0B4AE;color:#A8433C}
+.uadm-btn.sm{padding:6px 9px;font-size:11px;border-radius:8px}
+.uadm-btn:disabled{opacity:.35;cursor:default}
+.uadm-form{border:1px solid #E1D7BE;border-radius:13px;padding:11px;background:#FBF7EE;margin-bottom:12px}
+.uadm-form-h{font-size:12.5px;font-weight:900;color:#0D3B34;margin-bottom:8px}
+.uadm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.uadm-f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.uadm-f.full,.uadm-chk.full{grid-column:1 / -1}
+.uadm-f span{font-size:10.5px;font-weight:900;color:#4B5347}
+.uadm-f em{font-style:normal;color:#C85A53}
+.uadm-f input{width:100%;min-width:0;font-family:inherit;font-size:13px;font-weight:700;padding:9px 10px;border-radius:9px;border:1px solid #D6CCB4;background:#fff;color:#143A31}
+.uadm-f input:focus{outline:none;border-color:#B8962B;box-shadow:0 0 0 3px rgba(212,175,55,.22)}
+.uadm-chk{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#143A31;padding-top:2px}
+.uadm-chk input{width:17px;height:17px;accent-color:#0D3B34}
+.uadm-msg{min-height:16px;margin:7px 0 0;font-size:11.2px;font-weight:800;color:#0f766e;word-break:keep-all}
+.uadm-msg.err{color:#A8433C}
+.uadm-form-btns{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.uadm-list{display:grid;gap:8px}
+.sgitem{border:1px solid #E7DEC8;border-radius:13px;padding:10px 11px;background:#fff}
+.sgitem.off{background:#F5F2EA;opacity:.86}
+.sgitem.off .sgname{color:#8A8477;text-decoration:line-through}
+.sgitem-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sgord{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:900;background:#0D3B34;color:#F3D878}
+.sgname{flex:1 1 120px;min-width:0;font-size:13.2px;font-weight:900;color:#143A31;letter-spacing:-.02em;line-height:1.35}
+.sgvis{flex:0 0 auto;font-size:10px;font-weight:900;border-radius:999px;padding:2px 8px}
+.sgvis.on{background:#E3F3EE;color:#0f766e}
+.sgvis.off{background:#F1E5E3;color:#A8433C}
+.sgmeta{margin-top:3px;font-size:11px;font-weight:700;color:#5F6A62;line-height:1.5;word-break:keep-all}
+.sgdesc{margin:3px 0 0;font-size:11.3px;font-weight:600;color:#6B6A60;line-height:1.5;word-break:keep-all}
+.sgpath{display:inline-block;margin-top:5px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;font-weight:800;color:#143A31;background:#F3EEE0;border:1px solid #E4DCC8;border-radius:7px;padding:2px 7px;max-width:100%;overflow-wrap:anywhere}
+.sgbtns{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.sgbtns .uadm-btn,.sgbtns a.uadm-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+.uadm-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;padding-top:11px;border-top:1px dashed #D8CDB2}
+.uadm-note{margin:9px 0 0;font-size:10.4px;font-weight:600;color:#7A7568;line-height:1.55}
+.uadm-note b{color:#0f3d2e}
+.uadm-pinbox{width:100%;max-width:340px;margin:14vh auto 0;background:#FFFDF7;border:2px solid #D4AF37;border-radius:18px;padding:16px;box-shadow:0 26px 60px rgba(0,0,0,.48);color:#1B241F}
+.uadm-pinhead{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:900;color:#0D3B34}
+.uadm-pinhead button{border:0;background:none;font-size:17px;color:#8A8477;cursor:pointer;padding:2px 6px}
+.uadm-pinbox p{margin:8px 0 0;font-size:11.5px;font-weight:700;color:#5F6A62;line-height:1.5}
+.uadm-pin{width:100%;margin-top:9px;text-align:center;letter-spacing:.5em;font-size:21px;font-weight:900;padding:10px 8px 10px 14px;border-radius:11px;border:1.5px solid #C9B885;background:#fff;color:#143A31;font-family:inherit}
+.uadm-pin:focus{outline:none;border-color:#B8962B;box-shadow:0 0 0 3px rgba(212,175,55,.24)}
+.uadm-pinerr{min-height:16px;color:#A8433C!important;font-weight:800!important;margin-top:5px!important}
+.uadm-pinbtns{display:flex;gap:7px;margin-top:7px}
+.uadm-pinbtns button{flex:1;padding:11px 8px;border-radius:10px;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;border:1px solid #C9B885;background:#fff;color:#143A31}
+.uadm-pinbtns button.gold{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-color:#B8962B;color:#2A2306}
+@media(max-width:430px){.uadm-grid{grid-template-columns:1fr}.uadm-head h2{font-size:16px}}
+
+/* ══════════ 🔒 매도자 비공개 호가창 (관리자 모달 전용 · #resale localStorage 연동) ══════════ */
+.obk-card{border:1.5px solid #D4AF37;border-radius:14px;padding:11px 11px 10px;background:linear-gradient(180deg,#FFFBF0,#FFFDF7);margin-bottom:12px}
+.obk-kicker{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.02em;color:#7A5B12;background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:2px 8px;line-height:1.4}
+.obk-card h3{margin:5px 0 0;font-size:15.5px;font-weight:900;color:#0D3B34;letter-spacing:-.03em;line-height:1.3}
+.obk-sub{margin:4px 0 0;font-size:11px;font-weight:700;color:#5F6A62;line-height:1.5;word-break:keep-all}
+.obk-sub b{color:#0D3B34}
+.obk-sum{margin-top:9px;padding:8px 10px;border-radius:10px;background:#0D3B34;color:#F3D878;font-size:11.6px;font-weight:900;line-height:1.5;word-break:keep-all;font-variant-numeric:tabular-nums}
+.obk-sum b{color:#FFF6DC}
+.obk-sum.empty{background:#F3EEE0;color:#5F6A62;font-weight:800}
+.obk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.obk-sort{display:inline-flex;border:1px solid #C9B885;border-radius:9px;overflow:hidden;background:#fff}
+.obk-sort button{font-family:inherit;font-size:11px;font-weight:900;padding:6px 9px;border:0;background:transparent;color:#4B5347;cursor:pointer;white-space:nowrap}
+.obk-sort button+button{border-left:1px solid #E1D7BE}
+.obk-sort button.on{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);color:#2A2306}
+.obk-bar .uadm-btn{margin-left:auto}
+.obk-msg{min-height:15px;margin:6px 0 0;font-size:11px;font-weight:800;color:#0f766e;word-break:keep-all}
+.obk-msg.err{color:#A8433C}
+.obk-list{display:grid;gap:6px;margin-top:4px}
+.obk-row{display:flex;align-items:center;gap:8px;border:1px solid #E7DEC8;border-radius:11px;padding:8px 9px;background:#fff}
+.obk-row.pos{border-left:4px solid #C85A53;background:linear-gradient(90deg,#FFF6E2,#fff 60%)}
+.obk-row.neg{border-left:4px solid #6E9CC4;background:linear-gradient(90deg,#ECF4FC,#fff 60%)}
+.obk-row.zero{border-left:4px solid #C9B885;background:#fff}
+.obk-main{flex:1 1 auto;min-width:0}
+.obk-top{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.obk-unit{font-size:13px;font-weight:900;color:#143A31;letter-spacing:-.02em;word-break:keep-all}
+.obk-p{display:inline-block;font-size:12.2px;font-weight:900;border-radius:8px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.35}
+.obk-p.pos{color:#8A2E24;background:rgba(212,175,55,.24);border:1px solid #D4AF37}
+.obk-p.neg{color:#1F4E79;background:#E2EDF9;border:1px solid #A9C6E4}
+.obk-p.zero{color:#4B5347;background:#F1EEE4;border:1px solid #D8CDB2}
+.obk-meta{margin-top:3px;font-size:11px;font-weight:700;color:#5F6A62;line-height:1.5;word-break:break-all}
+.obk-del{flex:0 0 auto;font-family:inherit;font-size:11px;font-weight:900;border-radius:8px;padding:7px 9px;cursor:pointer;border:1px solid #E0B4AE;background:#fff;color:#A8433C;white-space:nowrap}
+.obk-empty{margin:2px 0 0;padding:9px 10px;border:1px dashed #D8CDB2;border-radius:10px;font-size:11.2px;font-weight:700;color:#7A7568;line-height:1.55;word-break:keep-all;background:#FBF7EE}
+.obk-add{margin-top:9px;border:1px solid #E1D7BE;border-radius:11px;background:#FBF7EE;padding:0 10px}
+.obk-add summary{cursor:pointer;padding:9px 0;font-size:12px;font-weight:900;color:#0D3B34;list-style:none}
+.obk-add summary::-webkit-details-marker{display:none}
+.obk-add summary::before{content:"▸ ";color:#B8962B}
+.obk-add[open] summary::before{content:"▾ "}
+.obk-addin{padding:0 0 10px}
+.obk-note{margin:9px 0 0;font-size:10.4px;font-weight:700;color:#7A7568;line-height:1.55;word-break:keep-all}
+</style>
+
+<div id="sojeAdmPinOv" class="uadm-ov" hidden role="dialog" aria-modal="true" aria-label="관리자 PIN 확인">
+  <div class="uadm-pinbox">
+    <div class="uadm-pinhead"><span>🔐 관리자 확인</span><button type="button" id="sojePinX" aria-label="닫기">✕</button></div>
+    <p>관리자 PIN 6자리를 입력해 주세요. (5회 틀리면 1분 잠금)</p>
+    <input id="sojePinInput" class="uadm-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••" aria-label="관리자 PIN">
+    <p class="uadm-pinerr" id="sojePinErr" role="alert"></p>
+    <div class="uadm-pinbtns">
+      <button type="button" id="sojePinCancel">취소</button>
+      <button type="button" class="gold" id="sojePinOk">잠금 해제</button>
+    </div>
+  </div>
+</div>
+
+<div id="sojeAdmOv" class="uadm-ov" hidden role="dialog" aria-modal="true" aria-labelledby="sojeAdmTitle">
+  <div class="uadm-box">
+    <div class="uadm-head">
+      <span class="uadm-kicker">🔑 관리자 모드 · 소제</span>
+      <h2 id="sojeAdmTitle">소제 분양판 관리자 · 매도자 비공개 호가창</h2>
+      <p>관리자 전용 화면입니다. 이 브라우저에 저장된 #resale 매도자 호가(동·호수 · 희망 P · 연락처)를 모아 확인합니다. 일반 고객 화면에는 표시되지 않습니다.</p>
+      <button type="button" class="uadm-x" id="sojeAdmClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="uadm-body">
+      <!-- ══════════ 🔒 매도자 비공개 호가창 (관리자 모달 전용 · #resale localStorage 연동 · 2026-12-25) ══════════ -->
+      <section class="obk-card" id="sojeObkCard" aria-labelledby="sojeObkTitle">
+        <span class="obk-kicker">🔒 비공개 · 관리자 전용 · 일반 방문자 화면 미노출</span>
+        <h3 id="sojeObkTitle">🔒 매도자 비공개 호가창</h3>
+        <p class="obk-sub">이 브라우저의 <b>#resale 매도자 3칸 폼(동·호수 · 희망 P · 연락처)</b>에 저장된 호가를 실시간으로 모아 보여 줍니다. 관리자 모달을 열 때마다 최신으로 다시 그립니다.</p>
+        <div class="obk-sum empty" id="sojeObkSum" role="status" aria-live="polite">등록된 매도자 호가가 없습니다.</div>
+        <div class="obk-bar">
+          <div class="obk-sort" id="sojeObkSort" role="group" aria-label="호가 정렬">
+            <button type="button" data-obk-sort="prem" class="on" aria-pressed="true">희망 P 높은 순</button>
+            <button type="button" data-obk-sort="recent" aria-pressed="false">최근 등록 순</button>
+          </div>
+          <button type="button" class="uadm-btn sm dark" id="sojeObkTsv">📋 시트 붙여넣기 복사 (TSV)</button>
+        </div>
+        <p class="obk-msg" id="sojeObkMsg" role="status" aria-live="polite"></p>
+        <div class="obk-list" id="sojeObkList" aria-label="매도자 비공개 호가 목록"></div>
+        <details class="obk-add" id="sojeObkAddFold">
+          <summary>+ 문자로 받은 호가 직접 추가</summary>
+          <div class="obk-addin">
+            <div class="uadm-grid">
+              <label class="uadm-f"><span>동·호수 <em>*</em></span><input id="sojeObkUnit" maxlength="30" placeholder="예 : 302동 801호" autocomplete="off"></label>
+              <label class="uadm-f"><span>희망 P (만 원 · 음수 -P 가능) <em>*</em></span><input id="sojeObkPrem" inputmode="text" maxlength="12" placeholder="예 : 3000 또는 -1000" autocomplete="off"></label>
+              <label class="uadm-f full"><span>연락처</span><input id="sojeObkPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-XXXX-XXXX" autocomplete="off"></label>
+            </div>
+            <p class="uadm-msg" id="sojeObkAddMsg" role="status"></p>
+            <div class="uadm-form-btns">
+              <button type="button" class="uadm-btn gold" id="sojeObkAddSave">➕ 호가창에 추가</button>
+            </div>
+          </div>
+        </details>
+        <p class="obk-note">※ 이 목록은 이 브라우저(localStorage)에만 저장됩니다. 다른 고객 휴대폰에서 보낸 건은 비공개 문자 수신 후 [+ 직접 추가] 또는 2인 전용 Google 시트로 통합 관리하세요. (2027.5.15 전매제한 해제 전 참고용)</p>
+      </section>
+
+      <div class="uadm-bar">
+        <span class="uadm-stat" id="sojeAdmStat">🔑 소제 전용 관리자 모드 · PIN 확인됨</span>
+        <button type="button" class="uadm-btn sm" id="sojeAdmLock">🔒 관리자 잠금</button>
+      </div>
+      <p class="uadm-note">저장 위치 : 이 브라우저 localStorage(<b>soje.resale.v1</b>) — 서버로 전송되지 않습니다. 이 화면은 관리자 PIN 확인 후 🔑 버튼에서만 열리며, 일반 고객 화면에는 표시되지 않습니다. 하위 그룹·쇼츠 목록 관리는 <b>/umilynn/</b> 관리자 모드에서 합니다.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== 🔑 소제앱 관리자 모드 (SOJEADM) — /umilynn/ 관리자 모드와 같은 PIN 해시 재사용(평문 저장 0) ===== */
+(function(){
+  "use strict";
+  var PIN_SALT = "wangpro:umilynn:adm:v1:"; /* /umilynn/ 관리자 모드와 같은 소금·해시 */
+  var PIN_SHA  = "7ccfec0d089b74a0f63b477745aea5f445a8f75c76c92fa1d3c3837bfe964aa4"; /* SHA-256(소금 + 관리자 PIN) — 평문 없음 */
+  var ADM_SS   = "WANGPRO_SOJE_ADMIN";
+  var on = false, fails = 0, lockUntil = 0;
+
+  var sha256hex = (function(){
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    function rotr(x, n){ return ((x >>> n) | (x << (32 - n))) >>> 0; }
+    return function(str){
+      var bytes = [], i, c, c2, cp;
+      str = String(str == null ? "" : str);
+      for (i = 0; i < str.length; i++){
+        c = str.charCodeAt(i);
+        if (c < 0x80) bytes.push(c);
+        else if (c < 0x800) bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+        else if (c < 0xD800 || c >= 0xE000) bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+        else {
+          i++; c2 = str.charCodeAt(i);
+          cp = 0x10000 + ((c & 0x3FF) << 10) + (c2 & 0x3FF);
+          bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        }
+      }
+      var len = bytes.length, bitLen = len * 8;
+      var hi = Math.floor(bitLen / 4294967296), lo = (bitLen % 4294967296) >>> 0;
+      bytes.push(0x80);
+      while (bytes.length % 64 !== 56) bytes.push(0);
+      bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+      bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+      var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      var W = [], t, off, s0, s1, S0, S1, ch, mj, t1, t2, a, b, cc, d, e, f, g, h;
+      for (off = 0; off < bytes.length; off += 64){
+        for (t = 0; t < 16; t++){
+          W[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) |
+                  (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) >>> 0;
+        }
+        for (t = 16; t < 64; t++){
+          s0 = (rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3)) >>> 0;
+          s1 = (rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10)) >>> 0;
+          W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+        }
+        a = H[0]; b = H[1]; cc = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+        for (t = 0; t < 64; t++){
+          S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+          ch = ((e & f) ^ ((~e) & g)) >>> 0;
+          t1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+          mj = ((a & b) ^ (a & cc) ^ (b & cc)) >>> 0;
+          t2 = (S0 + mj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = cc; cc = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      var out = "";
+      for (i = 0; i < 8; i++) out += ("00000000" + H[i].toString(16)).slice(-8);
+      return out;
+    };
+  })();
+
+  function $(id){ return document.getElementById(id); }
+  function openPanel(){
+    var ov = $("sojeAdmOv");
+    if (!ov) return;
+    ov.hidden = false;
+    document.body.style.overflow = "hidden";
+    try { if (window.SOJEOBK && window.SOJEOBK.render) window.SOJEOBK.render(); } catch (e) {}
+  }
+  function closePanel(){
+    var ov = $("sojeAdmOv");
+    if (ov) ov.hidden = true;
+    if (!on && $("sojeAdmPinOv") && $("sojeAdmPinOv").hidden) document.body.style.overflow = "";
+  }
+  function openPin(){
+    if (on){ openPanel(); return; }
+    var ov = $("sojeAdmPinOv");
+    if (!ov) return;
+    ov.hidden = false;
+    $("sojePinErr").textContent = "";
+    $("sojePinInput").value = "";
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ try { $("sojePinInput").focus(); } catch (e){} }, 30);
+  }
+  function closePin(){
+    var ov = $("sojeAdmPinOv");
+    if (ov) ov.hidden = true;
+    if (!on) document.body.style.overflow = "";
+  }
+  function tryPin(){
+    var now = Date.now(), err = $("sojePinErr");
+    if (now < lockUntil){
+      err.textContent = "잠금 중입니다. " + Math.ceil((lockUntil - now) / 1000) + "초 뒤에 다시 시도해 주세요.";
+      return;
+    }
+    var v = String($("sojePinInput").value || "").replace(/\D/g, "");
+    if (v.length === 6 && sha256hex(PIN_SALT + v) === PIN_SHA){
+      fails = 0;
+      try { sessionStorage.setItem(ADM_SS, "1"); } catch (e){}
+      closePin();
+      unlock(true);
+      return;
+    }
+    fails++;
+    if (fails >= 5){
+      lockUntil = now + 60000; fails = 0;
+      err.textContent = "5회 틀렸습니다. 1분 동안 잠깁니다.";
+    } else {
+      err.textContent = "관리자 PIN이 맞지 않습니다. (" + fails + "회)";
+    }
+    $("sojePinInput").value = "";
+    try { $("sojePinInput").focus(); } catch (e){}
+  }
+  function unlock(openNow){
+    on = true;
+    document.body.classList.add("soje-admin");
+    if ($("sojeAdmBtn")) $("sojeAdmBtn").classList.add("on");
+    if (openNow) openPanel();
+  }
+  function lock(){
+    on = false;
+    try { sessionStorage.removeItem(ADM_SS); } catch (e){}
+    document.body.classList.remove("soje-admin");
+    if ($("sojeAdmBtn")) $("sojeAdmBtn").classList.remove("on");
+    closePanel();
+    document.body.style.overflow = "";
+  }
+  function init(){
+    if ($("sojeAdmBtn")) $("sojeAdmBtn").addEventListener("click", openPin);
+    if ($("sojeAdmClose")) $("sojeAdmClose").addEventListener("click", closePanel);
+    if ($("sojeAdmLock")) $("sojeAdmLock").addEventListener("click", lock);
+    if ($("sojePinX")) $("sojePinX").addEventListener("click", closePin);
+    if ($("sojePinCancel")) $("sojePinCancel").addEventListener("click", closePin);
+    if ($("sojePinOk")) $("sojePinOk").addEventListener("click", tryPin);
+    if ($("sojePinInput")) $("sojePinInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); tryPin(); } });
+    if ($("sojeAdmPinOv")) $("sojeAdmPinOv").addEventListener("click", function(e){ if (e.target === $("sojeAdmPinOv")) closePin(); });
+    if ($("sojeAdmOv")) $("sojeAdmOv").addEventListener("click", function(e){ if (e.target === $("sojeAdmOv")) closePanel(); });
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape") return;
+      if ($("sojeAdmPinOv") && !$("sojeAdmPinOv").hidden) closePin();
+      else if ($("sojeAdmOv") && !$("sojeAdmOv").hidden) closePanel();
+    });
+    var ses = false;
+    try { ses = sessionStorage.getItem(ADM_SS) === "1"; } catch (e){}
+    if (ses) unlock(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+<script>
+/* ===== 🔒 매도자 비공개 호가창 (SOJEOBK) — 🔑 관리자 모달 안에서만 렌더 · #resale(soje.resale.v1) 실시간 연동 =====
+   · 일반 방문자 화면 미노출 · 서버 전송 없음 · 실제 매도자 데이터 하드코딩 0 · 시트 ID/URL 0 */
+(function(){
+  "use strict";
+  var KEY = "soje.resale.v1";
+  var APP = "wangpro-soje-resale";
+  var P = "sojeObk";
+  var TSV_STATE = "사전참고(해제전)";
+  var TSV_NOTE = "관리자화면복사";
+  var sortMode = "prem";
+  function $(id){ return document.getElementById(P + id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function msg(text, isErr){
+    var el = $("Msg");
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "obk-msg" + (isErr ? " err" : "");
+  }
+  function addMsg(text, isErr){
+    var el = $("AddMsg");
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "uadm-msg" + (isErr ? " err" : "");
+  }
+  function readStore(){
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (o && Array.isArray(o.items)) return o;
+    } catch (e){}
+    return { v: 1, app: APP, updated: null, draft: null, items: [] };
+  }
+  function writeStore(o){
+    o.v = 1; o.app = APP;
+    o.updated = new Date().toISOString();
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e){}
+    try { if (window.SOJERESALE && window.SOJERESALE.reload) window.SOJERESALE.reload(); } catch (e){}
+  }
+  function premOf(it){
+    if (it && it.prem != null && it.prem !== "" && !isNaN(Number(it.prem))) return Number(it.prem);
+    if (it && it.ask != null && it.base != null && !isNaN(Number(it.ask)) && !isNaN(Number(it.base))) return Number(it.ask) - Number(it.base);
+    return null;
+  }
+  function phoneDigits(v){ return String(v == null ? "" : v).replace(/[^0-9]/g, ""); }
+  function fmtPhone(v){
+    var d = phoneDigits(v);
+    if (d.length === 11) return d.slice(0,3) + "-" + d.slice(3,7) + "-" + d.slice(7);
+    if (d.length === 10) return d.slice(0,3) + "-" + d.slice(3,6) + "-" + d.slice(6);
+    return String(v == null ? "" : v).trim();
+  }
+  function toSigned(v){
+    var s = String(v == null ? "" : v).trim();
+    if (!s) return null;
+    var neg = /^[\-−－]/.test(s);
+    var d = s.replace(/[^0-9]/g, "");
+    if (!d) return null;
+    var n = parseInt(d, 10);
+    if (isNaN(n)) return null;
+    return neg ? -n : n;
+  }
+  function stamp(){
+    var d = new Date();
+    function p(n){ return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function sumP(n){ return (n > 0 ? "+" : n < 0 ? "-" : "") + Math.abs(Math.round(n)).toLocaleString("ko-KR") + "만"; }
+  function rowP(n){ return sumP(n).replace(/만$/, "만 원"); }
+  function sellers(){
+    var st = readStore();
+    var out = [];
+    (st.items || []).forEach(function(it, i){
+      if (!it || typeof it !== "object" || it.kind !== "sellerAlert") return;
+      var p = premOf(it);
+      if (p == null) return;
+      out.push({ id: String(it.id || ("row-" + i)), unit: String(it.unit || "(동·호수 미입력)"), prem: p, phone: String(it.phone || ""), savedAt: String(it.savedAt || ""), order: i });
+    });
+    return out;
+  }
+  function sorted(list){
+    var arr = list.slice();
+    if (sortMode === "recent"){
+      arr.sort(function(a, b){
+        if (a.savedAt !== b.savedAt) return a.savedAt < b.savedAt ? 1 : -1;
+        return b.order - a.order;
+      });
+    } else {
+      arr.sort(function(a, b){
+        if (a.prem !== b.prem) return b.prem - a.prem;
+        if (a.savedAt !== b.savedAt) return a.savedAt < b.savedAt ? 1 : -1;
+        return b.order - a.order;
+      });
+    }
+    return arr;
+  }
+  function render(){
+    var sumEl = $("Sum"), listEl = $("List"), sortEl = $("Sort");
+    if (!sumEl || !listEl) return;
+    var all = sellers();
+    var list = sorted(all);
+    if (sortEl){
+      var bs = sortEl.querySelectorAll("button[data-obk-sort]");
+      for (var i = 0; i < bs.length; i++){
+        var on = bs[i].getAttribute("data-obk-sort") === sortMode;
+        bs[i].classList.toggle("on", on);
+        bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    var tsvBtn = $("Tsv");
+    if (!list.length){
+      sumEl.className = "obk-sum empty";
+      sumEl.textContent = "등록된 매도자 호가가 없습니다. #resale 매도자 3칸 폼으로 저장하거나 아래 [+ 문자로 받은 호가 직접 추가]로 넣어 주세요.";
+      listEl.innerHTML = '<p class="obk-empty">아직 등록된 매도자 비공개 호가가 없습니다. (이 브라우저 localStorage ' + esc(KEY) + ' 기준)</p>';
+      if (tsvBtn) tsvBtn.disabled = true;
+      return;
+    }
+    var max = null, min = null, sum = 0;
+    for (var j = 0; j < all.length; j++){
+      var p = all[j].prem;
+      sum += p;
+      if (max == null || p > max) max = p;
+      if (min == null || p < min) min = p;
+    }
+    var avg = sum / all.length;
+    sumEl.className = "obk-sum";
+    sumEl.innerHTML = '등록 <b>' + all.length + '</b>건 · 최고 P <b>' + sumP(max) + '</b> · 최저 P <b>' + sumP(min) + '</b> · 평균 P <b>' + sumP(avg) + '</b>';
+    if (tsvBtn) tsvBtn.disabled = false;
+    listEl.innerHTML = list.map(function(it){
+      var cls = it.prem > 0 ? "pos" : it.prem < 0 ? "neg" : "zero";
+      return '<div class="obk-row ' + cls + '" data-obk-id="' + esc(it.id) + '">' +
+        '<div class="obk-main">' +
+          '<div class="obk-top"><b class="obk-unit">' + esc(it.unit) + '</b><span class="obk-p ' + cls + '">' + esc(rowP(it.prem)) + '</span></div>' +
+          '<div class="obk-meta">📞 ' + esc(fmtPhone(it.phone) || "(연락처 미입력)") + ' · 🕒 ' + esc(it.savedAt || "시각 없음") + '</div>' +
+        '</div>' +
+        '<button type="button" class="obk-del" data-obk-del="' + esc(it.id) + '" aria-label="' + esc(it.unit) + ' 호가 삭제">🗑 삭제</button>' +
+      '</div>';
+    }).join("");
+  }
+  function addRow(){
+    var unitEl = $("Unit"), premEl = $("Prem"), phoneEl = $("Phone");
+    if (!unitEl || !premEl) return;
+    var unit = String(unitEl.value || "").trim().slice(0, 30);
+    var prem = toSigned(premEl.value);
+    var pd = phoneDigits(phoneEl ? phoneEl.value : "");
+    if (unit.length < 2){ addMsg("① 동·호수를 입력해 주세요. 예 : 302동 801호", true); try { unitEl.focus(); } catch (e){} return; }
+    if (prem == null){ addMsg("② 희망 P를 숫자로 입력해 주세요. 음수(-P)도 됩니다. 예 : 3000 또는 -1000", true); try { premEl.focus(); } catch (e){} return; }
+    if (pd.length && (pd.length < 9 || pd.length > 11)){ addMsg("③ 연락처는 숫자 9~11자리(010-XXXX-XXXX)로 입력해 주세요.", true); try { phoneEl.focus(); } catch (e){} return; }
+    var st = readStore();
+    var it = {
+      id: "rs-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      kind: "sellerAlert", type: "비공개 호가 사전 등록", role: "seller",
+      unit: unit, prem: prem, phone: pd ? fmtPhone(pd) : "", consentOk: true, savedAt: stamp()
+    };
+    st.items.push(it);
+    writeStore(st);
+    unitEl.value = ""; premEl.value = ""; if (phoneEl) phoneEl.value = "";
+    addMsg("➕ ‘" + unit + " · " + rowP(prem) + "’을(를) 호가창과 #resale 기록에 추가했습니다.");
+    msg("");
+    render();
+  }
+  function delRow(id){
+    var st = readStore();
+    var idx = -1;
+    for (var i = 0; i < st.items.length; i++){ if (st.items[i] && st.items[i].id === id){ idx = i; break; } }
+    if (idx < 0){ msg("이미 삭제된 항목입니다.", true); render(); return; }
+    var nm = String(st.items[idx].unit || "");
+    if (!confirm("‘" + nm + "’ 호가를 삭제할까요? (#resale 내 브라우저 기록에서도 함께 삭제됩니다)")) return;
+    st.items.splice(idx, 1);
+    writeStore(st);
+    msg("🗑 ‘" + nm + "’ 호가를 삭제했습니다.");
+    render();
+  }
+  function tsvText(list){
+    return list.map(function(it){
+      return [it.savedAt, it.unit, "", "", "", String(Math.round(it.prem)), "", fmtPhone(it.phone), TSV_STATE, TSV_NOTE].join("\t");
+    }).join("\n");
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e){ return false; }
+  }
+  function copyTsv(){
+    var list = sorted(sellers());
+    if (!list.length){ msg("복사할 매도자 호가가 없습니다.", true); return; }
+    var txt = tsvText(list);
+    function ok(){ msg("📋 " + list.length + "건을 시트 붙여넣기용(TSV)으로 복사했습니다. 중흥_비공개_호가창 시트에 Ctrl+V 하세요."); }
+    function fail(){ msg("복사하지 못했습니다. 브라우저 클립보드 권한을 확인해 주세요.", true); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(ok, function(){ if (legacyCopy(txt)) ok(); else fail(); });
+      } else if (legacyCopy(txt)) ok(); else fail();
+    } catch (e){ if (legacyCopy(txt)) ok(); else fail(); }
+  }
+
+  function init(){
+    var sortEl = $("Sort");
+    if (sortEl) sortEl.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("button[data-obk-sort]") : null;
+      if (!b) return;
+      sortMode = b.getAttribute("data-obk-sort") === "recent" ? "recent" : "prem";
+      render();
+    });
+    var listEl = $("List");
+    if (listEl) listEl.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-obk-del]") : null;
+      if (!b) return;
+      delRow(b.getAttribute("data-obk-del"));
+    });
+    if ($("Tsv")) $("Tsv").addEventListener("click", copyTsv);
+    if ($("AddSave")) $("AddSave").addEventListener("click", addRow);
+    var premEl = $("Prem");
+    if (premEl) premEl.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); addRow(); } });
+    try { window.addEventListener("storage", function(e){ if (!e.key || e.key === KEY) render(); }); } catch (e){}
+    render();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  window.SOJEOBK = { render: render, key: KEY };
+})();
+</script>
+<!-- ══════════ 🔑 소제앱 관리자 모드 (SOJEADM:END) ══════════ -->
 </body>
 </html>
