@@ -96,7 +96,7 @@
     b.classList.toggle('pst-land', !!SET.land);
     document.documentElement.setAttribute('data-pst-dark', SET.dark ? '1' : '0');
     var mt = document.querySelector('meta[name="theme-color"]');
-    if (mt) mt.setAttribute('content', SET.dark ? '#0A1512' : '#082923');
+    if (mt) mt.setAttribute('content', SET.dark ? '#0A1512' : '#0D3B34');
   }
 
   /* ================= 2) 데이터 — 기출·인덱스 ================= */
