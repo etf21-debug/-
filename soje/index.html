@@ -636,6 +636,10 @@
 .rs-calcfold[open] .rs-go-open{display:inline}
 .rs-calc{padding:2px 14px 16px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){.rs-gauge-fill{transition:none}}
+.rs-savebtn:disabled{opacity:.45;cursor:not-allowed}
+.rs-input{scroll-margin-bottom:140px}
+/* 📱 모바일: #resale 입력 포커스 시 하단 고정 바에 입력 칸이 가려지지 않도록 여유 하단 패딩 */
+@media(max-width:819px){.resale-sec{padding-bottom:calc(104px + env(safe-area-inset-bottom))}}
 @media print{.resale-sec{display:none}}
 </style>
 <style id="sojeAnalystStyle">
@@ -972,7 +976,7 @@
         <span class="rs-badge">🤝 2027.5.15 전매 시세 참고</span>
         <span class="rs-ref">참고용 · 비공개 사전 알림</span>
       </div>
-      <p class="rs-lead">매도자께서는 <b>동·호수 · 기준 분양가 · 희망 매도가(또는 희망 프리미엄 P) · 연락처</b>를 비공개로 남기면 프리미엄 P가 양방향으로 자동 계산되고, 매수자·참고 계산에서는 <b>매도자 예상 희망가</b>와 <b>매수자 희망 역제시 금액</b>을 넣으면 차액·할인/프리미엄 폭·보수/중립/적극 3단 참고 범위·가격 접점 참고 확률을 실시간으로 보여 드립니다. 모든 숫자는 <b>참고 지표</b>이며 실제 거래 성사를 보장하지 않습니다.</p>
+      <p class="rs-lead">매도자께서는 <b>동·호수 · 희망 프리미엄 P · 연락처</b> 3칸만 비공개로 남겨 주세요. 매수자·참고 계산에서는 <b>매도자 예상 희망가</b>와 <b>매수자 희망 역제시 금액</b>으로 가격 접점을 참고용으로 보여 드립니다. 모든 숫자는 <b>참고 지표</b>이며 실제 거래 성사를 보장하지 않습니다.</p>
 
       <div class="rs-dday" role="group" aria-label="2027.5.15 전매제한 해제 D-Day">
         <div class="rs-dday-tx">
@@ -991,27 +995,19 @@
         <button type="button" id="rsRoleBuyer" data-role="buyer" aria-pressed="false">🙋 매수 희망 사전 알림</button>
       </div>
 
-      <!-- ── 🔐 매도자 비공개 호가 사전 등록 (role=seller) : 동·호수 + 기준 분양가 ↔ 희망 매도가/프리미엄 P 양방향 + 연락처 + [필수] 동의 ── -->
+      <!-- ── 🔐 매도자 비공개 호가 사전 등록 (role=seller) : 동·호수 · 희망 프리미엄 P · 연락처 3칸 + [필수] 동의 ── -->
       <div id="rsFlow">
         <div id="rsSellerPanel">
-          <div class="rs-step"><span class="n">2</span>매도자 · 비공개 호가 사전 등록 <small>동·호수 · 분양가 ↔ 매도가·P · 연락처</small></div>
-          <p class="rs-simple-lead" id="rsSellerGuide">전매제한 해제(2027.5.15 예정) 전에는 전매 알선·계약을 하지 않으며, 아래 입력은 <b>비공개 내부 참고용 접수(사전 등록)</b>입니다. 입력하신 동·호수·금액·연락처는 <b>공개 화면에 절대 표시되지 않습니다.</b></p>
+          <div class="rs-step"><span class="n">2</span>매도자 · 비공개 호가 사전 등록 <small>동·호수 · 희망 P · 연락처 3칸</small></div>
+          <p class="rs-simple-lead" id="rsSellerGuide">전매제한 해제(2027.5.15 예정) 전에는 전매 알선·계약을 하지 않으며, 아래 입력은 <b>비공개 내부 참고용 접수(사전 등록)</b>입니다. 아래 <b>3칸</b>만 입력해 주세요 — 공개 화면에는 절대 표시되지 않습니다.</p>
           <div class="rs-grid">
-            <label class="rs-f" for="rsUnitNo"><span class="rs-k">① 해당 동 · 호수 <small>공개 미게시 · 직접 입력</small></span>
+            <label class="rs-f" for="rsUnitNo"><span class="rs-k">① 동 · 호수 <small>필수 · 직접 입력</small></span>
               <input class="rs-input" id="rsUnitNo" type="text" autocomplete="off" maxlength="30" placeholder="예: 305동 1204호"></label>
-            <label class="rs-f" for="rsSellerBase"><span class="rs-k">② 기준 분양가 (만 원) <small>84㎡ 참고 39,250~49,300 · 109/135 포함</small></span>
-              <input class="rs-input" id="rsSellerBase" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 45,000"></label>
+            <label class="rs-f" for="rsSellerPrem"><span class="rs-k">② 희망 프리미엄 P (만 원) <small>필수 · 음수(-P) 가능</small></span>
+              <input class="rs-input" id="rsSellerPrem" type="text" inputmode="text" autocomplete="off" placeholder="예: 3,000 또는 -1,000"></label>
           </div>
-          <p class="rs-hint" id="rsBaseHint">기준 분양가 — 84㎡ 공고 참고 범위 <b>39,250~49,300만 원</b>(2026.4.24 입주자모집공고 기준) · <b>109㎡·135㎡</b> 등 다른 평형은 공고 분양가를 직접 입력하세요.</p>
           <div class="rs-grid" style="margin-top:8px">
-            <label class="rs-f" for="rsSellerAsk"><span class="rs-k">③ 희망 매도가 (만 원) <small>입력 → 프리미엄 P 자동 계산</small></span>
-              <input class="rs-input" id="rsSellerAsk" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 48,500"></label>
-            <label class="rs-f" for="rsSellerPrem"><span class="rs-k">↔ 희망 프리미엄 P (만 원) <small>입력 → 매도가 자동 · 음수(-P) 가능</small></span>
-              <input class="rs-input" id="rsSellerPrem" type="text" inputmode="text" autocomplete="off" placeholder="예: 3,500 또는 -1,000"></label>
-          </div>
-          <p class="rs-hint" id="rsPOut" aria-live="polite">기준 분양가와 희망 매도가(또는 프리미엄 P)를 입력하면 <b>프리미엄 P = 매도가 − 분양가</b>가 양방향으로 자동 계산됩니다.</p>
-          <div class="rs-grid" style="margin-top:8px">
-            <label class="rs-f" for="rsPhone"><span class="rs-k">④ 연락처 <small>비공개 문자 답신용 · 010-XXXX-XXXX</small></span>
+            <label class="rs-f" for="rsPhone"><span class="rs-k">③ 연락처 <small>필수 · 010-XXXX-XXXX</small></span>
               <input class="rs-input" id="rsPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="20" placeholder="010-XXXX-XXXX"></label>
           </div>
           <label class="rs-check rs-consent" for="rsSellerConsent">
@@ -1020,7 +1016,7 @@
           </label>
           <div class="rs-adminnote" id="rsAdminNote">
             <b>🔒 관리자 비공개 호가창 안내</b>
-            <p>등록 내용은 공개 화면에 올라가지 않으며, 유옥·안왕섭 2인 전용 비공개 관리자 시트(Google 권한 잠금)에서만 동·호수 / 분양가 / 매도가 / 프리미엄(P)을 모아 확인합니다.</p>
+            <p>등록 내용은 공개 화면에 올라가지 않으며, 유옥·안왕섭 2인 전용 비공개 관리자 시트(Google 권한 잠금)에서만 동·호수 / 희망 프리미엄(P) / 연락처를 모아 확인합니다.</p>
           </div>
         </div>
 
@@ -1031,7 +1027,7 @@
             <a class="rs-sms" id="rsSms" role="button" aria-disabled="true">📱 유옥 팀장(010-4605-2925)께 비공개 문자 보내기</a>
             <button type="button" class="rs-copy" id="rsCopy" disabled>📋 내용 복사</button>
           </div>
-          <p class="rs-lock" id="rsLock">🔒 매도자 모드 — 동·호수 · 기준 분양가 · 희망 매도가(또는 P) · 연락처를 입력하고 <b>[필수]</b> 동의에 체크하면 문자 보내기·복사가 활성화됩니다.</p>
+          <p class="rs-lock" id="rsLock">🔒 매도자 모드 — 동·호수 · 희망 프리미엄 P · 연락처를 입력하고 <b>[필수]</b> 동의에 체크하면 문자 보내기·복사가 활성화됩니다.</p>
           <p class="rs-toast" id="rsToast" role="status" aria-live="polite" hidden></p>
           <p class="rs-hint">※ 문자는 고객님 휴대폰 문자 앱에서 발송됩니다. 입력값은 <b>이 브라우저(localStorage)에만 저장</b>되고 외부 DB·공개 목록에 업로드되지 않으며, 화면은 어떤 값도 서버로 보내지 않습니다. 문의는 <b>유옥 팀장 010-4605-2925</b> 한 분께만 연결됩니다.</p>
         </div>
@@ -1155,7 +1151,7 @@
     prob: $("rsProb"), level: $("rsLevel"), gaugeFill: $("rsGaugeFill"), gaugeLbl: $("rsGaugeLbl"),
     bandV: [$("rsBandV0"), $("rsBandV1"), $("rsBandV2")],
     role: $("rsRole"), flow: $("rsFlow"), sellerPanel: $("rsSellerPanel"),
-    unit: $("rsUnitNo"), sBase: $("rsSellerBase"), sAsk: $("rsSellerAsk"), sPrem: $("rsSellerPrem"), pOut: $("rsPOut"),
+    unit: $("rsUnitNo"), sPrem: $("rsSellerPrem"),
     phone: $("rsPhone"), consent: $("rsSellerConsent"),
     msgwrap: $("rsMsgWrap"), calcFold: $("rsCalcFold"),
     msg: $("rsMsg"), sms: $("rsSms"), copy: $("rsCopy"),
@@ -1163,7 +1159,7 @@
     save: $("rsSave"), clear: $("rsClear"), wipe: $("rsWipe"), list: $("rsList"), empty: $("rsEmpty")
   };
 
-  var state = { type: "84㎡A", mode: "total", role: "seller", anchor: "ask" };
+  var state = { type: "84㎡A", mode: "total", role: "seller" };
   var editingId = null;
   var toastTimer = null;
   var st = loadStore();
@@ -1201,7 +1197,7 @@
   function signedMan(n){ return (n > 0 ? "+" : n < 0 ? "−" : "") + fmtNum(Math.abs(n)) + "만 원"; }
   function signedPct(x){ return (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(1) + "%"; }
 
-  /* ── 🔐 매도자 비공개 호가 : 동·호수 + 기준 분양가 ↔ 매도가/프리미엄 P 양방향 + 연락처 ── */
+  /* ── 🔐 매도자 비공개 호가 : 동·호수 · 희망 프리미엄 P · 연락처 3칸 (2026-12-25 단순화) ── */
   function phoneDigits(v){ return String(v == null ? "" : v).replace(/[^0-9]/g, ""); }
   function fmtPhone(v){
     var d = phoneDigits(v);
@@ -1226,32 +1222,16 @@
     return neg ? -n : n;
   }
   function signedP(n){ return (n > 0 ? "+" : n < 0 ? "-" : "") + fmtNum(Math.abs(n)); }
-
-  /* 양방향 실시간 계산 — 프리미엄 P = 매도가 − 분양가 (음수 -P 정확 표시) / 매도가 = 분양가 + P */
-  function syncSellerPair(src){
-    if (src === "ask") state.anchor = "ask";
-    else if (src === "prem") state.anchor = "prem";
-    var base = inputNum(el.sBase);
-    var ask = inputNum(el.sAsk);
-    var prem = toSigned(el.sPrem.value);
-    if (base == null) {
-      if (state.anchor === "prem") el.sAsk.value = "";
-      else el.sPrem.value = "";
-      return;
-    }
-    if (state.anchor === "prem") {
-      if (prem != null) el.sAsk.value = fmtNum(base + prem);
-      else if (src === "base") el.sAsk.value = "";
-    } else {
-      if (ask != null) el.sPrem.value = fmtNum(ask - base);
-      else if (src === "base") el.sPrem.value = "";
-    }
+  function pText(prem){ return prem == null ? "(미입력)" : signedP(prem) + "만 원"; }
+  function sellerPremOf(it){
+    if (it && it.prem != null && it.prem !== "" && !isNaN(Number(it.prem))) return Number(it.prem);
+    if (it && it.ask != null && it.base != null) return Number(it.ask) - Number(it.base);
+    return null;
   }
+
   function sellerVals(){
     return {
       unit: (el.unit.value || "").trim(),
-      base: inputNum(el.sBase),
-      ask: inputNum(el.sAsk),
       prem: toSigned(el.sPrem.value),
       phone: phoneDigits(el.phone.value)
     };
@@ -1260,43 +1240,18 @@
     var v = sellerVals();
     var m = [];
     if (v.unit.length < 2) m.push("동·호수");
-    if (v.base == null || v.base <= 0) m.push("기준 분양가");
-    if (v.ask == null || v.ask <= 0) m.push("희망 매도가");
+    if (v.prem == null) m.push("희망 프리미엄 P (만 원)");
     if (v.phone.length < 9 || v.phone.length > 11) m.push("연락처");
     if (!el.consent.checked) m.push("[필수] 동의 체크");
     return m;
   }
   function sellerReady(){ return sellerMissing().length === 0; }
 
-  function renderSellerOut(){
-    if (!el.pOut) return;
-    var base = inputNum(el.sBase);
-    var ask = inputNum(el.sAsk);
-    var prem = toSigned(el.sPrem.value);
-    if (base != null && base > 0 && ask != null) {
-      var p = ask - base;
-      var pct = p / base * 100;
-      var pctTx = (pct > 0 ? "+" : pct < 0 ? "-" : "") + Math.abs(pct).toFixed(1) + "%";
-      el.pOut.innerHTML = "프리미엄 P = 희망 매도가 − 기준 분양가 = <b>" + signedP(p) + "만 원</b> (분양가 대비 " + pctTx + (p < 0 ? " · 마이너스 P" : "") + ")";
-    } else if (base != null && base > 0 && prem != null) {
-      el.pOut.innerHTML = "희망 프리미엄 P <b>" + signedP(prem) + "만 원</b>";
-    } else if (ask != null && base == null) {
-      el.pOut.innerHTML = "기준 분양가를 입력하면 <b>프리미엄 P = 매도가 − 분양가</b>가 자동 계산됩니다.";
-    } else {
-      el.pOut.innerHTML = "기준 분양가와 희망 매도가(또는 프리미엄 P)를 입력하면 <b>프리미엄 P = 매도가 − 분양가</b>가 양방향으로 자동 계산됩니다.";
-    }
-  }
-
   function buildSellerMsg(){
     var v = sellerVals();
     var unit = v.unit || "(미입력)";
-    var base = (v.base != null) ? fmtNum(v.base) + "만 원" : "(미입력)";
-    var ask = (v.ask != null) ? fmtNum(v.ask) + "만 원" : "(미입력)";
-    var p = "(미입력)";
-    if (v.base != null && v.ask != null) p = signedP(v.ask - v.base) + "만 원";
-    else if (v.prem != null) p = signedP(v.prem) + "만 원";
     var ph = fmtPhone(el.phone.value) || "(미입력)";
-    return "[중흥 비공개 호가 참고] · 동/호: " + unit + " · 기준 분양가: " + base + " · 희망 매도가: " + ask + " · 프리미엄(P): " + p + " · 연락처: " + ph + " · (2027.5.15 해제 전 참고용·비공개)";
+    return "[중흥 비공개 호가 참고] · 동/호: " + unit + " · 희망 프리미엄(P): " + pText(v.prem) + " · 연락처: " + ph + " · (2027.5.15 해제 전 참고용·비공개)";
   }
 
   function kstTodayUTC(){
@@ -1462,7 +1417,6 @@
       el.res.hidden = true;
     }
 
-    renderSellerOut();
     if (isSeller) {
       var msgS = buildSellerMsg();
       el.msg.textContent = msgS;
@@ -1481,14 +1435,15 @@
       el.lock.hidden = true;
       setSmsState(true, msgB);
     }
-    el.save.textContent = editingId ? "💾 수정 저장" : (isSeller ? "💾 이 알림 저장" : "💾 이 조건 저장");
+    el.save.textContent = editingId ? "💾 수정 저장" : (isSeller ? "💾 저장" : "💾 이 조건 저장");
+    el.save.disabled = isSeller ? !sellerReady() : false;
   }
 
   function snapshotDraft(){
     return {
       type: state.type, mode: state.mode, role: state.role,
       unit: (el.unit.value || "").trim(), phone: fmtPhone(el.phone.value), consentOk: !!el.consent.checked,
-      sBase: inputNum(el.sBase), sAsk: inputNum(el.sAsk), sPrem: toSigned(el.sPrem.value), anchor: state.anchor,
+      prem: toSigned(el.sPrem.value),
       base: inputNum(el.base), opt: inputNum(el.opt),
       sellerTotal: inputNum(el.sellerTotal), premium: inputNum(el.premium), buyer: inputNum(el.buyer)
     };
@@ -1502,10 +1457,8 @@
     setVal(el.base, d.base); setVal(el.opt, d.opt);
     setVal(el.sellerTotal, d.sellerTotal); setVal(el.premium, d.premium); setVal(el.buyer, d.buyer);
     el.unit.value = d.unit || "";
-    if (d.sBase !== undefined) setVal(el.sBase, d.sBase);
-    if (d.sAsk !== undefined) setVal(el.sAsk, d.sAsk);
-    if (d.sPrem !== undefined) el.sPrem.value = (d.sPrem == null) ? "" : fmtNum(d.sPrem);
-    if (d.anchor === "prem" || d.anchor === "ask") state.anchor = d.anchor;
+    var _dp = (d.prem !== undefined) ? d.prem : d.sPrem;
+    el.sPrem.value = (_dp == null) ? "" : fmtNum(_dp);
     el.phone.value = d.phone || "";
     el.consent.checked = !!d.consentOk;
   }
@@ -1531,12 +1484,8 @@
         var sp = document.createElement("span");
         var sm = document.createElement("small");
         if (it.kind === "sellerAlert") {
-          b.textContent = "🔐 비공개 호가 · " + (it.unit || "");
-          if (it.ask != null || it.base != null) {
-            sp.textContent = (it.base != null ? " · 분양가 " + fmtShort(it.base) : "") + (it.ask != null ? " · 매도 " + fmtShort(it.ask) : "") + (it.base != null && it.ask != null ? " · P " + signedP(it.ask - it.base) + "만 원" : "") + " · 연락처 " + maskPhone(it.phone || "");
-          } else {
-            sp.textContent = " · 연락처 " + maskPhone(it.phone || "");
-          }
+          b.textContent = "🔐 " + (it.unit || "");
+          sp.textContent = " | 희망 P: " + pText(sellerPremOf(it)) + " | 연락처 " + (fmtPhone(it.phone || "") || "(미입력)");
           sm.textContent = "비공개 호가 사전 참고 · " + (it.savedAt || "");
         } else {
           b.textContent = (it.type || "") + " · 매도 " + fmtShort(it.sellerTotal) + " / 매수 " + fmtShort(it.buyer);
@@ -1595,18 +1544,13 @@
     render(); saveDraft();
   });
 
-  [el.unit, el.phone].forEach(function(inp){
+  [el.unit, el.phone, el.sPrem].forEach(function(inp){
     inp.addEventListener("input", function(){ render(); saveDraft(); });
   });
-  [[el.sBase, "base"], [el.sAsk, "ask"], [el.sPrem, "prem"]].forEach(function(pair){
-    var inp = pair[0], src = pair[1];
-    if (!inp) return;
-    inp.addEventListener("input", function(){ syncSellerPair(src); render(); saveDraft(); });
-    inp.addEventListener("blur", function(){
-      if (src === "prem") { var p = toSigned(inp.value); inp.value = p == null ? "" : fmtNum(p); }
-      else { var n = toNum(inp.value); inp.value = n == null ? "" : n.toLocaleString("ko-KR"); }
-      syncSellerPair(src); render(); saveDraft();
-    });
+  el.sPrem.addEventListener("blur", function(){
+    var p = toSigned(el.sPrem.value);
+    el.sPrem.value = p == null ? "" : fmtNum(p);
+    render(); saveDraft();
   });
   el.phone.addEventListener("blur", function(){
     var f = fmtPhone(el.phone.value);
@@ -1637,9 +1581,8 @@
       if (it.kind === "sellerAlert") {
         state.role = "seller";
         el.unit.value = it.unit || "";
-        setVal(el.sBase, it.base); setVal(el.sAsk, it.ask);
-        el.sPrem.value = (it.prem == null) ? "" : fmtNum(it.prem);
-        state.anchor = "ask";
+        var _ep = sellerPremOf(it);
+        el.sPrem.value = (_ep == null) ? "" : fmtNum(_ep);
         el.phone.value = it.phone || "";
         el.consent.checked = true;
       } else {
@@ -1668,8 +1611,8 @@
       var sv = sellerVals();
       var sup = {
         id: editingId || ("rs-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
-        kind: "sellerAlert", type: "비공개 호가 사전 등록", mode: state.mode, role: "seller",
-        unit: sv.unit, base: sv.base, ask: sv.ask, prem: sv.ask - sv.base, phone: fmtPhone(el.phone.value), consentOk: true, savedAt: stamp()
+        kind: "sellerAlert", type: "비공개 호가 사전 등록", role: "seller",
+        unit: sv.unit, prem: sv.prem, phone: fmtPhone(el.phone.value), consentOk: true, savedAt: stamp()
       };
       if (editingId) {
         for (var j = 0; j < st.items.length; j++) {
@@ -1712,7 +1655,7 @@
     editingId = null;
     state.type = "84㎡A"; state.mode = "total"; state.role = "seller";
     el.base.value = ""; el.opt.value = ""; el.sellerTotal.value = ""; el.premium.value = ""; el.buyer.value = "";
-    el.unit.value = ""; el.sBase.value = ""; el.sAsk.value = ""; el.sPrem.value = ""; el.phone.value = ""; el.consent.checked = false; state.anchor = "ask";
+    el.unit.value = ""; el.sPrem.value = ""; el.phone.value = ""; el.consent.checked = false;
     if (el.calcFold) el.calcFold.open = false;
     render(); renderList(); saveDraft();
     toast("입력값을 지웠습니다. 저장된 기록은 ‘내 브라우저 기록’에 남아 있습니다.");
@@ -1724,7 +1667,7 @@
     try { localStorage.removeItem(KEY); } catch (e) {}
     state.type = "84㎡A"; state.mode = "total"; state.role = "seller";
     el.base.value = ""; el.opt.value = ""; el.sellerTotal.value = ""; el.premium.value = ""; el.buyer.value = "";
-    el.unit.value = ""; el.sBase.value = ""; el.sAsk.value = ""; el.sPrem.value = ""; el.phone.value = ""; el.consent.checked = false; state.anchor = "ask";
+    el.unit.value = ""; el.sPrem.value = ""; el.phone.value = ""; el.consent.checked = false;
     if (el.calcFold) el.calcFold.open = false;
     render(); renderList();
     toast("내 기기(localStorage)에 저장된 기록과 입력값을 즉시 삭제했습니다.");
@@ -1733,7 +1676,7 @@
   el.sms.addEventListener("click", function(e){
     if (el.sms.getAttribute("aria-disabled") === "true") {
       e.preventDefault();
-      toast("매도자 모드에서는 동·호수 · 기준 분양가 · 매도가 · 연락처를 입력하고 [필수] 동의에 체크해야 문자 보내기가 열립니다.", true);
+      toast("매도자 모드에서는 동·호수 · 희망 프리미엄 P · 연락처를 입력하고 [필수] 동의에 체크해야 문자 보내기가 열립니다.", true);
     }
   });
 
@@ -1745,6 +1688,21 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(ok, function(){ if (legacyCopy(text)) ok(); else fail(); });
     } else if (legacyCopy(text)) ok(); else fail();
+  });
+
+  /* 📱 모바일 입력 포커스 시 하단 고정 바·AI 분양 비서 플로팅 버튼이 입력 칸을 가리지 않도록 */
+  root.addEventListener("focusin", function(e){
+    var t = e.target;
+    if (!t || (t.tagName !== "INPUT" && t.tagName !== "TEXTAREA")) return;
+    document.body.classList.add("rs-typing");
+    setTimeout(function(){
+      if (document.activeElement !== t) return;
+      try { t.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (err) { try { t.scrollIntoView(); } catch (e2) {} }
+    }, 180);
+  });
+  root.addEventListener("focusout", function(e){
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) document.body.classList.remove("rs-typing");
   });
 
   applyDraft(st.draft);
