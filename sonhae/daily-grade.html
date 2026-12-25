@@ -179,6 +179,7 @@ img{max-width:100%}
 
 .wrongpick{margin-top:9px;border-radius:13px;border:1.5px dashed var(--bad-line);background:var(--bad-bg);padding:9px 10px}
 .wrongpick b{display:block;font-size:12.5px;font-weight:900;color:var(--bad);margin-bottom:4px}
+.wrongpick li .wp-s{font-weight:900}
 .wrongpick ul{margin:0;padding:0 0 0 2px;list-style:none;display:flex;flex-direction:column;gap:3px}
 .wrongpick li{font-size:11.5px;font-weight:800;color:#7b2a2a;line-height:1.5;word-break:keep-all}
 
@@ -702,8 +703,8 @@ img{max-width:100%}
           var lines = [];
           if (b.flag) lines.push(b.flag);
           if (b.flags3) b.flags3.forEach(function(f){ lines.push(f.tx); });
-          if (b.miss && b.miss.length && !b.flag) lines.push("누락: " + b.miss.slice(0, 8).join(", "));
-          h += '<li>· <b>' + esc(b.s) + '</b> (' + fmtScore(b.got) + '/' + fmtScore(b.p) + '점) — ' + esc(lines.join(" / ") || "키워드·숫자 부족") + '</li>';
+          if (b.miss && b.miss.length && !b.flag && !(b.flags3 && b.flags3.length)) lines.push("누락: " + b.miss.slice(0, 8).join(", "));
+          h += '<li><span class="wp-s">' + esc(b.s) + '</span> (' + fmtScore(b.got) + '/' + fmtScore(b.p) + '점) — ' + esc(lines.join(" / ") || "키워드·숫자 부족") + '</li>';
         });
         h += '</ul></div>';
       } else {
