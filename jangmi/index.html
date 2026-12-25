@@ -1833,6 +1833,79 @@
     font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
   #jsxDetail .jmbid-rec-btn.del{border-color:rgba(224,109,90,.55);color:#FFB6A8}
 
+  /* ══ 📊 주식 호가창 스타일 · 3단 공공 참고 기준가 (JMOB:START · 2026-12-25) ══
+     · 자동 표시는 실제 매물 호가뿐 · 실거래가·감정가·공시가 숫자는 절대 지어내지 않음(미입력 시 공식 조회 링크만) */
+  #jsxDetail .jmob{margin:9px 0 0;padding:10px 9px 8px;border-radius:13px;box-sizing:border-box;max-width:100%;
+    background:radial-gradient(130% 120% at 100% 0%,rgba(212,175,55,.18),transparent 58%),linear-gradient(160deg,#0F4A3B 0%,#0B332C 55%,#06201B 100%);
+    border:1.5px solid rgba(232,206,134,.55);box-shadow:0 14px 28px -24px rgba(4,20,17,.9)}
+  #jsxDetail .jmob[hidden]{display:none!important}
+  #jsxDetail .jmob *{box-sizing:border-box}
+  #jsxDetail .jmob-head{display:flex;align-items:center;gap:8px;min-width:0}
+  #jsxDetail .jmob-ico{flex:0 0 auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:17px;
+    background:linear-gradient(135deg,#F5E3AB,#D4AF37 62%,#A9822C);color:#08231D;box-shadow:0 6px 12px -8px rgba(0,0,0,.8)}
+  #jsxDetail .jmob-head-tx{flex:1 1 auto;min-width:0}
+  #jsxDetail .jmob-head-tx b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.4px;color:#FFF4D2;line-height:1.25;word-break:keep-all}
+  #jsxDetail .jmob-head-tx i{display:block;font-style:normal;font-size:10.2px;font-weight:800;color:#B9CCC4;line-height:1.4;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+  #jsxDetail .jmob-list{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+  #jsxDetail .jmob-row{position:relative;min-width:0;overflow:hidden;padding:6px 8px 5px;border-radius:10px;
+    background:rgba(4,24,20,.55);border:1px solid rgba(212,175,55,.26)}
+  #jsxDetail .jmob-row-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0}
+  #jsxDetail .jmob-k{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:900;color:#EAF2ED;letter-spacing:-.25px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+  #jsxDetail .jmob-v{flex:0 0 auto;font-size:13px;font-weight:900;color:#FFF4D2;letter-spacing:-.3px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #jsxDetail .jmob-track{position:relative;height:6px;margin-top:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+  #jsxDetail .jmob-track>i{display:block;height:100%;width:0%;border-radius:999px;transition:width .2s ease}
+  #jsxDetail .jmob-row-bot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;min-width:0}
+  #jsxDetail .jmob-sub{flex:1 1 auto;min-width:0;font-size:10px;font-weight:800;color:#B9CCC4;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  #jsxDetail .jmob-sub b{color:#FFE28A}
+  #jsxDetail .jmob-extra{color:#FFE28A;font-weight:900;text-decoration:underline;text-underline-offset:2px}
+  #jsxDetail .jmob-row.ob-ask{border-color:rgba(224,109,90,.55)}
+  #jsxDetail .jmob-row.ob-ask .jmob-k{color:#FFC7BA}
+  #jsxDetail .jmob-row.ob-ask .jmob-track>i{background:linear-gradient(90deg,#9E3F35,#E06D5A)}
+  #jsxDetail .jmob-row.ob-rt .jmob-k{color:#FFE9A8}
+  #jsxDetail .jmob-row.ob-rt .jmob-track>i{background:linear-gradient(90deg,#A9822C,#E8CE86)}
+  #jsxDetail .jmob-row.ob-ap .jmob-k{color:#9BF0C8}
+  #jsxDetail .jmob-row.ob-ap .jmob-track>i{background:linear-gradient(90deg,#2E8F6C,#7CE0B0)}
+  #jsxDetail .jmob-row.ob-pv .jmob-k{color:#A8D4F5}
+  #jsxDetail .jmob-row.ob-pv .jmob-track>i{background:linear-gradient(90deg,#2F6E9E,#6FB7E8)}
+  #jsxDetail .jmob-row.ob-mine{border-color:rgba(232,206,134,.72);background:rgba(212,175,55,.1)}
+  #jsxDetail .jmob-row.ob-mine .jmob-k{color:#FFE28A}
+  #jsxDetail .jmob-row.ob-mine .jmob-track>i{background:linear-gradient(90deg,#C09522,#F7E3A0)}
+  #jsxDetail .jmob-row.ob-miss{background:rgba(4,24,20,.36);border-style:dashed;border-color:rgba(212,175,55,.3)}
+  #jsxDetail .jmob-row.ob-miss .jmob-k{opacity:.92}
+  #jsxDetail .jmob-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:3px 9px;border-radius:999px;
+    border:1px solid rgba(232,206,134,.75);background:rgba(212,175,55,.14);color:#FFE28A;font-size:10.2px;font-weight:900;letter-spacing:-.2px;
+    text-decoration:none;white-space:nowrap;line-height:1.2;-webkit-tap-highlight-color:transparent}
+  #jsxDetail .jmob-go:active{transform:translateY(1px)}
+  #jsxDetail .jmob-go.sm{min-height:24px;padding:2px 7px;font-size:9.4px;font-weight:800;border-color:rgba(212,175,55,.42);background:rgba(255,255,255,.05);color:#C7DBD1}
+  #jsxDetail .jmob-edit{margin-top:8px;border-radius:10px;background:rgba(4,24,20,.5);border:1px solid rgba(212,175,55,.32)}
+  #jsxDetail .jmob-edit>summary{display:flex;align-items:center;min-height:38px;padding:7px 9px;cursor:pointer;list-style:none;
+    font-size:11.2px;font-weight:900;color:#FFE9A8;letter-spacing:-.2px;line-height:1.35;user-select:none;-webkit-user-select:none}
+  #jsxDetail .jmob-edit>summary::-webkit-details-marker{display:none}
+  #jsxDetail .jmob-edit>summary::before{content:"▸";flex:0 0 auto;margin-right:5px;color:#E8CE86;font-size:11px}
+  #jsxDetail .jmob-edit[open]>summary::before{content:"▾"}
+  #jsxDetail .jmob-edit>summary b{flex:0 1 auto;min-width:0;word-break:keep-all}
+  #jsxDetail .jmob-edit>summary span{flex:1 1 auto;min-width:0;margin-left:6px;font-size:9.8px;font-weight:800;color:#B9CCC4;text-align:right;word-break:keep-all}
+  #jsxDetail .jmob-form{padding:0 9px 9px;display:flex;flex-direction:column;gap:6px}
+  #jsxDetail .jmob-field{display:flex;align-items:center;gap:6px;min-width:0}
+  #jsxDetail .jmob-field>span{flex:1 1 auto;min-width:0;font-size:10.8px;font-weight:900;color:#EAF2ED;line-height:1.3;word-break:keep-all}
+  #jsxDetail .jmob-field input{flex:0 0 auto;width:104px;max-width:42vw;height:34px;padding:0 8px;border-radius:8px;border:1.5px solid rgba(232,206,134,.6);
+    background:#06201B;color:#FFE9A8;font-family:inherit;font-size:13.5px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;outline:none}
+  #jsxDetail .jmob-field input:focus{border-color:#FFE28A;box-shadow:0 0 0 2px rgba(255,226,138,.22)}
+  #jsxDetail .jmob-field input::placeholder{color:#7F9990;font-weight:700;font-size:11.5px}
+  #jsxDetail .jmob-field em{flex:0 0 auto;font-style:normal;font-size:10px;font-weight:800;color:#B9CCC4;white-space:nowrap}
+  #jsxDetail .jmob-form-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:1px}
+  #jsxDetail .jmob-clear{flex:0 0 auto;min-height:32px;padding:5px 10px;border-radius:9px;border:1px solid rgba(224,109,90,.55);background:rgba(224,109,90,.1);
+    color:#FFB6A8;font-family:inherit;font-size:10.6px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #jsxDetail .jmob-clear:active{transform:translateY(1px)}
+  #jsxDetail .jmob-form-note{flex:1 1 140px;min-width:0;font-size:9.8px;font-weight:700;color:#93A9A1;line-height:1.45;word-break:keep-all}
+  #jsxDetail .jmob-disc{margin:8px 0 0;font-size:10px;font-weight:700;color:#B9CCC4;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  @media(max-width:359px){
+    #jsxDetail .jmob-k{font-size:10.8px}
+    #jsxDetail .jmob-v{font-size:12px}
+    #jsxDetail .jmob-go{font-size:9.4px;padding:3px 7px}
+    #jsxDetail .jmob-field input{width:92px}
+  }
+  @media print{.jmob{display:none!important}}
   /* 🔒 철저 비공개 보호 배지 */
   #jsxDetail .jmbid-priv{margin:8px 0 0;padding:7px 9px;border-radius:10px;background:rgba(124,224,176,.1);border:1px solid rgba(124,224,176,.45);
     font-size:10.4px;font-weight:800;color:#C8F3DF;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
@@ -6214,6 +6287,33 @@ window.OFFICE_CONFIG = {
 
         <!-- 🙋 매수자 탭 -->
         <div class="jmbid-pane" id="jmbidBuyer">
+          <!-- ══ 📊 주식 호가창 스타일 · 3단 공공 참고 기준가 (JMOB:START · 2026-12-25) ══
+               · 자동 표시는 실제 매물 호가뿐 — 실거래가·감정가·공시가 숫자는 절대 지어내지 않음
+               · 공식 조회처 확인 후 직접 입력한 값만 이 기기(localStorage jangmi.refprice.v1)에 매물번호별 저장 · 외부 전송 0건 -->
+          <div class="jmob" id="jmobBox" role="group" aria-label="주식 호가창 스타일 공공 참고 기준가">
+            <div class="jmob-head">
+              <span class="jmob-ico" aria-hidden="true">📊</span>
+              <span class="jmob-head-tx">
+                <b>공공 참고 기준가 호가창</b>
+                <i>매수자 희망가 입력 전에도 보는 참고용 · 가격 높은 순 자동 정렬</i>
+              </span>
+            </div>
+            <div class="jmob-list" id="jmobList"></div>
+            <details class="jmob-edit" id="jmobEdit">
+              <summary><b>✏️ 기준가 3종 직접 입력</b><span>만원 단위 · 공식 조회 후 입력</span></summary>
+              <div class="jmob-form">
+                <label class="jmob-field" for="jmobInRt"><span>🟡 1. 국토부 실거래가</span><input id="jmobInRt" type="number" inputmode="numeric" step="100" min="0" placeholder="예: 24500" autocomplete="off"><em>만원</em></label>
+                <label class="jmob-field" for="jmobInAp"><span>🟢 2. 감정가 (시세 참고)</span><input id="jmobInAp" type="number" inputmode="numeric" step="100" min="0" placeholder="예: 25000" autocomplete="off"><em>만원</em></label>
+                <label class="jmob-field" for="jmobInPv"><span>🔵 3. 공시가 (공동주택)</span><input id="jmobInPv" type="number" inputmode="numeric" step="100" min="0" placeholder="예: 18000" autocomplete="off"><em>만원</em></label>
+                <div class="jmob-form-row">
+                  <button type="button" class="jmob-clear" id="jmobClear">입력값 모두 지우기</button>
+                  <span class="jmob-form-note">입력한 기준가는 이 기기(localStorage)에만 저장되며 외부로 전송되지 않습니다. 공식 조회처에서 확인한 실제 금액만 입력해 주세요.</span>
+                </div>
+              </div>
+            </details>
+            <p class="jmob-disc">※ 실거래가·감정가·공시가는 변동될 수 있는 참고 지표이며, 공식 조회처(국토부·부동산원·알리미)에서 최종 확인해 주세요.</p>
+          </div>
+          <!-- ══ 📊 JMOB:END ══ -->
           <div class="jmbid-gauge" role="group" aria-label="거래 성사·가격 접점 참고 확률 게이지">
             <div class="jmbid-gauge-top">
               <span class="jmbid-gauge-k" id="jmbidGaugeK">거래 성사 참고 확률 (현재 호가 대비)</span>
@@ -29496,6 +29596,7 @@ function jmDetailStep(d) {
     }
     var sms = byId("jmbidSms");
     if (sms) sms.href = "sms:" + SMS_NO + "?body=" + encodeURIComponent(buildText());
+    obRender();
   }
 
   function paintSellerSum(){
@@ -29653,6 +29754,107 @@ function jmDetailStep(d) {
     if (r.role === "seller") applySellerRecord(r); else applyBuyerRecord(r);
   }
 
+  /* ══ 📊 주식 호가창 스타일 · 3단 공공 참고 기준가 (JMOB · 2026-12-25) ══
+     · 자동 표시는 실제 매물 호가(LISTINGS)뿐 — 실거래가·감정가·공시가 숫자는 절대 지어내지 않음
+     · 공식 조회처 확인 후 사용자가 직접 입력한 값만 localStorage(jangmi.refprice.v1)에 매물번호별 저장 · 외부 전송 0건 */
+  var OB_STORE = "jangmi.refprice.v1";
+  var OB_REF = { rt: null, ap: null, pv: null };
+  var OB_KEY = "";
+  var OB_LINKS = {
+    rt: { href: "https://rt.molit.go.kr/", host: "rt.molit.go.kr", extra: null },
+    ap: { href: "https://kbland.kr/", host: "kbland.kr", extra: { href: "https://www.reb.or.kr/", label: "한국부동산원" } },
+    pv: { href: "https://www.realtyprice.kr/", host: "realtyprice.kr", extra: null }
+  };
+  function obInt(v){ var n = Math.round(Number(v)); return (isFinite(n) && n > 0) ? n : null; }
+  function obReadAll(){ try { var o = JSON.parse(localStorage.getItem(OB_STORE) || "{}"); return (o && typeof o === "object" && Object.prototype.toString.call(o) !== "[object Array]") ? o : {}; } catch (e){ return {}; } }
+  function obWriteAll(o){ try { localStorage.setItem(OB_STORE, JSON.stringify(o)); return true; } catch (e){ return false; } }
+  function obLoad(it){
+    OB_KEY = (codeOf(it) || keyOf(it) || "");
+    var r = OB_KEY ? obReadAll()[OB_KEY] : null;
+    OB_REF = { rt: obInt(r && r.rt), ap: obInt(r && r.ap), pv: obInt(r && r.pv) };
+    var f1 = byId("jmobInRt"), f2 = byId("jmobInAp"), f3 = byId("jmobInPv");
+    if (f1) f1.value = OB_REF.rt || "";
+    if (f2) f2.value = OB_REF.ap || "";
+    if (f3) f3.value = OB_REF.pv || "";
+    var ed = byId("jmobEdit"); if (ed) ed.open = false;
+  }
+  function obSave(){
+    if (!OB_KEY) return;
+    var all = obReadAll();
+    if (OB_REF.rt || OB_REF.ap || OB_REF.pv) all[OB_KEY] = { rt: OB_REF.rt, ap: OB_REF.ap, pv: OB_REF.pv, at: Date.now() };
+    else delete all[OB_KEY];
+    obWriteAll(all);
+  }
+  function obPctText(ref, ask){
+    if (!ask || !ref) return "";
+    var p = (ref / ask - 1) * 100;
+    if (Math.abs(p) < 0.05) return "호가와 같음 (0.0%)";
+    return "호가 대비 " + (p > 0 ? "+" : "−") + Math.abs(p).toFixed(1) + "%";
+  }
+  function obSpreadText(ref, ask){
+    var d = ask - ref;
+    if (d === 0) return "스프레드 0만 원";
+    return "스프레드 " + (d > 0 ? "" : "−") + num(Math.abs(d)) + "만 원";
+  }
+  function obPricedRow(kind, val, max, ask){
+    var meta = {
+      ask: ["ob-ask", "🔴 현재 매도 호가"],
+      rt: ["ob-rt", "🟡 1. 국토부 실거래가"],
+      ap: ["ob-ap", "🟢 2. 감정가 (시세 참고)"],
+      pv: ["ob-pv", "🔵 3. 공시가 (공동주택)"],
+      mine: ["ob-mine", "⭐ 내 희망 매수가"]
+    }[kind];
+    var w = (max > 0) ? Math.max(8, Math.min(100, val / max * 100)) : 0;
+    var sub, go = "";
+    if (kind === "ask") sub = "현재 호가 기준 · 100.0%";
+    else if (kind === "rt") sub = obPctText(val, ask) + " · " + obSpreadText(val, ask);
+    else if (kind === "mine") sub = (val >= ask) ? "희망가 입력 전 — 현재 호가 그대로" : ("호가의 " + (val / ask * 100).toFixed(1) + "% · 차액 −" + num(ask - val) + "만 원");
+    else sub = obPctText(val, ask);
+    if (kind === "rt" || kind === "ap" || kind === "pv"){
+      var lk = OB_LINKS[kind];
+      go = '<a class="jmob-go sm" href="' + lk.href + '" target="_blank" rel="noopener noreferrer">' + esc(lk.host) + ' ↗</a>';
+    }
+    return '<div class="jmob-row ' + meta[0] + '" data-k="' + kind + '">'
+      + '<div class="jmob-row-top"><span class="jmob-k">' + meta[1] + '</span><span class="jmob-v">' + esc(won(val)) + '</span></div>'
+      + '<div class="jmob-track"><i style="width:' + w.toFixed(1) + '%"></i></div>'
+      + '<div class="jmob-row-bot"><span class="jmob-sub">' + esc(sub) + '</span>' + go + '</div>'
+      + '</div>';
+  }
+  function obMissRow(kind){
+    var meta = {
+      rt: ["ob-rt", "🟡 1. 국토부 실거래가"],
+      ap: ["ob-ap", "🟢 2. 감정가 (시세 참고)"],
+      pv: ["ob-pv", "🔵 3. 공시가 (공동주택)"]
+    }[kind];
+    var lk = OB_LINKS[kind];
+    var extra = lk.extra ? ' · <a class="jmob-extra" href="' + lk.extra.href + '" target="_blank" rel="noopener noreferrer">' + esc(lk.extra.label) + ' ↗</a>' : "";
+    return '<div class="jmob-row ob-miss ' + meta[0] + '" data-k="' + kind + '">'
+      + '<div class="jmob-row-top"><span class="jmob-k">' + meta[1] + '</span>'
+      + '<a class="jmob-go" href="' + lk.href + '" target="_blank" rel="noopener noreferrer">' + esc(lk.host) + ' 조회 →</a></div>'
+      + '<div class="jmob-row-bot"><span class="jmob-sub">미입력 · 공식 조회로 확인 후 직접 입력' + extra + '</span></div>'
+      + '</div>';
+  }
+  function obRender(){
+    var list = byId("jmobList"), box = byId("jmobBox");
+    if (!list || !box) return;
+    if (!st.ask){ box.hidden = true; list.innerHTML = ""; return; }
+    box.hidden = false;
+    var ask = st.ask;
+    var offer = (st.offer > 0) ? st.offer : ask;
+    var priced = [ { k:"ask", v:ask, r:0 }, { k:"mine", v:offer, r:1 } ];
+    if (OB_REF.rt) priced.push({ k:"rt", v:OB_REF.rt, r:2 });
+    if (OB_REF.ap) priced.push({ k:"ap", v:OB_REF.ap, r:3 });
+    if (OB_REF.pv) priced.push({ k:"pv", v:OB_REF.pv, r:4 });
+    var max = 0;
+    for (var i = 0; i < priced.length; i++) if (priced[i].v > max) max = priced[i].v;
+    priced.sort(function(a, b){ return (b.v - a.v) || (a.r - b.r); });
+    var h = "";
+    for (var j = 0; j < priced.length; j++) h += obPricedRow(priced[j].k, priced[j].v, max, ask);
+    var order = ["rt", "ap", "pv"];
+    for (var m = 0; m < order.length; m++) if (!OB_REF[order[m]]) h += obMissRow(order[m]);
+    list.innerHTML = h;
+  }
+
   function paint(it){
     var panel = byId("jmbidPanel"); if (!panel) return;
     panel.hidden = false;
@@ -29663,6 +29865,7 @@ function jmDetailStep(d) {
       if (body) body.hidden = true;
       if (na) na.hidden = false;
       var lv0 = byId("jmbidLevel"); if (lv0){ lv0.textContent = "—"; lv0.className = "jmbid-lv"; }
+      st.ask = 0; obRender();
       setStatus("");
       try { paintQuotaUI(); } catch (eQ2){}
       return;
@@ -29683,6 +29886,7 @@ function jmDetailStep(d) {
     st.sellGap = 0;
     st.sellMove = "즉시/협의";
     st.sellDong = it.dong || "";
+    obLoad(it);
     setStatus("");
     setRole("buyer");
 
@@ -29881,6 +30085,34 @@ function jmDetailStep(d) {
 
     var memo = byId("jmbidMemo");
     if (memo) memo.addEventListener("input", function(){ st.memo = this.value.slice(0, 120); paintDynamic(); });
+
+    /* ══ 📊 주식 호가창 · 기준가 3종 직접 입력 (JMOB · localStorage jangmi.refprice.v1) ══ */
+    var obFields = [["jmobInRt", "rt"], ["jmobInAp", "ap"], ["jmobInPv", "pv"]];
+    for (var oi = 0; oi < obFields.length; oi++){
+      (function(fid, kind){
+        var el = byId(fid); if (!el) return;
+        el.addEventListener("input", function(){
+          OB_REF[kind] = obInt(this.value);
+          obSave();
+          obRender();
+        });
+        el.addEventListener("change", function(){
+          var v = obInt(this.value);
+          OB_REF[kind] = v;
+          obSave();
+          this.value = v || "";
+          obRender();
+        });
+      })(obFields[oi][0], obFields[oi][1]);
+    }
+    var obClr = byId("jmobClear");
+    if (obClr) obClr.addEventListener("click", function(){
+      OB_REF = { rt: null, ap: null, pv: null };
+      obSave();
+      var fids = ["jmobInRt", "jmobInAp", "jmobInPv"];
+      for (var fi = 0; fi < fids.length; fi++){ var fe = byId(fids[fi]); if (fe) fe.value = ""; }
+      obRender();
+    });
 
     var quick = byId("jmbidQuick");
     if (quick) quick.addEventListener("click", function(){
