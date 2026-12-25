@@ -1786,3 +1786,167 @@ html[data-theme="dark"] .pred-stake.is-active { color: #15211d; }
   .pred-stakes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pred-bal-value { font-size: 25px; }
 }
+
+/* ============================================================
+   3종 학습 자료 바로가기 배너 (전 탭 최상단 공통)
+   딥 에메랄드 × 샴페인 골드 × 로즈골드
+   ============================================================ */
+.study-banner {
+  margin: 2px 0 14px;
+  padding: 11px 11px 11px;
+  border-radius: 22px;
+  border: 1.5px solid #d9b877;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(15, 90, 68, 0.16) 0%, transparent 55%),
+    radial-gradient(120% 140% at 100% 0%, rgba(194, 154, 82, 0.20) 0%, transparent 60%),
+    var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.study-banner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+.study-banner-head h2 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--sage-ink);
+}
+.study-banner-note {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-ink);
+  white-space: nowrap;
+}
+.study-banner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.study-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  min-height: 100px;
+  padding: 10px 9px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  text-align: left;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 5px 14px rgba(18, 58, 46, 0.20);
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+.study-card:hover { filter: brightness(1.06); }
+.study-card:active { transform: scale(0.97); }
+.study-card-book { background: linear-gradient(150deg, #0d503c 0%, #146650 55%, #1d7a5e 100%); }
+.study-card-exam {
+  background: linear-gradient(150deg, #a97c34 0%, #c79e56 55%, #e0bc7a 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #1a3a2e;
+  box-shadow: 0 5px 14px rgba(122, 90, 34, 0.25);
+}
+.study-card-mock { background: linear-gradient(150deg, #6e3b4c 0%, #914e5e 55%, #b36c72 100%); }
+.study-ico { font-size: 21px; line-height: 1.15; }
+.study-body { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.study-body strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.study-body span {
+  font-size: 10.5px;
+  line-height: 1.35;
+  font-weight: 600;
+  opacity: 0.94;
+}
+.study-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #f6e3b4;
+}
+.study-card-mock .study-cta { color: #ffe8cf; }
+.study-card-exam .study-cta { color: #0f4a37; }
+
+@media (min-width: 760px) {
+  .study-banner { padding: 14px 16px 15px; margin: 0 0 16px; border-radius: 24px; }
+  .study-banner-head { margin-bottom: 10px; }
+  .study-banner-head h2 { font-size: 17px; }
+  .study-banner-note { font-size: 12px; }
+  .study-banner-grid { gap: 10px; }
+  .study-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    min-height: 64px;
+    padding: 12px 14px;
+    border-radius: 18px;
+  }
+  .study-ico { font-size: 25px; }
+  .study-body strong { font-size: 16px; }
+  .study-body span { font-size: 12px; }
+  .study-cta { margin-top: 0; margin-left: auto; padding-top: 0; font-size: 12px; }
+}
+
+@media (max-width: 359px) {
+  .study-banner { padding: 9px 8px; }
+  .study-banner-grid { gap: 5px; }
+  .study-card { padding: 8px 6px 7px; min-height: 92px; border-radius: 13px; }
+  .study-ico { font-size: 18px; }
+  .study-body strong { font-size: 13px; }
+  .study-body span { font-size: 9.5px; }
+  .study-cta { font-size: 9.5px; }
+}
+
+/* ---------- 자료 탭 — 무료 학습 PDF 2종 · 공식 기출 ---------- */
+.study-dl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 10px; }
+.study-dl-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, var(--sage-soft) 0%, var(--bg) 70%);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+.study-dl-item:hover { border-color: var(--sage); }
+.study-dl-item:active { transform: scale(0.99); }
+.study-dl-ico { font-size: 22px; line-height: 1; flex: 0 0 auto; }
+.study-dl-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.study-dl-txt strong { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+.study-dl-txt span { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+.study-dl-go {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: var(--sage-deep);
+  color: #fff;
+}
+html[data-theme="dark"] .study-dl-go { color: #15211d; }
+.official-past-card { scroll-margin-top: 12px; }
+
+@media (min-width: 760px) {
+  .study-dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .study-dl-item { padding: 14px 14px; }
+}
