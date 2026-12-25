@@ -1575,7 +1575,7 @@
 
   /* ---------- 백업 · 복원 · 초기화 ---------- */
   function exportData() {
-    const payload = { app: 'gosi7', version: 1, exportedAt: new Date().toISOString(), state };
+    const payload = { app: 'gosi7', version: 1, exportedAt: new Date().toISOString(), state, cbtWrong: readCbtWrong() };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1624,6 +1624,9 @@
         merged.timer.endsAt = null;
         merged.timer.lastTick = null;
         state = merged;
+        if (parsed && parsed.cbtWrong && Array.isArray(parsed.cbtWrong.items)) {
+          writeCbtWrong({ v: 1, items: parsed.cbtWrong.items.filter(x => x && x.id && x.subject && Array.isArray(x.choices)).slice(0, 2000), updatedAt: Date.now() });
+        }
         save();
         applyTheme();
         initTimer();
@@ -1637,9 +1640,11 @@
     reader.readAsText(file);
   }
   function resetAll() {
-    if (!window.confirm('이 기기에 저장된 모든 기록(공부 시간, 체크, 오답노트, 자격 입력)을 지울까요?\n지운 기록은 되돌릴 수 없어요.')) return;
+    if (!window.confirm('이 기기에 저장된 모든 기록(공부 시간, 체크, 오답노트, CBT 오답정리, 자격 입력)을 지울까요?\n지운 기록은 되돌릴 수 없어요.')) return;
     stopTimerLoop();
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* 무시 */ }
+    try { localStorage.removeItem(CBT_WRONG_KEY); } catch (e) { /* 무시 */ }
+    cbtWrongFilter = 'all';
     state = defaultState();
     save();
     applyTheme();
