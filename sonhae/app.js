@@ -1363,3 +1363,641 @@
     init();
   }
 })();
+
+/* ===== 🔑 손해평가사 PASS 관리자 모드 (SONHAEADM) — 고객관리 · 유료 콘텐츠 열기/수강 코드 =====
+   · PIN : /umilynn/ · /soje/ 관리자 모드와 같은 소금·해시 재사용 (평문 PIN 0 · 새 비밀번호 0)
+   · 저장 : 브라우저 localStorage 전용 (sonhae.admin.customers.v1 · sonhae.admin.codes.v1 · sonhae.paid.unlock.v1)
+   · 외부 전송 0 · 실제 고객 개인정보 · 시트 ID/URL 하드코딩 0 */
+(function(){
+  "use strict";
+  var PIN_SALT = "wangpro:umilynn:adm:v1:"; /* /umilynn/ 관리자 모드와 같은 소금·해시 */
+  var PIN_SHA  = "7ccfec0d089b74a0f63b477745aea5f445a8f75c76c92fa1d3c3837bfe964aa4"; /* SHA-256(소금 + 관리자 PIN) — 평문 없음 */
+  var ADM_SS   = "WANGPRO_SONHAE_ADMIN";
+  var KEY_CUST = "sonhae.admin.customers.v1";
+  var KEY_CODE = "sonhae.admin.codes.v1";
+  var KEY_OPEN = "sonhae.paid.unlock.v1";
+  var SEASON_END = "2027-08-14";
+  var PRODUCTS = [
+    { id: "m1",   label: "1차 월 7,900",     name: "1차 월간",            days: 30 },
+    { id: "m2",   label: "2차 월 14,900",    name: "2차 월간",            days: 30 },
+    { id: "m3",   label: "동차 월 19,900",   name: "동차 월간",           days: 30 },
+    { id: "se",   label: "시즌권 79,000",    name: "2차 시험일 시즌권",    days: 0, fixed: SEASON_END },
+    { id: "pdf1", label: "1차 기본서 PDF",   name: "1차 합격기본서 PDF",   days: 30 },
+    { id: "mock", label: "모의고사 10회 PDF", name: "모의고사 10회 PDF",   days: 30 }
+  ];
+  var on = false, fails = 0, lockUntil = 0;
+  var custExpireTouched = false, codeExpireTouched = false;
+
+  function productOf(id){
+    for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+    return PRODUCTS[0];
+  }
+
+  var sha256hex = (function(){
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    function rotr(x, n){ return ((x >>> n) | (x << (32 - n))) >>> 0; }
+    return function(str){
+      var bytes = [], i, c, c2, cp;
+      str = String(str == null ? "" : str);
+      for (i = 0; i < str.length; i++){
+        c = str.charCodeAt(i);
+        if (c < 0x80) bytes.push(c);
+        else if (c < 0x800) bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+        else if (c < 0xD800 || c >= 0xE000) bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+        else {
+          i++; c2 = str.charCodeAt(i);
+          cp = 0x10000 + ((c & 0x3FF) << 10) + (c2 & 0x3FF);
+          bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        }
+      }
+      var len = bytes.length, bitLen = len * 8;
+      var hi = Math.floor(bitLen / 4294967296), lo = (bitLen % 4294967296) >>> 0;
+      bytes.push(0x80);
+      while (bytes.length % 64 !== 56) bytes.push(0);
+      bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+      bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+      var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      var W = [], t, off, s0, s1, S0, S1, ch, mj, t1, t2, a, b, cc, d, e, f, g, h;
+      for (off = 0; off < bytes.length; off += 64){
+        for (t = 0; t < 16; t++){
+          W[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) |
+                  (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) >>> 0;
+        }
+        for (t = 16; t < 64; t++){
+          s0 = (rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3)) >>> 0;
+          s1 = (rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10)) >>> 0;
+          W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+        }
+        a = H[0]; b = H[1]; cc = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+        for (t = 0; t < 64; t++){
+          S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+          ch = ((e & f) ^ ((~e) & g)) >>> 0;
+          t1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+          mj = ((a & b) ^ (a & cc) ^ (b & cc)) >>> 0;
+          t2 = (S0 + mj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = cc; cc = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      var out = "";
+      for (i = 0; i < 8; i++) out += ("00000000" + H[i].toString(16)).slice(-8);
+      return out;
+    };
+  })();
+
+  /* ---------- 공통 유틸 ---------- */
+  function $(id){ return document.getElementById(id); }
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function kstToday(){
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+  function addDaysYmd(ymd, n){
+    var p = String(ymd || "").split("-");
+    if (p.length !== 3 || isNaN(+p[0])) return "";
+    var d = new Date(Date.UTC(+p[0], (+p[1]) - 1, +p[2]) + n * 86400000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+  function daysLeft(ymd){
+    var p = String(ymd || "").split("-");
+    if (p.length !== 3 || isNaN(+p[0])) return null;
+    var t = Date.UTC(+p[0], (+p[1]) - 1, +p[2]);
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    var today = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    return Math.round((t - today) / 86400000);
+  }
+  function readJSON(key, def){
+    try { var o = JSON.parse(localStorage.getItem(key) || "null"); if (o && typeof o === "object") return o; } catch (e){}
+    return def;
+  }
+  function writeJSON(key, o){
+    o.v = 1; o.updated = new Date().toISOString();
+    try { localStorage.setItem(key, JSON.stringify(o)); } catch (e){}
+  }
+  function readList(key){
+    var o = readJSON(key, null);
+    return (o && Array.isArray(o.items)) ? o : { v: 1, items: [] };
+  }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  var adToastTimer = null;
+  function toast(msg, ms){
+    var t = $("sonhaeToast");
+    if (!t) return;
+    t.textContent = msg; t.hidden = false;
+    if (adToastTimer) clearTimeout(adToastTimer);
+    adToastTimer = setTimeout(function(){ t.hidden = true; }, ms || 2800);
+  }
+  function fallbackCopy(text, done){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta); done(!!ok);
+    } catch (e){ done(false); }
+  }
+  function copyText(text, done){
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallbackCopy(text, done); });
+        return;
+      }
+    } catch (e){}
+    fallbackCopy(text, done);
+  }
+
+  /* ---------- 🔓 유료 콘텐츠 열림 상태 (sonhae.paid.unlock.v1) ---------- */
+  function readOpen(){
+    var o = readJSON(KEY_OPEN, null);
+    return (o && o.on) ? o : null;
+  }
+  function activeOpen(){
+    var o = readOpen();
+    if (!o) return null;
+    if (o.until){ var dl = daysLeft(o.until); if (dl != null && dl < 0){ try { localStorage.removeItem(KEY_OPEN); } catch (e){} return null; } }
+    return o;
+  }
+  function setOpen(o){ writeJSON(KEY_OPEN, o); }
+  function clearOpen(){ try { localStorage.removeItem(KEY_OPEN); } catch (e){} }
+
+  /* ---------- 상태 계산 ---------- */
+  function statusOf(expire){
+    var dl = daysLeft(expire);
+    if (dl == null) return { key: "ok", label: "이용중", dl: null };
+    if (dl < 0) return { key: "bad", label: "만료", dl: dl };
+    if (dl <= 7) return { key: "warn", label: "만료임박", dl: dl };
+    return { key: "ok", label: "이용중", dl: dl };
+  }
+
+  /* ---------- 고객 측 · 관리자 미리보기 공용 렌더 ---------- */
+  function renderPaidUI(){
+    var u = activeOpen();
+    var bar = $("paidOpenBar"), box = $("paidUnlockedBox"), txt = $("paidOpenTxt"), until = $("paidUnlockUntil");
+    if (u){
+      if (bar) bar.hidden = false;
+      if (box) box.hidden = false;
+      var suffix = u.source === "admin" ? " · 관리자 미리보기" : "";
+      if (txt) txt.textContent = "✅ 유료 콘텐츠 열림 · 만료 " + u.until + suffix;
+      if (until) until.textContent = "만료 " + u.until + suffix;
+    } else {
+      if (bar) bar.hidden = true;
+      if (box) box.hidden = true;
+    }
+    var sw = $("sonhaeAdmPreview"), swTxt = $("sonhaeAdmPreviewTxt");
+    if (sw){
+      sw.classList.toggle("on", !!u);
+      sw.setAttribute("aria-checked", u ? "true" : "false");
+    }
+    if (swTxt) swTxt.textContent = u ? "열림" : "잠금";
+  }
+
+  /* ---------- ① 고객·구독 관리 ---------- */
+  function renderCust(){
+    var st = readList(KEY_CUST);
+    var items = st.items.slice().sort(function(a, b){
+      return String(a.expire || "9999-99-99").localeCompare(String(b.expire || "9999-99-99")) ||
+             String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+    });
+    var total = items.length, active = 0, soon = 0, i;
+    for (i = 0; i < items.length; i++){
+      var s0 = statusOf(items[i].expire);
+      if (s0.key !== "bad") active++;
+      if (s0.key === "warn") soon++;
+    }
+    var sum = $("sonhaeCustSum");
+    if (sum) sum.textContent = "전체 " + total + "명 · 이용중 " + active + "명 · 만료임박(7일내) " + soon + "명";
+    var list = $("sonhaeCustList");
+    if (!list) return;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    if (!items.length){
+      list.appendChild(el("p", "adm-empty", "등록된 고객이 없습니다. 위 [➕ 고객 등록]으로 첫 고객을 추가하세요. (입금 확인 후 이름 · 상품 · 만료일만 적으면 됩니다)"));
+      return;
+    }
+    for (i = 0; i < items.length; i++){
+      var c = items[i], s = statusOf(c.expire);
+      var row = el("div", "adm-row" + (s.key === "bad" ? " exp" : ""));
+      var main = el("div", "adm-rowmain");
+      var top = el("div", "adm-rowtop");
+      top.appendChild(el("b", "adm-name", c.name || "(이름 없음)"));
+      top.appendChild(el("span", "adm-badge " + s.key, s.label));
+      if (c.productLabel) top.appendChild(el("span", "adm-prod", c.productLabel));
+      main.appendChild(top);
+      var meta = [];
+      if (c.contact) meta.push("연락처 " + c.contact);
+      if (c.paid) meta.push("입금 " + c.paid);
+      if (c.expire) meta.push("만료 " + c.expire + (s.dl == null ? "" : (s.dl >= 0 ? " (D-" + s.dl + ")" : " (" + Math.abs(s.dl) + "일 경과)")));
+      main.appendChild(el("div", "adm-meta", meta.join(" · ") || "—"));
+      if (c.memo) main.appendChild(el("div", "adm-memo", "메모 · " + c.memo));
+      row.appendChild(main);
+      var btns = el("div", "adm-rowbtns");
+      var b1 = el("button", "uadm-btn sm gold", "🔓 코드 발급");
+      b1.type = "button"; b1.setAttribute("data-cust-code", c.id);
+      var b2 = el("button", "uadm-btn sm danger", "🗑 삭제");
+      b2.type = "button"; b2.setAttribute("data-cust-del", c.id);
+      btns.appendChild(b1); btns.appendChild(b2);
+      row.appendChild(btns);
+      list.appendChild(row);
+    }
+  }
+
+  /* ---------- ② 수강 코드 목록 ---------- */
+  function renderCodes(){
+    var st = readList(KEY_CODE);
+    var list = $("sonhaeCodeList");
+    if (!list) return;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    if (!st.items.length){
+      list.appendChild(el("p", "adm-empty", "발급한 수강 코드가 없습니다. 위 [🎲 코드 발급]으로 코드를 만들면 여기에 표시됩니다."));
+      return;
+    }
+    for (var i = st.items.length - 1; i >= 0; i--){
+      var cd = st.items[i];
+      var dl = daysLeft(cd.expire);
+      var expired = dl != null && dl < 0;
+      var bcls = expired ? "bad" : (dl != null && dl <= 7 ? "warn" : "ok");
+      var blbl = expired ? "만료" : (dl != null && dl <= 7 ? "만료임박" : "사용 가능");
+      var row = el("div", "adm-row" + (expired ? " exp" : ""));
+      var main = el("div", "adm-rowmain");
+      var top = el("div", "adm-rowtop");
+      top.appendChild(el("span", "adm-code", cd.code));
+      top.appendChild(el("span", "adm-badge " + bcls, blbl));
+      if (cd.productLabel) top.appendChild(el("span", "adm-prod", cd.productLabel));
+      main.appendChild(top);
+      main.appendChild(el("div", "adm-meta", "만료 " + cd.expire + " · 발급 " + String(cd.createdAt || "").slice(0, 10) + (cd.holder ? " · 대상 " + cd.holder : "")));
+      row.appendChild(main);
+      var btns = el("div", "adm-rowbtns");
+      var b1 = el("button", "uadm-btn sm dark", "📋 고객 안내 문자 복사");
+      b1.type = "button"; b1.setAttribute("data-code-copy", cd.code);
+      var b2 = el("button", "uadm-btn sm danger", "🗑 폐기");
+      b2.type = "button"; b2.setAttribute("data-code-del", cd.code);
+      btns.appendChild(b1); btns.appendChild(b2);
+      row.appendChild(btns);
+      list.appendChild(row);
+    }
+  }
+
+  function guideText(cd){
+    var lines = [];
+    lines.push("[손해평가사 PASS] 유료 콘텐츠 수강 코드 안내");
+    lines.push("");
+    lines.push("· 수강 코드 : " + cd.code);
+    if (cd.productLabel) lines.push("· 상품 : " + cd.productLabel);
+    lines.push("· 이용 만료일 : " + cd.expire + "까지");
+    lines.push("");
+    lines.push("사용 방법");
+    lines.push("1) https://wangpro.kr/sonhae/#paidPlans 접속");
+    lines.push("2) '🔓 이미 결제하셨나요? 수강 코드 입력' 칸에 위 코드 입력");
+    lines.push("3) 이 브라우저에서 유료 콘텐츠가 열립니다");
+    lines.push("");
+    lines.push("※ 코드는 본인만 사용해 주세요. 문의는 안내드린 채널로 답장 주세요.");
+    return lines.join("\n");
+  }
+
+  /* ---------- 코드 발급 ---------- */
+  var ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  function randChars(n){
+    var out = "", arr = new Uint32Array(n), i;
+    try { window.crypto.getRandomValues(arr); } catch (e){ for (i = 0; i < n; i++) arr[i] = Math.floor(Math.random() * 4294967296); }
+    for (i = 0; i < n; i++) out += ALPHA.charAt(arr[i] % ALPHA.length);
+    return out;
+  }
+  function uniqueCode(st){
+    for (var t = 0; t < 20; t++){
+      var c = "SP-" + randChars(4) + "-" + randChars(4), dup = false;
+      for (var i = 0; i < st.items.length; i++) if (st.items[i].code === c) dup = true;
+      if (!dup) return c;
+    }
+    return "SP-" + randChars(4) + "-" + randChars(4);
+  }
+  function issueCode(productId, expire, holder){
+    var st = readList(KEY_CODE);
+    var p = productOf(productId);
+    var ex = expire || (p.fixed ? p.fixed : addDaysYmd(kstToday(), p.days || 30));
+    var cd = { code: uniqueCode(st), productId: p.id, productLabel: p.label, expire: ex, holder: holder || "", createdAt: new Date().toISOString() };
+    st.items.push(cd);
+    writeJSON(KEY_CODE, st);
+    renderCodes();
+    return cd;
+  }
+
+  /* ---------- 폼 기본값 ---------- */
+  function syncCustExpire(force){
+    var ex = $("sonhaeCustExpire");
+    if (!ex) return;
+    if (!force && custExpireTouched) return;
+    var paid = ($("sonhaeCustPaid") && $("sonhaeCustPaid").value) || kstToday();
+    var p = productOf($("sonhaeCustProduct") ? $("sonhaeCustProduct").value : "m1");
+    ex.value = p.fixed ? p.fixed : addDaysYmd(paid, p.days || 30);
+  }
+  function syncCodeExpire(force){
+    var ex = $("sonhaeCodeExpire");
+    if (!ex) return;
+    if (!force && codeExpireTouched) return;
+    var p = productOf($("sonhaeCodeProduct") ? $("sonhaeCodeProduct").value : "m1");
+    ex.value = p.fixed ? p.fixed : addDaysYmd(kstToday(), p.days || 30);
+  }
+  function ensureDefaults(){
+    var pd = $("sonhaeCustPaid");
+    if (pd && !pd.value) pd.value = kstToday();
+    var ce = $("sonhaeCustExpire");
+    if (ce && !ce.value) syncCustExpire(true);
+    var ke = $("sonhaeCodeExpire");
+    if (ke && !ke.value) syncCodeExpire(true);
+  }
+
+  /* ---------- ① 동작 ---------- */
+  function addCustomer(){
+    var nameEl = $("sonhaeCustName"), msg = $("sonhaeCustAddMsg");
+    if (!nameEl || !msg) return;
+    var name = String(nameEl.value || "").trim();
+    if (!name){ msg.className = "uadm-msg err"; msg.textContent = "이름은 필수입니다."; try { nameEl.focus(); } catch (e){} return; }
+    var paid = ($("sonhaeCustPaid").value || kstToday());
+    var p = productOf($("sonhaeCustProduct").value);
+    var expire = $("sonhaeCustExpire").value || (p.fixed ? p.fixed : addDaysYmd(paid, p.days || 30));
+    var st = readList(KEY_CUST);
+    st.items.push({
+      id: "c" + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36),
+      name: name,
+      contact: String($("sonhaeCustContact").value || "").trim(),
+      productId: p.id, productLabel: p.label,
+      paid: paid, expire: expire,
+      memo: String($("sonhaeCustMemo").value || "").trim(),
+      createdAt: new Date().toISOString()
+    });
+    writeJSON(KEY_CUST, st);
+    nameEl.value = ""; $("sonhaeCustContact").value = ""; $("sonhaeCustMemo").value = "";
+    custExpireTouched = false; syncCustExpire(true);
+    msg.className = "uadm-msg";
+    msg.textContent = "✅ " + name + " 님(" + p.label + " · 만료 " + expire + ") 등록 완료";
+    renderCust();
+    toast("👥 고객 등록 완료 · " + name + " (" + p.label + ")");
+  }
+  function tsvCell(v){ return String(v == null ? "" : v).replace(/[\t\r\n]+/g, " ").trim(); }
+  function custTsv(){
+    var st = readList(KEY_CUST), msg = $("sonhaeCustMsg");
+    if (!st.items.length){
+      if (msg){ msg.className = "adm-msg err"; msg.textContent = "복사할 고객이 없습니다."; }
+      return;
+    }
+    var rows = [["이름","연락처","상품","입금 확인일","만료일","상태","메모"].join("\t")];
+    for (var i = 0; i < st.items.length; i++){
+      var c = st.items[i], s = statusOf(c.expire);
+      rows.push([tsvCell(c.name), tsvCell(c.contact), tsvCell(c.productLabel), tsvCell(c.paid), tsvCell(c.expire), s.label, tsvCell(c.memo)].join("\t"));
+    }
+    copyText(rows.join("\n"), function(ok){
+      if (msg){ msg.className = "adm-msg" + (ok ? "" : " err"); msg.textContent = ok ? "📋 TSV 복사 완료 — " + st.items.length + "명 (구글 시트 A1에 붙여넣기)" : "⚠️ 복사가 막혔습니다 — 다시 눌러 주세요"; }
+      toast(ok ? "📋 고객 " + st.items.length + "명 TSV 복사 완료 — 시트에 붙여넣기" : "⚠️ 복사 실패", 3200);
+    });
+  }
+  function delCustomer(id){
+    var st = readList(KEY_CUST), c = null;
+    for (var i = 0; i < st.items.length; i++) if (st.items[i].id === id) c = st.items[i];
+    if (!c) return;
+    if (!confirm("\u2018" + (c.name || "고객") + "\u2019 님을 고객 목록에서 삭제할까요? (이 브라우저 기록에서만 지워집니다)")) return;
+    st.items = st.items.filter(function(x){ return x.id !== id; });
+    writeJSON(KEY_CUST, st);
+    renderCust();
+    var m = $("sonhaeCustMsg");
+    if (m){ m.className = "adm-msg"; m.textContent = "🗑 " + (c.name || "고객") + " 님 삭제 완료"; }
+  }
+  function issueForCustomer(id){
+    var st = readList(KEY_CUST), c = null;
+    for (var i = 0; i < st.items.length; i++) if (st.items[i].id === id) c = st.items[i];
+    if (!c) return;
+    var cd = issueCode(c.productId, c.expire, c.name);
+    var msg = $("sonhaeCustMsg");
+    if (msg){ msg.className = "adm-msg"; msg.textContent = "🔓 " + c.name + " 님 수강 코드 발급: " + cd.code + " — ② 목록에서 [📋 고객 안내 문자 복사]"; }
+    var cm = $("sonhaeCodeMsg");
+    if (cm){ cm.className = "uadm-msg"; cm.textContent = "✅ " + c.name + " 님 코드 발급: " + cd.code + " (" + cd.productLabel + " · 만료 " + cd.expire + ")"; }
+    var list = $("sonhaeCodeList");
+    try { if (list && list.firstChild && list.firstChild.scrollIntoView) list.firstChild.scrollIntoView({ block: "nearest" }); } catch (e){}
+    toast("🔓 " + c.name + " 님 코드 발급 · " + cd.code, 3200);
+  }
+
+  /* ---------- ② 동작 ---------- */
+  function genCode(){
+    var cd = issueCode($("sonhaeCodeProduct").value, $("sonhaeCodeExpire").value || "");
+    var m = $("sonhaeCodeMsg");
+    if (m){ m.className = "uadm-msg"; m.textContent = "✅ 수강 코드 발급: " + cd.code + " (" + cd.productLabel + " · 만료 " + cd.expire + ") — 아래 목록에서 [📋 고객 안내 문자 복사]"; }
+    toast("🎲 수강 코드 발급 · " + cd.code, 3200);
+  }
+  function copyGuide(code){
+    var st = readList(KEY_CODE), cd = null;
+    for (var i = 0; i < st.items.length; i++) if (st.items[i].code === code) cd = st.items[i];
+    if (!cd) return;
+    copyText(guideText(cd), function(ok){
+      var m = $("sonhaeCodeMsg");
+      if (m){ m.className = "uadm-msg" + (ok ? "" : " err"); m.textContent = ok ? "📋 고객 안내 문자 복사 완료 (" + code + ") — 문자·카톡에 붙여넣기" : "⚠️ 복사가 막혔습니다 — 다시 눌러 주세요"; }
+      toast(ok ? "📋 고객 안내 문자 복사 완료 · " + code : "⚠️ 복사 실패", 3200);
+    });
+  }
+  function delCode(code){
+    var st = readList(KEY_CODE);
+    if (!confirm("수강 코드 " + code + " 를 폐기할까요? (이 기기에서 더 이상 열 수 없습니다)")) return;
+    st.items = st.items.filter(function(x){ return x.code !== code; });
+    writeJSON(KEY_CODE, st);
+    renderCodes();
+    var m = $("sonhaeCodeMsg");
+    if (m){ m.className = "uadm-msg"; m.textContent = "🗑 " + code + " 폐기 완료"; }
+    var u = readOpen();
+    if (u && u.code === code){ clearOpen(); renderPaidUI(); }
+  }
+  function togglePreview(){
+    var u = activeOpen(), msg = $("sonhaeAdmPreviewMsg");
+    if (u){
+      clearOpen(); renderPaidUI();
+      if (msg){ msg.className = "adm-msg"; msg.textContent = "🔒 이 브라우저에서 유료 콘텐츠를 잠갔습니다."; }
+      toast("🔒 유료 콘텐츠 잠금 (이 브라우저)");
+    } else {
+      setOpen({ on: true, until: SEASON_END, code: "ADMIN-PREVIEW", productId: "se", productLabel: "관리자 미리보기", source: "admin" });
+      renderPaidUI();
+      if (msg){ msg.className = "adm-msg"; msg.textContent = "🔓 이 브라우저에서 유료 콘텐츠를 열었습니다 · 만료 " + SEASON_END + " (관리자 미리보기)"; }
+      toast("🔓 유료 콘텐츠 열림 · 관리자 미리보기");
+    }
+  }
+
+  /* ---------- 고객 측 수강 코드 검증 ---------- */
+  function normCode(v){
+    var s = String(v == null ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (s.indexOf("SP") === 0) s = s.slice(2);
+    if (s.length !== 8) return "";
+    return "SP-" + s.slice(0, 4) + "-" + s.slice(4);
+  }
+  function applyCode(){
+    var inp = $("paidCodeInput"), msg = $("paidCodeMsg");
+    var c = normCode(inp ? inp.value : "");
+    if (!c){
+      if (msg){ msg.className = "plk-msg err"; msg.textContent = "코드 형식이 맞지 않습니다. 예: SP-AB12-CD34"; }
+      return;
+    }
+    var st = readList(KEY_CODE), cd = null;
+    for (var i = 0; i < st.items.length; i++) if (st.items[i].code === c) cd = st.items[i];
+    if (!cd){
+      if (msg){ msg.className = "plk-msg err"; msg.textContent = "이 브라우저에서 발급된 수강 코드와 일치하지 않습니다. 코드를 다시 확인해 주세요."; }
+      return;
+    }
+    var dl = daysLeft(cd.expire);
+    if (dl != null && dl < 0){
+      if (msg){ msg.className = "plk-msg err"; msg.textContent = "만료된 수강 코드입니다 (만료일 " + cd.expire + ")."; }
+      return;
+    }
+    setOpen({ on: true, until: cd.expire, code: cd.code, productId: cd.productId, productLabel: cd.productLabel, source: "code" });
+    renderPaidUI();
+    if (msg){ msg.className = "plk-msg"; msg.textContent = "✅ 유료 콘텐츠가 열렸습니다 · 만료 " + cd.expire + " — 위쪽 [유료 콘텐츠 열림] 안내를 확인하세요."; }
+    if (inp) inp.value = "";
+    toast("🔓 유료 콘텐츠 열림 · 만료 " + cd.expire, 3200);
+  }
+  function lockThisDevice(){
+    clearOpen(); renderPaidUI();
+    var msg = $("paidCodeMsg");
+    if (msg){ msg.className = "plk-msg"; msg.textContent = "🔒 이 기기에서 유료 콘텐츠를 다시 잠갔습니다."; }
+    toast("🔒 유료 콘텐츠 잠금 (이 기기)");
+  }
+
+  /* ---------- 관리자 모달 · PIN ---------- */
+  function openPanel(){
+    var ov = $("sonhaeAdmOv");
+    if (!ov) return;
+    ov.hidden = false;
+    document.body.style.overflow = "hidden";
+    ensureDefaults();
+    renderCust();
+    renderCodes();
+    renderPaidUI();
+  }
+  function closePanel(){
+    var ov = $("sonhaeAdmOv");
+    if (ov) ov.hidden = true;
+    if (!on && $("sonhaeAdmPinOv") && $("sonhaeAdmPinOv").hidden) document.body.style.overflow = "";
+  }
+  function openPin(){
+    if (on){ openPanel(); return; }
+    var ov = $("sonhaeAdmPinOv");
+    if (!ov) return;
+    ov.hidden = false;
+    $("sonhaePinErr").textContent = "";
+    $("sonhaePinInput").value = "";
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ try { $("sonhaePinInput").focus(); } catch (e){} }, 30);
+  }
+  function closePin(){
+    var ov = $("sonhaeAdmPinOv");
+    if (ov) ov.hidden = true;
+    if (!on) document.body.style.overflow = "";
+  }
+  function tryPin(){
+    var now = Date.now(), err = $("sonhaePinErr");
+    if (now < lockUntil){
+      err.textContent = "잠금 중입니다. " + Math.ceil((lockUntil - now) / 1000) + "초 뒤에 다시 시도해 주세요.";
+      return;
+    }
+    var v = String($("sonhaePinInput").value || "").replace(/\D/g, "");
+    if (v.length === 6 && sha256hex(PIN_SALT + v) === PIN_SHA){
+      fails = 0;
+      try { sessionStorage.setItem(ADM_SS, "1"); } catch (e){}
+      closePin();
+      unlock(true);
+      return;
+    }
+    fails++;
+    if (fails >= 5){
+      lockUntil = now + 60000; fails = 0;
+      err.textContent = "5회 틀렸습니다. 1분 동안 잠깁니다.";
+    } else {
+      err.textContent = "관리자 PIN이 맞지 않습니다. (" + fails + "회)";
+    }
+    $("sonhaePinInput").value = "";
+    try { $("sonhaePinInput").focus(); } catch (e){}
+  }
+  function unlock(openNow){
+    on = true;
+    if ($("sonhaeAdmBtn")) $("sonhaeAdmBtn").classList.add("on");
+    if (openNow) openPanel();
+  }
+  function lock(){
+    on = false;
+    try { sessionStorage.removeItem(ADM_SS); } catch (e){}
+    if ($("sonhaeAdmBtn")) $("sonhaeAdmBtn").classList.remove("on");
+    closePanel();
+    document.body.style.overflow = "";
+  }
+
+  function initAdm(){
+    renderPaidUI();
+    renderCust();
+    renderCodes();
+
+    if ($("sonhaeAdmBtn")) $("sonhaeAdmBtn").addEventListener("click", openPin);
+    if ($("sonhaeAdmClose")) $("sonhaeAdmClose").addEventListener("click", closePanel);
+    if ($("sonhaeAdmLock")) $("sonhaeAdmLock").addEventListener("click", lock);
+    if ($("sonhaePinX")) $("sonhaePinX").addEventListener("click", closePin);
+    if ($("sonhaePinCancel")) $("sonhaePinCancel").addEventListener("click", closePin);
+    if ($("sonhaePinOk")) $("sonhaePinOk").addEventListener("click", tryPin);
+    if ($("sonhaePinInput")) $("sonhaePinInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); tryPin(); } });
+    if ($("sonhaeAdmPinOv")) $("sonhaeAdmPinOv").addEventListener("click", function(e){ if (e.target === $("sonhaeAdmPinOv")) closePin(); });
+    if ($("sonhaeAdmOv")) $("sonhaeAdmOv").addEventListener("click", function(e){ if (e.target === $("sonhaeAdmOv")) closePanel(); });
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape") return;
+      if ($("sonhaeAdmPinOv") && !$("sonhaeAdmPinOv").hidden) closePin();
+      else if ($("sonhaeAdmOv") && !$("sonhaeAdmOv").hidden) closePanel();
+    });
+
+    /* ① 고객·구독 관리 */
+    if ($("sonhaeCustAdd")) $("sonhaeCustAdd").addEventListener("click", addCustomer);
+    if ($("sonhaeCustTsv")) $("sonhaeCustTsv").addEventListener("click", custTsv);
+    if ($("sonhaeCustProduct")) $("sonhaeCustProduct").addEventListener("change", function(){ custExpireTouched = false; syncCustExpire(true); });
+    if ($("sonhaeCustPaid")) $("sonhaeCustPaid").addEventListener("change", function(){ syncCustExpire(false); });
+    if ($("sonhaeCustExpire")) $("sonhaeCustExpire").addEventListener("change", function(){ custExpireTouched = true; });
+    if ($("sonhaeCustList")) $("sonhaeCustList").addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      var bDel = t.closest("[data-cust-del]"), bCode = t.closest("[data-cust-code]");
+      if (bDel) delCustomer(bDel.getAttribute("data-cust-del"));
+      else if (bCode) issueForCustomer(bCode.getAttribute("data-cust-code"));
+    });
+
+    /* ② 유료 콘텐츠 열기 */
+    if ($("sonhaeAdmPreview")) $("sonhaeAdmPreview").addEventListener("click", togglePreview);
+    if ($("sonhaeCodeGen")) $("sonhaeCodeGen").addEventListener("click", genCode);
+    if ($("sonhaeCodeProduct")) $("sonhaeCodeProduct").addEventListener("change", function(){ codeExpireTouched = false; syncCodeExpire(true); });
+    if ($("sonhaeCodeExpire")) $("sonhaeCodeExpire").addEventListener("change", function(){ codeExpireTouched = true; });
+    if ($("sonhaeCodeList")) $("sonhaeCodeList").addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      var bDel = t.closest("[data-code-del]"), bCopy = t.closest("[data-code-copy]");
+      if (bDel) delCode(bDel.getAttribute("data-code-del"));
+      else if (bCopy) copyGuide(bCopy.getAttribute("data-code-copy"));
+    });
+
+    /* 고객 측 수강 코드 */
+    if ($("paidCodeApply")) $("paidCodeApply").addEventListener("click", applyCode);
+    if ($("paidCodeInput")) $("paidCodeInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); applyCode(); } });
+    if ($("paidCodeLock")) $("paidCodeLock").addEventListener("click", lockThisDevice);
+
+    var ses = false;
+    try { ses = sessionStorage.getItem(ADM_SS) === "1"; } catch (e){}
+    if (ses) unlock(false);
+
+    window.SONHAE_ADMIN = { keyCust: KEY_CUST, keyCode: KEY_CODE, keyOpen: KEY_OPEN, normCode: normCode, statusOf: statusOf, kstToday: kstToday };
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAdm);
+  else initAdm();
+})();
