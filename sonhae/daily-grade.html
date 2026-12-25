@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#0f3b2e">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'">
 <title>🤖 손해평가사 2차 일일문제 서술·계산형 스마트 채점기 (200문항) | 기출 PASS · 손해평가사</title>
-<meta name="description" content="손해평가사 2차 일일문제 3문항(서술형 1 + 계산형 1 + 단답형 1)을 오늘 날짜로 자동 출제하고 루브릭 기반으로 즉시 자동 채점합니다. 부분점수·적중/누락 키워드·계산형 3단계(산식·대입값·최종값+단위) 채점·오답 보관함·연속 학습. 서술 40·계산 100·단답 60 총 200문항. 외부 전송 0 · 100% 무료.">
-<meta name="keywords" content="손해평가사 2차, 손해평가사 서술형, 손해평가사 계산형, 손해평가사 일일문제, 농작물재해보험, 가축재해보험, 손해평가 이론과 실무, 자동채점, 루브릭 부분점수">
+<meta name="description" content="손해평가사 2차 일일문제 3문항(서술형 1 + 계산형 1 + 단답형 1)을 오늘 날짜로 자동 출제하고 루브릭 기반으로 즉시 자동 채점합니다. 부분점수·적중/누락 키워드·계산형 3단계(계산식·대입값·최종값+단위) 채점·📷 사진 찍어 채점(브라우저 내 한국어 OCR·흘림체 판독성 주의)·오답 보관함·연속 학습. 서술 40·계산 100·단답 60 총 200문항. 외부 전송 0 · 100% 무료.">
+<meta name="keywords" content="손해평가사 2차, 손해평가사 서술형, 손해평가사 계산형, 손해평가사 일일문제, 농작물재해보험, 가축재해보험, 손해평가 이론과 실무, 자동채점, 루브릭 부분점수, 사진 채점, OCR, 글씨 판독성">
 <link rel="canonical" href="https://wangpro.kr/sonhae/daily-grade.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="기출 PASS · 손해평가사">
 <meta property="og:url" content="https://wangpro.kr/sonhae/daily-grade.html">
 <meta property="og:title" content="🤖 손해평가사 2차 일일문제 서술·계산형 스마트 채점기 (200문항)">
-<meta property="og:description" content="매일 서술형 1 + 계산형 1 + 단답형 1 자동 출제 · 루브릭 즉시 자동 채점 · 부분점수 · 누락 키워드 · 계산형 3단계(산식·대입값·최종값+단위) · 오답 보관함 · 외부 전송 0.">
+<meta property="og:description" content="매일 서술형 1 + 계산형 1 + 단답형 1 자동 출제 · 루브릭 즉시 자동 채점 · 부분점수 · 누락 키워드 · 계산형 3단계(계산식·대입값·최종값+단위) · 📷 사진 찍어 채점 · ✍️ 글씨 판독성 주의 · 오답 보관함 · 외부 전송 0.">
 <meta property="og:image" content="https://wangpro.kr/sonhae/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -142,6 +142,57 @@ img{max-width:100%}
 .btn-grade{flex:1;min-height:46px;border:0;border-radius:13px;background:linear-gradient(135deg,#0a2c23 0%,#15503f 60%,#1d6a55 100%);color:#fff;font-weight:900;font-size:14px;cursor:pointer;border:1px solid rgba(201,162,75,.6);box-shadow:0 6px 16px rgba(7,35,28,.2);letter-spacing:-.02em}
 .btn-grade:active{transform:scale(.99)}
 .btn-clear{flex:0 0 auto;min-height:46px;border:1.5px solid var(--line);border-radius:13px;background:#fff;color:var(--muted);font-weight:900;font-size:12.5px;padding:0 12px;cursor:pointer}
+
+/* 📷 사진 찍어 채점 (브라우저 내 로컬 한국어 OCR · 외부 전송 0) */
+.qbtns-photo{margin-top:10px}
+.btn-photo{flex:1;min-height:46px;border-radius:13px;border:1.5px solid var(--gold-line);background:linear-gradient(160deg,#fffdf5,#fff4d9);color:#5c4700;font-weight:900;font-size:13.5px;cursor:pointer;letter-spacing:-.02em;padding:0 10px}
+.btn-photo:active{transform:scale(.99)}
+.btn-photo[disabled]{opacity:.55}
+.ocr-file{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;opacity:0;pointer-events:none}
+.ocr-hint{margin:5px 0 0;font-size:10.5px;line-height:1.45;color:var(--muted);text-align:center;word-break:keep-all}
+.ocrstat{margin:7px 0 0;padding:7px 10px;border-radius:11px;border:1px dashed var(--gold-line);background:var(--gold-bg);font-size:11.5px;font-weight:800;color:#5c4700;line-height:1.5;word-break:keep-all}
+.ocrstat.is-err{border-color:var(--bad-line);background:var(--bad-bg);color:var(--bad)}
+.ocrstat.is-ok{border-style:solid;border-color:#bfd8cc;background:var(--em-50);color:var(--em-800)}
+.ocrprog{height:6px;border-radius:999px;background:#efe9db;overflow:hidden;margin-top:5px}
+.ocrprog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#c9a24b,#1d6a55)}
+.ocrthumb-wrap{margin:7px 0 0;text-align:center}
+.ocrthumb{display:inline-block;max-width:100%;max-height:120px;border-radius:10px;border:1px solid var(--line)}
+.ocr-used{margin:0 0 8px;font-size:11px;font-weight:800;color:var(--em-700);background:var(--em-50);border:1px solid #c8dcd2;border-radius:999px;padding:3px 9px;display:inline-block;line-height:1.45;word-break:keep-all}
+
+/* ✍️ 글씨 판독성 주의 (실제 시험장 감점 대비) */
+.legib{margin-top:9px;border-radius:14px;border:2px solid #d9534f;background:#fff5f4;padding:10px 11px 11px}
+.legib.warn{border-color:#e0a94a;background:#fffaf0}
+.legib-head{display:flex;align-items:flex-start;gap:5px;font-size:13.5px;font-weight:900;color:#8f1d1d;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.legib.warn .legib-head{color:#7a5600}
+.legib-head small{display:block;font-weight:800;color:#a8483f;font-size:10.5px;letter-spacing:0}
+.legib.warn .legib-head small{color:#8a4b08}
+.legib-conf{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:11.5px;font-weight:900;color:#7b2a2a}
+.legib.warn .legib-conf{color:#7a5600}
+.legib-conf b{font-size:21px;font-weight:900;color:#c62828;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+.legib.warn .legib-conf b{color:#8a4b08}
+.legib-bar{flex:1;height:8px;border-radius:999px;background:#f3d6d3;overflow:hidden;min-width:60px}
+.legib.warn .legib-bar{background:#f3e2c2}
+.legib-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e0574c,#c62828)}
+.legib.warn .legib-bar i{background:linear-gradient(90deg,#e0a94a,#c9a24b)}
+.legib-msg{margin:6px 0 0;font-size:12px;font-weight:800;line-height:1.55;color:#7b2a2a;word-break:keep-all}
+.legib.warn .legib-msg{color:#7a5600}
+.legib-sub{margin:9px 0 0;font-size:11px;font-weight:900;color:#8f1d1d}
+.legib.warn .legib-sub{color:#7a5600}
+.legib-toks{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.lg-tok{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 8px;border:1.5px solid #e3a19a;background:#fff;color:#8f1d1d;max-width:100%;word-break:break-all}
+.lg-tok small{font-weight:800;color:#a8483f;font-size:10px}
+.lg-tok mark{background:#ffe3df;color:inherit;border-radius:3px;padding:0 2px}
+.lg-tok.w-conf{border-color:#e0a94a;background:#fff8e6;color:#7a5600}
+.lg-tok.w-conf small{color:#8a4b08}
+.lg-tok.w-conf mark{background:#ffefcc}
+.legib-hl{margin-top:5px;padding:8px 9px;border-radius:10px;background:#fff;border:1px solid #f0c0c0;font-size:12.5px;line-height:1.7;color:#333;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.legib.warn .legib-hl{border-color:#efd9a8}
+.legib-hl mark{background:#ffd9d4;color:#8f1d1d;font-weight:900;border-radius:3px;padding:0 2px;box-shadow:inset 0 -2px 0 #e0574c}
+.legib-btn{margin-top:7px;width:100%;min-height:42px;border-radius:11px;border:1.5px solid #c62828;background:#fff;color:#a11d1d;font-weight:900;font-size:12.5px;cursor:pointer;padding:0 8px}
+.legib.warn .legib-btn{border-color:#c9a24b;color:#7a5600}
+.legib-btn:active{transform:scale(.99)}
+.legib-note{margin:5px 0 0;font-size:10.5px;font-weight:800;line-height:1.5;color:#a8483f;word-break:keep-all}
+.legib.warn .legib-note{color:#8a4b08}
 
 /* result */
 .result{margin-top:12px}
@@ -332,7 +383,8 @@ img{max-width:100%}
 
   <footer class="foot">
     <p class="foot-note"><b>🤖 루브릭 기반 즉시 자동 채점 (부분점수 · 참고용 / 큐넷 공식 채점 아님 · 외부 전송 0)</b> — 이 페이지의 모든 채점은 내 브라우저 안에서만 계산되며, 답안·기록을 서버나 외부로 보내지 않습니다.</p>
-    <p class="foot-rule"><b>채점 방식</b> · 서술·단답: 채점요소별 키워드·유의어 정규화 매칭(공백·조사 제거) → 적중률 60% 이상이면 해당 항목 만점, 미달 시 적중 비율만큼 부분점수(0.5점 단위). 계산: ① 산식(핵심 변수+연산자) · ② 대입값(핵심 숫자 일치)은 같은 60% 기준으로, ③ 최종값·단위(숫자 오차 허용+단위 일치, 숫자만 맞고 단위를 빠뜨리면 60% 부분점수)는 숫자·단위 일치 비율로 채점해 3단계 합산. 단답 수치형은 정답 숫자 일치로 채점합니다.</p>
+    <p class="foot-rule"><b>채점 방식</b> · 서술·단답: 채점요소별 키워드·유의어 정규화 매칭(공백·조사 제거) → 적중률 60% 이상이면 해당 항목 만점, 미달 시 적중 비율만큼 부분점수(0.5점 단위). 계산: ① 계산식(핵심 변수+연산자) · ② 대입값(핵심 숫자 일치)은 같은 60% 기준으로, ③ 최종값·단위(숫자 오차 허용+단위 일치, 숫자만 맞고 단위를 빠뜨리면 60% 부분점수)는 숫자·단위 일치 비율로 채점해 3단계 합산. 단답 수치형은 정답 숫자 일치로 채점합니다.</p>
+    <p class="foot-rule"><b>📷 사진 찍어 채점</b> · 휴대폰 카메라·앨범 사진의 손글씨를 브라우저 안에서만 Tesseract.js(한국어 OCR)로 읽어 답안 칸에 채워요. 사진·답안은 기기 밖으로 나가지 않으며(서버 전송 0), 처음 1회만 언어 데이터를 내려받아 캐시합니다. 인식 신뢰도가 낮거나 흘림체·헷갈리는 숫자(1↔7·3↔8·0↔6·5↔6)·깨진 글자가 감지되면 <b>✍️ 글씨 판독성 주의</b> 안내를 띄우고, 텍스트를 고치면 1초 뒤 다시 채점합니다.</p>
     <p class="foot-note">문항 풀: 손해평가사 2차 제11~20회 · 제1과목 100문항(서술 20·계산 45·단답 35) + 제2과목 100문항(서술 20·계산 55·단답 25) = 200문항. 참고 답안·해설·루브릭은 자체 작성이며(큐넷 2차 확정답안 비공개), 현행 농어업재해보험법·시행령과 농림축산식품부 고시 「농업재해보험 손해평가요령」(제2026-66호) 및 공개 기출 유형을 바탕으로 정리했습니다. 한국산업인력공단·농업정책보험금융원과 무관합니다.</p>
     <div class="foot-links">
       <a href="./index.html">✍️ 손해평가사 PASS 홈</a>
@@ -516,8 +568,8 @@ img{max-width:100%}
     var total = q.p, got = 0, blocks = [];
     f1 = String(f1 || ""); f2 = String(f2 || ""); f3 = String(f3 || "");
 
-    /* ① 산식 — 핵심 변수 + 연산자 */
-    var it1 = items[0] || {s: "① 산식", p: 0, cg: [], d: ""};
+    /* ① 계산식 — 핵심 변수 + 연산자 */
+    var it1 = items[0] || {s: "① 계산식", p: 0, cg: [], d: ""};
     var ac1 = canon(f1), h1 = [], m1 = [];
     for (var i = 0; i < it1.cg.length; i++){
       var c1 = it1.cg[i], ok1 = false;
@@ -527,9 +579,9 @@ img{max-width:100%}
     var n1 = it1.cg.length, ratio1 = n1 ? (h1.length / n1) : 0;
     var hasOp = /[×*✕÷/+\-=−]/.test(f1);
     var nums1 = numsIn(f1).length;
-    if (hasOp && nums1 >= 2) ratio1 = Math.max(ratio1, 0.55);   // 숫자로만 쓴 산식도 인정
+    if (hasOp && nums1 >= 2) ratio1 = Math.max(ratio1, 0.55);   // 숫자로만 쓴 계산식도 인정
     var flag1 = "";
-    if (!f1.trim()) flag1 = "① 산식이 비어 있어요";
+    if (!f1.trim()) flag1 = "① 계산식이 비어 있어요";
     else if (!hasOp) flag1 = "연산자(× ÷ + − =)가 보이지 않아요";
     if (!hasOp) ratio1 = ratio1 * 0.7;
     var g1 = r05(it1.p * Math.min(1, ratio1 / TH));
@@ -585,6 +637,415 @@ img{max-width:100%}
 
     got = Math.min(got, total);
     return {got: got, total: total, blocks: blocks, calc: true};
+  }
+
+  /* =====================================================================
+     📷 사진 찍어 채점 — 브라우저 내 로컬 한국어 OCR (Tesseract.js)
+     · 같은 출처(./vendor/tesseract/)에서만 내려받음 · 사진은 기기 안에서만 처리 · 서버 전송 0
+     · 첫 1회만 코어·한국어 언어 데이터(kor)를 내려받아 브라우저 캐시(IndexedDB)에 저장
+     · ✍️ 글씨 판독성 주의: 인식 신뢰도 < 75% · 흘림체(저신뢰) · 헷갈리는 숫자(1↔7·3↔8·0↔6·5↔6) · 깨진 글자
+     ===================================================================== */
+  var OCR_CONF_MIN = 75;
+  var OCR_SYM_MIN = 85;
+  var OCR_CONF_DIGITS = /[0135678]/;
+  var OCR_OK_RE = /[\uAC00-\uD7A3\u3131-\u318Ea-zA-Z0-9\s.,%()\[\]{}×÷+−\-=/:;'"“”‘’~·…㎡㎏㎞㎝㎜㎥°℃²³₩○●□■△▲※→←↑↓↔①-⑳]/;
+  function ocrAbs(p){ try{ return new URL(p, document.baseURI).href; }catch(e){ return p; } }
+  var OCR_VENDOR = ocrAbs("./vendor/tesseract/");
+  var OCR = { lib: null, worker: null, booting: null, prog: null, busy: false };
+
+  function ocrLoadLib(){
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (OCR.lib) return OCR.lib;
+    OCR.lib = new Promise(function(res, rej){
+      var s = document.createElement("script");
+      s.src = OCR_VENDOR + "tesseract.min.js";
+      s.async = true;
+      s.onload = function(){
+        if (window.Tesseract) res(window.Tesseract);
+        else { OCR.lib = null; rej(new Error("Tesseract 로드 실패")); }
+      };
+      s.onerror = function(){ OCR.lib = null; rej(new Error("OCR 엔진 스크립트를 불러오지 못했어요")); };
+      document.head.appendChild(s);
+    });
+    return OCR.lib;
+  }
+
+  function ocrWorker(){
+    if (OCR.worker) return Promise.resolve(OCR.worker);
+    if (OCR.booting) return OCR.booting;
+    OCR.booting = ocrLoadLib().then(function(T){
+      return T.createWorker("kor", 1, {
+        workerPath: OCR_VENDOR + "worker.min.js",
+        corePath: OCR_VENDOR,
+        langPath: OCR_VENDOR.replace(/\/$/, ""),
+        gzip: true,
+        workerBlobURL: false,
+        logger: function(m){ if (OCR.prog) OCR.prog(m); },
+        errorHandler: function(e){ if (OCR.prog) OCR.prog({status: "error", progress: 0, error: String(e)}); }
+      });
+    }).then(function(w){ OCR.worker = w; OCR.booting = null; return w; },
+            function(e){ OCR.booting = null; OCR.lib = null; throw e; });
+    return OCR.booting;
+  }
+
+  function ocrStatusText(m){
+    if (!m) return "⏳ 사진 읽는 중…";
+    var p = Math.round((m.progress || 0) * 100);
+    if (m.status === "loading tesseract core") return "⏳ OCR 엔진 준비 중… " + p + "%";
+    if (m.status === "initializing tesseract") return "⏳ OCR 엔진 초기화 중…";
+    if (m.status === "loading language traineddata") return "📥 한국어 언어 데이터 다운로드 중(처음 1회만)… " + p + "%";
+    if (m.status === "initializing api") return "⏳ 한국어 OCR 준비 중…";
+    if (m.status === "recognizing text") return "🔎 글씨 읽는 중… " + p + "%";
+    return "⏳ " + String(m.status || "") + "… " + p + "%";
+  }
+
+  function setOcrStat(card, msg, kind, pct){
+    var st = card.querySelector(".ocrstat");
+    if (!st) return;
+    st.hidden = false;
+    st.className = "ocrstat" + (kind === "err" ? " is-err" : kind === "ok" ? " is-ok" : "");
+    st.innerHTML = "<span>" + esc(msg) + "</span>" +
+      (typeof pct === "number" ? '<div class="ocrprog"><i style="width:' + Math.max(2, Math.min(100, Math.round(pct))) + '%"></i></div>' : "");
+  }
+
+  function setPhotoBusy(card, busy){
+    var btn = card.querySelector(".btn-photo");
+    if (!btn) return;
+    btn.disabled = !!busy;
+    btn.textContent = busy ? "📷 사진 읽는 중…" : "📷 사진 찍어 채점";
+  }
+
+  function ocrErrMsg(err){
+    var m = String(err && err.message ? err.message : (err || ""));
+    if (!m || /fetch|network|failed|load|script|importscripts|traineddata|worker|wasm|webassembly|컴파일|불러오/i.test(m))
+      return "⚠️ 처음 1회 OCR 엔진·한국어 데이터를 내려받지 못했어요(네트워크 제한). 사진은 기기 안에서만 처리되며 서버로 전송하지 않아요. 지금은 아래 칸에 직접 입력해 주세요.";
+    return "⚠️ 사진에서 글씨를 읽지 못했어요. 밝은 곳에서 또렷하게 다시 찍거나 아래 칸에 직접 입력해 주세요.";
+  }
+
+  function ocrReadFile(file){
+    return new Promise(function(res, rej){
+      var fr = new FileReader();
+      fr.onload = function(){ res(String(fr.result || "")); };
+      fr.onerror = function(){ rej(new Error("사진 파일을 읽지 못했어요")); };
+      fr.readAsDataURL(file);
+    });
+  }
+  function ocrLoadImage(dataUrl){
+    return new Promise(function(res, rej){
+      var im = new Image();
+      im.onload = function(){ res(im); };
+      im.onerror = function(){ rej(new Error("이미지 형식을 열지 못했어요")); };
+      im.src = dataUrl;
+    });
+  }
+  /* 사진 → OCR용 캔버스: 긴 변 1600px 이내로 축소(작으면 확대) + 흑백·명암 자동 보정 */
+  function ocrPreprocess(im){
+    var w0 = im.naturalWidth || im.width, h0 = im.naturalHeight || im.height;
+    if (!w0 || !h0) throw new Error("사진 크기를 읽지 못했어요");
+    var s = 1, mx = Math.max(w0, h0);
+    if (mx > 1600) s = 1600 / mx;
+    else if (mx < 700) s = Math.min(2, 700 / mx);
+    var w = Math.max(1, Math.round(w0 * s)), h = Math.max(1, Math.round(h0 * s));
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    var cx = cv.getContext("2d");
+    cx.fillStyle = "#ffffff"; cx.fillRect(0, 0, w, h);
+    cx.drawImage(im, 0, 0, w, h);
+    try{
+      var id = cx.getImageData(0, 0, w, h), d = id.data, i, k, g;
+      var gray = new Uint8ClampedArray(w * h);
+      var lo = 255, hi = 0;
+      for (i = 0, k = 0; i < d.length; i += 4, k++){
+        g = Math.round(d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114);
+        gray[k] = g; if (g < lo) lo = g; if (g > hi) hi = g;
+      }
+      var range = Math.max(1, hi - lo);
+      for (i = 0, k = 0; i < d.length; i += 4, k++){
+        var v = Math.round((gray[k] - lo) * 255 / range);
+        if (v < 0) v = 0; if (v > 255) v = 255;
+        d[i] = d[i + 1] = d[i + 2] = v;
+      }
+      cx.putImageData(id, 0, 0);
+    }catch(e){}
+    return cv;
+  }
+
+  /* Tesseract recognize 결과 → {text, conf, words:[{t,c,syms}]} */
+  function ocrFlatten(data){
+    data = data || {};
+    var words = [], n = 0, sum = 0;
+    var blocks = data.blocks || [];
+    for (var b = 0; b < blocks.length; b++){
+      var paras = blocks[b].paragraphs || [];
+      for (var p = 0; p < paras.length; p++){
+        var lines = paras[p].lines || [];
+        for (var l = 0; l < lines.length; l++){
+          var ws = lines[l].words || [];
+          for (var wi = 0; wi < ws.length; wi++){
+            var w = ws[wi];
+            var c = (typeof w.confidence === "number") ? w.confidence : null;
+            if (c != null){ sum += c; n++; }
+            var syms = [];
+            (w.symbols || []).forEach(function(s){ syms.push({t: String(s.text || ""), c: (typeof s.confidence === "number" ? s.confidence : null)}); });
+            words.push({t: String(w.text || ""), c: c, syms: syms});
+          }
+        }
+      }
+    }
+    var conf = (typeof data.confidence === "number") ? data.confidence : (n ? sum / n : 0);
+    return {text: String(data.text || ""), conf: conf, words: words};
+  }
+
+  function ocrBrokenChars(text){
+    var out = [], t = String(text || "");
+    for (var i = 0; i < t.length; i++){
+      var ch = t.charAt(i);
+      if (!ch.trim()) continue;
+      if (OCR_OK_RE.test(ch)) continue;
+      out.push(ch);
+    }
+    return out;
+  }
+
+  /* 인식 신뢰도·흘림체·헷갈리는 숫자·깨진 글자 판정 */
+  function analyzeOcr(text, conf, words){
+    text = String(text == null ? "" : text);
+    var c = Math.max(0, Math.min(100, Math.round(conf == null ? 0 : conf)));
+    var toks = [], i;
+    if (words && words.length){
+      for (i = 0; i < words.length; i++){
+        var w = words[i], wt = String(w.t == null ? "" : w.t).trim();
+        if (!wt) continue;
+        var wc = (typeof w.c === "number" && !isNaN(w.c)) ? Math.round(w.c) : c;
+        toks.push({t: wt, c: wc, syms: w.syms || w.symbols || []});
+      }
+    } else {
+      var parts = text.split(/\s+/);
+      for (i = 0; i < parts.length; i++) if (parts[i]) toks.push({t: parts[i], c: c, syms: []});
+    }
+    var sus = [], nLow = 0, nConf = 0, nBroken = 0;
+    for (i = 0; i < toks.length; i++){
+      var tk = toks[i], why = [];
+      if (tk.c < OCR_CONF_MIN) why.push("low");
+      var hasDigit = /[0-9]/.test(tk.t);
+      var hasConfDigit = OCR_CONF_DIGITS.test(tk.t);
+      var symLow = false;
+      for (var s = 0; s < tk.syms.length; s++){
+        var sy = tk.syms[s] || {};
+        if (OCR_CONF_DIGITS.test(String(sy.t || "")) && typeof sy.c === "number" && sy.c < OCR_SYM_MIN){ symLow = true; break; }
+      }
+      var stripped = tk.t.replace(/kg|ha|m2|cm|mm|km|㎡|ℓ|L|g|t|a/gi, "");
+      var latinMix = hasDigit && /[A-Za-z]/.test(stripped);
+      var oLike = hasDigit && /[OoIlSsZz]/.test(tk.t);
+      if ((hasConfDigit && (symLow || tk.c < OCR_SYM_MIN)) || latinMix || oLike) why.push("conf");
+      if (ocrBrokenChars(tk.t).length) why.push("broken");
+      if (why.length){
+        sus.push({t: tk.t, c: tk.c, why: why});
+        if (why.indexOf("low") >= 0) nLow++;
+        if (why.indexOf("conf") >= 0) nConf++;
+        if (why.indexOf("broken") >= 0) nBroken++;
+      }
+    }
+    var badChars = ocrBrokenChars(text);
+    var lowConf = c < OCR_CONF_MIN;
+    var reasons = [];
+    if (lowConf) reasons.push("인식 신뢰도 " + c + "% (기준 " + OCR_CONF_MIN + "% 미만)");
+    if (nLow) reasons.push("흘림체·저신뢰 글자 " + nLow + "곳");
+    if (nConf) reasons.push("헷갈리는 숫자 " + nConf + "곳 (1↔7 · 3↔8 · 0↔6 · 5↔6)");
+    if (badChars.length) reasons.push("깨진 글자 " + badChars.length + "자");
+    return {conf: c, flagged: !!(lowConf || sus.length), lowConf: lowConf, sus: sus, reasons: reasons,
+            badChars: badChars.slice(0, 12), counts: {low: nLow, conf: nConf, broken: nBroken}};
+  }
+
+  function ocrHighlightHTML(text, sus){
+    text = String(text == null ? "" : text);
+    var toks = [];
+    (sus || []).forEach(function(s){ if (s.t && toks.indexOf(s.t) < 0) toks.push(s.t); });
+    if (!toks.length) return esc(text);
+    toks.sort(function(a, b){ return b.length - a.length; });
+    var re = new RegExp(toks.map(function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|"), "g");
+    var out = "", last = 0, m;
+    while ((m = re.exec(text))){
+      if (!m[0].length){ re.lastIndex++; continue; }
+      if (m.index > last) out += esc(text.slice(last, m.index));
+      out += "<mark>" + esc(m[0]) + "</mark>";
+      last = m.index + m[0].length;
+    }
+    out += esc(text.slice(last));
+    return out;
+  }
+
+  /* ✍️ 글씨 판독성 주의 박스 (결과 카드 안) */
+  function legibilityHTML(ocr){
+    if (!ocr || !ocr.flagged) return "";
+    var low = !!ocr.lowConf;
+    var h = '<div class="legib' + (low ? "" : " warn") + '" id="legibBox" data-conf="' + ocr.conf + '" role="note" aria-label="글씨 판독성 주의 (실제 시험장 감점 대비)">';
+    h += '<div class="legib-head"><span aria-hidden="true">✍️</span><span>글씨 판독성 주의<small>(실제 시험장 감점 대비)</small></span></div>';
+    h += '<div class="legib-conf"><span>인식 신뢰도</span><b>' + ocr.conf + '%</b><span class="legib-bar" role="progressbar" aria-label="인식 신뢰도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + ocr.conf + '"><i style="width:' + ocr.conf + '%"></i></span></div>';
+    h += '<p class="legib-msg">실제 2차 채점관도 흘림체·헷갈리는 숫자는 오답 처리할 수 있어요. 정자체·큰 숫자·줄 간격으로 연습하세요!</p>';
+    if (ocr.reasons && ocr.reasons.length) h += '<p class="legib-note">감지된 항목: ' + esc(ocr.reasons.join(" · ")) + '</p>';
+    if (ocr.sus && ocr.sus.length){
+      h += '<div class="legib-sub">의심 구간 토큰 — 빨간 강조</div><div class="legib-toks">';
+      ocr.sus.slice(0, 24).forEach(function(s){
+        var kind = (s.why.indexOf("conf") >= 0 && s.why.indexOf("low") < 0 && s.why.indexOf("broken") < 0) ? " w-conf" : "";
+        var lb = [];
+        if (s.why.indexOf("low") >= 0) lb.push("흘림체");
+        if (s.why.indexOf("conf") >= 0) lb.push("숫자 혼동");
+        if (s.why.indexOf("broken") >= 0) lb.push("깨진 글자");
+        h += '<span class="lg-tok' + kind + '"><mark>' + esc(s.t) + '</mark><small>' + s.c + '% · ' + esc(lb.join("·")) + '</small></span>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="legib-sub">인식된 글씨 (수정 전 OCR 원문)</div>';
+    h += '<div class="legib-hl" id="ocrHl">' + ocrHighlightHTML(ocr.text, ocr.sus) + '</div>';
+    if (ocr.edited) h += '<p class="legib-note">✅ 직접 고친 텍스트로 다시 채점했어요.</p>';
+    h += '<button type="button" class="legib-btn" data-act="ocrfix">✏️ 텍스트 직접 수정 → 1초 재채점</button>';
+    h += '<p class="legib-note">버튼을 누르고 답안을 고친 뒤 1초만 멈추면 자동으로 다시 채점돼요.</p>';
+    h += '</div>';
+    return h;
+  }
+
+  /* OCR 원문 → 계산형 3단계(① 계산식 · ② 대입값 · ③ 최종값·단위) 자동 배분 */
+  function calcMarkerOf(line){
+    var m = line.match(/^\s*(?:[(\[]\s*([①②③]|[0-3]{1,2})\s*[)\].]\s*|[①②③]\s*[:.)\-]?\s*|([1-3])\s*[).]\s*)/);
+    var k = -1, rest = line;
+    if (m){
+      var ch = m[1] || m[2], num;
+      if ("①②③".indexOf(ch) >= 0) k = "①②③".indexOf(ch);
+      else { num = Number(ch); if (num >= 1 && num <= 3) k = num - 1; }
+      if (k >= 0) rest = line.slice(m[0].length);
+    }
+    var mk = rest.match(/^\s*(계산\s*식|계산식|대입\s*값|대입값|대입|최종\s*값|최종값|최종|답)\s*[:.)\-]?\s*/);
+    if (mk){
+      var w = mk[1].replace(/\s/g, "");
+      var k2 = /^계산/.test(w) ? 0 : /^대입/.test(w) ? 1 : 2;
+      if (k < 0 || k === k2){ k = k2; rest = rest.slice(mk[0].length); }
+    }
+    return {k: k, rest: rest.trim()};
+  }
+  function splitCalcText(text){
+    /* 줄바꿈이 없거나 줄 안에 ①②③·(1)···(3)·계산식/대입값/최종값 표식이 이어지면 표식 앞에서 줄을 나눈다 */
+    var raw = String(text || "");
+    raw = raw.replace(/[ \t]*(?=[①②③])/g, "\n")
+             .replace(/[ \t]*(?=\(\s*0?[1-3]\s*\))/g, "\n")
+             .replace(/\s+(?=(?:계산\s*식|계산식|대입\s*값|대입값|최종\s*값|최종값)\s*[:.)]?\s)/g, "\n");
+    var lines = raw.split(/\n+/).map(function(s){ return s.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+    var out = {f1: "", f2: "", f3: ""};
+    if (!lines.length) return out;
+    var b = [[], [], []], pre = [], cur = -1, labeled = false, i;
+    for (i = 0; i < lines.length; i++){
+      var mk = calcMarkerOf(lines[i]);
+      if (mk.k >= 0){
+        labeled = true;
+        cur = mk.k;
+        if (mk.rest) b[cur].push(mk.rest);
+      } else if (cur >= 0){
+        b[cur].push(lines[i]);
+      } else {
+        pre.push(lines[i]);
+      }
+    }
+    if (labeled){
+      if (pre.length) b[1] = pre.concat(b[1]);
+      out.f1 = b[0].join(" "); out.f2 = b[1].join(" "); out.f3 = b[2].join(" ");
+      return out;
+    }
+    if (lines.length >= 3){
+      out.f1 = lines[0]; out.f2 = lines.slice(1, lines.length - 1).join(" "); out.f3 = lines[lines.length - 1];
+      return out;
+    }
+    if (lines.length === 2){
+      out.f1 = lines[0]; out.f2 = lines.join(" "); out.f3 = lines[1];
+      return out;
+    }
+    var one = lines[0], eq = one.indexOf("=");
+    if (eq > 0){
+      out.f1 = one.slice(0, eq).trim(); out.f2 = one; out.f3 = one.slice(eq + 1).trim();
+    } else {
+      out.f1 = one; out.f2 = one; out.f3 = "";
+    }
+    return out;
+  }
+
+  function ocrNormalizeInput(raw){
+    if (!raw) return {text: "", conf: 0, words: []};
+    if (raw.data || raw.blocks) return ocrFlatten(raw.data || raw);
+    var ws = (raw.words || []).map(function(w){
+      return {t: (w.t != null ? w.t : w.text),
+              c: (typeof w.c === "number" ? w.c : (typeof w.confidence === "number" ? w.confidence : null)),
+              syms: w.syms || w.symbols || []};
+    });
+    var conf = (typeof raw.confidence === "number") ? raw.confidence : (typeof raw.conf === "number" ? raw.conf : 0);
+    return {text: String(raw.text || ""), conf: conf, words: ws};
+  }
+
+  /* OCR 결과 반영: 답안 칸 자동 채움 → 바로 채점 → (필요 시) ✍️ 글씨 판독성 주의 박스 */
+  function applyOcrResult(card, q, raw){
+    var d = ocrNormalizeInput(raw);
+    var text = String(d.text || "").replace(/\r/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{2,}/g, "\n").trim();
+    if (!text){
+      setOcrStat(card, "⚠️ 사진에서 글씨를 찾지 못했어요. 밝은 곳에서 또렷하게 다시 찍어 보세요. 사진은 기기 안에서만 처리됐어요.", "err");
+      return null;
+    }
+    if (q.t === "계산"){
+      var parts = splitCalcText(text);
+      var v1 = card.querySelector('textarea[data-f="1"]'), v2 = card.querySelector('textarea[data-f="2"]'), v3 = card.querySelector('textarea[data-f="3"]');
+      if (v1) v1.value = parts.f1;
+      if (v2) v2.value = parts.f2;
+      if (v3) v3.value = parts.f3;
+    } else {
+      var ta = card.querySelector("textarea[data-f='0']");
+      if (ta) ta.value = text;
+    }
+    var an = analyzeOcr(text, d.conf, d.words);
+    an.text = text; an.edited = false;
+    card._ocr = an; card._ocrArmed = true;
+    setOcrStat(card, "📷 사진 인식 완료 · 인식 신뢰도 " + an.conf + "% · 답안 칸에 자동 입력했어요" + (an.flagged ? " — ✍️ 글씨 판독성 주의를 확인하세요!" : ""), "ok");
+    doGrade(card, q, {ocr: true});
+    return an;
+  }
+
+  function onPhotoPicked(card, q, file){
+    if (OCR.busy){ toast("📷 다른 사진을 읽고 있어요. 잠시만 기다려 주세요"); return; }
+    if (!/^image\//.test(String(file.type || ""))){
+      setOcrStat(card, "⚠️ 사진 파일(JPG·PNG 등)만 읽을 수 있어요.", "err");
+      return;
+    }
+    OCR.busy = true;
+    clearTimeout(card._ocrTimer);
+    setPhotoBusy(card, true);
+    var tw = card.querySelector(".ocrthumb-wrap");
+    setOcrStat(card, "⏳ 사진 준비 중…", "prog", 3);
+    OCR.prog = function(m){
+      if (!document.body.contains(card)) return;
+      setOcrStat(card, ocrStatusText(m), "prog", Math.round(((m && m.progress) || 0) * 100));
+    };
+    ocrReadFile(file).then(ocrLoadImage).then(function(im){
+      var cv = ocrPreprocess(im);
+      if (tw){
+        try{ tw.hidden = false; tw.innerHTML = '<img class="ocrthumb" alt="OCR에 쓰인 사진 미리보기(흑백 보정 · 기기 안에서만 처리)" src="' + cv.toDataURL("image/jpeg", 0.72) + '">'; }catch(e){}
+      }
+      setOcrStat(card, "⏳ OCR 엔진 준비 중…", "prog", 5);
+      return ocrWorker().then(function(w){
+        return w.recognize(cv, {}, {blocks: true, text: true, hocr: false, tsv: false});
+      });
+    }).then(function(r){
+      OCR.prog = null;
+      applyOcrResult(card, q, r && r.data ? r.data : r);
+    }).catch(function(err){
+      OCR.prog = null;
+      setOcrStat(card, ocrErrMsg(err), "err");
+      toast("📷 사진을 읽지 못했어요 — 아래 칸에 직접 입력해 주세요");
+    }).then(function(){
+      OCR.busy = false;
+      setPhotoBusy(card, false);
+    });
+  }
+
+  function cardByUid(uid){
+    var els = document.querySelectorAll(".qcard[data-uid]");
+    for (var i = 0; i < els.length; i++) if (els[i].getAttribute("data-uid") === uid) return els[i];
+    return null;
   }
 
   /* ---------------- state ---------------- */
@@ -684,7 +1145,7 @@ img{max-width:100%}
     if (b.got > 0) return "part";
     return "zero";
   }
-  function resultHTML(q, res){
+  function resultHTML(q, res, ocr){
     var pct = Math.round(res.got / res.total * 100);
     var cls = pct >= 70 ? "pass" : "fail";
     var h = "";
@@ -693,6 +1154,12 @@ img{max-width:100%}
     h += '<span class="res-score"><b>' + fmtScore(res.got) + '</b><span>/ ' + fmtScore(res.total) + '점</span><em>' + pct + '%</em></span></div>';
     h += '<div class="res-bar" role="progressbar" aria-label="예상 점수 비율" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>';
     h += '<p class="res-note"><b>배점 100% 반영 · 루브릭 부분점수</b> — 항목별 적중률 <b>' + Math.round(TH * 100) + '% 이상이면 그 항목 만점</b>, 미달하면 적중 비율만큼 부분점수(0.5점 단위)예요. <b>참고용 · 큐넷 공식 채점 아님</b></p>';
+
+    /* 📷 사진 OCR — 인식 안내 + ✍️ 글씨 판독성 주의 */
+    if (ocr){
+      h += '<p class="ocr-used">📷 사진 OCR 결과로 채점 · 인식 신뢰도 ' + ocr.conf + '%' + (ocr.edited ? ' · 직접 고친 텍스트 반영' : '') + '</p>';
+      h += legibilityHTML(ocr);
+    }
 
     /* 틀린 단계 콕 집기 (계산형) */
     if (res.calc){
@@ -734,7 +1201,7 @@ img{max-width:100%}
     if (res.calc){
       h += '<ol class="sol-steps">';
       res.blocks.forEach(function(b, i){
-        h += '<li><b>' + ["① 산식", "② 대입값", "③ 최종값·단위"][i] + '</b>' + esc(b.d) + '</li>';
+        h += '<li><b>' + ["① 계산식", "② 대입값", "③ 최종값·단위"][i] + '</b>' + esc(b.d) + '</li>';
       });
       h += '</ol>';
     }
@@ -768,7 +1235,7 @@ img{max-width:100%}
 
     h += '<div class="ansbox">';
     if (q.t === "계산"){
-      h += '<div class="cstep"><label class="alab" for="f1-' + esc(q.uid) + '"><span><span class="cnum">1</span>① 산식</span><small>핵심 변수·연산자 (× ÷ + − =)</small></label>';
+      h += '<div class="cstep"><label class="alab" for="f1-' + esc(q.uid) + '"><span><span class="cnum">1</span>① 계산식</span><small>핵심 변수·연산자 (× ÷ + − =)</small></label>';
       h += '<textarea class="ata" id="f1-' + esc(q.uid) + '" data-f="1" rows="2" spellcheck="false" placeholder="예) 보험가액 = 평년수확량 × 단위당 가입가격"></textarea></div>';
       h += '<div class="cstep"><label class="alab" for="f2-' + esc(q.uid) + '"><span><span class="cnum">2</span>② 대입값</span><small>숫자 대입 · 중간값</small></label>';
       h += '<textarea class="ata" id="f2-' + esc(q.uid) + '" data-f="2" rows="2" spellcheck="false" placeholder="예) 18,000 × 1,250 = 22,500,000 …"></textarea></div>';
@@ -781,6 +1248,11 @@ img{max-width:100%}
     }
     h += '</div>';
 
+    h += '<div class="qbtns qbtns-photo"><button type="button" class="btn-photo" data-act="photo" aria-label="사진 찍어 채점 — 답안을 촬영하거나 앨범에서 고르면 글씨를 읽어 답안 칸에 채워요">📷 사진 찍어 채점</button></div>';
+    h += '<input type="file" class="ocr-file" accept="image/*" capture="environment" tabindex="-1" aria-label="답안 사진 촬영 또는 앨범에서 선택">';
+    h += '<p class="ocr-hint">처음 1회 언어 데이터 다운로드 · 사진은 기기 안에서만 처리 · 서버 전송 없음 (한국어 OCR)</p>';
+    h += '<div class="ocrstat" hidden></div>';
+    h += '<div class="ocrthumb-wrap" hidden></div>';
     h += '<div class="qbtns"><button type="button" class="btn-grade" data-act="grade">🤖 즉시 채점</button><button type="button" class="btn-clear" data-act="clear">지우기</button></div>';
     h += '<div class="result" hidden></div>';
     h += '</article>';
@@ -804,24 +1276,62 @@ img{max-width:100%}
       if (!btn) return;
       var act = btn.getAttribute("data-act");
       if (act === "clear"){
+        clearTimeout(card._ocrTimer);
+        card._ocr = null; card._ocrArmed = false;
         card.querySelectorAll("textarea").forEach(function(ta){ ta.value = ""; });
         var resEl = card.querySelector(".result");
         resEl.hidden = true; resEl.innerHTML = "";
         card.classList.remove("is-graded");
+        var stEl = card.querySelector(".ocrstat"); if (stEl){ stEl.hidden = true; stEl.innerHTML = ""; stEl.className = "ocrstat"; }
+        var twEl = card.querySelector(".ocrthumb-wrap"); if (twEl){ twEl.hidden = true; twEl.innerHTML = ""; }
         return;
       }
-      if (act === "grade"){ doGrade(card, q); }
+      if (act === "grade"){ doGrade(card, q); return; }
+      if (act === "photo"){
+        if (OCR.busy){ toast("📷 다른 사진을 읽고 있어요. 잠시만 기다려 주세요"); return; }
+        var fi = card.querySelector(".ocr-file");
+        if (fi) fi.click();
+        return;
+      }
+      if (act === "ocrfix"){
+        card._ocrArmed = true;
+        var first = card.querySelector("textarea");
+        if (first){ try{ first.focus(); first.scrollIntoView({behavior: "smooth", block: "center"}); }catch(e){} }
+        toast("✏️ 답안을 고치고 1초만 기다리면 자동으로 다시 채점돼요");
+        return;
+      }
+    });
+    var fileEl = card.querySelector(".ocr-file");
+    if (fileEl){
+      fileEl.addEventListener("change", function(){
+        var f = fileEl.files && fileEl.files[0];
+        fileEl.value = "";
+        if (f) onPhotoPicked(card, q, f);
+      });
+    }
+    /* OCR 결과가 들어온 뒤 텍스트를 고치면 → 1초 뒤 자동 재채점 */
+    card.addEventListener("input", function(ev){
+      var ta = ev.target;
+      if (!ta || ta.tagName !== "TEXTAREA") return;
+      if (!card._ocrArmed || !card._ocr) return;
+      clearTimeout(card._ocrTimer);
+      card._ocrTimer = setTimeout(function(){
+        if (!card._ocr) return;
+        doGrade(card, q, {auto: true});
+      }, 1000);
     });
   }
 
-  function doGrade(card, q){
+  function doGrade(card, q, opts){
+    opts = opts || {};
     var res, answer = "";
     if (q.t === "계산"){
       var f1 = (card.querySelector('[data-f="1"]') || {}).value || "";
       var f2 = (card.querySelector('[data-f="2"]') || {}).value || "";
       var f3 = (card.querySelector('[data-f="3"]') || {}).value || "";
       if (!f1.trim() && !f2.trim() && !f3.trim()){
-        toast("① 산식·② 대입값·③ 최종값 중 하나 이상을 입력해 주세요");
+        if (opts.auto) return;
+        toast("① 계산식·② 대입값·③ 최종값 중 하나 이상을 입력해 주세요");
         var f0 = card.querySelector("textarea"); if (f0) f0.focus();
         return;
       }
@@ -830,22 +1340,28 @@ img{max-width:100%}
       var ta = card.querySelector("textarea[data-f='0']");
       answer = ta ? ta.value : "";
       if (!answer.trim()){
+        if (opts.auto) return;
         toast("답안을 입력해 주세요");
         if (ta) ta.focus();
         return;
       }
       res = gradeNonCalc(q, answer);
     }
+    if (opts.auto && card._ocr) card._ocr.edited = true;
     var resEl = card.querySelector(".result");
-    resEl.innerHTML = resultHTML(q, res);
+    resEl.innerHTML = resultHTML(q, res, card._ocr || null);
     resEl.hidden = false;
     card.classList.add("is-graded");
     var pct = Math.round(res.got / res.total * 100);
     recordResult(q, res.got, res.total, pct);
     setDoneChip(card, q);
     try{ resEl.scrollIntoView({behavior: "smooth", block: "nearest"}); }catch(e){}
-    toast(pct >= 70 ? ("✅ 예상 " + fmtScore(res.got) + "/" + fmtScore(res.total) + "점 (" + pct + "%)") :
-                      ("📕 예상 " + fmtScore(res.got) + "/" + fmtScore(res.total) + "점 (" + pct + "%) — 오답 보관함에 저장했어요"));
+    if (opts.auto){
+      toast("✏️ 고친 텍스트로 1초 재채점 — 예상 " + fmtScore(res.got) + "/" + fmtScore(res.total) + "점 (" + pct + "%)");
+    } else {
+      toast(pct >= 70 ? ("✅ 예상 " + fmtScore(res.got) + "/" + fmtScore(res.total) + "점 (" + pct + "%)") :
+                        ("📕 예상 " + fmtScore(res.got) + "/" + fmtScore(res.total) + "점 (" + pct + "%) — 오답 보관함에 저장했어요"));
+    }
   }
 
   function recordResult(q, got, total, pct){
@@ -1041,7 +1557,16 @@ img{max-width:100%}
   /* 검증용 읽기 전용 내부 함수 노출 (외부 전송 없음 · 로컬 계산만) */
   window.SONHAE_DAILY_GRADE = {
     TH: TH, canon: canon, numsIn: numsIn, numHit: numHit,
-    gradeNonCalc: gradeNonCalc, gradeCalc: gradeCalc, pickSet: pickSet
+    gradeNonCalc: gradeNonCalc, gradeCalc: gradeCalc, pickSet: pickSet,
+    /* 📷 사진 OCR 검증용 (브라우저 안 로컬 계산만 · 외부 전송 없음) */
+    OCR_CONF_MIN: OCR_CONF_MIN, analyzeOcr: analyzeOcr, splitCalcText: splitCalcText,
+    ocrFlatten: ocrFlatten, ocrPreprocess: ocrPreprocess, legibilityHTML: legibilityHTML,
+    applyOcr: function(uid, raw){
+      var card = cardByUid(uid), q = qByUid[uid];
+      if (!card || !q) return null;
+      return applyOcrResult(card, q, raw);
+    },
+    ocrState: function(){ return {busy: OCR.busy, workerReady: !!OCR.worker}; }
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
