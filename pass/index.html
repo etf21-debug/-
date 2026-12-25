@@ -9,7 +9,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://*.ytimg.com; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; object-src 'none'; base-uri 'self'">
 <title>공인중개사 기출문제 PASS 37회 | 왕교수 무료 기출앱</title>
-<meta name="description" content="2026년 제37회 공인중개사 기출 200문항 무료 풀이. 실전 OMR·과락 판정·자동 오답노트·오늘의 기출 2문제·2026년 12월 현행 개정법령 체크. 한국산업인력공단(Q-Net) 공개 기출문제 기반.">
+<meta name="description" content="2026년 제37회 공인중개사 기출 200문항 무료 풀이. 실전 OMR·과락 판정·자동 오답노트·오늘의 기출 10문제·2026년 12월 현행 개정법령 체크. 한국산업인력공단(Q-Net) 공개 기출문제 기반.">
 <link rel="manifest" href="manifest.webmanifest?v=passpwa1225">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=passlogo20261220">
 <link rel="icon" type="image/png" sizes="192x192" href="logo-192.png?v=passlogo20261220">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="기출 PASS (by wangpro)">
 <meta property="og:url" content="https://wangpro.kr/pass/">
 <meta property="og:title" content="공인중개사 기출문제 PASS | 왕교수 무료 기출앱">
-<meta property="og:description" content="제37회 공인중개사 기출 200문항 무료 풀이. 실전 OMR·과락 판정·자동 오답노트·오늘의 기출 2문제·2026년 12월 현행 개정법령 체크.">
+<meta property="og:description" content="제37회 공인중개사 기출 200문항 무료 풀이. 실전 OMR·과락 판정·자동 오답노트·오늘의 기출 10문제·2026년 12월 현행 개정법령 체크.">
 <meta property="og:image" content="https://wangpro.kr/pass/og-image.png?v=passlogo20261220">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="공인중개사 기출 PASS | 왕교수 무료 기출앱">
-<meta name="twitter:description" content="제37회 공인중개사 기출 200문항 무료 풀이. 실전 OMR·과락 판정·자동 오답노트·오늘의 기출 2문제.">
+<meta name="twitter:description" content="제37회 공인중개사 기출 200문항 무료 풀이. 실전 OMR·과락 판정·자동 오답노트·오늘의 기출 10문제.">
 <meta name="twitter:image" content="https://wangpro.kr/pass/og-image.png?v=passlogo20261220">
 <meta name="twitter:image:alt" content="기출 PASS — 공인중개사·감정평가사 기출 무료 앱">
 <style>
@@ -135,7 +135,7 @@ a.top-chip{text-decoration:none}
 .daily-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
 .daily-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
 .daily-head h2{margin:3px 0 3px;font-size:18px;font-weight:900;letter-spacing:-.03em;color:var(--em-900)}
-.daily-date{font-size:12px;color:var(--muted)}
+.daily-date{font-size:12px;color:var(--muted);word-break:keep-all}
 .streak{flex:0 0 auto;background:var(--gold-bg);border:1px solid var(--gold-line);color:#6D5100;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800;white-space:nowrap}
 .streak b{font-size:14px;color:#A06B00}
 .daily-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--em-50);border:1px solid #CBE2D8;border-radius:12px;padding:9px 11px;margin-bottom:10px;font-size:12.5px;color:var(--em-800);font-weight:800}
@@ -1186,18 +1186,31 @@ function roundsOptions(){
     return '<option value="'+r.round+'"'+(r.round===cur?' selected':'')+(avail?'':' disabled')+'>'+esc(label)+'</option>';
   }).join('');
 }
+const DAILY_COUNT = 10;
 function dailyQuestions(){
   ensureDaily();
   const qs = DB.exam.questions;
   const n = qs.length;
-  const seed = hashStr(ST.daily.date + '|pass' + DB.exam.round);
-  const a = seed % n;
-  let b = (Math.imul(seed, 131) + 89) % n;
-  if(b < 0) b = -b;
-  let guard = 0;
-  while((b === a || qs[b].subject === qs[a].subject) && guard < 100){ b = (b + 1) % n; guard++; }
-  if(b === a) b = (a + 1) % n;
-  return [qs[a], qs[b]];
+  if(!n) return [];
+  const want = Math.min(DAILY_COUNT, n);
+  const seed = hashStr(ST.daily.date + '|pass' + DB.exam.round + '|10');
+  let a = seed >>> 0;
+  const rnd = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const bySub = {};
+  qs.forEach(q => { (bySub[q.subject] || (bySub[q.subject] = [])).push(q); });
+  const subs = Object.keys(bySub);
+  for(let i = subs.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); const t = subs[i]; subs[i] = subs[j]; subs[j] = t; }
+  const base = Math.floor(want / subs.length), rem = want % subs.length;
+  const lists = subs.map((s, i) => {
+    const need = base + (i < rem ? 1 : 0);
+    const pool = bySub[s].slice();
+    for(let k = pool.length - 1; k > 0; k--){ const j = Math.floor(rnd() * (k + 1)); const t = pool[k]; pool[k] = pool[j]; pool[j] = t; }
+    return pool.slice(0, need);
+  });
+  const out = []; let max = 0;
+  lists.forEach(l => { if(l.length > max) max = l.length; });
+  for(let i = 0; i < max; i++){ lists.forEach(l => { if(l[i]) out.push(l[i]); }); }
+  return out.slice(0, want);
 }
 function dailyQuestionHTML(q, idx){
   ensureDaily();
@@ -1225,13 +1238,14 @@ function dailyQuestionHTML(q, idx){
 }
 function dailyHTML(){
   const pair = dailyQuestions();
+  const total = pair.length;
   const answered = pair.filter(q => ST.daily.answers[q.id]).length;
-  const done = answered === 2;
+  const done = total > 0 && answered === total;
   const streak = (ST.streak && ST.streak.count) ? ST.streak.count : 0;
   return '<section class="section"><div class="daily-card">'+
-    '<div class="daily-head"><div><span class="eyebrow">30초 데일리 루틴</span><h2>☀️ 오늘의 기출 2문제</h2><div class="daily-date">'+esc(prettyDate(ST.daily.date))+' · 제'+DB.exam.round+'회 기출에서 오늘의 2문제</div></div>'+
+    '<div class="daily-head"><div><span class="eyebrow">오늘의 데일리 루틴</span><h2>☀️ 오늘의 기출 10문제</h2><div class="daily-date">'+esc(prettyDate(ST.daily.date))+' · 제'+DB.exam.round+'회 기출에서 오늘의 10문제</div></div>'+
     '<div class="streak">🔥 <b>'+streak+'</b>일</div></div>'+
-    '<div class="daily-banner '+(done?'done':'')+'"><span>'+(done?'🎉 오늘의 2문제 완료! 내일 또 만나요.':'오늘 '+answered+' / 2문제 · 문제를 누르면 바로 채점돼요')+'</span>'+(done?'<span>+1일</span>':'')+'</div>'+
+    '<div class="daily-banner '+(done?'done':'')+'"><span>'+(done?'🎉 오늘의 10문제 완료! 내일 또 만나요.':'오늘 '+answered+' / '+total+'문제 · 문제를 누르면 바로 채점돼요')+'</span>'+(done?'<span>+1일</span>':'')+'</div>'+
     pair.map((q,i)=>dailyQuestionHTML(q,i)).join('')+
   '</div></section>';
 }
@@ -1418,7 +1432,7 @@ function renderHome(preserve){
     partTabsHTML+
     '<div class="hero">'+
       '<span class="hero-kicker">Q-Net 공개 기출 · 공공누리 제1유형</span>'+
-      '<h1>제'+round+'회 '+(TRACK==='appraiser'?'민법·학원론 ':'기출 ')+exam.questions.length+'문항,<br><em>오늘 2문제</em>로 합격까지</h1>'+
+      '<h1>제'+round+'회 '+(TRACK==='appraiser'?'민법·학원론 ':'기출 ')+exam.questions.length+'문항,<br><em>오늘 10문제</em>로 합격까지</h1>'+
       '<p class="hero-sub">'+T.sub(exam)+'</p>'+
       (TRACK==='broker' ? '<p class="hero-sub" style="margin:-6px 0 10px;color:#FEF3C7;font-weight:800">📝 제37회 200문항 「❌ 틀린 지문 → ⭕ 옳은 지문」 변환 해설 적용 · 제36~23회 순차 업데이트 중</p>' : '')+
       '<div class="hero-stats"><div class="hstat"><b>'+exam.questions.length+'</b>문항</div><div class="hstat"><b>'+exam.subjects.length+'</b>과목</div>'+(lawCount ? '<div class="hstat"><b>'+lawCount+'</b>개정법령</div>' : '<div class="hstat"><b>10</b>개년 로드맵</div>')+'<div class="hstat"><b>0원</b>무료</div></div>'+
@@ -1514,7 +1528,7 @@ function answerDaily(qid, opt){
   }
   saveState();
   rerenderKeepScroll(() => renderHome(true));
-  if(done) setTimeout(() => toast('🎉 오늘의 기출 2문제 완료! 연속 '+(ST.streak.count||1)+'일째', 2600), 180);
+  if(done) setTimeout(() => toast('🎉 오늘의 기출 10문제 완료! 연속 '+(ST.streak.count||1)+'일째', 2600), 180);
   else toast(isRight(q, opt) ? '정답이에요! 👏' : '아쉬워요. 오답노트에 저장했어요.', 1700);
 }
 
@@ -2266,7 +2280,7 @@ function payCodeHTML(){
       '<div id="payCodeOut" class="pay-out">' + out + '</div>' +
       unlockedHTML +
     '</div>' +
-    '<div class="pay-block" style="background:#F2F8F5;border-color:#B7DFCF"><div class="pay-tip" style="margin-top:0"><b>웹 문제풀이는 계속 0원 무료</b> — 실전 OMR·과락 판정·자동 오답노트·오늘의 2문제·핵심 암기장 웹은 계속 무료입니다. 유료 PDF는 내려받아 보관·출력하며 공부하는 용도입니다.</div></div>';
+    '<div class="pay-block" style="background:#F2F8F5;border-color:#B7DFCF"><div class="pay-tip" style="margin-top:0"><b>웹 문제풀이는 계속 0원 무료</b> — 실전 OMR·과락 판정·자동 오답노트·오늘의 10문제·핵심 암기장 웹은 계속 무료입니다. 유료 PDF는 내려받아 보관·출력하며 공부하는 용도입니다.</div></div>';
 }
 function freePdfModalHTML(){
   const rounds = PAY.rounds.map(x => payDlBtn('r' + x.r)).join('');
@@ -2311,7 +2325,7 @@ function payModalHTML(){
       '<button type="button" class="pay-tab' + (PAY_TAB === 'code' ? ' on' : '') + '" role="tab" aria-selected="' + (PAY_TAB === 'code') + '" data-pay="tab" data-tab="code">② 해제 코드 입력</button>' +
     '</div>' +
     '<div class="pay-body">' + (PAY_TAB === 'apply' ? payApplyHTML() : payCodeHTML()) + '</div>' +
-    '<div class="pay-foot">웹 문제풀이 · 오답노트 · 오늘의 2문제 · 암기장 웹은 100% 0원 무료 · 🏆 VIP 올인원은 감정평가사 1차 통합 PDF 포함</div>' +
+    '<div class="pay-foot">웹 문제풀이 · 오답노트 · 오늘의 10문제 · 암기장 웹은 100% 0원 무료 · 🏆 VIP 올인원은 감정평가사 1차 통합 PDF 포함</div>' +
   '</div>';
 }
 function renderPayModal(){
