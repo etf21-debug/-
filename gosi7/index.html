@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8f3ea">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<title>7급 행정직 · 국회 8급 통합 무료 독학 앱 | 국가직·지방직 7급 · 국회 8급 2027</title>
+<meta name="description" content="국가직 7급 · 지방직 7급 · 국회 8급을 한 번에 준비하는 100% 무료 독학 앱. 2027 시험 D-Day, 50분 집중 타이머, 과목별 단원 체크, 오답노트, 공식 기출·법령 링크. 광고·결제·후원·회원가입 없음. 모든 기록은 내 브라우저에만 저장돼요.">
+<meta name="keywords" content="7급 행정직, 국가직 7급, 지방직 7급, 국회 8급, 국회사무처 8급, 2027 PSAT 기본, 독학, 무료 공부 앱, 오답노트, D-Day">
+<link rel="canonical" href="https://wangpro.kr/gosi7/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="7급 행정직 · 국회 8급 통합 독학 지원실">
+<meta property="og:url" content="https://wangpro.kr/gosi7/">
+<meta property="og:title" content="7급 행정직 · 국회 8급 통합 무료 독학 앱">
+<meta property="og:description" content="국가직 7급 · 지방직 7급 · 국회 8급을 한 번에 준비하는 100% 무료 독학 앱. 2027 D-Day · 집중 타이머 · 단원 체크 · 오답노트 · 공식 무료 링크. 광고 0, 결제 0, 모든 기록은 내 브라우저에만.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="7급 행정직 · 국회 8급 통합 무료 독학 앱">
+<meta name="twitter:description" content="국가직 7급 · 지방직 7급 · 국회 8급을 한 번에. 100% 무료 독학 지원 웹앱.">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">7</span>
+    <div class="brand-text">
+      <h1>7급 행정직 · 국회 8급 통합 무료 독학 앱</h1>
+      <p>국가직 7급 · 지방직 7급 · 국회 8급 — 3대 시험 한 번에</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span class="free-chip">100% 무료 · 광고 0</span>
+    <button type="button" id="themeToggle" class="icon-btn" aria-label="다크 모드 켜기" aria-pressed="false" title="다크 모드">
+      <span id="themeIcon" aria-hidden="true">🌙</span>
+    </button>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="주요 화면" role="tablist">
+  <button type="button" class="tab is-active" id="tab-home" data-tab="home" role="tab" aria-selected="true" aria-controls="panel-home" tabindex="0">
+    <span class="tab-ico" aria-hidden="true">🏠</span><span class="tab-label">오늘</span>
+  </button>
+  <button type="button" class="tab" id="tab-subjects" data-tab="subjects" role="tab" aria-selected="false" aria-controls="panel-subjects" tabindex="-1">
+    <span class="tab-ico" aria-hidden="true">📚</span><span class="tab-label">과목·체크</span>
+  </button>
+  <button type="button" class="tab" id="tab-notes" data-tab="notes" role="tab" aria-selected="false" aria-controls="panel-notes" tabindex="-1">
+    <span class="tab-ico" aria-hidden="true">📝</span><span class="tab-label">오답노트</span>
+  </button>
+  <button type="button" class="tab" id="tab-info" data-tab="info" role="tab" aria-selected="false" aria-controls="panel-info" tabindex="-1">
+    <span class="tab-ico" aria-hidden="true">🔗</span><span class="tab-label">자료·일정</span>
+  </button>
+</nav>
+
+<main id="main" class="wrap">
+
+  <!-- ============================ 오늘 (홈) ============================ -->
+  <section id="panel-home" class="panel is-active" data-panel="home" role="tabpanel" aria-labelledby="tab-home">
+    <section class="hero" aria-label="오늘의 한마디">
+      <div class="hero-top">
+        <span class="hero-date" id="todayDate">오늘</span>
+        <span class="hero-badge">오늘의 한마디</span>
+      </div>
+      <p class="hero-msg" id="dailyMsg">혼자 버티는 시간이 헛되지 않아요.</p>
+      <p class="hero-sub">다른 사람과 비교하지 않아도 돼요. 오늘 내 몫만큼이면 충분해요.</p>
+    </section>
+
+    <section class="stat-row" aria-label="오늘의 기록">
+      <div class="stat-tile">
+        <span class="stat-label">오늘 공부</span>
+        <strong class="stat-value" id="statStudy">0분</strong>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">연속 공부일</span>
+        <strong class="stat-value" id="statStreak">0일</strong>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">오답노트</span>
+        <strong class="stat-value" id="statNotes">0개</strong>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="ddayTitle">
+      <div class="block-head">
+        <h2 id="ddayTitle">2027 시험 D-Day</h2>
+        <span class="block-note">인사혁신처 공고 제2026-595호 기준</span>
+      </div>
+      <div class="dday-grid" id="ddayGrid">
+        <article class="dday-card dday-primary" data-date="2027-07-10">
+          <div class="dday-top"><span class="dday-ico" aria-hidden="true">🧠</span><span class="dday-tag">국가직 1차 · 지방직 국어 대체</span></div>
+          <h3>PSAT 기본</h3>
+          <p class="dday-date">2027. 7. 10. (토)</p>
+          <div class="dday-num" data-dday>D-197</div>
+          <p class="dday-sub">원서접수 5. 17.(월)~5. 21.(금) · 성적 발표 8. 3.(화)</p>
+        </article>
+        <article class="dday-card" data-date="2027-07-16">
+          <div class="dday-top"><span class="dday-ico" aria-hidden="true">📄</span><span class="dday-tag">국가직 7급</span></div>
+          <h3>원서·영어·한능검 마감</h3>
+          <p class="dday-date">2027. 7. 16. (금)</p>
+          <div class="dday-num" data-dday>D-203</div>
+          <p class="dday-sub">원서접수 7. 12.(월)~7. 16.(금) · TOEIC 700점 등 · 한능검 2급 이상</p>
+        </article>
+        <article class="dday-card" data-date="2027-10-02">
+          <div class="dday-top"><span class="dday-ico" aria-hidden="true">📚</span><span class="dday-tag">국가직 7급 2차</span></div>
+          <h3>국가직 7급 2차 필기</h3>
+          <p class="dday-date">2027. 10. 2. (토)</p>
+          <div class="dday-num" data-dday>D-281</div>
+          <p class="dday-sub">헌법 · 행정법 · 행정학 · 경제학</p>
+        </article>
+        <article class="dday-card" data-date="2027-10-16">
+          <div class="dday-top"><span class="dday-ico" aria-hidden="true">🏛️</span><span class="dday-tag">지방직 7급 2차</span></div>
+          <h3>지방직 7급 2차 필기</h3>
+          <p class="dday-date">2027. 10. 16. (토)</p>
+          <div class="dday-num" data-dday>D-295</div>
+          <p class="dday-sub">헌법 · 행정법 · 행정학 + 선택 1 · 시도별 2월 시행계획 확인</p>
+        </article>
+
+        <article class="dday-card dday-wide dday-pending" id="ddayAssembly">
+          <div class="dday-wide-main">
+            <div class="dday-top">
+              <span class="dday-ico" aria-hidden="true">🏢</span>
+              <span class="dday-tag">국회사무처 8급 행정직 공채</span>
+              <span class="pending-badge">2027 공고 대기</span>
+            </div>
+            <h3>국회 8급</h3>
+            <p class="dday-sub">2026 참고: 필기 3/21(토) · 2027 공고 확인 필요 — 2027년 세부 일정은 아직 발표되지 않았어요.</p>
+          </div>
+          <div class="dday-wide-side">
+            <span class="pending-num">공고 대기</span>
+            <a class="inline-link" href="https://gosi.assembly.go.kr/" target="_blank" rel="noopener noreferrer">국회채용시스템 공고 확인 ↗</a>
+          </div>
+        </article>
+      </div>
+      <p class="fineprint">시험일정은 인사혁신처 공고 기준이며, 2027년 1월(국가직)·2월(지방직) 최종 시행계획 공고에서 꼭 다시 확인해 주세요.</p>
+    </section>
+
+    <div class="home-grid">
+      <section class="card timer-card" id="timerCard" aria-labelledby="timerTitle">
+        <div class="timer-head">
+          <h2 id="timerTitle">집중 타이머</h2>
+          <div class="seg seg-sm" role="group" aria-label="타이머 모드">
+            <button type="button" class="seg-btn is-active" data-mode="focus" aria-pressed="true">집중 50분</button>
+            <button type="button" class="seg-btn" data-mode="break" aria-pressed="false">휴식 10분</button>
+          </div>
+        </div>
+        <div class="timer-face">
+          <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true" focusable="false">
+            <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
+            <circle class="ring-fg" id="ringFg" cx="110" cy="110" r="96"></circle>
+          </svg>
+          <div class="timer-center">
+            <div class="timer-time" id="timerDisplay">50:00</div>
+            <div class="timer-label" id="timerLabel">집중할 시간</div>
+          </div>
+        </div>
+        <div class="timer-actions">
+          <button type="button" id="timerStart" class="btn btn-primary">시작</button>
+          <button type="button" id="timerReset" class="btn btn-ghost">초기화</button>
+        </div>
+        <p class="timer-foot" id="timerFoot">오늘 집중 0회 · 공부 0분</p>
+      </section>
+
+      <section class="card care-card" aria-labelledby="careTitle">
+        <div class="block-head">
+          <h2 id="careTitle">고시원 작은 케어</h2>
+          <span class="care-count" id="careCount">0 / 4</span>
+        </div>
+        <p class="block-desc">공부보다 먼저, 오늘의 나를 챙겨요. 체크는 자정이 지나면 새로 시작돼요.</p>
+        <ul class="care-list" id="careList">
+          <li><label class="care-item"><input type="checkbox" data-care="water"><span class="care-ico" aria-hidden="true">💧</span><span>물 한 잔 마시기</span></label></li>
+          <li><label class="care-item"><input type="checkbox" data-care="meal"><span class="care-ico" aria-hidden="true">🍚</span><span>한 끼 챙겨 먹기</span></label></li>
+          <li><label class="care-item"><input type="checkbox" data-care="stretch"><span class="care-ico" aria-hidden="true">🧘</span><span>5분 스트레칭</span></label></li>
+          <li><label class="care-item"><input type="checkbox" data-care="sleep"><span class="care-ico" aria-hidden="true">😴</span><span>7시간 푹 자기</span></label></li>
+        </ul>
+        <p class="care-note" id="careNote">작은 것 하나만 체크해도 오늘을 잘 챙긴 거예요.</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============================ 과목·체크 ============================ -->
+  <section id="panel-subjects" class="panel" data-panel="subjects" role="tabpanel" aria-labelledby="tab-subjects" hidden>
+    <div class="panel-head">
+      <h2>과목 · 체크</h2>
+      <p>오늘 이해한 만큼만 체크해도 충분해요. 이해도 ‘하’로 표시한 단원이 자동으로 모여요.</p>
+    </div>
+
+    <section class="card track-card" aria-label="준비 트랙 선택">
+      <div class="track-row">
+        <span class="field-label">준비 트랙</span>
+        <div class="seg seg-wrap" role="radiogroup" aria-label="준비 트랙" id="trackSeg">
+          <button type="button" role="radio" class="seg-btn is-active" data-track="all" aria-checked="true">통합</button>
+          <button type="button" role="radio" class="seg-btn" data-track="national" aria-checked="false">국가직 7급</button>
+          <button type="button" role="radio" class="seg-btn" data-track="local" aria-checked="false">지방직 7급</button>
+          <button type="button" role="radio" class="seg-btn" data-track="assembly" aria-checked="false">국회 8급</button>
+        </div>
+      </div>
+      <div class="elective-row" id="electiveRow" hidden>
+        <span class="field-label">지방직 선택과목 (1과목)</span>
+        <div class="seg seg-wrap" role="radiogroup" aria-label="지방직 선택과목" id="electiveSeg">
+          <button type="button" role="radio" class="seg-btn" data-elective="econ" aria-checked="false">경제학원론</button>
+          <button type="button" role="radio" class="seg-btn is-active" data-elective="local" aria-checked="true">지방자치론</button>
+          <button type="button" role="radio" class="seg-btn" data-elective="region" aria-checked="false">지역개발론</button>
+        </div>
+      </div>
+      <p class="track-note" id="trackNote"></p>
+    </section>
+
+    <section class="card assembly-card" id="assemblyCard" aria-labelledby="assemblyTitle">
+      <div class="block-head">
+        <h2 id="assemblyTitle">🏢 국회 8급 고유 주의사항</h2>
+        <span class="pill pill-lav">국가직 7급과 과목 100% 겹침</span>
+      </div>
+      <p class="block-desc">국회 8급(국회사무처 8급 행정직 공채)은 <strong>PSAT 3영역 + 헌법 · 경제학 · 행정법 · 행정학 + 영어 TOEIC 700 · 한능검 2급</strong>으로, 국가직 7급과 준비 과목이 그대로 겹쳐요. 아래 4가지만 꼭 기억해요.</p>
+      <ol class="caution-list">
+        <li><strong>같은 날 시험 순서</strong> — 오전 1교시는 2차 전공 100문항(115분), 오후 2·3교시는 1차 PSAT 각 20문항. 하루에 전공과 PSAT을 모두 봐요.</li>
+        <li><strong>1차 불합격 시 2차 무효</strong> — PSAT(1차)를 통과하지 못하면 같은 날 본 전공(2차) 성적은 인정되지 않아요.</li>
+        <li><strong>2026년부터 총점 6할 조건 삭제</strong> — 매 과목 4할 이상을 충족한 사람 중 15배수를 선발해요. (과목별 4할 조건은 유지)</li>
+        <li><strong>영어·한능검 인정 기한</strong> — 5년 전 1월 1일부터 1차 시험 전날까지 취득·취득 예정인 성적만 인정돼요. 2027년 공고에서 기한을 꼭 확인해요.</li>
+      </ol>
+      <p class="fineprint">2027년 국회 8급 세부 일정·선발 인원·시험 과목은 국회채용시스템 공고에서 확인해 주세요. <a class="inline-link" href="https://gosi.assembly.go.kr/" target="_blank" rel="noopener noreferrer">국회채용시스템 ↗</a></p>
+    </section>
+
+    <section class="card cert-card" aria-labelledby="certTitle">
+      <div class="block-head">
+        <h2 id="certTitle">사전 자격 체크</h2>
+        <span class="pill pill-muted">국가직 원서 마감 2027. 7. 16.</span>
+      </div>
+      <p class="block-desc">적어둔 값은 이 브라우저에만 저장돼요. 국가직·지방직·국회 8급 모두 영어와 한국사 능력 검정이 필요해요.</p>
+      <div class="cert-grid">
+        <div class="cert-block" data-cert="english">
+          <div class="cert-head"><h3>영어 검정</h3><span class="cert-status" id="engStatus">미입력</span></div>
+          <p class="cert-desc">TOEIC 700점 등 인사혁신처가 인정하는 성적 · 원서 마감일(2027. 7. 16.)까지 유효해야 해요.</p>
+          <div class="cert-fields">
+            <label class="field"><span>점수 (TOEIC 기준)</span><input id="engScore" type="number" inputmode="numeric" min="0" max="990" placeholder="예: 750"></label>
+            <label class="field"><span>유효기간(만료일)</span><input id="engValid" type="date"></label>
+          </div>
+          <label class="check-inline"><input id="engPrereg" type="checkbox"><span>공식 사이트에 성적 사전등록 완료</span></label>
+          <p class="cert-note" id="engNote" hidden></p>
+        </div>
+        <div class="cert-block" data-cert="history">
+          <div class="cert-head"><h3>한국사능력검정</h3><span class="cert-status" id="hisStatus">미입력</span></div>
+          <p class="cert-desc">한국사능력검정시험 2급 이상 · 원서 마감일(2027. 7. 16.)까지 유효해야 해요.</p>
+          <div class="cert-fields">
+            <label class="field"><span>취득 등급</span>
+              <select id="hisGrade">
+                <option value="">선택 안 함</option>
+                <option value="1">1급</option>
+                <option value="2">2급</option>
+                <option value="3">3급 이하</option>
+              </select>
+            </label>
+            <label class="field"><span>유효기간(만료일)</span><input id="hisValid" type="date"></label>
+          </div>
+          <label class="check-inline"><input id="hisPrereg" type="checkbox"><span>공식 사이트에 성적 사전등록 완료</span></label>
+          <p class="cert-note" id="hisNote" hidden></p>
+        </div>
+      </div>
+      <p class="fineprint">국회 8급은 인정 기한이 달라요 — 5년 전 1월 1일 ~ 1차 시험 전날 취득(예정) 성적만 인정. 성적 유효기간이 2027년 원서 마감일 이후까지 남아 있는지 꼭 확인하세요.</p>
+    </section>
+
+    <section class="card summary-card" aria-labelledby="summaryTitle">
+      <div class="summary-top">
+        <div>
+          <h2 id="summaryTitle">내 진도 한눈에</h2>
+          <p class="block-desc" id="summaryNote">아직 체크한 단원이 없어요.</p>
+        </div>
+        <strong class="summary-pct" id="summaryPct">0%</strong>
+      </div>
+      <div class="bar bar-lg" aria-hidden="true"><span class="bar-fill" id="summaryBar" style="width:0%"></span></div>
+      <div class="weak-box">
+        <h3>취약 단원 자동 요약</h3>
+        <div class="chips" id="weakList"><span class="chip chip-muted">이해도를 ‘하’로 표시하면 여기에 모여요</span></div>
+      </div>
+    </section>
+
+    <div class="block-head">
+      <h2>과목별 단원 체크</h2>
+      <span class="block-note">체크 + 이해도(상·중·하)</span>
+    </div>
+    <div id="subjectList" class="subject-list"></div>
+  </section>
+
+  <!-- ============================ 오답노트 ============================ -->
+  <section id="panel-notes" class="panel" data-panel="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+    <div class="panel-head">
+      <h2>오답노트</h2>
+      <p>틀린 이유를 한 줄로 적어두면, 다시 볼 때 가장 큰 힘이 돼요.</p>
+    </div>
+
+    <section class="card note-form-card" aria-labelledby="noteFormTitle">
+      <h3 id="noteFormTitle" class="card-title">✏️ 새 오답 기록</h3>
+      <form id="noteForm" novalidate>
+        <div class="form-grid">
+          <label class="field"><span>과목</span><select id="noteSubject"></select></label>
+          <label class="field"><span>중요도</span>
+            <select id="noteImportance">
+              <option value="high">상 — 꼭 다시 보기</option>
+              <option value="mid" selected>중 — 복습 때 보기</option>
+              <option value="low">하 — 가볍게 보기</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>단원 · 조문 · 판례</span><input id="noteUnit" type="text" maxlength="80" autocomplete="off" placeholder="예: 행정행위의 하자 — 취소사유와 무효사유"></label>
+        <label class="field"><span>내가 틀린 이유</span><textarea id="noteReason" rows="2" maxlength="500" placeholder="예: 취소할 수 있는 행위와 당연무효를 헷갈렸다"></textarea></label>
+        <label class="field"><span>핵심 정리</span><textarea id="noteSummary" rows="2" maxlength="500" placeholder="예: 중대·명백한 하자는 무효, 그 밖에는 취소사유"></textarea></label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">＋ 오답노트에 저장</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="note-tools" aria-label="오답노트 필터와 검색">
+      <div class="note-tools-row">
+        <label class="field field-inline"><span class="sr-only">과목 필터</span>
+          <select id="noteFilter"><option value="all">전체 과목</option></select>
+        </label>
+        <label class="field field-inline field-search"><span class="sr-only">키워드 검색</span>
+          <input id="noteSearch" type="search" autocomplete="off" placeholder="🔍 키워드 검색">
+        </label>
+      </div>
+      <p class="note-count" id="noteCount">전체 0 · 복습 전 0</p>
+    </section>
+
+    <div id="noteList" class="note-list" aria-live="polite"></div>
+  </section>
+
+  <!-- ============================ 무료 자료·일정 ============================ -->
+  <section id="panel-info" class="panel" data-panel="info" role="tabpanel" aria-labelledby="tab-info" hidden>
+    <div class="panel-head">
+      <h2>무료 자료 · 일정</h2>
+      <p>공식 사이트만 연결했어요. 교재·기출 해설은 사설 자료를 옮기지 않고, 공식 무료 자료로 바로 가게 해 두었어요.</p>
+    </div>
+
+    <section class="card" aria-labelledby="tlTitle">
+      <div class="block-head">
+        <h2 id="tlTitle">2027 시험일정 타임라인</h2>
+        <span class="block-note">인사혁신처 공고 제2026-595호 (2026-11-05)</span>
+      </div>
+      <ol class="tl" id="timeline">
+        <li class="tl-item" data-date="2027-05-17">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-body">
+            <div class="tl-top"><h3>PSAT 기본 원서접수 시작</h3><span class="tl-dday" data-dday>D-143</span></div>
+            <p class="tl-date">2027. 5. 17.(월) ~ 5. 21.(금)</p>
+            <p class="tl-desc">국가직 7급 1차와 지방직 7급 국어를 대체하는 ‘PSAT 기본’. 접수 기간을 놓치지 마세요.</p>
+          </div>
+        </li>
+        <li class="tl-item tl-key" data-date="2027-07-10">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-body">
+            <div class="tl-top"><h3>PSAT 기본 시험</h3><span class="tl-dday" data-dday>D-197</span></div>
+            <p class="tl-date">2027. 7. 10.(토) · 성적 발표 2027. 8. 3.(화)</p>
+            <p class="tl-desc">2027년부터 문항 난이도에 따라 상 5점 · 중 4점 · 하 3점 차등 배점.</p>
+          </div>
+        </li>
+        <li class="tl-item" data-date="2027-07-12">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-body">
+            <div class="tl-top"><h3>국가직 7급 원서접수 시작</h3><span class="tl-dday" data-dday>D-199</span></div>
+            <p class="tl-date">2027. 7. 12.(월) ~ 7. 16.(금)</p>
+            <p class="tl-desc">원서접수와 같은 기간에 영어·한국사 성적 제출(사전등록)이 마감돼요.</p>
+          </div>
+        </li>
+        <li class="tl-item tl-key" data-date="2027-07-16">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-body">
+            <div class="tl-top"><h3>원서접수 · 영어·한능검 마감</h3><span class="tl-dday" data-dday>D-203</span></div>
+            <p class="tl-date">2027. 7. 16.(금)</p>
+            <p class="tl-desc">영어(TOEIC 700점 등)·한국사능력검정(2급 이상) 성적 마감일이 원서 마감일로 앞당겨졌어요. 유효기간 만료 전에 사전등록까지 마쳐 두세요.</p>
+          </div>
+        </li>
+        <li class="tl-item" data-date="2027-08-03">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-body">
+            <div class="tl-top"><h3>PSAT 기본 성적 발표</h3><span class="tl-dday" data-dday>D-221</span></div>
+            <p class="tl-date">2027. 8. 3.(화)</p>
+            <p class="tl-desc">PSAT 기본 성적으로 국가직 1차·지방직 국어를 대체해요.</p>
+          </div>
+        </li>
+        <li class="tl-item tl-key" data-date="2027-10-02">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-body">
+            <div class="tl-top"><h3>국가직 7급 2차 필기</h3><span class="tl-dday" data-dday>D-281</span></div>
+            <p class="tl-date">2027. 10. 2.(토)</p>
+            <p class="tl-desc">헌법 · 행정법 · 행정학 · 경제학</p>
+          </div>
+        </li>
+        <li class="tl-item tl-key" data-date="2027-10-16">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-body">
+            <div class="tl-top"><h3>지방직 7급 2차 필기</h3><span class="tl-dday" data-dday>D-295</span></div>
+            <p class="tl-date">2027. 10. 16.(토)</p>
+            <p class="tl-desc">헌법 · 행정법 · 행정학 + 선택 1과목(경제학원론 / 지방자치론 / 지역개발론). 시도별 일정은 2월 시행계획 공고에서 확인하세요.</p>
+          </div>
+        </li>
+        <li class="tl-item tl-assembly">
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div class="tl-body">
+            <div class="tl-top"><h3>국회 8급 (국회사무처 8급 행정직 공채)</h3><span class="pending-badge">2027 공고 대기</span></div>
+            <p class="tl-date">2026 참고: 필기 3/21(토) · 2027 공고 확인 필요</p>
+            <p class="tl-desc">2026-12-25 현재 2027년 국회 8급 세부 일정은 발표되지 않았어요. <a class="inline-link" href="https://gosi.assembly.go.kr/" target="_blank" rel="noopener noreferrer">국회채용시스템 공고 확인 ↗</a></p>
+          </div>
+        </li>
+      </ol>
+      <p class="fineprint">지방직 7급 일정은 시도별 2월 시행계획 공고에서, 국가직 일정은 2027년 1월 최종 공고에서 다시 확인해 주세요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="psatTitle">
+      <div class="block-head">
+        <h2 id="psatTitle">PSAT 기본 차등배점 전략</h2>
+        <span class="pill pill-sage">2027 대개편</span>
+      </div>
+      <div class="score-row" role="list" aria-label="문항 난이도별 배점">
+        <div class="score-tile" role="listitem"><span class="score-lv">상 난이도</span><strong>5점</strong></div>
+        <div class="score-tile" role="listitem"><span class="score-lv">중 난이도</span><strong>4점</strong></div>
+        <div class="score-tile" role="listitem"><span class="score-lv">하 난이도</span><strong>3점</strong></div>
+      </div>
+      <ul class="tip-list">
+        <li><strong>한 문항 차이가 최대 2점</strong> — 어려운 문항(상·5점)을 버리기보다, 확실히 풀 수 있는 문항에서 실수로 잃지 않는 게 먼저예요.</li>
+        <li><strong>영역별 20문항씩 — 세 영역 모두 챙겨요</strong> — 언어논리 · 자료해석 · 상황판단. 한 영역만 잘하면 안 되는 구조예요.</li>
+        <li><strong>시간 배분 연습을 실전처럼</strong> — 모의고사를 볼 때 문항별로 쓴 시간을 적어보고, 넘어갈 문항은 과감히 표시하고 지나가세요.</li>
+        <li><strong>오답은 이유까지</strong> — 이 앱의 오답노트에 ‘내가 틀린 이유’를 남기면 같은 함정에 두 번 빠지지 않아요.</li>
+      </ul>
+      <p class="note-box">세부 배점 방식·문항 수·시험 시간은 2027년 1월(국가직)·2월(지방직) 최종 시행계획 공고에서 꼭 다시 확인해 주세요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="linksTitle">
+      <div class="block-head">
+        <h2 id="linksTitle">공식 무료 자료 · 링크</h2>
+        <span class="block-note">새 창으로 열려요</span>
+      </div>
+      <div class="link-list">
+        <a class="link-card" href="https://gongmuwon.gosi.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="link-ico" aria-hidden="true">🏛️</span>
+          <span class="link-txt"><strong>국가공무원채용시스템 (사이버국가고시센터)</strong><span>국가직 원서접수 · 시험 일정 · 공고 · 공개 기출문제</span></span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://local.gosi.go.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="link-ico" aria-hidden="true">🏙️</span>
+          <span class="link-txt"><strong>지방자치단체 인터넷원서접수센터</strong><span>지방직 7급 원서접수 · 시도별 시험 일정</span></span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://gosi.assembly.go.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="link-ico" aria-hidden="true">🏢</span>
+          <span class="link-txt"><strong>국회채용시스템</strong><span>국회 8급 공고 · 원서접수 · 기출문제·정답 안내 확인</span></span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="link-ico" aria-hidden="true">⚖️</span>
+          <span class="link-txt"><strong>국가법령정보센터</strong><span>헌법 · 행정법 등 조문과 판례 검색</span></span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://www.historyexam.go.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="link-ico" aria-hidden="true">📜</span>
+          <span class="link-txt"><strong>한국사능력검정시험</strong><span>시험 일정 · 등급 · 성적 확인</span></span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="link-card" href="https://www.mpm.go.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="link-ico" aria-hidden="true">📰</span>
+          <span class="link-txt"><strong>인사혁신처</strong><span>공고 원문(제2026-595호 등) · 제도 안내</span></span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="fineprint">기출문제와 정답은 각 공식 사이트의 ‘기출문제’ 메뉴에서 무료로 내려받을 수 있어요. 이 앱은 사설 학원·강사 교재나 해설을 담지 않습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="dataTitle">
+      <div class="block-head">
+        <h2 id="dataTitle">내 기록 백업 · 복원</h2>
+        <span class="pill pill-muted">localStorage 전용</span>
+      </div>
+      <p class="block-desc">공부 시간, 체크리스트, 오답노트, 선택 과목은 오직 이 기기의 브라우저 저장소에만 있어요. 서버로 보내는 정보는 하나도 없어요. 기기를 바꾸기 전에는 꼭 백업해 두세요.</p>
+      <div class="data-actions">
+        <button type="button" id="exportBtn" class="btn btn-primary">⬇️ JSON 백업 내려받기</button>
+        <label class="btn btn-ghost btn-file" for="importFile">⬆️ JSON 불러오기<input type="file" id="importFile" accept="application/json,.json"></label>
+        <button type="button" id="resetBtn" class="btn btn-danger-ghost">내 기록 모두 지우기</button>
+      </div>
+      <p class="fineprint" id="backupNote">백업 파일에는 이 기기에 적어둔 학습 기록만 들어 있어요.</p>
+    </section>
+
+    <section class="card disclaimer-card" aria-label="안내">
+      <h2 class="card-title">📌 꼭 알아두세요</h2>
+      <ul class="tip-list">
+        <li>이 앱은 공식 기관의 앱이 아닌, 혼자 공부하는 분을 위한 <strong>무료 선물 앱</strong>이에요. 광고·결제·후원·회원가입이 없어요.</li>
+        <li>2027년 시험일정은 <strong>인사혁신처 공고 제2026-595호(2026-11-05)</strong> 기준이에요. 2027년 1월(국가직)·2월(지방직) 최종 시행계획 공고와 국회채용시스템 공고를 꼭 다시 확인해 주세요.</li>
+        <li>국회 8급 2027년 일정은 아직 발표되지 않았어요. ‘2026 참고: 필기 3/21(토)’는 참고용일 뿐, 2027년 날짜가 아니에요.</li>
+        <li>기출문제·법령 원문은 위 공식 링크에서 무료로 확인하세요. 이 앱은 교재·기출 해설을 복제하지 않아요.</li>
+      </ul>
+    </section>
+  </section>
+</main>
+
+<footer class="app-foot">
+  <p>💜 혼자 버티는 시간이 헛되지 않아요 · 100% 무료 · 광고·결제·후원 없음</p>
+  <p>모든 기록은 이 브라우저에만 저장돼요 · 서버 전송 0건</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">이 앱은 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+</body>
+</html>
