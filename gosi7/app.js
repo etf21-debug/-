@@ -1547,6 +1547,16 @@
       });
     });
 
+    const pastBtn = $('#studyBannerPast');
+    if (pastBtn) pastBtn.addEventListener('click', () => {
+      activateTab('info', { noScroll: true });
+      setTimeout(() => {
+        const el = $('#officialPast');
+        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); flashEl(el); }
+      }, 80);
+      toast('📥 공식 기출문제 다운로드로 이동했어요');
+    });
+
     const tt = $('#themeToggle'); if (tt) tt.addEventListener('click', toggleTheme);
 
     const ts = $('#timerStart'); if (ts) ts.addEventListener('click', startOrPauseTimer);
