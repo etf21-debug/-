@@ -108,6 +108,61 @@
     </div>
 
     <p class="paid-law">※ 정식 유료 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>
+
+    <!-- ================= 🔓 유료 콘텐츠 열기 (고객용 · 수강 코드 입력 · 2026-12-25) ================= -->
+    <details class="plk-fold" id="paidUnlockFold">
+      <summary>🔓 이미 결제하셨나요? 수강 코드 입력</summary>
+      <div class="plk-in">
+        <p class="plk-desc">입금 확인 후 안내받은 <b>수강 코드</b>(예: SP-AB12-CD34)를 입력하면 이 브라우저에서 유료 콘텐츠가 열립니다.</p>
+        <div class="plk-row">
+          <label class="plk-lab" for="paidCodeInput">수강 코드</label>
+          <input type="text" class="plk-inp" id="paidCodeInput" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SP-XXXX-XXXX" aria-label="수강 코드 입력">
+          <button type="button" class="plk-btn" id="paidCodeApply">🔓 유료 콘텐츠 열기</button>
+        </div>
+        <p class="plk-msg" id="paidCodeMsg" role="status" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <div class="plk-open" id="paidOpenBar" hidden>
+      <span class="plk-open-txt" id="paidOpenTxt">✅ 유료 콘텐츠 열림</span>
+      <button type="button" class="plk-lock" id="paidCodeLock">🔒 이 기기에서 잠금</button>
+    </div>
+
+    <section class="plu-box" id="paidUnlockedBox" hidden aria-label="유료 콘텐츠 열림 — 학습 자료 구성 안내">
+      <div class="plu-head">
+        <span class="plu-badge">🔓 유료 콘텐츠 열림</span>
+        <span class="plu-until" id="paidUnlockUntil"></span>
+      </div>
+      <h3 class="plu-title">손해평가사 PASS 유료 구독 — 학습 자료 구성</h3>
+      <div class="plu-grid">
+        <div class="plu-card">
+          <div class="plu-k">📘 1차 합격기본서 PDF</div>
+          <div class="plu-v">61쪽</div>
+          <p class="plu-n">1차 3과목(「상법」 보험편 · 농어업재해보험법령 · 농학개론) 법조항 중심 정리 · 2027년 시행 법령 기준.</p>
+        </div>
+        <div class="plu-card">
+          <div class="plu-k">📝 1차 모의고사 10회</div>
+          <div class="plu-v">75문항 × 10회</div>
+          <p class="plu-n">과목별 25문항 · 90분 실전 구성. 매 과목 40점 이상 + 전 과목 평균 60점 이상 합격 기준 적용.</p>
+        </div>
+        <div class="plu-card">
+          <div class="plu-k">✍️ 2차 모의고사 10회</div>
+          <div class="plu-v">20문항 × 10회</div>
+          <p class="plu-n">주관식 2과목(이론과 실무 · 손해평가의 이론과 실무) · 120분 실전 구성 · 키워드 자가 채점 루브릭.</p>
+        </div>
+      </div>
+      <div class="plu-chk">
+        <div class="plu-k">✅ 학습 체크리스트</div>
+        <ul class="plu-list">
+          <li>1차 합격기본서 61쪽 1회독 — 법조항 · 숫자 · 기준일 암기</li>
+          <li>1차 모의고사 10회 풀고 오답노트 정리</li>
+          <li>매일 1서술형 15분 타이머로 손으로 쓰기 (2차)</li>
+          <li>2차 모의고사 10회 실제 답안 형식((1)(2)(3))으로 작성</li>
+          <li>빈출 5품목(벼 · 사과 · 마늘 · 감자 · 소) 약관 · 평가요령 반복 회독</li>
+        </ul>
+        <p class="plu-note">※ 자료 파일 발송·오픈 안내는 입금 확인 후 안내받은 채널로 보내 드립니다. 정식 자동 결제·PDF 발급은 준비 중이며, 이 화면은 열림 상태와 학습 구성을 보여 주는 안내판입니다.</p>
+      </div>
+    </section>
   </section>
 
   <!-- ================= 상단 3종 직관 배너 · 1차·2차 기출문제 + 농금원 기본서 ================= -->
@@ -658,8 +713,121 @@
       본 페이지의 연습문제와 참고 답안은 법령·공개된 개념을 바탕으로 자체 작성한 오리지널이며(큐넷 2차 확정답안 비공개), 어떤 학원·교재의 문제도 복제하지 않았습니다. 한국산업인력공단·농업정책보험금융원과 무관합니다.
     </div>
     <div class="footer-copy">© 2026 wangpro.kr/sonhae · 기출 PASS · 손해평가사 · 유료 구독 (2026-12-25)</div>
+    <div class="footer-adm">
+      <button type="button" class="admkey" id="sonhaeAdmBtn" aria-label="관리자 모드 열기 — 고객관리 · 유료 콘텐츠 열기" title="관리자 모드">🔑 관리자</button>
+    </div>
   </footer>
 </main>
+
+<!-- ══════════ 🔑 손해평가사 PASS 관리자 모드 (SONHAEADM · 2026-12-25 · PIN 확인 후에만 열림) ══════════ -->
+<div id="sonhaeAdmPinOv" class="uadm-ov" hidden role="dialog" aria-modal="true" aria-label="관리자 PIN 확인">
+  <div class="uadm-pinbox">
+    <div class="uadm-pinhead"><span>🔐 관리자 확인</span><button type="button" id="sonhaePinX" aria-label="닫기">✕</button></div>
+    <p>관리자 PIN 6자리를 입력해 주세요. (5회 틀리면 1분 잠금)</p>
+    <input id="sonhaePinInput" class="uadm-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••" aria-label="관리자 PIN">
+    <p class="uadm-pinerr" id="sonhaePinErr" role="alert"></p>
+    <div class="uadm-pinbtns">
+      <button type="button" id="sonhaePinCancel">취소</button>
+      <button type="button" class="gold" id="sonhaePinOk">잠금 해제</button>
+    </div>
+  </div>
+</div>
+
+<div id="sonhaeAdmOv" class="uadm-ov" hidden role="dialog" aria-modal="true" aria-labelledby="sonhaeAdmTitle">
+  <div class="uadm-box">
+    <div class="uadm-head">
+      <span class="uadm-kicker">🔑 관리자 모드 · 손해평가사 PASS</span>
+      <h2 id="sonhaeAdmTitle">손해평가사 PASS 관리자</h2>
+      <p>관리자 전용 화면입니다. ① 고객·구독 관리 ② 유료 콘텐츠 열기(수강 코드·잠금) ③ 왕365 핵심 앱 빠른 이동을 한곳에서 관리합니다. 일반 고객 화면에는 표시되지 않습니다.</p>
+      <button type="button" class="uadm-x" id="sonhaeAdmClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="uadm-body">
+      <!-- ① 고객·구독 관리 -->
+      <section class="adm-card" id="sonhaeAdmCustCard" aria-labelledby="sonhaeCustTitle">
+        <span class="adm-kicker">👥 관리자 전용 · 이 브라우저에만 저장</span>
+        <h3 id="sonhaeCustTitle">👥 고객·구독 관리</h3>
+        <div class="adm-sum" id="sonhaeCustSum" role="status" aria-live="polite">전체 0명 · 이용중 0명 · 만료임박(7일내) 0명</div>
+
+        <div class="uadm-form">
+          <div class="uadm-form-h">➕ 고객 등록</div>
+          <div class="uadm-grid">
+            <label class="uadm-f"><span>이름 <em>*</em></span><input id="sonhaeCustName" maxlength="30" autocomplete="off" placeholder="예 : 홍길동"></label>
+            <label class="uadm-f"><span>연락처</span><input id="sonhaeCustContact" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-XXXX-XXXX"></label>
+            <label class="uadm-f"><span>상품</span><select id="sonhaeCustProduct" class="uadm-sel" aria-label="고객 구독 상품">
+              <option value="m1">1차 월 7,900</option>
+              <option value="m2">2차 월 14,900</option>
+              <option value="m3">동차 월 19,900</option>
+              <option value="se">시즌권 79,000</option>
+              <option value="pdf1">1차 기본서 PDF</option>
+              <option value="mock">모의고사 10회 PDF</option>
+            </select></label>
+            <label class="uadm-f"><span>입금 확인일</span><input id="sonhaeCustPaid" type="date"></label>
+            <label class="uadm-f"><span>만료일</span><input id="sonhaeCustExpire" type="date"></label>
+            <label class="uadm-f"><span>메모</span><input id="sonhaeCustMemo" maxlength="80" autocomplete="off" placeholder="예 : 입금자명 · 문의 채널"></label>
+          </div>
+          <p class="uadm-msg" id="sonhaeCustAddMsg" role="status" aria-live="polite"></p>
+          <div class="uadm-form-btns">
+            <button type="button" class="uadm-btn gold" id="sonhaeCustAdd">➕ 고객 등록</button>
+            <button type="button" class="uadm-btn dark" id="sonhaeCustTsv">📋 시트 붙여넣기 복사 (TSV)</button>
+          </div>
+        </div>
+        <p class="adm-msg" id="sonhaeCustMsg" role="status" aria-live="polite"></p>
+        <div class="adm-list" id="sonhaeCustList" aria-label="고객·구독 목록"></div>
+        <p class="adm-note">※ 고객 명단은 이 브라우저(localStorage · <b>sonhae.admin.customers.v1</b>)에만 저장되며 외부로 전송되지 않습니다. 다른 기기·직원과 공유하려면 [📋 시트 붙여넣기 복사 (TSV)]로 구글 시트에 붙여넣으세요.</p>
+      </section>
+
+      <!-- ② 유료 콘텐츠 열기 (수강 코드·잠금 관리) -->
+      <section class="adm-card" id="sonhaeAdmOpenCard" aria-labelledby="sonhaeOpenTitle">
+        <span class="adm-kicker">🔓 관리자 전용 · 수강 코드·잠금 관리</span>
+        <h3 id="sonhaeOpenTitle">🔓 유료 콘텐츠 열기 (수강 코드·잠금 관리)</h3>
+        <div class="adm-tgl">
+          <div class="adm-tgl-txt"><b>관리자 미리보기</b><span>이 브라우저에서 유료 콘텐츠를 즉시 열거나 잠급니다.</span></div>
+          <button type="button" class="adm-switch" id="sonhaeAdmPreview" role="switch" aria-checked="false" aria-label="관리자 미리보기 — 이 브라우저에서 유료 콘텐츠 열기 또는 잠금"><span class="adm-sw-knob" aria-hidden="true"></span><span class="adm-sw-txt" id="sonhaeAdmPreviewTxt">잠금</span></button>
+        </div>
+        <p class="adm-msg" id="sonhaeAdmPreviewMsg" role="status" aria-live="polite"></p>
+
+        <div class="uadm-form">
+          <div class="uadm-form-h">🎲 수강 코드 생성기 (SP-XXXX-XXXX)</div>
+          <div class="uadm-grid">
+            <label class="uadm-f"><span>상품</span><select id="sonhaeCodeProduct" class="uadm-sel" aria-label="수강 코드 상품">
+              <option value="m1">1차 월 7,900</option>
+              <option value="m2">2차 월 14,900</option>
+              <option value="m3">동차 월 19,900</option>
+              <option value="se">시즌권 79,000</option>
+              <option value="pdf1">1차 기본서 PDF</option>
+              <option value="mock">모의고사 10회 PDF</option>
+            </select></label>
+            <label class="uadm-f"><span>만료일</span><input id="sonhaeCodeExpire" type="date"></label>
+          </div>
+          <p class="uadm-msg" id="sonhaeCodeMsg" role="status" aria-live="polite"></p>
+          <div class="uadm-form-btns">
+            <button type="button" class="uadm-btn gold" id="sonhaeCodeGen">🎲 코드 발급</button>
+          </div>
+        </div>
+        <div class="adm-list" id="sonhaeCodeList" aria-label="발급한 수강 코드 목록"></div>
+        <p class="adm-secnote">정적 웹페이지 특성상 실제 서버 인증이 아닌 브라우저 저장 방식입니다. 정식 자동 결제·기기별 보안 잠금은 네이버 프리미엄콘텐츠 또는 사업자 등록 후 서버/PG 연동으로 전환하세요.</p>
+      </section>
+
+      <!-- ③ 왕365 핵심 앱 빠른 이동 -->
+      <section class="adm-card" id="sonhaeAdmAppsCard" aria-labelledby="sonhaeAppsTitle">
+        <span class="adm-kicker">🧭 관리자 전용 · 원터치 이동</span>
+        <h3 id="sonhaeAppsTitle">🧭 왕365 핵심 앱 빠른 이동</h3>
+        <div class="adm-apps" id="sonhaeAdmApps" role="group" aria-label="왕365 핵심 앱 바로가기">
+          <a class="main" href="/pass/" target="_blank" rel="noopener">📚 공인중개사 PASS</a>
+          <a href="/gosi7/" target="_blank" rel="noopener">🏛️ 공무원 PASS</a>
+          <a href="/" target="_blank" rel="noopener">🏠 왕365 홈</a>
+          <a href="/119/" target="_blank" rel="noopener">🚨 안심 365</a>
+        </div>
+      </section>
+
+      <div class="uadm-bar">
+        <span class="uadm-stat" id="sonhaeAdmStat">🔑 손해평가사 PASS 관리자 · PIN 확인됨</span>
+        <button type="button" class="uadm-btn sm" id="sonhaeAdmLock">🔒 관리자 잠금</button>
+      </div>
+      <p class="uadm-note">저장 위치 : 이 브라우저 localStorage(<b>sonhae.admin.customers.v1</b> · <b>sonhae.admin.codes.v1</b> · <b>sonhae.paid.unlock.v1</b>) — 서버로 전송되지 않습니다. 이 화면은 관리자 PIN 확인 후에만 열리며 일반 고객 화면에는 표시되지 않습니다. 관리자 PIN은 평문으로 저장하지 않습니다.</p>
+    </div>
+  </div>
+</div>
 
 <div id="sonhaeToast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
