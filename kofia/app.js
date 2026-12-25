@@ -1,0 +1,1431 @@
+/* =====================================================================
+   금투협 PASS — wangpro.kr/kofia/ app.js (2026-12-25)
+   · 4종 자격시험 탭 · D-DAY 목표 · 무료 빈칸 암기노트 60문항(100% 자체 작성)
+   · 과목별 정답률·약점 진단 · 2027 예측 보드(가상 포인트 1,000 P)
+   · 유료 구독 수강 코드(KF-XXXX-XXXX) 잠금 · 관리자 모드(공용 PIN 해시)
+   · 저장: 브라우저 localStorage 전용 · 외부 전송 0
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------- 공통 유틸 ---------- */
+  function $(id) { return document.getElementById(id); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function kstToday() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function addDaysYmd(ymd, n) {
+    var p = String(ymd || '').split('-');
+    if (p.length !== 3 || isNaN(+p[0])) return '';
+    var d = new Date(Date.UTC(+p[0], (+p[1]) - 1, +p[2]) + n * 86400000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function daysLeft(ymd) {
+    var p = String(ymd || '').split('-');
+    if (p.length !== 3 || isNaN(+p[0])) return null;
+    var t = Date.UTC(+p[0], (+p[1]) - 1, +p[2]);
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    var today = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    return Math.round((t - today) / 86400000);
+  }
+  function readJSON(key, def) {
+    try { var o = JSON.parse(localStorage.getItem(key) || 'null'); if (o && typeof o === 'object') return o; } catch (e) {}
+    return def;
+  }
+  function writeJSON(key, o) {
+    o.v = 1; o.updated = new Date().toISOString();
+    try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {}
+  }
+  var toastTimer = null;
+  function toast(msg, ms) {
+    var t = $('kofiaToast');
+    if (!t) return;
+    t.textContent = msg; t.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, ms || 2600);
+  }
+  function fallbackCopy(text, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta); done(!!ok);
+    } catch (e) { done(false); }
+  }
+  function copyText(text, done) {
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text, done);
+  }
+
+  /* ---------- 과목 정의 ---------- */
+  var SUBJ = {
+    fund: { name: '펀드', icon: '💰' },
+    sec: { name: '증권', icon: '📈' },
+    der: { name: '파생', icon: '⚡' },
+    cim: { name: '투운사', icon: '🏆' }
+  };
+  var SUBJ_KEYS = ['fund', 'sec', 'der', 'cim'];
+
+  /* =====================================================================
+     ① 무료 체험 빈칸 암기노트 60문항 — 100% 자체 작성
+        [[정답|대체답|...]] = 빈칸
+     ===================================================================== */
+  var BLANKS = [
+    /* ── 💰 펀드 15 ── */
+    { id: 'fd01', s: 'fund', area: '펀드일반', q: '자본시장법상 집합투자기구는 [[2인 이상]]의 투자자로부터 모은 금전 등을 투자자로부터 일임받아 [[집합투자재산]]으로서 투자·운용하는 것을 말한다.', hint: '투자자 수 + 재산의 명칭', ex: '자본시장법상 집합투자기구의 정의 — 2인 이상 투자자의 금전 등을 모아 집합투자재산으로 운용합니다.' },
+    { id: 'fd02', s: 'fund', area: '펀드일반', q: '투자신탁은 집합투자업자가 운용을 맡고, [[신탁업자]]가 집합투자재산을 [[보관·관리]]하는 구조이다.', hint: '운용은 집합투자업자, 보관은?', ex: '투자신탁은 운용(집합투자업자)과 보관·관리(신탁업자)가 분리된 구조입니다.' },
+    { id: 'fd03', s: 'fund', area: '펀드일반', q: '기준가격은 집합투자재산의 [[순자산액]]을 총좌수로 나눈 1좌당 가격이다. 순자산 120억 원, 총좌수 1,000만 좌이면 기준가격은 [[1,200원]]이다.', hint: '120억 ÷ 1,000만 좌', ex: '12,000,000,000원 ÷ 10,000,000좌 = 1,200원.' },
+    { id: 'fd04', s: 'fund', area: '법규·윤리', q: '금융소비자보호법상 판매업자는 투자자의 투자목적·재산상황·투자경험·위험감수능력을 확인한 뒤 그에게 [[적합]]한 금융상품을 권유해야 하며, 이를 [[적합성]] 원칙이라 한다.', hint: '두 빈칸은 같은 말의 원형과 명사형', ex: '금융소비자보호법 제17조 적합성 원칙.' },
+    { id: 'fd05', s: 'fund', area: '법규·윤리', q: '금융상품의 중요한 사항을 금융소비자가 이해할 수 있도록 설명해야 하는 의무를 [[설명]]의무라 하며, 이를 이행했음을 입증할 책임은 [[금융회사|판매업자]]에게 있다.', hint: '금소법상 입증책임의 주체', ex: '금융소비자보호법 제19조 설명의무 — 설명했음을 입증할 책임은 판매사(금융회사)에 있습니다.' },
+    { id: 'fd06', s: 'fund', area: '펀드세제', q: '국내 상장주식을 주로 담는 국내 주식형 공모펀드는 개인 투자자의 주식 매매차익에 [[비과세]]되고, 펀드에서 나온 분배금에는 지방소득세를 포함해 [[15.4%|15.4]]의 배당소득세가 원천징수된다.', hint: '소득세 14% + 지방소득세 1.4%', ex: '국내 주식형 공모펀드의 국내 상장주식 매매차익은 비과세, 분배금은 15.4% 배당소득세.' },
+    { id: 'fd07', s: 'fund', area: '펀드평가', q: '샤프지수는 포트폴리오 수익률에서 [[무위험]]수익률을 뺀 초과수익률을 수익률의 [[표준편차]]로 나눈 값이다. 수익률 12%, 무위험수익률 3%, 변동성 9%이면 샤프지수는 [[1.0|1]]이다.', hint: '(12% − 3%) ÷ 9%', ex: '(12 − 3) / 9 = 1.0.' },
+    { id: 'fd08', s: 'fund', area: '펀드평가', q: '트레이너지수는 초과수익률을 [[베타]]로 나눈 값이다. 수익률 12%, 무위험수익률 3%, 베타 1.2이면 트레이너지수는 [[7.5%|7.5]]이다.', hint: '(12% − 3%) ÷ 1.2', ex: '9% / 1.2 = 7.5%.' },
+    { id: 'fd09', s: 'fund', area: '펀드평가', q: 'CAPM 기대수익률은 무위험수익률 3%, 시장수익률 10%, 베타 1.2일 때 [[11.4%|11.4]]이고, 실제 수익률이 13%이면 젠슨 알파는 [[1.6%|1.6]]이다.', hint: '3% + 1.2 × (10% − 3%)', ex: '기대수익률 11.4%, 알파 = 13% − 11.4% = 1.6%.' },
+    { id: 'fd10', s: 'fund', area: '펀드평가', q: '펀드 수익률과 벤치마크 수익률 차이의 표준편차를 [[추적오차]]라 하고, 연간 초과수익률을 추적오차로 나눈 값을 [[정보비율]]이라 한다. 초과수익률 2.4%, 추적오차 3.0%이면 정보비율은 [[0.8]]이다.', hint: '2.4% ÷ 3.0%', ex: '정보비율 = 2.4 / 3.0 = 0.8.' },
+    { id: 'fd11', s: 'fund', area: '펀드일반', q: '펀드 분류상 주식에 자산총액의 [[60%|60]] 이상 투자하는 펀드를 주식형, 그보다 적게 투자하는 펀드를 [[혼합형]]이라 한다.', hint: '주식 비중 60% 기준', ex: '주식 60% 이상 = 주식형, 60% 미만 = 혼합형.' },
+    { id: 'fd12', s: 'fund', area: '펀드일반', q: '펀드의 총보수는 운용보수, [[판매]]보수, 수탁보수, [[사무관리]]보수의 합으로 기준가격에 반영된다.', hint: '판매사·수탁사·사무관리회사가 받는 보수', ex: '총보수 = 운용 + 판매 + 수탁 + 사무관리보수.' },
+    { id: 'fd13', s: 'fund', area: '법규·윤리', q: '금융투자업자는 신의성실의 원칙에 따라 [[투자자]]의 이익을 우선해야 하며, 자신의 이익과 고객의 이익이 충돌하는 상황을 [[이해상충]]이라 한다.', hint: '고객 이익 우선 / 자신과 고객의 이익 충돌', ex: '신의성실 원칙과 이해상충 방지 의무.' },
+    { id: 'fd14', s: 'fund', area: '부동산펀드', q: '부동산투자회사(리츠)는 총자산의 [[80%|80]] 이상을 부동산 등으로 구성하고, 배당가능이익의 [[90%|90]] 이상을 주주에게 배당해야 하며, 자기관리 리츠는 그 배당 비율이 50% 이상으로 완화된다.', hint: '부동산투자회사법 제25조·제28조', ex: '리츠는 총자산 80% 이상 부동산 등, 배당가능이익 90% 이상 배당(자기관리 리츠 50%).' },
+    { id: 'fd15', s: 'fund', area: '펀드일반', q: '공모펀드는 투자설명서에 원금 [[손실]] 가능성과 예금자보호 [[비대상|대상아님|대상이아님]]임을 기재하도록 되어 있다.', hint: '원금이 보장되지 않는다 / 예금자보호는?', ex: '펀드는 예금자보호 대상이 아니며 원금 손실이 가능합니다.' },
+
+    /* ── 📈 증권 15 ── */
+    { id: 'sc01', s: 'sec', area: '증권시장', q: '증권을 새로 발행해 기업 등이 자금을 조달하는 시장을 [[발행]]시장, 이미 발행된 증권이 투자자 간에 매매되는 시장을 [[유통]]시장(제2차시장)이라 한다.', hint: '1차시장 = 발행시장', ex: '발행시장(1차) / 유통시장(2차).' },
+    { id: 'sc02', s: 'sec', area: '증권분석', q: '주가수익비율(PER)은 주가를 주당순이익([[EPS]])으로 나눈 값이고, 주가순자산비율(PBR)은 주가를 주당순자산([[BPS]])으로 나눈 값이다.', hint: '이익(E)과 장부가치(Book)의 약자', ex: 'PER = 주가 / EPS, PBR = 주가 / BPS.' },
+    { id: 'sc03', s: 'sec', area: '증권분석', q: '자기자본이익률(ROE)은 당기순이익을 자기자본으로 나눈 비율이다. 자기자본 1,000억 원, 당기순이익 120억 원이면 ROE는 [[12%|12]]이며, PER이 10배라면 PBR은 ROE × PER = [[1.2배|1.2]]이다.', hint: '120 / 1,000 = 12%, 12% × 10배', ex: 'ROE 12%, PBR 1.2배.' },
+    { id: 'sc04', s: 'sec', area: '증권분석', q: 'CAPM에서 기대수익률은 무위험수익률 + [[베타]] × (시장 기대수익률 − 무위험수익률)이다. 무위험수익률 3%, 시장수익률 8%, 베타 1.5이면 기대수익률은 [[10.5%|10.5]]이다.', hint: '3% + 1.5 × 5%', ex: '3 + 1.5 × 5 = 10.5%.' },
+    { id: 'sc05', s: 'sec', area: '채권시장', q: '채권 가격과 시장금리는 [[반대]] 방향으로 움직인다. 표면금리가 시장금리보다 낮은 채권은 액면가보다 [[낮은]] 가격에 거래된다(할인채).', hint: '금리가 오르면 채권 가격은?', ex: '금리 상승 → 채권 가격 하락. 시장금리 > 표면금리면 할인 거래.' },
+    { id: 'sc06', s: 'sec', area: '채권시장', q: '듀레이션은 금리가 변할 때 채권 가격의 민감도를 나타내며, 만기가 길고 표면금리가 낮을수록 듀레이션은 [[크다|커진다|높다]]. 금리가 1%포인트 오르면 수정듀레이션 5인 채권 가격은 약 [[5%|5]] 하락한다.', hint: '수정듀레이션 × 금리 변동', ex: '듀레이션 5 × 1%포인트 = 약 5% 가격 하락.' },
+    { id: 'sc07', s: 'sec', area: '채권시장', q: '현재수익률은 연간 [[이자|이자액|쿠폰]]을 채권의 [[시장가격|가격]]으로 나눈 값이고, 만기수익률(YTM)은 만기까지 보유할 때 얻는 연평균 수익률이다.', hint: '쿠폰 ÷ 가격', ex: '현재수익률 = 연간 이자 / 시장가격.' },
+    { id: 'sc08', s: 'sec', area: '금융상품', q: '시장 전체의 움직임에 따라 발생하는 [[체계적]] 위험은 분산투자로 없앨 수 없으며, 개별 기업의 요인에서 비롯되는 [[비체계적]] 위험은 분산투자로 줄일 수 있다.', hint: '시장 위험 vs 개별 위험', ex: '체계적 위험은 분산 불가, 비체계적 위험은 분산 가능.' },
+    { id: 'sc09', s: 'sec', area: '금융상품', q: 'ETF는 거래소에 [[상장]]되어 주식처럼 매매되는 펀드로, 시장가격과 순자산가치([[NAV]])의 차이를 [[괴리율]]이라 한다.', hint: 'ETF 시장가 − NAV', ex: 'ETF 괴리율 = (시장가격 − NAV) / NAV.' },
+    { id: 'sc10', s: 'sec', area: '증권세제', q: '대주주가 아닌 개인이 국내 상장주식을 장내에서 매도해 얻은 차익은 [[비과세]]이며, 배당금에는 지방소득세 포함 [[15.4%|15.4]]의 배당소득세가 원천징수된다.', hint: '소액주주 장내 매매차익 / 배당세율', ex: '국내 상장주식 장내 매매차익은 대주주가 아니면 비과세, 배당은 15.4%.' },
+    { id: 'sc11', s: 'sec', area: '기술적분석', q: '단기 이동평균선이 장기선을 아래에서 위로 뚫는 [[골든크로스]]는 매수 신호로, 위에서 아래로 뚫는 [[데드크로스]]는 매도 신호로 보는 경우가 많다.', hint: '황금의 십자가 / 죽음의 십자가', ex: '골든크로스 = 상승 신호, 데드크로스 = 하락 신호.' },
+    { id: 'sc12', s: 'sec', area: '경기분석', q: '경기 침체기에는 [[채권]]이 상대적으로 유리하고, 경기 회복기에는 [[주식]]이 상대적으로 유리하다고 본다.', hint: '침체기 = 안전자산, 회복기 = 위험자산', ex: '경기 침체기 채권, 회복기 주식.' },
+    { id: 'sc13', s: 'sec', area: '증권분석', q: '고든 성장모형에서 주가는 내년 배당금 D1을 (요구수익률 r − [[배당성장률|성장률|g]])로 나눈 값이다. D1 1,200원, r 8%, g 2%이면 주가는 [[20,000원|20000원]]이다.', hint: '1,200 ÷ (8% − 2%)', ex: '1,200 / 0.06 = 20,000원.' },
+    { id: 'sc14', s: 'sec', area: '직무윤리', q: '금융투자업자는 고객에게 확정 수익을 보장하거나 손실을 보전해 주겠다고 약속하는 [[부당권유]] 행위를 해서는 안 되며, 고객이 이해할 수 있도록 중요한 사항을 알리는 [[설명]]의무를 다해야 한다.', hint: '금소법상 금지 행위 / 중요한 사항을 알리는 의무', ex: '부당권유 금지와 설명의무.' },
+    { id: 'sc15', s: 'sec', area: '증권시장', q: '유가증권시장은 대형·우량 기업, 코스닥시장은 [[중소·벤처 기업|벤처기업|중소기업]]이 주로 상장되며, 두 시장의 상장·매매거래 제도는 [[한국거래소|거래소]]가 운영한다.', hint: '코스닥의 주요 상장 기업 / 시장 운영 주체', ex: '코스닥은 중소·벤처기업 중심, 유가증권·코스닥 모두 한국거래소 운영.' },
+
+    /* ── ⚡ 파생 15 ── */
+    { id: 'dr01', s: 'der', area: '파생상품 I', q: '선물거래는 기초자산을 미래의 약정한 [[만기|인도일]]에 미리 정한 가격으로 사고팔 [[의무]]를 지는 계약이다.', hint: '양쪽 모두 의무를 진다', ex: '선물은 매수·매도 양 당사자 모두 의무를 집니다.' },
+    { id: 'dr02', s: 'der', area: '파생상품 I', q: '옵션 매수자는 계약을 이행할 [[권리]]만 있고 의무는 없으며, 그 대가로 매도자에게 [[프리미엄|옵션료]]을 지급한다.', hint: '권리만 있고 의무는 없다', ex: '옵션 매수자 = 권리, 매도자 = 의무, 대가 = 프리미엄.' },
+    { id: 'dr03', s: 'der', area: '파생상품 I', q: '콜옵션의 내재가치는 max(기초자산 가격 − 행사가격, [[0]])이며, 기초자산 가격이 행사가격보다 [[크면|클 때|큼]] 양(+)의 값이 된다.', hint: '음수가 될 수 없다', ex: '콜옵션 내재가치 = max(S − K, 0).' },
+    { id: 'dr04', s: 'der', area: '파생상품 I', q: '콜옵션에서 행사가격이 기초자산 시장가격보다 [[낮으면|낮을 때|낮음]] 내가격(ITM)이고, 행사가격이 시장가격보다 높으면 [[외가격|OTM]]이다.', hint: '행사가 < 시장가 = 내가격', ex: '콜옵션: K < S → ITM, K > S → OTM.' },
+    { id: 'dr05', s: 'der', area: '파생상품 I', q: '옵션 프리미엄은 [[내재가치]]와 시간가치의 합이며, 만기가 가까워질수록 [[시간]]가치는 줄어든다.', hint: '프리미엄 = 내재가치 + ?가치', ex: '프리미엄 = 내재가치 + 시간가치, 시간가치는 만기 접근 시 소멸.' },
+    { id: 'dr06', s: 'der', area: '파생상품 I', q: '베이시스는 현물가격에서 [[선물가격]]을 뺀 값이고, 만기가 가까워지면 선물가격은 현물가격에 [[수렴]]한다.', hint: '현물 − 선물', ex: '베이시스 = 현물 − 선물, 만기 수렴.' },
+    { id: 'dr07', s: 'der', area: '파생상품 I', q: '배당이 없는 주식의 이론 선물가격은 현물가격 × (1 + [[무위험]]이자율)로 계산된다. 현물 100,000원, 무위험금리 연 5%, 1년 만기이면 이론가격은 [[105,000원|105000원|105000]]이다.', hint: '100,000 × 1.05', ex: '100,000 × 1.05 = 105,000원.' },
+    { id: 'dr08', s: 'der', area: '파생상품 II', q: '이자율스왑은 한쪽이 [[고정]]금리를, 다른 쪽이 [[변동]]금리를 서로 교환하는 계약이다.', hint: '고정 ↔ 변동', ex: '이자율스왑 = 고정금리와 변동금리의 교환.' },
+    { id: 'dr09', s: 'der', area: '리스크관리', q: '옵션의 [[델타]]는 기초자산 가격 변화에 대한 옵션가격의 민감도이고, 콜옵션 매수의 델타는 [[0과 1 사이|0~1|0에서 1]]의 값을 갖는다.', hint: '기초자산 가격 민감도', ex: '콜옵션 매수 델타는 0~1, 풋옵션 매수 델타는 −1~0.' },
+    { id: 'dr10', s: 'der', area: '리스크관리', q: '변동성이 커질수록 옵션 가격은 [[상승]]하며 이를 측정하는 민감도는 [[베가]]이고, 만기까지 남은 시간이 줄면 옵션 가격은 하락하며 이는 세타로 측정한다.', hint: '변동성 민감도 = 베가', ex: '변동성 ↑ → 옵션가격 ↑ (베가 > 0).' },
+    { id: 'dr11', s: 'der', area: '리스크관리', q: '위험가치(VaR)는 주어진 [[신뢰수준]]과 보유기간 아래에서 발생할 수 있는 최대 [[손실]]로 정의된다.', hint: '신뢰수준·보유기간·최대 손실', ex: 'VaR = 일정 신뢰수준·보유기간의 최대 예상 손실.' },
+    { id: 'dr12', s: 'der', area: '파생상품 II', q: 'ELS는 주가 등 기초자산에 연계된 파생결합증권으로, [[예금자보호]] 대상이 아니며 원금 [[손실]]이 발생할 수 있다.', hint: '파생결합증권은 예금자보호?', ex: 'ELS·DLS는 예금자보호 대상이 아니고 원금 손실이 가능합니다.' },
+    { id: 'dr13', s: 'der', area: '리스크관리', q: '선물은 계약금액의 일부인 [[증거금]]만 내고 거래하므로 레버리지가 커지고, 옵션 매수자는 최대 손실이 지급한 [[프리미엄]]으로 제한된다.', hint: '계약금액의 일부만 내는 돈 / 옵션 매수자의 최대 손실', ex: '선물 거래는 증거금, 옵션 매수는 프리미엄이 최대 손실.' },
+    { id: 'dr14', s: 'der', area: '파생상품 II', q: '거래소 파생상품은 [[청산소|중앙청산소]]가 계약 상대방이 되며, 매일 평가손익을 반영해 증거금을 추가·반환하는 것을 [[일일정산|마크투마켓|마크 투 마켓]]이라 한다.', hint: '계약 상대방이 되는 기관 / 매일 평가손익 반영', ex: '중앙청산소(CCP)와 일일정산(마크 투 마켓).' },
+    { id: 'dr15', s: 'der', area: '파생상품법규', q: '파생상품은 [[기초자산]]의 가격·이자율·지수 등의 변동에 따라 가치가 결정되는 계약이며, 장외파생상품 거래정보는 [[거래정보저장소|TR]]에 등록·보고해야 한다.', hint: '가격 변동의 기준이 되는 자산 / 장외거래 정보를 모으는 곳', ex: '파생상품의 기초자산과 장외파생상품 거래정보저장소(TR).' },
+
+    /* ── 🏆 투운사 15 ── */
+    { id: 'cm01', s: 'cim', area: '투자운용', q: '집합투자업자는 [[신의성실]]의 원칙에 따라 집합투자재산을 운용해야 하며, 집합투자재산을 자기 재산과 [[구분]]하여 관리해야 한다.', hint: '선관주의·신의성실 / 자기 재산과 섞지 않는다', ex: '집합투자업자의 신의성실 의무와 집합투자재산의 구분 관리.' },
+    { id: 'cm02', s: 'cim', area: '투자운용', q: '집합투자업자는 동일 종목의 증권에 각 집합투자기구 자산총액의 [[10%|10]]를 초과하여 투자할 수 없으며(대통령령 예외), 같은 집합투자업자가 운용하는 전체 집합투자기구로 동일법인이 발행한 지분증권 총수의 [[20%|20]]를 초과해 투자할 수도 없다.', hint: '자본시장법 제81조 — 동일종목 10%, 전체 지분증권 20%', ex: '동일종목 10% 한도와 전체 집합투자기구 기준 지분증권 20% 한도.' },
+    { id: 'cm03', s: 'cim', area: '투자운용', q: '채권 포트폴리오의 금리위험을 측정하는 지표로 [[듀레이션]]과 [[컨벡시티]]가 있다.', hint: '금리 1차 민감도 / 곡률(2차)', ex: '듀레이션(1차)과 컨벡시티(2차).' },
+    { id: 'cm04', s: 'cim', area: '투자운용', q: '만기가 다양한 채권에 고르게 투자해 금리 변동에 유연하게 대응하는 전략은 [[사다리]]형, 장·단기 채권에 집중 투자하는 전략은 [[바벨]]형이다.', hint: '사다리 vs 양 끝(바벨)', ex: '사다리형(만기 분산)과 바벨형(장·단기 집중).' },
+    { id: 'cm05', s: 'cim', area: '투자운용', q: '주가수익비율(PER)과 주가순자산비율(PBR)이 낮은 주식을 주로 매수하는 전략은 [[가치주]] 투자, 매출·이익 성장성이 높은 주식을 매수하는 전략은 [[성장주]] 투자이다.', hint: '저평가 vs 고성장', ex: '가치주 투자와 성장주 투자.' },
+    { id: 'cm06', s: 'cim', area: '투자운용', q: '투자자의 위험·수익 목표에 맞춰 자산군 비중을 장기적으로 정하는 전략을 [[전략적]] 자산배분, 경기·시장 전망에 따라 단기적으로 비중을 조정하는 것을 [[전술적]] 자산배분이라 한다.', hint: '장기 목표 vs 단기 조정', ex: '전략적 자산배분(SAA)과 전술적 자산배분(TAA).' },
+    { id: 'cm07', s: 'cim', area: '투자분석', q: '현금흐름할인법(DCF)은 미래에 발생할 것으로 예상되는 [[현금흐름]]을 자본비용(할인율)으로 [[현재가치]]로 환산해 기업가치를 평가한다.', hint: '미래의 현금 → 현재 가치', ex: 'DCF = 미래 현금흐름의 현재가치 합.' },
+    { id: 'cm08', s: 'cim', area: '리스크관리', q: '시장위험을 측정하는 [[VaR|위험가치]]는 일정 신뢰수준에서 일정 기간 동안 예상되는 최대 손실이고, 스트레스 테스트는 [[극단|비상|위기]]적인 시나리오에서 손실 규모를 점검한다.', hint: '최대 손실 / 극한 시나리오', ex: 'VaR와 스트레스 테스트.' },
+    { id: 'cm09', s: 'cim', area: '법규·윤리', q: '상장법인의 임원이 공개되지 않은 중대한 정보를 이용해 주식을 거래하는 것은 [[내부자]]거래이고, 거짓 사실을 알리거나 시세를 조종하는 것은 [[불공정거래]]에 해당한다.', hint: '미공개 정보 이용 / 시세조종·부정거래', ex: '자본시장법상 불공정거래(내부자거래·시세조종·부정거래).' },
+    { id: 'cm10', s: 'cim', area: '세제', q: '대주주가 아닌 개인의 국내 상장주식 매매차익은 [[비과세]]되고, 채권·해외자산에 투자하는 공모펀드의 매매차익은 지방소득세를 포함해 [[15.4%|15.4]]로 과세된다.', hint: '국내 주식형 vs 채권·해외형', ex: '국내 상장주식 매매차익 비과세, 채권·해외형 공모펀드 매매차익 15.4%.' },
+    { id: 'cm11', s: 'cim', area: '투자운용', q: '환헤지를 하지 않은 해외펀드는 원화가 [[약세|약세로 전환]]가 되면 환차익이 발생하고, 환헤지형 펀드는 환율 변동에 따른 수익 변동이 [[줄어든다|작아진다|줄어들]]다.', hint: '원화 약세 = 달러 자산의 원화 환산 증가', ex: '원화 약세면 환노출 펀드에 환차익, 환헤지형은 환율 영향 축소.' },
+    { id: 'cm12', s: 'cim', area: '투자운용', q: '헤지펀드·사모펀드·부동산·인프라 등 전통적 자산 외 투자 대상을 통틀어 [[대안투자]]라 하며, 이들은 전통 자산과 [[낮은|다른]] 상관관계로 포트폴리오 분산 효과를 줄 수 있다.', hint: '전통 자산 외 투자 / 상관관계', ex: '대안투자와 분산 효과.' },
+    { id: 'cm13', s: 'cim', area: '거시경제', q: '중앙은행이 경기 둔화를 막기 위해 시중 유동성을 늘리면 일반적으로 시장금리는 [[하락]]하고 채권 가격은 [[상승]]한다.', hint: '금리와 채권 가격은 반대', ex: '유동성 확대 → 금리 하락 → 채권 가격 상승.' },
+    { id: 'cm14', s: 'cim', area: '투자운용', q: '벤치마크 지수의 수익률을 그대로 따라가려는 전략은 [[인덱스|패시브]] 운용, 지수를 초과하는 수익을 목표로 하는 전략은 [[액티브]] 운용이다.', hint: '지수 추종 vs 초과수익 추구', ex: '인덱스(패시브) 운용과 액티브 운용.' },
+    { id: 'cm15', s: 'cim', area: '투자분석', q: '펀드 수익률의 벤치마크 대비 초과수익률을 나타내는 지표로 [[알파]]가, 위험 조정 후 성과를 나타내는 지표로 [[샤프]]지수가 쓰인다.', hint: '초과수익 / 변동성 대비 초과수익', ex: '젠슨 알파와 샤프지수.' }
+  ];
+
+  /* 문항 파싱: [[정답|대체답]] → parts */
+  function parseQ(q) {
+    var out = [], re = /\[\[([^\]]+)\]\]/g, last = 0, m;
+    while ((m = re.exec(q))) {
+      if (m.index > last) out.push({ t: 'text', v: q.slice(last, m.index) });
+      out.push({ t: 'blank', answers: m[1].split('|') });
+      last = re.lastIndex;
+    }
+    if (last < q.length) out.push({ t: 'text', v: q.slice(last) });
+    return out;
+  }
+  var BLANK_BY_ID = {};
+  var REF_PREFIX = { fund: 'F', sec: 'S', der: 'D', cim: 'C' };
+  var refCount = { fund: 0, sec: 0, der: 0, cim: 0 };
+  BLANKS.forEach(function (b, i) {
+    b.no = i + 1;
+    b.ref = REF_PREFIX[b.s] + '-' + pad2(++refCount[b.s]);
+    b.parts = parseQ(b.q);
+    b.nBlank = b.parts.filter(function (p) { return p.t === 'blank'; }).length;
+    BLANK_BY_ID[b.id] = b;
+  });
+  if (typeof window !== 'undefined') window.__KOFIA_BLANK_TOTAL = BLANKS.length;
+
+  /* 정답 정규화 — 공백·쉼표·%, 원, 배, 가운뎃점 무시 */
+  function normAns(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\s,，、·ㆍ\/\\%₩원배()（）~\-−_]/g, '');
+  }
+  function isCorrect(input, answers) {
+    var v = normAns(input);
+    if (!v) return false;
+    for (var i = 0; i < answers.length; i++) if (normAns(answers[i]) === v) return true;
+    return false;
+  }
+
+  /* =====================================================================
+     ② 2027 출제 확률 예측 보드 12문항
+     ===================================================================== */
+  var PREDICTS = [
+    { id: 'fd_p1', s: 'fund', q: '2027년 펀드 시험에서 출제 비중이 가장 큰 세부 영역은?', opts: ['펀드 구성·이해', '법규(금융소비자보호법 포함)', '부동산펀드 영업실무', '펀드평가'] },
+    { id: 'fd_p2', s: 'fund', q: '금융소비자보호법상 판매원칙 중 2027년에도 단골로 출제될 것으로 보는 것은?', opts: ['적합성·적정성 원칙', '청약철회 절차', '펀드 결산 절차', '수탁보수 산정'] },
+    { id: 'fd_p3', s: 'fund', q: '부동산펀드에서 숫자로 자주 묻는 항목으로 가장 유력한 것은?', opts: ['배당가능이익 90% 이상 배당', '동일종목 50% 한도', '환매수수료 5%', '최소 설정액 1억 원'] },
+    { id: 'sc_p1', s: 'sec', q: '증권 1과목(35문항)에서 문항이 가장 많은 영역은?', opts: ['유가증권시장(8문항)', '채권시장(7문항)', '경기분석(6문항)', '코스닥시장(3문항)'] },
+    { id: 'sc_p2', s: 'sec', q: '2027년 증권 세제에서 핵심으로 다뤄질 가능성이 큰 것은?', opts: ['배당소득세 15.4%', '증권거래세 전면 폐지', '양도차익 전면 과세', 'ISA 과세 전환'] },
+    { id: 'sc_p3', s: 'sec', q: '증권 3과목(35문항)에서 비중이 가장 큰 영역은?', opts: ['자본시장 관련 법규(20문항)', '회사법(6문항)', '증권세제(5문항)', '협회규정(4문항)'] },
+    { id: 'dr_p1', s: 'der', q: '옵션에서 계산형으로 가장 자주 나올 것으로 보는 유형은?', opts: ['콜옵션 내재가치', '스왑 명목금액', 'ETF 괴리율', 'PER 산정'] },
+    { id: 'dr_p2', s: 'der', q: '파생상품법규 25문항 중 비중이 가장 큰 것은?', opts: ['자본시장 관련 법규(17문항)', '한국거래소규정(4문항)', '한국금융투자협회규정(4문항)', '증권세제(0문항)'] },
+    { id: 'dr_p3', s: 'der', q: '리스크관리 영역에서 계산형으로 자주 나올 지표는?', opts: ['델타', '베이시스', 'NAV', 'PER'] },
+    { id: 'cm_p1', s: 'cim', q: '투운사 3과목(50문항) 중 비중이 가장 큰 세부 영역은?', opts: ['자본시장 관련 법규(11문항)', '주식투자운용(6문항)', '채권투자운용(6문항)', '파생상품투자운용(6문항)'] },
+    { id: 'cm_p2', s: 'cim', q: '투운사 합격 기준으로 2027년에도 유력한 조합은?', opts: ['과목별 40% + 전체 70%', '과목별 50% + 전체 60%', '과목별 40% + 전체 60%', '과목별 50% + 전체 70%'] },
+    { id: 'cm_p3', s: 'cim', q: '투운사 1과목에서 다뤄질 가능성이 큰 세제 주제는?', opts: ['금융소득 2,000만 원 종합과세', '법인세율 인상', '상속세 공제 확대', '부가가치세 면세'] }
+  ];
+  var PRED_STAKES = [50, 100, 200];
+  var PRED_TOTAL = 1000;
+
+  /* =====================================================================
+     ③ 2027 시험 일정 (목표 D-DAY)
+     ===================================================================== */
+  var GOALS = [
+    { id: 'sec_ad', label: '증권투자권유자문인력 36회', date: '2027-01-17' },
+    { id: 'fund_ad', label: '펀드투자권유자문인력 36회', date: '2027-02-14' },
+    { id: 'cim', label: '투자자산운용사 48회', date: '2027-03-07' },
+    { id: 'der_ad', label: '파생상품투자권유자문인력 40회', date: '2027-03-28' },
+    { id: 'sec_dh', label: '증권투자권유대행인 25회', date: '2027-04-18' },
+    { id: 'fund_dh', label: '펀드투자권유대행인 25회', date: '2027-05-30' }
+  ];
+  var GOAL_KEY = 'kofia.goal.v1';
+
+  /* =====================================================================
+     ④ 4종 자격시험 탭
+     ===================================================================== */
+  function initTabs() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[role="tab"]'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = $(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) { try { tab.focus(); } catch (e) {} }
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t, false); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+          select(tabs[n], true);
+        } else if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+      });
+    });
+    var first = document.querySelector('.tab[aria-selected="true"]') || tabs[0];
+    if (first) select(first, false);
+  }
+
+  /* =====================================================================
+     ⑤ 빈칸 암기노트 상태 · 렌더
+     ===================================================================== */
+  var BS_KEY = 'kofia.blank.v1';
+  var bs = readJSON(BS_KEY, null) || { v: 1 };
+  if (!bs.items || typeof bs.items !== 'object') bs.items = {};
+  if (bs.mode !== 'type') bs.mode = 'touch';
+  if (typeof bs.shuffle !== 'boolean') bs.shuffle = false;
+  if (!Array.isArray(bs.order) || bs.order.length !== BLANKS.length) bs.order = null;
+
+  var filter = 'all';
+  var revealMap = {};   /* qid → {idx:true} (터치형 정답 공개) */
+  var hintMap = {};     /* qid → true */
+  var checkMap = {};    /* qid → {res:[bool], vals:[str]} (타이핑 채점 결과) */
+
+  function saveBs() {
+    bs.v = 1; bs.updated = new Date().toISOString();
+    try { localStorage.setItem(BS_KEY, JSON.stringify(bs)); } catch (e) {}
+  }
+  function itemOf(id) {
+    if (!bs.items[id]) bs.items[id] = { status: null, attempts: 0, correct: 0, last: '' };
+    return bs.items[id];
+  }
+  function statusOf(id) {
+    var it = bs.items[id];
+    return it && it.status ? it.status : 'new';
+  }
+  function countsAll() {
+    var c = { mem: 0, rev: 0, marked: 0, attempts: 0, correct: 0 };
+    BLANKS.forEach(function (b) {
+      var it = bs.items[b.id];
+      if (!it) return;
+      if (it.status === 'memorized') { c.mem++; c.marked++; }
+      else if (it.status === 'review') { c.rev++; c.marked++; }
+      c.attempts += it.attempts || 0;
+      c.correct += it.correct || 0;
+    });
+    return c;
+  }
+  function todayCount() {
+    var t = kstToday(), n = 0;
+    BLANKS.forEach(function (b) { var it = bs.items[b.id]; if (it && it.last === t) n++; });
+    return n;
+  }
+  function orderedIds() {
+    if (bs.shuffle && bs.order) return bs.order.slice();
+    return BLANKS.map(function (b) { return b.id; });
+  }
+  function filteredIds() {
+    return orderedIds().filter(function (id) {
+      var b = BLANK_BY_ID[id];
+      if (!b) return false;
+      if (filter === 'all') return true;
+      if (filter === 'review') return statusOf(id) === 'review';
+      return b.s === filter;
+    });
+  }
+
+  function blankTextHTML(b, idx, i) {
+    var st = statusOf(b.id);
+    var parts = b.parts, html = '', k = 0;
+    for (var p = 0; p < parts.length; p++) {
+      var part = parts[p];
+      if (part.t === 'text') { html += esc(part.v); continue; }
+      var ans = part.answers[0];
+      if (bs.mode === 'touch') {
+        var shown = revealMap[b.id] && revealMap[b.id][k];
+        html += '<button type="button" class="bslot' + (shown ? ' shown' : '') + '" data-bidx="' + k + '" data-reveal="' + (shown ? '1' : '0') +
+          '" aria-label="빈칸 ' + (k + 1) + ' 정답 보기"><span class="bnum">' + (k + 1) + '</span>' +
+          (shown ? esc(ans) : '＿＿＿＿') + '</button>';
+      } else {
+        var ck = checkMap[b.id];
+        var v = ck && ck.vals ? (ck.vals[k] || '') : '';
+        var cls = '';
+        if (ck && ck.res) cls = ck.res[k] ? ' ok' : ' bad';
+        html += '<input class="bin' + cls + '" type="text" data-bidx="' + k + '" value="' + esc(v) +
+          '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="빈칸 ' + (k + 1) + '" aria-label="빈칸 ' + (k + 1) + ' 입력">';
+        if (ck && ck.res && !ck.res[k]) html += '<span class="bans-show">정답: ' + esc(ans) + '</span>';
+      }
+      k++;
+    }
+    return html;
+  }
+
+  function blankCardHTML(b, i) {
+    var st = statusOf(b.id);
+    var badge = st === 'memorized' ? '⭕ 외웠어요' : (st === 'review' ? '🔁 다시 볼래요' : '새 문항');
+    var html = '' +
+      '<article class="bq" data-qid="' + b.id + '" data-subj="' + b.s + '" data-status="' + st + '">' +
+      '<div class="bq-head">' +
+        '<span class="bq-no">' + pad2(b.no) + '</span>' +
+        '<span class="bq-chip ' + b.s + '">' + SUBJ[b.s].icon + ' ' + SUBJ[b.s].name + '</span>' +
+        '<span class="bq-area">' + esc(b.area) + '</span>' +
+        '<span class="bq-ref" title="합격 요약집 대응 영역">📘 요약 #' + b.ref + '</span>' +
+        '<span class="bq-badge">' + badge + '</span>' +
+      '</div>' +
+      '<p class="bq-text" data-role="qtext">' + blankTextHTML(b, i) + '</p>' +
+      '<div class="bq-hint" data-role="hint"' + (hintMap[b.id] ? '' : ' hidden') + '>💡 힌트 · ' + esc(b.hint) + '</div>' +
+      '<div class="bq-ex" data-role="ex"' + (st !== 'new' || (checkMap[b.id]) || (revealMap[b.id]) ? '' : ' hidden') + '>📘 해설 · ' + esc(b.ex) + '</div>' +
+      '<div class="bq-feedback" data-role="fb" role="status"></div>' +
+      '<div class="bq-actions">' +
+        '<button type="button" class="abtn" data-act="hint">💡 힌트</button>' +
+        (bs.mode === 'touch'
+          ? '<button type="button" class="abtn" data-act="revealAll">👆 정답 보기</button>'
+          : '<button type="button" class="abtn gold" data-act="check">📝 채점</button>') +
+        '<button type="button" class="abtn mem' + (st === 'memorized' ? ' on' : '') + '" data-act="mem">⭕ 외웠어요</button>' +
+        '<button type="button" class="abtn rev' + (st === 'review' ? ' on' : '') + '" data-act="rev">🔁 다시 볼래요</button>' +
+      '</div>' +
+      '</article>';
+    return html;
+  }
+
+  function renderBlankList() {
+    var list = $('blankList');
+    if (!list) return;
+    var ids = filteredIds();
+    var html = [];
+    for (var i = 0; i < ids.length; i++) html.push(blankCardHTML(BLANK_BY_ID[ids[i]], i));
+    list.innerHTML = html.join('');
+    var empty = $('blankEmpty');
+    if (empty) empty.hidden = ids.length > 0;
+    updateBlankProgress();
+    updateDiag();
+    updateSteps();
+    updateGoalToday();
+  }
+
+  function updateBlankProgress() {
+    var c = countsAll();
+    var pct = Math.round((c.mem / BLANKS.length) * 100);
+    var fill = $('blankProgressFill');
+    if (fill) fill.style.width = pct + '%';
+    var bar = $('blankProgressBar');
+    if (bar) bar.setAttribute('aria-valuenow', String(c.mem));
+    var txt = $('blankProgressText');
+    if (txt) txt.textContent = '⭕ 외웠어요 ' + c.mem + ' / ' + BLANKS.length + ' · 🔁 다시 볼래요 ' + c.rev + ' · 아직 안 본 문항 ' + (BLANKS.length - c.marked);
+    var r1 = $('chipReviewCount'); if (r1) r1.textContent = String(c.rev);
+    var r2 = $('weakReviewCount'); if (r2) r2.textContent = String(c.rev);
+  }
+
+  /* 과목별 정답률 · 약점 진단 */
+  function subjectStats() {
+    var per = {};
+    SUBJ_KEYS.forEach(function (k) { per[k] = { total: 0, marked: 0, mem: 0, rev: 0, attempts: 0, correct: 0 }; });
+    BLANKS.forEach(function (b) {
+      var p = per[b.s]; p.total++;
+      var it = bs.items[b.id];
+      if (!it) return;
+      if (it.status === 'memorized') { p.mem++; p.marked++; }
+      else if (it.status === 'review') { p.rev++; p.marked++; }
+      p.attempts += it.attempts || 0;
+      p.correct += it.correct || 0;
+    });
+    SUBJ_KEYS.forEach(function (k) {
+      var p = per[k];
+      p.acc = p.attempts > 0 ? Math.round((p.correct / p.attempts) * 100) : null;
+      var active = p.marked > 0 || p.attempts > 0;
+      p.active = active;
+      if (!active) { p.score = -1; return; }
+      var accPart = p.acc != null ? (1 - p.acc / 100) : 0.5;
+      p.score = 0.5 * accPart + 0.3 * (p.rev / p.total) + 0.2 * (1 - p.marked / p.total);
+    });
+    return per;
+  }
+
+  function updateDiag() {
+    var per = subjectStats();
+    var rowsEl = $('diagRows');
+    if (rowsEl) {
+      var weakKey = null, weakScore = 0.0001;
+      SUBJ_KEYS.forEach(function (k) { if (per[k].active && per[k].score > weakScore) { weakScore = per[k].score; weakKey = k; } });
+      var html = '';
+      SUBJ_KEYS.forEach(function (k) {
+        var p = per[k];
+        var barPct = p.acc != null ? p.acc : Math.round((p.mem / p.total) * 100);
+        var stat = (p.acc != null ? '정답률 ' + p.acc + '%' : '정답률 —') + ' · ⭕' + p.mem + ' 🔁' + p.rev;
+        html += '<div class="diag-row' + (k === weakKey ? ' weak' : '') + '" data-subj="' + k + '">' +
+          '<span class="dn">' + SUBJ[k].icon + ' ' + SUBJ[k].name + '</span>' +
+          '<span class="dbar"><i style="width:' + barPct + '%"></i></span>' +
+          '<span class="dstat">' + stat + '</span></div>';
+      });
+      rowsEl.innerHTML = html;
+      var banner = $('weakBanner');
+      if (banner) {
+        if (weakKey) {
+          var w = per[weakKey];
+          if (w.acc == null && w.rev === 0) {
+            banner.classList.remove('is-weak');
+            banner.textContent = '🎯 현재 가장 손이 덜 간 과목: ' + SUBJ[weakKey].name + ' — 외웠어요 ' + w.mem + '개 · 다시 볼래요 0개. 문항을 직접 타이핑 채점해 보면 약한 과목이 더 정확하게 표시됩니다.';
+          } else {
+            banner.classList.add('is-weak');
+            banner.textContent = '🎯 약점 진단: ' + SUBJ[weakKey].name + ' — ' +
+              (w.acc != null ? '정답률 ' + w.acc + '% · ' : '') + '다시 볼래요 ' + w.rev + '개 · 외웠어요 ' + w.mem + '개. 오답·복습 모아보기로 반복 회독하세요.';
+          }
+        } else {
+          banner.classList.remove('is-weak');
+          banner.textContent = '아직 데이터가 없습니다. 문제를 풀거나 ⭕/🔁를 누르면 약한 과목이 자동으로 표시됩니다.';
+        }
+      }
+    }
+  }
+
+  function updateSteps() {
+    var c = countsAll();
+    var s1 = $('step1'), s2 = $('step2'), s3 = $('step3');
+    var st1 = $('step1St'), st2 = $('step2St'), st3 = $('step3St');
+    if (!s1) return;
+    var d1 = c.marked >= BLANKS.length;
+    if (st1) st1.textContent = c.marked + '/' + BLANKS.length;
+    s1.classList.toggle('done', d1); s1.setAttribute('data-done', d1 ? 'true' : 'false');
+    var d2 = c.marked > 0 && c.rev === 0;
+    if (st2) st2.textContent = '다시 볼래요 ' + c.rev + '개' + (d2 ? ' · 완료' : '');
+    s2.classList.toggle('done', d2); s2.setAttribute('data-done', d2 ? 'true' : 'false');
+    var acc = c.attempts > 0 ? Math.round((c.correct / c.attempts) * 100) : null;
+    var d3 = c.attempts >= 10 && acc != null && acc >= 70;
+    if (st3) st3.textContent = '정답률 ' + (acc != null ? acc + '%' : '—') + ' (' + c.attempts + '회)' + (d3 ? ' · 완료' : '');
+    s3.classList.toggle('done', d3); s3.setAttribute('data-done', d3 ? 'true' : 'false');
+  }
+
+  function setFilter(f) {
+    filter = f;
+    var chips = document.querySelectorAll('#blankFilters .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-filter') === f);
+    renderBlankList();
+  }
+
+  function refreshFilterCounts() {
+    /* 정적 라벨(15 등)은 그대로, review chip count만 갱신 */
+    var c = countsAll();
+    var el = $('chipReviewCount'); if (el) el.textContent = String(c.rev);
+    var el2 = $('weakReviewCount'); if (el2) el2.textContent = String(c.rev);
+  }
+
+  function handleBlankAction(act, qid) {
+    if (!BLANK_BY_ID[qid]) return;
+    var it = itemOf(qid);
+    var today = kstToday();
+    if (act === 'hint') {
+      hintMap[qid] = !hintMap[qid];
+      renderBlankList();
+      return;
+    }
+    if (act === 'revealAll') {
+      revealMap[qid] = {};
+      var nb = BLANK_BY_ID[qid].nBlank;
+      for (var i = 0; i < nb; i++) revealMap[qid][i] = true;
+      if (it.last !== today) it.last = today;
+      saveBs();
+      renderBlankList();
+      return;
+    }
+    if (act === 'mem') {
+      it.status = 'memorized'; it.last = today;
+      saveBs();
+      renderBlankList();
+      updateGoalToday();
+      return;
+    }
+    if (act === 'rev') {
+      it.status = 'review'; it.last = today;
+      saveBs();
+      renderBlankList();
+      updateGoalToday();
+      return;
+    }
+    if (act === 'check') {
+      var card = document.querySelector('.bq[data-qid="' + qid + '"]');
+      if (!card) return;
+      var inputs = card.querySelectorAll('.bin');
+      var b = BLANK_BY_ID[qid];
+      var res = [], vals = [], allOk = true, got = 0;
+      var bi = 0;
+      for (var p = 0; p < b.parts.length; p++) {
+        if (b.parts[p].t !== 'blank') continue;
+        var inp = inputs[bi];
+        var val = inp ? inp.value : '';
+        var ok = isCorrect(val, b.parts[p].answers);
+        res.push(ok); vals.push(val);
+        if (ok) got++; else allOk = false;
+        bi++;
+      }
+      checkMap[qid] = { res: res, vals: vals };
+      it.attempts = (it.attempts || 0) + 1;
+      if (allOk) { it.correct = (it.correct || 0) + 1; it.status = 'memorized'; }
+      else { it.status = 'review'; }
+      it.last = today;
+      saveBs();
+      renderBlankList();
+      var card2 = document.querySelector('.bq[data-qid="' + qid + '"] [data-role="fb"]');
+      if (card2) {
+        card2.className = 'bq-feedback ' + (allOk ? 'ok' : 'bad');
+        card2.textContent = allOk
+          ? '✅ ' + got + '/' + b.nBlank + ' 정답 — ⭕ 외웠어요로 저장했습니다.'
+          : '❌ ' + got + '/' + b.nBlank + ' 정답 — 빨간 칸의 정답을 확인하고 🔁 다시 볼래요에 담았습니다.';
+      }
+      if (allOk) toast('✅ ' + b.no + '번 완전 정답 — 외웠어요!');
+      else toast('🔁 ' + b.no + '번 오답 — 복습 목록에 담았습니다.');
+      updateGoalToday();
+      return;
+    }
+  }
+
+  function initBlank() {
+    var modeTouch = $('modeTouch'), modeType = $('modeType');
+    function applyMode() {
+      if (modeTouch) { modeTouch.classList.toggle('on', bs.mode === 'touch'); modeTouch.setAttribute('aria-pressed', bs.mode === 'touch' ? 'true' : 'false'); }
+      if (modeType) { modeType.classList.toggle('on', bs.mode === 'type'); modeType.setAttribute('aria-pressed', bs.mode === 'type' ? 'true' : 'false'); }
+    }
+    if (modeTouch) modeTouch.addEventListener('click', function () { bs.mode = 'touch'; saveBs(); applyMode(); renderBlankList(); });
+    if (modeType) modeType.addEventListener('click', function () { bs.mode = 'type'; saveBs(); applyMode(); renderBlankList(); });
+    applyMode();
+
+    var shuf = $('blankShuffle');
+    if (shuf) {
+      shuf.classList.toggle('on', !!bs.shuffle);
+      shuf.setAttribute('aria-pressed', bs.shuffle ? 'true' : 'false');
+      shuf.addEventListener('click', function () {
+        bs.shuffle = !bs.shuffle;
+        if (bs.shuffle) {
+          var arr = BLANKS.map(function (b) { return b.id; });
+          for (var i = arr.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+          }
+          bs.order = arr;
+        }
+        saveBs();
+        shuf.classList.toggle('on', !!bs.shuffle);
+        shuf.setAttribute('aria-pressed', bs.shuffle ? 'true' : 'false');
+        renderBlankList();
+        toast(bs.shuffle ? '🔀 순서를 섞었습니다' : '🔀 원래 순서로 돌아왔습니다');
+      });
+    }
+    var reset = $('blankReset');
+    if (reset) reset.addEventListener('click', function () {
+      if (!window.confirm('빈칸 암기노트 기록(외웠어요·다시 볼래요·정답률)을 모두 지울까요?')) return;
+      bs = { v: 1, mode: bs.mode, shuffle: false, order: null, items: {} };
+      revealMap = {}; hintMap = {}; checkMap = {};
+      saveBs();
+      if (shuf) { shuf.classList.remove('on'); shuf.setAttribute('aria-pressed', 'false'); }
+      setFilter('all');
+      toast('♻️ 빈칸 암기노트를 초기화했습니다');
+    });
+
+    var filters = $('blankFilters');
+    if (filters) filters.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.chip') : null;
+      if (!btn) return;
+      setFilter(btn.getAttribute('data-filter') || 'all');
+      if (filter === 'review') { try { $('blankNote').scrollIntoView({ block: 'start' }); } catch (er) {} }
+    });
+
+    var weakBtn = $('weakReviewBtn');
+    if (weakBtn) weakBtn.addEventListener('click', function () {
+      setFilter('review');
+      try { $('blankFilters').scrollIntoView({ block: 'start' }); } catch (e) {}
+    });
+
+    var list = $('blankList');
+    if (list) {
+      list.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('.bslot, [data-act]') : null;
+        if (!t) return;
+        var card = t.closest('.bq');
+        if (!card) return;
+        var qid = card.getAttribute('data-qid');
+        if (t.classList.contains('bslot')) {
+          if (bs.mode !== 'touch') return;
+          var k = t.getAttribute('data-bidx');
+          if (!revealMap[qid]) revealMap[qid] = {};
+          revealMap[qid][k] = !revealMap[qid][k];
+          var it = itemOf(qid); if (it.last !== kstToday()) it.last = kstToday();
+          saveBs();
+          renderBlankList();
+          updateGoalToday();
+          return;
+        }
+        handleBlankAction(t.getAttribute('data-act'), qid);
+      });
+      list.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        var t = e.target;
+        if (t && t.classList && t.classList.contains('bin')) {
+          e.preventDefault();
+          var card = t.closest('.bq');
+          if (card) handleBlankAction('check', card.getAttribute('data-qid'));
+        }
+      });
+    }
+
+    renderBlankList();
+  }
+
+  /* =====================================================================
+     ⑥ D-DAY · 목표 카운터
+     ===================================================================== */
+  var goalState = readJSON(GOAL_KEY, null) || { v: 1, goal: '' };
+  function findGoal(id) { for (var i = 0; i < GOALS.length; i++) if (GOALS[i].id === id) return GOALS[i]; return null; }
+  function defaultGoal() {
+    for (var i = 0; i < GOALS.length; i++) if ((daysLeft(GOALS[i].date) || -1) >= 0) return GOALS[i];
+    return GOALS[0];
+  }
+  function renderGoal() {
+    var sel = $('goalExam');
+    if (!sel) return;
+    var cur = findGoal(goalState.goal) || defaultGoal();
+    goalState.goal = cur.id;
+    if (!sel.options.length) {
+      var html = '';
+      GOALS.forEach(function (g) { html += '<option value="' + g.id + '">' + esc(g.label) + ' · ' + g.date + '</option>'; });
+      sel.innerHTML = html;
+    }
+    sel.value = cur.id;
+    var dl = daysLeft(cur.date);
+    var dd = $('goalDday'), nm = $('goalExamName'), daily = $('goalDaily');
+    if (dd) {
+      if (dl == null) dd.textContent = '—';
+      else if (dl > 0) dd.textContent = 'D-' + dl;
+      else if (dl === 0) dd.textContent = 'D-DAY';
+      else dd.textContent = 'D+' + Math.abs(dl);
+    }
+    if (nm) nm.textContent = cur.label + ' · ' + cur.date;
+    if (daily) {
+      if (dl != null && dl > 0) {
+        var perDay = Math.max(1, Math.ceil(BLANKS.length / dl));
+        daily.textContent = '남은 ' + dl + '일 · 하루 ' + perDay + '문항이면 60문항 1회독 (하루 10문항이면 ' + Math.max(1, Math.ceil(BLANKS.length / 10)) + '일이면 1회독)';
+      } else if (dl === 0) {
+        daily.textContent = '오늘이 시험일입니다. 그동안 외운 문항과 오답 복습을 마지막으로 확인하세요.';
+      } else {
+        daily.textContent = '시험일이 지났습니다 — 다음 회차 일정은 금융투자협회 자격시험센터 공고를 확인하세요.';
+      }
+    }
+    updateGoalToday();
+  }
+  function updateGoalToday() {
+    var el = $('goalToday');
+    if (!el) return;
+    var cur = findGoal(goalState.goal) || defaultGoal();
+    var dl = daysLeft(cur.date);
+    var perDay = (dl != null && dl > 0) ? Math.max(1, Math.ceil(BLANKS.length / dl)) : 1;
+    var done = todayCount();
+    el.textContent = '오늘 확인한 문항 ' + done + ' / 목표 ' + perDay + '문항' + (done >= perDay ? ' · ✅ 오늘 목표 달성!' : '');
+  }
+  function initGoal() {
+    var sel = $('goalExam');
+    if (sel) sel.addEventListener('change', function () {
+      goalState.goal = sel.value; writeJSON(GOAL_KEY, goalState); renderGoal();
+    });
+    renderGoal();
+  }
+
+  /* =====================================================================
+     ⑦ 2027 예측 보드
+     ===================================================================== */
+  var PRED_KEY = 'kofia.predict.v1';
+  var pred = readJSON(PRED_KEY, null) || { v: 1, points: PRED_TOTAL, picks: {} };
+  if (!pred.picks || typeof pred.picks !== 'object') pred.picks = {};
+
+  function predUsed() {
+    var s = 0;
+    PREDICTS.forEach(function (p) { if (pred.picks[p.id]) s += pred.picks[p.id].stake || 0; });
+    return s;
+  }
+  function predRemaining() { return PRED_TOTAL - predUsed(); }
+  function savePred() { writeJSON(PRED_KEY, pred); }
+  function predTier(n) {
+    if (n === 0) return '입문';
+    if (n <= 4) return '관찰자';
+    if (n <= 8) return '분석가';
+    if (n <= 11) return '예측 고수';
+    return '완주 — 2027 합격 예언가';
+  }
+  function renderPred() {
+    var list = $('predList');
+    if (!list) return;
+    var html = [];
+    var rem = predRemaining();
+    PREDICTS.forEach(function (p) {
+      var pk = pred.picks[p.id];
+      var chosen = pk ? pk.opt : -1;
+      var stake = pk ? pk.stake : 0;
+      html.push('<article class="pq' + (chosen >= 0 ? ' picked' : '') + '" data-pid="' + p.id + '">');
+      html.push('<div class="pq-head"><span class="pq-no">' + SUBJ[p.s].icon + ' ' + SUBJ[p.s].name + '</span>' +
+        '<span class="bq-area">2027 예측 ' + (PREDICTS.indexOf(p) + 1) + ' / ' + PREDICTS.length + '</span>' +
+        (chosen >= 0 ? '<span class="bq-badge" style="background:var(--gold-soft);color:#6d4c05">선택: ' + esc(p.opts[chosen]) + ' · ' + stake + ' P</span>' : '<span class="bq-badge">미선택</span>') +
+        '</div>');
+      html.push('<p class="pq-q">' + esc(p.q) + '</p>');
+      html.push('<div class="pq-opts" role="group" aria-label="' + esc(p.q) + '">');
+      p.opts.forEach(function (op, oi) {
+        html.push('<button type="button" class="pq-opt' + (chosen === oi ? ' on' : '') + '" data-act="opt" data-opt="' + oi + '">' +
+          (chosen === oi ? '✓ ' : '') + esc(op) + '</button>');
+      });
+      html.push('</div>');
+      html.push('<div class="pq-stakes"><span>거는 포인트</span>');
+      PRED_STAKES.forEach(function (st) {
+        var need = chosen >= 0 ? st - stake : st;
+        var dis = chosen < 0 || (st !== stake && need > rem);
+        html.push('<button type="button" class="stake-btn' + (stake === st ? ' on' : '') + '" data-act="stake" data-stake="' + st + '"' + (dis ? ' disabled' : '') + '>' + st + ' P</button>');
+      });
+      html.push('</div>');
+      html.push('<p class="pq-note">' + (chosen >= 0 ? '내 선택을 다시 누르면 예측을 취소하고 포인트를 돌려받습니다.' : '보기를 고르면 기본 50 P가 배정됩니다.') + '</p>');
+      html.push('</article>');
+    });
+    list.innerHTML = html.join('');
+
+    var pts = $('predPoints'), used = $('predUsed'), tier = $('predTier'), cnt = $('predCount');
+    if (pts) pts.textContent = rem.toLocaleString('ko-KR') + ' P';
+    if (used) used.textContent = '사용 ' + predUsed().toLocaleString('ko-KR') + ' P';
+    var n = 0; PREDICTS.forEach(function (p) { if (pred.picks[p.id]) n++; });
+    if (tier) tier.textContent = predTier(n);
+    if (cnt) cnt.textContent = '예측 ' + n + ' / ' + PREDICTS.length;
+  }
+  function setPredMsg(msg) {
+    var el = $('predSaved');
+    if (el) el.textContent = msg;
+  }
+  function initPredict() {
+    var list = $('predList');
+    if (list) list.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!btn) return;
+      var pq = btn.closest('.pq');
+      if (!pq) return;
+      var pid = pq.getAttribute('data-pid');
+      var act = btn.getAttribute('data-act');
+      var rem = predRemaining();
+      if (act === 'opt') {
+        var oi = parseInt(btn.getAttribute('data-opt'), 10);
+        var cur = pred.picks[pid];
+        if (cur && cur.opt === oi) {
+          delete pred.picks[pid];
+          savePred(); renderPred();
+          setPredMsg('↩️ 예측을 취소하고 포인트를 돌려받았습니다 · 남은 포인트 ' + predRemaining().toLocaleString('ko-KR') + ' P');
+          return;
+        }
+        if (!cur) {
+          var st = 50;
+          if (rem < st) { setPredMsg('⚠️ 남은 포인트가 부족합니다 (' + rem + ' P) — 다른 예측의 포인트를 줄여 보세요.'); return; }
+          pred.picks[pid] = { opt: oi, stake: st };
+        } else {
+          pred.picks[pid].opt = oi;
+        }
+        savePred(); renderPred();
+        setPredMsg('💾 예측 저장됨 · ' + kstToday() + ' · 남은 포인트 ' + predRemaining().toLocaleString('ko-KR') + ' P');
+        return;
+      }
+      if (act === 'stake') {
+        var cur2 = pred.picks[pid];
+        if (!cur2) return;
+        var ns = parseInt(btn.getAttribute('data-stake'), 10);
+        if (cur2.stake === ns) return;
+        if (ns - cur2.stake > rem) { setPredMsg('⚠️ 남은 포인트가 부족합니다 (' + rem + ' P 남음)'); return; }
+        cur2.stake = ns;
+        savePred(); renderPred();
+        setPredMsg('💾 포인트 조정 저장됨 · 남은 포인트 ' + predRemaining().toLocaleString('ko-KR') + ' P');
+      }
+    });
+    var rst = $('predReset');
+    if (rst) rst.addEventListener('click', function () {
+      if (!window.confirm('예측 보드의 모든 선택과 포인트를 처음(1,000 P)으로 되돌릴까요?')) return;
+      pred = { v: 1, points: PRED_TOTAL, picks: {} };
+      savePred(); renderPred();
+      setPredMsg('♻️ 예측 보드를 초기화했습니다 · 1,000 P');
+      toast('♻️ 예측 보드 초기화 · 1,000 P');
+    });
+    renderPred();
+    var n = 0; PREDICTS.forEach(function (p) { if (pred.picks[p.id]) n++; });
+    if (n > 0) setPredMsg('💾 이 브라우저에 저장된 예측 ' + n + '건을 불러왔습니다.');
+  }
+
+  /* =====================================================================
+     ⑧ 유료 구독 · 수강 코드(KF-XXXX-XXXX) · 관리자 모드
+     ===================================================================== */
+  var PIN_SALT = 'wangpro:umilynn:adm:v1:';
+  var PIN_SHA = '7ccfec0d089b74a0f63b477745aea5f445a8f75c76c92fa1d3c3837bfe964aa4';
+  var ADM_SS = 'WANGPRO_KOFIA_ADMIN';
+  var KEY_CUST = 'kofia.admin.customers.v1';
+  var KEY_CODE = 'kofia.admin.codes.v1';
+  var KEY_OPEN = 'kofia.paid.unlock.v1';
+  var SEASON_END = '2027-12-31';
+  var PRODUCTS = [
+    { id: 'm1', label: '단과 월간 9,900 (요약집+단원문제)', name: '단과 월간', days: 30 },
+    { id: 'm2', label: '통합 월간 19,900 (요약집+모의고사 15회)', name: '통합 월간', days: 30 },
+    { id: 'se', label: '연 시험 시즌권 69,000', name: '연 시험 시즌권', days: 0, fixed: SEASON_END },
+    { id: 'pdf', label: '합격 요약집+단원문제 PDF 12,900', name: '합격 요약집+단원문제 PDF', days: 30 }
+  ];
+  var admOn = false, admFails = 0, admLockUntil = 0;
+  var custExpireTouched = false, codeExpireTouched = false;
+
+  function productOf(id) {
+    for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+    return PRODUCTS[0];
+  }
+
+  /* SHA-256 (관리자 PIN 해시 — 평문 PIN 저장 없음) */
+  var sha256hex = (function () {
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    function rotr(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
+    return function (str) {
+      var bytes = [], i, c, c2, cp;
+      str = String(str == null ? '' : str);
+      for (i = 0; i < str.length; i++) {
+        c = str.charCodeAt(i);
+        if (c < 0x80) bytes.push(c);
+        else if (c < 0x800) bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+        else if (c < 0xD800 || c >= 0xE000) bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+        else {
+          i++; c2 = str.charCodeAt(i);
+          cp = 0x10000 + ((c & 0x3FF) << 10) + (c2 & 0x3FF);
+          bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        }
+      }
+      var len = bytes.length, bitLen = len * 8;
+      var hi = Math.floor(bitLen / 4294967296), lo = (bitLen % 4294967296) >>> 0;
+      bytes.push(0x80);
+      while (bytes.length % 64 !== 56) bytes.push(0);
+      bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+      bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+      var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      var W = [], t, off, s0, s1, S0, S1, ch, mj, t1, t2, a, b, cc, d, e, f, g, h;
+      for (off = 0; off < bytes.length; off += 64) {
+        for (t = 0; t < 16; t++) {
+          W[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) |
+                  (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) >>> 0;
+        }
+        for (t = 16; t < 64; t++) {
+          s0 = (rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3)) >>> 0;
+          s1 = (rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10)) >>> 0;
+          W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+        }
+        a = H[0]; b = H[1]; cc = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+        for (t = 0; t < 64; t++) {
+          S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+          ch = ((e & f) ^ ((~e) & g)) >>> 0;
+          t1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+          mj = ((a & b) ^ (a & cc) ^ (b & cc)) >>> 0;
+          t2 = (S0 + mj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = cc; cc = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      var out = '';
+      for (i = 0; i < 8; i++) out += ('00000000' + H[i].toString(16)).slice(-8);
+      return out;
+    };
+  })();
+
+  function readList(key) {
+    var o = readJSON(key, null);
+    return (o && Array.isArray(o.items)) ? o : { v: 1, items: [] };
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* 유료 콘텐츠 열림 상태 */
+  function readOpen() { var o = readJSON(KEY_OPEN, null); return (o && o.on) ? o : null; }
+  function activeOpen() {
+    var o = readOpen();
+    if (!o) return null;
+    if (o.until) { var dl = daysLeft(o.until); if (dl != null && dl < 0) { try { localStorage.removeItem(KEY_OPEN); } catch (e) {} return null; } }
+    return o;
+  }
+  function setOpen(o) { writeJSON(KEY_OPEN, o); }
+  function clearOpen() { try { localStorage.removeItem(KEY_OPEN); } catch (e) {} }
+
+  function renderPaidUI() {
+    var u = activeOpen();
+    var bar = $('paidOpenBar'), box = $('paidUnlockedBox'), txt = $('paidOpenTxt'), until = $('paidUnlockUntil');
+    if (u) {
+      if (bar) bar.hidden = false;
+      if (box) box.hidden = false;
+      var suffix = u.source === 'admin' ? ' · 관리자 미리보기' : '';
+      if (txt) txt.textContent = '✅ 유료 콘텐츠 열림 · 만료 ' + u.until + suffix;
+      if (until) until.textContent = '만료 ' + u.until + suffix;
+    } else {
+      if (bar) bar.hidden = true;
+      if (box) box.hidden = true;
+    }
+    var sw = $('kofiaAdmPreview'), swTxt = $('kofiaAdmPreviewTxt');
+    if (sw) {
+      sw.classList.toggle('on', !!u);
+      sw.setAttribute('aria-checked', u ? 'true' : 'false');
+    }
+    if (swTxt) swTxt.textContent = u ? '열림' : '잠금';
+  }
+
+  /* 고객 상태 */
+  function statusOfExpire(expire) {
+    var dl = daysLeft(expire);
+    if (dl == null) return { key: 'ok', label: '이용중', dl: null };
+    if (dl < 0) return { key: 'bad', label: '만료', dl: dl };
+    if (dl <= 7) return { key: 'warn', label: '만료임박', dl: dl };
+    return { key: 'ok', label: '이용중', dl: dl };
+  }
+
+  function renderCust() {
+    var st = readList(KEY_CUST);
+    var items = st.items.slice().sort(function (a, b) {
+      return String(a.expire || '9999-99-99').localeCompare(String(b.expire || '9999-99-99')) ||
+             String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+    });
+    var total = items.length, active = 0, soon = 0;
+    for (var i = 0; i < items.length; i++) {
+      var s0 = statusOfExpire(items[i].expire);
+      if (s0.key !== 'bad') active++;
+      if (s0.key === 'warn') soon++;
+    }
+    var sum = $('kofiaCustSum');
+    if (sum) sum.textContent = '전체 ' + total + '명 · 이용중 ' + active + '명 · 만료임박(7일내) ' + soon + '명';
+    var list = $('kofiaCustList');
+    if (!list) return;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    if (!items.length) {
+      list.appendChild(el('p', 'uadm-empty', '등록된 고객이 없습니다. 위 [➕ 고객 등록]으로 첫 고객을 추가하세요. (입금 확인 후 이름 · 상품 · 만료일만 적으면 됩니다)'));
+      return;
+    }
+    for (var j = 0; j < items.length; j++) {
+      var c = items[j], s = statusOfExpire(c.expire);
+      var row = el('div', 'uadm-row' + (s.key === 'bad' ? ' exp' : ''));
+      var main = el('div', 'uadm-rowmain');
+      var top = el('div', 'uadm-rowtop');
+      top.appendChild(el('b', 'uadm-name', c.name || '(이름 없음)'));
+      top.appendChild(el('span', 'uadm-badge ' + s.key, s.label));
+      if (c.productLabel) top.appendChild(el('span', 'uadm-prod', c.productLabel));
+      main.appendChild(top);
+      var meta = [];
+      if (c.contact) meta.push('연락처 ' + c.contact);
+      if (c.paid) meta.push('입금 ' + c.paid);
+      if (c.expire) meta.push('만료 ' + c.expire + (s.dl == null ? '' : (s.dl >= 0 ? ' (D-' + s.dl + ')' : ' (' + Math.abs(s.dl) + '일 경과)')));
+      main.appendChild(el('div', 'uadm-meta', meta.join(' · ') || '—'));
+      if (c.memo) main.appendChild(el('div', 'uadm-memo', '메모 · ' + c.memo));
+      row.appendChild(main);
+      var btns = el('div', 'uadm-rowbtns');
+      var b1 = el('button', 'uadm-btn sm gold', '🔓 코드 발급');
+      b1.type = 'button'; b1.setAttribute('data-cust-code', c.id);
+      var b2 = el('button', 'uadm-btn sm danger', '🗑 삭제');
+      b2.type = 'button'; b2.setAttribute('data-cust-del', c.id);
+      btns.appendChild(b1); btns.appendChild(b2);
+      row.appendChild(btns);
+      list.appendChild(row);
+    }
+  }
+
+  function renderCodes() {
+    var st = readList(KEY_CODE);
+    var list = $('kofiaCodeList');
+    if (!list) return;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    if (!st.items.length) {
+      list.appendChild(el('p', 'uadm-empty', '발급한 수강 코드가 없습니다. 위 [🎲 코드 발급]으로 코드를 만들면 여기에 표시됩니다.'));
+      return;
+    }
+    for (var i = st.items.length - 1; i >= 0; i--) {
+      var cd = st.items[i];
+      var dl = daysLeft(cd.expire);
+      var expired = dl != null && dl < 0;
+      var bcls = expired ? 'bad' : (dl != null && dl <= 7 ? 'warn' : 'ok');
+      var blbl = expired ? '만료' : (dl != null && dl <= 7 ? '만료임박' : '사용 가능');
+      var row = el('div', 'uadm-row' + (expired ? ' exp' : ''));
+      var main = el('div', 'uadm-rowmain');
+      var top = el('div', 'uadm-rowtop');
+      top.appendChild(el('span', 'uadm-code', cd.code));
+      top.appendChild(el('span', 'uadm-badge ' + bcls, blbl));
+      if (cd.productLabel) top.appendChild(el('span', 'uadm-prod', cd.productLabel));
+      main.appendChild(top);
+      main.appendChild(el('div', 'uadm-meta', '만료 ' + cd.expire + ' · 발급 ' + String(cd.createdAt || '').slice(0, 10) + (cd.holder ? ' · 대상 ' + cd.holder : '')));
+      row.appendChild(main);
+      var btns = el('div', 'uadm-rowbtns');
+      var b1 = el('button', 'uadm-btn sm dark', '📋 고객 안내 문자 복사');
+      b1.type = 'button'; b1.setAttribute('data-code-copy', cd.code);
+      var b2 = el('button', 'uadm-btn sm danger', '🗑 폐기');
+      b2.type = 'button'; b2.setAttribute('data-code-del', cd.code);
+      btns.appendChild(b1); btns.appendChild(b2);
+      row.appendChild(btns);
+      list.appendChild(row);
+    }
+  }
+
+  function guideText(cd) {
+    var lines = [];
+    lines.push('[금투협 PASS] 유료 콘텐츠 수강 코드 안내');
+    lines.push('');
+    lines.push('· 수강 코드 : ' + cd.code);
+    if (cd.productLabel) lines.push('· 상품 : ' + cd.productLabel);
+    lines.push('· 이용 만료일 : ' + cd.expire + '까지');
+    lines.push('');
+    lines.push('사용 방법');
+    lines.push('1) https://wangpro.kr/kofia/#paidPlans 접속');
+    lines.push("2) '🔓 이미 결제하셨나요? 수강 코드 입력' 칸에 위 코드 입력");
+    lines.push('3) 이 브라우저에서 유료 콘텐츠가 열립니다');
+    lines.push('');
+    lines.push('※ 코드는 본인만 사용해 주세요. 문의는 안내드린 채널로 답장 주세요.');
+    return lines.join('\n');
+  }
+
+  var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function randChars(n) {
+    var out = '', arr = new Uint32Array(n), i;
+    try { window.crypto.getRandomValues(arr); } catch (e) { for (i = 0; i < n; i++) arr[i] = Math.floor(Math.random() * 4294967296); }
+    for (i = 0; i < n; i++) out += ALPHA.charAt(arr[i] % ALPHA.length);
+    return out;
+  }
+  function uniqueCode(st) {
+    for (var t = 0; t < 20; t++) {
+      var c = 'KF-' + randChars(4) + '-' + randChars(4), dup = false;
+      for (var i = 0; i < st.items.length; i++) if (st.items[i].code === c) dup = true;
+      if (!dup) return c;
+    }
+    return 'KF-' + randChars(4) + '-' + randChars(4);
+  }
+  function issueCode(productId, expire, holder) {
+    var st = readList(KEY_CODE);
+    var p = productOf(productId);
+    var ex = expire || (p.fixed ? p.fixed : addDaysYmd(kstToday(), p.days || 30));
+    var cd = { code: uniqueCode(st), productId: p.id, productLabel: p.label, expire: ex, holder: holder || '', createdAt: new Date().toISOString() };
+    st.items.push(cd);
+    writeJSON(KEY_CODE, st);
+    renderCodes();
+    return cd;
+  }
+
+  function syncCustExpire(force) {
+    var ex = $('kofiaCustExpire');
+    if (!ex) return;
+    if (!force && custExpireTouched) return;
+    var paid = ($('kofiaCustPaid') && $('kofiaCustPaid').value) || kstToday();
+    var p = productOf($('kofiaCustProduct') ? $('kofiaCustProduct').value : 'm1');
+    ex.value = p.fixed ? p.fixed : addDaysYmd(paid, p.days || 30);
+  }
+  function syncCodeExpire(force) {
+    var ex = $('kofiaCodeExpire');
+    if (!ex) return;
+    if (!force && codeExpireTouched) return;
+    var p = productOf($('kofiaCodeProduct') ? $('kofiaCodeProduct').value : 'm1');
+    ex.value = p.fixed ? p.fixed : addDaysYmd(kstToday(), p.days || 30);
+  }
+  function ensureDefaults() {
+    var pd = $('kofiaCustPaid'); if (pd && !pd.value) pd.value = kstToday();
+    var ce = $('kofiaCustExpire'); if (ce && !ce.value) syncCustExpire(true);
+    var ke = $('kofiaCodeExpire'); if (ke && !ke.value) syncCodeExpire(true);
+  }
+  function fillProductSelects() {
+    var html = '';
+    PRODUCTS.forEach(function (p) { html += '<option value="' + p.id + '">' + esc(p.label) + '</option>'; });
+    var a = $('kofiaCustProduct'); if (a && !a.options.length) a.innerHTML = html;
+    var b = $('kofiaCodeProduct'); if (b && !b.options.length) b.innerHTML = html;
+  }
+
+  function addCustomer() {
+    var nameEl = $('kofiaCustName'), msg = $('kofiaCustAddMsg');
+    if (!nameEl || !msg) return;
+    var name = String(nameEl.value || '').trim();
+    if (!name) { msg.className = 'uadm-msg err'; msg.textContent = '이름은 필수입니다.'; try { nameEl.focus(); } catch (e) {} return; }
+    var paid = ($('kofiaCustPaid').value || kstToday());
+    var p = productOf($('kofiaCustProduct').value);
+    var expire = $('kofiaCustExpire').value || (p.fixed ? p.fixed : addDaysYmd(paid, p.days || 30));
+    var st = readList(KEY_CUST);
+    st.items.push({
+      id: 'c' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36),
+      name: name,
+      contact: String($('kofiaCustContact').value || '').trim(),
+      productId: p.id, productLabel: p.label,
+      paid: paid, expire: expire,
+      memo: String($('kofiaCustMemo').value || '').trim(),
+      createdAt: new Date().toISOString()
+    });
+    writeJSON(KEY_CUST, st);
+    nameEl.value = ''; $('kofiaCustContact').value = ''; $('kofiaCustMemo').value = '';
+    custExpireTouched = false; syncCustExpire(true);
+    msg.className = 'uadm-msg';
+    msg.textContent = '✅ ' + name + ' 님(' + p.label + ' · 만료 ' + expire + ') 등록 완료';
+    renderCust();
+    toast('👥 고객 등록 완료 · ' + name + ' (' + p.label + ')');
+  }
+  function tsvCell(v) { return String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' ').trim(); }
+  function custTsv() {
+    var st = readList(KEY_CUST), msg = $('kofiaCustMsg');
+    if (!st.items.length) { if (msg) { msg.className = 'uadm-msg err'; msg.textContent = '복사할 고객이 없습니다.'; } return; }
+    var rows = ['이름\t연락처\t상품\t입금일\t만료일\t상태\t메모'];
+    st.items.forEach(function (c) {
+      rows.push([tsvCell(c.name), tsvCell(c.contact), tsvCell(c.productLabel), tsvCell(c.paid), tsvCell(c.expire), tsvCell(statusOfExpire(c.expire).label), tsvCell(c.memo)].join('\t'));
+    });
+    copyText(rows.join('\n'), function (ok) {
+      if (msg) { msg.className = 'uadm-msg' + (ok ? '' : ' err'); msg.textContent = ok ? '📋 TSV 복사 완료 — ' + st.items.length + '명 (구글 시트 A1에 붙여넣기)' : '⚠️ 복사가 막혔습니다 — 다시 눌러 주세요'; }
+      toast(ok ? '📋 고객 ' + st.items.length + '명 TSV 복사 완료 — 시트에 붙여넣기' : '⚠️ 복사 실패', 3200);
+    });
+  }
+  function delCustomer(id) {
+    var st = readList(KEY_CUST), c = null;
+    for (var i = 0; i < st.items.length; i++) if (st.items[i].id === id) c = st.items[i];
+    if (!c) return;
+    if (!window.confirm('‘' + (c.name || '고객') + '’ 님을 고객 목록에서 삭제할까요? (이 브라우저 기록에서만 지워집니다)')) return;
+    st.items = st.items.filter(function (x) { return x.id !== id; });
+    writeJSON(KEY_CUST, st);
+    renderCust();
+    var m = $('kofiaCustMsg');
+    if (m) { m.className = 'uadm-msg'; m.textContent = '🗑 ' + (c.name || '고객') + ' 님 삭제 완료'; }
+  }
+  function issueForCustomer(id) {
+    var st = readList(KEY_CUST), c = null;
+    for (var i = 0; i < st.items.length; i++) if (st.items[i].id === id) c = st.items[i];
+    if (!c) return;
+    var cd = issueCode(c.productId, c.expire, c.name);
+    var msg = $('kofiaCustMsg');
+    if (msg) { msg.className = 'uadm-msg'; msg.textContent = '🔓 ' + c.name + ' 님 수강 코드 발급: ' + cd.code + ' — 아래 목록에서 [📋 고객 안내 문자 복사]'; }
+    var cm = $('kofiaCodeMsg');
+    if (cm) { cm.className = 'uadm-msg'; cm.textContent = '✅ ' + c.name + ' 님 코드 발급: ' + cd.code + ' (' + cd.productLabel + ' · 만료 ' + cd.expire + ')'; }
+    toast('🔓 ' + c.name + ' 님 코드 발급 · ' + cd.code, 3200);
+  }
+  function genCode() {
+    var cd = issueCode($('kofiaCodeProduct').value, $('kofiaCodeExpire').value || '');
+    var m = $('kofiaCodeMsg');
+    if (m) { m.className = 'uadm-msg'; m.textContent = '✅ 수강 코드 발급: ' + cd.code + ' (' + cd.productLabel + ' · 만료 ' + cd.expire + ') — 아래 목록에서 [📋 고객 안내 문자 복사]'; }
+    toast('🎲 수강 코드 발급 · ' + cd.code, 3200);
+  }
+  function copyGuide(code) {
+    var st = readList(KEY_CODE), cd = null;
+    for (var i = 0; i < st.items.length; i++) if (st.items[i].code === code) cd = st.items[i];
+    if (!cd) return;
+    copyText(guideText(cd), function (ok) {
+      var m = $('kofiaCodeMsg');
+      if (m) { m.className = 'uadm-msg' + (ok ? '' : ' err'); m.textContent = ok ? '📋 고객 안내 문자 복사 완료 (' + code + ') — 문자·카톡에 붙여넣기' : '⚠️ 복사가 막혔습니다 — 다시 눌러 주세요'; }
+      toast(ok ? '📋 고객 안내 문자 복사 완료 · ' + code : '⚠️ 복사 실패', 3200);
+    });
+  }
+  function delCode(code) {
+    var st = readList(KEY_CODE);
+    if (!window.confirm('수강 코드 ' + code + ' 를 폐기할까요? (이 기기에서 더 이상 열 수 없습니다)')) return;
+    st.items = st.items.filter(function (x) { return x.code !== code; });
+    writeJSON(KEY_CODE, st);
+    renderCodes();
+    var m = $('kofiaCodeMsg');
+    if (m) { m.className = 'uadm-msg'; m.textContent = '🗑 ' + code + ' 폐기 완료'; }
+    var u = readOpen();
+    if (u && u.code === code) { clearOpen(); renderPaidUI(); }
+  }
+  function togglePreview() {
+    if (!admOn) return; /* PIN 통과 전에는 동작하지 않는다 */
+    var u = activeOpen(), msg = $('kofiaAdmPreviewMsg');
+    if (u) {
+      clearOpen(); renderPaidUI();
+      if (msg) { msg.className = 'uadm-msg'; msg.textContent = '🔒 이 브라우저에서 유료 콘텐츠를 잠갔습니다.'; }
+      toast('🔒 유료 콘텐츠 잠금 (이 브라우저)');
+    } else {
+      setOpen({ on: true, until: SEASON_END, code: 'ADMIN-PREVIEW', productId: 'se', productLabel: '관리자 미리보기', source: 'admin' });
+      renderPaidUI();
+      if (msg) { msg.className = 'uadm-msg'; msg.textContent = '🔓 이 브라우저에서 유료 콘텐츠를 열었습니다 · 만료 ' + SEASON_END + ' (관리자 미리보기)'; }
+      toast('🔓 유료 콘텐츠 열림 · 관리자 미리보기');
+    }
+  }
+
+  /* 고객 측 수강 코드 검증 */
+  function normCode(v) {
+    var s = String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (s.indexOf('KF') === 0) s = s.slice(2);
+    if (s.length !== 8) return '';
+    return 'KF-' + s.slice(0, 4) + '-' + s.slice(4);
+  }
+  function applyCode() {
+    var inp = $('paidCodeInput'), msg = $('paidCodeMsg');
+    var c = normCode(inp ? inp.value : '');
+    if (!c) {
+      if (msg) { msg.className = 'plk-msg err'; msg.textContent = '코드 형식이 맞지 않습니다. 예: KF-AB12-CD34'; }
+      return;
+    }
+    var st = readList(KEY_CODE), cd = null;
+    for (var i = 0; i < st.items.length; i++) if (st.items[i].code === c) cd = st.items[i];
+    if (!cd) {
+      if (msg) { msg.className = 'plk-msg err'; msg.textContent = '이 브라우저에서 발급된 수강 코드와 일치하지 않습니다. 코드를 다시 확인해 주세요.'; }
+      return;
+    }
+    var dl = daysLeft(cd.expire);
+    if (dl != null && dl < 0) {
+      if (msg) { msg.className = 'plk-msg err'; msg.textContent = '만료된 수강 코드입니다 (만료일 ' + cd.expire + ').'; }
+      return;
+    }
+    setOpen({ on: true, until: cd.expire, code: cd.code, productId: cd.productId, productLabel: cd.productLabel, source: 'code' });
+    renderPaidUI();
+    if (msg) { msg.className = 'plk-msg'; msg.textContent = '✅ 유료 콘텐츠가 열렸습니다 · 만료 ' + cd.expire + ' — 위쪽 [유료 콘텐츠 열림] 안내를 확인하세요.'; }
+    if (inp) inp.value = '';
+    toast('🔓 유료 콘텐츠 열림 · 만료 ' + cd.expire, 3200);
+  }
+  function lockThisDevice() {
+    clearOpen(); renderPaidUI();
+    var msg = $('paidCodeMsg');
+    if (msg) { msg.className = 'plk-msg'; msg.textContent = '🔒 이 기기에서 유료 콘텐츠를 다시 잠갔습니다.'; }
+    toast('🔒 유료 콘텐츠 잠금 (이 기기)');
+  }
+
+  /* 관리자 모달 · PIN */
+  function openPanel() {
+    var ov = $('kofiaAdmOv');
+    if (!ov) return;
+    ov.hidden = false;
+    document.body.style.overflow = 'hidden';
+    ensureDefaults();
+    renderCust();
+    renderCodes();
+    renderPaidUI();
+  }
+  function closePanel() {
+    var ov = $('kofiaAdmOv');
+    if (ov) ov.hidden = true;
+    if (!admOn && $('kofiaAdmPinOv') && $('kofiaAdmPinOv').hidden) document.body.style.overflow = '';
+  }
+  function openPin() {
+    if (admOn) { openPanel(); return; }
+    var ov = $('kofiaAdmPinOv');
+    if (!ov) return;
+    ov.hidden = false;
+    $('kofiaPinErr').textContent = '';
+    $('kofiaPinInput').value = '';
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { $('kofiaPinInput').focus(); } catch (e) {} }, 30);
+  }
+  function closePin() {
+    var ov = $('kofiaAdmPinOv');
+    if (ov) ov.hidden = true;
+    if (!admOn) document.body.style.overflow = '';
+  }
+  function tryPin() {
+    var now = Date.now(), err = $('kofiaPinErr');
+    if (now < admLockUntil) {
+      err.textContent = '잠금 중입니다. ' + Math.ceil((admLockUntil - now) / 1000) + '초 뒤에 다시 시도해 주세요.';
+      return;
+    }
+    var v = String($('kofiaPinInput').value || '').replace(/\D/g, '');
+    if (v.length === 6 && sha256hex(PIN_SALT + v) === PIN_SHA) {
+      admFails = 0;
+      try { sessionStorage.setItem(ADM_SS, '1'); } catch (e) {}
+      closePin();
+      unlockAdmin(true);
+      return;
+    }
+    admFails++;
+    if (admFails >= 5) {
+      admLockUntil = now + 60000; admFails = 0;
+      err.textContent = '5회 틀렸습니다. 1분 동안 잠깁니다.';
+    } else {
+      err.textContent = '관리자 PIN이 맞지 않습니다. (' + admFails + '회)';
+    }
+    $('kofiaPinInput').value = '';
+    try { $('kofiaPinInput').focus(); } catch (e) {}
+  }
+  function unlockAdmin(openNow) {
+    admOn = true;
+    if ($('kofiaAdmBtn')) $('kofiaAdmBtn').classList.add('on');
+    if (openNow) openPanel();
+  }
+  function lockAdmin() {
+    admOn = false;
+    try { sessionStorage.removeItem(ADM_SS); } catch (e) {}
+    if ($('kofiaAdmBtn')) $('kofiaAdmBtn').classList.remove('on');
+    closePanel();
+    document.body.style.overflow = '';
+  }
+
+  function initAdmin() {
+    fillProductSelects();
+    renderPaidUI();
+    renderCust();
+    renderCodes();
+
+    if ($('kofiaAdmBtn')) $('kofiaAdmBtn').addEventListener('click', openPin);
+    if ($('kofiaAdmClose')) $('kofiaAdmClose').addEventListener('click', closePanel);
+    if ($('kofiaAdmLock')) $('kofiaAdmLock').addEventListener('click', lockAdmin);
+    if ($('kofiaPinX')) $('kofiaPinX').addEventListener('click', closePin);
+    if ($('kofiaPinCancel')) $('kofiaPinCancel').addEventListener('click', closePin);
+    if ($('kofiaPinOk')) $('kofiaPinOk').addEventListener('click', tryPin);
+    if ($('kofiaPinInput')) $('kofiaPinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryPin(); } });
+    if ($('kofiaAdmPinOv')) $('kofiaAdmPinOv').addEventListener('click', function (e) { if (e.target === $('kofiaAdmPinOv')) closePin(); });
+    if ($('kofiaAdmOv')) $('kofiaAdmOv').addEventListener('click', function (e) { if (e.target === $('kofiaAdmOv')) closePanel(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if ($('kofiaAdmPinOv') && !$('kofiaAdmPinOv').hidden) closePin();
+      else if ($('kofiaAdmOv') && !$('kofiaAdmOv').hidden) closePanel();
+    });
+
+    if ($('kofiaCustAdd')) $('kofiaCustAdd').addEventListener('click', addCustomer);
+    if ($('kofiaCustTsv')) $('kofiaCustTsv').addEventListener('click', custTsv);
+    if ($('kofiaCustProduct')) $('kofiaCustProduct').addEventListener('change', function () { custExpireTouched = false; syncCustExpire(true); });
+    if ($('kofiaCustPaid')) $('kofiaCustPaid').addEventListener('change', function () { syncCustExpire(false); });
+    if ($('kofiaCustExpire')) $('kofiaCustExpire').addEventListener('change', function () { custExpireTouched = true; });
+    if ($('kofiaCustList')) $('kofiaCustList').addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var bDel = t.closest('[data-cust-del]'), bCode = t.closest('[data-cust-code]');
+      if (bDel) delCustomer(bDel.getAttribute('data-cust-del'));
+      else if (bCode) issueForCustomer(bCode.getAttribute('data-cust-code'));
+    });
+
+    if ($('kofiaAdmPreview')) $('kofiaAdmPreview').addEventListener('click', togglePreview);
+    if ($('kofiaCodeGen')) $('kofiaCodeGen').addEventListener('click', genCode);
+    if ($('kofiaCodeProduct')) $('kofiaCodeProduct').addEventListener('change', function () { codeExpireTouched = false; syncCodeExpire(true); });
+    if ($('kofiaCodeExpire')) $('kofiaCodeExpire').addEventListener('change', function () { codeExpireTouched = true; });
+    if ($('kofiaCodeList')) $('kofiaCodeList').addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var bDel = t.closest('[data-code-del]'), bCopy = t.closest('[data-code-copy]');
+      if (bDel) delCode(bDel.getAttribute('data-code-del'));
+      else if (bCopy) copyGuide(bCopy.getAttribute('data-code-copy'));
+    });
+
+    if ($('paidCodeApply')) $('paidCodeApply').addEventListener('click', applyCode);
+    if ($('paidCodeInput')) $('paidCodeInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); applyCode(); } });
+    if ($('paidCodeLock')) $('paidCodeLock').addEventListener('click', lockThisDevice);
+
+    var ses = false;
+    try { ses = sessionStorage.getItem(ADM_SS) === '1'; } catch (e) {}
+    if (ses) unlockAdmin(false);
+
+    window.KOFIA_ADMIN = {
+      state: function () { return { on: admOn, open: !!activeOpen() }; },
+      codes: function () { return readList(KEY_CODE).items; },
+      customers: function () { return readList(KEY_CUST).items; }
+    };
+  }
+
+  /* =====================================================================
+     ⑨ 계좌번호 · 입금 확인 문구 복사
+     ===================================================================== */
+  function paidConfirmText() {
+    return [
+      '[금투협 PASS] 입금 확인 요청',
+      '· 상품 : (예: 통합 월간 19,900원)',
+      '· 입금자명 : (수험생 본인 이름)',
+      '· 입금일 : ' + kstToday(),
+      '· 입금 계좌 : 신한은행 110-554-361994 (예금주 유옥)',
+      '',
+      '※ 위 내용을 확인해 주시면 수강 코드(KF-XXXX-XXXX)를 안내해 드립니다.',
+      '※ 정식 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.'
+    ].join('\n');
+  }
+  function initCopyButtons() {
+    var acct = $('paidAcctCopy');
+    if (acct) acct.addEventListener('click', function () {
+      copyText(acct.getAttribute('data-sup-copy') || '110-554-361994', function (ok) {
+        toast(ok ? '📋 계좌번호 복사 완료 — 신한은행 110-554-361994 (예금주 유옥)' : '⚠️ 복사가 막혔습니다 — 길게 눌러 복사해 주세요', 3000);
+      });
+    });
+    var cf = $('paidConfirmCopy');
+    if (cf) cf.addEventListener('click', function () {
+      copyText(paidConfirmText(), function (ok) {
+        toast(ok ? '📨 입금 확인 문구 복사 완료 — 안내 채널에 붙여넣기' : '⚠️ 복사가 막혔습니다 — 다시 눌러 주세요', 3000);
+      });
+    });
+  }
+
+  /* =====================================================================
+     INIT
+     ===================================================================== */
+  function init() {
+    initTabs();
+    initGoal();
+    initBlank();
+    initPredict();
+    initAdmin();
+    initCopyButtons();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
