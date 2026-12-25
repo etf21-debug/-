@@ -1704,7 +1704,9 @@ body.rs-typing .umi-ai-fab{opacity:0 !important;visibility:hidden !important;poi
 <!-- 🛡️ wangpro.kr 공통 복사방지 가드 — 본문 복사·우클릭·소스 열람 차단, 공식 복사 버튼 정상 허용 -->
 <link rel="stylesheet" href="/assets/copy-guard.css?v=20261221">
 <link rel="stylesheet" href="/assets/brand-ai-chip.css?v=20261225">
+<link rel="stylesheet" href="/assets/wang365-src.css?v=20261226">
 <script src="/assets/copy-guard.js?v=20261221" defer></script>
+<script src="/assets/wang365-src.js?v=20261226" defer></script>
 <!-- 🤖 AI 검색·에이전트 인용 최적화 — JSON-LD (WebPage + RealEstateListing + ApartmentComplex + RealEstateAgent + FAQPage) 2026-12-24 -->
 <link rel="alternate" type="text/markdown" href="/umilynn/llms.txt" title="AI 비서·LLM용 핵심 팩트 요약">
 <script type="application/ld+json" id="sojeAiJsonLd">
@@ -8951,6 +8953,22 @@ body.umi-admin .uadm-badge{display:inline-flex}
       <button type="button" class="uadm-x" id="umiAdmClose" aria-label="닫기">✕</button>
     </div>
     <div class="uadm-body">
+      <!-- ══════════ 📊 유입 채널 현황 (이 기기 기준) — 관리자 모달 전용 · wang365.src.v1 · 2026-12-26 ══════════ -->
+      <section class="wsrc-card" id="umiSrcCard" aria-label="유입 채널 현황 (이 기기 기준)">
+        <div class="wsrc-hd">
+          <b class="wsrc-t">📊 유입 채널 현황</b><span class="wsrc-sub">(이 기기 기준)</span>
+          <button type="button" class="wsrc-reset" data-wsrc-reset="1" aria-label="유입 채널 기록 초기화">초기화</button>
+        </div>
+        <div class="wsrc-nums" role="status" aria-live="polite"></div>
+        <div class="wsrc-info"></div>
+        <div class="wsrc-links" aria-label="채널별 홍보 링크 복사">
+          <button type="button" class="wsrc-cp" data-wsrc-copy="daangn">🥕 당근 링크 복사</button>
+          <button type="button" class="wsrc-cp" data-wsrc-copy="yt">▶️ 유튜브 링크 복사</button>
+          <button type="button" class="wsrc-cp" data-wsrc-copy="band">🟢 밴드 링크 복사</button>
+          <button type="button" class="wsrc-cp" data-wsrc-copy="kakao">💬 카톡 링크 복사</button>
+        </div>
+        <p class="wsrc-msg" role="status" aria-live="polite"></p>
+      </section>
       <!-- ══════════ 🔒 매도자 비공개 호가창 (관리자 모달 전용 · #resale localStorage 연동 · 2026-12-25) ══════════ -->
       <section class="obk-card" id="umiObkCard" aria-labelledby="umiObkTitle">
         <span class="obk-kicker">🔒 비공개 · 관리자 전용 · 일반 방문자 화면 미노출</span>
@@ -9525,6 +9543,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
     renderAll(); shRender();
     try { if (window.USM_ADMIN && window.USM_ADMIN.refresh) window.USM_ADMIN.refresh(); } catch (e) {}
     try { if (window.UMIOBK && window.UMIOBK.render) window.UMIOBK.render(); } catch (e) {}
+    try { if (window.UMISRC && window.UMISRC.paint) window.UMISRC.paint(); } catch (e) {}
   }
   function closePanel(){
     var ov = $("umiAdmOv");
@@ -9730,6 +9749,22 @@ body.umi-admin .uadm-badge{display:inline-flex}
 })();
 </script>
 <!-- ══════════ 🔑 중흥앱 관리자 모드 (UMADM:END) ══════════ -->
+
+<script id="wang365SrcUi_umi">
+/* ===== 📊 유입 채널 현황 카드 (관리자 모달 전용 · 이 기기 기준) — /assets/wang365-src.js 연결 ===== */
+(function(){
+  "use strict";
+  function init(){
+    var S = window.WANG365_SRC;                    /* defer 로 불러온 /assets/wang365-src.js — DOMContentLoaded 전에 실행됨 */
+    if (!S) return;
+    var root = document.getElementById("umiSrcCard");
+    if (!root) return;
+    window.UMISRC = S.mount(root, { base: "" });   /* base "" → 지금 페이지(/umilynn/) 주소 + ?src=채널 */
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 
 <script>
 /* ===== 🔒 매도자 비공개 호가창 (UMIOBK) — 🔑 관리자 모달 안에서만 렌더 · #resale(umilynn.resale.v1) 실시간 연동 =====
