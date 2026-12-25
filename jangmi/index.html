@@ -2546,7 +2546,9 @@ var JM_SEC = (function(){
 <!-- 🛡️ wangpro.kr 공통 복사방지 가드 — 본문 복사·우클릭·소스 열람 차단, 공식 복사 버튼 정상 허용 -->
 <link rel="stylesheet" href="/assets/copy-guard.css?v=20261221">
 <link rel="stylesheet" href="/assets/brand-ai-chip.css?v=20261225">
+<link rel="stylesheet" href="/assets/wang365-src.css?v=20261226">
 <script src="/assets/copy-guard.js?v=20261221" defer></script>
+<script src="/assets/wang365-src.js?v=20261226" defer></script>
 <!-- 🧰 중개사 실전 도구 (공용 모듈 · 2026-12-24) -->
 <link rel="stylesheet" href="agent-tools.css">
 </head>
@@ -16639,6 +16641,22 @@ window.JMADM = (function(){
       '<button type="button" class="jmadm-tab" data-tab="sync">📤 반영·영업자료</button>' +
       '</div>';
   }
+  /* ══════════ 📊 유입 채널 현황 (이 기기 기준) — 관리자 모달 전용 카드 · wang365.src.v1 · 2026-12-26 ══════════ */
+  function srcCardHtml(){
+    return '<div class="wsrc-card" id="jmSrcCard" aria-label="유입 채널 현황 (이 기기 기준)">' +
+      '<div class="wsrc-hd"><b class="wsrc-t">📊 유입 채널 현황</b><span class="wsrc-sub">(이 기기 기준)</span>' +
+        '<button type="button" class="wsrc-reset" data-wsrc-reset="1" aria-label="유입 채널 기록 초기화">초기화</button></div>' +
+      '<div class="wsrc-nums" role="status" aria-live="polite"></div>' +
+      '<div class="wsrc-info"></div>' +
+      '<div class="wsrc-links" aria-label="채널별 홍보 링크 복사">' +
+        '<button type="button" class="wsrc-cp" data-wsrc-copy="daangn">🥕 당근 링크 복사</button>' +
+        '<button type="button" class="wsrc-cp" data-wsrc-copy="yt">▶️ 유튜브 링크 복사</button>' +
+        '<button type="button" class="wsrc-cp" data-wsrc-copy="band">🟢 밴드 링크 복사</button>' +
+        '<button type="button" class="wsrc-cp" data-wsrc-copy="kakao">💬 카톡 링크 복사</button>' +
+      '</div>' +
+      '<p class="wsrc-msg" role="status" aria-live="polite"></p>' +
+    '</div>';
+  }
   function formHtml(){
     return '' +
     '<div class="jmadm-sec">' +
@@ -17391,7 +17409,7 @@ window.JMADM = (function(){
     ov.setAttribute("role", "dialog");
     ov.setAttribute("aria-modal", "true");
     ov.setAttribute("aria-label", "관리자 매물 등록·관리");
-    ov.innerHTML = '<div class="jmadm-card">' + headHtml() + dailyBannerHtml() + tabsHtml() + '<div class="jmadm-body">' +
+    ov.innerHTML = '<div class="jmadm-card">' + headHtml() + dailyBannerHtml() + tabsHtml() + '<div class="jmadm-body">' + srcCardHtml() +
       '<div class="jmadm-view" id="jmadmViewForm">' + formHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewList" hidden>' + listHtml() + '</div>' +
       '<div class="jmadm-view" id="jmadmViewArc" hidden>' + arcHtml() + '</div>' +
@@ -19250,6 +19268,13 @@ window.JMADM = (function(){
     coLoad();
     appLoad();
     if (!ov) build();
+    try {
+      if (window.WANG365_SRC && !window.JMSRC){
+        var srcRoot = $("jmSrcCard");
+        if (srcRoot) window.JMSRC = window.WANG365_SRC.mount(srcRoot, { base: "" });
+      }
+      if (window.JMSRC && window.JMSRC.paint) window.JMSRC.paint();
+    } catch (e) {}
     paintCoOptions();
     merge();
     ov.hidden = false;

@@ -30,6 +30,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/umilynn/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/copy-guard.css?v=20261221">
 <script src="/assets/copy-guard.js?v=20261221" defer></script>
+<!-- 📊 유입 채널 자동 추적 (?src= / utm_source → localStorage wang365.src.v1 · 외부 전송 0 · 화면 표시 없음 · 2026-12-26) -->
+<script src="/assets/wang365-src.js?v=20261226"></script>
 <style>
   :root{
     --ivory:#FAF7F2;
@@ -296,6 +298,8 @@
       </div>
 
       <form id="surveyForm" novalidate>
+        <!-- 📊 유입 채널 (주소 ?src= 값 — 제출 메모 ‘유입채널’로 자동 포함 · 화면에는 보이지 않음) -->
+        <input type="hidden" name="src" id="svSrc" value="">
 
         <fieldset class="q" id="q1">
           <legend><span class="q-no">Q1</span>관심 평형<span class="q-req">필수</span></legend>
@@ -685,13 +689,28 @@
 
       setMsg("");
 
+      /* 📊 유입 채널 : 주소 ?src= / ?utm_source= → 이번 탭 세션 → 이 기기 최근 유입(30일) → direct
+         · 화면에 배지·문구를 띄우지 않고, 제출 메모(payload)에만 ‘유입채널’로 조용히 실어 보냅니다 */
+      var srcId = "direct", srcKo = "";
+      try {
+        if (window.WANG365_SRC && window.WANG365_SRC.current) srcId = window.WANG365_SRC.current();
+        else {
+          var _q = new URLSearchParams(location.search || "");
+          srcId = _q.get("src") || _q.get("utm_source") || "direct";
+        }
+        if (window.WANG365_SRC && window.WANG365_SRC.koOf) srcKo = window.WANG365_SRC.koOf(srcId) || "";
+      } catch (e) { srcId = "direct"; }
+      srcId = String(srcId || "direct").slice(0, 16);
+      if ($("svSrc")) $("svSrc").value = srcId;
+
       var ref = makeRef();
       var memo = "[1분설문] 접수번호 " + ref
                + " | 평형:" + unit
                + " | 시기:" + when
                + " | 궁금:" + wants.join(", ")
                + " | 방문:" + visit
-               + " | 마케팅동의:" + (agreeOpt ? "Y" : "N");
+               + " | 마케팅동의:" + (agreeOpt ? "Y" : "N")
+               + " | 유입채널:" + srcId + (srcKo ? "(" + srcKo + ")" : "");
       var visitLine = "[1분설문] " + visit;
 
       var params = new URLSearchParams();
@@ -702,6 +721,9 @@
       params.append(F_MEMO, memo);
       params.append(F_AGREE, "동의합니다");
       var body = params.toString();
+      /* 내부 확인용 기록 (화면 표시 없음 · 콘솔/개발자도구에서 payload 확인 가능) */
+      try { window.__sojeLastPayload = { body: body, memo: memo, src: srcId }; } catch (e) {}
+      try { if (window.console && console.info) console.info("[soje/survey] 유입채널 →", srcId); } catch (e) {}
 
       sending = true;
       btn.disabled = true;
@@ -747,6 +769,11 @@
     try { q.scrollIntoView({ behavior: "smooth", block: "center" }); } catch(e){}
     var first = q.querySelector("input");
     if (first) { try { first.focus({ preventScroll: true }); } catch(err){ try { first.focus(); } catch(e2){} } }
+  }
+
+  /* 📊 유입 채널 — 화면에는 표시하지 않고 hidden input(name=src)에만 현재 값 유지 */
+  if ($("svSrc")) {
+    try { $("svSrc").value = (window.WANG365_SRC && window.WANG365_SRC.current) ? window.WANG365_SRC.current() : "direct"; } catch (e) {}
   }
 
   progress();
