@@ -687,6 +687,28 @@
     fallbackCopy(text, done);
   }
 
+  /* ---------- ☕ 커피 한 잔 자율 후원 계좌번호 복사 ---------- */
+  function copySupAcct() {
+    var btn = $('supAcctCopy');
+    var shown = btn ? (btn.getAttribute('data-sup-copy') || '') : '';
+    var acct = shown.replace(/[^0-9]/g, '');
+    if (!acct) return;
+    var done = function (ok) {
+      if (ok && btn) {
+        btn.textContent = '✅ 복사 완료!';
+        setTimeout(function () { btn.textContent = '📋 계좌번호 복사'; }, 2200);
+      }
+      showToast(ok ? '☕ 계좌번호 복사 완료! (신한은행 ' + shown + ' · 예금주 유옥)' : '⚠️ 복사가 막혔습니다 — 계좌번호를 길게 눌러 복사하세요', 3200);
+    };
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(acct).then(function () { done(true); }, function () { fallbackCopy(acct, done); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(acct, done);
+  }
+
   /* ---------- 구독 학습 설정 ---------- */
   function applyPrefsUI() {
     var btns = document.querySelectorAll('.pref-btn');
@@ -844,6 +866,7 @@
     stepBind('stepFormula2', 1, 'f'); stepBind('stepSubst2', 1, 's'); stepBind('stepUnit2', 1, 'u');
 
     $('btnAiCopy').addEventListener('click', copyAiPrompt);
+    if ($('supAcctCopy')) $('supAcctCopy').addEventListener('click', copySupAcct);
 
     $('btnModel').addEventListener('click', function () {
       var box = $('modelBox');
