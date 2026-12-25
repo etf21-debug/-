@@ -1667,6 +1667,10 @@
   .jsx-cta-edu{border-color:rgba(232,206,134,.9);background:linear-gradient(135deg,#0B2E29 0%,#1B4A3E 55%,#0B2E29 100%);color:#FFE28A}
   .jsx-cta-edu .jsx-cta-sub{color:#D9C89A}
 
+  /* 🧹 매물 상세 모달(#jsxDetail)이 열려 있는 동안에는 하단 플로팅 위젯(중개사 도구·AI 비서 상담·비교함·쇼츠 담기 바)을
+     숨겨 모달 안내 글씨를 가리지 않게 한다 — body.jsx-open 은 jsxDetail()/jsxDetailClose() 에서 토글 (2026-12-25) */
+  body.jsx-open #jmatDock, body.jsx-open .jmf-fabwrap, body.jsx-open .cmp-tray, body.jsx-open #jsxFloatBar{display:none!important}
+
   /* 매물 특징 시트 */
   #jsxDetail{display:none;position:fixed;inset:0;z-index:140;background:rgba(4,17,15,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   #jsxDetail .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:#0B2E29;border-top:1.5px solid rgba(212,175,55,.6);border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));color:#EAF2ED;box-shadow:0 -12px 40px rgba(0,0,0,.5);max-width:560px;margin:0 auto}
@@ -1786,6 +1790,31 @@
   #jsxDetail .jmbid-status{margin:7px 0 0;font-size:11px;font-weight:800;color:#9BF0C8;line-height:1.5;word-break:keep-all;white-space:pre-line}
   #jsxDetail .jmbid-status.err{color:#FFB6A8}
   #jsxDetail .jmbid-note{margin:8px 0 0;font-size:10.2px;font-weight:700;color:#93A9A1;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  /* ⚖️ 역가격 제시 등록 제한(한 기기 최대 3건) — 2026-12-25 지시 */
+  #jsxDetail .jmbid-quota{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin:9px 0 0;padding:7px 9px;border-radius:10px;
+    background:rgba(4,24,20,.52);border:1px solid rgba(212,175,55,.32)}
+  #jsxDetail .jmbid-quota.limit{border-color:rgba(240,164,90,.62);background:rgba(240,164,90,.08)}
+  #jsxDetail .jmbid-quota-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;padding:3px 9px;border-radius:999px;
+    background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.5);font-size:10.8px;font-weight:900;letter-spacing:-.2px;
+    color:#FFE9A8;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #jsxDetail .jmbid-quota-badge b{color:#FFF4D2;font-weight:900}
+  #jsxDetail .jmbid-quota-badge.full{background:rgba(240,164,90,.2);border-color:rgba(240,164,90,.85);color:#FFC891}
+  #jsxDetail .jmbid-quota-badge.full b{color:#FFC891}
+  #jsxDetail .jmbid-quota-badge.full.edit{background:rgba(124,224,176,.16);border-color:rgba(124,224,176,.7);color:#9BF0C8}
+  #jsxDetail .jmbid-quota-badge.full.edit b{color:#9BF0C8}
+  #jsxDetail .jmbid-quota-tx{flex:1 1 150px;min-width:0;font-size:10px;font-weight:700;color:#B9CCC4;line-height:1.5;word-break:keep-all}
+  #jsxDetail .jmbid-quota-tx em{display:block;font-style:normal;color:#FFC891;font-weight:900}
+  #jsxDetail .jmbid-save[disabled]{opacity:.42;cursor:not-allowed;filter:grayscale(.25)}
+  #jsxDetail .jmbid-sms.is-limit{opacity:.55}
+  #jsxDetail .jmbid-list-head span{border:1px solid rgba(212,175,55,.4);border-radius:999px;padding:1px 8px}
+  #jsxDetail .jmbid-list-head span.full{color:#FFC891;border-color:rgba(240,164,90,.85);background:rgba(240,164,90,.16)}
+  .jmbid-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20070;
+    max-width:calc(100vw - 24px);padding:10px 14px;border-radius:12px;text-align:center;
+    background:linear-gradient(135deg,#7A3E1E,#B96A2E);border:1.5px solid rgba(255,226,138,.85);color:#FFF4D2;
+    font-size:12px;font-weight:900;line-height:1.45;letter-spacing:-.3px;word-break:keep-all;
+    box-shadow:0 16px 30px -16px rgba(0,0,0,.85);pointer-events:none}
+  .jmbid-toast[hidden]{display:none!important}
+  @media print{.jmbid-toast{display:none!important}}
 
   #jsxDetail .jmbid-list-wrap{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(212,175,55,.34)}
   #jsxDetail .jmbid-list-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:900;color:#E8CE86;letter-spacing:-.2px}
@@ -2639,6 +2668,238 @@ window.OFFICE_CONFIG = {
   </div>
 </section>
 <!-- ══════════ 🛡️ 상단 고객 신뢰 배너 (JM-TRUST:END) ══════════ -->
+
+<!-- ══════════ 📊 힐스테이트 죽림 더 프라우드 시세판 배너 (HSB:START · 2026-12-25) ══════════
+     · 위치 : 상단 고객 신뢰 배너(안심 365) 바로 아래 · 모바일 첫 화면(390×844) 안에 콤팩트하게 표시
+     · 숫자 하드코딩 없음 — 공개 매물(LISTINGS → publicPool → 힐스테이트 죽림 더 프라우드)에서 매번 실시간 자동 계산
+     · 클릭 : 매물 목록에 '힐스테이트죽림더프라우드' 단지 필터 적용 + #listingSec(매물 목록)으로 부드럽게 스크롤
+              → 목록 맨 위 🤝 희망가 역제시 배지 → 매물 상세의 [가격 접점 · 희망가 역제시] 패널로 이어짐
+     · 고지 : 🔒 개별 매도·매수 희망가 협의는 비공개 보호(유옥·안왕섭 확인용) · 개인번호·제외 인물 0건 -->
+<style>
+  /* 📊 힐스테이트 죽림 더 프라우드 시세판 — 딥 에메랄드 × 샴페인 골드 */
+  .hsb-sec{padding:8px 0 0}
+  .hsb{position:relative;display:block;width:100%;margin:0;text-align:left;font-family:inherit;cursor:pointer;overflow:hidden;
+    padding:12px 12px 10px;border-radius:18px;color:#F6F1E2;
+    background:radial-gradient(120% 110% at 100% 0%,rgba(212,175,55,.26),transparent 58%),linear-gradient(155deg,#11543F 0%,#0D3B34 48%,#062019 100%);
+    border:1.5px solid rgba(212,175,55,.68);
+    box-shadow:0 16px 32px -22px rgba(8,41,35,.85),inset 0 1px 0 rgba(255,255,255,.08);
+    -webkit-tap-highlight-color:transparent}
+  .hsb::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(135deg,rgba(212,175,55,.05) 0 1px,transparent 1px 14px)}
+  .hsb>*{position:relative;z-index:1}
+  .hsb:active{transform:translateY(1px)}
+  .hsb:focus-visible{outline:3px solid #FFE28A;outline-offset:2px}
+  .hsb-top{display:flex;align-items:center;gap:9px;min-width:0}
+  .hsb-ico{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:19px;line-height:1;
+    background:linear-gradient(135deg,#F5E3AB,#D4AF37 62%,#A9822C);color:#08231D;box-shadow:0 8px 16px -8px rgba(0,0,0,.75)}
+  .hsb-head{flex:1 1 auto;min-width:0;display:block}
+  .hsb-kicker{display:block;font-size:9.8px;font-weight:900;letter-spacing:.05em;line-height:1.3;color:#E8CE86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hsb-kicker em{font-style:normal;color:#FFE9A8}
+  .hsb-title{display:block;margin-top:2px;font-size:15.5px;font-weight:900;letter-spacing:-.5px;line-height:1.26;color:#FFF7E2;word-break:keep-all}
+  .hsb-live{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+    padding:4px 8px;border-radius:999px;border:1px solid rgba(124,224,176,.65);background:rgba(124,224,176,.12);
+    font-size:9.8px;font-weight:900;letter-spacing:.04em;color:#9BF0C8}
+  .hsb-live i{width:6px;height:6px;border-radius:50%;background:#7CE0B0;box-shadow:0 0 0 0 rgba(124,224,176,.6);animation:hsbPulse 1.8s ease-out infinite}
+  @keyframes hsbPulse{0%{box-shadow:0 0 0 0 rgba(124,224,176,.55)}70%{box-shadow:0 0 0 6px rgba(124,224,176,0)}100%{box-shadow:0 0 0 0 rgba(124,224,176,0)}}
+  @media(prefers-reduced-motion:reduce){.hsb-live i{animation:none}}
+
+  .hsb-board{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}
+  .hsb-cell{min-width:0;display:block;padding:6px 4px 5px;border-radius:10px;text-align:center;
+    background:rgba(4,24,20,.52);border:1px solid rgba(212,175,55,.30)}
+  .hsb-k{display:block;font-size:9.6px;font-weight:800;letter-spacing:-.1px;line-height:1.25;color:#B9CCC4;white-space:nowrap}
+  .hsb-v{display:block;margin-top:1px;font-size:14.5px;font-weight:900;letter-spacing:-.4px;line-height:1.2;color:#FFF4D2;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hsb-cell.total{border-color:rgba(232,206,134,.62);background:rgba(212,175,55,.12)}
+  .hsb-cell.total .hsb-v{color:#FFE28A}
+
+  .hsb-range{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:7px;padding:7px 9px;border-radius:10px;
+    background:rgba(255,226,138,.10);border:1px solid rgba(255,226,138,.42)}
+  .hsb-rk{flex:0 0 auto;padding:2px 7px;border-radius:999px;background:linear-gradient(135deg,#F5E3AB,#D4AF37 70%);color:#08231D;
+    font-size:10px;font-weight:900;letter-spacing:-.2px;line-height:1.3;white-space:nowrap}
+  .hsb-rv{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:900;letter-spacing:-.4px;line-height:1.3;color:#FFE9A8;font-variant-numeric:tabular-nums;word-break:keep-all}
+
+  .hsb-cta-row{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;margin-top:8px}
+  .hsb-cta{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:8px 12px;border-radius:11px;
+    background:linear-gradient(135deg,#F7E3A0,#D4AF37 58%,#C09522);color:#082923;
+    font-size:12.8px;font-weight:900;letter-spacing:-.4px;line-height:1.2;word-break:keep-all;
+    box-shadow:0 8px 16px -12px rgba(212,175,55,.95)}
+  .hsb-cta i{font-style:normal;font-size:13px;line-height:1}
+  .hsb-hint{flex:1 1 120px;min-width:0;font-size:10.3px;font-weight:800;line-height:1.45;color:#C7DBD1;text-align:right;word-break:keep-all}
+  .hsb-hint b{color:#FFE28A}
+  .hsb-note{display:block;margin:7px 0 0;padding-top:6px;border-top:1px dashed rgba(212,175,55,.34);
+    font-size:9.9px;font-weight:700;letter-spacing:-.02em;line-height:1.5;color:#B9CCC4;word-break:keep-all;overflow-wrap:anywhere}
+  /* 클릭 후 목록 맨 위 🤝 희망가 역제시 배지를 잠깐 비춰 시선을 이어 준다 */
+  @keyframes hsbCue{0%,100%{box-shadow:0 12px 24px -20px rgba(8,41,35,.85)}35%{box-shadow:0 0 0 0 rgba(255,226,138,.85),0 12px 24px -20px rgba(8,41,35,.85)}70%{box-shadow:0 0 0 9px rgba(255,226,138,0),0 12px 24px -20px rgba(8,41,35,.85)}}
+  .jmbid-quick.jmbid-cue{animation:hsbCue 1.1s ease-out 2}
+  @media(prefers-reduced-motion:reduce){.jmbid-quick.jmbid-cue{animation:none}}
+  @media(max-width:359px){
+    .hsb{padding:11px 9px 9px}
+    .hsb-title{font-size:14px}
+    .hsb-v{font-size:12.8px}
+    .hsb-rv{font-size:13px}
+    .hsb-cta{font-size:11.8px;padding:7px 9px}
+    .hsb-hint{text-align:left}
+  }
+  @media(min-width:800px){
+    .hsb{padding:14px 16px 12px}
+    .hsb-title{font-size:18px}
+    .hsb-v{font-size:17px}
+    .hsb-rv{font-size:17px}
+  }
+  @media print{.hsb-sec{display:none !important}}
+</style>
+<section class="hsb-sec" id="hsBoardBanner" aria-labelledby="hsbTitle">
+  <div class="wrap">
+    <button type="button" class="hsb" id="hsbBtn" aria-label="힐스테이트 죽림 더 프라우드 시세판 — 누르면 힐스테이트 매물만 보고, 매물 상세에서 희망가 역제시로 가격 접점을 찾을 수 있습니다">
+      <span class="hsb-top">
+        <span class="hsb-ico" aria-hidden="true">📊</span>
+        <span class="hsb-head">
+          <span class="hsb-kicker">HILLSTATE · <em>실시간 시세판</em></span>
+          <span class="hsb-title" id="hsbTitle">힐스테이트 죽림 더 프라우드 시세판</span>
+        </span>
+        <span class="hsb-live"><i aria-hidden="true"></i>LIVE</span>
+      </span>
+      <span class="hsb-board" aria-live="polite">
+        <span class="hsb-cell total"><span class="hsb-k">총 공개</span><span class="hsb-v" id="hsbTotal">—</span></span>
+        <span class="hsb-cell"><span class="hsb-k">매매</span><span class="hsb-v" id="hsbSale">—</span></span>
+        <span class="hsb-cell"><span class="hsb-k">전세</span><span class="hsb-v" id="hsbJeonse">—</span></span>
+        <span class="hsb-cell"><span class="hsb-k">월세</span><span class="hsb-v" id="hsbWolse">—</span></span>
+      </span>
+      <span class="hsb-range"><span class="hsb-rk">매매가</span><span class="hsb-rv" id="hsbRange">—</span></span>
+      <span class="hsb-cta-row">
+        <span class="hsb-cta">🏢 힐스테이트 매물만 보기 <i aria-hidden="true">↓</i></span>
+        <span class="hsb-hint">매물을 누르면 상세에서 <b>🤝 희망가 역제시</b>로 가격 접점까지</span>
+      </span>
+      <span class="hsb-note" id="hsbNote">🔒 개별 매도·매수 희망가 협의는 비공개 보호(유옥·안왕섭 확인용) · ※ 공개 매물 호가 기준 자동 집계</span>
+    </button>
+  </div>
+</section>
+<script>
+/* ══════════ 📊 힐스테이트 죽림 더 프라우드 시세판 (HSB · 2026-12-25) ══════════
+   · 숫자 하드코딩 없음 — 공개 매물(HSZ.pool → publicPool → 힐스테이트 죽림 더 프라우드)에서 매번 계산
+   · 가격은 만원 단위로 파싱, 1억 미만·30억 초과는 오기·이상치로 보고 제외
+   · 클릭 → 목록에 '힐스테이트죽림더프라우드' 단지 필터 적용 + #listingSec으로 부드럽게 스크롤 + 🤝 배지 잠깐 강조 */
+(function(){
+  "use strict";
+  var Q = "힐스테이트죽림더프라우드";
+  function $(id){ return document.getElementById(id); }
+  function norm(s){ return String(s == null ? "" : s).replace(/\s+/g, ""); }
+  function isHill(it){
+    if (!it) return false;
+    var t = norm(it.title);
+    if (!t || t.indexOf("젠트리스") >= 0) return false;
+    if (t.indexOf("더프라우드") >= 0) return true;
+    return (t.indexOf("힐스테이트") >= 0 && t.indexOf("죽림") >= 0 && t.indexOf("프라우드") >= 0);
+  }
+  function pool(){
+    try { if (window.HSZ && typeof window.HSZ.pool === "function") return window.HSZ.pool() || []; } catch (e){}
+    try {
+      var p = (typeof publicPool === "function") ? publicPool() : ((typeof LISTINGS !== "undefined") ? LISTINGS : []);
+      return (p || []).filter(isHill);
+    } catch (e2){ return []; }
+  }
+  function dealOf(it){
+    var pr = String((it && it.price) || "").trim();
+    if (/^전세/.test(pr)) return "jeonse";
+    if (/^(월세|보증금)/.test(pr) || /\/\s*월\s*[0-9]/.test(pr)) return "wolse";
+    var tr = (it && it.aud && it.aud.original && it.aud.original.trade) ? String(it.aud.original.trade) : "";
+    if (tr === "전세" && !/^(매매|분양권)/.test(pr)) return "jeonse";
+    if (tr === "월세" && !/^(매매|분양권)/.test(pr)) return "wolse";
+    return "sale";
+  }
+  function manwon(price){
+    var p = String(price || "").replace(/,/g, ""), m, eok = 0, man = 0;
+    m = p.match(/([0-9]+(?:\.[0-9]+)?)\s*억/); if (m) eok = parseFloat(m[1]);
+    m = p.match(/억\s*([0-9]+(?:\.[0-9]+)?)\s*만/); if (m) man = parseFloat(m[1]);
+    else if (!eok){ m = p.match(/([0-9]+(?:\.[0-9]+)?)\s*만/); if (m) man = parseFloat(m[1]); }
+    var v = Math.round(eok * 10000 + man);
+    if (!isFinite(v) || v < 10000 || v > 300000) return 0;   /* 1억 미만·30억 초과 = 이상치/오기 제외 */
+    return v;
+  }
+  function fmt(v){
+    if (!v) return "—";
+    var e = Math.floor(v / 10000), m = v % 10000;
+    if (e && m) return e + "억 " + m.toLocaleString("ko-KR") + "만";
+    if (e) return e + "억";
+    return v.toLocaleString("ko-KR") + "만";
+  }
+  function set(id, v){ var e = $(id); if (e) e.textContent = v; }
+  function paint(){
+    var arr = pool(), nSale = 0, nJeon = 0, nWol = 0, lo = 0, hi = 0, i, it, d, v;
+    for (i = 0; i < arr.length; i++){
+      it = arr[i]; d = dealOf(it);
+      if (d === "jeonse") nJeon++;
+      else if (d === "wolse") nWol++;
+      else { nSale++; v = manwon(it.price); if (v){ if (!lo || v < lo) lo = v; if (!hi || v > hi) hi = v; } }
+    }
+    set("hsbTotal", arr.length.toLocaleString("ko-KR") + "건");
+    set("hsbSale", nSale.toLocaleString("ko-KR") + "건");
+    set("hsbJeonse", nJeon.toLocaleString("ko-KR") + "건");
+    set("hsbWolse", nWol.toLocaleString("ko-KR") + "건");
+    set("hsbRange", (lo && hi) ? (fmt(lo) + " ~ " + fmt(hi)) : "—");
+    var btn = $("hsbBtn");
+    if (btn && arr.length) btn.setAttribute("aria-label", "힐스테이트 죽림 더 프라우드 시세판 · 총 " + arr.length + "건(매매 " + nSale + "·전세 " + nJeon + "·월세 " + nWol + ") · 매매가 " + fmt(lo) + "~" + fmt(hi) + " — 누르면 힐스테이트 매물만 봅니다");
+  }
+  /* 매물 목록(#listingSec)이 고정 헤더·분양 슬림 바 아래에 딱 보이도록 부드럽게 스크롤 */
+  function scrollToList(){
+    var sec = $("listingSec"); if (!sec) return;
+    var hdr = document.querySelector("header.topbar");
+    var hh = hdr ? hdr.getBoundingClientRect().height : 62;
+    var slim = $("psbSlim");
+    var sh = (slim && getComputedStyle(slim).display !== "none") ? slim.getBoundingClientRect().height : 46;
+    var y = sec.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - (hh + sh + 10);
+    window.scrollTo({ top: y < 0 ? 0 : Math.round(y), behavior: "smooth" });
+  }
+  function applyFilter(){
+    var i;
+    try {
+      var chips = document.querySelectorAll("#areaChips .chip");
+      for (i = 0; i < chips.length; i++) chips[i].classList.toggle("active", chips[i].getAttribute("data-area") === "전체");
+      var tc = document.querySelectorAll("#typeChips .chip");
+      for (i = 0; i < tc.length; i++) tc[i].classList.toggle("active", tc[i].getAttribute("data-type") === "전체");
+      /* 걸려 있던 다른 조건은 풀고 '힐스테이트죽림더프라우드' 단지 필터만 적용 */
+      selArea = "전체"; selType = "전체";
+      onlyTrade = false; if (typeof rtSyncChip === "function") rtSyncChip();
+      under3 = false;
+      if (typeof selFeat !== "undefined" && selFeat){
+        selFeat.bargain = false; selFeat.new = false; selFeat.view = false;
+        var fc = document.querySelectorAll("#jmcFeatChips [data-feat]");
+        for (i = 0; i < fc.length; i++){ fc[i].classList.remove("active"); fc[i].setAttribute("aria-pressed", "false"); }
+      }
+      if (typeof PICK !== "undefined" && PICK && PICK.mode){
+        PICK.mode = ""; PICK.sel = ""; PICK.fromBirth = "";
+        try { pickSave(); pickSyncUI(); pickPaintNote(); } catch (eP){}
+      }
+      var q = $("qInput"); if (q) q.value = Q;
+      qText = Q;
+      if (typeof render === "function") render();
+      if (typeof qtSync === "function") qtSync();
+      scrollToList();
+      /* 목록 맨 위 🤝 희망가 역제시 배지를 잠깐 비춰 준다 */
+      var quick = $("jmbidQuick");
+      if (quick){
+        quick.classList.remove("jmbid-cue");
+        void quick.offsetWidth;
+        quick.classList.add("jmbid-cue");
+        setTimeout(function(){ try { quick.classList.remove("jmbid-cue"); } catch (eQ){} }, 2600);
+      }
+    } catch (e){}
+  }
+  function init(){
+    paint();
+    var btn = $("hsbBtn");
+    if (btn) btn.addEventListener("click", applyFilter);
+    /* 목록이 다시 그려질 때마다 시세 숫자도 다시 계산(자동 갱신 데이터 반영) */
+    try {
+      var prev = window.hszRender;
+      window.hszRender = function(){ try { if (typeof prev === "function") prev.apply(this, arguments); } catch (e){} try { paint(); } catch (e2){} };
+    } catch (e3){}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  window.HSBOARD = { paint: paint, apply: applyFilter, pool: pool, manwon: manwon };
+})();
+</script>
+<!-- ══════════ 📊 힐스테이트 죽림 더 프라우드 시세판 배너 (HSB:END) ══════════ -->
 
 <!-- 🏷️ 분양 배너 (PRESALE:START) — 페이지 최상단 고정
      · 다른 분양 단지 추가/교체 : 페이지 맨 아래 PRESALE_BANNERS 배열만 고치면 됩니다.
@@ -5916,10 +6177,15 @@ window.OFFICE_CONFIG = {
           </div>
         </div>
 
+        <!-- ⚖️ 역가격 제시 등록 제한 — 한 기기에서 한 번에 최대 3건 (2026-12-25 지시) -->
+        <div class="jmbid-quota" id="jmbidQuota">
+          <span class="jmbid-quota-badge" id="jmbidQuotaBadge">내 등록 <b id="jmbidQuotaN">0</b> / 3건</span>
+          <span class="jmbid-quota-tx" id="jmbidQuotaTx">무분별한 등록 방지를 위해 한 기기에서 한 번에 최대 3건까지만 저장됩니다.</span>
+        </div>
         <p class="jmbid-status" id="jmbidStatus" role="status" aria-live="polite"></p>
         <p class="jmbid-note">※ 역가격 제시·매도 희망가 등록은 법적 계약·청약 효력이 없는 비공개 중개 협의 요청입니다. 입력한 희망가·메모·희망가는 <b>고객 본인 기기(localStorage)</b>에만 저장되며 외부 DB·공개 목록에 절대 업로드되지 않습니다.<br>문의 : 장미공인중개사사무소 (대표 유옥 · 등록번호 46130-2022-00047 · ☎ 061-684-2220 / 010-4605-2925)</p>
         <div class="jmbid-list-wrap">
-          <div class="jmbid-list-head">🗂 내 역제시·매도 희망가 내역 <span id="jmbidListCnt">0건</span></div>
+          <div class="jmbid-list-head">🗂 내 역제시·매도 희망가 내역 <span id="jmbidListCnt">내 등록 0 / 3건</span></div>
           <div class="jmbid-list" id="jmbidList"></div>
         </div>
         <p class="jmbid-priv" id="jmbidPriv2">🔒 <b>철저 비공개 보호</b> · 입력하신 희망가는 다른 방문자에게 공개되지 않으며, 담당자(유옥·안왕섭) 확인용 비공개 문자로만 전달됩니다.</p>
@@ -12468,11 +12734,12 @@ function jsxDetail(it) {
   try { if (window.JMBID && typeof window.JMBID.paint === "function") window.JMBID.paint(it); } catch (eBid) {}
   try { if (typeof window.jmDetailPaintNav === "function") window.jmDetailPaintNav(); } catch (eNv) {}
   var d = document.getElementById("jsxDetail");
-  if (d) { d.style.display = "block"; document.body.style.overflow = "hidden"; }
+  if (d) { d.style.display = "block"; document.body.style.overflow = "hidden"; try { document.body.classList.add("jsx-open"); } catch (eOp) {} }
 }
 function jsxDetailClose() {
   var d = document.getElementById("jsxDetail");
   if (d) d.style.display = "none";
+  try { document.body.classList.remove("jsx-open"); } catch (eCl) {}
   var pb = document.getElementById("jsxDSphotos");
   if (pb) pb.innerHTML = "";
   var m = document.getElementById("jsxModal");
@@ -28885,7 +29152,10 @@ function jmDetailStep(d) {
   "use strict";
   var STORE = "jangmi.bid.v1";
   var SMS_NO = "01046052925";
-  var MAX_REC = 30;
+  /* ⚖️ 2026-12-25 지시 — 한 기기에서 한 번에 최대 3건까지만 등록(역제시·매도 희망가 저장) */
+  var MAX_BID_ITEMS = 3;
+  var LIMIT_MSG = "최대 3건까지 등록할 수 있습니다. 기존 항목을 삭제하거나 수정해 주세요.";
+  var LIMIT_NOTICE = "무분별한 등록 방지를 위해 한 기기에서 한 번에 최대 3건까지만 저장됩니다.";
 
   var st = { item:null, ask:0, min:0, step:100, offer:0, move:"즉시/협의", memo:"", trade:"", role:"buyer",
              sellerAsk:null, sellWant:null, sellGap:0, sellMove:"즉시/협의", sellDong:"" };
@@ -28941,6 +29211,59 @@ function jmDetailStep(d) {
     if (r.code && codeOf(it) === r.code) return true;
     var k = r.key || String(r.id || "").replace(/^(buyer|seller)\|/, "");
     return !!k && k === keyOf(it);
+  }
+
+  /* ⚖️ 등록 제한(최대 3건) 도우미 — 저장 id 규칙은 saveRecord 와 동일: role + "|" + (매물번호 || key) */
+  function recIdOf(it, role){ var base = codeOf(it) || keyOf(it); return (role === "seller" ? "seller|" : "buyer|") + base; }
+  function isEditMode(){
+    if (!st.item || !st.ask) return false;
+    var id = recIdOf(st.item, st.role), all = readAll();
+    for (var i = 0; i < all.length; i++){ if (all[i] && all[i].id === id) return true; }
+    return false;
+  }
+  function quotaState(){ var all = readAll(); return { n: all.length, max: MAX_BID_ITEMS, full: all.length >= MAX_BID_ITEMS, edit: isEditMode() }; }
+  function canSaveNow(){ var q = quotaState(); return q.n < q.max || q.edit; }
+  function toast(msg){
+    try {
+      var el = byId("jmbidToast");
+      if (!el){ el = document.createElement("div"); el.id = "jmbidToast"; el.className = "jmbid-toast"; el.setAttribute("role", "alert"); document.body.appendChild(el); }
+      el.textContent = msg; el.hidden = false;
+      clearTimeout(toast._t);
+      toast._t = setTimeout(function(){ el.hidden = true; }, 3200);
+    } catch(e){}
+  }
+  function showLimit(){
+    setStatus("⚠️ " + LIMIT_MSG, true);
+    toast("⚠️ " + LIMIT_MSG);
+  }
+  function paintQuotaUI(){
+    var q = quotaState(), lock = (q.full && !q.edit), i;
+    var qn = byId("jmbidQuotaN"); if (qn) qn.textContent = String(q.n);
+    var qb = byId("jmbidQuotaBadge");
+    if (qb) qb.className = "jmbid-quota-badge" + (q.full ? " full" : "") + (q.full && q.edit ? " edit" : "");
+    var qt = byId("jmbidQuotaTx");
+    if (qt){
+      if (q.full && !q.edit) qt.innerHTML = "<em>⚠️ " + esc(LIMIT_MSG) + "</em>" + esc(LIMIT_NOTICE);
+      else if (q.full && q.edit) qt.innerHTML = "<em>✏️ 수정 모드 — 저장하면 기존 항목이 바뀌고 등록 건수는 늘지 않습니다.</em>" + esc(LIMIT_NOTICE);
+      else qt.textContent = LIMIT_NOTICE;
+    }
+    var qbox = byId("jmbidQuota"); if (qbox) qbox.className = "jmbid-quota" + (lock ? " limit" : "");
+    var ids = ["jmbidSave", "jmbidSellSave"];
+    for (i = 0; i < ids.length; i++){
+      var b = byId(ids[i]); if (!b) continue;
+      b.disabled = lock;
+      b.setAttribute("aria-disabled", lock ? "true" : "false");
+      b.className = "jmbid-save" + (lock ? " is-limit" : "");
+      b.title = lock ? LIMIT_MSG : "";
+    }
+    var sids = ["jmbidSms", "jmbidSellSms"];
+    for (i = 0; i < sids.length; i++){
+      var a = byId(sids[i]); if (!a) continue;
+      a.classList.toggle("is-limit", lock);
+      a.setAttribute("aria-disabled", lock ? "true" : "false");
+    }
+    var cnt = byId("jmbidListCnt");
+    if (cnt){ cnt.textContent = "내 등록 " + q.n + " / " + q.max + "건"; cnt.className = q.full ? "full" : ""; }
   }
 
   /* 매수자 탭 : 매도자 희망가를 입력하면 그 금액을 기준으로 접점 확률을 다시 계산 */
@@ -29085,6 +29408,7 @@ function jmDetailStep(d) {
       btns[i].setAttribute("aria-selected", on ? "true" : "false");
     }
     if (st.role === "buyer") paintDynamic(); else paintSellerSum();
+    try { paintQuotaUI(); } catch (eQ1){}
   }
 
   function saveRecord(){
@@ -29111,17 +29435,19 @@ function jmDetailStep(d) {
       };
     }
     for (i = 0; i < all.length; i++){ if (all[i] && all[i].id === rec.id){ idx = i; break; } }
+    /* ⚖️ 새 항목은 최대 3건까지만 — 기존 항목 수정(overwrite)은 3건 상태에서도 허용 */
+    if (idx < 0 && all.length >= MAX_BID_ITEMS) return "limit";
     if (idx >= 0) all[idx] = rec; else all.unshift(rec);
-    if (all.length > MAX_REC) all = all.slice(0, MAX_REC);
+    if (all.length > MAX_BID_ITEMS) all = all.slice(0, MAX_BID_ITEMS);
     var ok = writeAll(all);
     renderList();
     return ok;
   }
 
   function renderList(){
-    var list = byId("jmbidList"), cnt = byId("jmbidListCnt");
+    var list = byId("jmbidList");
     var all = readAll();
-    if (cnt) cnt.textContent = all.length + "건";
+    try { paintQuotaUI(); } catch (eQ0){}
     if (!list) return;
     if (!all.length){
       list.innerHTML = '<div class="jmbid-empty">아직 저장한 내역이 없습니다. 희망가를 정하고 문자·복사·저장을 누르면 이 브라우저에만 남습니다.</div>';
@@ -29207,6 +29533,7 @@ function jmDetailStep(d) {
       if (na) na.hidden = false;
       var lv0 = byId("jmbidLevel"); if (lv0){ lv0.textContent = "—"; lv0.className = "jmbid-lv"; }
       setStatus("");
+      try { paintQuotaUI(); } catch (eQ2){}
       return;
     }
     if (body) body.hidden = false;
@@ -29264,6 +29591,7 @@ function jmDetailStep(d) {
     paintDynamic();
     paintSellerSum();
     renderList();
+    try { paintQuotaUI(); } catch (eQ3){}
   }
 
   function copyRaw(text, okMsg){
@@ -29351,17 +29679,20 @@ function jmDetailStep(d) {
       if (t.closest("#jmbidSellCopy")){ copyRaw(buildSellerText(), "📋 매도 희망가 등록 내용을 복사했어요. 문자 앱에 붙여넣어 유옥 대표님께 보내 주세요."); return; }
       if (t.closest("#jmbidSave")){
         st.memo = (byId("jmbidMemo") ? byId("jmbidMemo").value : "").trim().slice(0, 120);
-        var ok = saveRecord();
-        setStatus(ok ? "💾 내 역제시 내역에 저장했어요. 이 브라우저에만 남습니다." : "저장 공간이 부족해 저장하지 못했어요.", !ok);
+        var r1 = saveRecord();
+        if (r1 === "limit"){ showLimit(); return; }
+        setStatus(r1 === true ? "💾 내 역제시 내역에 저장했어요. 이 브라우저에만 남습니다." : "저장 공간이 부족해 저장하지 못했어요.", r1 !== true);
         return;
       }
       if (t.closest("#jmbidSellSave")){
         if (!st.sellWant || st.sellWant <= 0){ setStatus("받고 싶은 예상 금액을 먼저 입력해 주세요.", true); try{ byId("jmbidSellWant").focus(); }catch(err){} return; }
-        var ok2 = saveRecord();
-        setStatus(ok2 ? "💾 매도 희망가를 내 역제시 내역에 저장했어요. 이 브라우저에만 남습니다." : "저장 공간이 부족해 저장하지 못했어요.", !ok2);
+        var r2 = saveRecord();
+        if (r2 === "limit"){ showLimit(); return; }
+        setStatus(r2 === true ? "💾 매도 희망가를 내 역제시 내역에 저장했어요. 이 브라우저에만 남습니다." : "저장 공간이 부족해 저장하지 못했어요.", r2 !== true);
         return;
       }
       if (t.closest("#jmbidSms")){
+        if (!canSaveNow()){ e.preventDefault(); showLimit(); return; }
         st.memo = (byId("jmbidMemo") ? byId("jmbidMemo").value : "").trim().slice(0, 120);
         paintDynamic();   /* sms 본문에 메모 반영 */
         saveRecord();
@@ -29370,6 +29701,7 @@ function jmDetailStep(d) {
       }
       if (t.closest("#jmbidSellSms")){
         if (!st.sellWant || st.sellWant <= 0){ e.preventDefault(); setStatus("받고 싶은 예상 금액을 먼저 입력해 주세요.", true); try{ byId("jmbidSellWant").focus(); }catch(err){} return; }
+        if (!canSaveNow()){ e.preventDefault(); showLimit(); return; }
         paintSellerSum();
         saveRecord();
         setStatus("📱 문자 앱이 열리면 그대로 보내 주세요. 보낸 내용은 내 역제시 내역에 저장했어요.");
@@ -29428,7 +29760,8 @@ function jmDetailStep(d) {
   else bind();
   renderList();
 
-  window.JMBID = { paint: paint, store: STORE, sms: SMS_NO, probOf: probOf,
+  window.JMBID = { paint: paint, store: STORE, sms: SMS_NO, probOf: probOf, maxItems: MAX_BID_ITEMS,
+    limitMsg: LIMIT_MSG, limitNotice: LIMIT_NOTICE,
     buildText: function(){ return buildText(); }, buildSellerText: function(){ return buildSellerText(); } };
 })();
 </script>
