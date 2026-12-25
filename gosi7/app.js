@@ -13,7 +13,7 @@
   const RING_C = 2 * Math.PI * RING_R;
   const DOW = ['일', '월', '화', '수', '목', '금', '토'];
   const CARE_IDS = ['water', 'meal', 'stretch', 'sleep'];
-  const TAB_NAMES = ['home', 'subjects', 'notes', 'info'];
+  const TAB_NAMES = ['home', 'subjects', 'predict', 'notes', 'info'];
 
   /* 일일 응원 한마디 — 부담·비교 없이 (28종 로테이션) */
   const DAILY_MSGS = [
@@ -177,6 +177,207 @@
     }
   ];
 
+  /* ============================================================
+     🎯 2027 출제 확률 예측 보드 — 100% 무료 가상 포인트 (환전·베팅 없음)
+     · 모든 투표·포인트·히스토리는 localStorage 전용 (외부 전송 0)
+     · 초기 확률은 출제 중요도·최근 개정 이슈를 바탕으로 한 ‘초기 참고 확률’
+     ============================================================ */
+  const PRED_CATS = [
+    { id: 'all', label: '전체' },
+    { id: 'mine', label: '⭐ 내 예측' },
+    { id: 'psat', label: 'PSAT' },
+    { id: 'adminlaw', label: '행정법' },
+    { id: 'constitution', label: '헌법' },
+    { id: 'admin', label: '행정학' },
+    { id: 'econ', label: '경제학' },
+    { id: 'assembly', label: '국회 8급' }
+  ];
+  const PRED_CAT_LABEL = { psat: 'PSAT', adminlaw: '행정법', constitution: '헌법', admin: '행정학', econ: '경제학', assembly: '국회 8급' };
+  const PRED_TIERS = [
+    { min: 0, ico: '🌱', name: '예측 시작 전' },
+    { min: 1, ico: '🔮', name: '입문 예언자' },
+    { min: 5, ico: '🔥', name: '감각 상승중' },
+    { min: 10, ico: '🏆', name: '출제 분석가' }
+  ];
+  const PRED_DEPTH = 400;
+  const PRED_STAKES = [10, 25, 50, 100];
+  const PRED_START_POINTS = 1000;
+  const PRED_CHEER_POINTS = 50;
+
+  const PREDICTIONS = [
+    {
+      id: 'psat-weight', cat: 'psat',
+      title: '2027 PSAT 기본 — 문항별 차등배점(상 5·중 4·하 3점)이 실제 적용된다',
+      detail: '2027년 처음 도입된 차등배점. 상·하 난이도 문항은 각각 전체의 15% 이내이고, 배점은 시험지에 표기될 예정이에요.',
+      base: 94,
+      rationale: '인사혁신처 「2027년도 공직적격성평가(PSAT) 시험계획 공고」(제2026-594호, 2026. 11. 5.)에 PSAT 기본의 상·중·하 배점이 5·4·3점으로 명시돼 있어요. 실제 시험지 적용 여부는 2027년 1월 최종 공고와 시험 당일 시험지에서 확인해요.',
+      keyLaw: '공고 제2026-594호 — PSAT 기본 상·중·하 = 5·4·3점, 상·하 난이도 문항 비중 각 15% 이내, 배점은 시험지 표기 예정',
+      checks: [
+        '상 5점·하 3점 → 한 문항 차이로 최대 2점',
+        '상·하 난이도 문항은 각 15% 이내 — 어려운 문항만 쏠리지 않아요',
+        '시험지에 문항별 배점이 실제로 찍혀 있는지 확인'
+      ],
+      review: { subject: 'psat-data', unit: 7, label: 'PSAT 자료해석 · 시간 배분과 문항 선택' }
+    },
+    {
+      id: 'psat-data-ratio', cat: 'psat',
+      title: 'PSAT 자료해석 — ‘비율·지수 비교’ 계산형이 5문항 이상 출제된다',
+      detail: '자료해석의 단골 계산 유형. 분수·백분율·증가율·지수 비교가 절반 가까이 차지해요.',
+      base: 76,
+      rationale: '공고에 자료해석은 ‘수치자료의 정리와 이해, 처리와 응용계산, 분석과 정보추출’을 묻는다고 적혀 있어요. 최근 7급 PSAT 자료해석에서 비율·증가율·지수 비교 계산형이 꾸준히 큰 비중을 차지했어요.',
+      keyLaw: 'PSAT 공고 — 자료해석: 수치자료의 정리와 이해, 처리와 응용계산, 분석과 정보추출',
+      checks: [
+        '분수 대소 비교는 대각선 곱셈으로 빠르게',
+        '증가율 = (나중 − 처음) ÷ 처음, 지수 = 기준연도 100으로 환산',
+        '어림 계산으로 선지 2개를 먼저 지워요'
+      ],
+      review: { subject: 'psat-data', unit: 0, label: 'PSAT 자료해석 · 분수·비율·백분율 비교' }
+    },
+    {
+      id: 'adminlaw-reexam', cat: 'adminlaw',
+      title: '행정법 — 행정기본법 ‘처분의 재심사’(제37조)가 출제된다',
+      detail: '2022년 시행 뒤 꾸준히 다뤄지는 규정. 신청 기간과 통지 기한의 숫자가 함정 포인트!',
+      base: 72,
+      rationale: '행정기본법 제37조는 행정심판·행정소송으로 다툴 수 없게 된 처분도 일정 사유가 있으면 재심사를 신청할 수 있게 해요. 2025. 3. 18. 개정(시행 2026. 3. 19.)으로 이의신청(제36조) 조문도 바뀌어 두 조문을 비교하는 지문이 나오기 좋아요.',
+      keyLaw: '행정기본법 제37조 — 재심사 신청은 사유를 안 날부터 60일 이내(처분이 있은 날부터 5년 이내), 행정청은 90일(합의제 180일) 이내 결과 통지',
+      checks: [
+        '신청 기간: 사유를 안 날부터 60일 / 처분이 있은 날부터 5년',
+        '행정청 통지: 90일(합의제 180일) 이내, 한 차례 같은 기간 연장 가능',
+        '제재처분·행정상 강제·과태료 부과·공무원 징계는 재심사 대상에서 제외',
+        '제36조 이의신청(처분 받은 날부터 30일, 14일 이내 통지)과 숫자를 바꿔 놓는 함정 주의'
+      ],
+      review: { subject: 'adminlaw', unit: 2, label: '행정법 · 행정행위의 하자(무효·취소)' }
+    },
+    {
+      id: 'adminlaw-preclusion', cat: 'adminlaw',
+      title: '행정법 — 행정기본법 ‘제재처분의 제척기간’(제23조, 5년)이 지문으로 나온다',
+      detail: '위반행위가 끝난 날부터 5년. 예외 사유 4가지와 ‘다른 법률의 더 짧거나 긴 기간’이 포인트!',
+      base: 66,
+      rationale: '행정기본법 제23조는 제재처분(인허가의 정지·취소·철회, 등록 말소, 영업소 폐쇄, 정지를 갈음하는 과징금)의 제척기간을 위반행위 종료일부터 5년으로 정해요. 예외 사유와 다른 법률 우선 규정이 비교 지문으로 나오기 좋아요.',
+      keyLaw: '행정기본법 제23조 — 제재처분은 위반행위가 종료된 날부터 5년이 지나면 불가(거짓·부정한 방법, 알고 있었거나 중대한 과실, 조사 기피, 안전·생명·환경 위해 시 예외)',
+      checks: [
+        '기산점 = 위반행위가 종료된 날 (여럿이 가담하면 최종 행위가 종료된 날)',
+        '예외 4가지: 거짓·부정한 방법 / 알고 있었거나 중대한 과실 / 정당한 사유 없는 조사 기피 / 안전·생명·환경 위해',
+        '다른 법률에 더 짧거나 긴 기간이 있으면 그 법률에 따름',
+        '취소·철회된 제재처분의 재처분: 재결·판결 확정일부터 1년(합의제 2년)'
+      ],
+      review: { subject: 'adminlaw', unit: 5, label: '행정법 · 행정의 실효성 확보(강제·벌)' }
+    },
+    {
+      id: 'adminlaw-procedure', cat: 'adminlaw',
+      title: '행정법 — 행정절차법 ‘사전통지·청문·이유 제시’ 비교형이 출제된다',
+      detail: '사전통지(제21조)·의견청취(제22조)·이유 제시(제23조)의 기한과 예외를 묶어 묻는 유형!',
+      base: 77,
+      rationale: '행정절차법 제21조(처분의 사전 통지), 제22조(의견청취), 제23조(처분의 이유 제시)는 매년 지문으로 등장하는 핵심 절차 조문이에요. 특히 ‘청문은 시작 10일 전까지 통지’가 단골 함정이에요.',
+      keyLaw: '행정절차법 제21조~제23조 — 청문은 시작 10일 전까지 통지, 이유 제시 예외는 신청 내용 전부 인정·단순·반복·경미 처분·긴급 처분',
+      checks: [
+        '제21조 — 의무 부과·권익 제한 처분 전 사전 통지, 청문은 시작 10일 전까지',
+        '제22조 — 인허가 취소, 신분·자격 박탈, 법인 설립허가 취소는 청문',
+        '제23조 — 이유 제시 예외: 신청 내용 전부 인정, 단순·반복·경미, 긴급',
+        '의견제출 기한은 10일 이상 고려(제21조 제3항)'
+      ],
+      review: { subject: 'adminlaw', unit: 4, label: '행정법 · 행정절차·정보공개' }
+    },
+    {
+      id: 'adminlaw-enforcement', cat: 'adminlaw',
+      title: '행정법 — ‘이행강제금 vs 과태료’ 비교 지문이 출제된다',
+      detail: '이행강제금은 행정기본법(제31조), 과태료는 질서위반행위규제법 — 근거 법률부터 달라요.',
+      base: 69,
+      rationale: '이행강제금은 행정기본법 제31조에 따라 문서로 계고한 뒤 부과하고 의무 이행 시까지 반복 부과할 수 있어요. 과태료는 질서위반행위규제법에 따라 부과·징수하며 제척기간(제19조)·이의제기(제20조) 규정이 따로 있어요.',
+      keyLaw: '행정기본법 제31조 — 이행강제금은 계고 후 부과·반복 부과 가능 / 과태료는 질서위반행위규제법(제19조 제척기간 5년, 제20조 이의제기 60일 이내)',
+      checks: [
+        '이행강제금: 계고 → 부과 → 반복 부과, 의무를 이행하면 새 부과는 즉시 중지(이미 부과한 건 징수)',
+        '과태료: 질서위반행위규제법 — 제척기간 5년, 이의제기 60일 이내',
+        '행정기본법 제23조 제재처분 제척기간 5년과 헷갈리지 않기'
+      ],
+      review: { subject: 'adminlaw', unit: 5, label: '행정법 · 행정의 실효성 확보(강제·벌)' }
+    },
+    {
+      id: 'constitution-proportionality', cat: 'constitution',
+      title: '헌법 — 기본권 제한의 ‘비례원칙(과잉금지)’ 심사기준이 출제된다',
+      detail: '목적의 정당성 → 수단의 적합성 → 피해의 최소성 → 법익의 균형성. 네 단계를 순서대로!',
+      base: 81,
+      rationale: '헌법 제37조 제2항은 기본권 제한의 법률유보와 본질적 내용 침해 금지를 정하고, 헌법재판소는 비례원칙(과잉금지원칙)으로 이를 심사해요. 기본권 총론의 핵심이라 거의 매년 출제되는 영역이에요.',
+      keyLaw: '헌법 제37조 제2항 — 기본권은 필요한 경우에 한하여 법률로 제한(본질적 내용 침해 금지) / 심사: 목적의 정당성·수단의 적합성·피해의 최소성·법익의 균형성',
+      checks: [
+        '네 단계 순서: 목적 정당성 → 수단 적합성 → 피해 최소성 → 법익 균형성',
+        '수단 적합성은 ‘조금이라도 도움이 되는가’, 피해 최소성은 ‘덜 침해하는 수단이 있었나’',
+        '기본권 제한은 법률로, 본질적 내용은 침해할 수 없어요'
+      ],
+      review: { subject: 'constitution', unit: 1, label: '헌법 · 기본권 총론(주체·제한·보호)' }
+    },
+    {
+      id: 'constitution-legislation', cat: 'constitution',
+      title: '헌법 — 국회 입법절차(법률안 제출·의결·공포) 문제가 2문항 이상 출제된다',
+      detail: '국회 8급·7급 모두 겨냥하는 파트. 제출권자, 의결 정족수, 공포 기한을 숫자로 외워요.',
+      base: 71,
+      rationale: '법률안 제출권(헌법 제52조), 의결 정족수(제49조), 법률의 공포와 재의결(제53조)은 국회 단원의 단골 출제 포인트예요. 국회 8급은 국회사무처 시험이라 입법절차 비중이 특히 높아요.',
+      keyLaw: '헌법 제49조 — 국회 의결은 재적의원 과반수 출석·출석의원 과반수 찬성 / 제53조 — 의결된 법률안은 15일 이내 공포, 재의결은 재적의원 과반수 출석·출석의원 2/3 이상',
+      checks: [
+        '법률안 제출권(제52조): 국회의원과 정부',
+        '일반 의결 정족수: 재적의원 과반수 출석 + 출석의원 과반수 찬성',
+        '공포: 의결 후 15일 이내 / 재의결: 재적 과반 출석 + 출석 2/3 이상 찬성'
+      ],
+      review: { subject: 'constitution', unit: 4, label: '헌법 · 국회(구성·권한·의사절차)' }
+    },
+    {
+      id: 'admin-digital-ethics', cat: 'admin',
+      title: '행정학 — ‘전자정부·AI 행정 윤리’ 관련 지문이 출제된다',
+      detail: '디지털 정부와 알고리즘 행정의 책임성·투명성 — 최신 출제 키워드!',
+      base: 74,
+      rationale: '전자정부법과 디지털 정부 정책, AI를 활용한 행정(알고리즘 행정)의 윤리 문제는 행정학 정보화 단원의 최근 출제 포인트예요. 책임성·투명성·공정성·편향 관리가 핵심 키워드예요.',
+      keyLaw: '전자정부법 — 전자정부는 정보통신기술로 행정의 효율성·투명성과 국민 편의를 높이는 정부 / AI 행정 윤리: 책임성·투명성·공정성·편향 관리',
+      checks: [
+        '전자정부 추진 원칙: 개방·공유·협업, 국민 중심',
+        'AI 행정의 쟁점: 알고리즘 책임, 설명 가능성, 편향, 개인정보 보호',
+        '신공공관리(NPM) · 뉴거버넌스 · 신공공서비스 구분'
+      ],
+      review: { subject: 'admin', unit: 6, label: '행정학 · 정보화·전자정부·행정윤리' }
+    },
+    {
+      id: 'econ-elasticity-welfare', cat: 'econ',
+      title: '경제학 — 미시 ‘탄력성·후생경제’ 계산형이 2문항 이상 출제된다',
+      detail: '수요의 가격탄력성 계산, 소비자·생산자 잉여, 조세 부과의 자중손실!',
+      base: 75,
+      rationale: '탄력성과 소비자·생산자 이론, 후생경제(잉여·자중손실)는 국가직 7급 경제학의 단골 계산형 출제 영역이에요. 탄력성 공식과 조세 귀착·자중손실 그래프를 함께 묻는 유형이 꾸준해요.',
+      keyLaw: '핵심 공식 — 가격탄력성 = (수량 변화율) ÷ (가격 변화율), 조세 부과 시 자중손실 = ½ × 세금 × 거래량 감소분',
+      checks: [
+        '탄력성 = %ΔQ ÷ %ΔP (절댓값이 1보다 크면 탄력적)',
+        '소비자 잉여 = 수요곡선 아래·가격 위, 생산자 잉여 = 가격 아래·공급곡선 위',
+        '조세의 초과부담(자중손실) = ½ × 세금 × ΔQ'
+      ],
+      review: { subject: 'econ', unit: 1, label: '경제학 · 탄력성과 소비자·생산자 이론' }
+    },
+    {
+      id: 'econ-islm', cat: 'econ',
+      title: '경제학 — 거시 ‘IS-LM과 통화정책’ 지문이 출제된다',
+      detail: 'IS·LM 곡선의 이동과 기울기, 확장·긴축 통화정책의 효과 — 거시의 심장!',
+      base: 83,
+      rationale: 'IS-LM 모형과 중앙은행의 통화정책(기준금리·공개시장운영·지급준비율)은 거시경제학의 핵심 출제 영역이에요. 재정정책의 구축효과와 유동성 함정도 함께 묻혀요.',
+      keyLaw: '거시 핵심 — IS: 재화시장 균형(이자율↓ → 투자↑ → 소득↑), LM: 화폐시장 균형(소득↑ → 거래적 화폐수요↑ → 이자율↑)',
+      checks: [
+        'IS 우하향(이자율과 국민소득은 반대), LM 우상향',
+        '확장적 통화정책: LM 오른쪽 이동 → 이자율↓·소득↑',
+        '유동성 함정에서는 통화정책이 무력하고 재정정책이 효과적'
+      ],
+      review: { subject: 'econ', unit: 3, label: '경제학 · 국민소득과 총수요·총공급' }
+    },
+    {
+      id: 'assembly-order', cat: 'assembly',
+      title: '국회 8급 — 2027 공고에서도 ‘오전 전공 → 오후 PSAT’ 하루 순서가 유지된다',
+      detail: '2026년 국회 8급은 같은 날 오전 1교시에 2차 전공, 오후 2·3교시에 1차 PSAT을 봤어요. 2027년 공고는 아직 발표 전!',
+      base: 78,
+      rationale: '국회사무처 8급 행정직 공채는 전공(2차)과 PSAT(1차)을 같은 날에 봐요. 2027년 세부 공고가 나오면 날짜·과목·순서를 꼭 다시 확인해야 해요. (2026년 기준: 오전 1교시 2차 전공 100문항 115분 → 오후 2·3교시 1차 PSAT)',
+      keyLaw: '국회 8급 — 2026 기준: 오전 1교시 2차 전공 100문항(115분) → 오후 2·3교시 1차 PSAT / 1차 불합격 시 같은 날 본 2차 성적도 무효',
+      checks: [
+        '1차 PSAT 불합격 시 2차 전공 성적도 인정되지 않아요',
+        '2026년부터 총점 6할 조건 삭제 — 매 과목 4할 이상이면 15배수 선발',
+        '영어·한능검 인정 기한: 5년 전 1월 1일 ~ 1차 시험 전날'
+      ],
+      review: { assembly: true, label: '국회 8급 고유 주의사항' }
+    }
+  ];
+
   /* ---------- DOM helpers ---------- */
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -235,6 +436,7 @@
       sessions: {},
       care: {},
       careCelebrated: {},
+      predict: defaultPredict(),
       timer: { mode: 'focus', remaining: TIMER_DUR.focus, running: false, endsAt: null, lastTick: null }
     };
   }
@@ -250,6 +452,7 @@
       state = Object.assign(d, obj);
       state.cert = Object.assign(d.cert, obj.cert || {});
       state.timer = Object.assign(d.timer, obj.timer || {});
+      state.predict = normalizePredict(obj.predict);
       if (!state.units || typeof state.units !== 'object') state.units = {};
       if (!Array.isArray(state.notes)) state.notes = [];
       if (!state.study || typeof state.study !== 'object') state.study = {};
@@ -927,6 +1130,282 @@
     }
   }
 
+  /* ============================================================
+     🎯 2027 출제 확률 예측 보드 — 로직
+     ============================================================ */
+  function defaultPredict() {
+    return { v: 1, points: PRED_START_POINTS, positions: [], made: 0, cheer: {} };
+  }
+  function normalizePredict(raw) {
+    const d = defaultPredict();
+    const p = Object.assign(d, raw && typeof raw === 'object' ? raw : {});
+    if (typeof p.points !== 'number' || !isFinite(p.points) || p.points < 0) p.points = PRED_START_POINTS;
+    p.points = Math.floor(p.points);
+    if (!Array.isArray(p.positions)) p.positions = [];
+    const seen = {};
+    p.positions = p.positions.filter(x => {
+      if (!x || typeof x.id !== 'string' || seen[x.id]) return false;
+      if (x.side !== 'yes' && x.side !== 'no') return false;
+      if (typeof x.amount !== 'number' || !(x.amount > 0) || !PRED_STAKES.includes(x.amount)) return false;
+      if (!PREDICTIONS.some(q => q.id === x.id)) return false;
+      seen[x.id] = true;
+      return true;
+    }).map(x => ({ id: x.id, side: x.side, amount: x.amount, at: Number(x.at) || 0 }));
+    if (typeof p.made !== 'number' || !isFinite(p.made) || p.made < 0) p.made = p.positions.length;
+    p.made = Math.floor(p.made);
+    if (!p.cheer || typeof p.cheer !== 'object') p.cheer = {};
+    p.v = 1;
+    return p;
+  }
+  function fmtP(n) {
+    return `${Math.max(0, Math.floor(Number(n) || 0)).toLocaleString('ko-KR')} P`;
+  }
+  function predTierIndex(made) {
+    let idx = 0;
+    PRED_TIERS.forEach((t, i) => { if (made >= t.min) idx = i; });
+    return idx;
+  }
+  function predTier(made) { return PRED_TIERS[predTierIndex(made)]; }
+  function predPositionsFor(id) { return state.predict.positions.filter(p => p.id === id); }
+  function predProb(q) {
+    let y = 0;
+    let n = 0;
+    predPositionsFor(q.id).forEach(p => { if (p.side === 'yes') y += p.amount; else n += p.amount; });
+    const p = (q.base * PRED_DEPTH + y * 100) / (PRED_DEPTH + y + n);
+    return clamp(Math.round(p), 1, 99);
+  }
+
+  let predFilter = 'all';
+  let predPending = null;
+
+  function renderPredFilters() {
+    const wrapEl = $('#predFilters');
+    if (!wrapEl) return;
+    const mine = state.predict.positions.length;
+    wrapEl.innerHTML = PRED_CATS.map(c => {
+      const on = predFilter === c.id;
+      const label = c.id === 'mine' && mine ? `⭐ 내 예측 ${mine}` : c.label;
+      return `<button type="button" class="pred-chip${on ? ' is-active' : ''}" data-pcat="${c.id}" aria-pressed="${on}">${esc(label)}</button>`;
+    }).join('');
+  }
+
+  function renderPredCard(q) {
+    const yes = predProb(q);
+    const no = 100 - yes;
+    const pos = predPositionsFor(q.id)[0];
+    const catLabel = PRED_CAT_LABEL[q.cat] || q.cat;
+    const shifted = yes !== q.base;
+    let html = `<article class="pred-card" data-id="${esc(q.id)}" data-cat="${esc(q.cat)}">
+      <div class="pred-top">
+        <span class="pred-tag pred-tag-${esc(q.cat)}">${esc(catLabel)}</span>
+        <span class="pred-pill">초기 참고 확률</span>
+        ${pos ? `<span class="pred-myflag">내 예측 · ${pos.side === 'yes' ? '✅ YES' : '❌ NO'} · ${fmtP(pos.amount)}</span>` : ''}
+      </div>
+      <h3 class="pred-q">${esc(q.title)}</h3>
+      <p class="pred-desc">${esc(q.detail)}</p>
+      <div class="pred-gauge">
+        <div class="pred-bar" role="img" aria-label="YES ${yes}% 대 NO ${no}%"><span class="pred-yes-fill" style="width:${yes}%"></span><span class="pred-no-fill" style="width:${no}%"></span></div>
+        <div class="pred-pcts"><span class="pred-yes-pct">YES <b>${yes}%</b></span><span class="pred-no-pct">NO <b>${no}%</b></span></div>
+        <p class="pred-base">초기 참고 ${q.base}%${shifted ? ` → 내 예측 반영 ${yes}%` : ''}</p>
+      </div>`;
+    if (pos) {
+      html += `
+      <div class="pred-pos">
+        <span>내 예측 <strong>${pos.side === 'yes' ? '✅ YES' : '❌ NO'} · ${fmtP(pos.amount)}</strong></span>
+        <button type="button" class="pred-cancel" data-pact="cancel">취소 · ${fmtP(pos.amount)} 환급</button>
+      </div>
+      <div class="pred-rationale">
+        <h4>📘 출제 근거 · 복습 체크포인트</h4>
+        <p class="pred-why">${esc(q.rationale)}</p>
+        <p class="pred-law"><strong>핵심 조문 1줄</strong>${esc(q.keyLaw)}</p>
+        <ul class="pred-checks">${q.checks.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+        <button type="button" class="btn btn-ghost btn-sm pred-review-btn" data-pact="review">이 주제 핵심 체크 →</button>
+      </div>`;
+    } else {
+      html += `
+      <div class="pred-actions">
+        <button type="button" class="pred-vote pred-vote-yes" data-pact="vote" data-side="yes">✅ YES · ${yes}%</button>
+        <button type="button" class="pred-vote pred-vote-no" data-pact="vote" data-side="no">❌ NO · ${no}%</button>
+      </div>
+      <p class="pred-lock">🔒 예측에 참여하면 출제 근거와 복습 체크포인트가 열려요</p>`;
+    }
+    html += `</article>`;
+    return html;
+  }
+
+  function renderPredict() {
+    const pr = state.predict;
+    const pts = $('#predPoints');
+    if (pts) pts.textContent = fmtP(pr.points);
+    const t = predTier(pr.made);
+    const tier = $('#predTier');
+    if (tier) tier.textContent = `${t.ico} ${t.name}`;
+    const next = $('#predTierNext');
+    if (next) {
+      const nx = PRED_TIERS[predTierIndex(pr.made) + 1];
+      if (!nx) next.textContent = '최고 배지 달성! 2027 시험 당일까지 감각 유지 🏆';
+      else next.textContent = `${Math.max(0, nx.min - pr.made)}건 더 예측하면 ‘${nx.name}’ ${nx.ico}`;
+    }
+    const cheer = $('#predCheer');
+    if (cheer) {
+      const done = !!pr.cheer[todayKey()];
+      cheer.disabled = done;
+      cheer.textContent = done ? '✅ 오늘 응원 완료 (+50 P)' : '🎁 오늘의 응원 체크 +50 P';
+    }
+    renderPredFilters();
+    const list = $('#predList');
+    if (!list) return;
+    const mine = pr.positions.length;
+    const shown = PREDICTIONS.filter(q => {
+      if (predFilter === 'mine') return !!predPositionsFor(q.id).length;
+      if (predFilter === 'all') return true;
+      return q.cat === predFilter;
+    });
+    const cnt = $('#predCount');
+    if (cnt) cnt.textContent = `예측 ${shown.length} / 전체 ${PREDICTIONS.length} · 내 예측 ${mine}건 · 참여 누적 ${pr.made}건`;
+    if (!shown.length) {
+      list.innerHTML = predFilter === 'mine'
+        ? '<div class="empty-card"><strong>아직 내 예측이 없어요</strong>마음이 가는 카드에서 YES 또는 NO를 골라 첫 예측을 남겨보세요. 1,000 P가 준비돼 있어요.</div>'
+        : '<div class="empty-card"><strong>이 과목의 예측이 없어요</strong>다른 과목 필터를 골라 보세요.</div>';
+      return;
+    }
+    list.innerHTML = shown.map(renderPredCard).join('');
+  }
+
+  function predCheer() {
+    const k = todayKey();
+    if (state.predict.cheer[k]) { toast('오늘 응원 체크는 이미 받았어요 — 내일 또 받아요 🎁'); return; }
+    state.predict.cheer[k] = true;
+    state.predict.points += PRED_CHEER_POINTS;
+    save();
+    renderPredict();
+    toast(`오늘의 응원 체크 완료! +${PRED_CHEER_POINTS} P 받았어요 🎁`);
+  }
+
+  function refreshPredModal() {
+    if (!predPending) return;
+    const bal = state.predict.points;
+    const balEl = $('#predModalBal');
+    if (balEl) balEl.textContent = fmtP(bal);
+    if (predPending.amount == null) {
+      const pref = [50, 25, 10, 100].find(a => a <= bal);
+      predPending.amount = pref != null ? pref : null;
+    }
+    const stakeWrap = $('#predStakes');
+    if (stakeWrap) {
+      $$('.pred-stake', stakeWrap).forEach(b => {
+        const amt = Number(b.dataset.amount);
+        const can = amt <= bal;
+        b.disabled = !can;
+        const on = predPending.amount === amt && can;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', String(on));
+      });
+    }
+    const confirm = $('#predConfirm');
+    if (confirm) confirm.disabled = !(predPending.amount && predPending.amount <= bal);
+    const note = $('#predModalNote');
+    if (note) {
+      note.textContent = bal < 10
+        ? '포인트가 부족해요. ‘오늘의 응원 체크’로 +50 P를 받거나 내 예측을 취소해 환급받아요.'
+        : '확정하면 포인트가 차감되고 출제 근거·복습 체크포인트가 열려요. 결과 확정 전까지 미정산이며, 언제든 취소·환급할 수 있어요.';
+    }
+  }
+
+  function openPredModal(qid, side) {
+    const q = PREDICTIONS.find(x => x.id === qid);
+    if (!q) return;
+    if (predPositionsFor(qid).length) { toast('이미 참여한 예측이에요. 먼저 취소하면 다시 고를 수 있어요'); return; }
+    const modal = $('#predModal');
+    if (!modal) return;
+    predPending = { id: qid, side, amount: null };
+    const sideEl = $('#predModalSide');
+    if (sideEl) {
+      sideEl.textContent = side === 'yes' ? '✅ YES 예측' : '❌ NO 예측';
+      sideEl.className = 'pred-modal-side ' + (side === 'yes' ? 'is-yes' : 'is-no');
+    }
+    const title = $('#predModalTitle');
+    if (title) title.textContent = q.title;
+    refreshPredModal();
+    modal.hidden = false;
+    document.body.classList.add('pred-modal-open');
+    const first = modal.querySelector('.pred-stake:not(:disabled)');
+    if (first) first.focus();
+  }
+
+  function closePredModal() {
+    const modal = $('#predModal');
+    if (modal) modal.hidden = true;
+    document.body.classList.remove('pred-modal-open');
+    predPending = null;
+  }
+
+  function confirmPrediction() {
+    if (!predPending) return;
+    const q = PREDICTIONS.find(x => x.id === predPending.id);
+    const amt = predPending.amount;
+    if (!q) { closePredModal(); return; }
+    if (!amt) { toast('걸 가상 포인트를 골라 주세요'); return; }
+    if (predPositionsFor(q.id).length) { closePredModal(); toast('이미 참여한 예측이에요'); return; }
+    if (amt > state.predict.points) { toast('포인트가 부족해요'); refreshPredModal(); return; }
+    const side = predPending.side;
+    const beforeTier = predTierIndex(state.predict.made);
+    state.predict.points -= amt;
+    state.predict.positions.push({ id: q.id, side, amount: amt, at: Date.now() });
+    state.predict.made += 1;
+    save();
+    closePredModal();
+    renderPredict();
+    const afterTier = predTierIndex(state.predict.made);
+    let msg = `${side === 'yes' ? '✅ YES' : '❌ NO'} · ${fmtP(amt)} 예측 완료! 출제 근거가 열렸어요`;
+    if (afterTier > beforeTier) msg += ` · 배지 획득 ${PRED_TIERS[afterTier].ico} ${PRED_TIERS[afterTier].name}`;
+    toast(msg, 3400);
+  }
+
+  function cancelPrediction(qid) {
+    const idx = state.predict.positions.findIndex(p => p.id === qid);
+    if (idx < 0) return;
+    const pos = state.predict.positions[idx];
+    state.predict.positions.splice(idx, 1);
+    state.predict.points += pos.amount;
+    save();
+    renderPredict();
+    toast(`예측을 취소했어요 · ${fmtP(pos.amount)} 환급 완료`);
+  }
+
+  function flashEl(el) {
+    if (!el) return;
+    el.classList.remove('is-flash');
+    void el.offsetWidth;
+    el.classList.add('is-flash');
+    setTimeout(() => el.classList.remove('is-flash'), 2400);
+  }
+
+  function goPredReview(qid) {
+    const q = PREDICTIONS.find(x => x.id === qid);
+    if (!q || !q.review) return;
+    const rv = q.review;
+    if (rv.assembly) {
+      if (state.track !== 'assembly' && state.track !== 'all') { state.track = 'all'; save(); renderTrack(); renderSubjects(); }
+      activateTab('subjects');
+      setTimeout(() => { const el = $('#assemblyCard'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); flashEl(el); } }, 80);
+      toast('📍 국회 8급 고유 주의사항으로 이동했어요');
+      return;
+    }
+    if (!visibleSubjects().some(s => s.id === rv.subject)) {
+      state.track = 'all';
+      save();
+      renderTrack();
+      renderSubjects();
+    }
+    activateTab('subjects');
+    setTimeout(() => {
+      const row = document.querySelector(`.unit-row[data-subject="${rv.subject}"][data-unit="${rv.unit}"]`);
+      if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); flashEl(row); }
+    }, 80);
+    toast(`📍 ${rv.label || '해당 단원'}으로 이동했어요`);
+  }
+
   /* ---------- 백업 · 복원 · 초기화 ---------- */
   function exportData() {
     const payload = { app: 'gosi7', version: 1, exportedAt: new Date().toISOString(), state };
@@ -963,6 +1442,7 @@
         merged.sessions = incoming.sessions && typeof incoming.sessions === 'object' ? incoming.sessions : {};
         merged.care = incoming.care && typeof incoming.care === 'object' ? incoming.care : {};
         merged.careCelebrated = incoming.careCelebrated && typeof incoming.careCelebrated === 'object' ? incoming.careCelebrated : {};
+        merged.predict = normalizePredict(incoming.predict);
         if (!TIMER_DUR[merged.timer.mode]) merged.timer.mode = 'focus';
         if (typeof merged.timer.remaining !== 'number' || !isFinite(merged.timer.remaining)) merged.timer.remaining = TIMER_DUR[merged.timer.mode];
         if (!['all', 'national', 'local', 'assembly'].includes(merged.track)) merged.track = 'all';
@@ -1019,6 +1499,7 @@
     try { history.replaceState(null, '', `#${valid}`); } catch (e) { /* 무시 */ }
     if (!opts.noScroll) window.scrollTo(0, 0);
     if (valid === 'home') { renderStats(); renderTimer(); renderCare(); }
+    if (valid === 'predict') renderPredict();
     if (valid === 'notes') renderNotes();
   }
 
@@ -1033,6 +1514,7 @@
     renderStats();
     renderTimer();
     renderCare();
+    renderPredict();
   }
 
   function renderAll() {
@@ -1045,6 +1527,7 @@
     renderTrack();
     renderSubjects();
     renderNotes();
+    renderPredict();
   }
 
   /* ---------- 이벤트 ---------- */
@@ -1116,6 +1599,42 @@
     const nf = $('#noteFilter'); if (nf) nf.addEventListener('change', renderNotes);
     const ns = $('#noteSearch'); if (ns) ns.addEventListener('input', renderNotes);
     const nl = $('#noteList'); if (nl) nl.addEventListener('click', onNoteListClick);
+
+    const pf = $('#predFilters');
+    if (pf) pf.addEventListener('click', e => {
+      const b = e.target.closest('.pred-chip');
+      if (!b) return;
+      predFilter = b.getAttribute('data-pcat') || 'all';
+      renderPredict();
+    });
+    const pl = $('#predList');
+    if (pl) pl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-pact]');
+      if (!btn) return;
+      const card = btn.closest('.pred-card');
+      if (!card) return;
+      const qid = card.getAttribute('data-id');
+      const act = btn.getAttribute('data-pact');
+      if (act === 'vote') openPredModal(qid, btn.getAttribute('data-side'));
+      else if (act === 'cancel') cancelPrediction(qid);
+      else if (act === 'review') goPredReview(qid);
+    });
+    const pch = $('#predCheer'); if (pch) pch.addEventListener('click', predCheer);
+    const pmodal = $('#predModal');
+    if (pmodal) {
+      pmodal.addEventListener('click', e => {
+        if (e.target.closest('[data-pred-close]')) { closePredModal(); return; }
+        const st = e.target.closest('.pred-stake');
+        if (st && !st.disabled && predPending) {
+          predPending.amount = Number(st.dataset.amount);
+          refreshPredModal();
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !pmodal.hidden) closePredModal();
+      });
+    }
+    const pconf = $('#predConfirm'); if (pconf) pconf.addEventListener('click', confirmPrediction);
 
     const ex = $('#exportBtn'); if (ex) ex.addEventListener('click', exportData);
     const imp = $('#importFile'); if (imp) imp.addEventListener('change', onImportFile);

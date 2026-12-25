@@ -51,14 +51,17 @@
   <button type="button" class="tab is-active" id="tab-home" data-tab="home" role="tab" aria-selected="true" aria-controls="panel-home" tabindex="0">
     <span class="tab-ico" aria-hidden="true">🏠</span><span class="tab-label">오늘</span>
   </button>
-  <button type="button" class="tab" id="tab-subjects" data-tab="subjects" role="tab" aria-selected="false" aria-controls="panel-subjects" tabindex="-1">
-    <span class="tab-ico" aria-hidden="true">📚</span><span class="tab-label">과목·체크</span>
+  <button type="button" class="tab" id="tab-subjects" data-tab="subjects" role="tab" aria-selected="false" aria-controls="panel-subjects" tabindex="-1" aria-label="과목·체크">
+    <span class="tab-ico" aria-hidden="true">📚</span><span class="tab-label">과목</span>
   </button>
-  <button type="button" class="tab" id="tab-notes" data-tab="notes" role="tab" aria-selected="false" aria-controls="panel-notes" tabindex="-1">
-    <span class="tab-ico" aria-hidden="true">📝</span><span class="tab-label">오답노트</span>
+  <button type="button" class="tab" id="tab-predict" data-tab="predict" role="tab" aria-selected="false" aria-controls="panel-predict" tabindex="-1" aria-label="2027 출제 확률 예측">
+    <span class="tab-ico" aria-hidden="true">🎯</span><span class="tab-label">예측</span>
   </button>
-  <button type="button" class="tab" id="tab-info" data-tab="info" role="tab" aria-selected="false" aria-controls="panel-info" tabindex="-1">
-    <span class="tab-ico" aria-hidden="true">🔗</span><span class="tab-label">자료·일정</span>
+  <button type="button" class="tab" id="tab-notes" data-tab="notes" role="tab" aria-selected="false" aria-controls="panel-notes" tabindex="-1" aria-label="오답노트">
+    <span class="tab-ico" aria-hidden="true">📝</span><span class="tab-label">오답</span>
+  </button>
+  <button type="button" class="tab" id="tab-info" data-tab="info" role="tab" aria-selected="false" aria-controls="panel-info" tabindex="-1" aria-label="자료·일정">
+    <span class="tab-ico" aria-hidden="true">🔗</span><span class="tab-label">자료</span>
   </button>
 </nav>
 
@@ -290,6 +293,38 @@
     <div id="subjectList" class="subject-list"></div>
   </section>
 
+  <!-- ============================ 2027 출제 확률 예측 보드 ============================ -->
+  <section id="panel-predict" class="panel" data-panel="predict" role="tabpanel" aria-labelledby="tab-predict" hidden>
+    <div class="panel-head">
+      <h2>🎯 2027 출제 확률 예측 보드</h2>
+      <p>2027 시험에서 나올 법한 포인트에 <strong>YES · NO</strong>로 내 예측을 남겨보세요. 포인트는 학습 감각을 깨우는 무료 놀이용이에요.</p>
+    </div>
+
+    <section class="card pred-hero" aria-label="예측 보드 안내">
+      <p class="pred-safety"><span aria-hidden="true">🎈</span><span>무료 가상 포인트 · 환전/베팅 없음 (합격 감각 놀이)</span></p>
+      <div class="pred-bal-row">
+        <div class="pred-bal">
+          <span class="pred-bal-label">내 가상 포인트</span>
+          <strong class="pred-bal-value" id="predPoints">1,000 P</strong>
+        </div>
+        <button type="button" id="predCheer" class="btn btn-ghost btn-sm pred-cheer">🎁 오늘의 응원 체크 +50 P</button>
+      </div>
+      <div class="pred-tier-row">
+        <span class="pred-tier" id="predTier">🌱 예측 시작 전</span>
+        <span class="pred-tier-next" id="predTierNext">첫 예측을 남기면 ‘입문 예언자’ 배지!</span>
+      </div>
+      <p class="pred-explain">
+        최초 진입 시 <strong>1,000 P</strong>를 무료로 드려요. 예측 1건마다 <strong>10 · 25 · 50 · 100 P</strong>를 걸어 YES/NO를 고르면 출제 근거와 복습 체크포인트가 바로 열려요.
+        결과가 확정되기 전까지 포인트는 <strong>미정산</strong> 상태로 남고, <strong>내 예측</strong>에서 언제든 취소·전액 환급할 수 있어요. 하루 1번 응원 체크로 <strong>+50 P</strong>도 받아요.
+      </p>
+      <p class="pred-fine">확률은 출제 중요도와 최근 개정 이슈를 바탕으로 한 <strong>초기 참고 확률</strong>이며, 실제 출제 예측이나 투자·베팅 상품이 아니에요. 확률 변화는 이 브라우저에 남긴 내 예측만 반영한 로컬 참고치예요. 모든 기록은 이 브라우저에만 저장돼요.</p>
+    </section>
+
+    <div class="pred-filters" id="predFilters" role="group" aria-label="예측 과목 필터"></div>
+    <p class="pred-count" id="predCount" aria-live="polite">예측 12개</p>
+    <div id="predList" class="pred-list"></div>
+  </section>
+
   <!-- ============================ 오답노트 ============================ -->
   <section id="panel-notes" class="panel" data-panel="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
     <div class="panel-head">
@@ -504,6 +539,28 @@
   <p>💜 혼자 버티는 시간이 헛되지 않아요 · 100% 무료 · 광고·결제·후원 없음</p>
   <p>모든 기록은 이 브라우저에만 저장돼요 · 서버 전송 0건</p>
 </footer>
+
+<div class="pred-modal" id="predModal" hidden>
+  <div class="pred-modal-back" data-pred-close></div>
+  <div class="pred-modal-card" role="dialog" aria-modal="true" aria-labelledby="predModalTitle">
+    <button type="button" class="pred-modal-x" data-pred-close aria-label="닫기">✕</button>
+    <span class="pred-modal-side" id="predModalSide">YES 예측</span>
+    <h3 id="predModalTitle">예측</h3>
+    <p class="pred-modal-bal">내 가상 포인트 <strong id="predModalBal">1,000 P</strong></p>
+    <p class="pred-modal-label" id="predStakeLabel">걸 가상 포인트를 골라요 (10~100 P)</p>
+    <div class="pred-stakes" id="predStakes" role="radiogroup" aria-label="가상 포인트 선택">
+      <button type="button" class="pred-stake" role="radio" aria-checked="false" data-amount="10">10 P</button>
+      <button type="button" class="pred-stake" role="radio" aria-checked="false" data-amount="25">25 P</button>
+      <button type="button" class="pred-stake" role="radio" aria-checked="false" data-amount="50">50 P</button>
+      <button type="button" class="pred-stake" role="radio" aria-checked="false" data-amount="100">100 P</button>
+    </div>
+    <p class="pred-modal-note" id="predModalNote">확정하면 포인트가 차감되고 출제 근거·복습 체크포인트가 열려요. 결과 확정 전까지 미정산이며, 언제든 취소·환급할 수 있어요.</p>
+    <div class="pred-modal-actions">
+      <button type="button" class="btn btn-ghost" data-pred-close>취소</button>
+      <button type="button" class="btn btn-primary" id="predConfirm">예측 확정</button>
+    </div>
+  </div>
+</div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <noscript><p class="noscript">이 앱은 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
