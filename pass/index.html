@@ -851,6 +851,148 @@ a.pst-banner{text-decoration:none}
 /* 설치 배너가 떠 있는 동안에는 콘텐츠 하단 여백을 넓혀 푸터·고지 문구가 배너에 가리지 않게 한다 */
 body.pwa-shown.with-nav .wrap{padding-bottom:calc(var(--navh) + 146px + env(safe-area-inset-bottom))}
 @media (max-width:360px){.pwa-in-tx b{font-size:11.5px}.pwa-in-tx small{font-size:9px}}
+
+/* =====================================================================
+   🔑 공인중개사 PASS 관리자 모드 · 🔓 유료 콘텐츠 열기 (고객 수강 코드) — 2026-12-25
+   ===================================================================== */
+/* 하단 고정 도구 바(pst-dock · bottom 78px)가 푸터 맨 아래를 가리지 않도록 44px 여유를 둔다 */
+.footer-adm{display:flex;justify-content:flex-end;margin-top:10px;margin-bottom:44px;position:relative;z-index:1}
+.admkey{appearance:none;font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.01em;color:#f4e7bf;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.42);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer;line-height:1.2;-webkit-tap-highlight-color:transparent}
+.admkey:hover{background:rgba(212,175,55,.2)}
+.admkey:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.admkey.on{background:linear-gradient(145deg,#f7e2ae,#d4af37 62%,#bf9b33);color:#2a2306;border-color:#b8962b}
+
+/* ---------- 고객용 🔓 유료 콘텐츠 열기 (수강 코드) — #paidPriceBanner 바로 아래 ---------- */
+.plk-wrap{margin:8px 12px 0;position:relative;z-index:1}
+.plk-fold{border-radius:16px;border:1.5px dashed rgba(184,138,30,.62);background:var(--paper);padding:0 12px;box-shadow:var(--shadow);color:var(--em-900)}
+.plk-fold summary{cursor:pointer;list-style:none;padding:12px 0;font-size:12.5px;font-weight:900;color:var(--em-900);line-height:1.35;word-break:keep-all}
+.plk-fold summary::-webkit-details-marker{display:none}
+.plk-fold summary::before{content:"▸ ";color:var(--gold-2)}
+.plk-fold[open] summary::before{content:"▾ "}
+.plk-fold summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+.plk-in{padding:0 0 12px}
+.plk-desc{margin:0 0 8px;font-size:11.5px;font-weight:700;line-height:1.55;color:var(--muted);word-break:keep-all}
+.plk-desc b{color:var(--em-800)}
+.plk-row{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch}
+.plk-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.plk-inp{flex:1 1 150px;min-width:0;font-family:inherit;font-size:14px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:10px 11px;border-radius:10px;border:1.5px solid var(--gold-line);background:#fff;color:var(--em-800)}
+.plk-inp:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.25)}
+.plk-inp::placeholder{color:#9aa8a2;font-weight:700;letter-spacing:.03em}
+.plk-btn{flex:0 0 auto;font-family:inherit;font-size:12.5px;font-weight:900;padding:10px 13px;min-height:44px;border-radius:10px;border:1px solid #b8962b;background:linear-gradient(145deg,#f7e2ae,#d4af37 62%,#bf9b33);color:#2a2306;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.plk-btn:active{transform:translateY(1px)}
+.plk-btn:focus-visible{outline:2px solid var(--em-800);outline-offset:2px}
+.plk-msg{min-height:15px;margin:6px 0 0;font-size:11.3px;font-weight:800;line-height:1.5;color:var(--ok);word-break:keep-all}
+.plk-msg.err{color:var(--bad)}
+.plk-open{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;padding:9px 11px;border-radius:12px;background:linear-gradient(135deg,#0a2d27,#145247);border:1px solid rgba(212,175,55,.6)}
+.plk-open-txt{font-size:12px;font-weight:900;color:#bff0d9;line-height:1.45;word-break:keep-all}
+.plk-lock{flex:0 0 auto;font-family:inherit;font-size:11px;font-weight:900;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#f4e7bf;cursor:pointer;white-space:nowrap}
+.plu-box{margin-top:8px;padding:12px 12px 11px;border-radius:16px;background:var(--paper);border:1.5px solid var(--gold);color:var(--ink);box-shadow:var(--shadow)}
+.plu-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.plu-badge{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:3px 10px;background:var(--em-800);color:var(--gold-soft);line-height:1.4}
+.plu-until{font-size:11px;font-weight:900;color:var(--em-800)}
+.plu-title{margin:8px 0 0;font-size:14.5px;font-weight:900;color:var(--em-900);letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.plu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}
+.plu-card{border:1px solid var(--line);border-radius:12px;padding:9px 9px 8px;background:var(--paper-2);min-width:0}
+.plu-k{font-size:10.8px;font-weight:900;color:var(--em-800);line-height:1.35;word-break:keep-all}
+.plu-v{margin-top:3px;font-size:15px;font-weight:900;color:var(--em-800);line-height:1.2;white-space:nowrap}
+.plu-n{margin:4px 0 0;font-size:10.4px;font-weight:700;color:var(--muted);line-height:1.5;word-break:keep-all}
+.plu-chk{margin-top:9px;padding-top:9px;border-top:1px dashed var(--gold-line)}
+.plu-list{margin:6px 0 0;padding-left:0;list-style:none;font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.6}
+.plu-list li{word-break:keep-all;margin-top:4px}
+.plu-list label{display:flex;align-items:flex-start;gap:6px;cursor:pointer}
+.plu-list input[type="checkbox"]{flex:0 0 auto;width:16px;height:16px;margin:2px 0 0;accent-color:var(--em-700);cursor:pointer}
+.plu-list input:checked + span{color:var(--muted);text-decoration:line-through}
+.plu-note{margin:8px 0 0;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.55;word-break:keep-all}
+@media(max-width:560px){.plu-grid{grid-template-columns:1fr}}
+
+/* ---------- 🔑 관리자 모달 (PIN · 고객관리 · 수강 코드) ---------- */
+.uadm-ov{position:fixed;inset:0;z-index:10080;background:rgba(8,25,21,.82);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);padding:10px;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center}
+.uadm-ov[hidden]{display:none!important}
+.uadm-box{width:100%;max-width:600px;margin:6px auto 24px;background:#FFFDF7;border:2px solid #D4AF37;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.48);color:#1B241F}
+.uadm-head{position:relative;padding:15px 48px 14px 16px;background:radial-gradient(320px 140px at 100% 0%,rgba(212,175,55,.30),transparent 70%),linear-gradient(145deg,#0B322B,#14503F 68%,#1C6355);color:#fff}
+.uadm-kicker{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.04em;color:#F3D878;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:3px 9px;margin-bottom:6px;background:rgba(212,175,55,.16)}
+.uadm-head h2{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.uadm-head p{margin:4px 0 0;font-size:11.3px;color:#C7DBD1;line-height:1.5}
+.uadm-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.36);color:#fff;font-size:15px;font-weight:900;line-height:1;cursor:pointer}
+.uadm-body{padding:12px 12px 16px}
+.uadm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.uadm-stat{font-size:11.5px;font-weight:800;color:#4B5347}
+.uadm-stat b{color:#0D3B34}
+.uadm-btn{font-family:inherit;font-size:12px;font-weight:900;border-radius:10px;padding:9px 11px;cursor:pointer;border:1px solid #C9B885;background:#fff;color:#143A31;white-space:nowrap}
+.uadm-btn.gold{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-color:#B8962B;color:#2A2306}
+.uadm-btn.dark{background:#0D3B34;border-color:#0D3B34;color:#F3D878}
+.uadm-btn.danger{background:#fff;border-color:#E0B4AE;color:#A8433C}
+.uadm-btn.sm{padding:6px 9px;font-size:11px;border-radius:8px}
+.uadm-btn:disabled{opacity:.35;cursor:default}
+.uadm-form{border:1px solid #E1D7BE;border-radius:13px;padding:11px;background:#FBF7EE;margin-bottom:12px}
+.uadm-form .uadm-form{margin-bottom:0}
+.uadm-form-h{font-size:12.5px;font-weight:900;color:#0D3B34;margin-bottom:8px}
+.uadm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.uadm-f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.uadm-f.full{grid-column:1 / -1}
+.uadm-f span{font-size:10.5px;font-weight:900;color:#4B5347}
+.uadm-f em{font-style:normal;color:#C85A53}
+.uadm-f input,.uadm-f select{width:100%;min-width:0;font-family:inherit;font-size:13px;font-weight:700;padding:9px 10px;border-radius:9px;border:1px solid #D6CCB4;background:#fff;color:#143A31;min-height:40px}
+.uadm-f input:focus,.uadm-f select:focus{outline:none;border-color:#B8962B;box-shadow:0 0 0 3px rgba(212,175,55,.22)}
+.uadm-msg{min-height:16px;margin:7px 0 0;font-size:11.2px;font-weight:800;color:#0f766e;word-break:keep-all}
+.uadm-msg.err{color:#A8433C}
+.uadm-form-btns{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.uadm-note{margin:9px 0 0;font-size:10.4px;font-weight:600;color:#7A7568;line-height:1.55;word-break:keep-all}
+.uadm-note b{color:#0f3d2e}
+.uadm-pinbox{width:100%;max-width:340px;margin:14vh auto 0;background:#FFFDF7;border:2px solid #D4AF37;border-radius:18px;padding:16px;box-shadow:0 26px 60px rgba(0,0,0,.48);color:#1B241F}
+.uadm-pinhead{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:900;color:#0D3B34}
+.uadm-pinhead button{border:0;background:none;font-size:17px;color:#8A8477;cursor:pointer;padding:2px 6px}
+.uadm-pinbox p{margin:8px 0 0;font-size:11.5px;font-weight:700;color:#5F6A62;line-height:1.5}
+.uadm-pin{width:100%;margin-top:9px;text-align:center;letter-spacing:.5em;font-size:21px;font-weight:900;padding:10px 8px 10px 14px;border-radius:11px;border:1.5px solid #C9B885;background:#fff;color:#143A31;font-family:inherit}
+.uadm-pin:focus{outline:none;border-color:#B8962B;box-shadow:0 0 0 3px rgba(212,175,55,.24)}
+.uadm-pinerr{min-height:16px;color:#A8433C!important;font-weight:800!important;margin-top:5px!important}
+.uadm-pinbtns{display:flex;gap:7px;margin-top:7px}
+.uadm-pinbtns button{flex:1;padding:11px 8px;border-radius:10px;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;border:1px solid #C9B885;background:#fff;color:#143A31}
+.uadm-pinbtns button.gold{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-color:#B8962B;color:#2A2306}
+
+.adm-card{border:1.5px solid #D4AF37;border-radius:14px;padding:11px 11px 10px;background:linear-gradient(180deg,#FFFBF0,#FFFDF7);margin-bottom:12px}
+.adm-kicker{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.02em;color:#7A5B12;background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:2px 8px;line-height:1.4}
+.adm-card h3{margin:5px 0 0;font-size:15.5px;font-weight:900;color:#0D3B34;letter-spacing:-.03em;line-height:1.3}
+.adm-sum{margin-top:9px;padding:8px 10px;border-radius:10px;background:#0D3B34;color:#F3D878;font-size:11.8px;font-weight:900;line-height:1.5;word-break:keep-all;font-variant-numeric:tabular-nums}
+.adm-msg{min-height:15px;margin:6px 0 0;font-size:11px;font-weight:800;color:#0f766e;word-break:keep-all}
+.adm-msg.err{color:#A8433C}
+.adm-list{display:grid;gap:6px;margin-top:4px}
+.adm-row{display:flex;gap:8px;align-items:flex-start;border:1px solid #E7DEC8;border-radius:11px;padding:8px 9px;background:#fff}
+.adm-row.exp{background:#F5F2EA}
+.adm-rowmain{flex:1 1 auto;min-width:0}
+.adm-rowtop{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.adm-name{font-size:13px;font-weight:900;color:#143A31;letter-spacing:-.02em;word-break:keep-all}
+.adm-badge{font-size:10px;font-weight:900;border-radius:999px;padding:2px 8px;line-height:1.4;white-space:nowrap}
+.adm-badge.ok{background:#E3F3EE;color:#0f766e}
+.adm-badge.warn{background:#FFF0CC;color:#8a5a00}
+.adm-badge.bad{background:#F1E5E3;color:#A8433C}
+.adm-prod{font-size:10.8px;font-weight:900;color:#0D3B34;background:#F3EEE0;border:1px solid #E4DCC8;border-radius:7px;padding:1px 6px;line-height:1.5;word-break:keep-all}
+.adm-code{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;font-weight:900;color:#0D3B34;letter-spacing:.04em;background:#fff;border:1px solid #E4DCC8;border-radius:7px;padding:2px 7px}
+.adm-meta{margin-top:3px;font-size:11px;font-weight:700;color:#5F6A62;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.adm-memo{margin-top:2px;font-size:11px;font-weight:700;color:#33423C;line-height:1.5;word-break:keep-all}
+.adm-rowbtns{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
+.adm-empty{margin:2px 0 0;padding:9px 10px;border:1px dashed #D8CDB2;border-radius:10px;font-size:11.2px;font-weight:700;color:#7A7568;line-height:1.55;word-break:keep-all;background:#FBF7EE}
+.adm-tgl{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:9px;padding:9px 10px;border:1px solid #E1D7BE;border-radius:11px;background:#FBF7EE}
+.adm-tgl-txt{min-width:0}
+.adm-tgl-txt b{display:block;font-size:12.5px;font-weight:900;color:#0D3B34;line-height:1.35}
+.adm-tgl-txt span{display:block;margin-top:2px;font-size:10.8px;font-weight:700;color:#5F6A62;line-height:1.45;word-break:keep-all}
+.adm-switch{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:5px 10px 5px 5px;border-radius:999px;border:1.5px solid #C9B885;background:#fff;color:#4B5347;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.adm-switch .adm-sw-knob{display:block;width:26px;height:26px;border-radius:50%;background:#D8CDB2}
+.adm-switch.on{background:#0D3B34;border-color:#0D3B34;color:#F3D878}
+.adm-switch.on .adm-sw-knob{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33)}
+.adm-secnote{margin:9px 0 0;padding:8px 10px;border-radius:10px;background:#F3EEE0;border:1px solid #E4DCC8;font-size:10.6px;font-weight:700;color:#5F6A62;line-height:1.55;word-break:keep-all}
+.adm-note{margin:9px 0 0;font-size:10.4px;font-weight:700;color:#7A7568;line-height:1.55;word-break:keep-all}
+.adm-note b{color:#0D3B34}
+.adm-apps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.adm-apps a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-size:11.8px;font-weight:900;line-height:1.3;min-height:44px;padding:10px 7px;border-radius:10px;border:1px solid #C9B885;background:#fff;color:#143A31;word-break:keep-all}
+.adm-apps a.main{background:#0D3B34;border-color:#0D3B34;color:#F3D878}
+@media(max-width:430px){
+  .uadm-grid{grid-template-columns:1fr}
+  .uadm-head h2{font-size:16px}
+  .adm-row{flex-direction:column}
+  .adm-rowbtns{flex-direction:row;width:100%}
+  .adm-rowbtns .uadm-btn{flex:1 1 auto;text-align:center}
+}
 </style>
 <!-- 🛡️ 기출 PASS 공용 보안 가드 (2026-12-24) — 복사·드래그·단축키 차단, 공식 [복사] 버튼 정상 허용, 인쇄 워터마크 -->
 <link rel="stylesheet" href="assets/pass-shield.css?v=passshield1224">
@@ -887,6 +1029,115 @@ body.pwa-shown.with-nav .wrap{padding-bottom:calc(var(--navh) + 146px + env(safe
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
 <div id="payModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="payTitle"></div>
+<!-- ══════════ 🔑 공인중개사 PASS 관리자 모드 (PASSADM · 2026-12-25 · PIN 확인 후에만 열림) ══════════ -->
+<div id="passAdmPinOv" class="uadm-ov" hidden role="dialog" aria-modal="true" aria-label="관리자 PIN 확인">
+  <div class="uadm-pinbox">
+    <div class="uadm-pinhead"><span>🔐 관리자 확인</span><button type="button" id="passPinX" aria-label="닫기">✕</button></div>
+    <p>관리자 PIN 6자리를 입력해 주세요. (5회 틀리면 1분 잠금)</p>
+    <input id="passPinInput" class="uadm-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••" aria-label="관리자 PIN">
+    <p class="uadm-pinerr" id="passPinErr" role="alert"></p>
+    <div class="uadm-pinbtns">
+      <button type="button" id="passPinCancel">취소</button>
+      <button type="button" class="gold" id="passPinOk">잠금 해제</button>
+    </div>
+  </div>
+</div>
+
+<div id="passAdmOv" class="uadm-ov" hidden role="dialog" aria-modal="true" aria-labelledby="passAdmTitle">
+  <div class="uadm-box">
+    <div class="uadm-head">
+      <span class="uadm-kicker">🔑 관리자 모드 · 공인중개사 PASS</span>
+      <h2 id="passAdmTitle">공인중개사 PASS 관리자</h2>
+      <p>관리자 전용 화면입니다. ① 고객·구독 관리 ② 유료 콘텐츠 열기(수강 코드·잠금) ③ 왕365 핵심 앱 빠른 이동을 한곳에서 관리합니다. 일반 고객 화면에는 표시되지 않습니다.</p>
+      <button type="button" class="uadm-x" id="passAdmClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="uadm-body">
+      <!-- ① 고객·구독 관리 -->
+      <section class="adm-card" id="passAdmCustCard" aria-labelledby="passCustTitle">
+        <span class="adm-kicker">👥 관리자 전용 · 이 브라우저에만 저장</span>
+        <h3 id="passCustTitle">👥 고객·구독 관리</h3>
+        <div class="adm-sum" id="passCustSum" role="status" aria-live="polite">전체 0명 · 이용중 0명 · 만료임박(7일내) 0명</div>
+
+        <div class="uadm-form">
+          <div class="uadm-form-h">➕ 고객 등록</div>
+          <div class="uadm-grid">
+            <label class="uadm-f"><span>이름 <em>*</em></span><input id="passCustName" maxlength="30" autocomplete="off" placeholder="예 : 홍길동"></label>
+            <label class="uadm-f"><span>연락처</span><input id="passCustContact" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-XXXX-XXXX"></label>
+            <label class="uadm-f"><span>상품</span><select id="passCustProduct" class="uadm-sel" aria-label="고객 구독 상품">
+              <option value="m1">1차 월 3,900</option>
+              <option value="m2">2차 월 3,900</option>
+              <option value="mc">동차 월 5,900</option>
+              <option value="se">2027 시즌권 29,000</option>
+              <option value="pdf">요약집·모의고사 PDF 5,900</option>
+              <option value="book">합격기본서 PDF 12,900</option>
+            </select></label>
+            <label class="uadm-f"><span>입금 확인일</span><input id="passCustPaid" type="date"></label>
+            <label class="uadm-f"><span>만료일</span><input id="passCustExpire" type="date"></label>
+            <label class="uadm-f"><span>메모</span><input id="passCustMemo" maxlength="80" autocomplete="off" placeholder="예 : 입금자명 · 문의 채널"></label>
+          </div>
+          <p class="uadm-msg" id="passCustAddMsg" role="status" aria-live="polite"></p>
+          <div class="uadm-form-btns">
+            <button type="button" class="uadm-btn gold" id="passCustAdd">➕ 고객 등록</button>
+            <button type="button" class="uadm-btn dark" id="passCustTsv">📋 시트 붙여넣기 복사 (TSV)</button>
+          </div>
+        </div>
+        <p class="adm-msg" id="passCustMsg" role="status" aria-live="polite"></p>
+        <div class="adm-list" id="passCustList" aria-label="고객·구독 목록"></div>
+        <p class="adm-note">※ 고객 명단은 이 브라우저(localStorage · <b>pass.admin.customers.v1</b>)에만 저장되며 외부로 전송되지 않습니다. 다른 기기·직원과 공유하려면 [📋 시트 붙여넣기 복사 (TSV)]로 구글 시트에 붙여넣으세요.</p>
+      </section>
+
+      <!-- ② 유료 콘텐츠 열기 (수강 코드·잠금 관리) -->
+      <section class="adm-card" id="passAdmOpenCard" aria-labelledby="passOpenTitle">
+        <span class="adm-kicker">🔓 관리자 전용 · 수강 코드·잠금 관리</span>
+        <h3 id="passOpenTitle">🔓 유료 콘텐츠 열기 (수강 코드·잠금 관리)</h3>
+        <div class="adm-tgl">
+          <div class="adm-tgl-txt"><b>관리자 미리보기</b><span>이 브라우저에서 유료 콘텐츠를 즉시 열거나 잠급니다.</span></div>
+          <button type="button" class="adm-switch" id="passAdmPreview" role="switch" aria-checked="false" aria-label="관리자 미리보기 — 이 브라우저에서 유료 콘텐츠 열기 또는 잠금"><span class="adm-sw-knob" aria-hidden="true"></span><span class="adm-sw-txt" id="passAdmPreviewTxt">잠금</span></button>
+        </div>
+        <p class="adm-msg" id="passAdmPreviewMsg" role="status" aria-live="polite"></p>
+
+        <div class="uadm-form">
+          <div class="uadm-form-h">🎲 수강 코드 생성기 (CP-XXXX-XXXX)</div>
+          <div class="uadm-grid">
+            <label class="uadm-f"><span>상품</span><select id="passCodeProduct" class="uadm-sel" aria-label="수강 코드 상품">
+              <option value="m1">1차 월 3,900</option>
+              <option value="m2">2차 월 3,900</option>
+              <option value="mc">동차 월 5,900</option>
+              <option value="se">2027 시즌권 29,000</option>
+              <option value="pdf">요약집·모의고사 PDF 5,900</option>
+              <option value="book">합격기본서 PDF 12,900</option>
+            </select></label>
+            <label class="uadm-f"><span>만료일</span><input id="passCodeExpire" type="date"></label>
+          </div>
+          <p class="uadm-msg" id="passCodeMsg" role="status" aria-live="polite"></p>
+          <div class="uadm-form-btns">
+            <button type="button" class="uadm-btn gold" id="passCodeGen">🎲 코드 발급</button>
+          </div>
+        </div>
+        <div class="adm-list" id="passCodeList" aria-label="발급한 수강 코드 목록"></div>
+        <p class="adm-secnote">정적 웹페이지 특성상 실제 서버 인증이 아닌 브라우저 저장 방식입니다. 정식 자동 결제·기기별 보안 잠금은 네이버 프리미엄콘텐츠 또는 사업자 등록 후 서버/PG 연동으로 전환하세요.</p>
+      </section>
+
+      <!-- ③ 왕365 핵심 앱 빠른 이동 -->
+      <section class="adm-card" id="passAdmAppsCard" aria-labelledby="passAppsTitle">
+        <span class="adm-kicker">🧭 관리자 전용 · 원터치 이동</span>
+        <h3 id="passAppsTitle">🧭 왕365 핵심 앱 빠른 이동</h3>
+        <div class="adm-apps" id="passAdmApps" role="group" aria-label="왕365 핵심 앱 바로가기">
+          <a class="main" href="/sonhae/" target="_blank" rel="noopener">🌾 손해평가사 PASS</a>
+          <a href="/gosi7/" target="_blank" rel="noopener">🏛️ 공무원 PASS</a>
+          <a href="/" target="_blank" rel="noopener">🏠 왕365 홈</a>
+          <a href="/119/" target="_blank" rel="noopener">🚨 안심 365</a>
+        </div>
+      </section>
+
+      <div class="uadm-bar">
+        <span class="uadm-stat" id="passAdmStat">🔑 공인중개사 PASS 관리자 · PIN 확인됨</span>
+        <button type="button" class="uadm-btn sm" id="passAdmLock">🔒 관리자 잠금</button>
+      </div>
+      <p class="uadm-note">저장 위치 : 이 브라우저 localStorage(<b>pass.admin.customers.v1</b> · <b>pass.admin.codes.v1</b> · <b>pass.paid.unlock.v1</b>) — 서버로 전송되지 않습니다. 이 화면은 관리자 PIN 확인 후에만 열리며 일반 고객 화면에는 표시되지 않습니다. 관리자 PIN은 평문으로 저장하지 않습니다.</p>
+    </div>
+  </div>
+</div>
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="문제 이미지 확대">
   <div class="lightbox-tip">손가락으로 확대·스크롤할 수 있어요</div>
   <button class="lightbox-close" id="lightboxClose" aria-label="닫기">✕</button>
@@ -1143,7 +1394,7 @@ function funnelHTML(compact){
   }).join('');
   return '<div class="funnel-wrap'+(compact?' compact':'')+'"><div class="funnel-head"><span class="eyebrow">왕교수 생태계 4단계 퍼널</span><h2>'+(compact?'합격 후, 이 순서로 이어집니다':'시험합격 → 실무 안심 → 내 중개소 앱 → 분양 수익')+'</h2><p>합격에서 끝나지 않고 실무·앱·분양 파트너까지 자연스럽게 이어집니다.</p></div><div class="funnel">'+steps+'</div></div>';
 }
-function footerHTML(){
+function footerHTML(opt){
   const src = DB.exam && DB.exam.source ? DB.exam.source : {};
   const round = DB.exam ? DB.exam.round : 37;
   return '<footer class="footer">'+
@@ -1172,7 +1423,9 @@ function footerHTML(){
     '<a class="shopbn" href="https://wangpro.kr/shop/?src=pass" target="_blank" rel="noopener"><span class="shopbn-ico" aria-hidden="true">🛍️</span><span class="shopbn-tx"><b>왕교수 오늘의 인기템 · 직구 특가</b><small>왕프로 픽 쇼핑몰 · 오늘의 인기 상품</small></span><span class="shopbn-go" aria-hidden="true">보기 ›</span></a>'+
     '<div class="footer-links"><a class="footer-link" href="./mock.html">📝 2027 과목별 실전모의고사 10회</a><a class="footer-link" href="./units.html">📚 단원별 문제풀이</a><a class="footer-link" href="./mock2.html">🔥 2편 고난도 모의고사 10회</a><a class="footer-link" href="pdf/pass_textbook_re_basic_2026-12-24.pdf" target="_blank" rel="noopener">📖 기본서 1권 (54쪽 PDF)</a><a class="footer-link" href="./mnemonics.html">🧠 핵심 암기장</a><a class="footer-link" href="./predict.html">🎯 2027 출제 확률 예측</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a></div>'+
     '<div class="footer-src"><b>출처</b> · '+esc(src.exam || '한국산업인력공단(Q-Net) 제37회 공인중개사 시험 공개 기출문제')+' · '+esc(src.answer || '최종정답')+'<br>'+esc(src.license || '공공누리 제1유형(출처표시)')+' 이용. '+esc(src.note || '해설과 개정법령 정리는 왕교수가 작성했으며 한국산업인력공단과 무관합니다.')+'</div>'+
-    '<div class="footer-copy">© 2026 wangpro.kr/pass · 제'+round+'회 기준 · 개정법령 확인일 2026.12.20</div></footer>';
+    '<div class="footer-copy">© 2026 wangpro.kr/pass · 제'+round+'회 기준 · 개정법령 확인일 2026.12.20</div>'+
+    '<!-- 🔑 관리자 모드 진입 (2026-12-25) — PIN 확인 후 고객관리·유료 콘텐츠 열기 -->'+
+    '<div class="footer-adm"><button type="button" class="admkey" data-passadm="open"'+(window.PASS_ADMIN_ON?' on':'')+(opt&&opt.home?' id="passAdmBtn"':'')+' aria-label="관리자 모드 열기 — 고객관리 · 유료 콘텐츠 열기" title="관리자 모드">🔑 관리자</button></div></footer>';
 }
 
 /* ============ HOME ============ */
@@ -1425,6 +1678,7 @@ function renderHome(preserve){
   ) : '';
   body.innerHTML =
     paidPriceBannerHTML()+
+    paidUnlockHTML()+
     freeContentBannerHTML()+
     '<header class="topbar"><img class="seal-logo" src="logo-pass.svg?v=passlogo20261220" width="42" height="42" alt="기출 PASS 합격 엠블럼"><div><div class="brand-title">'+T.brand+'</div><div class="brand-sub">왕교수 · wangpro.kr/pass</div></div><div class="top-right"><a class="top-chip top-memo" href="./mnemonics.html" aria-label="핵심 암기장 열기">🧠 암기장</a><button type="button" class="top-chip top-pay" data-action="open-pay" aria-label="기출·개정해설 PDF 무료 다운로드">📥 무료PDF</button></div></header>'+bannerGridHTML+
     passSeriesHubHTML()+
@@ -1453,7 +1707,8 @@ function renderHome(preserve){
     dailyHTML()+
     '<section class="section" id="home-funnel">'+funnelHTML(false)+'</section>'+
     '<section class="section" id="home-passtalk">'+passTalkBannerHTML()+'</section>'+
-    footerHTML();
+    footerHTML({home:true});
+  if(window.PASS_PAID && window.PASS_PAID.render) window.PASS_PAID.render();
   if(!preserve) window.scrollTo(0, 0);
 }
 
@@ -2426,6 +2681,47 @@ function freeContentBannerHTML(){
     '<p class="fcb-note">먼저 무료로 충분히 풀어 보시고, 체계적 커리큘럼·PDF가 필요할 때만 유료 구독을 선택하세요.</p>' +
   '</section>';
 }
+/* ===== 🔓 유료 콘텐츠 열기 (고객용 · 수강 코드 입력 · 2026-12-25) — #paidPriceBanner 바로 아래 ===== */
+function paidUnlockHTML(){
+  return '<section class="plk-wrap" id="paidUnlockWrap" aria-label="유료 콘텐츠 열기 — 수강 코드 입력">' +
+    '<details class="plk-fold" id="paidUnlockFold">' +
+      '<summary>🔓 이미 결제하셨나요? 수강 코드 입력</summary>' +
+      '<div class="plk-in">' +
+        '<p class="plk-desc">입금 확인 후 안내받은 <b>수강 코드</b>(예: CP-AB12-CD34)를 입력하면 이 브라우저에서 유료 콘텐츠가 열립니다.</p>' +
+        '<div class="plk-row">' +
+          '<label class="plk-lab" for="paidCodeInput">수강 코드</label>' +
+          '<input type="text" class="plk-inp" id="paidCodeInput" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CP-XXXX-XXXX" aria-label="수강 코드 입력">' +
+          '<button type="button" class="plk-btn" id="paidCodeApply">🔓 유료 콘텐츠 열기</button>' +
+        '</div>' +
+        '<p class="plk-msg" id="paidCodeMsg" role="status" aria-live="polite"></p>' +
+      '</div>' +
+    '</details>' +
+    '<div class="plk-open" id="paidOpenBar" hidden>' +
+      '<span class="plk-open-txt" id="paidOpenTxt">✅ 유료 콘텐츠 열림</span>' +
+      '<button type="button" class="plk-lock" id="paidCodeLock">🔒 이 기기에서 잠금</button>' +
+    '</div>' +
+    '<section class="plu-box" id="passPaidUnlockedBox" hidden aria-label="유료 콘텐츠 열림 — 학습 자료 구성 안내">' +
+      '<div class="plu-head"><span class="plu-badge">🔓 유료 콘텐츠 열림</span><span class="plu-until" id="paidUnlockUntil"></span></div>' +
+      '<h3 class="plu-title">공인중개사 PASS 유료 구독 — 학습 자료 구성</h3>' +
+      '<div class="plu-grid">' +
+        '<div class="plu-card"><div class="plu-k">📘 합격요약집 PDF</div><div class="plu-v">권당 5,900원</div><p class="plu-n">1권 부동산학개론 54쪽 체계 — 2026 최신경향 · 문제별 p.XX 페이지 연동. 나머지 과목은 순차 오픈.</p></div>' +
+        '<div class="plu-card"><div class="plu-k">📝 실전모의고사 10회 PDF</div><div class="plu-v">20회 · 4,000문항</div><p class="plu-n">1편 10회(기본 2,000문항) + 2편 고난도 10회(2,000문항) — 과목별 40문항 · 정답 8-8-8-8-8 · 50분 타이머.</p></div>' +
+        '<div class="plu-card"><div class="plu-k">📖 합격기본서 PDF</div><div class="plu-v">54쪽 · 12,900원</div><p class="plu-n">「2026 제37회 최신경향 부동산학개론 기본서」 초판 1쇄 — 15개년 출제빈도 그래프 · 문제별 p.XX 연동.</p></div>' +
+      '</div>' +
+      '<div class="plu-chk">' +
+        '<div class="plu-k">✅ 학습 체크리스트</div>' +
+        '<ul class="plu-list">' +
+          '<li><label><input type="checkbox" data-paid-chk="book" disabled><span>합격기본서 1권 54쪽 1회독 — 출제빈도 높은 단원부터</span></label></li>' +
+          '<li><label><input type="checkbox" data-paid-chk="summary" disabled><span>합격요약집 1권 p.XX 페이지로 기출 문항 연결 복습</span></label></li>' +
+          '<li><label><input type="checkbox" data-paid-chk="mock" disabled><span>실전모의고사 1편 10회 — 50분 타이머로 풀고 오답노트 정리</span></label></li>' +
+          '<li><label><input type="checkbox" data-paid-chk="mock2" disabled><span>2편 고난도 모의고사 10회 — 과락 과목 집중 보완</span></label></li>' +
+          '<li><label><input type="checkbox" data-paid-chk="memo" disabled><span>핵심 암기장 107 두문자 — 뜻 가리기 테스트 반복</span></label></li>' +
+        '</ul>' +
+        '<p class="plu-note">※ 자료 파일 발송·오픈 안내는 입금 확인 후 안내받은 채널로 보내 드립니다. 이 화면은 열림 상태와 학습 구성을 보여 주는 안내판입니다.</p>' +
+      '</div>' +
+    '</section>' +
+  '</section>';
+}
 /* ===== 📚 PASS 시리즈 3앱 통합 허브 — 공인중개사 · 손해평가사 · 7급·국회 8급 (2026-12-25) ===== */
 function passSeriesHubHTML(){
   return '<nav class="hub3" aria-label="PASS 시리즈 3개 앱 바로가기 — 공인중개사 · 손해평가사 · 7급·국회 8급">' +
@@ -2739,6 +3035,681 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
   if (closeBtn) closeBtn.addEventListener('click', dismiss);
   window.addEventListener('appinstalled', function(){ dismiss(); });
   if (standalone()) hide();
+})();
+</script>
+
+<!-- ══════════ 🔑 공인중개사 PASS 관리자 모드 (PASSADM · 2026-12-25) + 🔓 고객 유료 콘텐츠 열기 ══════════ -->
+<script>
+/* ===== 🔑 공인중개사 PASS 관리자 모드 (PASSADM) — 고객관리 · 유료 콘텐츠 열기/수강 코드 =====
+   · PIN : /umilynn/ 관리자 모드와 같은 소금·해시 재사용 (평문 PIN 0 · 새 비밀번호 0)
+   · 저장 : 브라우저 localStorage 전용 (pass.admin.customers.v1 · pass.admin.codes.v1 · pass.paid.unlock.v1)
+   · 외부 전송 0 · 실제 고객 개인정보 · 시트 ID/URL 하드코딩 0 */
+(function(){
+  "use strict";
+  var PIN_SALT = "wangpro:umilynn:adm:v1:"; /* /umilynn/ 관리자 모드와 같은 소금·해시 */
+  var PIN_SHA  = "7ccfec0d089b74a0f63b477745aea5f445a8f75c76c92fa1d3c3837bfe964aa4"; /* SHA-256(소금 + 관리자 PIN) — 평문 없음 */
+  var ADM_SS   = "WANGPRO_PASS_ADMIN";
+  var KEY_CUST = "pass.admin.customers.v1";
+  var KEY_CODE = "pass.admin.codes.v1";
+  var KEY_OPEN = "pass.paid.unlock.v1";
+  var SEASON_END = "2027-10-30";
+  var PRODUCTS = [
+    { id: "m1",   label: "1차 월 3,900",            name: "1차 월간",           days: 30 },
+    { id: "m2",   label: "2차 월 3,900",            name: "2차 월간",           days: 30 },
+    { id: "mc",   label: "동차 월 5,900",           name: "동차 월간",          days: 30 },
+    { id: "se",   label: "2027 시즌권 29,000",      name: "2027 시험일 시즌권",  days: 0, fixed: SEASON_END },
+    { id: "pdf",  label: "요약집·모의고사 PDF 5,900", name: "요약집·모의고사 PDF", days: 30 },
+    { id: "book", label: "합격기본서 PDF 12,900",    name: "합격기본서 PDF",     days: 30 }
+  ];
+  var on = false, fails = 0, lockUntil = 0;
+  var custExpireTouched = false, codeExpireTouched = false;
+
+  function productOf(id){
+    for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
+    return PRODUCTS[0];
+  }
+
+  var sha256hex = (function(){
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    function rotr(x, n){ return ((x >>> n) | (x << (32 - n))) >>> 0; }
+    return function(str){
+      var bytes = [], i, c, c2, cp;
+      str = String(str == null ? "" : str);
+      for (i = 0; i < str.length; i++){
+        c = str.charCodeAt(i);
+        if (c < 0x80) bytes.push(c);
+        else if (c < 0x800) bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+        else if (c < 0xD800 || c >= 0xE000) bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+        else {
+          i++; c2 = str.charCodeAt(i);
+          cp = 0x10000 + ((c & 0x3FF) << 10) + (c2 & 0x3FF);
+          bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        }
+      }
+      var len = bytes.length, bitLen = len * 8;
+      var hi = Math.floor(bitLen / 4294967296), lo = (bitLen % 4294967296) >>> 0;
+      bytes.push(0x80);
+      while (bytes.length % 64 !== 56) bytes.push(0);
+      bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+      bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+      var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      var W = [], t, off, s0, s1, S0, S1, ch, mj, t1, t2, a, b, cc, d, e, f, g, h;
+      for (off = 0; off < bytes.length; off += 64){
+        for (t = 0; t < 16; t++){
+          W[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) |
+                  (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) >>> 0;
+        }
+        for (t = 16; t < 64; t++){
+          s0 = (rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3)) >>> 0;
+          s1 = (rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10)) >>> 0;
+          W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+        }
+        a = H[0]; b = H[1]; cc = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+        for (t = 0; t < 64; t++){
+          S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+          ch = ((e & f) ^ ((~e) & g)) >>> 0;
+          t1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+          mj = ((a & b) ^ (a & cc) ^ (b & cc)) >>> 0;
+          t2 = (S0 + mj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = cc; cc = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      var out = "";
+      for (i = 0; i < 8; i++) out += ("00000000" + H[i].toString(16)).slice(-8);
+      return out;
+    };
+  })();
+
+  /* ---------- 공통 유틸 ---------- */
+  function $(id){ return document.getElementById(id); }
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function kstToday(){
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+  function addDaysYmd(ymd, n){
+    var p = String(ymd || "").split("-");
+    if (p.length !== 3 || isNaN(+p[0])) return "";
+    var d = new Date(Date.UTC(+p[0], (+p[1]) - 1, +p[2]) + n * 86400000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+  function daysLeft(ymd){
+    var p = String(ymd || "").split("-");
+    if (p.length !== 3 || isNaN(+p[0])) return null;
+    var t = Date.UTC(+p[0], (+p[1]) - 1, +p[2]);
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    var today = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    return Math.round((t - today) / 86400000);
+  }
+  function readJSON(key, def){
+    try { var o = JSON.parse(localStorage.getItem(key) || "null"); if (o && typeof o === "object") return o; } catch (e){}
+    return def;
+  }
+  function writeJSON(key, o){
+    o.v = 1; o.updated = new Date().toISOString();
+    try { localStorage.setItem(key, JSON.stringify(o)); } catch (e){}
+  }
+  function readList(key){
+    var o = readJSON(key, null);
+    return (o && Array.isArray(o.items)) ? o : { v: 1, items: [] };
+  }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  var adToastTimer = null;
+  function toast(msg, ms){
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg; t.classList.add("show");
+    if (adToastTimer) clearTimeout(adToastTimer);
+    adToastTimer = setTimeout(function(){ t.classList.remove("show"); }, ms || 2800);
+  }
+  function fallbackCopy(text, done){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta); done(!!ok);
+    } catch (e){ done(false); }
+  }
+  function copyText(text, done){
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallbackCopy(text, done); });
+        return;
+      }
+    } catch (e){}
+    fallbackCopy(text, done);
+  }
+
+  /* ---------- 🔓 유료 콘텐츠 열림 상태 (pass.paid.unlock.v1) ---------- */
+  function readOpen(){
+    var o = readJSON(KEY_OPEN, null);
+    return (o && o.on) ? o : null;
+  }
+  function activeOpen(){
+    var o = readOpen();
+    if (!o) return null;
+    if (o.until){ var dl = daysLeft(o.until); if (dl != null && dl < 0){ try { localStorage.removeItem(KEY_OPEN); } catch (e){} return null; } }
+    return o;
+  }
+  function setOpen(o){ writeJSON(KEY_OPEN, o); }
+  function clearOpen(){ try { localStorage.removeItem(KEY_OPEN); } catch (e){} }
+
+  /* ---------- 상태 계산 ---------- */
+  function statusOf(expire){
+    var dl = daysLeft(expire);
+    if (dl == null) return { key: "ok", label: "이용중", dl: null };
+    if (dl < 0) return { key: "bad", label: "만료", dl: dl };
+    if (dl <= 7) return { key: "warn", label: "만료임박", dl: dl };
+    return { key: "ok", label: "이용중", dl: dl };
+  }
+
+  /* ---------- 고객 측 · 관리자 미리보기 공용 렌더 ---------- */
+  function renderPaidUI(){
+    var u = activeOpen();
+    var bar = $("paidOpenBar"), box = $("passPaidUnlockedBox"), txt = $("paidOpenTxt"), until = $("paidUnlockUntil");
+    if (u){
+      if (bar) bar.hidden = false;
+      if (box) box.hidden = false;
+      var suffix = u.source === "admin" ? " · 관리자 미리보기" : "";
+      if (txt) txt.textContent = "✅ 유료 콘텐츠 열림 · 만료 " + u.until + suffix;
+      if (until) until.textContent = "만료 " + u.until + suffix;
+    } else {
+      if (bar) bar.hidden = true;
+      if (box) box.hidden = true;
+    }
+    var checks = (u && u.checks) || {};
+    var cbs = document.querySelectorAll("[data-paid-chk]");
+    for (var i = 0; i < cbs.length; i++){
+      var k = cbs[i].getAttribute("data-paid-chk");
+      cbs[i].checked = !!checks[k];
+      cbs[i].disabled = !u;
+    }
+    var sw = $("passAdmPreview"), swTxt = $("passAdmPreviewTxt");
+    if (sw){
+      sw.classList.toggle("on", !!u);
+      sw.setAttribute("aria-checked", u ? "true" : "false");
+    }
+    if (swTxt) swTxt.textContent = u ? "열림" : "잠금";
+    var abs = document.querySelectorAll("[data-passadm='open']");
+    for (var j = 0; j < abs.length; j++) abs[j].classList.toggle("on", !!on);
+  }
+  function onCheckChange(cb){
+    var u = readOpen();
+    if (!u) return;
+    if (!u.checks) u.checks = {};
+    u.checks[cb.getAttribute("data-paid-chk")] = !!cb.checked;
+    writeJSON(KEY_OPEN, u);
+  }
+
+  /* ---------- ① 고객·구독 관리 ---------- */
+  function renderCust(){
+    var st = readList(KEY_CUST);
+    var items = st.items.slice().sort(function(a, b){
+      return String(a.expire || "9999-99-99").localeCompare(String(b.expire || "9999-99-99")) ||
+             String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+    });
+    var total = items.length, active = 0, soon = 0, i;
+    for (i = 0; i < items.length; i++){
+      var s0 = statusOf(items[i].expire);
+      if (s0.key !== "bad") active++;
+      if (s0.key === "warn") soon++;
+    }
+    var sum = $("passCustSum");
+    if (sum) sum.textContent = "전체 " + total + "명 · 이용중 " + active + "명 · 만료임박(7일내) " + soon + "명";
+    var list = $("passCustList");
+    if (!list) return;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    if (!items.length){
+      list.appendChild(el("p", "adm-empty", "등록된 고객이 없습니다. 위 [➕ 고객 등록]으로 첫 고객을 추가하세요. (입금 확인 후 이름 · 상품 · 만료일만 적으면 됩니다)"));
+      return;
+    }
+    for (i = 0; i < items.length; i++){
+      var c = items[i], s = statusOf(c.expire);
+      var row = el("div", "adm-row" + (s.key === "bad" ? " exp" : ""));
+      var main = el("div", "adm-rowmain");
+      var top = el("div", "adm-rowtop");
+      top.appendChild(el("b", "adm-name", c.name || "(이름 없음)"));
+      top.appendChild(el("span", "adm-badge " + s.key, s.label));
+      if (c.productLabel) top.appendChild(el("span", "adm-prod", c.productLabel));
+      main.appendChild(top);
+      var meta = [];
+      if (c.contact) meta.push("연락처 " + c.contact);
+      if (c.paid) meta.push("입금 " + c.paid);
+      if (c.expire) meta.push("만료 " + c.expire + (s.dl == null ? "" : (s.dl >= 0 ? " (D-" + s.dl + ")" : " (" + Math.abs(s.dl) + "일 경과)")));
+      main.appendChild(el("div", "adm-meta", meta.join(" · ") || "—"));
+      if (c.memo) main.appendChild(el("div", "adm-memo", "메모 · " + c.memo));
+      row.appendChild(main);
+      var btns = el("div", "adm-rowbtns");
+      var b1 = el("button", "uadm-btn sm gold", "🔓 코드 발급");
+      b1.type = "button"; b1.setAttribute("data-cust-code", c.id);
+      var b2 = el("button", "uadm-btn sm danger", "🗑 삭제");
+      b2.type = "button"; b2.setAttribute("data-cust-del", c.id);
+      btns.appendChild(b1); btns.appendChild(b2);
+      row.appendChild(btns);
+      list.appendChild(row);
+    }
+  }
+
+  /* ---------- ② 수강 코드 목록 ---------- */
+  function renderCodes(){
+    var st = readList(KEY_CODE);
+    var list = $("passCodeList");
+    if (!list) return;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    if (!st.items.length){
+      list.appendChild(el("p", "adm-empty", "발급한 수강 코드가 없습니다. 위 [🎲 코드 발급]으로 코드를 만들면 여기에 표시됩니다."));
+      return;
+    }
+    for (var i = st.items.length - 1; i >= 0; i--){
+      var cd = st.items[i];
+      var dl = daysLeft(cd.expire);
+      var expired = dl != null && dl < 0;
+      var bcls = expired ? "bad" : (dl != null && dl <= 7 ? "warn" : "ok");
+      var blbl = expired ? "만료" : (dl != null && dl <= 7 ? "만료임박" : "사용 가능");
+      var row = el("div", "adm-row" + (expired ? " exp" : ""));
+      var main = el("div", "adm-rowmain");
+      var top = el("div", "adm-rowtop");
+      top.appendChild(el("span", "adm-code", cd.code));
+      top.appendChild(el("span", "adm-badge " + bcls, blbl));
+      if (cd.productLabel) top.appendChild(el("span", "adm-prod", cd.productLabel));
+      main.appendChild(top);
+      main.appendChild(el("div", "adm-meta", "만료 " + cd.expire + " · 발급 " + String(cd.createdAt || "").slice(0, 10) + (cd.holder ? " · 대상 " + cd.holder : "")));
+      row.appendChild(main);
+      var btns = el("div", "adm-rowbtns");
+      var b1 = el("button", "uadm-btn sm dark", "📋 고객 안내 문자 복사");
+      b1.type = "button"; b1.setAttribute("data-code-copy", cd.code);
+      var b2 = el("button", "uadm-btn sm danger", "🗑 폐기");
+      b2.type = "button"; b2.setAttribute("data-code-del", cd.code);
+      btns.appendChild(b1); btns.appendChild(b2);
+      row.appendChild(btns);
+      list.appendChild(row);
+    }
+  }
+
+  function guideText(cd){
+    var lines = [];
+    lines.push("[공인중개사 PASS] 유료 콘텐츠 수강 코드 안내");
+    lines.push("");
+    lines.push("· 수강 코드 : " + cd.code);
+    if (cd.productLabel) lines.push("· 상품 : " + cd.productLabel);
+    lines.push("· 이용 만료일 : " + cd.expire + "까지");
+    lines.push("");
+    lines.push("사용 방법");
+    lines.push("1) https://wangpro.kr/pass/#paidPriceBanner 접속");
+    lines.push("2) '🔓 이미 결제하셨나요? 수강 코드 입력' 칸에 위 코드 입력");
+    lines.push("3) 이 브라우저에서 유료 콘텐츠가 열립니다");
+    lines.push("");
+    lines.push("※ 코드는 본인만 사용해 주세요. 문의는 안내드린 채널로 답장 주세요.");
+    return lines.join("\n");
+  }
+
+  /* ---------- 코드 발급 ---------- */
+  var ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  function randChars(n){
+    var out = "", arr = new Uint32Array(n), i;
+    try { window.crypto.getRandomValues(arr); } catch (e){ for (i = 0; i < n; i++) arr[i] = Math.floor(Math.random() * 4294967296); }
+    for (i = 0; i < n; i++) out += ALPHA.charAt(arr[i] % ALPHA.length);
+    return out;
+  }
+  function uniqueCode(st){
+    for (var t = 0; t < 20; t++){
+      var c = "CP-" + randChars(4) + "-" + randChars(4), dup = false;
+      for (var i = 0; i < st.items.length; i++) if (st.items[i].code === c) dup = true;
+      if (!dup) return c;
+    }
+    return "CP-" + randChars(4) + "-" + randChars(4);
+  }
+  function issueCode(productId, expire, holder){
+    var st = readList(KEY_CODE);
+    var p = productOf(productId);
+    var ex = expire || (p.fixed ? p.fixed : addDaysYmd(kstToday(), p.days || 30));
+    var cd = { code: uniqueCode(st), productId: p.id, productLabel: p.label, expire: ex, holder: holder || "", createdAt: new Date().toISOString() };
+    st.items.push(cd);
+    writeJSON(KEY_CODE, st);
+    renderCodes();
+    return cd;
+  }
+
+  /* ---------- 폼 기본값 ---------- */
+  function syncCustExpire(force){
+    var ex = $("passCustExpire");
+    if (!ex) return;
+    if (!force && custExpireTouched) return;
+    var paid = ($("passCustPaid") && $("passCustPaid").value) || kstToday();
+    var p = productOf($("passCustProduct") ? $("passCustProduct").value : "m1");
+    ex.value = p.fixed ? p.fixed : addDaysYmd(paid, p.days || 30);
+  }
+  function syncCodeExpire(force){
+    var ex = $("passCodeExpire");
+    if (!ex) return;
+    if (!force && codeExpireTouched) return;
+    var p = productOf($("passCodeProduct") ? $("passCodeProduct").value : "m1");
+    ex.value = p.fixed ? p.fixed : addDaysYmd(kstToday(), p.days || 30);
+  }
+  function ensureDefaults(){
+    var pd = $("passCustPaid");
+    if (pd && !pd.value) pd.value = kstToday();
+    var ce = $("passCustExpire");
+    if (ce && !ce.value) syncCustExpire(true);
+    var ke = $("passCodeExpire");
+    if (ke && !ke.value) syncCodeExpire(true);
+  }
+
+  /* ---------- ① 동작 ---------- */
+  function addCustomer(){
+    var nameEl = $("passCustName"), msg = $("passCustAddMsg");
+    if (!nameEl || !msg) return;
+    var name = String(nameEl.value || "").trim();
+    if (!name){ msg.className = "uadm-msg err"; msg.textContent = "이름은 필수입니다."; try { nameEl.focus(); } catch (e){} return; }
+    var paid = ($("passCustPaid").value || kstToday());
+    var p = productOf($("passCustProduct").value);
+    var expire = $("passCustExpire").value || (p.fixed ? p.fixed : addDaysYmd(paid, p.days || 30));
+    var st = readList(KEY_CUST);
+    st.items.push({
+      id: "c" + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36),
+      name: name,
+      contact: String($("passCustContact").value || "").trim(),
+      productId: p.id, productLabel: p.label,
+      paid: paid, expire: expire,
+      memo: String($("passCustMemo").value || "").trim(),
+      createdAt: new Date().toISOString()
+    });
+    writeJSON(KEY_CUST, st);
+    nameEl.value = ""; $("passCustContact").value = ""; $("passCustMemo").value = "";
+    custExpireTouched = false; syncCustExpire(true);
+    msg.className = "uadm-msg";
+    msg.textContent = "✅ " + name + " 님(" + p.label + " · 만료 " + expire + ") 등록 완료";
+    renderCust();
+    toast("👥 고객 등록 완료 · " + name + " (" + p.label + ")");
+  }
+  function tsvCell(v){ return String(v == null ? "" : v).replace(/[\t\r\n]+/g, " ").trim(); }
+  function custTsv(){
+    var st = readList(KEY_CUST), msg = $("passCustMsg");
+    if (!st.items.length){
+      if (msg){ msg.className = "adm-msg err"; msg.textContent = "복사할 고객이 없습니다."; }
+      return;
+    }
+    var rows = [["이름","연락처","상품","입금 확인일","만료일","상태","메모"].join("\t")];
+    for (var i = 0; i < st.items.length; i++){
+      var c = st.items[i], s = statusOf(c.expire);
+      rows.push([tsvCell(c.name), tsvCell(c.contact), tsvCell(c.productLabel), tsvCell(c.paid), tsvCell(c.expire), s.label, tsvCell(c.memo)].join("\t"));
+    }
+    copyText(rows.join("\n"), function(ok){
+      if (msg){ msg.className = "adm-msg" + (ok ? "" : " err"); msg.textContent = ok ? "📋 TSV 복사 완료 — " + st.items.length + "명 (구글 시트 A1에 붙여넣기)" : "⚠️ 복사가 막혔습니다 — 다시 눌러 주세요"; }
+      toast(ok ? "📋 고객 " + st.items.length + "명 TSV 복사 완료 — 시트에 붙여넣기" : "⚠️ 복사 실패", 3200);
+    });
+  }
+  function delCustomer(id){
+    var st = readList(KEY_CUST), c = null;
+    for (var i = 0; i < st.items.length; i++) if (st.items[i].id === id) c = st.items[i];
+    if (!c) return;
+    if (!confirm("\u2018" + (c.name || "고객") + "\u2019 님을 고객 목록에서 삭제할까요? (이 브라우저 기록에서만 지워집니다)")) return;
+    st.items = st.items.filter(function(x){ return x.id !== id; });
+    writeJSON(KEY_CUST, st);
+    renderCust();
+    var m = $("passCustMsg");
+    if (m){ m.className = "adm-msg"; m.textContent = "🗑 " + (c.name || "고객") + " 님 삭제 완료"; }
+  }
+  function issueForCustomer(id){
+    var st = readList(KEY_CUST), c = null;
+    for (var i = 0; i < st.items.length; i++) if (st.items[i].id === id) c = st.items[i];
+    if (!c) return;
+    var cd = issueCode(c.productId, c.expire, c.name);
+    var msg = $("passCustMsg");
+    if (msg){ msg.className = "adm-msg"; msg.textContent = "🔓 " + c.name + " 님 수강 코드 발급: " + cd.code + " — ② 목록에서 [📋 고객 안내 문자 복사]"; }
+    var cm = $("passCodeMsg");
+    if (cm){ cm.className = "uadm-msg"; cm.textContent = "✅ " + c.name + " 님 코드 발급: " + cd.code + " (" + cd.productLabel + " · 만료 " + cd.expire + ")"; }
+    var list = $("passCodeList");
+    try { if (list && list.firstChild && list.firstChild.scrollIntoView) list.firstChild.scrollIntoView({ block: "nearest" }); } catch (e){}
+    toast("🔓 " + c.name + " 님 코드 발급 · " + cd.code, 3200);
+  }
+
+  /* ---------- ② 동작 ---------- */
+  function genCode(){
+    var cd = issueCode($("passCodeProduct").value, $("passCodeExpire").value || "");
+    var m = $("passCodeMsg");
+    if (m){ m.className = "uadm-msg"; m.textContent = "✅ 수강 코드 발급: " + cd.code + " (" + cd.productLabel + " · 만료 " + cd.expire + ") — 아래 목록에서 [📋 고객 안내 문자 복사]"; }
+    toast("🎲 수강 코드 발급 · " + cd.code, 3200);
+  }
+  function copyGuide(code){
+    var st = readList(KEY_CODE), cd = null;
+    for (var i = 0; i < st.items.length; i++) if (st.items[i].code === code) cd = st.items[i];
+    if (!cd) return;
+    copyText(guideText(cd), function(ok){
+      var m = $("passCodeMsg");
+      if (m){ m.className = "uadm-msg" + (ok ? "" : " err"); m.textContent = ok ? "📋 고객 안내 문자 복사 완료 (" + code + ") — 문자·카톡에 붙여넣기" : "⚠️ 복사가 막혔습니다 — 다시 눌러 주세요"; }
+      toast(ok ? "📋 고객 안내 문자 복사 완료 · " + code : "⚠️ 복사 실패", 3200);
+    });
+  }
+  function delCode(code){
+    var st = readList(KEY_CODE);
+    if (!confirm("수강 코드 " + code + " 를 폐기할까요? (이 기기에서 더 이상 열 수 없습니다)")) return;
+    st.items = st.items.filter(function(x){ return x.code !== code; });
+    writeJSON(KEY_CODE, st);
+    renderCodes();
+    var m = $("passCodeMsg");
+    if (m){ m.className = "uadm-msg"; m.textContent = "🗑 " + code + " 폐기 완료"; }
+    var u = readOpen();
+    if (u && u.code === code){ clearOpen(); renderPaidUI(); }
+  }
+  function togglePreview(){
+    var u = activeOpen(), msg = $("passAdmPreviewMsg");
+    if (u){
+      clearOpen(); renderPaidUI();
+      if (msg){ msg.className = "adm-msg"; msg.textContent = "🔒 이 브라우저에서 유료 콘텐츠를 잠갔습니다."; }
+      toast("🔒 유료 콘텐츠 잠금 (이 브라우저)");
+    } else {
+      setOpen({ on: true, until: SEASON_END, code: "ADMIN-PREVIEW", productId: "se", productLabel: "관리자 미리보기", source: "admin" });
+      renderPaidUI();
+      if (msg){ msg.className = "adm-msg"; msg.textContent = "🔓 이 브라우저에서 유료 콘텐츠를 열었습니다 · 만료 " + SEASON_END + " (관리자 미리보기)"; }
+      toast("🔓 유료 콘텐츠 열림 · 관리자 미리보기");
+    }
+  }
+
+  /* ---------- 고객 측 수강 코드 검증 ---------- */
+  function normCode(v){
+    var s = String(v == null ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (s.indexOf("CP") === 0) s = s.slice(2);
+    if (s.length !== 8) return "";
+    return "CP-" + s.slice(0, 4) + "-" + s.slice(4);
+  }
+  function applyCode(){
+    var inp = $("paidCodeInput"), msg = $("paidCodeMsg");
+    var c = normCode(inp ? inp.value : "");
+    if (!c){
+      if (msg){ msg.className = "plk-msg err"; msg.textContent = "코드 형식이 맞지 않습니다. 예: CP-AB12-CD34"; }
+      return;
+    }
+    var st = readList(KEY_CODE), cd = null;
+    for (var i = 0; i < st.items.length; i++) if (st.items[i].code === c) cd = st.items[i];
+    if (!cd){
+      if (msg){ msg.className = "plk-msg err"; msg.textContent = "이 브라우저에서 발급된 수강 코드와 일치하지 않습니다. 코드를 다시 확인해 주세요."; }
+      return;
+    }
+    var dl = daysLeft(cd.expire);
+    if (dl != null && dl < 0){
+      if (msg){ msg.className = "plk-msg err"; msg.textContent = "만료된 수강 코드입니다 (만료일 " + cd.expire + ")."; }
+      return;
+    }
+    setOpen({ on: true, until: cd.expire, code: cd.code, productId: cd.productId, productLabel: cd.productLabel, source: "code" });
+    renderPaidUI();
+    if (msg){ msg.className = "plk-msg"; msg.textContent = "✅ 유료 콘텐츠가 열렸습니다 · 만료 " + cd.expire + " — 위쪽 [유료 콘텐츠 열림] 안내를 확인하세요."; }
+    if (inp) inp.value = "";
+    toast("🔓 유료 콘텐츠 열림 · 만료 " + cd.expire, 3200);
+  }
+  function lockThisDevice(){
+    clearOpen(); renderPaidUI();
+    var msg = $("paidCodeMsg");
+    if (msg){ msg.className = "plk-msg"; msg.textContent = "🔒 이 기기에서 유료 콘텐츠를 다시 잠갔습니다."; }
+    toast("🔒 유료 콘텐츠 잠금 (이 기기)");
+  }
+
+  /* ---------- 관리자 모달 · PIN ---------- */
+  function openPanel(){
+    var ov = $("passAdmOv");
+    if (!ov) return;
+    ov.hidden = false;
+    document.body.style.overflow = "hidden";
+    ensureDefaults();
+    renderCust();
+    renderCodes();
+    renderPaidUI();
+  }
+  function closePanel(){
+    var ov = $("passAdmOv");
+    if (ov) ov.hidden = true;
+    if (!on && $("passAdmPinOv") && $("passAdmPinOv").hidden) document.body.style.overflow = "";
+  }
+  function openPin(){
+    if (on){ openPanel(); return; }
+    var ov = $("passAdmPinOv");
+    if (!ov) return;
+    ov.hidden = false;
+    $("passPinErr").textContent = "";
+    $("passPinInput").value = "";
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ try { $("passPinInput").focus(); } catch (e){} }, 30);
+  }
+  function closePin(){
+    var ov = $("passAdmPinOv");
+    if (ov) ov.hidden = true;
+    if (!on) document.body.style.overflow = "";
+  }
+  function tryPin(){
+    var now = Date.now(), err = $("passPinErr");
+    if (now < lockUntil){
+      err.textContent = "잠금 중입니다. " + Math.ceil((lockUntil - now) / 1000) + "초 뒤에 다시 시도해 주세요.";
+      return;
+    }
+    var v = String($("passPinInput").value || "").replace(/\D/g, "");
+    if (v.length === 6 && sha256hex(PIN_SALT + v) === PIN_SHA){
+      fails = 0;
+      try { sessionStorage.setItem(ADM_SS, "1"); } catch (e){}
+      window.PASS_ADMIN_ON = true;
+      closePin();
+      unlock(true);
+      return;
+    }
+    fails++;
+    if (fails >= 5){
+      lockUntil = now + 60000; fails = 0;
+      err.textContent = "5회 틀렸습니다. 1분 동안 잠깁니다.";
+    } else {
+      err.textContent = "관리자 PIN이 맞지 않습니다. (" + fails + "회)";
+    }
+    $("passPinInput").value = "";
+    try { $("passPinInput").focus(); } catch (e){}
+  }
+  function unlock(openNow){
+    on = true;
+    window.PASS_ADMIN_ON = true;
+    var btns = document.querySelectorAll("[data-passadm='open']");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.add("on");
+    if (openNow) openPanel();
+  }
+  function lock(){
+    on = false;
+    window.PASS_ADMIN_ON = false;
+    try { sessionStorage.removeItem(ADM_SS); } catch (e){}
+    var btns = document.querySelectorAll("[data-passadm='open']");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove("on");
+    closePanel();
+    document.body.style.overflow = "";
+  }
+
+  function initAdm(){
+    renderPaidUI();
+    renderCust();
+    renderCodes();
+
+    if ($("passAdmClose")) $("passAdmClose").addEventListener("click", closePanel);
+    if ($("passAdmLock")) $("passAdmLock").addEventListener("click", lock);
+    if ($("passPinX")) $("passPinX").addEventListener("click", closePin);
+    if ($("passPinCancel")) $("passPinCancel").addEventListener("click", closePin);
+    if ($("passPinOk")) $("passPinOk").addEventListener("click", tryPin);
+    if ($("passPinInput")) $("passPinInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); tryPin(); } });
+    if ($("passAdmPinOv")) $("passAdmPinOv").addEventListener("click", function(e){ if (e.target === $("passAdmPinOv")) closePin(); });
+    if ($("passAdmOv")) $("passAdmOv").addEventListener("click", function(e){ if (e.target === $("passAdmOv")) closePanel(); });
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape") return;
+      if ($("passAdmPinOv") && !$("passAdmPinOv").hidden) closePin();
+      else if ($("passAdmOv") && !$("passAdmOv").hidden) closePanel();
+    });
+
+    /* 푸터 🔑 관리자 버튼 · 고객 수강 코드 바 — 화면 재렌더(renderHome)에도 살아있도록 문서 위임 */
+    document.addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      if (t.closest("[data-passadm='open']")){ e.preventDefault(); openPin(); return; }
+      if (t.closest("#paidCodeApply")){ e.preventDefault(); applyCode(); return; }
+      if (t.closest("#paidCodeLock")){ e.preventDefault(); lockThisDevice(); return; }
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Enter" && e.target && e.target.id === "paidCodeInput"){ e.preventDefault(); applyCode(); }
+    });
+    document.addEventListener("change", function(e){
+      if (e.target && e.target.getAttribute && e.target.getAttribute("data-paid-chk")) onCheckChange(e.target);
+    });
+
+    /* ① 고객·구독 관리 */
+    if ($("passCustAdd")) $("passCustAdd").addEventListener("click", addCustomer);
+    if ($("passCustTsv")) $("passCustTsv").addEventListener("click", custTsv);
+    if ($("passCustProduct")) $("passCustProduct").addEventListener("change", function(){ custExpireTouched = false; syncCustExpire(true); });
+    if ($("passCustPaid")) $("passCustPaid").addEventListener("change", function(){ syncCustExpire(false); });
+    if ($("passCustExpire")) $("passCustExpire").addEventListener("change", function(){ custExpireTouched = true; });
+    if ($("passCustList")) $("passCustList").addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      var bDel = t.closest("[data-cust-del]"), bCode = t.closest("[data-cust-code]");
+      if (bDel) delCustomer(bDel.getAttribute("data-cust-del"));
+      else if (bCode) issueForCustomer(bCode.getAttribute("data-cust-code"));
+    });
+
+    /* ② 유료 콘텐츠 열기 */
+    if ($("passAdmPreview")) $("passAdmPreview").addEventListener("click", togglePreview);
+    if ($("passCodeGen")) $("passCodeGen").addEventListener("click", genCode);
+    if ($("passCodeProduct")) $("passCodeProduct").addEventListener("change", function(){ codeExpireTouched = false; syncCodeExpire(true); });
+    if ($("passCodeExpire")) $("passCodeExpire").addEventListener("change", function(){ codeExpireTouched = true; });
+    if ($("passCodeList")) $("passCodeList").addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      var bDel = t.closest("[data-code-del]"), bCopy = t.closest("[data-code-copy]");
+      if (bDel) delCode(bDel.getAttribute("data-code-del"));
+      else if (bCopy) copyGuide(bCopy.getAttribute("data-code-copy"));
+    });
+
+    var ses = false;
+    try { ses = sessionStorage.getItem(ADM_SS) === "1"; } catch (e){}
+    if (ses) unlock(false);
+
+    window.PASS_PAID = { render: renderPaidUI, openPin: openPin, normCode: normCode, statusOf: statusOf, kstToday: kstToday };
+    window.PASS_ADMIN = { keyCust: KEY_CUST, keyCode: KEY_CODE, keyOpen: KEY_OPEN, normCode: normCode, statusOf: statusOf, kstToday: kstToday };
+  }
+
+  /* main 스크립트의 renderHome 이 행 생성 직후 호출할 수 있도록 미리 노출 */
+  window.PASS_PAID = { render: renderPaidUI, openPin: openPin, normCode: normCode, statusOf: statusOf, kstToday: kstToday };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAdm);
+  else initAdm();
 })();
 </script>
 </body>
