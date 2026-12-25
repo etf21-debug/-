@@ -1714,6 +1714,138 @@
   #jsxDetail .rvq{margin:7px 0 0;font-size:10.5px;font-weight:700;line-height:1.5;color:#B9CCC4;
     word-break:keep-all;overflow-wrap:anywhere}
   #jsxDetail .rvq b{color:#EAF2ED}
+  /* ══ 🤝 매수자 희망가 역제시 · 가격 접점 (JMBID:START · 2026-12-25) ══
+     · 호가 대비 제안 폭을 계산한 단순 참고 지표(비구속) · localStorage(jangmi.bid.v1)에만 저장 */
+  #jsxDetail .jmbid{margin:10px 0 2px;padding:11px 10px 10px;border-radius:14px;box-sizing:border-box;max-width:100%;
+    background:radial-gradient(120% 120% at 100% 0%,rgba(212,175,55,.20),transparent 55%),linear-gradient(155deg,#11543F 0%,#0C342C 52%,#07231D 100%);
+    border:1.5px solid rgba(232,206,134,.62);box-shadow:0 14px 28px -22px rgba(4,20,17,.9),inset 0 1px 0 rgba(255,255,255,.06)}
+  #jsxDetail .jmbid *{box-sizing:border-box}
+  #jsxDetail .jmbid-head{display:flex;align-items:center;gap:8px;min-width:0}
+  #jsxDetail .jmbid-ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;
+    background:linear-gradient(135deg,#F5E3AB,#D4AF37 62%,#A9822C);color:#08231D;box-shadow:0 6px 12px -8px rgba(0,0,0,.8)}
+  #jsxDetail .jmbid-head-tx{flex:1 1 auto;min-width:0}
+  #jsxDetail .jmbid-head-tx b{display:block;font-size:14px;font-weight:900;letter-spacing:-.4px;color:#FFF4D2;line-height:1.25;word-break:keep-all}
+  #jsxDetail .jmbid-head-tx i{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:#B9CCC4;line-height:1.4;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+  #jsxDetail .jmbid-lv{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:4px 9px;border-radius:999px;
+    font-size:11.5px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#EAF2ED}
+  #jsxDetail .jmbid-lv.lv-high{background:rgba(124,224,176,.18);border-color:rgba(124,224,176,.7);color:#9BF0C8}
+  #jsxDetail .jmbid-lv.lv-mid{background:rgba(232,206,134,.18);border-color:rgba(232,206,134,.75);color:#FFE9A8}
+  #jsxDetail .jmbid-lv.lv-care{background:rgba(240,164,90,.18);border-color:rgba(240,164,90,.75);color:#FFC891}
+  #jsxDetail .jmbid-lv.lv-low{background:rgba(224,109,90,.2);border-color:rgba(224,109,90,.75);color:#FFB6A8}
+
+  #jsxDetail .jmbid-gauge{margin-top:10px;padding:9px 10px 8px;border-radius:12px;background:rgba(4,24,20,.52);border:1px solid rgba(212,175,55,.32)}
+  #jsxDetail .jmbid-gauge-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  #jsxDetail .jmbid-gauge-k{font-size:11px;font-weight:900;color:#E8CE86;letter-spacing:-.2px}
+  #jsxDetail .jmbid-gauge-p{font-size:24px;font-weight:900;letter-spacing:-.6px;color:#FFF4D2;font-variant-numeric:tabular-nums;line-height:1}
+  #jsxDetail .jmbid-bar{position:relative;height:10px;margin:7px 0 6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+  #jsxDetail .jmbid-bar>i{display:block;height:100%;width:0%;border-radius:999px;transition:width .18s ease,background .18s ease;background:linear-gradient(90deg,#A9822C,#E8CE86)}
+  #jsxDetail .jmbid-bar.tone-high>i{background:linear-gradient(90deg,#2E8F6C,#7CE0B0)}
+  #jsxDetail .jmbid-bar.tone-mid>i{background:linear-gradient(90deg,#A9822C,#E8CE86)}
+  #jsxDetail .jmbid-bar.tone-care>i{background:linear-gradient(90deg,#B96A2E,#F0A45A)}
+  #jsxDetail .jmbid-bar.tone-low>i{background:linear-gradient(90deg,#9E3F35,#E06D5A)}
+  #jsxDetail .jmbid-gauge-sub{font-size:10.5px;font-weight:800;color:#C7DBD1;line-height:1.45;word-break:keep-all}
+
+  #jsxDetail .jmbid-offer{margin-top:9px}
+  #jsxDetail .jmbid-offer-top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  #jsxDetail .jmbid-lbl{font-size:11px;font-weight:900;color:#E8CE86;letter-spacing:-.2px;line-height:1.35}
+  #jsxDetail .jmbid-lbl span{font-weight:700;color:#93A9A1}
+  #jsxDetail .jmbid-input-row{display:flex;align-items:center;gap:4px}
+  #jsxDetail .jmbid-input-row input{width:112px;max-width:46vw;height:36px;padding:0 8px;border-radius:9px;border:1.5px solid rgba(232,206,134,.7);
+    background:#06201B;color:#FFE9A8;font-family:inherit;font-size:15px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;outline:none}
+  #jsxDetail .jmbid-input-row input:focus{border-color:#FFE28A;box-shadow:0 0 0 2px rgba(255,226,138,.25)}
+  #jsxDetail .jmbid-input-row span{flex:0 0 auto;font-size:11px;font-weight:800;color:#C7DBD1;white-space:nowrap}
+  #jsxDetail .jmbid-range{display:block;width:100%;height:30px;margin:6px 0 0;accent-color:#E8CE86;touch-action:pan-y}
+  #jsxDetail .jmbid-delta-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:2px}
+  #jsxDetail .jmbid-delta{font-size:13px;font-weight:900;color:#FFE28A;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+  #jsxDetail .jmbid-ratio{font-size:11px;font-weight:800;color:#C7DBD1;font-variant-numeric:tabular-nums}
+
+  #jsxDetail .jmbid-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  #jsxDetail .jmbid-chip{flex:0 0 auto;max-width:100%;min-height:34px;padding:6px 9px;border-radius:999px;border:1px solid rgba(212,175,55,.5);
+    background:rgba(255,255,255,.06);color:#EAF2ED;font-family:inherit;font-size:11.5px;font-weight:900;letter-spacing:-.3px;line-height:1.2;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+  #jsxDetail .jmbid-chip.on{background:linear-gradient(135deg,#F5E3AB,#D4AF37 62%,#A9822C);color:#08231D;border-color:#FFE28A}
+  #jsxDetail .jmbid-chip:active{transform:translateY(1px)}
+
+  #jsxDetail .jmbid-disc{margin:9px 0 0;font-size:10.3px;font-weight:700;color:#B9CCC4;line-height:1.55;word-break:keep-all}
+  #jsxDetail .jmbid-form{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(212,175,55,.34)}
+  #jsxDetail .jmbid-memo{display:block;width:100%;height:38px;margin-top:5px;padding:0 10px;border-radius:9px;border:1px solid rgba(212,175,55,.45);
+    background:#06201B;color:#EAF2ED;font-family:inherit;font-size:12.5px;font-weight:700;outline:none}
+  #jsxDetail .jmbid-memo:focus{border-color:#FFE28A}
+  #jsxDetail .jmbid-memo::placeholder{color:#7F9990;font-weight:600}
+
+  #jsxDetail .jmbid-actions{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  #jsxDetail .jmbid-sms{display:flex;align-items:center;justify-content:center;gap:4px;min-height:46px;padding:9px 8px;border-radius:12px;text-decoration:none;
+    background:linear-gradient(135deg,#F7E3A0,#D4AF37 58%,#C09522);color:#082923;font-size:13px;font-weight:900;letter-spacing:-.4px;line-height:1.25;
+    text-align:center;word-break:keep-all;box-shadow:0 8px 16px -12px rgba(212,175,55,.95);-webkit-tap-highlight-color:transparent}
+  #jsxDetail .jmbid-sms:active{transform:translateY(1px)}
+  #jsxDetail .jmbid-actions2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #jsxDetail .jmbid-copy,#jsxDetail .jmbid-save{min-height:40px;padding:8px 6px;border-radius:11px;border:1px solid rgba(212,175,55,.55);
+    background:#0E3A33;color:#EAF2ED;font-family:inherit;font-size:12px;font-weight:900;letter-spacing:-.3px;line-height:1.25;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;word-break:keep-all}
+  #jsxDetail .jmbid-copy:active,#jsxDetail .jmbid-save:active{transform:translateY(1px)}
+  #jsxDetail .jmbid-status{margin:7px 0 0;font-size:11px;font-weight:800;color:#9BF0C8;line-height:1.5;word-break:keep-all;white-space:pre-line}
+  #jsxDetail .jmbid-status.err{color:#FFB6A8}
+  #jsxDetail .jmbid-note{margin:8px 0 0;font-size:10.2px;font-weight:700;color:#93A9A1;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+
+  #jsxDetail .jmbid-list-wrap{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(212,175,55,.34)}
+  #jsxDetail .jmbid-list-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:900;color:#E8CE86;letter-spacing:-.2px}
+  #jsxDetail .jmbid-list-head span{font-size:10.5px;font-weight:800;color:#B9CCC4}
+  #jsxDetail .jmbid-list{margin-top:6px;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+  #jsxDetail .jmbid-empty{font-size:10.8px;font-weight:700;color:#8FA9A0;line-height:1.55;padding:8px 9px;border-radius:10px;background:rgba(4,24,20,.45);border:1px dashed rgba(212,175,55,.28);word-break:keep-all}
+  #jsxDetail .jmbid-rec{padding:8px 9px;border-radius:11px;background:rgba(4,24,20,.55);border:1px solid rgba(212,175,55,.32)}
+  #jsxDetail .jmbid-rec-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-width:0}
+  #jsxDetail .jmbid-rec-top b{font-size:11.5px;font-weight:900;color:#FFF4D2;line-height:1.35;letter-spacing:-.2px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+  #jsxDetail .jmbid-rec-at{flex:0 0 auto;font-size:9.5px;font-weight:700;color:#8FA9A0;white-space:nowrap}
+  #jsxDetail .jmbid-rec-body{margin-top:3px;font-size:10.8px;font-weight:800;color:#C7DBD1;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  #jsxDetail .jmbid-rec-body b{color:#FFE28A}
+  #jsxDetail .jmbid-rec-meta{margin-top:2px;font-size:10.2px;font-weight:700;color:#9FB8AE;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  #jsxDetail .jmbid-rec-btns{display:flex;gap:5px;margin-top:6px}
+  #jsxDetail .jmbid-rec-btn{flex:1 1 0;min-height:32px;padding:5px 6px;border-radius:8px;border:1px solid rgba(212,175,55,.45);background:#0E3A33;color:#EAF2ED;
+    font-family:inherit;font-size:11px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #jsxDetail .jmbid-rec-btn.del{border-color:rgba(224,109,90,.55);color:#FFB6A8}
+
+  /* 🔒 철저 비공개 보호 배지 */
+  #jsxDetail .jmbid-priv{margin:8px 0 0;padding:7px 9px;border-radius:10px;background:rgba(124,224,176,.1);border:1px solid rgba(124,224,176,.45);
+    font-size:10.4px;font-weight:800;color:#C8F3DF;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  #jsxDetail .jmbid-priv b{color:#9BF0C8}
+  /* 🔀 역할 토글 · 🔒 매도자 희망가(양방향 접점) 입력 */
+  #jsxDetail .jmbid-role{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:9px;padding:4px;border-radius:12px;background:rgba(4,24,20,.55);border:1px solid rgba(212,175,55,.32)}
+  #jsxDetail .jmbid-role-btn{min-width:0;min-height:36px;padding:6px 5px;border-radius:9px;border:1px solid transparent;background:transparent;color:#C7DBD1;
+    font-family:inherit;font-size:11px;font-weight:900;letter-spacing:-.3px;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+  #jsxDetail .jmbid-role-btn.on{background:linear-gradient(135deg,#F5E3AB,#D4AF37 62%,#A9822C);color:#08231D;border-color:#FFE28A;box-shadow:0 6px 12px -10px rgba(0,0,0,.8)}
+  #jsxDetail .jmbid-role-btn:active{transform:translateY(1px)}
+  #jsxDetail .jmbid-pane{margin-top:2px}
+  #jsxDetail .jmbid-cmp{margin-top:6px;padding:6px 8px;border-radius:9px;background:rgba(255,226,138,.1);border:1px solid rgba(255,226,138,.4);
+    font-size:10.8px;font-weight:800;color:#FFE9A8;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  #jsxDetail .jmbid-sellrow{margin-top:9px;padding-top:8px;border-top:1px dashed rgba(212,175,55,.34);display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  #jsxDetail .jmbid-sform{margin-top:2px}
+  #jsxDetail .jmbid-input-row.jmbid-wide{width:100%;margin-top:5px}
+  #jsxDetail .jmbid-input-row.jmbid-wide input{flex:1 1 auto;width:auto;max-width:100%;text-align:left}
+  #jsxDetail .jmbid-sum{margin-top:8px;padding:8px 9px;border-radius:10px;background:rgba(4,24,20,.55);border:1px solid rgba(212,175,55,.32);
+    font-size:11px;font-weight:800;color:#FFE9A8;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  #jsxDetail .jmbid-rec-role{display:inline-block;margin-right:4px;padding:1px 6px;border-radius:999px;font-size:9.5px;font-weight:900;letter-spacing:-.2px;vertical-align:1px}
+  #jsxDetail .jmbid-rec-role.buyer{background:rgba(124,224,176,.18);border:1px solid rgba(124,224,176,.6);color:#9BF0C8}
+  #jsxDetail .jmbid-rec-role.seller{background:rgba(232,206,134,.18);border:1px solid rgba(232,206,134,.7);color:#FFE9A8}
+  @media(max-width:359px){
+    #jsxDetail .jmbid-role-btn{font-size:10.2px}
+  }
+  /* 🤝 상단/메인 퀵 진입 배지 */
+  .jmbid-quick{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;width:100%;margin:2px 0 10px;padding:11px 12px;border-radius:14px;
+    border:1.5px solid rgba(232,206,134,.75);background:radial-gradient(120% 120% at 100% 0%,rgba(212,175,55,.26),transparent 58%),linear-gradient(135deg,#11543F 0%,#0D3B34 52%,#062019 100%);
+    color:#FFF4D2;font-family:inherit;font-size:13.5px;font-weight:900;letter-spacing:-.4px;line-height:1.3;text-align:center;cursor:pointer;
+    box-shadow:0 12px 24px -20px rgba(8,41,35,.85);-webkit-tap-highlight-color:transparent;word-break:keep-all}
+  .jmbid-quick b{color:#FFE28A}
+  .jmbid-quick .jmbid-quick-sub{flex:1 1 100%;font-size:10.5px;font-weight:700;color:#B9CCC4;letter-spacing:-.2px}
+  .jmbid-quick:active{transform:translateY(1px)}
+  .jmbid-quick:focus-visible{outline:3px solid #FFE28A;outline-offset:2px}
+  @media(max-width:359px){
+    #jsxDetail .jmbid{padding:10px 8px 9px}
+    #jsxDetail .jmbid-head-tx b{font-size:13px}
+    #jsxDetail .jmbid-sms{font-size:12px}
+    #jsxDetail .jmbid-chip{font-size:10.8px;padding:6px 8px}
+    #jsxDetail .jmbid-input-row input{width:100px}
+  }
+  @media print{.jmbid,.jmbid-quick{display:none !important}}
   /* 🚶 힐스테이트 전용관 거리뷰 바 (2단지·4단지 로드뷰 직행) */
   .hszm-rvbar{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:5px;
     padding:6px 10px;background:#0A2A24;border-bottom:1px solid rgba(212,175,55,.3);
@@ -4737,6 +4869,11 @@ window.OFFICE_CONFIG = {
       <h2>📌 여수 추천 확인 매물</h2>
       <span class="sec-count" id="countLabel">확인 중</span>
     </div>
+    <!-- 🤝 희망가 역제시 · 가격 접점 퀵 진입 배지 (JMBID:QUICK · 2026-12-25) -->
+    <button type="button" class="jmbid-quick" id="jmbidQuick" aria-label="희망가 역제시로 가격 접점 찾기 — 매물 상세에서 내 희망가로 참고 확률을 확인하고 유옥 대표님께 비공개 제안">
+      🤝 <b>희망가 역제시로 가격 접점 찾기</b>
+      <span class="jmbid-quick-sub">호가 대비 내 희망가 · 참고 확률 게이지 · 유옥 대표님께 비공개 제안</span>
+    </button>
     <div class="jm-browse-note" id="jmBrowseNote" hidden>
       👀 매물 목록·사진 슬라이드·필터·비교함·계산기와 <b>매물 상세·사진 크게 보기·매물 보고서·주역 궁합</b>이 모두 바로 열립니다.
     </div>
@@ -5667,6 +5804,127 @@ window.OFFICE_CONFIG = {
     <div id="jsxDSphotos"></div>
     <div class="bigprice" id="jsxDSprice"></div>
     <div class="chips2" id="jsxDSchips"></div>
+    <!-- ══ 🤝 매수자 희망가 역제시 · 가격 접점 (JMBID:START · 2026-12-25) ══ -->
+    <div class="jmbid" id="jmbidPanel" hidden>
+      <div class="jmbid-head">
+        <span class="jmbid-ico" aria-hidden="true">🤝</span>
+        <span class="jmbid-head-tx">
+          <b>가격 접점 · 희망가 역제시</b>
+          <i id="jmbidAskLine">현재 호가 기준 · 참고 지표</i>
+        </span>
+        <span class="jmbid-lv" id="jmbidLevel" aria-live="polite">—</span>
+      </div>
+      <p class="jmbid-priv" id="jmbidPriv">🔒 <b>철저 비공개 보호</b> · 입력하신 희망가는 다른 방문자에게 공개되지 않으며, 담당자(유옥·안왕섭) 확인용 비공개 문자로만 전달됩니다.</p>
+      <div id="jmbidBody">
+        <!-- 🔀 역할 토글 — 매수자 희망가 역제시 / 매도자 받고 싶은 희망가 등록 -->
+        <div class="jmbid-role" role="tablist" aria-label="역할 선택">
+          <button type="button" class="jmbid-role-btn on" id="jmbidRoleBuyer" data-role="buyer" role="tab" aria-selected="true">🙋 매수자 희망가 역제시</button>
+          <button type="button" class="jmbid-role-btn" id="jmbidRoleSeller" data-role="seller" role="tab" aria-selected="false">🏠 매도자 받고 싶은 희망가 등록</button>
+        </div>
+
+        <!-- 🙋 매수자 탭 -->
+        <div class="jmbid-pane" id="jmbidBuyer">
+          <div class="jmbid-gauge" role="group" aria-label="거래 성사·가격 접점 참고 확률 게이지">
+            <div class="jmbid-gauge-top">
+              <span class="jmbid-gauge-k" id="jmbidGaugeK">거래 성사 참고 확률 (현재 호가 대비)</span>
+              <span class="jmbid-gauge-p" id="jmbidProb">–%</span>
+            </div>
+            <div class="jmbid-bar" id="jmbidBar" aria-hidden="true"><i></i></div>
+            <div class="jmbid-gauge-sub" id="jmbidProbSub"></div>
+            <div class="jmbid-cmp" id="jmbidCmp" hidden></div>
+          </div>
+          <div class="jmbid-offer">
+            <div class="jmbid-offer-top">
+              <label class="jmbid-lbl" for="jmbidInput">내 희망가 <span>(만원 단위 · 직접 입력)</span></label>
+              <div class="jmbid-input-row">
+                <input id="jmbidInput" type="number" inputmode="numeric" step="100" autocomplete="off" aria-label="희망가 직접 입력 (만원)">
+                <span>만원</span>
+              </div>
+            </div>
+            <input id="jmbidRange" class="jmbid-range" type="range" aria-label="희망가 슬라이더 (만원)">
+            <div class="jmbid-delta-row">
+              <span class="jmbid-delta" id="jmbidDelta">차액 0만 원</span>
+              <span class="jmbid-ratio" id="jmbidRatio">호가의 100.0%</span>
+            </div>
+            <div class="jmbid-chips" role="group" aria-label="원클릭 희망가 선택">
+              <button type="button" class="jmbid-chip" data-disc="0">호가 그대로</button>
+              <button type="button" class="jmbid-chip" data-disc="500">-500만</button>
+              <button type="button" class="jmbid-chip" data-disc="1000">-1,000만</button>
+              <button type="button" class="jmbid-chip" data-disc="2000">-2,000만</button>
+              <button type="button" class="jmbid-chip" data-disc="3000">-3,000만</button>
+              <button type="button" class="jmbid-chip" id="jmbidDirect">직접 입력</button>
+            </div>
+          </div>
+          <!-- 🏠 매도자 희망가(선택) — 입력하면 매도자 희망가 vs 매수자 역제시가로 접점 확률을 실시간 계산 -->
+          <div class="jmbid-sellrow">
+            <label class="jmbid-lbl" for="jmbidSellerAmt">매도자 희망가 <span>(선택 · 알면 입력 → 양방향 접점 계산)</span></label>
+            <div class="jmbid-input-row">
+              <input id="jmbidSellerAmt" type="number" inputmode="numeric" step="100" placeholder="호가와 같으면 비움" autocomplete="off" aria-label="매도자 희망가 (만원)">
+              <span>만원</span>
+            </div>
+          </div>
+          <p class="jmbid-disc">※ 표시되는 확률은 호가 대비 제안 폭을 계산한 단순 참고 지표이며, 매도자 수락·실거래 성사를 보장하지 않습니다.<br>※ 매도자 희망가를 입력하면 그 금액 대비 매수자 희망가로 접점 참고 확률을 다시 계산합니다.</p>
+          <div class="jmbid-form">
+            <div class="jmbid-lbl">희망 입주·잔금 시기</div>
+            <div class="jmbid-chips" role="group" aria-label="희망 입주·잔금 시기">
+              <button type="button" class="jmbid-chip jmbid-move on" data-move="즉시/협의" aria-pressed="true">즉시/협의</button>
+              <button type="button" class="jmbid-chip jmbid-move" data-move="1~3개월" aria-pressed="false">1~3개월</button>
+              <button type="button" class="jmbid-chip jmbid-move" data-move="6개월 이후" aria-pressed="false">6개월 이후</button>
+            </div>
+            <label class="jmbid-lbl" for="jmbidMemo" style="display:block;margin-top:8px">간단 메모 <span>(선택)</span></label>
+            <input id="jmbidMemo" class="jmbid-memo" type="text" maxlength="120" placeholder="예) 입주 여유 있음 · 잔금 협의" autocomplete="off">
+          </div>
+          <div class="jmbid-actions">
+            <a class="jmbid-sms" id="jmbidSms" href="sms:01046052925">📱 유옥 대표님께 비공개 역제시 문자 보내기</a>
+            <div class="jmbid-actions2">
+              <button type="button" class="jmbid-copy" id="jmbidCopy">📋 제안 내용 복사</button>
+              <button type="button" class="jmbid-save" id="jmbidSave">💾 내 역제시 저장</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🏠 매도자 탭 -->
+        <div class="jmbid-pane" id="jmbidSeller" hidden>
+          <div class="jmbid-sform">
+            <label class="jmbid-lbl" for="jmbidSellWant">받고 싶은 예상 금액 <span>(필수 · 만원)</span></label>
+            <div class="jmbid-input-row jmbid-wide">
+              <input id="jmbidSellWant" type="number" inputmode="numeric" step="100" placeholder="예: 47000" autocomplete="off" aria-label="받고 싶은 예상 금액 (만원)">
+              <span>만원</span>
+            </div>
+            <label class="jmbid-lbl" for="jmbidSellGap" style="display:block;margin-top:8px">최소 협의 가능 폭 <span>(선택 · 받고 싶은 금액에서 양보 가능한 폭)</span></label>
+            <div class="jmbid-input-row jmbid-wide">
+              <input id="jmbidSellGap" type="number" inputmode="numeric" step="100" placeholder="예: 500" autocomplete="off" aria-label="최소 협의 가능 폭 (만원)">
+              <span>만원</span>
+            </div>
+            <div class="jmbid-sum" id="jmbidSellSum">받고 싶은 금액을 입력하면 최소 협의가와 현재 호가 대비 차이를 함께 계산합니다.</div>
+            <label class="jmbid-lbl" for="jmbidSellDong" style="display:block;margin-top:8px">동/호수 <span>(선택)</span></label>
+            <input id="jmbidSellDong" class="jmbid-memo" type="text" maxlength="40" placeholder="예: 405동 1103호" autocomplete="off">
+            <div class="jmbid-lbl" style="margin-top:8px">희망 잔금 시기</div>
+            <div class="jmbid-chips" role="group" aria-label="희망 잔금 시기">
+              <button type="button" class="jmbid-chip jmbid-smove on" data-smove="즉시/협의" aria-pressed="true">즉시/협의</button>
+              <button type="button" class="jmbid-chip jmbid-smove" data-smove="1~3개월" aria-pressed="false">1~3개월</button>
+              <button type="button" class="jmbid-chip jmbid-smove" data-smove="6개월 이후" aria-pressed="false">6개월 이후</button>
+            </div>
+          </div>
+          <p class="jmbid-disc">※ 매도자 희망가 등록은 유옥 대표 확인용 비공개 중개 협의 요청이며, 앱의 표시 호가를 바꾸지 않습니다. 법적 계약·청약 효력이 없습니다.</p>
+          <div class="jmbid-actions">
+            <a class="jmbid-sms" id="jmbidSellSms" href="sms:01046052925">📱 유옥 대표님께 비공개 매도 희망가 등록 문자 보내기</a>
+            <div class="jmbid-actions2">
+              <button type="button" class="jmbid-copy" id="jmbidSellCopy">📋 내용 복사</button>
+              <button type="button" class="jmbid-save" id="jmbidSellSave">💾 내 역제시 저장</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="jmbid-status" id="jmbidStatus" role="status" aria-live="polite"></p>
+        <p class="jmbid-note">※ 역가격 제시·매도 희망가 등록은 법적 계약·청약 효력이 없는 비공개 중개 협의 요청입니다. 입력한 희망가·메모·희망가는 <b>고객 본인 기기(localStorage)</b>에만 저장되며 외부 DB·공개 목록에 절대 업로드되지 않습니다.<br>문의 : 장미공인중개사사무소 (대표 유옥 · 등록번호 46130-2022-00047 · ☎ 061-684-2220 / 010-4605-2925)</p>
+        <div class="jmbid-list-wrap">
+          <div class="jmbid-list-head">🗂 내 역제시·매도 희망가 내역 <span id="jmbidListCnt">0건</span></div>
+          <div class="jmbid-list" id="jmbidList"></div>
+        </div>
+      </div>
+      <p class="jmbid-disc" id="jmbidNa" hidden>이 매물은 표시 가격을 읽을 수 없어 역제시 계산을 제공하지 않습니다. 유옥 대표님께 전화(061-684-2220)로 문의해 주세요.</p>
+    </div>
     <div class="rvbox" id="jsxDSrv">
       <div class="rvhead"><span class="rvico" aria-hidden="true">🚶</span><span>주변 360° 실사 거리뷰</span><em>100% 무료</em></div>
       <div class="rvbtns">
@@ -12206,6 +12464,7 @@ function jsxDetail(it) {
     try { inquireItem(label); } catch (e) {}
   };
   try { if (window.JM_RV && typeof window.JM_RV.paintDetail === "function") window.JM_RV.paintDetail(it); } catch (eRv) {}
+  try { if (window.JMBID && typeof window.JMBID.paint === "function") window.JMBID.paint(it); } catch (eBid) {}
   try { if (typeof window.jmDetailPaintNav === "function") window.jmDetailPaintNav(); } catch (eNv) {}
   var d = document.getElementById("jsxDetail");
   if (d) { d.style.display = "block"; document.body.style.overflow = "hidden"; }
@@ -28615,6 +28874,564 @@ function jmDetailStep(d) {
 </script>
 
 <!-- 🧰 중개사 실전 도구 (공용 모듈 · 2026-12-24) -->
+<!-- ══ 🤝 매수자 희망가 역제시 · 매도자 희망가 · 가격 접점 (JMBID:START · 2026-12-25) ══
+     · 확률은 호가(또는 입력한 매도자 희망가) 대비 제안 폭을 계산한 단순 참고 지표(비구속) — 매도자 수락·실거래 성사를 보장하지 않음
+     · 희망가·메모는 localStorage(jangmi.bid.v1)에만 저장 · 외부 DB 전송 0건 · 문자(sms:01046052925)·복사로만 전달
+     · 표시 호가(price)는 임의 변경하지 않음 · 매도자 희망가 등록은 유옥 대표 확인용 비공개 요청
+     · 문의 : 장미공인중개사사무소 (대표 유옥 · 등록번호 46130-2022-00047 · 061-684-2220 / 010-4605-2925) -->
+<script>
+(function(){
+  "use strict";
+  var STORE = "jangmi.bid.v1";
+  var SMS_NO = "01046052925";
+  var MAX_REC = 30;
+
+  var st = { item:null, ask:0, min:0, step:100, offer:0, move:"즉시/협의", memo:"", trade:"", role:"buyer",
+             sellerAsk:null, sellWant:null, sellGap:0, sellMove:"즉시/협의", sellDong:"" };
+  var pending = null;
+
+  function byId(id){ return document.getElementById(id); }
+  function num(n){ return Math.round(Number(n) || 0).toLocaleString("ko-KR"); }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function won(man){
+    man = Math.round(Number(man) || 0);
+    try { if (typeof jmcWonFull === "function") return jmcWonFull(man * 10000); } catch(e){}
+    return num(man) + "만 원";
+  }
+  function codeOf(it){ try { return (typeof jmCodeOf === "function" && jmCodeOf(it)) || ""; } catch(e){ return ""; } }
+  function tradeOf(it){ try { if (typeof j4TradeOf === "function") return j4TradeOf(it) || ""; } catch(e){} return String((it && it.type) || ""); }
+  function keyOf(it){ try { if (typeof jsxKey === "function") return jsxKey(it); } catch(e){} return it ? ((it.title || "") + "|" + (it.dong || "") + "|" + (it.price || "")) : ""; }
+  function askOf(it){ try { var p = (typeof rtPrice === "function") ? rtPrice(it) : null; return (p != null && p > 0) ? p : null; } catch(e){ return null; } }
+  function toInt(v){ var n = parseInt(String(v == null ? "" : v).replace(/[^0-9]/g, ""), 10); return isNaN(n) ? null : n; }
+
+  /* 비율(%) → 단계 · 참고 확률 범위 · 보간 확률 */
+  function probOf(r){
+    var o;
+    if (r >= 98) o = { key:"high", level:"높음", lo:78, hi:90, desc:"매도자 협의 가능성 높음", p: 78 + (Math.min(r, 100) - 98) / 2 * 12 };
+    else if (r >= 94) o = { key:"mid", level:"보통", lo:50, hi:77, desc:"조건 협의 시 접점 가능", p: 50 + (r - 94) / 4 * 27 };
+    else if (r >= 90) o = { key:"care", level:"신중", lo:28, hi:49, desc:"입주·잔금 조건 등 보완 필요", p: 28 + (r - 90) / 4 * 21 };
+    else o = { key:"low", level:"낮음", lo:10, hi:27, desc:"시장 호가와 차이 큼", p: 10 + (Math.max(50, r) - 50) / 40 * 17 };
+    o.p = Math.max(o.lo, Math.min(o.hi, Math.round(o.p)));
+    return o;
+  }
+
+  function readAll(){
+    try {
+      var o = JSON.parse(localStorage.getItem(STORE) || "[]");
+      if (Object.prototype.toString.call(o) === "[object Array]") return o.filter(function(x){ return x && typeof x === "object"; });
+      if (o && Object.prototype.toString.call(o.items) === "[object Array]") return o.items;
+    } catch(e){}
+    return [];
+  }
+  function writeAll(a){ try { localStorage.setItem(STORE, JSON.stringify(a)); return true; } catch(e){ return false; } }
+
+  function atText(ts){
+    var d = new Date(Number(ts) || 0); if (isNaN(d.getTime())) return "";
+    function p2(n){ return n < 10 ? "0" + n : "" + n; }
+    return (d.getMonth() + 1) + "." + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
+  }
+  function setStatus(msg, err){
+    var s = byId("jmbidStatus"); if (!s) return;
+    s.textContent = msg || "";
+    s.className = "jmbid-status" + (err ? " err" : "");
+  }
+  function recMatches(r, it){
+    if (!r || !it) return false;
+    if (r.code && codeOf(it) === r.code) return true;
+    var k = r.key || String(r.id || "").replace(/^(buyer|seller)\|/, "");
+    return !!k && k === keyOf(it);
+  }
+
+  /* 매수자 탭 : 매도자 희망가를 입력하면 그 금액을 기준으로 접점 확률을 다시 계산 */
+  function gaugeRef(){ return (st.sellerAsk && st.sellerAsk > 0) ? st.sellerAsk : st.ask; }
+  function ratioNow(){ var ref = gaugeRef(); return ref > 0 ? (st.offer / ref * 100) : 100; }
+
+  function buildText(){
+    var it = st.item; if (!it) return "";
+    var tr = st.trade || tradeOf(it);
+    var baseWord = (tr === "월세") ? "보증금" : "호가";
+    var diff = st.ask - st.offer;
+    var r = ratioNow();
+    var pr = probOf(r);
+    var L = [];
+    L.push("[장미부동산 비공개 역제시]");
+    L.push("매물번호: " + (codeOf(it) || "문의 매물"));
+    L.push("매물: " + (it.title || "매물") + (it.dong ? " · " + it.dong : "") + " (" + tr + ")");
+    L.push(baseWord + ": " + (it.price || won(st.ask)));
+    L.push("희망 역제시가: " + won(st.offer));
+    L.push("차액: " + (diff > 0 ? "-" + num(diff) + "만 원 (" + (st.ask ? "-" + (diff / st.ask * 100).toFixed(1) : "0.0") + "%)" : "0만 원 (호가 그대로)"));
+    if (st.sellerAsk && st.sellerAsk > 0){
+      var gap = st.sellerAsk - st.offer;
+      L.push("매도자 희망가: " + won(st.sellerAsk));
+      L.push("접점 간극: " + (gap > 0 ? num(gap) + "만 원 (매수자 희망가가 " + (gap / st.sellerAsk * 100).toFixed(1) + "% 낮음)" : (gap < 0 ? "내 희망가가 " + num(-gap) + "만 원 높음(접점 가능)" : "0만 원 (같음)")));
+      L.push("참고 확률: " + pr.p + "% (" + pr.level + " · 참고 " + pr.lo + "~" + pr.hi + "% · 매도자 희망가 대비)");
+    } else {
+      L.push("참고 확률: " + pr.p + "% (" + pr.level + " · 참고 " + pr.lo + "~" + pr.hi + "%)");
+    }
+    L.push("희망 입주·잔금: " + st.move);
+    if (st.memo) L.push("메모: " + st.memo);
+    L.push("※ 법적 계약·청약 효력이 없는 비공개 중개 협의 요청입니다.");
+    L.push("장미공인중개사사무소 대표 유옥 · 061-684-2220 / 010-4605-2925");
+    return L.join("\n");
+  }
+
+  function buildSellerText(){
+    var it = st.item; if (!it) return "";
+    var L = [];
+    L.push("[장미부동산 비공개 매도 희망가 등록]");
+    L.push("매물번호: " + (codeOf(it) || "문의 매물"));
+    L.push("매물: " + (it.title || "매물") + (it.dong ? " · " + it.dong : ""));
+    L.push("현재 호가: " + (it.price || won(st.ask)));
+    L.push("받고 싶은 예상 금액: " + (st.sellWant && st.sellWant > 0 ? won(st.sellWant) : "미입력"));
+    if (st.sellGap > 0 && st.sellWant > 0) L.push("최소 협의 가능 폭: " + num(st.sellGap) + "만 원 (최저 " + won(Math.max(0, st.sellWant - st.sellGap)) + ")");
+    L.push("희망 잔금 시기: " + (st.sellMove || "즉시/협의"));
+    if (st.sellDong) L.push("동/호수: " + st.sellDong);
+    L.push("※ 앱 표시 호가는 변경하지 않으며, 법적 계약·청약 효력이 없는 비공개 중개 협의 요청입니다.");
+    L.push("장미공인중개사사무소 대표 유옥 · 061-684-2220 / 010-4605-2925");
+    return L.join("\n");
+  }
+
+  function paintDynamic(){
+    if (!st.ask) return;
+    var hasSeller = !!(st.sellerAsk && st.sellerAsk > 0);
+    var r = ratioNow();
+    var pr = probOf(r);
+    var diff = st.ask - st.offer;
+    var pct = 100 - (st.ask > 0 ? st.offer / st.ask * 100 : 100);
+
+    var gk = byId("jmbidGaugeK");
+    if (gk) gk.textContent = hasSeller ? "가격 접점 참고 확률 (매도자 희망가 대비)" : "거래 성사 참고 확률 (현재 호가 대비)";
+    var prob = byId("jmbidProb"); if (prob) prob.textContent = pr.p + "%";
+    var bar = byId("jmbidBar");
+    if (bar){
+      bar.className = "jmbid-bar tone-" + pr.key;
+      var fill = bar.firstElementChild || bar.querySelector("i");
+      if (fill) fill.style.width = pr.p + "%";
+    }
+    var sub = byId("jmbidProbSub");
+    if (sub) sub.textContent = "참고 " + pr.lo + "~" + pr.hi + "% · " + pr.desc;
+    var lv = byId("jmbidLevel");
+    if (lv){ lv.textContent = pr.level; lv.className = "jmbid-lv lv-" + pr.key; }
+
+    var cmp = byId("jmbidCmp");
+    if (cmp){
+      if (hasSeller){
+        cmp.hidden = false;
+        var gap = st.sellerAsk - st.offer;
+        if (gap > 0) cmp.textContent = "매도자 희망가 " + won(st.sellerAsk) + " ↔ 내 희망가 " + won(st.offer) + " · 간극 " + num(gap) + "만 원 (내 희망가가 " + (gap / st.sellerAsk * 100).toFixed(1) + "% 낮음)";
+        else if (gap < 0) cmp.textContent = "매도자 희망가 " + won(st.sellerAsk) + " ↔ 내 희망가 " + won(st.offer) + " · 내 희망가가 " + num(-gap) + "만 원 높음 — 접점 가능";
+        else cmp.textContent = "매도자 희망가와 내 희망가가 같습니다 (" + won(st.offer) + ")";
+      } else { cmp.hidden = true; cmp.textContent = ""; }
+    }
+
+    var dl = byId("jmbidDelta");
+    if (dl) dl.textContent = (diff > 0 ? "호가 대비 차액 -" + num(diff) + "만 원" : "차액 0만 원 (호가 그대로)");
+    var rt = byId("jmbidRatio");
+    if (rt) rt.textContent = "호가의 " + (st.ask > 0 ? (st.offer / st.ask * 100) : 100).toFixed(1) + "%" + (diff > 0 ? " · 할인율 -" + pct.toFixed(1) + "%" : "");
+    var rng = byId("jmbidRange"); if (rng && Number(rng.value) !== st.offer) rng.value = st.offer;
+    var inp = byId("jmbidInput"); if (inp && document.activeElement !== inp && Number(inp.value) !== st.offer) inp.value = st.offer;
+
+    var chips = document.querySelectorAll("#jmbidPanel .jmbid-chip[data-disc]");
+    for (var i = 0; i < chips.length; i++){
+      var d = parseInt(chips[i].getAttribute("data-disc"), 10) || 0;
+      var target = Math.max(st.min, st.ask - d);
+      var on = (st.offer === target);
+      chips[i].className = "jmbid-chip" + (on ? " on" : "");
+      chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var sms = byId("jmbidSms");
+    if (sms) sms.href = "sms:" + SMS_NO + "?body=" + encodeURIComponent(buildText());
+  }
+
+  function paintSellerSum(){
+    var sum = byId("jmbidSellSum");
+    var w = (st.sellWant && st.sellWant > 0) ? st.sellWant : 0;
+    var g = st.sellGap > 0 ? st.sellGap : 0;
+    if (sum){
+      if (!w) sum.textContent = "받고 싶은 금액을 입력하면 최소 협의가와 현재 호가 대비 차이를 함께 계산합니다.";
+      else {
+        var low = Math.max(0, w - g);
+        var vsAsk = w - st.ask;
+        var s = "받고 싶은 금액 " + won(w) + (g > 0 ? " · 최소 협의 폭 " + num(g) + "만 원 → 최저 " + won(low) : "");
+        s += " · 현재 호가 대비 " + (vsAsk === 0 ? "같음" : (vsAsk > 0 ? "+" + num(vsAsk) + "만 원 높음" : "-" + num(Math.abs(vsAsk)) + "만 원 낮음"));
+        sum.textContent = s;
+      }
+    }
+    var sms = byId("jmbidSellSms");
+    if (sms) sms.href = "sms:" + SMS_NO + "?body=" + encodeURIComponent(buildSellerText());
+  }
+
+  function applyOffer(v, src){
+    v = Math.round(Number(v));
+    if (!isFinite(v) || !st.ask) return;
+    if (v < st.min) v = st.min;
+    if (v > st.ask) v = st.ask;
+    st.offer = v;
+    var rng = byId("jmbidRange"); if (rng && src !== "range") rng.value = v;
+    var inp = byId("jmbidInput"); if (inp && src !== "input") inp.value = v;
+    paintDynamic();
+  }
+
+  function setRole(role){
+    st.role = role === "seller" ? "seller" : "buyer";
+    var buyer = byId("jmbidBuyer"), seller = byId("jmbidSeller");
+    if (buyer) buyer.hidden = st.role !== "buyer";
+    if (seller) seller.hidden = st.role !== "seller";
+    var btns = document.querySelectorAll("#jmbidPanel .jmbid-role-btn");
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute("data-role") === st.role;
+      btns[i].className = "jmbid-role-btn" + (on ? " on" : "");
+      btns[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    if (st.role === "buyer") paintDynamic(); else paintSellerSum();
+  }
+
+  function saveRecord(){
+    if (!st.item || !st.ask) return false;
+    var it = st.item, base = codeOf(it) || keyOf(it);
+    var rec, all = readAll(), idx = -1, i;
+    if (st.role === "seller"){
+      if (!st.sellWant || st.sellWant <= 0) return false;
+      rec = {
+        id: "seller|" + base, key: base, code: codeOf(it), role: "seller",
+        title: it.title || "", dong: it.dong || "", area: it.area || "", trade: st.trade, priceText: it.price || "",
+        ask: st.ask, want: st.sellWant, gap: st.sellGap > 0 ? st.sellGap : 0,
+        low: Math.max(0, st.sellWant - (st.sellGap > 0 ? st.sellGap : 0)),
+        sellMove: st.sellMove || "즉시/협의", sellDong: st.sellDong || "", at: Date.now()
+      };
+    } else {
+      var r = ratioNow(), pr = probOf(r);
+      rec = {
+        id: "buyer|" + base, key: base, code: codeOf(it), role: "buyer",
+        title: it.title || "", dong: it.dong || "", area: it.area || "", trade: st.trade, priceText: it.price || "",
+        ask: st.ask, offer: st.offer, diff: st.ask - st.offer, ratio: Math.round(st.offer / st.ask * 1000) / 10,
+        prob: pr.p, level: pr.level, sellerAsk: (st.sellerAsk && st.sellerAsk > 0) ? st.sellerAsk : null,
+        move: st.move, memo: st.memo, at: Date.now()
+      };
+    }
+    for (i = 0; i < all.length; i++){ if (all[i] && all[i].id === rec.id){ idx = i; break; } }
+    if (idx >= 0) all[idx] = rec; else all.unshift(rec);
+    if (all.length > MAX_REC) all = all.slice(0, MAX_REC);
+    var ok = writeAll(all);
+    renderList();
+    return ok;
+  }
+
+  function renderList(){
+    var list = byId("jmbidList"), cnt = byId("jmbidListCnt");
+    var all = readAll();
+    if (cnt) cnt.textContent = all.length + "건";
+    if (!list) return;
+    if (!all.length){
+      list.innerHTML = '<div class="jmbid-empty">아직 저장한 내역이 없습니다. 희망가를 정하고 문자·복사·저장을 누르면 이 브라우저에만 남습니다.</div>';
+      return;
+    }
+    var h = "";
+    for (var i = 0; i < all.length; i++){
+      var x = all[i]; if (!x) continue;
+      var isSeller = (x.role === "seller");
+      var role = isSeller ? '<span class="jmbid-rec-role seller">🏠 매도자</span>' : '<span class="jmbid-rec-role buyer">🙋 매수자</span>';
+      var body, meta;
+      if (isSeller){
+        body = '호가 ' + esc(won(x.ask)) + ' → <b>매도 희망 ' + esc(won(x.want)) + '</b>'
+          + (x.gap > 0 ? ' · 최소 협의 폭 ' + esc(num(x.gap)) + '만 원 (최저 ' + esc(won(x.low)) + ')' : '');
+        meta = '잔금 ' + esc(x.sellMove || "") + (x.sellDong ? ' · ' + esc(x.sellDong) : '') + ' · 매도자 희망가 등록';
+      } else {
+        body = '호가 ' + esc(won(x.ask)) + ' → <b>희망 ' + esc(won(x.offer)) + '</b> ('
+          + (x.diff > 0 ? '-' + esc(num(x.diff)) + '만 원 · ' : '호가 그대로 · ')
+          + Number(x.ratio || 0).toFixed(1) + '% · 참고 ' + esc(x.prob) + '%)'
+          + (x.sellerAsk ? ' · 매도자 희망가 ' + esc(won(x.sellerAsk)) : '');
+        meta = '입주 ' + esc(x.move || "") + (x.memo ? ' · ' + esc(x.memo) : '') + ' · 매수자 역제시';
+      }
+      h += '<div class="jmbid-rec" data-idx="' + i + '">'
+        + '<div class="jmbid-rec-top"><b>' + role + esc((x.code ? x.code + " " : "") + (x.title || "매물") + " " + (x.dong || "")) + '</b>'
+        + '<span class="jmbid-rec-at">' + esc(atText(x.at)) + '</span></div>'
+        + '<div class="jmbid-rec-body">' + body + '</div>'
+        + '<div class="jmbid-rec-meta">' + meta + '</div>'
+        + '<div class="jmbid-rec-btns"><button type="button" class="jmbid-rec-btn" data-edit="' + i + '">✏️ 수정</button>'
+        + '<button type="button" class="jmbid-rec-btn del" data-del="' + i + '">🗑 삭제</button></div>'
+        + '</div>';
+    }
+    list.innerHTML = h;
+  }
+
+  function applyBuyerRecord(r){
+    var off = Math.round(Number(r.offer));
+    if (isFinite(off) && off > 0) st.offer = Math.max(st.min, Math.min(st.ask, off));
+    st.move = r.move || "즉시/협의";
+    st.memo = r.memo || "";
+    st.sellerAsk = (r.sellerAsk && r.sellerAsk > 0) ? Math.round(r.sellerAsk) : null;
+    var inp = byId("jmbidInput"); if (inp) inp.value = st.offer;
+    var sa = byId("jmbidSellerAmt"); if (sa) sa.value = st.sellerAsk || "";
+    var memo = byId("jmbidMemo"); if (memo) memo.value = st.memo;
+    var mv = document.querySelectorAll("#jmbidPanel .jmbid-move");
+    for (var i = 0; i < mv.length; i++){
+      var on = mv[i].getAttribute("data-move") === st.move;
+      mv[i].className = "jmbid-chip jmbid-move" + (on ? " on" : "");
+      mv[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    paintDynamic();
+  }
+
+  function applySellerRecord(r){
+    st.sellWant = (r.want && r.want > 0) ? Math.round(r.want) : null;
+    st.sellGap = (r.gap && r.gap > 0) ? Math.round(r.gap) : 0;
+    st.sellMove = r.sellMove || "즉시/협의";
+    st.sellDong = r.sellDong || "";
+    var w = byId("jmbidSellWant"); if (w) w.value = st.sellWant || "";
+    var g = byId("jmbidSellGap"); if (g) g.value = st.sellGap || "";
+    var d = byId("jmbidSellDong"); if (d) d.value = st.sellDong;
+    var mv = document.querySelectorAll("#jmbidPanel .jmbid-smove");
+    for (var i = 0; i < mv.length; i++){
+      var on = mv[i].getAttribute("data-smove") === st.sellMove;
+      mv[i].className = "jmbid-chip jmbid-smove" + (on ? " on" : "");
+      mv[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    paintSellerSum();
+  }
+
+  function applyRecord(r){
+    if (!r || !st.ask) return;
+    if (r.role === "seller") applySellerRecord(r); else applyBuyerRecord(r);
+  }
+
+  function paint(it){
+    var panel = byId("jmbidPanel"); if (!panel) return;
+    panel.hidden = false;
+    st.item = it || null;
+    var ask = it ? askOf(it) : null;
+    var body = byId("jmbidBody"), na = byId("jmbidNa");
+    if (!it || ask == null){
+      if (body) body.hidden = true;
+      if (na) na.hidden = false;
+      var lv0 = byId("jmbidLevel"); if (lv0){ lv0.textContent = "—"; lv0.className = "jmbid-lv"; }
+      setStatus("");
+      return;
+    }
+    if (body) body.hidden = false;
+    if (na) na.hidden = true;
+
+    st.ask = ask;
+    st.trade = tradeOf(it);
+    st.step = ask >= 10000 ? 100 : 10;
+    st.min = Math.max(0, Math.round(ask * 0.6 / st.step) * st.step);
+    if (st.min >= ask) st.min = Math.max(0, ask - st.step);
+    st.offer = ask;
+    st.move = "즉시/협의";
+    st.memo = "";
+    st.sellerAsk = null;
+    st.sellWant = null;
+    st.sellGap = 0;
+    st.sellMove = "즉시/협의";
+    st.sellDong = it.dong || "";
+    setStatus("");
+    setRole("buyer");
+
+    var askLine = byId("jmbidAskLine");
+    if (askLine){
+      var baseWord = (st.trade === "월세") ? "현재 보증금" : "현재 호가";
+      askLine.textContent = baseWord + " " + (it.price || won(ask)) + (st.trade === "월세" ? " · 보증금 기준(월세 조건은 메모에)" : "") + " · 참고 지표";
+    }
+
+    var rng = byId("jmbidRange");
+    if (rng){ rng.min = st.min; rng.max = ask; rng.step = st.step; rng.value = ask; }
+    var inp = byId("jmbidInput");
+    if (inp){ inp.min = st.min; inp.max = ask; inp.step = st.step; inp.value = ask; }
+    var sa = byId("jmbidSellerAmt"); if (sa) sa.value = "";
+    var memo = byId("jmbidMemo"); if (memo) memo.value = "";
+    var sw = byId("jmbidSellWant"); if (sw) sw.value = "";
+    var sg = byId("jmbidSellGap"); if (sg) sg.value = "";
+    var sd = byId("jmbidSellDong"); if (sd) sd.value = st.sellDong;
+    var mv = document.querySelectorAll("#jmbidPanel .jmbid-move");
+    for (var i = 0; i < mv.length; i++){
+      var on = mv[i].getAttribute("data-move") === "즉시/협의";
+      mv[i].className = "jmbid-chip jmbid-move" + (on ? " on" : "");
+      mv[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var smv = document.querySelectorAll("#jmbidPanel .jmbid-smove");
+    for (var j = 0; j < smv.length; j++){
+      var on2 = smv[j].getAttribute("data-smove") === "즉시/협의";
+      smv[j].className = "jmbid-chip jmbid-smove" + (on2 ? " on" : "");
+      smv[j].setAttribute("aria-pressed", on2 ? "true" : "false");
+    }
+
+    if (pending && recMatches(pending, it)){
+      var r0 = pending; pending = null;
+      setRole(r0.role === "seller" ? "seller" : "buyer");
+      applyRecord(r0);
+    }
+    paintDynamic();
+    paintSellerSum();
+    renderList();
+  }
+
+  function copyRaw(text, okMsg){
+    if (!text) return;
+    function done(ok){
+      if (ok) setStatus(okMsg || "📋 복사했어요. 문자 앱에 붙여넣어 유옥 대표님께 보내 주세요.");
+      else setStatus("☝ 자동 복사가 막혀 있어요. 아래 내용을 길게 눌러 복사해 주세요.\n" + text, true);
+    }
+    try {
+      if (typeof jsxCopySync === "function" && jsxCopySync(text)){ done(true); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+        return;
+      }
+    } catch(e){}
+    done(false);
+  }
+
+  function bind(){
+    var panel = byId("jmbidPanel"); if (!panel) return;
+
+    var rng = byId("jmbidRange");
+    if (rng) rng.addEventListener("input", function(){ applyOffer(this.value, "range"); });
+
+    var inp = byId("jmbidInput");
+    if (inp){
+      inp.addEventListener("input", function(){
+        var v = toInt(this.value); if (v == null) return;
+        applyOffer(v, "input");
+      });
+      inp.addEventListener("change", function(){ applyOffer(this.value, "change"); this.value = st.offer; });
+    }
+
+    var sa = byId("jmbidSellerAmt");
+    if (sa) sa.addEventListener("input", function(){
+      var v = toInt(this.value);
+      st.sellerAsk = (v != null && v > 0) ? v : null;
+      paintDynamic();
+    });
+
+    var sw = byId("jmbidSellWant");
+    if (sw) sw.addEventListener("input", function(){ var v = toInt(this.value); st.sellWant = (v != null && v > 0) ? v : null; paintSellerSum(); });
+    var sg = byId("jmbidSellGap");
+    if (sg) sg.addEventListener("input", function(){ var v = toInt(this.value); st.sellGap = (v != null && v > 0) ? v : 0; paintSellerSum(); });
+    var sd = byId("jmbidSellDong");
+    if (sd) sd.addEventListener("input", function(){ st.sellDong = this.value.slice(0, 40); paintSellerSum(); });
+
+    panel.addEventListener("click", function(e){
+      var t = e.target; if (!t || !t.closest) return;
+      var roleBtn = t.closest(".jmbid-role-btn");
+      if (roleBtn){ setRole(roleBtn.getAttribute("data-role")); setStatus(""); return; }
+
+      var chip = t.closest(".jmbid-chip[data-disc]");
+      if (chip){
+        var d = parseInt(chip.getAttribute("data-disc"), 10) || 0;
+        applyOffer(Math.max(st.min, st.ask - d), "chip");
+        return;
+      }
+      if (t.closest("#jmbidDirect")){ if (inp){ try { inp.focus(); inp.select(); } catch(err){} } return; }
+      var mv = t.closest(".jmbid-move");
+      if (mv){
+        st.move = mv.getAttribute("data-move") || "즉시/협의";
+        var all = panel.querySelectorAll(".jmbid-move");
+        for (var i = 0; i < all.length; i++){
+          var on = all[i] === mv;
+          all[i].className = "jmbid-chip jmbid-move" + (on ? " on" : "");
+          all[i].setAttribute("aria-pressed", on ? "true" : "false");
+        }
+        paintDynamic();
+        return;
+      }
+      var smv = t.closest(".jmbid-smove");
+      if (smv){
+        st.sellMove = smv.getAttribute("data-smove") || "즉시/협의";
+        var sms2 = panel.querySelectorAll(".jmbid-smove");
+        for (var j = 0; j < sms2.length; j++){
+          var on3 = sms2[j] === smv;
+          sms2[j].className = "jmbid-chip jmbid-smove" + (on3 ? " on" : "");
+          sms2[j].setAttribute("aria-pressed", on3 ? "true" : "false");
+        }
+        paintSellerSum();
+        return;
+      }
+      if (t.closest("#jmbidCopy")){ copyRaw(buildText(), "📋 제안 내용을 복사했어요. 문자 앱에 붙여넣어 유옥 대표님께 보내 주세요."); return; }
+      if (t.closest("#jmbidSellCopy")){ copyRaw(buildSellerText(), "📋 매도 희망가 등록 내용을 복사했어요. 문자 앱에 붙여넣어 유옥 대표님께 보내 주세요."); return; }
+      if (t.closest("#jmbidSave")){
+        st.memo = (byId("jmbidMemo") ? byId("jmbidMemo").value : "").trim().slice(0, 120);
+        var ok = saveRecord();
+        setStatus(ok ? "💾 내 역제시 내역에 저장했어요. 이 브라우저에만 남습니다." : "저장 공간이 부족해 저장하지 못했어요.", !ok);
+        return;
+      }
+      if (t.closest("#jmbidSellSave")){
+        if (!st.sellWant || st.sellWant <= 0){ setStatus("받고 싶은 예상 금액을 먼저 입력해 주세요.", true); try{ byId("jmbidSellWant").focus(); }catch(err){} return; }
+        var ok2 = saveRecord();
+        setStatus(ok2 ? "💾 매도 희망가를 내 역제시 내역에 저장했어요. 이 브라우저에만 남습니다." : "저장 공간이 부족해 저장하지 못했어요.", !ok2);
+        return;
+      }
+      if (t.closest("#jmbidSms")){
+        st.memo = (byId("jmbidMemo") ? byId("jmbidMemo").value : "").trim().slice(0, 120);
+        paintDynamic();   /* sms 본문에 메모 반영 */
+        saveRecord();
+        setStatus("📱 문자 앱이 열리면 그대로 보내 주세요. 보낸 내용은 내 역제시 내역에 저장했어요.");
+        return;
+      }
+      if (t.closest("#jmbidSellSms")){
+        if (!st.sellWant || st.sellWant <= 0){ e.preventDefault(); setStatus("받고 싶은 예상 금액을 먼저 입력해 주세요.", true); try{ byId("jmbidSellWant").focus(); }catch(err){} return; }
+        paintSellerSum();
+        saveRecord();
+        setStatus("📱 문자 앱이 열리면 그대로 보내 주세요. 보낸 내용은 내 역제시 내역에 저장했어요.");
+        return;
+      }
+      var ed = t.closest("[data-edit]");
+      if (ed){
+        var ri = parseInt(ed.getAttribute("data-edit"), 10);
+        var rec = readAll()[ri]; if (!rec) return;
+        if (st.item && recMatches(rec, st.item)){
+          setRole(rec.role === "seller" ? "seller" : "buyer");
+          applyRecord(rec);
+          setStatus("✏️ 저장된 내역을 불러왔어요. 고친 뒤 저장·문자를 누르면 수정됩니다.");
+        } else {
+          pending = rec;
+          var target = null, pools = [];
+          try { pools = (typeof LISTINGS !== "undefined" ? LISTINGS : []).concat(typeof ALL_LISTINGS !== "undefined" ? ALL_LISTINGS : []); } catch(err){}
+          for (var k = 0; k < pools.length; k++){
+            if (recMatches(rec, pools[k])){ target = pools[k]; break; }
+          }
+          if (target && typeof window.jsxDetail === "function"){ window.jsxDetail(target); }
+          else { pending = null; setStatus("이 매물은 지금 공개 목록에 없어 수정할 수 없어요.", true); }
+        }
+        return;
+      }
+      var del = t.closest("[data-del]");
+      if (del){
+        var di = parseInt(del.getAttribute("data-del"), 10);
+        var arr = readAll();
+        if (di >= 0 && di < arr.length){
+          arr.splice(di, 1); writeAll(arr); renderList();
+          setStatus("🗑 내 역제시 내역에서 삭제했어요.");
+        }
+        return;
+      }
+    });
+
+    var memo = byId("jmbidMemo");
+    if (memo) memo.addEventListener("input", function(){ st.memo = this.value.slice(0, 120); paintDynamic(); });
+
+    var quick = byId("jmbidQuick");
+    if (quick) quick.addEventListener("click", function(){
+      try {
+        var pool = (typeof publicPool === "function") ? publicPool() : ((typeof LISTINGS !== "undefined") ? LISTINGS : []);
+        if (!pool.length){ var sec = byId("listingSec"); if (sec) sec.scrollIntoView({behavior:"smooth"}); return; }
+        if (typeof window.jsxDetail === "function") window.jsxDetail(pool[0]);
+        setTimeout(function(){
+          var p = byId("jmbidPanel");
+          if (p && !p.hidden){ try { p.scrollIntoView({block:"start", behavior:"smooth"}); } catch(err){} }
+        }, 380);
+      } catch(e){}
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
+  renderList();
+
+  window.JMBID = { paint: paint, store: STORE, sms: SMS_NO, probOf: probOf,
+    buildText: function(){ return buildText(); }, buildSellerText: function(){ return buildSellerText(); } };
+})();
+</script>
+
 <script src="agent-tools.js" defer></script>
 </body>
 </html>
