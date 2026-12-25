@@ -134,8 +134,9 @@
 
   <!-- ================= TABS ================= -->
   <nav class="tabs" role="tablist" aria-label="손해평가사 학습 메뉴">
-    <button type="button" class="tab is-active" id="tab-practice" role="tab" aria-selected="true" aria-controls="panel-drill" data-tab="drill" aria-label="오늘의 2차 서술형"><span class="t-lg">✍️ 오늘의 2차 서술형</span><span class="t-sm">✍️ 2차 서술형</span></button>
-    <button type="button" class="tab" id="tab-exam1" role="tab" aria-selected="false" aria-controls="panel-exam1" data-tab="exam1">📘 1차 객관식 <span class="tab-sub">준비 중</span></button>
+    <button type="button" class="tab is-active" id="tab-practice" role="tab" aria-selected="true" aria-controls="panel-drill" data-tab="drill" aria-label="오늘의 2차 서술형"><span class="t-lg">✍️ 오늘의 2차 서술형</span><span class="t-sm">✍️ 2차 서술</span></button>
+    <button type="button" class="tab" id="tab-exam1" role="tab" aria-selected="false" aria-controls="panel-exam1" data-tab="exam1" aria-label="1차 객관식"><span class="t-lg">📘 1차 객관식 <span class="tab-sub">준비 중</span></span><span class="t-sm">📘 1차 객관</span></button>
+    <button type="button" class="tab" id="tab-predict" role="tab" aria-selected="false" aria-controls="panel-predict" data-tab="predict" aria-label="2027 출제 확률 예측"><span class="t-lg">🎯 2027 예측</span><span class="t-sm">🎯 2027 예측</span></button>
     <button type="button" class="tab" id="tab-schedule" role="tab" aria-selected="false" aria-controls="panel-schedule" data-tab="schedule" aria-label="2027 일정 · 2028 개편"><span class="t-lg">📅 2027 일정 · 2028 개편</span><span class="t-sm">📅 일정·개편</span></button>
   </nav>
 
@@ -403,6 +404,51 @@
       </div>
       <span class="xlink-go" aria-hidden="true">보기 ›</span>
     </a>
+  </section>
+
+  <!-- ================= PANEL : 2027 출제 확률 예측 보드 ================= -->
+  <section class="panel" id="panel-predict" role="tabpanel" aria-labelledby="tab-predict" hidden>
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow dark">손해평가사 2027 제13회 · 무료 가상 포인트</p>
+        <h2 class="sec-title">🎯 2027 출제 확률 예측 보드</h2>
+      </div>
+    </div>
+
+    <section class="card pred-hero" aria-label="예측 보드 안내">
+      <p class="pred-safety"><span aria-hidden="true">🎈</span><span>무료 가상 포인트 · 환전/베팅 없음 (합격 감각 놀이)</span></p>
+      <div class="pred-bal-row">
+        <div class="pred-bal">
+          <span class="pred-bal-label">내 가상 포인트</span>
+          <strong class="pred-bal-value" id="predPoints">1,000 P</strong>
+        </div>
+        <button type="button" class="btn btn-ghost pred-cheer" id="predCheer">🎁 오늘의 응원 체크 +50 P</button>
+      </div>
+      <div class="pred-tier-row">
+        <span class="pred-tier" id="predTier">🌱 예측 시작 전</span>
+        <span class="pred-tier-next" id="predTierNext">첫 예측을 남기면 ‘입문 감각’ 배지!</span>
+      </div>
+      <div class="pred-badges" id="predBadges" aria-label="참여 배지"></div>
+      <p class="pred-explain">
+        최초 진입 시 <strong>1,000 P</strong>를 무료로 드려요. 걸 가상 포인트(<strong>10 · 25 · 50 · 100 P</strong>)를 고르고 카드의 <strong>YES / NO</strong>를 한 번 누르면 예측 완료! 결과 확정 전까지 포인트는 <strong>미정산</strong>이며, <strong>내 예측</strong>에서 언제든 취소·전액 환급할 수 있어요.
+      </p>
+      <p class="pred-fine">확률은 출제 중요도와 최근 개정 이슈를 바탕으로 한 <strong>초기 참고 확률</strong>이며, 실제 출제 예측이나 투자·베팅 상품이 아니에요. 게이지의 확률 변화는 이 브라우저에 남긴 내 예측만 반영한 로컬 참고치예요. 모든 기록은 이 브라우저에만 저장돼요.</p>
+    </section>
+
+    <div class="pred-stake-row" role="group" aria-labelledby="predStakeK">
+      <span class="pred-stake-k" id="predStakeK">💰 걸 가상 포인트</span>
+      <div class="pred-stake-opts" id="predStakes">
+        <button type="button" class="pred-stake" data-amount="10" aria-pressed="false">10 P</button>
+        <button type="button" class="pred-stake is-on" data-amount="25" aria-pressed="true">25 P</button>
+        <button type="button" class="pred-stake" data-amount="50" aria-pressed="false">50 P</button>
+        <button type="button" class="pred-stake" data-amount="100" aria-pressed="false">100 P</button>
+      </div>
+    </div>
+
+    <div class="pred-filters" id="predFilters" role="group" aria-label="예측 주제 필터"></div>
+    <p class="pred-count" id="predCount" aria-live="polite">예측 10문항</p>
+    <div class="pred-list" id="predList"></div>
+    <p class="pred-empty" id="predEmpty" hidden>아직 내 예측이 없어요 — 카드에서 YES / NO를 눌러 첫 예측을 남겨보세요.</p>
   </section>
 
   <!-- ================= PANEL 3 : SCHEDULE ================= -->
