@@ -1131,6 +1131,173 @@
   }
 
   /* ============================================================
+     ❌ 온라인 CBT 오답정리 (gosi7.wrong.v1 — cbt.html 자동 누적)
+     ============================================================ */
+  const CBT_WRONG_KEY = 'gosi7.wrong.v1';
+  const CBT_SUBJECT_LABEL = { adminlaw: '행정법', econ: '경제학', adminsci: '행정학', const: '헌법' };
+  const CBT_SUBJECT_ORDER = ['adminlaw', 'econ', 'adminsci', 'const'];
+  const CIRC_NUM = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
+  let cbtWrongFilter = 'all';
+
+  function readCbtWrong() {
+    try {
+      const raw = localStorage.getItem(CBT_WRONG_KEY);
+      if (!raw) return { v: 1, items: [], updatedAt: 0 };
+      const o = JSON.parse(raw);
+      if (o && Array.isArray(o.items)) return { v: 1, items: o.items.filter(x => x && x.id && x.subject && Array.isArray(x.choices)), updatedAt: o.updatedAt || 0 };
+    } catch (e) { /* 무시 */ }
+    return { v: 1, items: [], updatedAt: 0 };
+  }
+  function writeCbtWrong(store) {
+    store.v = 1; store.updatedAt = Date.now();
+    try { localStorage.setItem(CBT_WRONG_KEY, JSON.stringify(store)); } catch (e) { /* 무시 */ }
+    return store;
+  }
+  function cbtOriginText(x) {
+    if (x.exam === '모의고사' || x.mockRound) return `모의고사 ${x.mockRound || ''}회 ${x.qNo || ''}번`.replace(/\s+/g, ' ');
+    if (x.year) return `${x.year} ${x.exam || ''}${x.book ? ' ' + x.book + '책형' : ''} · ${x.qNo || ''}번`.replace(/\s+/g, ' ').trim();
+    return `${x.exam || '기출'} · ${x.qNo || ''}번`;
+  }
+  function cbtCorrectLabel(x) {
+    const at = x.answerType || 'single';
+    if (at === 'none') return '정답 없음';
+    if (at === 'multiple') {
+      return String(x.answerRaw || x.answer || '').split(/[^0-9]+/).filter(Boolean).map(n => CIRC_NUM[parseInt(n, 10) - 1] || n).join('');
+    }
+    const n = Number(x.answer);
+    return isFinite(n) && n >= 1 ? (CIRC_NUM[n - 1] || String(n)) : '—';
+  }
+  function cbtMyLabel(x, mine) {
+    if (!mine || !mine.length) return '미응답';
+    return mine.slice().sort((a, b) => a - b).map(i => (i === x.choices.length ? '정답 없음' : (CIRC_NUM[i] || String(i + 1)))).join('');
+  }
+  function cbtShort(s, n) {
+    const t = String(s || '').replace(/\s+/g, ' ').trim();
+    return t.length > n ? t.slice(0, n - 1) + '…' : t;
+  }
+  function cbtDate(ts) {
+    if (!ts) return '';
+    const p = kstDate(new Date(ts));
+    return `${pad2(p.m)}. ${pad2(p.d)}.`;
+  }
+  function renderCbtWrong() {
+    const store = readCbtWrong();
+    const items = store.items.slice().sort((a, b) => (b.lastWrongAt || 0) - (a.lastWrongAt || 0));
+    const cnt = $('#cbtWrongCount');
+    if (cnt) cnt.textContent = String(items.length);
+    const filters = $('#cbtWrongFilters');
+    if (filters) {
+      const counts = {};
+      items.forEach(x => { counts[x.subject] = (counts[x.subject] || 0) + 1; });
+      const ids = ['all'].concat(CBT_SUBJECT_ORDER.filter(id => counts[id]));
+      filters.innerHTML = ids.map(id => {
+        const on = cbtWrongFilter === id;
+        const label = id === 'all' ? '전체' : (CBT_SUBJECT_LABEL[id] || id);
+        const n = id === 'all' ? items.length : counts[id];
+        return `<button type="button" class="cbt-wrong-chip${on ? ' is-active' : ''}" data-wfilter="${id}" aria-pressed="${on}">${esc(label)} <b>${n}</b></button>`;
+      }).join('');
+    }
+    const meta = $('#cbtWrongMeta');
+    if (meta) meta.textContent = items.length ? `전체 ${items.length}문항 · 과목별 필터` : '자동 저장 · 이 브라우저에만';
+    const list = $('#cbtWrongList');
+    if (!list) return;
+    if (!items.length) {
+      list.innerHTML = '<div class="empty-card"><strong>아직 CBT 오답정리가 비어 있어요</strong>온라인 CBT 시험장에서 기출·모의고사에 응시하면 틀린 문제가 자동으로 여기에 쌓여요. <a class="inline-link" href="cbt.html">시험장 열기 →</a></div>';
+      return;
+    }
+    const shown = cbtWrongFilter === 'all' ? items : items.filter(x => x.subject === cbtWrongFilter);
+    if (!shown.length) {
+      cbtWrongFilter = 'all';
+      renderCbtWrong();
+      return;
+    }
+    list.innerHTML = shown.map(x => {
+      const mine = x.lastMyAnswer;
+      const at = x.answerType || 'single';
+      const cIdx = [];
+      if (at === 'none') cIdx.push(x.choices.length);
+      else if (at === 'multiple') String(x.answerRaw || x.answer || '').split(/[^0-9]+/).filter(Boolean).forEach(n => cIdx.push(parseInt(n, 10) - 1));
+      else if (isFinite(Number(x.answer))) cIdx.push(Number(x.answer) - 1);
+      const mySet = Array.isArray(mine) ? mine : [];
+      const choicesHtml = x.choices.map((c, ci) => {
+        const isAns = cIdx.indexOf(ci) >= 0;
+        const isMine = mySet.indexOf(ci) >= 0;
+        return `<li class="cbt-wrong-choice${isAns ? ' is-correct' : ''}${isMine ? ' is-mine' : ''}">
+          <span class="cbt-wrong-choice-num">${CIRC_NUM[ci] || (ci + 1)}</span>
+          <span class="cbt-wrong-choice-txt">${esc(c)}</span>
+          ${isAns ? '<span class="cbt-wrong-tag is-ans">정답</span>' : ''}${isMine ? '<span class="cbt-wrong-tag is-mine">내 답</span>' : ''}
+        </li>`;
+      }).join('');
+      return `<article class="cbt-wrong-item" data-wkey="${esc(x.key || (x.subject + ':' + x.id))}">
+        <div class="cbt-wrong-item-head">
+          <span class="badge badge-subject">${esc(CBT_SUBJECT_LABEL[x.subject] || x.subject)}</span>
+          <span class="cbt-wrong-origin">${esc(cbtOriginText(x))}</span>
+          <span class="cbt-wrong-cnt">${x.wrongCount || 1}회 틀림</span>
+          <span class="cbt-wrong-date">${esc(cbtDate(x.lastWrongAt))}</span>
+        </div>
+        ${x.unit ? `<p class="cbt-wrong-unit">단원 · ${esc(x.unit)}</p>` : ''}
+        <p class="cbt-wrong-stem">${esc(cbtShort(x.stem, 220))}</p>
+        ${x.img ? `<img class="cbt-wrong-img" src="data/${esc(x.img)}" alt="원본 문제 이미지" loading="lazy" decoding="async">` : ''}
+        <div class="cbt-wrong-ans">
+          <span class="cbt-wrong-ans-bad">내 답 <b>${esc(cbtMyLabel(x, mine))}</b></span>
+          <span class="cbt-wrong-ans-good">정답 <b>${esc(cbtCorrectLabel(x))}</b></span>
+          ${x.lawNote ? '<span class="cbt-wrong-badge is-warn">⚠️ 개정 주의</span>' : ''}
+          ${x.answerNote ? '<span class="cbt-wrong-badge is-gold">📌 정답 비고</span>' : ''}
+          ${(x.sol || x.explanation) ? '<span class="cbt-wrong-badge">📘 풀이·해설</span>' : ''}
+        </div>
+        ${(x.lawNote || x.answerNote || x.sol || x.explanation) ? `<details class="cbt-wrong-detail"><summary>정답·해설·개정 주의 보기</summary>
+          ${x.answerNote ? `<p class="cbt-wrong-note is-gold"><b>📌 정답 비고</b>${esc(x.answerNote)}</p>` : ''}
+          ${x.lawNote ? `<p class="cbt-wrong-note is-warn"><b>⚠️ 개정 주의</b>${esc(x.lawNote)}</p>` : ''}
+          ${(x.sol && x.sol.length) ? `<div class="cbt-wrong-note is-sol"><b>📘 풀이</b><ol>${x.sol.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
+          ${x.explanation ? `<p class="cbt-wrong-note"><b>📘 해설</b>${esc(x.explanation)}</p>` : ''}
+        </details>` : ''}
+        <details class="cbt-wrong-detail"><summary>보기 전체 보기 (${x.choices.length}개)</summary><ol class="cbt-wrong-choices">${choicesHtml}</ol></details>
+        <div class="cbt-wrong-actions">
+          <a class="btn btn-ghost btn-sm" href="cbt.html?mode=wrong&subject=${esc(x.subject)}">이 과목 오답 다시 풀기 →</a>
+          <button type="button" class="btn btn-danger-ghost btn-sm" data-wact="remove">제거</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
+  function onCbtWrongClick(e) {
+    const flt = e.target.closest('[data-wfilter]');
+    if (flt) {
+      cbtWrongFilter = flt.getAttribute('data-wfilter') || 'all';
+      renderCbtWrong();
+      return;
+    }
+    const btn = e.target.closest('[data-wact="remove"]');
+    if (!btn) return;
+    const card = btn.closest('.cbt-wrong-item');
+    if (!card) return;
+    const key = card.getAttribute('data-wkey');
+    const store = readCbtWrong();
+    const idx = store.items.findIndex(x => (x.key || (x.subject + ':' + x.id)) === key);
+    if (idx < 0) return;
+    if (!window.confirm(`오답정리에서 이 문항을 제거할까요?\n\n${cbtShort(store.items[idx].stem, 60)}`)) return;
+    store.items.splice(idx, 1);
+    writeCbtWrong(store);
+    renderCbtWrong();
+    toast('오답정리에서 제거했어요 ✅');
+  }
+  function clearCbtWrong() {
+    const store = readCbtWrong();
+    if (!store.items.length) { toast('오답정리가 이미 비어 있어요'); return; }
+    if (!window.confirm(`온라인 CBT 오답정리 ${store.items.length}문항을 모두 지울까요?\n지운 기록은 되돌릴 수 없어요.`)) return;
+    writeCbtWrong({ v: 1, items: [], updatedAt: Date.now() });
+    cbtWrongFilter = 'all';
+    renderCbtWrong();
+    toast('온라인 CBT 오답정리를 비웠어요');
+  }
+  function goCbtWrongSection() {
+    activateTab('notes');
+    setTimeout(() => {
+      const el = $('#cbtWrongSection');
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); flashEl(el); }
+    }, 80);
+  }
+
+  /* ============================================================
      🎯 2027 출제 확률 예측 보드 — 로직
      ============================================================ */
   function defaultPredict() {
@@ -1500,7 +1667,7 @@
     if (!opts.noScroll) window.scrollTo(0, 0);
     if (valid === 'home') { renderStats(); renderTimer(); renderCare(); }
     if (valid === 'predict') renderPredict();
-    if (valid === 'notes') renderNotes();
+    if (valid === 'notes') { renderNotes(); renderCbtWrong(); }
   }
 
   /* ---------- 날짜 넘어감 ---------- */
@@ -1528,6 +1695,7 @@
     renderSubjects();
     renderNotes();
     renderPredict();
+    renderCbtWrong();
   }
 
   /* ---------- 이벤트 ---------- */
@@ -1650,7 +1818,18 @@
     const imp = $('#importFile'); if (imp) imp.addEventListener('change', onImportFile);
     const rb = $('#resetBtn'); if (rb) rb.addEventListener('click', resetAll);
 
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { handleDayRollover(); renderDdays(); } });
+    const cwt = $('#cbtWrongTile');
+    if (cwt) cwt.addEventListener('click', goCbtWrongSection);
+    const cwf = $('#cbtWrongFilters');
+    if (cwf) cwf.addEventListener('click', onCbtWrongClick);
+    const cwl = $('#cbtWrongList');
+    if (cwl) cwl.addEventListener('click', onCbtWrongClick);
+    const cwc = $('#cbtWrongClear');
+    if (cwc) cwc.addEventListener('click', clearCbtWrong);
+    window.addEventListener('storage', e => { if (e.key === CBT_WRONG_KEY) renderCbtWrong(); });
+    window.addEventListener('pageshow', () => renderCbtWrong());
+
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { handleDayRollover(); renderDdays(); renderCbtWrong(); } });
     window.addEventListener('pagehide', save);
     window.addEventListener('beforeunload', save);
   }
