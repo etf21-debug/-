@@ -71,6 +71,46 @@
 
 <main id="main" class="wrap">
 
+  <!-- ============================ 온라인 CBT · 과목별 배너 (전 탭 최상단 공통 · 2026-12-26) ============================ -->
+  <section class="cbt-banner" id="cbtBanner" aria-labelledby="cbtBannerTitle">
+    <div class="cbt-banner-head">
+      <h2 id="cbtBannerTitle">🖥️ 온라인 CBT · 과목별 기출</h2>
+      <a class="cbt-banner-link" href="cbt.html">시험장 열기 ↗</a>
+    </div>
+    <div class="cbt-banner-grid">
+      <a class="cbt-tile cbt-tile-adminlaw" href="cbt.html?subject=adminlaw" data-cbt-subject="adminlaw">
+        <span class="cbt-tile-ico" aria-hidden="true">⚖️</span>
+        <span class="cbt-tile-txt"><strong>행정법</strong><span>(1,506제)</span></span>
+        <span class="cbt-tile-go" aria-hidden="true">응시 →</span>
+      </a>
+      <a class="cbt-tile cbt-tile-econ" href="cbt.html?subject=econ" data-cbt-subject="econ">
+        <span class="cbt-tile-ico" aria-hidden="true">💹</span>
+        <span class="cbt-tile-txt"><strong>경제학</strong><span>(720제)</span></span>
+        <span class="cbt-tile-go" aria-hidden="true">응시 →</span>
+      </a>
+      <a class="cbt-tile cbt-tile-adminsci" href="cbt.html?subject=adminsci" data-cbt-subject="adminsci">
+        <span class="cbt-tile-ico" aria-hidden="true">📊</span>
+        <span class="cbt-tile-txt"><strong>행정학</strong><span>(1,527제)</span></span>
+        <span class="cbt-tile-go" aria-hidden="true">응시 →</span>
+      </a>
+      <a class="cbt-tile cbt-tile-const" href="cbt.html?subject=const" data-cbt-subject="const">
+        <span class="cbt-tile-ico" aria-hidden="true">📜</span>
+        <span class="cbt-tile-txt"><strong>헌법</strong><span>(1,082제)</span></span>
+        <span class="cbt-tile-go" aria-hidden="true">응시 →</span>
+      </a>
+      <a class="cbt-tile cbt-tile-mock" href="cbt.html?mode=mock" id="cbtTileMock">
+        <span class="cbt-tile-ico" aria-hidden="true">📝</span>
+        <span class="cbt-tile-txt"><strong>실전 모의고사</strong><span>행정법 1~10회 250제</span></span>
+        <span class="cbt-tile-go" aria-hidden="true">시작 →</span>
+      </a>
+      <button type="button" class="cbt-tile cbt-tile-wrong" id="cbtWrongTile" aria-controls="cbtWrongSection">
+        <span class="cbt-tile-ico" aria-hidden="true">❌</span>
+        <span class="cbt-tile-txt"><strong>오답정리 (<span id="cbtWrongCount">0</span>)</strong><span>틀린 문제 자동 누적</span></span>
+        <span class="cbt-tile-go" aria-hidden="true">보기 →</span>
+      </button>
+    </div>
+  </section>
+
   <!-- ============================ 3종 학습 자료 바로가기 (전 탭 최상단 공통) ============================ -->
   <section class="study-banner" id="studyBanner" aria-label="기본서·기출문제·모의고사 바로가기">
     <div class="study-banner-head">
@@ -369,6 +409,21 @@
       <h2>오답노트</h2>
       <p>틀린 이유를 한 줄로 적어두면, 다시 볼 때 가장 큰 힘이 돼요.</p>
     </div>
+
+    <!-- ============================ 온라인 CBT 오답정리 (자동 누적 · 2026-12-26) ============================ -->
+    <section class="card cbt-wrong-card" id="cbtWrongSection" aria-labelledby="cbtWrongTitle" tabindex="-1">
+      <div class="block-head">
+        <h2 id="cbtWrongTitle">❌ 온라인 CBT 오답정리</h2>
+        <span class="block-note" id="cbtWrongMeta">자동 저장 · 이 브라우저에만</span>
+      </div>
+      <p class="block-desc">온라인 CBT(<a class="inline-link" href="cbt.html">시험장</a>)에서 틀린 문제가 자동으로 모여요. 과목을 골라 다시 풀거나, 맞힌 문제는 제거할 수 있어요.</p>
+      <div class="cbt-wrong-filters" id="cbtWrongFilters" role="group" aria-label="오답 과목 필터"></div>
+      <div id="cbtWrongList" class="cbt-wrong-list" aria-live="polite"></div>
+      <div class="cbt-wrong-foot">
+        <a class="btn btn-primary btn-sm" id="cbtWrongRetryAll" href="cbt.html?mode=wrong">❌ 오답만 다시 풀기 →</a>
+        <button type="button" class="btn btn-danger-ghost btn-sm" id="cbtWrongClear">오답정리 비우기</button>
+      </div>
+    </section>
 
     <section class="card note-form-card" aria-labelledby="noteFormTitle">
       <h3 id="noteFormTitle" class="card-title">✏️ 새 오답 기록</h3>
