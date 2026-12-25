@@ -1,6 +1,6 @@
 /*!
  * 기출 PASS · 손해평가사 — wangpro.kr/sonhae/ (2026-12-25)
- * 매일 1서술형 챌린지(D-232) 0원 체험 MVP
+ * 매일 1서술형 챌린지(D-232) · 유료 구독 전환 (상단 가격표 배너 · 신한은행 110-554-361994 유옥)
  * · 2차 서술형 3문항(drills.json) · 15분 타이머 · 당일 인증코드 · 답안 localStorage 자동 저장
  * · 키워드 자가 채점 루브릭 · 참고 답안 토글 · Streak · 복붙/탭 이탈/초고속 제출 감지
  * · 농금원(APFS) 2차 기본서 배너 · 구독 학습 설정(대상 과목·단답형5·서술형1/2) · 빈출 5품목 필터
@@ -780,9 +780,10 @@
     fallbackCopy(text, done);
   }
 
-  /* ---------- ☕ 커피 한 잔 자율 후원 계좌번호 복사 ---------- */
-  function copySupAcct() {
-    var btn = $('supAcctCopy');
+  /* ---------- 💳 유료 구독 입금 계좌번호 복사 (상단 가격표 배너 + 하단 배너 공용) ---------- */
+  function copySupAcct(ev) {
+    var btn = (ev && ev.currentTarget && ev.currentTarget.getAttribute && ev.currentTarget.getAttribute('data-sup-copy'))
+      ? ev.currentTarget : $('supAcctCopy');
     var shown = btn ? (btn.getAttribute('data-sup-copy') || '') : '';
     var acct = shown.replace(/[^0-9]/g, '');
     if (!acct) return;
@@ -791,7 +792,7 @@
         btn.textContent = '✅ 복사 완료!';
         setTimeout(function () { btn.textContent = '📋 계좌번호 복사'; }, 2200);
       }
-      showToast(ok ? '☕ 계좌번호 복사 완료! (신한은행 ' + shown + ' · 예금주 유옥)' : '⚠️ 복사가 막혔습니다 — 계좌번호를 길게 눌러 복사하세요', 3200);
+      showToast(ok ? '💳 계좌번호 복사 완료! (신한은행 ' + shown + ' · 예금주 유옥)' : '⚠️ 복사가 막혔습니다 — 계좌번호를 길게 눌러 복사하세요', 3200);
     };
     try {
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
@@ -800,6 +801,26 @@
       }
     } catch (e) {}
     fallbackCopy(acct, done);
+  }
+
+  /* ---------- 📨 입금 확인 문구 복사 ---------- */
+  function copyPaidConfirm() {
+    var btn = $('paidConfirmCopy');
+    var text = '[손해평가사 PASS 유료 구독 입금 확인]\n· 구독 상품: \n· 입금자명: \n· 입금일: \n· 수험생 이름: ';
+    var done = function (ok) {
+      if (ok && btn) {
+        btn.textContent = '✅ 복사 완료!';
+        setTimeout(function () { btn.textContent = '📨 입금 확인 문구 복사'; }, 2200);
+      }
+      showToast(ok ? '📨 입금 확인 문구가 복사되었습니다 — 상품·입금자명·입금일을 적어 보내 주세요' : '⚠️ 복사가 막혔습니다 — 직접 작성해 주세요', 3200);
+    };
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text, done);
   }
 
   /* ---------- 구독 학습 설정 ---------- */
@@ -1237,7 +1258,9 @@
     stepBind('stepFormula2', 1, 'f'); stepBind('stepSubst2', 1, 's'); stepBind('stepUnit2', 1, 'u');
 
     $('btnAiCopy').addEventListener('click', copyAiPrompt);
-    if ($('supAcctCopy')) $('supAcctCopy').addEventListener('click', copySupAcct);
+    var supCopyBtns = document.querySelectorAll('[data-sup-copy]');
+    for (var sci = 0; sci < supCopyBtns.length; sci++) supCopyBtns[sci].addEventListener('click', copySupAcct);
+    if ($('paidConfirmCopy')) $('paidConfirmCopy').addEventListener('click', copyPaidConfirm);
 
     $('btnModel').addEventListener('click', function () {
       var box = $('modelBox');
