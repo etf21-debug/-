@@ -1403,7 +1403,7 @@
       const row = document.querySelector(`.unit-row[data-subject="${rv.subject}"][data-unit="${rv.unit}"]`);
       if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); flashEl(row); }
     }, 80);
-    toast(`📍 ${rv.label || '해당 단원'}으로 이동했어요`);
+    toast(`📍 ${rv.label || '해당 단원'}로 이동했어요`);
   }
 
   /* ---------- 백업 · 복원 · 초기화 ---------- */
