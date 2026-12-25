@@ -6,7 +6,7 @@
  * · 채점 결과 / 정답·해설 / 오답노트 / 학습 완료 화면이 실제로 열렸을 때만
  *   기존 상단 고정 바 바로 아래에 1줄 슬림 바(position:sticky)로 나타난다.
  * · 3종 안내가 5초마다 자연스럽게 순환:
- *     ① ☕ 광고 없는 무료 공부 응원 — 신한은행 110-554-361994 (유옥) [복사]
+ *     ① 💳 공인중개사 PASS 유료 구독 안내 — 신한은행 110-554-361994 (유옥) · 1·2차 월 3,900원 · 동차 5,900원 · 시즌권 29,000원 [복사]
  *     ② 💬 혼자 공부 외로울 땐? — PASS 합격톡 입장 (6386) [입장 ›]
  *     ③ 🏢 합격 후 실무 · 여수 소식 — 우미린 분양 · 장미앱 둘러보기 [보기 ›]
  * · 좌우 스와이프 · 점 터치로 직접 넘길 수 있고, alert/confirm/prompt 없음.
@@ -20,7 +20,7 @@
   var ACCOUNT = '110-554-361994';
   var ROTATE_MS = 5000;
   var SLIDES = [
-    { icon: '☕', title: '광고 없는 무료 공부 응원', sub: '신한은행 110-554-361994 (유옥) · 순수 자율 후원', act: '복사', kind: 'copy' },
+    { icon: '💳', title: '공인중개사 PASS 유료 구독 안내', sub: '신한은행 110-554-361994 (유옥) · 1·2차 월 3,900원 · 동차 5,900원 · 시즌권 29,000원', act: '복사', kind: 'copy' },
     { icon: '💬', title: '혼자 공부 외로울 땐?', sub: 'PASS 합격톡 입장 (6386)', act: '입장 ›', kind: 'link', href: './talk.html', blank: false },
     { icon: '🏢', title: '합격 후 실무 · 여수 소식', sub: '우미린 분양 · 장미앱 둘러보기', act: '보기 ›', kind: 'link', href: 'https://wangpro.kr/soje/?src=pass_res', blank: true }
   ];
@@ -66,7 +66,7 @@
     bar.className = 'pass-rb';
     bar.id = 'passResultBar';
     bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', '기출 PASS 무료 공부 응원 안내 — 순수 자율 후원, 모든 기능 무료');
+    bar.setAttribute('aria-label', '기출 PASS 채점 화면 안내 — 공인중개사 PASS 유료 구독 안내 · PASS 합격톡 · 우미린 분양');
 
     inner = document.createElement('div');
     inner.className = 'pass-rb-in';
@@ -166,7 +166,7 @@
       b.className = 'pass-rb-act';
       b.id = 'passRbCopy';
       b.textContent = sl.act;
-      b.setAttribute('aria-label', '신한은행 계좌번호 ' + ACCOUNT + ' 복사 — 순수 자율 후원, 모든 기능 무료');
+      b.setAttribute('aria-label', '신한은행 계좌번호 ' + ACCOUNT + ' 복사 — 공인중개사 PASS 유료 구독 안내 (예금주 유옥)');
       b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); copyAccount(b); });
       actWrap.appendChild(b);
     } else {
@@ -213,7 +213,7 @@
         btn.textContent = ok ? '복사됨 ✓' : '복사';
         setTimeout(function () { if (btn.isConnected) btn.textContent = '복사'; }, 1500);
       }
-      showToast(ok ? '복사 완료! 순수 자율 후원 · 모든 기능 100% 무료'
+      showToast(ok ? '📋 신한은행 ' + ACCOUNT + ' 계좌번호를 복사했어요!'
                    : '신한은행 ' + ACCOUNT + ' · 길게 눌러 복사해 주세요');
     };
     try {
