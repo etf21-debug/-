@@ -738,6 +738,14 @@ body.with-nav .bottom-nav{display:grid}
 .dl-main b{font-size:14px;font-weight:900;letter-spacing:-.035em;line-height:1.25;color:#FEF3C7;word-break:keep-all}
 .dl-main small{font-size:10.5px;font-weight:800;color:#C9DCD5;line-height:1.35;word-break:keep-all}
 .dl-go{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#082923;background:linear-gradient(145deg,#FBEAAD,#D4AF37);border-radius:999px;padding:7px 10px;white-space:nowrap}
+/* ===== 🎯 2027 출제 확률 예측 보드 진입 배너 (2026-12-25) — 일일학습 배너 바로 아래 ===== */
+.predict-link{display:flex;align-items:center;gap:9px;margin:8px 16px 0;padding:10px 12px;border-radius:16px;text-decoration:none;background:linear-gradient(135deg,#2B0F0E 0%,#4A1B18 45%,#0D3B34 100%);border:1.5px solid rgba(233,202,99,.85);color:#FEF3C7;box-shadow:0 6px 16px rgba(5,32,28,.2)}
+.predict-link:active{transform:scale(.995)}
+.pl-ic{flex:0 0 34px;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;background:linear-gradient(135deg,#F8E38E,#D4AF37);color:#082923}
+.pl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pl-main b{font-size:14px;font-weight:900;letter-spacing:-.035em;line-height:1.25;color:#FEF3C7;word-break:keep-all}
+.pl-main small{font-size:10.5px;font-weight:800;color:#E7D3C8;line-height:1.35;word-break:keep-all}
+.pl-go{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#082923;background:linear-gradient(145deg,#FBEAAD,#D4AF37);border-radius:999px;padding:7px 10px;white-space:nowrap}
 @media (min-width:760px){
   .pb-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 16px 0}
   .pb-card{min-height:108px;padding:12px 13px 13px}
@@ -1070,7 +1078,7 @@ function footerHTML(){
       '</div>'+
     '</section>'+
     '<a class="shopbn" href="https://wangpro.kr/shop/?src=pass" target="_blank" rel="noopener"><span class="shopbn-ico" aria-hidden="true">🛍️</span><span class="shopbn-tx"><b>왕교수 오늘의 인기템 · 직구 특가</b><small>왕프로 픽 쇼핑몰 · 오늘의 인기 상품</small></span><span class="shopbn-go" aria-hidden="true">보기 ›</span></a>'+
-    '<div class="footer-links"><a class="footer-link" href="./mock.html">📝 2027 과목별 실전모의고사 10회</a><a class="footer-link" href="./units.html">📚 단원별 문제풀이</a><a class="footer-link" href="./mock2.html">🔥 2편 고난도 모의고사 10회</a><a class="footer-link" href="pdf/pass_textbook_re_basic_2026-12-24.pdf" target="_blank" rel="noopener">📖 기본서 1권 (54쪽 PDF)</a><a class="footer-link" href="./mnemonics.html">🧠 핵심 암기장</a><a class="footer-link" href="https://wangpro.kr/119/">🚨 중개사 안심 365</a><a class="footer-link" href="https://wangpro.kr/">🏠 중흥앱</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a></div>'+
+    '<div class="footer-links"><a class="footer-link" href="./mock.html">📝 2027 과목별 실전모의고사 10회</a><a class="footer-link" href="./units.html">📚 단원별 문제풀이</a><a class="footer-link" href="./mock2.html">🔥 2편 고난도 모의고사 10회</a><a class="footer-link" href="pdf/pass_textbook_re_basic_2026-12-24.pdf" target="_blank" rel="noopener">📖 기본서 1권 (54쪽 PDF)</a><a class="footer-link" href="./mnemonics.html">🧠 핵심 암기장</a><a class="footer-link" href="./predict.html">🎯 2027 출제 확률 예측</a><a class="footer-link" href="https://wangpro.kr/119/">🚨 중개사 안심 365</a><a class="footer-link" href="https://wangpro.kr/">🏠 중흥앱</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a></div>'+
     '<div class="footer-src"><b>출처</b> · '+esc(src.exam || '한국산업인력공단(Q-Net) 제37회 공인중개사 시험 공개 기출문제')+' · '+esc(src.answer || '최종정답')+'<br>'+esc(src.license || '공공누리 제1유형(출처표시)')+' 이용. '+esc(src.note || '해설과 개정법령 정리는 왕교수가 작성했으며 한국산업인력공단과 무관합니다.')+'</div>'+
     '<div class="footer-copy">© 2026 wangpro.kr/pass · 제'+round+'회 기준 · 개정법령 확인일 2026.12.20</div></footer>';
 }
@@ -1306,7 +1314,8 @@ function renderHome(preserve){
       '<a class="pb-card pb-fire" href="./mock2.html" aria-label="2편 고난도 전과목 모의고사 10회 — 고난도 심화 50분 타이머"><span class="pb-top"><span class="pb-ic" aria-hidden="true">🔥</span><span class="pb-go" aria-hidden="true">→</span></span><span class="pb-tx"><b>2편 고난도 전과목 모의고사 10회</b><small>고난도 심화 · 50분 타이머</small></span></a>'+
       '<a class="pb-card pb-book" href="' + PAY.textbookFile + '" target="_blank" rel="noopener" aria-label="기본서 1권 부동산학개론 54쪽 PDF 열기"><span class="pb-top"><span class="pb-ic" aria-hidden="true">📖</span><span class="pb-go" aria-hidden="true">↗</span></span><span class="pb-tx"><b>기본서</b><small>1권 부동산학개론 · 54쪽 PDF</small></span></a>'+
     '</nav>'+
-    '<a class="daily-link" href="./daily.html" aria-label="매일 일일학습 — 1차 10·20 / 2차 10·20"><span class="dl-ic" aria-hidden="true">📅</span><span class="dl-main"><b>매일 일일학습 (1차 10·20 / 2차 10·20)</b><small>정답 제출 시 기출연도 · 합격요약집 페이지 표시</small></span><span class="dl-go" aria-hidden="true">풀기 →</span></a>'
+    '<a class="daily-link" href="./daily.html" aria-label="매일 일일학습 — 1차 10·20 / 2차 10·20"><span class="dl-ic" aria-hidden="true">📅</span><span class="dl-main"><b>매일 일일학습 (1차 10·20 / 2차 10·20)</b><small>정답 제출 시 기출연도 · 합격요약집 페이지 표시</small></span><span class="dl-go" aria-hidden="true">풀기 →</span></a>'+
+    '<a class="predict-link" href="./predict.html" aria-label="2027 제38회 출제 확률 예측 보드 — 무료 가상 포인트"><span class="pl-ic" aria-hidden="true">🎯</span><span class="pl-main"><b>2027 제38회 출제 확률 예측 보드</b><small>12문항 YES/NO · 무료 가상 포인트 · 환전 불가</small></span><span class="pl-go" aria-hidden="true">참여 →</span></a>'
   ) : '';
   body.innerHTML =
     '<header class="topbar">'+passTalkBannerHTML()+'<img class="seal-logo" src="logo-pass.svg?v=passlogo20261220" width="42" height="42" alt="기출 PASS 합격 엠블럼"><div><div class="brand-title">'+T.brand+'</div><div class="brand-sub">왕교수 · wangpro.kr/pass</div></div><div class="top-right"><a class="top-chip top-memo" href="./mnemonics.html" aria-label="핵심 암기장 열기">🧠 암기장</a><button type="button" class="top-chip top-pay" data-action="open-pay" aria-label="기출·개정해설 PDF 무료 다운로드">📥 무료PDF</button></div></header>'+bannerGridHTML+
