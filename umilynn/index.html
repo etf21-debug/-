@@ -1646,6 +1646,21 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
 .rs-legal ol{margin:0;padding-left:16px;display:grid;gap:4px}
 .rs-legal li{font-size:10.3px;font-weight:700;line-height:1.58;color:#CFE3D8;word-break:keep-all}
 .rs-legal li b{color:#FFE7A3}
+/* ── 2026-12-25 매도자 간편 2칸 사전 알림 · 시세 참고 계산기 접기 ── */
+.rs-simple-lead{margin:0 0 9px;padding:10px 11px;border-radius:12px;background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.55);color:#FFE7A3;font-size:11.6px;font-weight:800;line-height:1.6;word-break:keep-all}
+.rs-simple-lead b{color:#FFF0C4;font-weight:900}
+.rs-consent{margin-top:9px;padding:9px 11px;border-radius:12px;background:rgba(15,92,73,.45);border:1px solid rgba(212,175,55,.45)}
+.rs-calcfold{margin-top:13px;border:1px solid rgba(212,175,55,.38);border-radius:14px;background:rgba(0,0,0,.2);overflow:hidden}
+.rs-calcfold[open]{background:rgba(0,0,0,.3)}
+.rs-calcsum{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;padding:11px 12px;cursor:pointer;list-style:none;font-size:12.8px;font-weight:900;color:#FFF6DA;letter-spacing:-.02em}
+.rs-calcsum::-webkit-details-marker{display:none}
+.rs-calcsum-t{font-weight:900}
+.rs-calcsum small{font-size:10.4px;font-weight:700;color:#A9C3B6}
+.rs-calcsum-go{margin-left:auto;font-size:10.8px;font-weight:800;color:#E8CE86;white-space:nowrap}
+.rs-go-open{display:none}
+.rs-calcfold[open] .rs-go-closed{display:none}
+.rs-calcfold[open] .rs-go-open{display:inline}
+.rs-calc{padding:2px 12px 14px;border-top:1px solid rgba(212,175,55,.28)}
 @media(prefers-reduced-motion:reduce){.rs-gauge-fill{transition:none}}
 </style>
 <style id="umiResaleBannerStyle">
@@ -2507,14 +2522,14 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
   <div class="wrap">
     <div class="uh3-dark rs-card">
       <p class="rs-law" id="rsLaw" role="note">※ 전매제한 해제(2027.5.15 예정) 전에는 분양권 전매 알선·거래 중개를 하지 않으며, 본 기능은 사전 시세 참고 및 관심 수요 조사(비공개 알림 신청) 전용입니다.</p>
-      <p class="rs-priv" id="rsPriv" role="note">🔒 철저 비공개 보호 · 입력하신 희망가는 다른 방문자에게 공개되지 않으며, 관리자(유옥·안왕섭) 확인용 비공개 문자로만 전달됩니다.</p>
+      <p class="rs-priv" id="rsPriv" role="note">🔒 철저 비공개 보호 · 입력하신 동·호수·연락처·희망가는 다른 방문자에게 공개되지 않으며, 관리자(유옥·안왕섭) 확인용 비공개 문자로만 전달됩니다.</p>
 
       <div class="uh3-top">
         <span class="uh3-badge">🤝 2027.5.15 전매 시세 참고</span>
         <span class="uh3-ref">참고용 · 비공개 사전 알림</span>
       </div>
       <h2 class="uh3-t" id="rsTitle">🤝 2027.5.15 전매 시세 참고 · <em>희망가 접점 찾기</em></h2>
-      <p class="uh3-s">매도자 <b>받고 싶은 예상 금액</b>과 매수자 <b>희망 역제시 금액</b>을 넣으면 차액·할인/프리미엄 폭·보수/중립/적극 3단 참고 범위·가격 접점 참고 확률을 실시간으로 보여 드립니다. 모든 숫자는 <b>참고 지표</b>이며 실제 거래 성사를 보장하지 않습니다.</p>
+      <p class="uh3-s">매도자께서는 <b>동·호수와 연락처만</b> 남기면 간편 사전 알림을 보낼 수 있고, 매수자·참고 계산에서는 <b>매도자 예상 희망가</b>와 <b>매수자 희망 역제시 금액</b>을 넣으면 차액·할인/프리미엄 폭·보수/중립/적극 3단 참고 범위·가격 접점 참고 확률을 실시간으로 보여 드립니다. 모든 숫자는 <b>참고 지표</b>이며 실제 거래 성사를 보장하지 않습니다.</p>
 
       <div class="rs-dday" role="group" aria-label="2027.5.15 전매제한 해제 D-Day">
         <div class="rs-dday-tx">
@@ -2527,6 +2542,45 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
         </ul>
       </div>
 
+      <div class="rs-step"><span class="n">1</span>역할 선택 <small>매도자 · 매수자</small></div>
+      <div class="rs-role" id="rsRole" role="group" aria-label="역할 선택">
+        <button type="button" id="rsRoleSeller" class="on" data-role="seller" aria-pressed="true">🏷️ 매도 희망 사전 알림</button>
+        <button type="button" id="rsRoleBuyer" data-role="buyer" aria-pressed="false">🙋 매수 희망 사전 알림</button>
+      </div>
+
+      <!-- ── 매도자 초간단 2칸 간편 사전 알림 (role=seller) : 동·호수 + 연락처 + 동의 1개 ── -->
+      <div id="rsFlow">
+        <div id="rsSellerPanel">
+          <div class="rs-step"><span class="n">2</span>매도자 · 간편 사전 알림 <small>동·호수 + 연락처 2칸 · 비공개</small></div>
+          <p class="rs-simple-lead" id="rsSellerGuide">전매제한 해제(2027.5.15 예정) 전에는 가격 제시·전매 알선을 하지 않습니다. 동·호수와 연락처만 비공개로 남겨 주시면 해제 일정에 맞춰 정식 안내(계약서류 확인 포함)를 드립니다.</p>
+          <div class="rs-grid">
+            <label class="rs-f" for="rsUnitNo"><span class="rs-k">동 · 호수 <small>공개 웹 저장 금지 · 직접 입력</small></span>
+              <input class="rs-input" id="rsUnitNo" type="text" autocomplete="off" maxlength="30" placeholder="예: 305동 1204호"></label>
+            <label class="rs-f" for="rsPhone"><span class="rs-k">연락처(전화번호) <small>정식 안내 문자용</small></span>
+              <input class="rs-input" id="rsPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="20" placeholder="예: 010-XXXX-XXXX"></label>
+          </div>
+          <label class="rs-check rs-consent" for="rsSellerConsent">
+            <input type="checkbox" id="rsSellerConsent">
+            <span><b>[필수]</b> 2027.5.15 전매제한 해제 후 정식 중개·절차 안내 목적의 비공개 문자 전달에 동의합니다.</span>
+          </label>
+        </div>
+
+        <!-- ── 비공개 사전 알림 문자 (매도자 간편 알림 / 매수자 참고 알림 공용) ── -->
+        <div class="rs-msgwrap" id="rsMsgWrap">
+          <pre class="rs-msg" id="rsMsg"></pre>
+          <div class="rs-actions">
+            <a class="rs-sms" id="rsSms" role="button" aria-disabled="true">📱 유옥 팀장님께 간편 사전 알림 보내기</a>
+            <button type="button" class="rs-copy" id="rsCopy" disabled>📋 내용 복사</button>
+          </div>
+          <p class="rs-lock" id="rsLock">🔒 매도자 모드 — 동·호수와 연락처를 입력하고 <b>[필수]</b> 동의에 체크하면 문자 보내기·복사가 활성화됩니다.</p>
+          <p class="rs-toast" id="rsToast" role="status" aria-live="polite" hidden></p>
+          <p class="rs-hint">※ 문자는 고객님 휴대폰 문자 앱에서 발송됩니다. 입력값은 <b>이 브라우저(localStorage)에만 저장</b>되고 외부 DB·공개 목록에 업로드되지 않으며, 화면은 어떤 값도 서버로 보내지 않습니다. 문의는 <b>유옥 팀장 010-4605-2925</b> 한 분께만 연결됩니다.</p>
+        </div>
+
+        <!-- ── 📊 시세 참고 계산기 (매수자 참고용) — 매도자 모드에서는 접힘, 매수자 모드에서는 펼침 ── -->
+        <details class="rs-calcfold" id="rsCalcFold">
+          <summary class="rs-calcsum"><span class="rs-calcsum-t">📊 시세 참고 계산기</span><small>매수자 참고용</small><span class="rs-calcsum-go"><span class="rs-go-closed">펼쳐 보기 ▾</span><span class="rs-go-open">접기 ▴</span></span></summary>
+          <div class="rs-calc" id="rsCalc">
       <div class="rs-step"><span class="n">1</span>주택형 · 기준 금액 <small>직접 입력 · 참고용</small></div>
       <div class="rs-chips" id="rsType" role="group" aria-label="주택형 선택">
         <button type="button" data-v="84㎡A" class="on" aria-pressed="true">84㎡A</button>
@@ -2543,14 +2597,7 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
       </div>
       <p class="rs-hint">분양가·옵션은 동·호와 옵션 선택에 따라 달라집니다. 84㎡ 공고 최저가 3억 9,250만 원(2026.4.24 입주자모집공고 기준)은 예시이며, 계약 전 분양사무실에서 확인하세요. <b>모든 금액은 직접 입력</b>입니다.</p>
 
-      <div class="rs-step"><span class="n">2</span>매도자 · 받고 싶은 예상 금액 <small>분양가+옵션+희망 P 또는 총액</small></div>
-      <div class="rs-proof" id="rsProof">
-        <p class="rs-proof-t">📄 <b>매도자 실매물 확인 필수</b>: 허위 매물 방지를 위해 실제 공급계약서(동·호수·계약자명 확인용, 주민번호 뒷자리·계좌번호 마스킹 권장) 증빙 후 희망가가 접수됩니다. 서류는 공개 웹에 업로드하지 마시고, 유옥 팀장님께 비공개 문자(MMS)로만 전송해 주세요.</p>
-        <label class="rs-check" for="rsSellerChk">
-          <input type="checkbox" id="rsSellerChk">
-          <span><b>[필수]</b> 본인 소유 공급계약서 확인이 가능하며, 주민번호 뒷자리를 가린 사본으로 비공개 증빙하겠습니다.</span>
-        </label>
-      </div>
+      <div class="rs-step"><span class="n">2</span>매도자 예상 희망가 <small>참고값 · 분양가+옵션+희망 P 또는 총액</small></div>
       <div class="rs-mode" id="rsMode" role="group" aria-label="매도 희망가 입력 방식">
         <button type="button" class="on" data-mode="total" aria-pressed="true">총액 직접 입력</button>
         <button type="button" data-mode="premium" aria-pressed="false">프리미엄(P)으로 입력</button>
@@ -2599,6 +2646,10 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
         </div>
       </div>
 
+          </div>
+        </details>
+      </div>
+
       <div class="rs-legal" id="rsLegal">
         <h3>⚖️ 전매 전 법적 면책 안내 (필수 고지)</h3>
         <ol>
@@ -2608,22 +2659,6 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
           <li><b>민감 서류 웹 업로드 절대 금지</b> — 공급계약서·신분증·계좌사본 등 민감 서류는 본 웹페이지에 절대 업로드하지 않으며, 확인이 필요한 경우 주민등록번호 뒷자리 등을 마스킹하여 담당자(유옥 팀장 010-4605-2925) 비공개 채널로만 제출합니다.</li>
           <li><b>책임 한계</b> — 실제 분양가·전매제한 해제일·계약 조건·세무(양도소득세 등)는 반드시 입주자모집공고문, 관할 지자체·세무사·공인중개사 등 공식 채널을 통해 최종 확인하시기 바라며, 본 참고 화면만을 근거로 한 판단에 대해서는 책임을 지지 않습니다.</li>
         </ol>
-      </div>
-
-      <div class="rs-step"><span class="n">4</span>역할 선택 · 비공개 사전 알림 문자 <small>문의 : 유옥 팀장 010-4605-2925</small></div>
-      <div class="rs-role" id="rsRole" role="group" aria-label="역할 선택">
-        <button type="button" id="rsRoleSeller" class="on" data-role="seller" aria-pressed="true">🏷️ 매도 희망 사전 알림</button>
-        <button type="button" id="rsRoleBuyer" data-role="buyer" aria-pressed="false">🙋 매수 희망 사전 알림</button>
-      </div>
-      <div class="rs-msgwrap">
-        <pre class="rs-msg" id="rsMsg"></pre>
-        <div class="rs-actions">
-          <a class="rs-sms" id="rsSms" role="button" aria-disabled="true">📱 유옥 팀장님께 비공개 사전 알림 문자 보내기</a>
-          <button type="button" class="rs-copy" id="rsCopy" disabled>📋 내용 복사</button>
-        </div>
-        <p class="rs-lock" id="rsLock">🔒 매도자 모드 — 위 <b>[필수]</b> 계약서류 증빙 확인에 체크하면 문자 보내기·복사가 활성화됩니다.</p>
-        <p class="rs-toast" id="rsToast" role="status" aria-live="polite" hidden></p>
-        <p class="rs-hint">※ 문자는 고객님 휴대폰 문자 앱에서 발송됩니다. 입력값은 <b>이 브라우저(localStorage)에만 저장</b>되고 외부 DB·공개 목록에 업로드되지 않으며, 화면은 어떤 값도 서버로 보내지 않습니다. 문의는 <b>유옥 팀장 010-4605-2925</b> 한 분께만 연결됩니다.</p>
       </div>
 
       <div class="rs-save">
@@ -2655,13 +2690,15 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
     dday: $("rsDday"), type: $("rsType"), base: $("rsBase"), opt: $("rsOpt"),
     mode: $("rsMode"), sellerTotal: $("rsSellerTotal"), sellerTotalF: $("rsSellerTotalF"),
     premium: $("rsPremium"), premiumF: $("rsPremiumF"), sellerOut: $("rsSellerOut"),
-    proof: $("rsProof"), chk: $("rsSellerChk"),
     buyer: $("rsBuyer"), hint: $("rsHint"), res: $("rsRes"), pick: $("rsPick"),
     diff: $("rsDiff"), diffSub: $("rsDiffSub"), pct: $("rsPct"), pctSub: $("rsPctSub"),
     basePct: $("rsBasePct"), basePctSub: $("rsBasePctSub"),
     prob: $("rsProb"), level: $("rsLevel"), gaugeFill: $("rsGaugeFill"), gaugeLbl: $("rsGaugeLbl"),
     bandV: [$("rsBandV0"), $("rsBandV1"), $("rsBandV2")],
-    role: $("rsRole"), msg: $("rsMsg"), sms: $("rsSms"), copy: $("rsCopy"),
+    role: $("rsRole"), flow: $("rsFlow"), sellerPanel: $("rsSellerPanel"),
+    unit: $("rsUnitNo"), phone: $("rsPhone"), consent: $("rsSellerConsent"),
+    msgwrap: $("rsMsgWrap"), calcFold: $("rsCalcFold"),
+    msg: $("rsMsg"), sms: $("rsSms"), copy: $("rsCopy"),
     lock: $("rsLock"), toast: $("rsToast"),
     save: $("rsSave"), clear: $("rsClear"), wipe: $("rsWipe"), list: $("rsList"), empty: $("rsEmpty")
   };
@@ -2703,6 +2740,31 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
   function fmtShort(n){ return (n < 0 ? "−" : "") + fmtNum(Math.abs(n)) + "만 원"; }
   function signedMan(n){ return (n > 0 ? "+" : n < 0 ? "−" : "") + fmtNum(Math.abs(n)) + "만 원"; }
   function signedPct(x){ return (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(1) + "%"; }
+
+  /* ── 매도자 간편 사전 알림 : 동·호수 + 연락처 ── */
+  function phoneDigits(v){ return String(v == null ? "" : v).replace(/[^0-9]/g, ""); }
+  function fmtPhone(v){
+    var d = phoneDigits(v);
+    if (d.length === 11) return d.slice(0,3) + "-" + d.slice(3,7) + "-" + d.slice(7);
+    if (d.length === 10) return d.slice(0,3) + "-" + d.slice(3,6) + "-" + d.slice(6);
+    return String(v == null ? "" : v).trim();
+  }
+  function maskPhone(v){
+    var d = phoneDigits(v);
+    if (d.length === 11) return d.slice(0,3) + "-****-" + d.slice(7);
+    if (d.length === 10) return d.slice(0,3) + "-***-" + d.slice(6);
+    return v ? String(v) : "";
+  }
+  function sellerReady(){
+    var u = (el.unit.value || "").trim();
+    var d = phoneDigits(el.phone.value);
+    return u.length >= 2 && d.length >= 9 && d.length <= 11 && !!el.consent.checked;
+  }
+  function buildSellerMsg(){
+    var u = (el.unit.value || "").trim() || "(미입력)";
+    var p = fmtPhone(el.phone.value) || "(미입력)";
+    return "[매도 사전 알림] 동·호수: " + u + " / 연락처: " + p + " / ※ 2027.5.15 해제 후 정식 안내 요청 (단순 사전 알림 · 전매 알선·계약 효력 없음)";
+  }
 
   function kstTodayUTC(){
     var k = new Date(Date.now() + 9 * 3600 * 1000);
@@ -2768,18 +2830,17 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
     }
   }
 
-  function buildMsg(c){
+  /* 매수자 참고 알림 문자 (시세 참고 계산기 입력값 기준) */
+  function buildBuyerMsg(c){
     var seller = (c.sellerTotal != null && c.sellerTotal > 0) ? c.sellerTotal : null;
     var buyer = (c.buyer != null && c.buyer > 0) ? c.buyer : null;
     var L = [];
-    L.push(state.role === "seller"
-      ? "[매도 사전 관심] 여수 소제지구 중흥S-클래스 우미린 분양권 사전 알림"
-      : "[매수 사전 관심] 여수 소제지구 중흥S-클래스 우미린 분양권 사전 알림");
+    L.push("[매수 사전 관심] 여수 소제지구 중흥S-클래스 우미린 분양권 사전 알림");
     L.push("· 희망 평형: " + state.type);
     if (c.cost != null) {
       L.push("· 기준 분양가+옵션: " + fmtShort(c.cost) + (c.base != null ? " (분양가 " + fmtShort(c.base) + (c.opt ? " + 옵션 " + fmtShort(c.opt) : "") + ")" : ""));
     }
-    L.push("· 매도 희망가: " + (seller != null ? fmtShort(seller) : "미입력"));
+    L.push("· 매도 예상 희망가(참고): " + (seller != null ? fmtShort(seller) : "미입력"));
     L.push("· 매수 희망 역제시가: " + (buyer != null ? fmtShort(buyer) : "미입력"));
     if (seller != null && buyer != null) {
       var gap = seller - buyer;
@@ -2787,23 +2848,43 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
       L.push("· 차액: " + signedMan(gap) + " · 매도 희망가 대비 " + signedPct((buyer - seller) / seller * 100));
       L.push("· 가격 접점 참고 확률: " + Math.round(probOf(gapPct)) + "% (" + levelOf(gapPct).text.split(" ")[0] + " 구간 · 참고용)");
     }
-    if (state.role === "seller") {
-      L.push("· [매도자 계약서류 증빙 예정] 공급계약서 사본(주민번호 뒷자리 마스킹)을 유옥 팀장님께 비공개 문자(MMS)로 전송 예정입니다.");
-    }
     L.push("· 2027.5.15 해제 후 안내 요청드립니다.");
     L.push("※ 본 문자는 전매제한 해제 전 단순 사전 관심 참고용이며, 계약·전매 알선 효력이 없습니다.");
     return L.join("\n");
   }
 
+  function setSmsState(enabled, text){
+    if (enabled) {
+      el.sms.classList.remove("disabled");
+      el.sms.setAttribute("aria-disabled", "false");
+      el.sms.setAttribute("href", "sms:" + TO + "?body=" + encodeURIComponent(text));
+    } else {
+      el.sms.classList.add("disabled");
+      el.sms.setAttribute("aria-disabled", "true");
+      el.sms.removeAttribute("href");
+    }
+  }
+
   function render(){
+    var isSeller = state.role === "seller";
     var isPrem = state.mode === "premium";
+    el.sellerPanel.hidden = !isSeller;
     el.sellerTotalF.hidden = isPrem;
     el.premiumF.hidden = !isPrem;
-    el.proof.hidden = state.role !== "seller";
 
     syncBtns(el.type, "data-v", state.type);
     syncBtns(el.mode, "data-mode", state.mode);
     syncBtns(el.role, "data-role", state.role);
+
+    /* 순서: 매도자 = [간편 알림 폼 → 알림 문자 → 접힌 계산기] / 매수자 = [펼친 계산기 → 알림 문자] */
+    if (el.flow && el.msgwrap && el.calcFold) {
+      if (isSeller) {
+        if (el.msgwrap.nextElementSibling !== el.calcFold) el.flow.insertBefore(el.msgwrap, el.calcFold);
+        el.calcFold.open = false;
+      } else {
+        if (el.calcFold.nextElementSibling !== el.msgwrap) el.flow.insertBefore(el.calcFold, el.msgwrap);
+      }
+    }
 
     var c = compute();
 
@@ -2848,26 +2929,29 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
       el.res.hidden = true;
     }
 
-    var msg = buildMsg(c);
-    el.msg.textContent = msg;
-    var locked = (state.role === "seller") && !el.chk.checked;
-    el.copy.disabled = locked;
-    el.lock.hidden = !locked;
-    if (locked) {
-      el.sms.classList.add("disabled");
-      el.sms.setAttribute("aria-disabled", "true");
-      el.sms.removeAttribute("href");
+    if (isSeller) {
+      var msgS = buildSellerMsg();
+      el.msg.textContent = msgS;
+      el.sms.textContent = "📱 유옥 팀장님께 간편 사전 알림 보내기";
+      var ready = sellerReady();
+      el.copy.disabled = !ready;
+      el.lock.hidden = ready;
+      setSmsState(ready, msgS);
     } else {
-      el.sms.classList.remove("disabled");
-      el.sms.setAttribute("aria-disabled", "false");
-      el.sms.setAttribute("href", "sms:" + TO + "?body=" + encodeURIComponent(msg));
+      var msgB = buildBuyerMsg(c);
+      el.msg.textContent = msgB;
+      el.sms.textContent = "📱 유옥 팀장님께 비공개 사전 알림 문자 보내기";
+      el.copy.disabled = false;
+      el.lock.hidden = true;
+      setSmsState(true, msgB);
     }
-    el.save.textContent = editingId ? "💾 수정 저장" : "💾 이 조건 저장";
+    el.save.textContent = editingId ? "💾 수정 저장" : (isSeller ? "💾 이 알림 저장" : "💾 이 조건 저장");
   }
 
   function snapshotDraft(){
     return {
-      type: state.type, mode: state.mode, role: state.role, proofOk: !!el.chk.checked,
+      type: state.type, mode: state.mode, role: state.role,
+      unit: (el.unit.value || "").trim(), phone: fmtPhone(el.phone.value), consentOk: !!el.consent.checked,
       base: inputNum(el.base), opt: inputNum(el.opt),
       sellerTotal: inputNum(el.sellerTotal), premium: inputNum(el.premium), buyer: inputNum(el.buyer)
     };
@@ -2880,7 +2964,9 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
     if (d.role === "buyer" || d.role === "seller") state.role = d.role;
     setVal(el.base, d.base); setVal(el.opt, d.opt);
     setVal(el.sellerTotal, d.sellerTotal); setVal(el.premium, d.premium); setVal(el.buyer, d.buyer);
-    el.chk.checked = !!d.proofOk;
+    el.unit.value = d.unit || "";
+    el.phone.value = d.phone || "";
+    el.consent.checked = !!d.consentOk;
   }
   function saveDraft(){ st.draft = snapshotDraft(); persist(); }
 
@@ -2901,11 +2987,17 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
         li.setAttribute("data-id", it.id);
         var tx = document.createElement("div"); tx.className = "rs-item-tx";
         var b = document.createElement("b");
-        b.textContent = it.type + " · 매도 " + fmtShort(it.sellerTotal) + " / 매수 " + fmtShort(it.buyer);
         var sp = document.createElement("span");
-        sp.textContent = " · 차액 " + signedMan(it.sellerTotal - it.buyer) + " · 참고 확률 " + (it.prob != null ? it.prob + "%" : "–");
         var sm = document.createElement("small");
-        sm.textContent = (it.role === "seller" ? "매도 희망 사전 알림" : "매수 희망 사전 알림") + " · " + (it.savedAt || "");
+        if (it.kind === "sellerAlert") {
+          b.textContent = "🏷️ 매도 간편 사전 알림 · " + (it.unit || "");
+          sp.textContent = " · 연락처 " + maskPhone(it.phone || "");
+          sm.textContent = "매도 희망 사전 알림 · " + (it.savedAt || "");
+        } else {
+          b.textContent = (it.type || "") + " · 매도 " + fmtShort(it.sellerTotal) + " / 매수 " + fmtShort(it.buyer);
+          sp.textContent = " · 차액 " + signedMan(it.sellerTotal - it.buyer) + " · 참고 확률 " + (it.prob != null ? it.prob + "%" : "–");
+          sm.textContent = (it.role === "seller" ? "매도 희망 사전 알림" : "매수 희망 사전 알림") + " · " + (it.savedAt || "");
+        }
         tx.appendChild(b); tx.appendChild(sp); tx.appendChild(sm);
         var btns = document.createElement("div"); btns.className = "rs-item-btns";
         var eb = document.createElement("button"); eb.type = "button"; eb.textContent = "✏️ 수정"; eb.setAttribute("data-act", "edit");
@@ -2954,8 +3046,20 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
     var b = e.target.closest("button[data-role]");
     if (!b) return;
     state.role = b.getAttribute("data-role");
+    if (el.calcFold) el.calcFold.open = (state.role === "buyer");
     render(); saveDraft();
   });
+
+  [el.unit, el.phone].forEach(function(inp){
+    inp.addEventListener("input", function(){ render(); saveDraft(); });
+  });
+  el.phone.addEventListener("blur", function(){
+    var f = fmtPhone(el.phone.value);
+    if (f) el.phone.value = f;
+    render(); saveDraft();
+  });
+  el.consent.addEventListener("change", function(){ render(); saveDraft(); });
+
   [el.base, el.opt, el.sellerTotal, el.premium, el.buyer].forEach(function(inp){
     inp.addEventListener("input", function(){ render(); saveDraft(); });
     inp.addEventListener("blur", function(){
@@ -2963,7 +3067,6 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
       inp.value = n == null ? "" : n.toLocaleString("ko-KR");
     });
   });
-  el.chk.addEventListener("change", function(){ render(); saveDraft(); });
 
   el.list.addEventListener("click", function(e){
     var btn = e.target.closest("button[data-act]");
@@ -2976,12 +3079,19 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
     var it = st.items[idx];
     if (btn.getAttribute("data-act") === "edit") {
       editingId = id;
-      state.type = (TYPES.indexOf(it.type) >= 0) ? it.type : "84㎡A";
-      state.mode = (it.mode === "premium") ? "premium" : "total";
-      state.role = (it.role === "buyer") ? "buyer" : "seller";
-      setVal(el.base, it.base); setVal(el.opt, it.opt);
-      setVal(el.sellerTotal, it.sellerTotal); setVal(el.premium, it.premium); setVal(el.buyer, it.buyer);
-      el.chk.checked = !!it.proofOk;
+      if (it.kind === "sellerAlert") {
+        state.role = "seller";
+        el.unit.value = it.unit || "";
+        el.phone.value = it.phone || "";
+        el.consent.checked = true;
+      } else {
+        state.type = (TYPES.indexOf(it.type) >= 0) ? it.type : "84㎡A";
+        state.mode = (it.mode === "premium") ? "premium" : "total";
+        state.role = (it.role === "buyer") ? "buyer" : "seller";
+        setVal(el.base, it.base); setVal(el.opt, it.opt);
+        setVal(el.sellerTotal, it.sellerTotal); setVal(el.premium, it.premium); setVal(el.buyer, it.buyer);
+      }
+      if (el.calcFold) el.calcFold.open = (state.role === "buyer");
       render(); renderList(); saveDraft();
       toast("기존 기록을 불러왔어요. 값을 고친 뒤 ‘수정 저장’을 누르세요.");
       try { root.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { root.scrollIntoView(); }
@@ -2994,11 +3104,32 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
   });
 
   el.save.addEventListener("click", function(){
+    if (state.role === "seller") {
+      if (!sellerReady()) { toast("동·호수와 연락처를 입력하고 [필수] 동의에 체크해 주세요.", true); return; }
+      var sup = {
+        id: editingId || ("rs-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+        kind: "sellerAlert", type: "매도 간편 알림", mode: state.mode, role: "seller",
+        unit: (el.unit.value || "").trim(), phone: fmtPhone(el.phone.value), consentOk: true, savedAt: stamp()
+      };
+      if (editingId) {
+        for (var j = 0; j < st.items.length; j++) {
+          if (st.items[j].id === editingId) { sup.id = editingId; st.items[j] = sup; break; }
+        }
+        editingId = null;
+        toast("기록을 수정 저장했습니다. 이 브라우저에만 저장됩니다.");
+      } else {
+        st.items.push(sup);
+        if (st.items.length > 30) st.items = st.items.slice(-30);
+        toast("이 브라우저에만 저장했습니다. 다른 방문자·서버에는 전송되지 않습니다.");
+      }
+      saveDraft(); render(); renderList();
+      return;
+    }
     var c = compute();
-    if (!c.valid) { toast("매도자 희망 금액과 매수자 역제시 금액을 먼저 입력해 주세요.", true); return; }
+    if (!c.valid) { toast("매도자 예상 희망가와 매수자 역제시 금액을 먼저 입력해 주세요.", true); return; }
     var item = {
       id: editingId || ("rs-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
-      type: state.type, mode: state.mode, role: state.role, proofOk: !!el.chk.checked,
+      type: state.type, mode: state.mode, role: state.role,
       base: c.base, opt: c.opt, premium: c.prem, sellerTotal: c.sellerTotal, buyer: c.buyer,
       prob: Math.round(c.prob), gapPct: Math.round(c.gapPct * 10) / 10, savedAt: stamp()
     };
@@ -3021,7 +3152,8 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
     editingId = null;
     state.type = "84㎡A"; state.mode = "total"; state.role = "seller";
     el.base.value = ""; el.opt.value = ""; el.sellerTotal.value = ""; el.premium.value = ""; el.buyer.value = "";
-    el.chk.checked = false;
+    el.unit.value = ""; el.phone.value = ""; el.consent.checked = false;
+    if (el.calcFold) el.calcFold.open = false;
     render(); renderList(); saveDraft();
     toast("입력값을 지웠습니다. 저장된 기록은 ‘내 브라우저 기록’에 남아 있습니다.");
   });
@@ -3032,7 +3164,8 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
     try { localStorage.removeItem(KEY); } catch (e) {}
     state.type = "84㎡A"; state.mode = "total"; state.role = "seller";
     el.base.value = ""; el.opt.value = ""; el.sellerTotal.value = ""; el.premium.value = ""; el.buyer.value = "";
-    el.chk.checked = false;
+    el.unit.value = ""; el.phone.value = ""; el.consent.checked = false;
+    if (el.calcFold) el.calcFold.open = false;
     render(); renderList();
     toast("내 기기(localStorage)에 저장된 기록과 입력값을 즉시 삭제했습니다.");
   });
@@ -3040,7 +3173,7 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
   el.sms.addEventListener("click", function(e){
     if (el.sms.getAttribute("aria-disabled") === "true") {
       e.preventDefault();
-      toast("매도자 모드에서는 [필수] 계약서류 증빙 확인에 체크해야 문자 보내기가 열립니다.", true);
+      toast("매도자 모드에서는 동·호수·연락처를 입력하고 [필수] 동의에 체크해야 문자 보내기가 열립니다.", true);
     }
   });
 
@@ -3056,6 +3189,7 @@ html body img,html body video{-webkit-user-drag:none;user-drag:none}
 
   applyDraft(st.draft);
   updateDday();
+  if (el.calcFold) el.calcFold.open = (state.role === "buyer");
   render();
   renderList();
 })();
