@@ -250,6 +250,10 @@ a.fstep:active{transform:scale(.995)}
 .footer-src{margin-top:14px;border-top:1px solid rgba(212,175,55,.22);padding-top:12px;font-size:11px;line-height:1.65;color:#AFC7BF;position:relative;z-index:1}
 .footer-src b{color:#E9D8A5;font-weight:800}
 .footer-copy{margin-top:8px;font-size:10.5px;color:#8EA9A0;position:relative;z-index:1}
+/* 🔗 하단 PASS 시리즈·왕365 바로가기 배너 (2026-12-25) — /sonhae/ 푸터와 동일한 딥 에메랄드 × 샴페인 골드 둥근 버튼 5종 */
+.footer-series{display:flex;gap:7px;flex-wrap:wrap;position:relative;z-index:1;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid rgba(212,175,55,.22)}
+.footer-series .footer-link{padding:9px 12px;font-size:12.5px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.5);color:#FEF3C7;-webkit-tap-highlight-color:transparent}
+.footer-series .footer-link:active{transform:scale(.97)}
 
 /* 🛍️ 오늘의 인기템 · /shop/ 교차 배너 */
 .shopbn{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 11px;border-radius:16px;text-decoration:none;background:linear-gradient(135deg,rgba(212,175,55,.2),rgba(255,255,255,.06) 55%,rgba(212,175,55,.1));border:1.5px solid rgba(212,175,55,.55);position:relative;z-index:1;-webkit-tap-highlight-color:transparent}
@@ -1117,7 +1121,16 @@ function funnelHTML(compact){
 function footerHTML(){
   const src = DB.exam && DB.exam.source ? DB.exam.source : {};
   const round = DB.exam ? DB.exam.round : 37;
-  return '<footer class="footer"><div class="creator"><div class="creator-avatar">王</div><div><div class="creator-name">안왕섭 <span>왕교수</span></div><div class="creator-bio">법대 · 공인중개사법 강사 · 전 순천/여수 제일공인중개사학원 원장</div></div></div>'+
+  return '<footer class="footer">'+
+    '<!-- 🔗 PASS 시리즈·왕365 바로가기 배너 (2026-12-25) — /sonhae/ 푸터와 동일한 딥 에메랄드 × 샴페인 골드 버튼 5종, PASS 합격톡 바로 아래 -->'+
+    '<nav class="footer-series" id="passSeriesLinks" aria-label="왕365 시리즈 바로가기 — 손해평가사 PASS · 공무원 PASS · 왕365 홈 · 안심 365 · 개인정보처리방침">'+
+      '<a class="footer-link" href="https://wangpro.kr/sonhae/">🌾 손해평가사 PASS</a>'+
+      '<a class="footer-link" href="https://wangpro.kr/gosi7/">🏛️ 공무원 PASS</a>'+
+      '<a class="footer-link" href="https://wangpro.kr/">🏠 왕365 홈</a>'+
+      '<a class="footer-link" href="https://wangpro.kr/119/">🚨 안심 365</a>'+
+      '<a class="footer-link" href="https://wangpro.kr/pass/privacy.html">🔒 개인정보처리방침</a>'+
+    '</nav>'+
+    '<div class="creator"><div class="creator-avatar">王</div><div><div class="creator-name">안왕섭 <span>왕교수</span></div><div class="creator-bio">법대 · 공인중개사법 강사 · 전 순천/여수 제일공인중개사학원 원장</div></div></div>'+
     '<!-- ☕ 무료 앱 제작·운영 자율 후원 계좌 배너 (2026-12-21) — 순수 자율 후원 -->'+
     '<section class="supbn" id="supportBanner" aria-label="☕ 무료 앱 제작·운영 자율 후원">'+
       '<div class="supbn-top"><span class="supbn-ico" aria-hidden="true">☕</span><span class="supbn-title">무료 앱 제작·운영 자율 후원</span></div>'+
@@ -1130,7 +1143,7 @@ function footerHTML(){
       '</div>'+
     '</section>'+
     '<a class="shopbn" href="https://wangpro.kr/shop/?src=pass" target="_blank" rel="noopener"><span class="shopbn-ico" aria-hidden="true">🛍️</span><span class="shopbn-tx"><b>왕교수 오늘의 인기템 · 직구 특가</b><small>왕프로 픽 쇼핑몰 · 오늘의 인기 상품</small></span><span class="shopbn-go" aria-hidden="true">보기 ›</span></a>'+
-    '<div class="footer-links"><a class="footer-link" href="./mock.html">📝 2027 과목별 실전모의고사 10회</a><a class="footer-link" href="./units.html">📚 단원별 문제풀이</a><a class="footer-link" href="./mock2.html">🔥 2편 고난도 모의고사 10회</a><a class="footer-link" href="pdf/pass_textbook_re_basic_2026-12-24.pdf" target="_blank" rel="noopener">📖 기본서 1권 (54쪽 PDF)</a><a class="footer-link" href="./mnemonics.html">🧠 핵심 암기장</a><a class="footer-link" href="./predict.html">🎯 2027 출제 확률 예측</a><a class="footer-link" href="https://wangpro.kr/119/">🚨 중개사 안심 365</a><a class="footer-link" href="https://wangpro.kr/">🏠 중흥앱</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a><a class="footer-link" href="https://wangpro.kr/sonhae/">🧾 손해평가사 PASS</a><a class="footer-link" href="https://wangpro.kr/gosi7/">🏢 7급·국회 8급 PASS</a><a class="footer-link" href="./privacy.html">🔒 개인정보처리방침</a></div>'+
+    '<div class="footer-links"><a class="footer-link" href="./mock.html">📝 2027 과목별 실전모의고사 10회</a><a class="footer-link" href="./units.html">📚 단원별 문제풀이</a><a class="footer-link" href="./mock2.html">🔥 2편 고난도 모의고사 10회</a><a class="footer-link" href="pdf/pass_textbook_re_basic_2026-12-24.pdf" target="_blank" rel="noopener">📖 기본서 1권 (54쪽 PDF)</a><a class="footer-link" href="./mnemonics.html">🧠 핵심 암기장</a><a class="footer-link" href="./predict.html">🎯 2027 출제 확률 예측</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a></div>'+
     '<div class="footer-src"><b>출처</b> · '+esc(src.exam || '한국산업인력공단(Q-Net) 제37회 공인중개사 시험 공개 기출문제')+' · '+esc(src.answer || '최종정답')+'<br>'+esc(src.license || '공공누리 제1유형(출처표시)')+' 이용. '+esc(src.note || '해설과 개정법령 정리는 왕교수가 작성했으며 한국산업인력공단과 무관합니다.')+'</div>'+
     '<div class="footer-copy">© 2026 wangpro.kr/pass · 제'+round+'회 기준 · 개정법령 확인일 2026.12.20</div></footer>';
 }
