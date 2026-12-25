@@ -2601,76 +2601,136 @@ window.OFFICE_CONFIG = {
   </div>
 </header>
 
-<!-- ══════════ 🛡️ 상단 고객 신뢰 배너 — 🏠 믿고 고르는 여수장미부동산 · 집 구하기 안심 365 (JM-TRUST:START) · 2026-12-22 ══════════
-     · 위치 : 헤더(슬로건) 바로 아래 · 모바일 첫 화면(390×844) 안에 콤팩트하게 표시
-     · 고객(집을 구하는 매수·임차인)이 첫 화면에서 장미부동산의 신뢰 기준 3칩과
-       집 구하기 안심 365(wangpro.kr/119/) · 중개사 사전점검 365(wangpro.kr/119/#checker) · 무료 상담(061-684-2220)으로 바로 이동
-     · 과장·허위·공공기관 인증 오해 문구 없음 · 무료 공익 · 민·형사상 책임 안내 줄 포함 -->
-<style id="jmTrustStyle">
-  /* 🛡️ 상단 고객 신뢰 배너 (딥 에메랄드 × 샴페인 골드 — 장미앱 브랜드 컬러) */
-  .jmtrust-sec{padding:8px 0 0}
-  .jmtrust{position:relative;overflow:hidden;border-radius:18px;padding:11px 11px 10px;
+
+<!-- ══════════ 🤝 희망 매수가 비공개 제시 히어로 (JMBID:HERO:START · 2026-12-25) ══════════
+     · 위치 : 헤더 바로 아래 · 맨 위 첫 자리(모바일 390×844 첫 화면에서 제목·설명·버튼이 한눈에)
+     · 2026-12-25 사용자 지시 : "체크표시(안심 365)는 하단으로 내리고 매수가격 제시하세요.
+       해당 매물 매수 가격 솔직하게 제시하세요. 장미공인중개사가 개발한 예측가격 AI시스템으로
+       고객 정보는 비공개로 서로를 만족시킵니다. 문장 다듬어서 고객이 시스템을 쉽게 이해하도록 하세요"
+     · [🤝 희망 매수가 제시하기 →] → 첫 공개 매물 상세(#jsxDetail) + 가격 접점·희망가 역제시 패널(#jmbidPanel, 매수자 탭)
+       (비밀유지 확인 모달은 기존 JM-NDA 게이트를 그대로 거침 · 동의하면 패널까지 자동 스크롤)
+     · [🏠 매도 희망가 등록] → 같은 상세에서 매도자 탭(#jmbidRoleSeller)으로 바로 오픈
+     · 고지 : 🔒 유옥·안왕섭 확인용 비공개 문자 전용 · 최대 3건 · 참고 지표이며 계약 효력/성사 보장 없음 -->
+<style>
+  /* 🤝 희망 매수가 비공개 제시 히어로 — 딥 에메랄드 × 샴페인 골드 (장미앱 브랜드 컬러) */
+  .bhero-sec{padding:8px 0 0}
+  .bhero{position:relative;overflow:hidden;padding:12px 12px 10px;border-radius:18px;color:#F6F1E2;
     background:radial-gradient(120% 110% at 100% 0%,rgba(212,175,55,.28),transparent 58%),linear-gradient(155deg,#11543F 0%,#0D3B34 48%,#062019 100%);
-    border:1.5px solid rgba(212,175,55,.68);color:#F6F1E2;
+    border:1.5px solid rgba(232,206,134,.78);
     box-shadow:0 16px 32px -22px rgba(8,41,35,.85),inset 0 1px 0 rgba(255,255,255,.08)}
-  .jmtrust::before{content:"";position:absolute;inset:0;pointer-events:none;
+  .bhero::before{content:"";position:absolute;inset:0;pointer-events:none;
     background:repeating-linear-gradient(135deg,rgba(212,175,55,.05) 0 1px,transparent 1px 14px)}
-  .jmtrust>*{position:relative;z-index:1}
-  .jmtrust-title{margin:0;font-size:clamp(12.6px,3.4vw,17px);font-weight:900;letter-spacing:-.045em;line-height:1.3;color:#FFF4D2;word-break:keep-all}
-  .jmtrust-title em{font-style:normal;color:#FFE28A;background:linear-gradient(transparent 62%,rgba(212,175,55,.30) 62%);padding:0 2px;border-radius:3px}
-  .jmtrust-chips{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 0;padding:0;list-style:none}
-  .jmtrust-chips li{display:inline-flex;align-items:center;gap:3px;max-width:100%;padding:3px 8px;border-radius:999px;
-    background:rgba(212,175,55,.13);border:1px solid rgba(212,175,55,.42);color:#FFE9A8;
-    font-size:10.3px;font-weight:800;letter-spacing:-.025em;line-height:1.3;white-space:nowrap}
-  .jmtrust-chips .ck{color:#7CE0B0;font-weight:900}
-  .jmtrust-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-  .jmtrust-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;min-width:0;padding:7px 6px;
-    border-radius:12px;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:-.04em;line-height:1.2;text-align:center;
-    white-space:nowrap;-webkit-tap-highlight-color:transparent}
-  .jmtrust-btn:active{transform:translateY(1px)}
-  .jmtrust-btn:focus-visible{outline:3px solid #FFE28A;outline-offset:2px}
-  .jmtrust-btn.b-main{background:linear-gradient(135deg,#F7E3A0,#D4AF37 58%,#C09522);color:#082923;box-shadow:0 8px 16px -12px rgba(212,175,55,.95)}
-  .jmtrust-btn.b-check{background:rgba(255,255,255,.10);border:1.5px solid rgba(212,175,55,.72);color:#FEF3C7}
-  .jmtrust-btn.b-call{grid-column:1/-1;min-height:38px;background:rgba(255,255,255,.07);border:1px dashed rgba(212,175,55,.60);color:#FFF4D2}
-  .jmtrust-liab{margin:8px 0 0;padding-top:7px;border-top:1px dashed rgba(212,175,55,.34);
-    font-size:10px;font-weight:700;line-height:1.52;letter-spacing:-.02em;color:#C7DBD1;word-break:keep-all}
-  .jmtrust-liab b,.jmtrust-liab strong{color:#FFE28A;font-weight:900}
+  .bhero::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;
+    background:linear-gradient(90deg,#A9822C,#F5E3AB 35%,#D4AF37 65%,#F0D68A)}
+  .bhero>*{position:relative;z-index:1}
+  .bhero-badge{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:3px 9px;border-radius:999px;
+    background:rgba(212,175,55,.16);border:1px solid rgba(232,206,134,.62);color:#FFE9A8;
+    font-size:9.8px;font-weight:900;letter-spacing:-.02em;line-height:1.35}
+  .bhero-title{margin:6px 0 0;font-size:clamp(14px,4.1vw,18px);font-weight:900;letter-spacing:-.045em;line-height:1.3;color:#FFF7E2;word-break:keep-all}
+  .bhero-desc{margin:5px 0 0;font-size:11.2px;font-weight:700;line-height:1.56;letter-spacing:-.02em;color:#D3E2D9;word-break:keep-all}
+  .bhero-desc b{color:#FFE28A;font-weight:900}
+  .bhero-steps{display:flex;align-items:center;flex-wrap:wrap;gap:3px 4px;margin:8px 0 0;padding:0;list-style:none}
+  .bhero-steps li{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:999px;
+    background:rgba(4,24,20,.5);border:1px solid rgba(212,175,55,.42);color:#F6F1E2;
+    font-size:9.9px;font-weight:800;letter-spacing:-.03em;line-height:1.3;white-space:nowrap}
+  .bhero-steps li b{color:#FFE28A;font-weight:900}
+  .bhero-steps li.bhero-arrow{padding:0;border:0;background:none;color:#E8CE86;font-size:10.5px;font-weight:900}
+  .bhero-btns{display:grid;grid-template-columns:1.3fr 1fr;gap:6px;margin-top:9px}
+  .bhero-cta{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:46px;min-width:0;padding:8px 6px;
+    border-radius:12px;font-family:inherit;font-size:12.8px;font-weight:900;letter-spacing:-.04em;line-height:1.2;text-align:center;
+    white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bhero-cta:active{transform:translateY(1px)}
+  .bhero-cta:focus-visible{outline:3px solid #FFE28A;outline-offset:2px}
+  .bhero-cta.main{border:0;background:linear-gradient(135deg,#F7E3A0,#D4AF37 58%,#C09522);color:#082923;
+    box-shadow:0 10px 20px -12px rgba(212,175,55,.95),inset 0 1px 0 rgba(255,255,255,.5)}
+  .bhero-cta.sub{border:1.5px solid rgba(232,206,134,.8);background:rgba(255,255,255,.09);color:#FFF4D2}
+  .bhero-note{margin:8px 0 0;padding-top:6px;border-top:1px dashed rgba(212,175,55,.34);
+    font-size:9.8px;font-weight:700;letter-spacing:-.02em;line-height:1.5;color:#B9CCC4;word-break:keep-all;overflow-wrap:anywhere}
   @media(max-width:359px){
-    .jmtrust{padding:10px 9px 9px}
-    .jmtrust-chips li{font-size:9.7px;padding:3px 6px}
-    .jmtrust-btn{font-size:11.2px;min-height:38px}
-    .jmtrust-liab{font-size:9.5px}
+    .bhero{padding:11px 9px 9px}
+    .bhero-title{font-size:13.6px}
+    .bhero-desc{font-size:10.7px}
+    .bhero-steps li{font-size:9.3px;padding:3px 6px}
+    .bhero-btns{grid-template-columns:1fr}
+    .bhero-cta{font-size:12.2px;min-height:42px}
   }
   @media(min-width:800px){
-    .jmtrust{padding:14px 16px 13px}
-    .jmtrust-btns{grid-template-columns:1fr 1fr auto;align-items:center}
-    .jmtrust-btn.b-call{grid-column:auto;min-height:40px;padding:7px 14px}
-    .jmtrust-liab{font-size:10.6px}
+    .bhero{padding:16px 18px 13px}
+    .bhero-title{font-size:20px}
+    .bhero-desc{font-size:12.8px}
+    .bhero-btns{grid-template-columns:auto auto;justify-content:start}
+    .bhero-cta{padding:8px 18px;font-size:13.6px}
   }
-  @media print{.jmtrust-sec{display:none !important}}
+  @media print{.bhero-sec{display:none !important}}
 </style>
-<section class="jmtrust-sec" id="jmTrustBanner" aria-labelledby="jmTrustTitle" data-trust="house365">
+<section class="bhero-sec" id="bidHeroCard" aria-labelledby="bheroTitle">
   <div class="wrap">
-    <div class="jmtrust">
-      <h2 class="jmtrust-title" id="jmTrustTitle"><span aria-hidden="true">🏠</span> 믿고 고르는 여수장미부동산 · <em>집 구하기 안심 365</em></h2>
-      <ul class="jmtrust-chips" aria-label="장미부동산 신뢰 기준 3가지">
-        <li><span class="ck" aria-hidden="true">✓</span> AI 공부하고 활용하는 여수장미부동산</li>
-        <li><span class="ck" aria-hidden="true">✓</span> 허위·과장 문구 사전점검 참여</li>
-        <li><span class="ck" aria-hidden="true">✓</span> 궁금한 매물 비공개 무료 확인</li>
-      </ul>
-      <div class="jmtrust-btns">
-        <a class="jmtrust-btn b-main" href="https://wangpro.kr/119/" target="_blank" rel="noopener" aria-label="🏠 집 구하기 안심 365 — 새 창에서 보기"><span aria-hidden="true">🏠</span> 집 구하기 안심 365</a>
-        <a class="jmtrust-btn b-check" href="https://wangpro.kr/119/#checker" target="_blank" rel="noopener" aria-label="🔍 중개사 사전점검 365 — 새 창에서 보기"><span aria-hidden="true">🔍</span> 중개사 사전점검 365</a>
-        <a class="jmtrust-btn b-call" href="tel:0616842220" aria-label="📞 장미공인중개사사무소 061-684-2220 무료 상담 전화"><span aria-hidden="true">📞</span> 061-684-2220 무료 상담</a>
+    <div class="bhero">
+      <span class="bhero-badge">🔒 100% 비공개 · 장미 자체 개발 AI 가격 접점 시스템</span>
+      <h2 class="bhero-title" id="bheroTitle">🤝 마음에 드는 매물, 희망 매수가를 솔직하게 제시해 보세요</h2>
+      <p class="bhero-desc"><b>호가</b>만 보고 망설이지 않으셔도 됩니다. <b>장미공인중개사가 자체 개발한 예측가격 AI 시스템</b>이 매도자·매수자 희망가의 접점을 계산해 드리며, <b>모든 고객 정보와 제시 금액은 철저히 비공개</b>로 보호해 서로 만족하는 협의점을 찾아 드립니다.</p>
+      <ol class="bhero-steps" aria-label="이용 3단계">
+        <li><b>①</b> 매물 선택</li>
+        <li class="bhero-arrow" aria-hidden="true">→</li>
+        <li><b>②</b> 솔직한 희망가 입력</li>
+        <li class="bhero-arrow" aria-hidden="true">→</li>
+        <li><b>③</b> 비공개 확인·협의</li>
+      </ol>
+      <div class="bhero-btns">
+        <button type="button" class="bhero-cta main" id="bheroBuy" aria-label="희망 매수가 제시하기 — 첫 매물 상세에서 가격 접점·희망가 역제시 열기">🤝 희망 매수가 제시하기 →</button>
+        <button type="button" class="bhero-cta sub" id="bheroSell" aria-label="매도 희망가 등록 — 매도자 탭 바로 열기">🏠 매도 희망가 등록</button>
       </div>
-      <p class="jmtrust-liab"><b>📌 민·형사상 책임 안내</b> 허위 사실 유포, 특정 중개사·개인의 실명 비방, 개인정보(전화번호·주소 등) 무단 게시·전달 시 관련 법령에 따라 <strong>민·형사상 책임</strong>이 발생할 수 있습니다. 본 화면의 점검·안내 정보는 참고용이며 법률 자문이 아닙니다.</p>
+      <p class="bhero-note">🔒 유옥·안왕섭 확인용 비공개 문자 전용 · 최대 3건 · 참고 지표이며 계약 효력/성사 보장 없음</p>
     </div>
   </div>
 </section>
-<!-- ══════════ 🛡️ 상단 고객 신뢰 배너 (JM-TRUST:END) ══════════ -->
+<script>
+/* ══════════ 🤝 희망 매수가 비공개 제시 히어로 (JMBID:HERO · 2026-12-25) ══════════
+   · [희망 매수가 제시하기 →] → 첫 공개 매물 상세(#jsxDetail) + 가격 접점 패널(매수자 탭)
+   · [매도 희망가 등록] → 같은 상세에서 매도자 탭(#jmbidRoleSeller)으로 바로 오픈
+   · 첫 방문(비밀유지 확인 전)에는 기존 JM-NDA 게이트가 먼저 뜨고, 동의하면 그대로 열린다
+   · 매물이 없으면 매물 목록(#listingSec)으로 부드럽게 이동 */
+(function(){
+  "use strict";
+  function byId(id){ return document.getElementById(id); }
+  function pool(){
+    try { return (typeof publicPool === "function") ? (publicPool() || []) : ((typeof LISTINGS !== "undefined" && LISTINGS) ? LISTINGS : []); }
+    catch(e){ return []; }
+  }
+  function scrollToList(){
+    var sec = byId("listingSec"); if (!sec) return;
+    var hdr = document.querySelector("header.topbar");
+    var hh = hdr ? hdr.getBoundingClientRect().height : 62;
+    var slim = byId("psbSlim");
+    var sh = (slim && getComputedStyle(slim).display !== "none") ? slim.getBoundingClientRect().height : 0;
+    var y = sec.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - (hh + sh + 10);
+    window.scrollTo({top: y < 0 ? 0 : Math.round(y), behavior: "smooth"});
+  }
+  function openBid(role){
+    var list = pool();
+    if (!list.length){ scrollToList(); return; }
+    try {
+      if (window.JMBID && typeof window.JMBID.want === "function") window.JMBID.want(role === "seller" ? "seller" : "buyer");
+      if (typeof window.jsxDetail === "function") window.jsxDetail(list[0]);
+      else scrollToList();
+    } catch(e){ scrollToList(); }
+  }
+  function bind(){
+    var b = byId("bheroBuy"), s = byId("bheroSell");
+    if (b) b.addEventListener("click", function(){ openBid("buyer"); });
+    if (s) s.addEventListener("click", function(){ openBid("seller"); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
+  window.JMBID_HERO = { open: openBid };
+})();
+</script>
+<!-- ══════════ 🤝 희망 매수가 비공개 제시 히어로 (JMBID:HERO:END) ══════════ -->
+
 
 <!-- ══════════ 📊 힐스테이트 죽림 더 프라우드 시세판 배너 (HSB:START · 2026-12-25) ══════════
-     · 위치 : 상단 고객 신뢰 배너(안심 365) 바로 아래 · 모바일 첫 화면(390×844) 안에 콤팩트하게 표시
+     · 위치 : 🤝 희망 매수가 비공개 제시 히어로(#bidHeroCard) 바로 아래 · 모바일 첫 화면(390×844) 안에 콤팩트하게 표시
+       (2026-12-25 — 안심 365 신뢰 배너가 페이지 하단으로 내려가고 히어로가 맨 위 첫 자리에 섰다)
      · 숫자 하드코딩 없음 — 공개 매물(LISTINGS → publicPool → 힐스테이트 죽림 더 프라우드)에서 매번 실시간 자동 계산
      · 클릭 : 매물 목록에 '힐스테이트죽림더프라우드' 단지 필터 적용 + #listingSec(매물 목록)으로 부드럽게 스크롤
               → 목록 맨 위 🤝 희망가 역제시 배지 → 매물 상세의 [가격 접점 · 희망가 역제시] 패널로 이어짐
@@ -5667,6 +5727,75 @@ window.OFFICE_CONFIG = {
 </div>
 <script>(function(){function p(){var e=document.getElementById("lawPublicCount");if(e&&typeof publicPool==="function")e.textContent=publicPool().length;}setTimeout(p,0);setTimeout(p,400);})();</script>
 <!-- ⚖️ 표시·광고 법령 · 비대면 확인 안내 (LAW:END) -->
+
+<!-- ══════════ 🛡️ 고객 신뢰 배너 — 🏠 믿고 고르는 여수장미부동산 · 집 구하기 안심 365 (JM-TRUST:START) · 2026-12-22 · 2026-12-25 하단 이동 ══════════
+     · 위치 : 2026-12-25 사용자 지시(빨간 ✓ 표시 카드)로 페이지 하단 — 매물 목록 아래 · 푸터 위로 이동 (맨 위 첫 자리는 🤝 희망 매수가 비공개 제시 히어로 #bidHeroCard)
+     · 고객(집을 구하는 매수·임차인)이 장미부동산의 신뢰 기준 3칩과
+       집 구하기 안심 365(wangpro.kr/119/) · 중개사 사전점검 365(wangpro.kr/119/#checker) · 무료 상담(061-684-2220)으로 바로 이동
+     · 과장·허위·공공기관 인증 오해 문구 없음 · 무료 공익 · 민·형사상 책임 안내 줄 포함 -->
+<style id="jmTrustStyle">
+  /* 🛡️ 상단 고객 신뢰 배너 (딥 에메랄드 × 샴페인 골드 — 장미앱 브랜드 컬러) */
+  .jmtrust-sec{padding:8px 0 0}
+  .jmtrust{position:relative;overflow:hidden;border-radius:18px;padding:11px 11px 10px;
+    background:radial-gradient(120% 110% at 100% 0%,rgba(212,175,55,.28),transparent 58%),linear-gradient(155deg,#11543F 0%,#0D3B34 48%,#062019 100%);
+    border:1.5px solid rgba(212,175,55,.68);color:#F6F1E2;
+    box-shadow:0 16px 32px -22px rgba(8,41,35,.85),inset 0 1px 0 rgba(255,255,255,.08)}
+  .jmtrust::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(135deg,rgba(212,175,55,.05) 0 1px,transparent 1px 14px)}
+  .jmtrust>*{position:relative;z-index:1}
+  .jmtrust-title{margin:0;font-size:clamp(12.6px,3.4vw,17px);font-weight:900;letter-spacing:-.045em;line-height:1.3;color:#FFF4D2;word-break:keep-all}
+  .jmtrust-title em{font-style:normal;color:#FFE28A;background:linear-gradient(transparent 62%,rgba(212,175,55,.30) 62%);padding:0 2px;border-radius:3px}
+  .jmtrust-chips{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 0;padding:0;list-style:none}
+  .jmtrust-chips li{display:inline-flex;align-items:center;gap:3px;max-width:100%;padding:3px 8px;border-radius:999px;
+    background:rgba(212,175,55,.13);border:1px solid rgba(212,175,55,.42);color:#FFE9A8;
+    font-size:10.3px;font-weight:800;letter-spacing:-.025em;line-height:1.3;white-space:nowrap}
+  .jmtrust-chips .ck{color:#7CE0B0;font-weight:900}
+  .jmtrust-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+  .jmtrust-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;min-width:0;padding:7px 6px;
+    border-radius:12px;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:-.04em;line-height:1.2;text-align:center;
+    white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  .jmtrust-btn:active{transform:translateY(1px)}
+  .jmtrust-btn:focus-visible{outline:3px solid #FFE28A;outline-offset:2px}
+  .jmtrust-btn.b-main{background:linear-gradient(135deg,#F7E3A0,#D4AF37 58%,#C09522);color:#082923;box-shadow:0 8px 16px -12px rgba(212,175,55,.95)}
+  .jmtrust-btn.b-check{background:rgba(255,255,255,.10);border:1.5px solid rgba(212,175,55,.72);color:#FEF3C7}
+  .jmtrust-btn.b-call{grid-column:1/-1;min-height:38px;background:rgba(255,255,255,.07);border:1px dashed rgba(212,175,55,.60);color:#FFF4D2}
+  .jmtrust-liab{margin:8px 0 0;padding-top:7px;border-top:1px dashed rgba(212,175,55,.34);
+    font-size:10px;font-weight:700;line-height:1.52;letter-spacing:-.02em;color:#C7DBD1;word-break:keep-all}
+  .jmtrust-liab b,.jmtrust-liab strong{color:#FFE28A;font-weight:900}
+  @media(max-width:359px){
+    .jmtrust{padding:10px 9px 9px}
+    .jmtrust-chips li{font-size:9.7px;padding:3px 6px}
+    .jmtrust-btn{font-size:11.2px;min-height:38px}
+    .jmtrust-liab{font-size:9.5px}
+  }
+  @media(min-width:800px){
+    .jmtrust{padding:14px 16px 13px}
+    .jmtrust-btns{grid-template-columns:1fr 1fr auto;align-items:center}
+    .jmtrust-btn.b-call{grid-column:auto;min-height:40px;padding:7px 14px}
+    .jmtrust-liab{font-size:10.6px}
+  }
+  @media print{.jmtrust-sec{display:none !important}}
+</style>
+<section class="jmtrust-sec" id="jmTrustBanner" aria-labelledby="jmTrustTitle" data-trust="house365">
+  <div class="wrap">
+    <div class="jmtrust">
+      <h2 class="jmtrust-title" id="jmTrustTitle"><span aria-hidden="true">🏠</span> 믿고 고르는 여수장미부동산 · <em>집 구하기 안심 365</em></h2>
+      <ul class="jmtrust-chips" aria-label="장미부동산 신뢰 기준 3가지">
+        <li><span class="ck" aria-hidden="true">✓</span> AI 공부하고 활용하는 여수장미부동산</li>
+        <li><span class="ck" aria-hidden="true">✓</span> 허위·과장 문구 사전점검 참여</li>
+        <li><span class="ck" aria-hidden="true">✓</span> 궁금한 매물 비공개 무료 확인</li>
+      </ul>
+      <div class="jmtrust-btns">
+        <a class="jmtrust-btn b-main" href="https://wangpro.kr/119/" target="_blank" rel="noopener" aria-label="🏠 집 구하기 안심 365 — 새 창에서 보기"><span aria-hidden="true">🏠</span> 집 구하기 안심 365</a>
+        <a class="jmtrust-btn b-check" href="https://wangpro.kr/119/#checker" target="_blank" rel="noopener" aria-label="🔍 중개사 사전점검 365 — 새 창에서 보기"><span aria-hidden="true">🔍</span> 중개사 사전점검 365</a>
+        <a class="jmtrust-btn b-call" href="tel:0616842220" aria-label="📞 장미공인중개사사무소 061-684-2220 무료 상담 전화"><span aria-hidden="true">📞</span> 061-684-2220 무료 상담</a>
+      </div>
+      <p class="jmtrust-liab"><b>📌 민·형사상 책임 안내</b> 허위 사실 유포, 특정 중개사·개인의 실명 비방, 개인정보(전화번호·주소 등) 무단 게시·전달 시 관련 법령에 따라 <strong>민·형사상 책임</strong>이 발생할 수 있습니다. 본 화면의 점검·안내 정보는 참고용이며 법률 자문이 아닙니다.</p>
+    </div>
+  </div>
+</section>
+<!-- ══════════ 🛡️ 상단 고객 신뢰 배너 (JM-TRUST:END) ══════════ -->
+
 <footer>
   <div class="wrap">
     <div class="fbrand">🌹 장미공인중개사사무소</div>
@@ -29160,6 +29289,8 @@ function jmDetailStep(d) {
   var st = { item:null, ask:0, min:0, step:100, offer:0, move:"즉시/협의", memo:"", trade:"", role:"buyer",
              sellerAsk:null, sellWant:null, sellGap:0, sellMove:"즉시/협의", sellDong:"" };
   var pending = null;
+  /* 🤝 2026-12-25 히어로 CTA(#bidHeroCard) — 상세가 열릴 때 원하는 탭(매수자/매도자)으로 켜고 패널까지 스크롤 */
+  var wantRole = null, wantScroll = false, wantTimer = 0;
 
   function byId(id){ return document.getElementById(id); }
   function num(n){ return Math.round(Number(n) || 0).toLocaleString("ko-KR"); }
@@ -29588,6 +29719,15 @@ function jmDetailStep(d) {
       setRole(r0.role === "seller" ? "seller" : "buyer");
       applyRecord(r0);
     }
+    /* 🤝 히어로 CTA 요청 — 매도자 탭 바로 열기 + 가격 접점 패널로 스크롤 */
+    if (wantRole){
+      var wr = wantRole; wantRole = null; clearTimeout(wantTimer);
+      try { setRole(wr); } catch (eWr){}
+    }
+    if (wantScroll){
+      wantScroll = false;
+      setTimeout(function(){ try { panel.scrollIntoView({block:"start", behavior:"smooth"}); } catch (eWs){} }, 80);
+    }
     paintDynamic();
     paintSellerSum();
     renderList();
@@ -29762,6 +29902,13 @@ function jmDetailStep(d) {
 
   window.JMBID = { paint: paint, store: STORE, sms: SMS_NO, probOf: probOf, maxItems: MAX_BID_ITEMS,
     limitMsg: LIMIT_MSG, limitNotice: LIMIT_NOTICE,
+    /* 🤝 히어로 CTA — 상세가 열릴 때 원하는 탭으로 켜고 패널로 스크롤 (20초 안에 안 열리면 자동 해제) */
+    want: function(role){
+      wantRole = (role === "seller" ? "seller" : "buyer");
+      wantScroll = true;
+      clearTimeout(wantTimer);
+      wantTimer = setTimeout(function(){ wantRole = null; wantScroll = false; }, 20000);
+    },
     buildText: function(){ return buildText(); }, buildSellerText: function(){ return buildSellerText(); } };
 })();
 </script>
