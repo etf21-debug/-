@@ -5,6 +5,7 @@
  * · 키워드 자가 채점 루브릭 · 참고 답안 토글 · Streak · 복붙/탭 이탈/초고속 제출 감지
  * · 농금원(APFS) 2차 기본서 배너 · 구독 학습 설정(대상 과목·단답형5·서술형1/2) · 빈출 5품목 필터
  * · 계산형 3칸 작성 보조(산식·대입값·최종값·단위) · AI 질문 복사
+ * · 🎯 2027 출제 확률 예측 보드(100% 무료 가상 포인트 · 환전 불가 · sonhae.predict.v1)
  * · 사용자 입력을 innerHTML 로 넣지 않음 — 모든 값은 textContent 로만 출력
  */
 (function () {
@@ -15,6 +16,95 @@
   var KEY_PROG = 'sonhae.v1.progress';
   var KEY_PREF = 'sonhae.v1.prefs';
   var KEY_STEP = 'sonhae.v1.steps';
+  var KEY_PRED = 'sonhae.predict.v1';
+  var PRED_START = 1000;
+  var PRED_CHEER = 50;
+  var PRED_STAKES = [10, 25, 50, 100];
+  var PRED_CATS = [
+    { id: 'all', label: '전체', ico: '🗂️' },
+    { id: 'crop', label: '빈출 5품목', ico: '🌾' },
+    { id: 'second', label: '2차 이론·실무', ico: '📊' },
+    { id: 'first', label: '1차 객관식', ico: '📘' },
+    { id: 'reform', label: '2028 개편', ico: '🔮' },
+    { id: 'mine', label: '내 예측', ico: '⭐' }
+  ];
+  var PRED_TIERS = [
+    { n: 1, name: '🌱 입문 감각', cnt: '1건' },
+    { n: 5, name: '🎯 빈출 추적자', cnt: '5건' },
+    { n: 10, name: '🏆 수석 예측가', cnt: '10건' }
+  ];
+  var PRED_ITEMS = [
+    {
+      id: 'p1', cat: 'crop', catName: '🌾 빈출 5품목 · 벼', p: 86,
+      q: '벼 — 종합위험 수확감소보장 계산형이 2027 2차에 또 나올까?',
+      sub: '가입금액·피해율·미보상감수량 3줄 산식 — 빈출 5품목 중 출제 1순위(22회)',
+      point: '보험금 = 보험가입금액 × (피해율 − 자기부담비율), 피해율 = (평년수확량 − 수확량 − 미보상감수량) ÷ 평년수확량',
+      why: '벼는 2차 서술형·계산의 최다 출제 품목이자 종합위험 수확감소보장의 대표 품목입니다. 산식 3줄과 자기부담비율(10·15·20·30·40%)을 함께 묻는 형태가 반복됩니다.'
+    },
+    {
+      id: 'p2', cat: 'crop', catName: '🌾 빈출 5품목 · 사과', p: 78,
+      q: '사과 — 적과 후 착과수·수확감소 계산 문항이 2027 2차에 나올까?',
+      sub: '적과전 종합위험(과수 4종) → 적과 후 태풍·우박·집중호우·일소·가을동상해',
+      point: '사과·배·단감·떫은감은 적과전 종합위험 — 적과 전엔 자연재해 전반, 적과 후엔 열거된 특정 재해를 보상합니다.',
+      why: '사과는 과수 4종(적과전 종합위험)의 대표 품목이고, 최근 과수 4종 전기간 종합위험보장(탄저병 시범)이 신규 도입되는 등 개정 이슈가 이어지고 있습니다.'
+    },
+    {
+      id: 'p3', cat: 'crop', catName: '🌾 빈출 5품목 · 마늘', p: 74,
+      q: '마늘 — 종합위험 수확감소보장(밭작물) 손해평가 문항이 2차에 나올까?',
+      sub: '난지형·한지형 파종시기, 조기보장특약, 양파와 묶음 출제',
+      point: '마늘·양파는 종합위험방식 수확량감소보장(밭작물) — 생육·수확 시기별 피해율 산정을 묻습니다.',
+      why: '마늘은 양파와 함께 밭작물 종합위험의 대표 품목으로, 파종 시기(난지형 9~10월·한지형 10~11월)와 조기보장특약이 개정 이슈로 자주 등장합니다.'
+    },
+    {
+      id: 'p4', cat: 'crop', catName: '🌾 빈출 5품목 · 감자·소', p: 88,
+      q: '감자 또는 소(가축재해보험) 중 하나 이상이 2027 2차 20문항에 등장할까?',
+      sub: '감자 — 종합위험(병충해 포함) / 소 — 가축재해보험 폐사 손해평가',
+      point: '감자는 자연재해·조수해·화재에 병충해까지 종합위험 보장, 소는 가축의 질병·사고 폐사에 대한 손해평가(보험가액·잔존물).',
+      why: '감자는 빈출 5품목 중 병충해 보장이 포함된 밭작물이고, 소는 2차 제2과목 ‘가축재해보험 손해평가’ 축을 담당합니다.'
+    },
+    {
+      id: 'p5', cat: 'second', catName: '📊 2차 이론·실무 · 보장방식', p: 88,
+      q: '종합위험(수확감소·생산비) 보장방식이 2차 20문항의 절반 이상을 차지할까?',
+      sub: '종합위험 수확감소 · 종합위험 생산비 · 특정위험(열거 재해) · 적과전 종합위험',
+      point: '보장방식 4갈래: 종합위험(수확감소·생산비) / 특정위험(약관 열거) / 적과전 종합위험(과수 4종) — 구조가 다르면 산식도 다릅니다.',
+      why: '벼·밭작물·과수 대부분이 종합위험방식이어서 2차 20문항 중 절반 이상은 종합위험 산식·절차에서 나옵니다.'
+    },
+    {
+      id: 'p6', cat: 'second', catName: '📊 2차 이론·실무 · 비중 변화', p: 55,
+      q: '2027 2차에서 생산비보장·특정위험보장 문항 비중이 2026년보다 커질까?',
+      sub: '시설작물·버섯류 생산비보장, 인삼 특정위험 — 최근 개정 흐름 반영 여부',
+      point: '생산비보장 = 사고 시점까지 투입한 생산비를 피해율로 보상, 특정위험 = 약관에 열거한 재해만 보장.',
+      why: '시설작물·버섯류(생산비보장)와 인삼(특정위험)은 품목 확대·개정이 이어지는 영역이지만, 출제 비중은 종합위험에 비해 작아 변동 폭이 큽니다.'
+    },
+    {
+      id: 'p7', cat: 'first', catName: '📘 1차 객관식 · 상법 보험편', p: 80,
+      q: '1차 상법 보험편(§638~§687)에서 고지의무(§651)·보험금청구권 소멸시효(§662)가 출제될까?',
+      sub: '보험계약의 성립 · 고지의무 · 보험료 · 보험금청구권 소멸시효(3년)',
+      point: '고지의무 위반(§651) → 계약 해지 가능, 보험금청구권 소멸시효(§662)는 3년.',
+      why: '상법 보험편 통칙(§638~§687)은 매 회차 고지의무·보험금청구권 소멸시효·보험계약 해지 등을 반복 출제합니다.'
+    },
+    {
+      id: 'p8', cat: 'first', catName: '📜 1차 객관식 · 농어업재해보험법령', p: 84,
+      q: '1차 농어업재해보험법령·손해평가요령에서 손해평가반·재평가 7일 기한 숫자가 출제될까?',
+      sub: '손해평가반 5인 이내 · 현지조사서 7영업일 · 재평가 요청 7일 · 50% 가지급',
+      point: '현지조사서는 최종 조사일부터 7영업일 이내 제출, 재평가 요청은 통지 후 7일 이내, 추정 보험금 50% 가지급.',
+      why: '손해평가 절차의 기한·인원 숫자(5인 이내, 7영업일, 7일, 50%)는 1차 법령과 2차 절차 서술형에서 모두 반복됩니다.'
+    },
+    {
+      id: 'p9', cat: 'first', catName: '🌱 1차 객관식 · 농학개론', p: 76,
+      q: '1차 농학개론(재배학·원예작물학)에서 일장·감온형·춘화처리 또는 생리장해가 출제될까?',
+      sub: '재배학 — 일장·감온형·춘화처리 / 원예작물학 — 과수·채소 생리장해',
+      point: '벼는 단일식물(감광형), 춘화처리는 저온 경과로 화아분화를 촉진하는 현상.',
+      why: '농학개론은 재배학(일장·감온형·춘화처리)과 원예작물학(생리장해·육묘·접목)에서 매 해 고른 출제가 이어집니다.'
+    },
+    {
+      id: 'p10', cat: 'reform', catName: '🔮 2028 개편 · 대통령령 제36555호', p: 58,
+      q: '대통령령 제36555호 과목 개편 전 2027 마지막 현행 체제 — 난이도가 평년보다 높아질까?',
+      sub: '2028-01-01 시행 — 1차 과목 재편(농어업재해보험법령 및 상법 보험편 / 재배학·가축사양학 / 식량작물학·원예작물학), 면제 경력 3년→5년',
+      point: '2027년 제13회가 현행 과목 마지막 시험 — 대통령령 제36555호(2026-08-04 공포 · 2028-01-01 시행).',
+      why: '제도 개편 직전 마지막 회차는 응시생 증가와 변별력 강화 경향이 있어, 2027년도 기출 포인트를 끝까지 붙잡는 것이 안전합니다.'
+    }
+  ];
   var CROPS = { all: '전체', '벼': 22, '사과': 18, '마늘': 15, '감자': 13, '소': 12 };
   var START = { y: 2026, m: 12, d: 25 };
   var EXAM1 = { y: 2027, m: 5, d: 8 };
@@ -31,6 +121,8 @@
     prefs: { scope: '2', type: 'essay1', crop: 'all' },
     steps: {},
     stepsOpen: false,
+    pred: { points: PRED_START, bets: {}, cheerDate: '', stake: 25, filter: 'all' },
+    predOpen: {},
     session: freshSession()
   };
 
@@ -541,6 +633,7 @@
   function tabFromHash() {
     var raw = (location.hash || '').replace('#', '').toLowerCase();
     if (raw === 'exam1' || raw === 'tab-exam1' || raw === 'panel-exam1') return 'exam1';
+    if (raw === 'predict' || raw === 'tab-predict' || raw === 'panel-predict') return 'predict';
     if (raw === 'schedule' || raw === 'tab-schedule' || raw === 'panel-schedule') return 'schedule';
     if (raw === 'drill' || raw === 'practice' || raw === 'tab-practice' || raw === 'tab-drill' || raw === 'panel-drill') return 'drill';
     return '';
@@ -552,7 +645,7 @@
       tabs[i].classList.toggle('is-active', on);
       tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
     }
-    ['drill', 'exam1', 'schedule'].forEach(function (n) {
+    ['drill', 'exam1', 'predict', 'schedule'].forEach(function (n) {
       var el = $('panel-' + n);
       if (!el) return;
       var show = n === name;
@@ -758,6 +851,284 @@
       : '📋 서술형 1문항 · 15분 — 저장됨');
   }
 
+  /* ---------- 🎯 2027 출제 확률 예측 보드 (100% 무료 가상 포인트 · 환전 불가 · localStorage 전용) ---------- */
+  function predItemById(id) {
+    for (var i = 0; i < PRED_ITEMS.length; i++) if (PRED_ITEMS[i].id === id) return PRED_ITEMS[i];
+    return null;
+  }
+  function predBet(id) {
+    var b = state.pred.bets[id];
+    return (b && (b.side === 'yes' || b.side === 'no') && typeof b.amount === 'number') ? b : null;
+  }
+  function predShift(id) {
+    var b = predBet(id);
+    if (!b) return 0;
+    var mag = Math.max(1, Math.round(b.amount * 0.12));
+    return b.side === 'yes' ? mag : -mag;
+  }
+  function predProb(item) {
+    var p = item.p + predShift(item.id);
+    if (p < 5) p = 5;
+    if (p > 95) p = 95;
+    return p;
+  }
+  function predMineCount() {
+    var n = 0;
+    for (var i = 0; i < PRED_ITEMS.length; i++) if (predBet(PRED_ITEMS[i].id)) n++;
+    return n;
+  }
+  function fmtP(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function loadPredict() {
+    var p = { points: PRED_START, bets: {}, cheerDate: '', stake: 25, filter: 'all' };
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(KEY_PRED) || 'null'); } catch (e) { d = null; }
+    if (d && typeof d === 'object') {
+      if (typeof d.points === 'number' && isFinite(d.points)) p.points = Math.max(0, Math.min(1000000, Math.floor(d.points)));
+      if (d.bets && typeof d.bets === 'object') {
+        for (var i = 0; i < PRED_ITEMS.length; i++) {
+          var id = PRED_ITEMS[i].id, b = d.bets[id];
+          if (b && (b.side === 'yes' || b.side === 'no') && typeof b.amount === 'number' && PRED_STAKES.indexOf(b.amount) !== -1) {
+            p.bets[id] = { side: b.side, amount: b.amount, at: typeof b.at === 'number' ? b.at : 0 };
+          }
+        }
+      }
+      if (typeof d.cheerDate === 'string') p.cheerDate = d.cheerDate;
+      if (PRED_STAKES.indexOf(d.stake) !== -1) p.stake = d.stake;
+    }
+    state.pred = p;
+    savePredict();
+  }
+  function savePredict() {
+    try {
+      localStorage.setItem(KEY_PRED, JSON.stringify({
+        v: 1, points: state.pred.points, bets: state.pred.bets,
+        cheerDate: state.pred.cheerDate, stake: state.pred.stake
+      }));
+    } catch (e) {}
+  }
+  function visiblePredItems() {
+    var f = state.pred.filter || 'all';
+    if (f === 'all') return PRED_ITEMS.slice();
+    if (f === 'mine') return PRED_ITEMS.filter(function (it) { return !!predBet(it.id); });
+    return PRED_ITEMS.filter(function (it) { return it.cat === f; });
+  }
+  function predCountOf(cat) {
+    if (cat === 'mine') return predMineCount();
+    if (cat === 'all') return PRED_ITEMS.length;
+    var n = 0;
+    for (var i = 0; i < PRED_ITEMS.length; i++) if (PRED_ITEMS[i].cat === cat) n++;
+    return n;
+  }
+  function renderPredHero() {
+    var p = state.pred;
+    $('predPoints').textContent = fmtP(p.points) + ' P';
+    var n = predMineCount();
+    var tier = '🌱 예측 시작 전', next = '첫 예측을 남기면 ‘입문 감각’ 배지!';
+    if (n >= 10) { tier = '🏆 수석 예측가'; next = '모든 참여 배지 획득! 10문항 전부 예측 완료'; }
+    else if (n >= 5) { tier = '🎯 빈출 추적자'; next = (10 - n) + '건 더 예측하면 ‘수석 예측가’ 배지!'; }
+    else if (n >= 1) { tier = '🌱 입문 감각'; next = (5 - n) + '건 더 예측하면 ‘빈출 추적자’ 배지!'; }
+    $('predTier').textContent = tier;
+    $('predTierNext').textContent = next;
+    var bh = $('predBadges');
+    bh.textContent = '';
+    for (var i = 0; i < PRED_TIERS.length; i++) {
+      var t = PRED_TIERS[i], on = n >= t.n;
+      bh.appendChild(h('span', 'pred-badge' + (on ? ' is-on' : ''), (on ? '✓ ' : '🔒 ') + t.name + ' · ' + t.cnt));
+    }
+    var cheer = $('predCheer');
+    var doneToday = (p.cheerDate === dateKeyOffset(0));
+    cheer.disabled = doneToday;
+    cheer.textContent = doneToday ? '✅ 오늘 응원 체크 완료 (+50 P)' : '🎁 오늘의 응원 체크 +50 P';
+    var sb = document.querySelectorAll('.pred-stake');
+    for (var k = 0; k < sb.length; k++) {
+      var onStake = (+sb[k].getAttribute('data-amount')) === p.stake;
+      sb[k].classList.toggle('is-on', onStake);
+      sb[k].setAttribute('aria-pressed', onStake ? 'true' : 'false');
+    }
+    var fh = $('predFilters');
+    fh.textContent = '';
+    for (var f = 0; f < PRED_CATS.length; f++) {
+      (function (c) {
+        var cur = (p.filter || 'all') === c.id;
+        var btn = h('button', 'pred-filter' + (cur ? ' is-on' : ''));
+        btn.type = 'button';
+        btn.setAttribute('data-pred-filter', c.id);
+        btn.setAttribute('aria-pressed', cur ? 'true' : 'false');
+        btn.appendChild(document.createTextNode(c.ico + ' ' + c.label));
+        btn.appendChild(h('small', '', String(predCountOf(c.id))));
+        fh.appendChild(btn);
+      })(PRED_CATS[f]);
+    }
+  }
+  function buildPredCard(item) {
+    var bet = predBet(item.id);
+    var prob = predProb(item);
+    var shift = predShift(item.id);
+    var art = h('article', 'pred-card' + (bet ? ' is-mine' : ''));
+    art.setAttribute('data-pred-id', item.id);
+
+    var top = h('div', 'pred-top');
+    top.appendChild(h('span', 'pred-cat', item.catName));
+    top.appendChild(h('span', 'pred-base', '초기 참고 확률 ' + item.p + '%'));
+    art.appendChild(top);
+    art.appendChild(h('h3', 'pred-q', item.q));
+    art.appendChild(h('p', 'pred-sub', item.sub));
+
+    var gauge = h('div', 'pred-gauge');
+    gauge.setAttribute('role', 'img');
+    gauge.setAttribute('aria-label', 'YES ' + prob + '% NO ' + (100 - prob) + '%');
+    var gy = h('div', 'pred-gauge-yes'); gy.style.width = prob + '%';
+    var gn = h('div', 'pred-gauge-no'); gn.style.width = (100 - prob) + '%';
+    gauge.appendChild(gy); gauge.appendChild(gn);
+    art.appendChild(gauge);
+
+    var pcts = h('div', 'pred-pcts');
+    var py = h('span', 'py');
+    py.appendChild(document.createTextNode('YES ')); py.appendChild(h('b', '', prob + '%'));
+    var pn = h('span', 'pn');
+    pn.appendChild(document.createTextNode('NO ')); pn.appendChild(h('b', '', (100 - prob) + '%'));
+    pcts.appendChild(py); pcts.appendChild(pn);
+    pcts.appendChild(h('span', 'pred-shift', shift ? '내 예측 반영 ' + (shift > 0 ? '+' : '') + shift + '%p' : '로컬 확률 · 초기 참고치'));
+    art.appendChild(pcts);
+
+    if (bet) {
+      var mine = h('div', 'pred-mine');
+      mine.appendChild(h('span', 'pred-mine-k', '내 예측'));
+      mine.appendChild(h('span', 'pred-mine-v', (bet.side === 'yes' ? 'YES' : 'NO') + ' · ' + bet.amount + ' P'));
+      mine.appendChild(h('span', 'pred-mine-state', '미정산'));
+      var cb = h('button', 'pred-cancel', '예측 취소 · ' + bet.amount + ' P 환급');
+      cb.type = 'button';
+      cb.setAttribute('data-pred-cancel', item.id);
+      cb.setAttribute('aria-label', item.catName + ' 예측 취소 및 ' + bet.amount + ' P 환급');
+      mine.appendChild(cb);
+      art.appendChild(mine);
+    } else {
+      var acts = h('div', 'pred-actions');
+      var by = h('button', 'pred-act pred-act-yes');
+      by.type = 'button';
+      by.setAttribute('data-pred-side', 'yes');
+      by.setAttribute('data-pred-id', item.id);
+      by.appendChild(h('span', '', 'YES ' + prob + '%'));
+      by.appendChild(h('small', '', state.pred.stake + ' P 걸기'));
+      var bn = h('button', 'pred-act pred-act-no');
+      bn.type = 'button';
+      bn.setAttribute('data-pred-side', 'no');
+      bn.setAttribute('data-pred-id', item.id);
+      bn.appendChild(h('span', '', 'NO ' + (100 - prob) + '%'));
+      bn.appendChild(h('small', '', state.pred.stake + ' P 걸기'));
+      acts.appendChild(by); acts.appendChild(bn);
+      art.appendChild(acts);
+    }
+
+    var open = !!state.predOpen[item.id];
+    var rb = h('button', 'pred-review-btn', open ? '이 주제 복습 포인트 접기 ▴' : '이 주제 복습 포인트 →');
+    rb.type = 'button';
+    rb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    rb.setAttribute('data-pred-review', item.id);
+    art.appendChild(rb);
+    var rv = h('div', 'pred-review');
+    rv.hidden = !open;
+    rv.appendChild(h('span', 'pred-review-k', '📌 복습 포인트 — 핵심 산식·조문 1줄'));
+    rv.appendChild(h('p', 'pred-review-p', item.point));
+    rv.appendChild(h('span', 'pred-review-k', '🧭 출제 근거 (초기 참고 확률 ' + item.p + '%)'));
+    rv.appendChild(h('p', 'pred-review-p', item.why));
+    art.appendChild(rv);
+    return art;
+  }
+  function renderPredList() {
+    var host = $('predList');
+    if (!host) return;
+    host.textContent = '';
+    var items = visiblePredItems();
+    for (var i = 0; i < items.length; i++) host.appendChild(buildPredCard(items[i]));
+    var empty = $('predEmpty');
+    if (empty) empty.hidden = !(state.pred.filter === 'mine' && items.length === 0);
+    $('predCount').textContent = state.pred.filter === 'mine'
+      ? '내 예측 ' + items.length + '건'
+      : '예측 ' + items.length + '문항 · 내 예측 ' + predMineCount() + '건';
+  }
+  function renderPredict() {
+    renderPredHero();
+    renderPredList();
+  }
+  function predPlace(itemId, side) {
+    var item = predItemById(itemId);
+    if (!item || (side !== 'yes' && side !== 'no')) return;
+    if (predBet(itemId)) { showToast('이미 이 문항에 예측이 있어요 — 먼저 취소(환급)해 주세요'); return; }
+    var stake = state.pred.stake;
+    if (state.pred.points < stake) {
+      showToast('포인트가 부족해요 — 오늘의 응원 체크(+50 P)로 채워보세요', 3000);
+      return;
+    }
+    state.pred.points -= stake;
+    state.pred.bets[itemId] = { side: side, amount: stake, at: Date.now() };
+    state.predOpen[itemId] = true;
+    savePredict();
+    renderPredict();
+    showToast('🎯 ' + (side === 'yes' ? 'YES' : 'NO') + ' 예측 완료 · ' + stake + ' P 차감 — 내 예측에서 언제든 취소·전액 환급', 3200);
+  }
+  function predCancel(itemId) {
+    var bet = predBet(itemId);
+    if (!bet) return;
+    state.pred.points += bet.amount;
+    delete state.pred.bets[itemId];
+    savePredict();
+    renderPredict();
+    showToast('♻️ 예측 취소 완료 · ' + bet.amount + ' P 전액 환급', 2600);
+  }
+  function predCheer() {
+    var today = dateKeyOffset(0);
+    if (state.pred.cheerDate === today) { showToast('오늘 응원 체크는 이미 받았어요 (+50 P)'); return; }
+    state.pred.cheerDate = today;
+    state.pred.points += PRED_CHEER;
+    savePredict();
+    renderPredict();
+    showToast('🎁 오늘의 응원 체크 +' + PRED_CHEER + ' P 지급!', 2600);
+  }
+  function predSetStake(amount) {
+    if (PRED_STAKES.indexOf(amount) === -1 || state.pred.stake === amount) return;
+    state.pred.stake = amount;
+    savePredict();
+    renderPredict();
+    showToast('💰 걸 가상 포인트: ' + amount + ' P');
+  }
+  function predSetFilter(cat) {
+    var ok = false;
+    for (var i = 0; i < PRED_CATS.length; i++) if (PRED_CATS[i].id === cat) ok = true;
+    if (!ok || state.pred.filter === cat) return;
+    state.pred.filter = cat;
+    renderPredict();
+  }
+  function predToggleReview(itemId) {
+    state.predOpen[itemId] = !state.predOpen[itemId];
+    renderPredList();
+  }
+  function bindPredict() {
+    var list = $('predList');
+    if (list) list.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var sideBtn = t.closest('[data-pred-side]');
+      if (sideBtn) { predPlace(sideBtn.getAttribute('data-pred-id'), sideBtn.getAttribute('data-pred-side')); return; }
+      var cancelBtn = t.closest('[data-pred-cancel]');
+      if (cancelBtn) { predCancel(cancelBtn.getAttribute('data-pred-cancel')); return; }
+      var revBtn = t.closest('[data-pred-review]');
+      if (revBtn) { predToggleReview(revBtn.getAttribute('data-pred-review')); return; }
+    });
+    var fb = $('predFilters');
+    if (fb) fb.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-pred-filter]') : null;
+      if (b) predSetFilter(b.getAttribute('data-pred-filter'));
+    });
+    var sb = $('predStakes');
+    if (sb) sb.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.pred-stake') : null;
+      if (b) predSetStake(parseInt(b.getAttribute('data-amount'), 10));
+    });
+    if ($('predCheer')) $('predCheer').addEventListener('click', predCheer);
+  }
+
   /* ---------- bindings ---------- */
   function bind() {
     var ans = $('answer');
@@ -884,7 +1255,7 @@
           activateTab(name, true);
           /* 탭을 직접 눌렀을 때도 주소의 #해시를 맞춰 둠(새로고침·공유 링크가 같은 탭으로 열림) */
           if (window.history && history.replaceState) {
-            var hh = name === 'drill' ? '#tab-practice' : (name === 'exam1' ? '#tab-exam1' : '#tab-schedule');
+            var hh = name === 'drill' ? '#tab-practice' : (name === 'exam1' ? '#tab-exam1' : (name === 'predict' ? '#tab-predict' : '#tab-schedule'));
             try { history.replaceState(null, '', location.pathname + location.search + hh); } catch (e) {}
           }
         });
@@ -912,8 +1283,11 @@
   /* ---------- init ---------- */
   function init() {
     loadStore();
+    loadPredict();
     bind();
+    bindPredict();
     applyPrefsUI();
+    renderPredict();
     renderHeroDates();
     setInterval(renderHeroDates, 500);
     setInterval(function () { if (!state.timer.running) renderElapsed(); }, 500);
@@ -955,7 +1329,8 @@
       state: state, grade: grade, norm: norm, dailyCode: dailyCode,
       computeStreak: computeStreak, todayDayNum: todayDayNum,
       pairDays: pairDays, poolDays: poolDays, essayCount: essayCount,
-      combinedAnswer: combinedAnswer, unitChecks: unitChecks, aiPromptText: aiPromptText
+      combinedAnswer: combinedAnswer, unitChecks: unitChecks, aiPromptText: aiPromptText,
+      predProb: predProb, predShift: predShift, predMineCount: predMineCount, PRED_ITEMS: PRED_ITEMS
     };
   }
 
