@@ -3259,6 +3259,12 @@ body.rs-typing .umi-ai-fab{opacity:0 !important;visibility:hidden !important;poi
   if (el.calcFold) el.calcFold.open = (state.role === "buyer");
   render();
   renderList();
+
+  /* 🔒 관리자 모달(호가창)에서 같은 localStorage를 고친 뒤 다시 읽도록 공개 */
+  window.UMIRESALE = {
+    key: KEY,
+    reload: function(){ st = loadStore(); render(); renderList(); }
+  };
 })();
 </script>
 <!-- ══════════ 🤝 2027.5.15 전매 시세 참고 · 희망가 접점 찾기 (RESALE:END) ══════════ -->
@@ -8828,6 +8834,46 @@ window.setTime = function (v) {
 .uadm-badge{position:fixed;top:60px;right:10px;z-index:70;display:none;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid #F1D79B;background:linear-gradient(145deg,#0D3B34,#14544A);color:#F3D878;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)}
 body.umi-admin .uadm-badge{display:inline-flex}
 @media(max-width:430px){.uadm-grid{grid-template-columns:1fr}.uadm-head h2{font-size:16px}}
+
+/* ══════════ 🔒 매도자 비공개 호가창 (관리자 모달 전용 · #resale localStorage 연동) ══════════ */
+.obk-card{border:1.5px solid #D4AF37;border-radius:14px;padding:11px 11px 10px;background:linear-gradient(180deg,#FFFBF0,#FFFDF7);margin-bottom:12px}
+.obk-kicker{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.02em;color:#7A5B12;background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:2px 8px;line-height:1.4}
+.obk-card h3{margin:5px 0 0;font-size:15.5px;font-weight:900;color:#0D3B34;letter-spacing:-.03em;line-height:1.3}
+.obk-sub{margin:4px 0 0;font-size:11px;font-weight:700;color:#5F6A62;line-height:1.5;word-break:keep-all}
+.obk-sub b{color:#0D3B34}
+.obk-sum{margin-top:9px;padding:8px 10px;border-radius:10px;background:#0D3B34;color:#F3D878;font-size:11.6px;font-weight:900;line-height:1.5;word-break:keep-all;font-variant-numeric:tabular-nums}
+.obk-sum b{color:#FFF6DC}
+.obk-sum.empty{background:#F3EEE0;color:#5F6A62;font-weight:800}
+.obk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.obk-sort{display:inline-flex;border:1px solid #C9B885;border-radius:9px;overflow:hidden;background:#fff}
+.obk-sort button{font-family:inherit;font-size:11px;font-weight:900;padding:6px 9px;border:0;background:transparent;color:#4B5347;cursor:pointer;white-space:nowrap}
+.obk-sort button+button{border-left:1px solid #E1D7BE}
+.obk-sort button.on{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);color:#2A2306}
+.obk-bar .uadm-btn{margin-left:auto}
+.obk-msg{min-height:15px;margin:6px 0 0;font-size:11px;font-weight:800;color:#0f766e;word-break:keep-all}
+.obk-msg.err{color:#A8433C}
+.obk-list{display:grid;gap:6px;margin-top:4px}
+.obk-row{display:flex;align-items:center;gap:8px;border:1px solid #E7DEC8;border-radius:11px;padding:8px 9px;background:#fff}
+.obk-row.pos{border-left:4px solid #C85A53;background:linear-gradient(90deg,#FFF6E2,#fff 60%)}
+.obk-row.neg{border-left:4px solid #6E9CC4;background:linear-gradient(90deg,#ECF4FC,#fff 60%)}
+.obk-row.zero{border-left:4px solid #C9B885;background:#fff}
+.obk-main{flex:1 1 auto;min-width:0}
+.obk-top{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.obk-unit{font-size:13px;font-weight:900;color:#143A31;letter-spacing:-.02em;word-break:keep-all}
+.obk-p{display:inline-block;font-size:12.2px;font-weight:900;border-radius:8px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.35}
+.obk-p.pos{color:#8A2E24;background:rgba(212,175,55,.24);border:1px solid #D4AF37}
+.obk-p.neg{color:#1F4E79;background:#E2EDF9;border:1px solid #A9C6E4}
+.obk-p.zero{color:#4B5347;background:#F1EEE4;border:1px solid #D8CDB2}
+.obk-meta{margin-top:3px;font-size:11px;font-weight:700;color:#5F6A62;line-height:1.5;word-break:break-all}
+.obk-del{flex:0 0 auto;font-family:inherit;font-size:11px;font-weight:900;border-radius:8px;padding:7px 9px;cursor:pointer;border:1px solid #E0B4AE;background:#fff;color:#A8433C;white-space:nowrap}
+.obk-empty{margin:2px 0 0;padding:9px 10px;border:1px dashed #D8CDB2;border-radius:10px;font-size:11.2px;font-weight:700;color:#7A7568;line-height:1.55;word-break:keep-all;background:#FBF7EE}
+.obk-add{margin-top:9px;border:1px solid #E1D7BE;border-radius:11px;background:#FBF7EE;padding:0 10px}
+.obk-add summary{cursor:pointer;padding:9px 0;font-size:12px;font-weight:900;color:#0D3B34;list-style:none}
+.obk-add summary::-webkit-details-marker{display:none}
+.obk-add summary::before{content:"▸ ";color:#B8962B}
+.obk-add[open] summary::before{content:"▾ "}
+.obk-addin{padding:0 0 10px}
+.obk-note{margin:9px 0 0;font-size:10.4px;font-weight:700;color:#7A7568;line-height:1.55;word-break:keep-all}
 </style>
 
 <button type="button" class="uadm-badge" id="umiAdmBadge" aria-label="관리자 모드 열기">🔓 관리자 · 하위 그룹</button>
@@ -8854,6 +8900,38 @@ body.umi-admin .uadm-badge{display:inline-flex}
       <button type="button" class="uadm-x" id="umiAdmClose" aria-label="닫기">✕</button>
     </div>
     <div class="uadm-body">
+      <!-- ══════════ 🔒 매도자 비공개 호가창 (관리자 모달 전용 · #resale localStorage 연동 · 2026-12-25) ══════════ -->
+      <section class="obk-card" id="umiObkCard" aria-labelledby="umiObkTitle">
+        <span class="obk-kicker">🔒 비공개 · 관리자 전용 · 일반 방문자 화면 미노출</span>
+        <h3 id="umiObkTitle">🔒 매도자 비공개 호가창</h3>
+        <p class="obk-sub">이 브라우저의 <b>#resale 매도자 3칸 폼(동·호수 · 희망 P · 연락처)</b>에 저장된 호가를 실시간으로 모아 보여 줍니다. 관리자 모달을 열 때마다 최신으로 다시 그립니다.</p>
+        <div class="obk-sum empty" id="umiObkSum" role="status" aria-live="polite">등록된 매도자 호가가 없습니다.</div>
+        <div class="obk-bar">
+          <div class="obk-sort" id="umiObkSort" role="group" aria-label="호가 정렬">
+            <button type="button" data-obk-sort="prem" class="on" aria-pressed="true">희망 P 높은 순</button>
+            <button type="button" data-obk-sort="recent" aria-pressed="false">최근 등록 순</button>
+          </div>
+          <button type="button" class="uadm-btn sm dark" id="umiObkTsv">📋 시트 붙여넣기 복사 (TSV)</button>
+        </div>
+        <p class="obk-msg" id="umiObkMsg" role="status" aria-live="polite"></p>
+        <div class="obk-list" id="umiObkList" aria-label="매도자 비공개 호가 목록"></div>
+        <details class="obk-add" id="umiObkAddFold">
+          <summary>+ 문자로 받은 호가 직접 추가</summary>
+          <div class="obk-addin">
+            <div class="uadm-grid">
+              <label class="uadm-f"><span>동·호수 <em>*</em></span><input id="umiObkUnit" maxlength="30" placeholder="예 : 302동 801호" autocomplete="off"></label>
+              <label class="uadm-f"><span>희망 P (만 원 · 음수 -P 가능) <em>*</em></span><input id="umiObkPrem" inputmode="text" maxlength="12" placeholder="예 : 3000 또는 -1000" autocomplete="off"></label>
+              <label class="uadm-f full"><span>연락처</span><input id="umiObkPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-XXXX-XXXX" autocomplete="off"></label>
+            </div>
+            <p class="uadm-msg" id="umiObkAddMsg" role="status"></p>
+            <div class="uadm-form-btns">
+              <button type="button" class="uadm-btn gold" id="umiObkAddSave">➕ 호가창에 추가</button>
+            </div>
+          </div>
+        </details>
+        <p class="obk-note">※ 이 목록은 이 브라우저(localStorage)에만 저장됩니다. 다른 고객 휴대폰에서 보낸 건은 비공개 문자 수신 후 [+ 직접 추가] 또는 2인 전용 Google 시트로 통합 관리하세요. (2027.5.15 전매제한 해제 전 참고용)</p>
+      </section>
+
       <div class="uadm-bar">
         <span class="uadm-stat" id="umiSgStat">전체 0개 · 표시 0개</span>
         <button type="button" class="uadm-btn sm" id="umiAdmLock">🔒 관리자 잠금</button>
@@ -9364,6 +9442,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
     if ($("umiShDate") && !$("umiShDate").value && window.UMISHORTS) $("umiShDate").value = window.UMISHORTS.todayStr();
     renderAll(); shRender();
     try { if (window.USM_ADMIN && window.USM_ADMIN.refresh) window.USM_ADMIN.refresh(); } catch (e) {}
+    try { if (window.UMIOBK && window.UMIOBK.render) window.UMIOBK.render(); } catch (e) {}
   }
   function closePanel(){
     var ov = $("umiAdmOv");
@@ -9569,6 +9648,238 @@ body.umi-admin .uadm-badge{display:inline-flex}
 })();
 </script>
 <!-- ══════════ 🔑 중흥앱 관리자 모드 (UMADM:END) ══════════ -->
+
+<script>
+/* ===== 🔒 매도자 비공개 호가창 (UMIOBK) — 🔑 관리자 모달 안에서만 렌더 · #resale(umilynn.resale.v1) 실시간 연동 =====
+   · 일반 방문자 화면 미노출 · 서버 전송 없음 · 실제 매도자 데이터 하드코딩 0 · 시트 ID/URL 0 */
+(function(){
+  "use strict";
+  var KEY = "umilynn.resale.v1";
+  var APP = "wangpro-umilynn-resale";
+  var P = "umiObk";
+  var TSV_STATE = "사전참고(해제전)";
+  var TSV_NOTE = "관리자화면복사";
+  var sortMode = "prem";
+  function $(id){ return document.getElementById(P + id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function msg(text, isErr){
+    var el = $("Msg");
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "obk-msg" + (isErr ? " err" : "");
+  }
+  function addMsg(text, isErr){
+    var el = $("AddMsg");
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "uadm-msg" + (isErr ? " err" : "");
+  }
+  function readStore(){
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (o && Array.isArray(o.items)) return o;
+    } catch (e){}
+    return { v: 1, app: APP, updated: null, draft: null, items: [] };
+  }
+  function writeStore(o){
+    o.v = 1; o.app = APP;
+    o.updated = new Date().toISOString();
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e){}
+    try { if (window.UMIRESALE && window.UMIRESALE.reload) window.UMIRESALE.reload(); } catch (e){}
+  }
+  function premOf(it){
+    if (it && it.prem != null && it.prem !== "" && !isNaN(Number(it.prem))) return Number(it.prem);
+    if (it && it.ask != null && it.base != null && !isNaN(Number(it.ask)) && !isNaN(Number(it.base))) return Number(it.ask) - Number(it.base);
+    return null;
+  }
+  function phoneDigits(v){ return String(v == null ? "" : v).replace(/[^0-9]/g, ""); }
+  function fmtPhone(v){
+    var d = phoneDigits(v);
+    if (d.length === 11) return d.slice(0,3) + "-" + d.slice(3,7) + "-" + d.slice(7);
+    if (d.length === 10) return d.slice(0,3) + "-" + d.slice(3,6) + "-" + d.slice(6);
+    return String(v == null ? "" : v).trim();
+  }
+  function toSigned(v){
+    var s = String(v == null ? "" : v).trim();
+    if (!s) return null;
+    var neg = /^[\-−－]/.test(s);
+    var d = s.replace(/[^0-9]/g, "");
+    if (!d) return null;
+    var n = parseInt(d, 10);
+    if (isNaN(n)) return null;
+    return neg ? -n : n;
+  }
+  function stamp(){
+    var d = new Date();
+    function p(n){ return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function sumP(n){ return (n > 0 ? "+" : n < 0 ? "-" : "") + Math.abs(Math.round(n)).toLocaleString("ko-KR") + "만"; }
+  function rowP(n){ return sumP(n).replace(/만$/, "만 원"); }
+  function sellers(){
+    var st = readStore();
+    var out = [];
+    (st.items || []).forEach(function(it, i){
+      if (!it || typeof it !== "object" || it.kind !== "sellerAlert") return;
+      var p = premOf(it);
+      if (p == null) return;
+      out.push({ id: String(it.id || ("row-" + i)), unit: String(it.unit || "(동·호수 미입력)"), prem: p, phone: String(it.phone || ""), savedAt: String(it.savedAt || ""), order: i });
+    });
+    return out;
+  }
+  function sorted(list){
+    var arr = list.slice();
+    if (sortMode === "recent"){
+      arr.sort(function(a, b){
+        if (a.savedAt !== b.savedAt) return a.savedAt < b.savedAt ? 1 : -1;
+        return b.order - a.order;
+      });
+    } else {
+      arr.sort(function(a, b){
+        if (a.prem !== b.prem) return b.prem - a.prem;
+        if (a.savedAt !== b.savedAt) return a.savedAt < b.savedAt ? 1 : -1;
+        return b.order - a.order;
+      });
+    }
+    return arr;
+  }
+  function render(){
+    var sumEl = $("Sum"), listEl = $("List"), sortEl = $("Sort");
+    if (!sumEl || !listEl) return;
+    var all = sellers();
+    var list = sorted(all);
+    if (sortEl){
+      var bs = sortEl.querySelectorAll("button[data-obk-sort]");
+      for (var i = 0; i < bs.length; i++){
+        var on = bs[i].getAttribute("data-obk-sort") === sortMode;
+        bs[i].classList.toggle("on", on);
+        bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    var tsvBtn = $("Tsv");
+    if (!list.length){
+      sumEl.className = "obk-sum empty";
+      sumEl.textContent = "등록된 매도자 호가가 없습니다. #resale 매도자 3칸 폼으로 저장하거나 아래 [+ 문자로 받은 호가 직접 추가]로 넣어 주세요.";
+      listEl.innerHTML = '<p class="obk-empty">아직 등록된 매도자 비공개 호가가 없습니다. (이 브라우저 localStorage ' + esc(KEY) + ' 기준)</p>';
+      if (tsvBtn) tsvBtn.disabled = true;
+      return;
+    }
+    var max = null, min = null, sum = 0;
+    for (var j = 0; j < all.length; j++){
+      var p = all[j].prem;
+      sum += p;
+      if (max == null || p > max) max = p;
+      if (min == null || p < min) min = p;
+    }
+    var avg = sum / all.length;
+    sumEl.className = "obk-sum";
+    sumEl.innerHTML = '등록 <b>' + all.length + '</b>건 · 최고 P <b>' + sumP(max) + '</b> · 최저 P <b>' + sumP(min) + '</b> · 평균 P <b>' + sumP(avg) + '</b>';
+    if (tsvBtn) tsvBtn.disabled = false;
+    listEl.innerHTML = list.map(function(it){
+      var cls = it.prem > 0 ? "pos" : it.prem < 0 ? "neg" : "zero";
+      return '<div class="obk-row ' + cls + '" data-obk-id="' + esc(it.id) + '">' +
+        '<div class="obk-main">' +
+          '<div class="obk-top"><b class="obk-unit">' + esc(it.unit) + '</b><span class="obk-p ' + cls + '">' + esc(rowP(it.prem)) + '</span></div>' +
+          '<div class="obk-meta">📞 ' + esc(fmtPhone(it.phone) || "(연락처 미입력)") + ' · 🕒 ' + esc(it.savedAt || "시각 없음") + '</div>' +
+        '</div>' +
+        '<button type="button" class="obk-del" data-obk-del="' + esc(it.id) + '" aria-label="' + esc(it.unit) + ' 호가 삭제">🗑 삭제</button>' +
+      '</div>';
+    }).join("");
+  }
+  function addRow(){
+    var unitEl = $("Unit"), premEl = $("Prem"), phoneEl = $("Phone");
+    if (!unitEl || !premEl) return;
+    var unit = String(unitEl.value || "").trim().slice(0, 30);
+    var prem = toSigned(premEl.value);
+    var pd = phoneDigits(phoneEl ? phoneEl.value : "");
+    if (unit.length < 2){ addMsg("① 동·호수를 입력해 주세요. 예 : 302동 801호", true); try { unitEl.focus(); } catch (e){} return; }
+    if (prem == null){ addMsg("② 희망 P를 숫자로 입력해 주세요. 음수(-P)도 됩니다. 예 : 3000 또는 -1000", true); try { premEl.focus(); } catch (e){} return; }
+    if (pd.length && (pd.length < 9 || pd.length > 11)){ addMsg("③ 연락처는 숫자 9~11자리(010-XXXX-XXXX)로 입력해 주세요.", true); try { phoneEl.focus(); } catch (e){} return; }
+    var st = readStore();
+    var it = {
+      id: "rs-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      kind: "sellerAlert", type: "비공개 호가 사전 등록", role: "seller",
+      unit: unit, prem: prem, phone: pd ? fmtPhone(pd) : "", consentOk: true, savedAt: stamp()
+    };
+    st.items.push(it);
+    writeStore(st);
+    unitEl.value = ""; premEl.value = ""; if (phoneEl) phoneEl.value = "";
+    addMsg("➕ ‘" + unit + " · " + rowP(prem) + "’을(를) 호가창과 #resale 기록에 추가했습니다.");
+    msg("");
+    render();
+  }
+  function delRow(id){
+    var st = readStore();
+    var idx = -1;
+    for (var i = 0; i < st.items.length; i++){ if (st.items[i] && st.items[i].id === id){ idx = i; break; } }
+    if (idx < 0){ msg("이미 삭제된 항목입니다.", true); render(); return; }
+    var nm = String(st.items[idx].unit || "");
+    if (!confirm("‘" + nm + "’ 호가를 삭제할까요? (#resale 내 브라우저 기록에서도 함께 삭제됩니다)")) return;
+    st.items.splice(idx, 1);
+    writeStore(st);
+    msg("🗑 ‘" + nm + "’ 호가를 삭제했습니다.");
+    render();
+  }
+  function tsvText(list){
+    return list.map(function(it){
+      return [it.savedAt, it.unit, "", "", "", String(Math.round(it.prem)), "", fmtPhone(it.phone), TSV_STATE, TSV_NOTE].join("\t");
+    }).join("\n");
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e){ return false; }
+  }
+  function copyTsv(){
+    var list = sorted(sellers());
+    if (!list.length){ msg("복사할 매도자 호가가 없습니다.", true); return; }
+    var txt = tsvText(list);
+    function ok(){ msg("📋 " + list.length + "건을 시트 붙여넣기용(TSV)으로 복사했습니다. 중흥_비공개_호가창 시트에 Ctrl+V 하세요."); }
+    function fail(){ msg("복사하지 못했습니다. 브라우저 클립보드 권한을 확인해 주세요.", true); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(ok, function(){ if (legacyCopy(txt)) ok(); else fail(); });
+      } else if (legacyCopy(txt)) ok(); else fail();
+    } catch (e){ if (legacyCopy(txt)) ok(); else fail(); }
+  }
+
+  function init(){
+    var sortEl = $("Sort");
+    if (sortEl) sortEl.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("button[data-obk-sort]") : null;
+      if (!b) return;
+      sortMode = b.getAttribute("data-obk-sort") === "recent" ? "recent" : "prem";
+      render();
+    });
+    var listEl = $("List");
+    if (listEl) listEl.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-obk-del]") : null;
+      if (!b) return;
+      delRow(b.getAttribute("data-obk-del"));
+    });
+    if ($("Tsv")) $("Tsv").addEventListener("click", copyTsv);
+    if ($("AddSave")) $("AddSave").addEventListener("click", addRow);
+    var premEl = $("Prem");
+    if (premEl) premEl.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); addRow(); } });
+    try { window.addEventListener("storage", function(e){ if (!e.key || e.key === KEY) render(); }); } catch (e){}
+    render();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  window.UMIOBK = { render: render, key: KEY };
+})();
+</script>
 
 <!-- ══════════ 👀 방문자·유입경로 현황 (VIS:START) — abacus.jasoncameron.dev 무료 카운터
      · NS = wangpro-umilynn (중흥앱 전용) · 같은 브라우저는 하루 1세션 1회만 hit, 나머지는 get 조회만
