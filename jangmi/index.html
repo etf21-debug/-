@@ -8640,7 +8640,7 @@ function rptHtml(it){
 function rptPhotoHtml(it){
   var ps = (typeof jmPhotoList === "function") ? jmPhotoList(it) : [];
   var n = ps.length, k, slides = "", dots = "", thumbs = "";
-  if (!n) return '<div class="ds-none">📷 현장 사진 준비 중 · 사진 요청은 061-684-2220</div>';
+  if (!n) return jmPhotoSlotHtml(it, "detail");
   for (k = 0; k < n; k++){
     slides += '<div class="ds-slide" data-ds-si="' + k + '" role="button" tabindex="0" aria-label="' + (k + 1) + '번째 사진 크게 보기">' +
       '<img src="' + jmPhotoEsc(ps[k]) + '" alt="' + jmPhotoEsc(it.title) + ' 매물 사진 ' + (k + 1) + '"></div>';
@@ -8659,7 +8659,8 @@ function rptPhotoHtml(it){
     '<span class="ds-cnt" data-ds-cnt>' + (n > 1 ? ('📷 1 / ' + n) : '📷 사진 1장') + '</span>' +
     '</div>' +
     (n > 1 ? '<div class="ds-thumbs" aria-label="사진 목록">' + thumbs + '</div>' : '') +
-    '<p class="ds-hint">사진을 누르면 전체 화면 크게 보기 · 좌우로 넘겨 보세요</p>';
+    '<p class="ds-hint">사진을 누르면 전체 화면 크게 보기 · 좌우로 넘겨 보세요</p>' +
+    '<div class="jmph-actrow"><button type="button" class="jmph-btn jmph-add jmph-edit" data-photo-add="' + jmPhotoEsc(jmPhotoKeyOf(it)) + '" aria-label="이 매물 사진 편집 (관리자)">📷 사진 편집 (관리자)</button></div>';
 }
 function bindRptSlider(it, root){
   root = root || document.getElementById("rptDoc") || document;
@@ -9517,11 +9518,45 @@ function jmPhotoList(item){
 function jmPhotoEsc(v){
   return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+/* ══════════ 📷 JM_PHOTO_SLOT (2026-12-26) — 사진 없는 매물 카드·상세의 사진 슬롯 ══════════
+   · 🖼️ 네이버 매물 사진·원문 보기 → 매물에 저장된 공개 원문 주소(it.url)를 새 창으로 연다(핫링크·복제 없음)
+   · 📷 사진 추가 (관리자) → 관리자 PIN 확인 후 이 매물 사진 업로더(#jmPhotoOv)를 연다 */
+function jmPhotoUrlOf(item){
+  var u = (item && typeof item.url === "string") ? item.url.trim() : "";
+  return /^https?:\/\//i.test(u) ? u : "";
+}
+function jmPhotoKeyOf(item){
+  if (!item) return "";
+  if (item.oid) return String(item.oid);
+  if (item.jmCode) return String(item.jmCode);
+  try { if (typeof jmCodeOf === "function" && jmCodeOf(item)) return String(jmCodeOf(item)); } catch (e) {}
+  return String(item.title || "") + "|" + String(item.dong || "") + "|" + String(item.type || "");
+}
+function jmPhotoSlotHtml(item, mode){
+  var u = jmPhotoUrlOf(item), key = jmPhotoKeyOf(item);
+  var oc = window.OFFICE_CONFIG || {};
+  var who = (oc.repName || "유옥") + " 대표 " + (oc.tel || "061-684-2220");
+  var tel = oc.tel || "061-684-2220";
+  var naver = /naver\.com/i.test(u);
+  var acts = "";
+  if (u){
+    acts += '<a class="jmph-btn jmph-naver" href="' + jmPhotoEsc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="' + (naver ? "네이버 매물 사진과 원문 새 창에서 보기" : "매물 원문 새 창에서 보기") + '">' + (naver ? "🖼️ 네이버 매물 사진·원문 보기" : "🖼️ 매물 사진·원문 보기") + '</a>';
+  }
+  acts += '<button type="button" class="jmph-btn jmph-add" data-photo-add="' + jmPhotoEsc(key) + '" aria-label="이 매물에 사진 추가 (관리자)">📷 사진 추가 (관리자)</button>';
+  if (mode === "detail"){
+    return '<div class="ds-none jmph-box jmph-detail">' +
+      '<span class="jmph-t">📷 현장 사진 준비 중</span>' +
+      '<em class="jmph-s">사진 요청은 ' + jmPhotoEsc(tel) + ' · 실제 매물 사진만 올려 드립니다</em>' +
+      '<div class="jmph-acts">' + acts + '</div></div>';
+  }
+  return '<div class="lgal lgal-none jmph-box">' +
+    '<span class="jmph-t">📷 현장 사진 준비 중</span>' +
+    '<em class="jmph-s">' + jmPhotoEsc(who) + ' · 사진 요청 시 바로 올려 드립니다</em>' +
+    '<div class="jmph-acts">' + acts + '</div></div>';
+}
 function jmLgalHtml(item){
   var ps = jmPhotoList(item), n = ps.length, title = jmPhotoEsc(item && item.title), k, slides = "", dots = "";
-  if (!n){
-    return '<div class="lgal lgal-none"><span>📷 현장 사진 준비 중</span><em>유옥 대표 061-684-2220 · 사진 요청 시 바로 올려 드립니다</em></div>';
-  }
+  if (!n){ return jmPhotoSlotHtml(item, "card"); }
   for (k = 0; k < n; k++){
     slides += '<div class="lgal-slide" data-si="' + k + '" role="button" tabindex="0" aria-label="' + (k + 1) + '번째 사진 · 눌러서 매물 상세 보기">' +
       '<img src="' + jmPhotoEsc(ps[k]) + '" alt="' + title + ' 매물 사진 ' + (k + 1) + '"' + (k ? ' loading="lazy"' : '') + ' decoding="async"></div>';
@@ -30396,5 +30431,288 @@ function jmDetailStep(d) {
 
 <script src="agent-tools.js" defer></script>
 <script src="/assets/pwa-install-bar.js?v=20261225" id="wang365PwaInstallScript" data-slug="jangmi" data-app="장미부동산" data-offset-bottom="170px" defer></script>
+
+<!-- ══════════ 📷 JM_PHOTO_ADD:START (2026-12-26) — 매물 사진 복구 · 사진 추가(관리자) · 네이버 매물 사진·원문 보기 ══════════ -->
+<style id="jmPhotoAddCss">
+.jmph-box{height:auto;min-height:86px;padding:11px 10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
+.jmph-box .jmph-t{font-size:12px;font-weight:900;color:#6F6A5F}
+.jmph-box .jmph-s{font-size:10.5px;font-weight:700;font-style:normal;color:#8A8477;line-height:1.45}
+.jmph-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:7px;max-width:100%}
+.jmph-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:-.2px;line-height:1.15;cursor:pointer;text-decoration:none;border:1.5px solid #D4AF37;-webkit-tap-highlight-color:transparent;white-space:nowrap;font-family:inherit}
+.jmph-naver{background:linear-gradient(135deg,#0D3B34,#145045);color:#F5E3AB;box-shadow:0 3px 10px -5px rgba(10,45,38,.55)}
+.jmph-add{background:#FFF8E3;color:#7A5B12}
+.jmph-btn:active{transform:scale(.97)}
+.jmph-detail{margin:0 0 8px;padding:12px 10px 12px;border-radius:12px;border:1px dashed #D9CFB8;background:#F7F2E7}
+.jmph-actrow{display:flex;justify-content:center;margin:2px 0 8px}
+@media (max-width:360px){ .jmph-btn{font-size:11px;padding:7px 9px} }
+
+/* 관리자 사진 추가·교체 모달 */
+.jmpa-ov{position:fixed;inset:0;z-index:30000;background:rgba(4,17,15,.8);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.jmpa-ov[hidden]{display:none!important}
+.jmpa-card{width:100%;max-width:560px;max-height:92vh;display:flex;flex-direction:column;background:#FFFDF8;border-radius:18px 18px 0 0;border:1px solid #D4AF37;box-shadow:0 -12px 40px rgba(0,0,0,.35);overflow:hidden}
+@media (min-width:640px){ .jmpa-ov{align-items:center;padding:16px} .jmpa-card{border-radius:18px} }
+.jmpa-head{display:flex;align-items:center;gap:9px;padding:14px 14px 11px;background:linear-gradient(135deg,#0D3B34,#145045);color:#F5E3AB}
+.jmpa-head .jmpa-hd{min-width:0;flex:1 1 auto}
+.jmpa-head b{display:block;font-size:15px;font-weight:900}
+.jmpa-head span.sub{display:block;font-size:11px;font-weight:700;color:#CFDCD4;margin-top:2px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jmpa-x{margin-left:auto;width:34px;height:34px;flex:0 0 34px;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:900;cursor:pointer}
+.jmpa-body{padding:12px 14px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.jmpa-hint{margin:0 0 9px;font-size:11.5px;line-height:1.55;color:#6B6A60;font-weight:700}
+.jmpa-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.jmpa-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border-radius:11px;border:1.5px solid #D4AF37;background:#FFF8E3;color:#6B4F0E;font-size:12.5px;font-weight:900;cursor:pointer;text-decoration:none;font-family:inherit}
+.jmpa-pick{background:linear-gradient(135deg,#0D3B34,#145045);color:#F5E3AB;flex:1 1 100%}
+.jmpa-urlrow{display:flex;gap:6px;margin-bottom:10px}
+.jmpa-urlrow input{flex:1 1 auto;min-width:0;min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid #D9CFB8;background:#fff;font-size:12px;font-weight:700;color:#1B241F;font-family:inherit}
+.jmpa-urlrow .jmpa-btn{flex:0 0 auto;min-height:40px;padding:8px 10px;font-size:12px}
+.jmpa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.jmpa-ph{position:relative;border-radius:10px;overflow:hidden;border:1.5px solid #D9CFB8;background:#F1EBDD;aspect-ratio:4/3}
+.jmpa-ph.main{border-color:#D4AF37;box-shadow:0 0 0 2px rgba(212,175,55,.3)}
+.jmpa-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.jmpa-ph .n{position:absolute;left:5px;top:5px;background:rgba(6,26,22,.7);color:#FFF3CF;font-size:10px;font-weight:900;padding:2px 6px;border-radius:99px}
+.jmpa-ph .b{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;background:rgba(6,26,22,.62)}
+.jmpa-ph .b button{flex:1 1 auto;min-height:30px;border:0;background:transparent;color:#FFF3CF;font-size:12px;font-weight:900;cursor:pointer}
+.jmpa-ph .b button:active{background:rgba(255,255,255,.18)}
+.jmpa-empty{grid-column:1/-1;padding:14px 8px;border:1px dashed #D9CFB8;border-radius:10px;text-align:center;font-size:12px;font-weight:800;color:#8A8477;background:#F9F5EA}
+.jmpa-msg{min-height:18px;margin:8px 0 0;font-size:12px;font-weight:800;color:#14532D}
+.jmpa-foot{display:flex;gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #E9E2D6;background:#FFFDF8}
+.jmpa-save{flex:1 1 auto;min-height:46px;border:0;border-radius:12px;background:linear-gradient(135deg,#F5E3AB,#D4AF37 70%,#A9822C);color:#08231D;font-size:13.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.jmpa-cancel{flex:0 0 auto;min-height:46px;padding:0 16px;border:1px solid #D9CFB8;border-radius:12px;background:#fff;color:#6B6A60;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit}
+.jmpa-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30001;max-width:86vw;padding:10px 14px;border-radius:12px;background:#0D3B34;color:#F5E3AB;font-size:12.5px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.jmpa-toast.on{opacity:1}
+html.jmpa-open, html.jmpa-open body{overflow:hidden}
+</style>
+<script id="jmPhotoAddJs">
+(function(){
+  "use strict";
+  var OVK = "jm_photo_overrides_v1";   /* { 매물 key(oid): ["data:image/jpeg;base64,...", "https://..."] } */
+  var PENDK = "jm_photo_pending_v1";
+  var MAX = 8, MAX_CHARS = 2400000;
+  var S = { key: "", item: null, photos: [], open: false };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function keyOf(it){
+    if (!it) return "";
+    if (it.oid) return String(it.oid);
+    if (it.jmCode) return String(it.jmCode);
+    try { if (typeof jmCodeOf === "function" && jmCodeOf(it)) return String(jmCodeOf(it)); } catch (e) {}
+    return String(it.title || "") + "|" + String(it.dong || "") + "|" + String(it.type || "");
+  }
+  function codeOf(it){ try { if (typeof jmCodeOf === "function") return jmCodeOf(it) || ""; } catch (e) {} return (it && it.jmCode) ? it.jmCode : ""; }
+  function listA(){ try { if (typeof LISTINGS !== "undefined") return LISTINGS; } catch (e) {} return []; }
+  function listH(){ try { if (typeof LISTINGS_HELD !== "undefined") return LISTINGS_HELD; } catch (e) {} return []; }
+  function listAll(){ try { if (typeof ALL_LISTINGS !== "undefined") return ALL_LISTINGS; } catch (e) {} return []; }
+  function findItem(key){
+    var arrs = [listA(), listH(), listAll()];
+    for (var a = 0; a < arrs.length; a++) for (var i = 0; i < arrs[a].length; i++) if (keyOf(arrs[a][i]) === key) return arrs[a][i];
+    return null;
+  }
+  function ovLoad(){ try { var o = JSON.parse(localStorage.getItem(OVK) || "{}"); return (o && typeof o === "object") ? o : {}; } catch (e) { return {}; } }
+  function ovSave(o){ try { localStorage.setItem(OVK, JSON.stringify(o)); return true; } catch (e) { return false; } }
+  function apply(){
+    var ov = ovLoad(), n = 0, arrs = [listA(), listH(), listAll()];
+    for (var a = 0; a < arrs.length; a++){
+      for (var i = 0; i < arrs[a].length; i++){
+        var it = arrs[a][i]; if (!it) continue;
+        var k = keyOf(it);
+        if (Object.prototype.hasOwnProperty.call(ov, k) && ov[k] instanceof Array){ it.photos = ov[k].slice(); n++; }
+      }
+    }
+    return n;
+  }
+  function isAdmin(){ try { return !!(document.body && document.body.classList.contains("jm-admin")); } catch (e) { return false; } }
+  function toast(msg){
+    var t = $("jmpaToast");
+    if (!t){ t = document.createElement("div"); t.id = "jmpaToast"; t.className = "jmpa-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(t._t); t._t = setTimeout(function(){ t.classList.remove("on"); }, 2800);
+  }
+  function refreshAll(){
+    apply();
+    try { if (typeof render === "function") render(); } catch (e) {}
+    try { var dv = $("jsxDetail"); if (dv && dv.style.display === "block" && S.item && typeof window.jsxDetail === "function") window.jsxDetail(S.item); } catch (e) {}
+  }
+  function compress(file, cb){
+    if (!file || !/^image\//.test(String(file.type || ""))){ cb(""); return; }
+    var url = null;
+    try { url = URL.createObjectURL(file); } catch (e) { cb(""); return; }
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var sc = Math.min(1, 1000 / Math.max(w, h));
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(w * sc)); c.height = Math.max(1, Math.round(h * sc));
+        var g = c.getContext("2d"); g.fillStyle = "#ffffff"; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0, c.width, c.height);
+        var d = c.toDataURL("image/jpeg", 0.72);
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        cb(d);
+      } catch (e) { try { URL.revokeObjectURL(url); } catch (e2) {} cb(""); }
+    };
+    img.onerror = function(){ try { URL.revokeObjectURL(url); } catch (e) {} cb(""); };
+    img.src = url;
+  }
+  function msg(t, ok){ var e = $("jmpaMsg"); if (!e) return; e.textContent = t || ""; e.style.color = ok ? "#14532D" : "#8A2B1D"; }
+
+  function build(){
+    if ($("jmPhotoOv")) return;
+    var ov = document.createElement("div");
+    ov.id = "jmPhotoOv"; ov.className = "jmpa-ov"; ov.hidden = true;
+    ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "매물 사진 추가 (관리자)");
+    ov.innerHTML =
+      '<div class="jmpa-card">' +
+        '<div class="jmpa-head"><span aria-hidden="true">📷</span><div class="jmpa-hd"><b>매물 사진 추가 · 교체 (관리자)</b><span class="sub" id="jmpaSub"></span></div>' +
+          '<button type="button" class="jmpa-x" id="jmpaX" aria-label="닫기">✕</button></div>' +
+        '<div class="jmpa-body">' +
+          '<p class="jmpa-hint">실제 매물 사진만 올려 주세요(인테리어 합성·타사 사진 복제 금지). 최대 8장 · 1000px JPEG 자동 압축 · 이 기기 브라우저에만 저장됩니다.</p>' +
+          '<div class="jmpa-btns"><label class="jmpa-btn jmpa-pick" for="jmpaFile" role="button" tabindex="0">📷 사진 찍기 · 앨범에서 고르기</label>' +
+            '<input type="file" id="jmpaFile" accept="image/*" multiple hidden></div>' +
+          '<div class="jmpa-urlrow"><input id="jmpaUrl" inputmode="url" placeholder="https://…/photo.jpg 사진 주소" autocomplete="off" aria-label="사진 주소">' +
+            '<button type="button" class="jmpa-btn" id="jmpaUrlGo">🔗 주소로 넣기</button></div>' +
+          '<div class="jmpa-grid" id="jmpaGrid"></div>' +
+          '<p class="jmpa-msg" id="jmpaMsg" aria-live="polite"></p>' +
+        '</div>' +
+        '<div class="jmpa-foot"><button type="button" class="jmpa-save" id="jmpaSave">💾 저장 — 고객 카드에 바로 반영</button>' +
+          '<button type="button" class="jmpa-cancel" id="jmpaCancel">닫기</button></div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.addEventListener("click", function(e){ if (e.target === ov) close(); });
+    $("jmpaX").addEventListener("click", close);
+    $("jmpaCancel").addEventListener("click", close);
+    $("jmpaSave").addEventListener("click", save);
+    var f = $("jmpaFile");
+    f.addEventListener("change", function(){ addFiles(this.files); try { this.value = ""; } catch (e) {} });
+    $("jmpaUrlGo").addEventListener("click", function(){
+      var u = String(($("jmpaUrl") || {}).value || "").trim();
+      if (!/^https:\/\//i.test(u)){ msg("사진 주소는 https:// 로 시작해야 합니다.", false); return; }
+      if (S.photos.length >= MAX){ msg("사진은 최대 " + MAX + "장입니다.", false); return; }
+      S.photos.push(u); $("jmpaUrl").value = ""; paint(); msg("사진 주소를 넣었습니다.", true);
+    });
+    $("jmpaGrid").addEventListener("click", function(e){
+      var t = e.target && e.target.closest ? e.target.closest("[data-pa]") : null;
+      if (!t) return;
+      var i = parseInt(t.getAttribute("data-i"), 10), a = t.getAttribute("data-pa"), x;
+      if (isNaN(i)) return;
+      if (a === "x") S.photos.splice(i, 1);
+      else if (a === "m" && i > 0){ x = S.photos.splice(i, 1)[0]; S.photos.unshift(x); }
+      else if (a === "l" && i > 0){ x = S.photos[i - 1]; S.photos[i - 1] = S.photos[i]; S.photos[i] = x; }
+      else if (a === "r" && i < S.photos.length - 1){ x = S.photos[i + 1]; S.photos[i + 1] = S.photos[i]; S.photos[i] = x; }
+      paint();
+    });
+  }
+
+  function paint(){
+    var g = $("jmpaGrid"); if (!g) return;
+    if (!S.photos.length){ g.innerHTML = '<div class="jmpa-empty">아직 사진이 없습니다 — 위에서 사진을 고르거나 주소를 넣어 주세요.</div>'; return; }
+    g.innerHTML = S.photos.map(function(src, i){
+      return '<div class="jmpa-ph' + (i === 0 ? ' main' : '') + '"><img src="' + esc(src) + '" alt="사진 ' + (i + 1) + '" loading="lazy"><span class="n">' + (i === 0 ? '대표' : (i + 1)) + '</span>' +
+        '<span class="b"><button type="button" data-pa="l" data-i="' + i + '" aria-label="앞으로">◀</button>' +
+        (i > 0 ? '<button type="button" data-pa="m" data-i="' + i + '" aria-label="대표 사진으로">★</button>' : '') +
+        '<button type="button" data-pa="r" data-i="' + i + '" aria-label="뒤로">▶</button>' +
+        '<button type="button" data-pa="x" data-i="' + i + '" aria-label="삭제">✕</button></span></div>';
+    }).join("");
+  }
+
+  function addFiles(files){
+    var list = files ? Array.prototype.slice.call(files) : [];
+    if (!list.length) return;
+    var room = MAX - S.photos.length;
+    if (room <= 0){ msg("사진은 최대 " + MAX + "장까지 넣을 수 있습니다.", false); return; }
+    if (list.length > room){ msg("사진은 최대 " + MAX + "장 — " + room + "장만 넣었습니다.", false); list = list.slice(0, room); }
+    var done = 0, ok = 0, fail = 0, total = list.length;
+    msg("사진 압축 중…", true);
+    list.forEach(function(f){
+      compress(f, function(d){
+        if (d){ S.photos.push(d); ok++; } else { fail++; }
+        done++;
+        if (done === total){
+          paint();
+          msg(fail ? ("📷 " + ok + "장 넣음 · " + fail + "장은 읽지 못했습니다.") : ("📷 " + ok + "장을 넣었습니다 — [저장]을 누르면 고객 카드에 바로 나옵니다."), !fail);
+        }
+      });
+    });
+  }
+
+  function open(key){
+    var it = findItem(key);
+    if (!it){ toast("매물을 찾지 못했습니다 — 목록에서 다시 눌러 주세요."); return; }
+    if (!isAdmin()){
+      try { sessionStorage.setItem(PENDK, key); } catch (e) {}
+      if (typeof window.jmAdminPin === "function") window.jmAdminPin();
+      else toast("관리자로 열린 뒤 📷 사진 추가를 눌러 주세요.");
+      return;
+    }
+    build();
+    S.key = key; S.item = it;
+    var ov = ovLoad();
+    var cur = (Object.prototype.hasOwnProperty.call(ov, key) && ov[key] instanceof Array) ? ov[key] : (it.photos instanceof Array ? it.photos : []);
+    S.photos = cur.slice().filter(Boolean);
+    S.open = true;
+    $("jmpaSub").textContent = (codeOf(it) ? "매물번호 " + codeOf(it) + " · " : "") + (it.title || "") + (it.dong ? " " + it.dong : "") + " · " + (it.price || "");
+    $("jmPhotoOv").hidden = false;
+    try { document.documentElement.classList.add("jmpa-open"); } catch (e) {}
+    paint(); msg("", true);
+  }
+  function close(){ var o = $("jmPhotoOv"); if (o) o.hidden = true; S.open = false; try { document.documentElement.classList.remove("jmpa-open"); } catch (e) {} }
+
+  function save(){
+    if (!S.key) return;
+    var total = 0, i;
+    for (i = 0; i < S.photos.length; i++) total += String(S.photos[i]).length;
+    if (total > MAX_CHARS){ msg("⚠ 사진 용량이 큽니다(" + Math.round(total / 1024) + "KB) — 장수를 줄여 주세요.", false); return; }
+    var ov = ovLoad();
+    ov[S.key] = S.photos.slice();
+    if (!ovSave(ov)){ msg("⚠ 이 브라우저에 저장하지 못했습니다(저장 공간 부족·사생활 모드).", false); return; }
+    var n = S.photos.length, it = S.item;
+    if (it) it.photos = S.photos.slice();
+    close();
+    refreshAll();
+    toast(n ? ("📷 사진 " + n + "장을 저장했습니다 — 고객 카드에 바로 반영") : "📷 사진을 비웠습니다 — 카드에 ‘현장 사진 준비 중’으로 표시됩니다");
+  }
+
+  function pendingTry(){
+    var k = ""; try { k = sessionStorage.getItem(PENDK) || ""; } catch (e) {}
+    if (!k || !isAdmin()) return;
+    try { sessionStorage.removeItem(PENDK); } catch (e) {}
+    setTimeout(function(){ open(k); }, 500);
+  }
+
+  /* [📷 사진 추가 (관리자)] 클릭 — 카드·상세 모달 공통 */
+  document.addEventListener("click", function(e){
+    var t = e.target && e.target.closest ? e.target.closest("[data-photo-add]") : null;
+    if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    var k = t.getAttribute("data-photo-add") || "";
+    if (k) open(k);
+  }, true);
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    var o = $("jmPhotoOv"); if (o && !o.hidden) close();
+  });
+
+  /* 관리자 PIN 통과(본문에 jm-admin 클래스가 붙는 순간) → 대기 중인 매물 사진 모달 자동 열기 */
+  try {
+    var mo = new MutationObserver(function(){ if (isAdmin()) pendingTry(); });
+    mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  } catch (e) {}
+
+  function boot(){
+    var n = apply();
+    if (n){ try { if (typeof render === "function") render(); } catch (e) {} }
+    setTimeout(pendingTry, 700);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  window.addEventListener("load", function(){
+    var n = apply();
+    if (n){ try { if (typeof render === "function") render(); } catch (e) {} }
+    setTimeout(pendingTry, 500);
+  });
+
+  window.JMPHOTO = { apply: apply, open: open, close: close, keyOf: keyOf, count: function(){ return apply(); } };
+})();
+</script>
+<!-- ══════════ 📷 JM_PHOTO_ADD:END ══════════ -->
+
 </body>
 </html>
