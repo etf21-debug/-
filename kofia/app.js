@@ -79,6 +79,55 @@
   };
   var SUBJ_KEYS = ['fund', 'sec', 'der', 'cim'];
 
+  /* ---------- 4대 자격증 독립 학습 모드 메타 (2026-12-26) ---------- */
+  var CERT = {
+    fund: {
+      key: 'fund', full: '펀드', icon: '💰',
+      h1: '펀드 <span>PASS</span>',
+      sub: '펀드투자권유대행인 · 펀드투자권유자문인력',
+      lead: '펀드투자권유대행인·펀드투자권유자문인력 <b>2종 시험</b>을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 15,447명 · 합격률 34.7%)와 시험 구조, <b>펀드 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 빈칸 암기노트 15문항</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
+      expLabel: '펀드 응시', expVal: '15,447명', expSub: '2025 PQI 합산',
+      rateVal: '34.7%', rateSub: '취득 ÷ 응시 (계산)',
+      freeSub: '빈칸 2~3개 · 펀드 단독',
+      paid: '📘 합격 펀드 요약집 + 단원문제 · 📝 실전모의고사 15회'
+    },
+    sec: {
+      key: 'sec', full: '증권', icon: '📈',
+      h1: '증권 <span>PASS</span>',
+      sub: '증권투자권유대행인 · 증권투자권유자문인력',
+      lead: '증권투자권유대행인·증권투자권유자문인력 <b>2종 시험</b>을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 7,845명 · 합격률 38.0%)와 시험 구조, <b>증권 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 빈칸 암기노트 15문항</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
+      expLabel: '증권 응시', expVal: '7,845명', expSub: '2025 PQI 합산',
+      rateVal: '38.0%', rateSub: '취득 ÷ 응시 (계산)',
+      freeSub: '빈칸 2~3개 · 증권 단독',
+      paid: '📘 합격 증권 요약집 + 단원문제 · 📝 실전모의고사 15회'
+    },
+    der: {
+      key: 'der', full: '파생', icon: '⚡',
+      h1: '파생 <span>PASS</span>',
+      sub: '파생상품투자권유자문인력 · 100문항 · 120분 · 70점 합격',
+      lead: '파생상품투자권유자문인력 시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 9,725명 · 합격률 33.7%)와 시험 구조, <b>파생 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 빈칸 암기노트 15문항</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
+      expLabel: '파생 응시', expVal: '9,725명', expSub: '2025 PQI 합산',
+      rateVal: '33.7%', rateSub: '취득 ÷ 응시 (계산)',
+      freeSub: '빈칸 2~3개 · 파생 단독',
+      paid: '📘 합격 파생 요약집 + 단원문제 · 📝 실전모의고사 15회'
+    },
+    cim: {
+      key: 'cim', full: '투자자산운용사', icon: '🏆',
+      h1: '투자자산운용사 <span>PASS</span>',
+      sub: '투자자산운용사 · 100문항 · 120분 · 70점 합격',
+      lead: '투자자산운용사 시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 32,297명 · 합격률 36.4%)와 시험 구조, <b>투자자산운용사 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 빈칸 암기노트 15문항</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
+      expLabel: '투자자산운용사 응시', expVal: '32,297명', expSub: '2025 PQI 합산',
+      rateVal: '36.4%', rateSub: '취득 ÷ 응시 (계산)',
+      freeSub: '빈칸 2~3개 · 투자자산운용사 단독',
+      paid: '📘 합격 투자자산운용사 요약집 + 단원문제 · 📝 실전모의고사 15회'
+    }
+  };
+  var CERT_KEYS = ['fund', 'sec', 'der', 'cim'];
+  var CERT_KEY = 'kofia.cert.v1';
+  var certMode = null;   /* null = 전체 4대 자격증 보기 | 'fund'|'sec'|'der'|'cim' = 독립 학습 모드 */
+  var examSelectByKey = null;
+  var CERT_DEFAULTS = null;
+
   /* =====================================================================
      ① 무료 체험 빈칸 암기노트 60문항 — 100% 자체 작성
         [[정답|대체답|...]] = 빈칸
@@ -273,12 +322,12 @@
      ③ 2027 시험 일정 (목표 D-DAY)
      ===================================================================== */
   var GOALS = [
-    { id: 'sec_ad', label: '증권투자권유자문인력 36회', date: '2027-01-17' },
-    { id: 'fund_ad', label: '펀드투자권유자문인력 36회', date: '2027-02-14' },
-    { id: 'cim', label: '투자자산운용사 48회', date: '2027-03-07' },
-    { id: 'der_ad', label: '파생상품투자권유자문인력 40회', date: '2027-03-28' },
-    { id: 'sec_dh', label: '증권투자권유대행인 25회', date: '2027-04-18' },
-    { id: 'fund_dh', label: '펀드투자권유대행인 25회', date: '2027-05-30' }
+    { id: 'sec_ad', cert: 'sec', label: '증권투자권유자문인력 36회', date: '2027-01-17' },
+    { id: 'fund_ad', cert: 'fund', label: '펀드투자권유자문인력 36회', date: '2027-02-14' },
+    { id: 'cim', cert: 'cim', label: '투자자산운용사 48회', date: '2027-03-07' },
+    { id: 'der_ad', cert: 'der', label: '파생상품투자권유자문인력 40회', date: '2027-03-28' },
+    { id: 'sec_dh', cert: 'sec', label: '증권투자권유대행인 25회', date: '2027-04-18' },
+    { id: 'fund_dh', cert: 'fund', label: '펀드투자권유대행인 25회', date: '2027-05-30' }
   ];
   var GOAL_KEY = 'kofia.goal.v1';
 
@@ -287,6 +336,7 @@
      ===================================================================== */
   function initTabs() {
     var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[role="tab"]'));
+    function tabKey(t) { return String(t.id || '').replace(/^tab-/, ''); }
     function select(tab, focus) {
       tabs.forEach(function (t) {
         var on = t === tab;
@@ -298,17 +348,33 @@
       });
       if (focus) { try { tab.focus(); } catch (e) {} }
     }
+    function selectByKey(key, focus) {
+      for (var i = 0; i < tabs.length; i++) if (tabKey(tabs[i]) === key) { select(tabs[i], focus); return true; }
+      return false;
+    }
+    function activate(tab, focus) {
+      var key = tabKey(tab);
+      if (certMode && CERT[key]) {
+        /* 독립 학습 모드에서는 자격증 탭 = 해당 자격증 독립 모드로 전환 */
+        if (key !== certMode) setCertMode(key);
+        else select(tab, false);
+        if (focus) { try { tab.focus(); } catch (e) {} }
+        return;
+      }
+      select(tab, focus);
+    }
     tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(t, false); });
+      t.addEventListener('click', function () { activate(t, false); });
       t.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
           e.preventDefault();
           var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-          select(tabs[n], true);
-        } else if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
-        else if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+          activate(tabs[n], true);
+        } else if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        else if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
       });
     });
+    examSelectByKey = selectByKey;
     var first = document.querySelector('.tab[aria-selected="true"]') || tabs[0];
     if (first) select(first, false);
   }
@@ -341,8 +407,10 @@
     return it && it.status ? it.status : 'new';
   }
   function countsAll() {
-    var c = { mem: 0, rev: 0, marked: 0, attempts: 0, correct: 0 };
+    var c = { mem: 0, rev: 0, marked: 0, attempts: 0, correct: 0, total: 0 };
     BLANKS.forEach(function (b) {
+      if (certMode && b.s !== certMode) return;
+      c.total++;
       var it = bs.items[b.id];
       if (!it) return;
       if (it.status === 'memorized') { c.mem++; c.marked++; }
@@ -354,7 +422,10 @@
   }
   function todayCount() {
     var t = kstToday(), n = 0;
-    BLANKS.forEach(function (b) { var it = bs.items[b.id]; if (it && it.last === t) n++; });
+    BLANKS.forEach(function (b) {
+      if (certMode && b.s !== certMode) return;
+      var it = bs.items[b.id]; if (it && it.last === t) n++;
+    });
     return n;
   }
   function orderedIds() {
@@ -365,6 +436,7 @@
     return orderedIds().filter(function (id) {
       var b = BLANK_BY_ID[id];
       if (!b) return false;
+      if (certMode && b.s !== certMode) return false;
       if (filter === 'all') return true;
       if (filter === 'review') return statusOf(id) === 'review';
       return b.s === filter;
@@ -443,13 +515,14 @@
 
   function updateBlankProgress() {
     var c = countsAll();
-    var pct = Math.round((c.mem / BLANKS.length) * 100);
+    var total = c.total || BLANKS.length;
+    var pct = total ? Math.round((c.mem / total) * 100) : 0;
     var fill = $('blankProgressFill');
     if (fill) fill.style.width = pct + '%';
     var bar = $('blankProgressBar');
-    if (bar) bar.setAttribute('aria-valuenow', String(c.mem));
+    if (bar) { bar.setAttribute('aria-valuemax', String(total)); bar.setAttribute('aria-valuenow', String(c.mem)); }
     var txt = $('blankProgressText');
-    if (txt) txt.textContent = '⭕ 외웠어요 ' + c.mem + ' / ' + BLANKS.length + ' · 🔁 다시 볼래요 ' + c.rev + ' · 아직 안 본 문항 ' + (BLANKS.length - c.marked);
+    if (txt) txt.textContent = '⭕ 외웠어요 ' + c.mem + ' / ' + total + ' · 🔁 다시 볼래요 ' + c.rev + ' · 아직 안 본 문항 ' + (total - c.marked);
     var r1 = $('chipReviewCount'); if (r1) r1.textContent = String(c.rev);
     var r2 = $('weakReviewCount'); if (r2) r2.textContent = String(c.rev);
   }
@@ -483,10 +556,11 @@
     var per = subjectStats();
     var rowsEl = $('diagRows');
     if (rowsEl) {
+      var diagKeys = certMode ? [certMode] : SUBJ_KEYS;
       var weakKey = null, weakScore = 0.0001;
-      SUBJ_KEYS.forEach(function (k) { if (per[k].active && per[k].score > weakScore) { weakScore = per[k].score; weakKey = k; } });
+      diagKeys.forEach(function (k) { if (per[k].active && per[k].score > weakScore) { weakScore = per[k].score; weakKey = k; } });
       var html = '';
-      SUBJ_KEYS.forEach(function (k) {
+      diagKeys.forEach(function (k) {
         var p = per[k];
         var barPct = p.acc != null ? p.acc : Math.round((p.mem / p.total) * 100);
         var stat = (p.acc != null ? '정답률 ' + p.acc + '%' : '정답률 —') + ' · ⭕' + p.mem + ' 🔁' + p.rev;
@@ -518,11 +592,14 @@
 
   function updateSteps() {
     var c = countsAll();
+    var total = c.total || BLANKS.length;
     var s1 = $('step1'), s2 = $('step2'), s3 = $('step3');
     var st1 = $('step1St'), st2 = $('step2St'), st3 = $('step3St');
     if (!s1) return;
-    var d1 = c.marked >= BLANKS.length;
-    if (st1) st1.textContent = c.marked + '/' + BLANKS.length;
+    var t1 = document.querySelector('#step1 .step-t');
+    if (t1) t1.textContent = '핵심 빈칸 ' + total + '문항';
+    var d1 = c.marked >= total;
+    if (st1) st1.textContent = c.marked + '/' + total;
     s1.classList.toggle('done', d1); s1.setAttribute('data-done', d1 ? 'true' : 'false');
     var d2 = c.marked > 0 && c.rev === 0;
     if (st2) st2.textContent = '다시 볼래요 ' + c.rev + '개' + (d2 ? ' · 완료' : '');
@@ -740,8 +817,10 @@
     return it && it.status ? it.status : 'new';
   }
   function termCounts() {
-    var c = { mem: 0, rev: 0, marked: 0 };
+    var c = { mem: 0, rev: 0, marked: 0, total: 0 };
     for (var i = 0; i < TERMS.length; i++) {
+      if (certMode && TERMS[i].s !== certMode) continue;
+      c.total++;
       var it = ts.items[TERMS[i].id];
       if (!it) continue;
       if (it.status === 'memorized') { c.mem++; c.marked++; }
@@ -780,8 +859,13 @@
     return termBaseIds().filter(function (id) {
       var x = TERM_BY_ID[id];
       if (!x) return false;
-      if (termFilter === 'review') { if (termStatusOf(id) !== 'review') return false; }
-      else if (termFilter !== 'all') { if (x.s !== termFilter) return false; }
+      if (certMode) {
+        if (x.s !== certMode) return false;
+        if (termFilter === 'review' && termStatusOf(id) !== 'review') return false;
+      } else {
+        if (termFilter === 'review') { if (termStatusOf(id) !== 'review') return false; }
+        else if (termFilter !== 'all') { if (x.s !== termFilter) return false; }
+      }
       return termMatches(x, nq);
     });
   }
@@ -821,6 +905,7 @@
     var el = $('termSearchCount');
     if (!el) return;
     if (q) el.textContent = fmtNum(n) + '개 찾음';
+    else if (certMode) el.textContent = (termFilter === 'review' ? '다시 볼래요 ' : (SUBJ[certMode].icon + ' ' + CERT[certMode].full + ' ')) + fmtNum(n) + '개';
     else if (termFilter === 'all') el.textContent = '전체 ' + fmtNum(TERMS.length) + '개';
     else if (termFilter === 'review') el.textContent = '다시 볼래요 ' + fmtNum(n) + '개';
     else el.textContent = SUBJ[termFilter].icon + ' ' + SUBJ[termFilter].name + ' ' + fmtNum(n) + '개';
@@ -828,11 +913,12 @@
 
   function updateTermProgress() {
     var c = termCounts();
-    var pct = TERMS.length ? Math.round((c.mem / TERMS.length) * 100) : 0;
+    var total = c.total || TERMS.length;
+    var pct = total ? Math.round((c.mem / total) * 100) : 0;
     var fill = $('termProgressFill'); if (fill) fill.style.width = pct + '%';
-    var bar = $('termProgressBar'); if (bar) { bar.setAttribute('aria-valuemax', String(TERMS.length)); bar.setAttribute('aria-valuenow', String(c.mem)); }
+    var bar = $('termProgressBar'); if (bar) { bar.setAttribute('aria-valuemax', String(total)); bar.setAttribute('aria-valuenow', String(c.mem)); }
     var txt = $('termProgressText');
-    if (txt) txt.textContent = '⭕ 외웠어요 ' + fmtNum(c.mem) + ' / ' + fmtNum(TERMS.length) + ' · 🔁 다시 볼래요 ' + fmtNum(c.rev) + ' · 아직 안 본 용어 ' + fmtNum(TERMS.length - c.marked);
+    if (txt) txt.textContent = '⭕ 외웠어요 ' + fmtNum(c.mem) + ' / ' + fmtNum(total) + ' · 🔁 다시 볼래요 ' + fmtNum(c.rev) + ' · 아직 안 본 용어 ' + fmtNum(total - c.marked);
     var rc = $('termChipReviewCount'); if (rc) rc.textContent = String(c.rev);
   }
 
@@ -848,7 +934,11 @@
       b.textContent = f === 'all' ? fmtNum(TERMS.length) : fmtNum(cnt[f] || 0);
     }
     var small = document.querySelector('#lmTabTerms small');
-    if (small) small.textContent = fmtNum(TERMS.length) + '용어 · 사전 검색 · 인라인 팝업';
+    if (small) {
+      var scopedN = 0;
+      TERMS.forEach(function (x) { if (!certMode || x.s === certMode) scopedN++; });
+      small.textContent = fmtNum(certMode ? scopedN : TERMS.length) + '용어 · 사전 검색 · 인라인 팝업';
+    }
   }
 
   function termsState(state) {
@@ -1365,20 +1455,29 @@
      ===================================================================== */
   var goalState = readJSON(GOAL_KEY, null) || { v: 1, goal: '' };
   function findGoal(id) { for (var i = 0; i < GOALS.length; i++) if (GOALS[i].id === id) return GOALS[i]; return null; }
-  function defaultGoal() {
-    for (var i = 0; i < GOALS.length; i++) if ((daysLeft(GOALS[i].date) || -1) >= 0) return GOALS[i];
-    return GOALS[0];
+  function goalList() {
+    if (!certMode) return GOALS;
+    return GOALS.filter(function (g) { return g.cert === certMode; });
+  }
+  function defaultGoal(list) {
+    list = list || GOALS;
+    for (var i = 0; i < list.length; i++) if ((daysLeft(list[i].date) || -1) >= 0) return list[i];
+    return list[0];
   }
   function renderGoal() {
     var sel = $('goalExam');
     if (!sel) return;
-    var cur = findGoal(goalState.goal) || defaultGoal();
-    goalState.goal = cur.id;
-    if (!sel.options.length) {
+    var list = goalList();
+    var scope = certMode || 'all';
+    if (sel.getAttribute('data-goal-scope') !== scope) {
       var html = '';
-      GOALS.forEach(function (g) { html += '<option value="' + g.id + '">' + esc(g.label) + ' · ' + g.date + '</option>'; });
+      list.forEach(function (g) { html += '<option value="' + g.id + '">' + esc(g.label) + ' · ' + g.date + '</option>'; });
       sel.innerHTML = html;
+      sel.setAttribute('data-goal-scope', scope);
     }
+    var cur = findGoal(goalState.goal);
+    if (!cur || list.indexOf(cur) < 0) cur = defaultGoal(list);
+    if (!certMode) goalState.goal = cur.id;
     sel.value = cur.id;
     var dl = daysLeft(cur.date);
     var dd = $('goalDday'), nm = $('goalExamName'), daily = $('goalDaily');
@@ -1390,9 +1489,10 @@
     }
     if (nm) nm.textContent = cur.label + ' · ' + cur.date;
     if (daily) {
+      var totalB = certMode ? 15 : BLANKS.length;
       if (dl != null && dl > 0) {
-        var perDay = Math.max(1, Math.ceil(BLANKS.length / dl));
-        daily.textContent = '남은 ' + dl + '일 · 하루 ' + perDay + '문항이면 60문항 1회독 (하루 10문항이면 ' + Math.max(1, Math.ceil(BLANKS.length / 10)) + '일이면 1회독)';
+        var perDay = Math.max(1, Math.ceil(totalB / dl));
+        daily.textContent = '남은 ' + dl + '일 · 하루 ' + perDay + '문항이면 ' + totalB + '문항 1회독 (하루 10문항이면 ' + Math.max(1, Math.ceil(totalB / 10)) + '일이면 1회독)';
       } else if (dl === 0) {
         daily.textContent = '오늘이 시험일입니다. 그동안 외운 문항과 오답 복습을 마지막으로 확인하세요.';
       } else {
@@ -1404,9 +1504,12 @@
   function updateGoalToday() {
     var el = $('goalToday');
     if (!el) return;
-    var cur = findGoal(goalState.goal) || defaultGoal();
+    var list = goalList();
+    var cur = findGoal(goalState.goal);
+    if (!cur || list.indexOf(cur) < 0) cur = defaultGoal(list);
     var dl = daysLeft(cur.date);
-    var perDay = (dl != null && dl > 0) ? Math.max(1, Math.ceil(BLANKS.length / dl)) : 1;
+    var totalB = certMode ? 15 : BLANKS.length;
+    var perDay = (dl != null && dl > 0) ? Math.max(1, Math.ceil(totalB / dl)) : 1;
     var done = todayCount();
     el.textContent = '오늘 확인한 문항 ' + done + ' / 목표 ' + perDay + '문항' + (done >= perDay ? ' · ✅ 오늘 목표 달성!' : '');
   }
@@ -1439,18 +1542,22 @@
     if (n <= 11) return '예측 고수';
     return '완주 — 2027 합격 예언가';
   }
+  function visiblePredicts() {
+    return PREDICTS.filter(function (p) { return !certMode || p.s === certMode; });
+  }
   function renderPred() {
     var list = $('predList');
     if (!list) return;
     var html = [];
     var rem = predRemaining();
-    PREDICTS.forEach(function (p) {
+    var vis = visiblePredicts();
+    vis.forEach(function (p) {
       var pk = pred.picks[p.id];
       var chosen = pk ? pk.opt : -1;
       var stake = pk ? pk.stake : 0;
       html.push('<article class="pq' + (chosen >= 0 ? ' picked' : '') + '" data-pid="' + p.id + '">');
       html.push('<div class="pq-head"><span class="pq-no">' + SUBJ[p.s].icon + ' ' + SUBJ[p.s].name + '</span>' +
-        '<span class="bq-area">2027 예측 ' + (PREDICTS.indexOf(p) + 1) + ' / ' + PREDICTS.length + '</span>' +
+        '<span class="bq-area">2027 예측 ' + (vis.indexOf(p) + 1) + ' / ' + vis.length + '</span>' +
         (chosen >= 0 ? '<span class="bq-badge" style="background:var(--gold-soft);color:#6d4c05">선택: ' + esc(p.opts[chosen]) + ' · ' + stake + ' P</span>' : '<span class="bq-badge">미선택</span>') +
         '</div>');
       html.push('<p class="pq-q">' + esc(p.q) + '</p>');
@@ -1476,9 +1583,10 @@
     var pts = $('predPoints'), used = $('predUsed'), tier = $('predTier'), cnt = $('predCount');
     if (pts) pts.textContent = rem.toLocaleString('ko-KR') + ' P';
     if (used) used.textContent = '사용 ' + predUsed().toLocaleString('ko-KR') + ' P';
-    var n = 0; PREDICTS.forEach(function (p) { if (pred.picks[p.id]) n++; });
-    if (tier) tier.textContent = predTier(n);
-    if (cnt) cnt.textContent = '예측 ' + n + ' / ' + PREDICTS.length;
+    var n = 0; vis.forEach(function (p) { if (pred.picks[p.id]) n++; });
+    var tierN = certMode && vis.length ? Math.round(n * PREDICTS.length / vis.length) : n;
+    if (tier) tier.textContent = predTier(tierN);
+    if (cnt) cnt.textContent = '예측 ' + n + ' / ' + vis.length;
   }
   function setPredMsg(msg) {
     var el = $('predSaved');
@@ -2132,10 +2240,255 @@
   }
 
   /* =====================================================================
+     ⑩ 🎯 4대 자격증 배너 · 독립 학습 모드 (2026-12-26)
+        · 상단 배너 클릭 → 해당 자격증 독립 학습 모드(전국 스코프 필터)
+        · #cert-{key} 해시 + localStorage kofia.cert.v1 저장 · 새로고침 유지
+        · 기존 #tab-{key} 딥링크 호환
+     ===================================================================== */
+  function readCertSaved() {
+    var o = readJSON(CERT_KEY, null);
+    var k = o && o.cert;
+    return (k && CERT_KEYS.indexOf(k) >= 0 && CERT[k]) ? k : null;
+  }
+  function saveCertMode() {
+    try { writeJSON(CERT_KEY, { cert: certMode || '' }); } catch (e) {}
+  }
+  function parseCertHash(h) {
+    var m = /^#cert-(fund|sec|der|cim)$/.exec(String(h || ''));
+    return m ? m[1] : null;
+  }
+  function parseTabHash(h) {
+    var m = /^#tab-(fund|sec|der|cim)$/.exec(String(h || ''));
+    return m ? m[1] : null;
+  }
+  function setCertHash(key) {
+    var target = '#cert-' + key;
+    if (location.hash === target) return;
+    try { history.replaceState(null, '', location.pathname + location.search + target); }
+    catch (e) { try { location.hash = target; } catch (e2) {} }
+  }
+  function clearCertHash() {
+    if (!/^#cert-/.test(location.hash || '')) return;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  function certCopyUrl() {
+    var p = location.pathname.replace(/index\.html?$/i, '');
+    return location.origin + p + '#cert-' + certMode;
+  }
+  function captureCertDefaults() {
+    if (CERT_DEFAULTS) return;
+    var items = document.querySelectorAll('.hero-stats .hs');
+    var stats = [];
+    for (var i = 0; i < items.length; i++) {
+      var l = items[i].querySelector('[data-hs-l]'), v = items[i].querySelector('[data-hs-v]'), s = items[i].querySelector('[data-hs-s]');
+      stats.push({ key: items[i].getAttribute('data-hs'), l: l ? l.textContent : '', v: v ? v.textContent : '', s: s ? s.textContent : '' });
+    }
+    CERT_DEFAULTS = {
+      docTitle: document.title,
+      heroH1: $('heroTitle') ? $('heroTitle').innerHTML : '',
+      heroSub: $('heroSub') ? $('heroSub').textContent : '',
+      heroLead: $('heroLead') ? $('heroLead').innerHTML : '',
+      heroBadgeFree: $('heroBadgeFree') ? $('heroBadgeFree').textContent : '',
+      stats: stats,
+      examTitle: $('examTabsTitle') ? $('examTabsTitle').innerHTML : '',
+      termsTitle: $('termsTitle') ? $('termsTitle').innerHTML : '',
+      termsSub: $('termsSub') ? $('termsSub').innerHTML : '',
+      lmTermsSmall: (document.querySelector('#lmTabTerms small') || {}).textContent || '',
+      lmBlankSmall: (document.querySelector('#lmTabBlank small') || {}).textContent || '',
+      blankTitle: $('blankTitle') ? $('blankTitle').innerHTML : '',
+      blankSub: $('blankSub') ? $('blankSub').innerHTML : '',
+      predictTitle: $('predictTitle') ? $('predictTitle').innerHTML : '',
+      predictSub: $('predictSub') ? $('predictSub').textContent : ''
+    };
+  }
+
+  function applyHeroCert(c) {
+    var d = CERT_DEFAULTS;
+    if (!d) return;
+    var h1 = $('heroTitle');
+    if (!h1) return;
+    var items = document.querySelectorAll('.hero-stats .hs');
+    if (c) {
+      h1.innerHTML = c.h1;
+      h1.classList.toggle('cert-long', c.key === 'cim');
+      if ($('heroSub')) $('heroSub').textContent = c.sub;
+      if ($('heroLead')) $('heroLead').innerHTML = c.lead;
+      if ($('heroBadgeFree')) $('heroBadgeFree').textContent = '무료 체험 15문항';
+      for (var i = 0; i < items.length; i++) {
+        var k = items[i].getAttribute('data-hs');
+        var l = items[i].querySelector('[data-hs-l]'), v = items[i].querySelector('[data-hs-v]'), s = items[i].querySelector('[data-hs-s]');
+        if (k === 'exp') { if (l) l.textContent = c.expLabel; if (v) v.textContent = c.expVal; if (s) s.textContent = c.expSub; }
+        else if (k === 'rate') { if (l) l.textContent = '합격률'; if (v) v.textContent = c.rateVal; if (s) s.textContent = c.rateSub; }
+        else if (k === 'free') { if (v) v.textContent = '15문항'; if (s) s.textContent = c.freeSub; }
+        else if (k === 'pred') { if (v) v.textContent = '3문항'; if (s) s.textContent = c.predSub; }
+      }
+    } else {
+      h1.innerHTML = d.heroH1;
+      h1.classList.remove('cert-long');
+      if ($('heroSub')) $('heroSub').textContent = d.heroSub;
+      if ($('heroLead')) $('heroLead').innerHTML = d.heroLead;
+      if ($('heroBadgeFree')) $('heroBadgeFree').textContent = d.heroBadgeFree;
+      for (var j = 0; j < items.length; j++) {
+        var def = null;
+        for (var q = 0; q < d.stats.length; q++) if (d.stats[q].key === items[j].getAttribute('data-hs')) def = d.stats[q];
+        if (!def) continue;
+        var l2 = items[j].querySelector('[data-hs-l]'), v2 = items[j].querySelector('[data-hs-v]'), s2 = items[j].querySelector('[data-hs-s]');
+        if (l2) l2.textContent = def.l;
+        if (v2) v2.textContent = def.v;
+        if (s2) s2.textContent = def.s;
+      }
+    }
+  }
+
+  function applyCertLabels(c) {
+    var d = CERT_DEFAULTS;
+    if (!d) return;
+    var scopeT = $('termScopeChip'), scopeB = $('blankScopeChip'), pn = $('paidCertNote');
+    if (c) {
+      if ($('examTabsTitle')) $('examTabsTitle').innerHTML = '📚 ' + c.full + ' 시험 한눈에';
+      if ($('termsTitle')) $('termsTitle').innerHTML = '📖 금융용어 사전 · 터치 카드 <span class="count-badge">(' + c.full + ' 250용어)</span>';
+      if ($('termsSub')) $('termsSub').innerHTML = c.icon + ' <b>' + c.full + ' 250용어</b> — 카드를 터치하면 핵심 정의 · 계산식 · 단골 함정이 펼쳐지고, 문제 풀이 중 <b>점선 밑줄 용어</b>를 터치하면 바로 설명 카드가 열립니다 · 100% 자체 작성 · 외부 전송 0';
+      var lt = document.querySelector('#lmTabTerms small'); if (lt) lt.textContent = '250용어 · 사전 검색 · 인라인 팝업';
+      var lb = document.querySelector('#lmTabBlank small'); if (lb) lb.textContent = '15문항';
+      if ($('blankTitle')) $('blankTitle').innerHTML = '📝 무료 체험 빈칸 암기노트 <span class="count-badge">' + c.full + ' 15문항</span>';
+      if ($('blankSub')) $('blankSub').innerHTML = c.icon + ' ' + c.full + ' 15문항 — 문항당 빈칸 2~3개 · 100% 자체 제작 · 외부 전송 0';
+      if ($('predictTitle')) $('predictTitle').innerHTML = '🎯 2027 출제 확률 예측 보드 <span class="count-badge">' + c.full + ' 3문항</span>';
+      if ($('predictSub')) $('predictSub').textContent = c.icon + ' ' + c.full + ' 3문항 집중 · 무료 가상 포인트 1,000 P · 현금화·환전 없는 순수 학습용';
+      if (pn) {
+        pn.hidden = false;
+        pn.innerHTML = '🎯 <b>' + c.full + ' 독립 학습 모드</b> — 무료: 빈칸 암기노트 <b>15문항</b> · 금융용어 <b>250용어</b> · 예측 보드 <b>3문항</b> / 유료: ' + c.paid + ' · 단과 월간 9,900원 · 통합 월간 19,900원(4개 자격 전체)';
+      }
+      if (scopeT) { scopeT.hidden = false; scopeT.textContent = '🔒 ' + c.full + ' 전용 · 250용어'; }
+      if (scopeB) { scopeB.hidden = false; scopeB.textContent = '🔒 ' + c.full + ' 전용 · 15문항'; }
+      document.title = c.full + ' PASS — 금융자격증 PASS | 합격 시리즈 · AI 스마트';
+    } else {
+      if ($('examTabsTitle')) $('examTabsTitle').innerHTML = d.examTitle;
+      if ($('termsTitle')) $('termsTitle').innerHTML = d.termsTitle;
+      if ($('termsSub')) $('termsSub').innerHTML = d.termsSub;
+      var lt2 = document.querySelector('#lmTabTerms small'); if (lt2) lt2.textContent = d.lmTermsSmall;
+      var lb2 = document.querySelector('#lmTabBlank small'); if (lb2) lb2.textContent = d.lmBlankSmall;
+      if ($('blankTitle')) $('blankTitle').innerHTML = d.blankTitle;
+      if ($('blankSub')) $('blankSub').innerHTML = d.blankSub;
+      if ($('predictTitle')) $('predictTitle').innerHTML = d.predictTitle;
+      if ($('predictSub')) $('predictSub').textContent = d.predictSub;
+      if (pn) pn.hidden = true;
+      if (scopeT) scopeT.hidden = true;
+      if (scopeB) scopeB.hidden = true;
+      document.title = d.docTitle;
+    }
+  }
+
+  function applyCertUI() {
+    var c = certMode ? CERT[certMode] : null;
+    var btns = document.querySelectorAll('#certBn .certbn-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = !!c && btns[i].getAttribute('data-cert') === c.key;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var tools = $('certBnTools');
+    if (tools) tools.hidden = !c;
+    var now = $('certNowTxt');
+    if (now) now.textContent = c ? (c.icon + ' ' + c.full + ' 독립 학습 모드') : '';
+    var cb = $('certCopyBtn');
+    if (cb) cb.textContent = c ? ('🔗 ' + c.full + ' 링크 복사') : '🔗 링크 복사';
+    document.body.classList.toggle('cert-mode', !!c);
+    if (c) document.body.setAttribute('data-cert', c.key); else document.body.removeAttribute('data-cert');
+
+    applyHeroCert(c);
+    applyCertLabels(c);
+
+    if (c && examSelectByKey) examSelectByKey(c.key);
+
+    /* 학습 스코프 초기화 — 다른 자격증의 검색·필터가 섞이지 않게 */
+    filter = 'all';
+    termFilter = 'all';
+    termQuery = '';
+    termShown = TERM_PAGE;
+    var inp = $('termSearch'); if (inp) inp.value = '';
+    var clr = $('termSearchClear'); if (clr) clr.classList.remove('show');
+    var bchips = document.querySelectorAll('#blankFilters .chip');
+    for (var b = 0; b < bchips.length; b++) bchips[b].classList.toggle('on', bchips[b].getAttribute('data-filter') === 'all');
+    var tchips = document.querySelectorAll('#termFilters .chip');
+    for (var t = 0; t < tchips.length; t++) tchips[t].classList.toggle('on', tchips[t].getAttribute('data-tfilter') === 'all');
+
+    applyTermSortUI();
+    renderBlankList();
+    if (termsReady) renderTermList();
+    renderPred();
+    renderGoal();
+  }
+
+  function setCertMode(key, opts) {
+    opts = opts || {};
+    if (!key || !CERT[key]) key = null;
+    if (key === certMode && !opts.force) return;
+    certMode = key;
+    saveCertMode();
+    if (!opts.noHash) {
+      if (key) setCertHash(key); else clearCertHash();
+    }
+    applyCertUI();
+  }
+
+  function initCertMode() {
+    captureCertDefaults();
+    var btns = document.querySelectorAll('#certBn .certbn-btn');
+    for (var i = 0; i < btns.length; i++) {
+      (function (b) {
+        b.addEventListener('click', function () {
+          var key = b.getAttribute('data-cert');
+          if (!CERT[key]) return;
+          if (certMode === key) {
+            setCertMode(null);
+            toast('↩️ 전체 4대 자격증 보기로 돌아왔습니다');
+          } else {
+            setCertMode(key);
+            toast(CERT[key].icon + ' ' + CERT[key].full + ' 독립 학습 모드');
+          }
+        });
+      })(btns[i]);
+    }
+    var allBtn = $('certAllBtn');
+    if (allBtn) allBtn.addEventListener('click', function () {
+      setCertMode(null);
+      toast('↩️ 전체 4대 자격증 보기로 돌아왔습니다');
+    });
+    var copyBtn = $('certCopyBtn');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      if (!certMode) return;
+      copyText(certCopyUrl(), function (ok) {
+        toast(ok ? ('🔗 ' + CERT[certMode].full + ' 전용 링크 복사 완료') : '⚠️ 복사가 막혔습니다 — 주소창을 길게 눌러 복사해 주세요', 3000);
+      });
+    });
+
+    window.addEventListener('hashchange', function () {
+      var ck = parseCertHash(location.hash);
+      if (ck) { if (ck !== certMode) setCertMode(ck, { noHash: true }); return; }
+      var tk = parseTabHash(location.hash);
+      if (tk) {
+        if (certMode) { if (tk !== certMode) setCertMode(tk, { noHash: true }); }
+        else if (examSelectByKey) examSelectByKey(tk);
+      }
+    });
+
+    /* 초기 진입 : #cert-{key} > #tab-{key} > localStorage(kofia.cert.v1) */
+    var ck0 = parseCertHash(location.hash);
+    var tk0 = parseTabHash(location.hash);
+    if (ck0) setCertMode(ck0, { noHash: true });
+    else if (tk0) setCertMode(tk0, { noHash: true });
+    else {
+      var saved = readCertSaved();
+      if (saved) { certMode = saved; applyCertUI(); }
+    }
+  }
+
+  /* =====================================================================
      INIT
      ===================================================================== */
   function init() {
     initTabs();
+    initCertMode();
     initGoal();
     initLearnModes();
     initTerms();
