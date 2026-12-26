@@ -51,13 +51,18 @@
   }
 
   /* ---------- 테마 ---------- */
+  /* 2026-12-26 수험생 도구(pass-tools.js)와 같은 저장키 gosi7.tools.prefs.v1.dark 를 우선 사용 */
   function initTheme() {
     let t = null;
     try {
-      t = localStorage.getItem(THEME_KEY);
+      const tp = JSON.parse(localStorage.getItem('gosi7.tools.prefs.v1') || 'null');
+      if (tp && typeof tp.dark === 'boolean') t = tp.dark ? 'dark' : 'light';
       if (!t) {
-        const st = JSON.parse(localStorage.getItem('gosi7.state.v1') || 'null');
-        if (st && st.theme === 'dark') t = 'dark';
+        t = localStorage.getItem(THEME_KEY);
+        if (!t) {
+          const st = JSON.parse(localStorage.getItem('gosi7.state.v1') || 'null');
+          if (st && st.theme === 'dark') t = 'dark';
+        }
       }
     } catch (e) { /* 무시 */ }
     S.theme = t === 'dark' ? 'dark' : 'light';
@@ -78,8 +83,17 @@
     if (meta) meta.setAttribute('content', dark ? '#171d21' : '#f8f3ea');
   }
   function toggleTheme() {
+    try {
+      const tp = JSON.parse(localStorage.getItem('gosi7.tools.prefs.v1') || 'null');
+      if (tp && typeof tp.dark === 'boolean') S.theme = tp.dark ? 'dark' : 'light';
+    } catch (e) { /* 무시 */ }
     S.theme = S.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem(THEME_KEY, S.theme); } catch (e) { /* 무시 */ }
+    try {
+      localStorage.setItem(THEME_KEY, S.theme);
+      const tp2 = JSON.parse(localStorage.getItem('gosi7.tools.prefs.v1') || 'null') || {};
+      tp2.v = 1; tp2.dark = S.theme === 'dark'; if (!tp2.font) tp2.font = 'base';
+      localStorage.setItem('gosi7.tools.prefs.v1', JSON.stringify(tp2));
+    } catch (e) { /* 무시 */ }
     applyTheme();
     toast(S.theme === 'dark' ? '다크 모드 — 밤에도 눈이 편해요 🌙' : '라이트 모드 ☀️');
   }
