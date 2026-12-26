@@ -134,11 +134,11 @@
 
   /* ---------- 🏠 첫 화면 3대 강점 카드 · 소형 배너 타일 메타 (2026-12-26 초단순 개편 · 빨간 펜 지시) ----------
      · 용어 타일 부제 = 선택 자격증명 (전체면 '전체')
-     · 요약집 카드 부제 = 완결판 181쪽 / 투운사 3권 312쪽 / 증권·파생 준비 중
+     · 요약집 카드 부제 = 완결판 182쪽 / 투운사 3권 312쪽 / 증권 123쪽 / 파생 133쪽
      · 모의고사 카드 부제 = 펀드 15회 / 투운사 20회 / 증권·파생 준비 중 ------------------------------ */
   var HOME_META = {
     all: {
-      terms: '전체', book: '전체 3종 617쪽', mock: '3,500문항 · 상·중·하 · ★★★★★',
+      terms: '전체', book: '전체 4종 750쪽', mock: '3,500문항 · 상·중·하 · ★★★★★',
       blank: '과목당 100선 · 쪽수 표기', predict: '무료 1,000 P · 12문항', exam: '4종 응시·합격률 통계'
     },
     fund: {
@@ -154,7 +154,7 @@
       blank: '100선 · 쪽수 표기', predict: '3문항 · 무료 1,000 P', exam: '증권 시험 구조·D-DAY'
     },
     der: {
-      terms: '파생', book: '준비 중', mock: '준비 중',
+      terms: '파생', book: '133쪽 · SVG 19종', mock: '준비 중',
       blank: '100선 · 쪽수 표기', predict: '3문항 · 무료 1,000 P', exam: '파생 시험 구조·D-DAY'
     }
   };
@@ -202,11 +202,16 @@
     },
     der: {
       key: 'der', full: '파생', icon: '⚡',
-      name: '합격 파생 요약집',
-      status: 'prep', statusTxt: '준비 중', sub: '준비 중',
-      lead: '합격 파생 요약집(단원문제 포함)은 <b>준비 중</b>입니다.',
-      rows: [],
-      note: '출간되면 이 화면에서 바로 안내드립니다. 가짜 미리보기·임시 링크는 제공하지 않습니다.'
+      name: '합격 파생상품투자권유자문인력 요약집 — SVG 손익도 19종 · 암기코드 100선',
+      status: 'out', statusTxt: '출간', sub: '133쪽 · 79코드 · SVG 손익도 19종 · 암기코드 100선',
+      lead: '합격 파생상품투자권유자문인력 요약집 <b>133쪽 · 79코드 · SVG 손익도 19종 · 암기코드 100선</b> 출간',
+      rows: [
+        ['분량', 'A4 133쪽'],
+        ['코드', '79코드 · [D-01] ~ [D-79]'],
+        ['부록', 'SVG 손익도 19종 + 암기코드 100선'],
+        ['연결', '무료 암기노트 100선 → 요약 [D-XX] p.YY']
+      ],
+      note: '「합격 시리즈」 합격 파생상품투자권유자문인력 요약집(SVG 손익도 19종 · 암기코드 100선 포함) · 공개 법령·공개 출제범위 기반 100% 자체 제작'
     }
   };
 
@@ -224,7 +229,7 @@
         💰 펀드 100 · 📈 증권 100 · ⚡ 파생 100 · 🏆 투운사 100 = 400문항 (100% 자체 작성)
         · 펀드 → 완결판 182쪽 [F-XX] p.YY 대조 · 투운사 → 요약집 제1·2·3권(312쪽) 대조
         · 증권 → 완성된 합격요약집 123쪽 · 80코드 [S-XX] p.YY 대조
-        · 파생 → 요약집 준비 중(단원 코드 [D-XX]만 정직 표기 · 가짜 쪽수 0건)
+        · 파생 → 완성된 합격요약집 133쪽 · 79코드 [D-XX] p.YY 대조(SVG 손익도 19종 · 암기코드 100선)
         · 난이도(하·중·상) · 빈출 5단계 별점(★☆☆☆☆~★★★★★) 기본 탑재 · 임의 % 확률 표기 0건
         · 외부 전송 0 · 같은 출처(data/)만 fetch
      ===================================================================== */
@@ -582,13 +587,13 @@
       '</span>';
   }
 
-  /* 요약집 쪽수 배지 — 펀드 [F-XX] p.YY · 투운사 제N권 [C-XX] p.YY · 증권 [S-XX] p.YY · 파생 요약집 준비 중 [D-XX] */
+  /* 요약집 쪽수 배지 — 펀드 [F-XX] p.YY · 투운사 제N권 [C-XX] p.YY · 증권 [S-XX] p.YY · 파생 [D-XX] p.YY */
   function srcBadgeHTML(b) {
     if (b.status === 'ready' && b.page) {
       var volTxt = (b.s === 'cim' && b.vol) ? ('제' + b.vol + '권 ') : '';
       return '<div class="bq-src ready" data-role="src"><span class="bq-src-k">📘 → 요약</span> ' + volTxt + '[' + esc(b.code) + '] p.' + pad2(b.page) + '</div>';
     }
-    return '<div class="bq-src prep" data-role="src"><span class="bq-src-k">📘 요약집 준비 중</span> · [' + esc(b.code) + ']</div>';
+    return '<div class="bq-src" data-role="src"><span class="bq-src-k">📘 [' + esc(b.code) + ']</span></div>';
   }
 
   function blankCardHTML(b, i) {
@@ -2824,7 +2829,7 @@
     } else {
       if (eb) eb.textContent = '📘 합격 요약집 4종 현황';
       if (tt) tt.textContent = '합격 요약집 출간 현황';
-      var a = '<p class="booknote booknote-top" id="bookOvAllNote">현재 <b>3종 출간</b>(펀드 완결판 182쪽 · 투자자산운용사 3과목 3권 312쪽 · 증권 123쪽 · 80코드), 파생은 <b>준비 중</b>입니다. 자격증을 누르면 해당 요약집 안내로 이동합니다.</p><div class="booklist">';
+      var a = '<p class="booknote booknote-top" id="bookOvAllNote">현재 <b>4종 출간</b> — 4대 자격증 합격요약집 전원 출간(총 <b>750쪽</b>): 펀드 완결판 182쪽 · 투자자산운용사 3과목 3권 312쪽 · 증권 123쪽 · 80코드 · 파생 133쪽 · 79코드 · SVG 손익도 19종. 자격증을 누르면 해당 요약집 안내로 이동합니다.</p><div class="booklist">';
       var order = ['fund', 'cim', 'sec', 'der'];
       for (var i = 0; i < order.length; i++) {
         var k = order[i], bi = BOOK_INFO[k], ci = CERT[k];
