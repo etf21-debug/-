@@ -89,7 +89,8 @@
       expLabel: '펀드 응시', expVal: '15,447명', expSub: '2025 PQI 합산',
       rateVal: '34.7%', rateSub: '취득 ÷ 응시 (계산)',
       freeSub: '빈칸 2~3개 · 펀드 단독',
-      paid: '📘 합격 펀드 요약집 + 단원문제 · 📝 실전모의고사 15회'
+      paid: '📘 합격 펀드 요약집 + 단원문제 · 📝 실전모의고사 15회',
+      priceLine: '합격요약집 PDF 19,000원 · 실전모의고사 PDF 29,000원 · 단과 시즌권 49,000원 · 3종 통합 시즌권 99,000원'
     },
     sec: {
       key: 'sec', full: '증권', icon: '📈',
@@ -99,7 +100,8 @@
       expLabel: '증권 응시', expVal: '7,845명', expSub: '2025 PQI 합산',
       rateVal: '38.0%', rateSub: '취득 ÷ 응시 (계산)',
       freeSub: '빈칸 2~3개 · 증권 단독',
-      paid: '📘 합격 증권 요약집 + 단원문제 · 📝 실전모의고사 15회'
+      paid: '📘 합격 증권 요약집 + 단원문제 · 📝 실전모의고사 15회',
+      priceLine: '합격요약집 PDF 19,000원 · 실전모의고사 PDF 29,000원 · 단과 시즌권 49,000원 · 3종 통합 시즌권 99,000원'
     },
     der: {
       key: 'der', full: '파생', icon: '⚡',
@@ -109,7 +111,8 @@
       expLabel: '파생 응시', expVal: '9,725명', expSub: '2025 PQI 합산',
       rateVal: '33.7%', rateSub: '취득 ÷ 응시 (계산)',
       freeSub: '빈칸 2~3개 · 파생 단독',
-      paid: '📘 합격 파생 요약집 + 단원문제 · 📝 실전모의고사 15회'
+      paid: '📘 합격 파생 요약집 + 단원문제 · 📝 실전모의고사 15회',
+      priceLine: '합격요약집 PDF 19,000원 · 실전모의고사 PDF 29,000원 · 단과 시즌권 49,000원 · 3종 통합 시즌권 99,000원'
     },
     cim: {
       key: 'cim', full: '투자자산운용사', icon: '🏆',
@@ -119,7 +122,8 @@
       expLabel: '투자자산운용사 응시', expVal: '32,297명', expSub: '2025 PQI 합산',
       rateVal: '36.4%', rateSub: '취득 ÷ 응시 (계산)',
       freeSub: '빈칸 2~3개 · 투자자산운용사 단독',
-      paid: '📘 합격 투자자산운용사 요약집 + 단원문제 · 📝 실전모의고사 15회'
+      paid: '📘 합격 투자자산운용사 요약집 + 단원문제 · 📝 실전모의고사 20회',
+      priceLine: '합격요약집 PDF 29,000원 · 실전모의고사 PDF 39,000원 · 단과 시즌권 79,000원'
     }
   };
   var CERT_KEYS = ['fund', 'sec', 'der', 'cim'];
@@ -128,42 +132,30 @@
   var examSelectByKey = null;
   var CERT_DEFAULTS = null;
 
-  /* ---------- ⚡ 3종 바로가기 배너 (📖 용어 · 📘 요약집 · 📝 모의고사 문제집) 메타 (2026-12-26) ---------- */
-  var QUICK_META = {
+  /* ---------- 🏠 첫 화면 3대 강점 카드 · 소형 배너 타일 메타 (2026-12-26 초단순 개편 · 빨간 펜 지시) ----------
+     · 용어 타일 부제 = 선택 자격증명 (전체면 '전체')
+     · 요약집 카드 부제 = 완결판 181쪽 / 투운사 3권 312쪽 / 증권·파생 준비 중
+     · 모의고사 카드 부제 = 펀드 15회 / 투운사 20회 / 증권·파생 준비 중 ------------------------------ */
+  var HOME_META = {
     all: {
-      scope: '전체 4대 자격증',
-      terms: '1,000용어', book: '2종 · 493쪽', mock: '완결 2,500문항',
-      termsAria: '금융용어 사전으로 이동 — 전체 1,000용어',
-      bookAria: '합격 요약집 안내 보기 — 전체 2종 출간',
-      mockAria: '모의고사 문제집 · 문제풀이로 이동 — 무료 체험 60문항'
+      terms: '전체', book: '전체 2종 493쪽', mock: '전체 2,500문항 · 난이도·빈출 배지',
+      blank: '난이도·빈출 배지', predict: '무료 1,000 P · 12문항', exam: '4종 응시·합격률 통계'
     },
     fund: {
-      scope: '💰 펀드',
-      terms: '250용어', book: '완결판 181쪽', mock: '500문항 수록',
-      termsAria: '펀드 금융용어 250용어 사전으로 이동',
-      bookAria: '합격 펀드 요약집 안내 보기 — 완결판 181쪽 출간',
-      mockAria: '펀드 모의고사 문제집 · 무료 체험 15문항 문제풀이로 이동'
+      terms: '펀드', book: '완결판 181쪽', mock: '15회',
+      blank: '15문항 · 난이도·빈출 배지', predict: '3문항 · 무료 1,000 P', exam: '펀드 시험 구조·D-DAY'
     },
     cim: {
-      scope: '🏆 투자자산운용사',
-      terms: '250용어', book: '3권 312쪽', mock: '20회 2,000문항',
-      termsAria: '투자자산운용사 금융용어 250용어 사전으로 이동',
-      bookAria: '합격 투자자산운용사 요약집 안내 보기 — 3과목 분책 세트 3권 총 312쪽 출간',
-      mockAria: '투자자산운용사 모의고사 문제집 · 무료 체험 15문항 문제풀이로 이동'
+      terms: '투운사', book: '3권 312쪽', mock: '20회',
+      blank: '15문항 · 난이도·빈출 배지', predict: '3문항 · 무료 1,000 P', exam: '투운사 시험 구조·D-DAY'
     },
     sec: {
-      scope: '📈 증권',
-      terms: '250용어', book: '준비 중', mock: '무료 15문항',
-      termsAria: '증권 금융용어 250용어 사전으로 이동',
-      bookAria: '합격 증권 요약집 안내 보기 — 준비 중',
-      mockAria: '증권 모의고사 문제집 · 무료 체험 15문항 문제풀이로 이동 (정식 모의고사 PDF 준비 중)'
+      terms: '증권', book: '준비 중', mock: '준비 중',
+      blank: '15문항 · 난이도·빈출 배지', predict: '3문항 · 무료 1,000 P', exam: '증권 시험 구조·D-DAY'
     },
     der: {
-      scope: '⚡ 파생',
-      terms: '250용어', book: '준비 중', mock: '무료 15문항',
-      termsAria: '파생 금융용어 250용어 사전으로 이동',
-      bookAria: '합격 파생 요약집 안내 보기 — 준비 중',
-      mockAria: '파생 모의고사 문제집 · 무료 체험 15문항 문제풀이로 이동 (정식 모의고사 PDF 준비 중)'
+      terms: '파생', book: '준비 중', mock: '준비 중',
+      blank: '15문항 · 난이도·빈출 배지', predict: '3문항 · 무료 1,000 P', exam: '파생 시험 구조·D-DAY'
     }
   };
 
@@ -215,8 +207,8 @@
 
   /* 모의고사 문제집 안내 스트립 — 무료 체험 빈칸 패널 상단 (자격증별 정직 표기) */
   var MOCK_STRIP = {
-    all: '투자자산운용사 실전모의고사 <b>제1~4권 완결 20회 2,000문항</b> · 펀드 <b>완결판 단원 200 + 모의 3회 300 = 500문항</b> 수록 · 증권·파생 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>60문항</b>',
-    fund: '합격 펀드 요약집 완결판 수록 — <b>단원 200 + 모의 3회 300 = 500문항</b> (유료 PDF) · 지금은 무료 체험 빈칸 <b>15문항</b>',
+    all: '투자자산운용사 실전모의고사 <b>제1~4권 완결 20회 2,000문항</b> · 펀드 실전모의고사 <b>제1권(1~5회 · 500문항) 완성 · 제2~3권(6~15회) 제작 중</b> · 증권·파생 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>60문항</b>',
+    fund: '합격 펀드 실전모의고사 — <b>제1권(1~5회 · 500문항) 완성 · 제2~3권(6~15회) 제작 중</b> (유료 PDF) · 지금은 무료 체험 빈칸 <b>15문항</b>',
     cim: '합격 투자자산운용사 실전모의고사 — <b>제1~4권 완결 20회 2,000문항</b> (유료 PDF) · 지금은 무료 체험 빈칸 <b>15문항</b>',
     sec: '합격 증권 실전모의고사 — 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>15문항</b>으로 시작',
     der: '합격 파생 실전모의고사 — 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>15문항</b>으로 시작'
@@ -1455,6 +1447,7 @@
     var x = TERM_BY_ID[id];
     if (!x) return;
     closeTermSheet();
+    if (currentView !== 'learn') openLearn('terms');
     var tab = $('lmTabTerms');
     if (tab && tab.getAttribute('aria-selected') !== 'true') { try { tab.click(); } catch (e) {} }
     ts.shuffle = false; ts.sort = 'subject';
@@ -1569,6 +1562,7 @@
         if (panel) panel.hidden = !on;
       });
       if (focus) { try { tab.focus(); } catch (e) {} }
+      if (currentView === 'learn' && !learnSelecting) onLearnTabChange(tab.id === 'lmTabBlank' ? 'blank' : 'terms');
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { select(t, false); });
@@ -1792,10 +1786,14 @@
   var KEY_OPEN = 'kofia.paid.unlock.v1';
   var SEASON_END = '2027-12-31';
   var PRODUCTS = [
-    { id: 'm1', label: '단과 월간 9,900 (요약집+단원문제)', name: '단과 월간', days: 30 },
-    { id: 'm2', label: '통합 월간 19,900 (요약집+모의고사 15회)', name: '통합 월간', days: 30 },
-    { id: 'se', label: '연 시험 시즌권 69,000', name: '연 시험 시즌권', days: 0, fixed: SEASON_END },
-    { id: 'pdf', label: '합격 요약집+단원문제 PDF 12,900', name: '합격 요약집+단원문제 PDF', days: 30 }
+    { id: 's3s', label: '단과 시즌권 — 펀드·증권·파생 49,000원', name: '단과 시즌권(3종)', days: 0, fixed: SEASON_END },
+    { id: 's4s', label: '단과 시즌권 — 투자자산운용사 79,000원', name: '단과 시즌권(투운사)', days: 0, fixed: SEASON_END },
+    { id: 't3', label: '3종 통합 시즌권 — 펀드·증권·파생 99,000원', name: '3종 통합 시즌권', days: 0, fixed: SEASON_END },
+    { id: 'all', label: '전 4종 올인원 시즌권 149,000원', name: '전 4종 올인원 시즌권', days: 0, fixed: SEASON_END },
+    { id: 'pdf_b3', label: '합격요약집 PDF — 펀드·증권·파생 19,000원', name: '합격요약집 PDF(3종)', days: 30 },
+    { id: 'pdf_m3', label: '실전모의고사 PDF — 펀드·증권·파생 29,000원', name: '실전모의고사 PDF(3종)', days: 30 },
+    { id: 'pdf_b4', label: '합격요약집 PDF — 투자자산운용사 29,000원', name: '합격요약집 PDF(투운사)', days: 30 },
+    { id: 'pdf_m4', label: '실전모의고사 PDF — 투자자산운용사 39,000원', name: '실전모의고사 PDF(투운사)', days: 30 }
   ];
   var admOn = false, admFails = 0, admLockUntil = 0;
   var custExpireTouched = false, codeExpireTouched = false;
@@ -2350,7 +2348,7 @@
   function paidConfirmText() {
     return [
       '[금융자격증 PASS] 입금 확인 요청',
-      '· 상품 : (예: 통합 월간 19,900원)',
+      '· 상품 : (예: 단과 시즌권 49,000원 · 3종 통합 시즌권 99,000원 · 전 4종 올인원 시즌권 149,000원)',
       '· 입금자명 : (수험생 본인 이름)',
       '· 입금일 : ' + kstToday(),
       '· 입금 계좌 : 신한은행 110-554-361994 (예금주 유옥)',
@@ -2360,12 +2358,16 @@
     ].join('\n');
   }
   function initCopyButtons() {
-    var acct = $('paidAcctCopy');
-    if (acct) acct.addEventListener('click', function () {
-      copyText(acct.getAttribute('data-sup-copy') || '110-554-361994', function (ok) {
-        toast(ok ? '📋 계좌번호 복사 완료 — 신한은행 110-554-361994 (예금주 유옥)' : '⚠️ 복사가 막혔습니다 — 길게 눌러 복사해 주세요', 3000);
-      });
-    });
+    var accts = document.querySelectorAll('[data-sup-copy]');
+    for (var ai = 0; ai < accts.length; ai++) {
+      (function (acct) {
+        acct.addEventListener('click', function () {
+          copyText(acct.getAttribute('data-sup-copy') || '110-554-361994', function (ok) {
+            toast(ok ? '📋 계좌번호 복사 완료 — 신한은행 110-554-361994 (예금주 유옥)' : '⚠️ 복사가 막혔습니다 — 길게 눌러 복사해 주세요', 3000);
+          });
+        });
+      })(accts[ai]);
+    }
     var cf = $('paidConfirmCopy');
     if (cf) cf.addEventListener('click', function () {
       copyText(paidConfirmText(), function (ok) {
@@ -2492,7 +2494,7 @@
       if ($('predictSub')) $('predictSub').textContent = c.icon + ' ' + c.full + ' 3문항 집중 · 무료 가상 포인트 1,000 P · 현금화·환전 없는 순수 학습용';
       if (pn) {
         pn.hidden = false;
-        pn.innerHTML = '🎯 <b>' + c.full + ' 독립 학습 모드</b> — 무료: 빈칸 암기노트 <b>15문항</b> · 금융용어 <b>250용어</b> · 예측 보드 <b>3문항</b> / 유료: ' + c.paid + ' · 단과 월간 9,900원 · 통합 월간 19,900원(4개 자격 전체)';
+        pn.innerHTML = '🎯 <b>' + c.full + ' 독립 학습 모드</b> — 무료: 빈칸 암기노트 <b>15문항</b> · 금융용어 <b>250용어</b> · 예측 보드 <b>3문항</b> / 유료: ' + c.paid + ' · ' + c.priceLine + ' · 전 4종 올인원 시즌권 149,000원';
       }
       if (scopeT) { scopeT.hidden = false; scopeT.textContent = '🔒 ' + c.full + ' 전용 · 250용어'; }
       if (scopeB) { scopeB.hidden = false; scopeB.textContent = '🔒 ' + c.full + ' 전용 · 15문항'; }
@@ -2633,17 +2635,20 @@
         · 모의고사 → 무료 체험 빈칸 암기노트 탭 활성화 + 스크롤 (#mockStrip 정직 안내)
      ===================================================================== */
   function applyQuickLabels(c) {
-    var k = (c && QUICK_META[c.key]) ? c.key : 'all';
-    var q = QUICK_META[k];
-    var sc = $('certQuickScope'), ts = $('certQTermsSub'), bs = $('certQBookSub'), ms = $('certQMockSub');
-    if (sc) sc.textContent = q.scope;
+    var k = (c && HOME_META[c.key]) ? c.key : 'all';
+    var q = HOME_META[k];
+    var ts = $('tileTermsSub'), bs = $('strBookSub'), ms = $('strMockSub');
+    var bl = $('tileBlankSub'), pr = $('tilePredictSub'), ex = $('tileExamSub');
     if (ts) ts.textContent = q.terms;
     if (bs) bs.textContent = q.book;
     if (ms) ms.textContent = q.mock;
-    var bt = $('certQTerms'), bb = $('certQBook'), bm = $('certQMock');
-    if (bt) bt.setAttribute('aria-label', q.termsAria);
-    if (bb) { bb.setAttribute('aria-label', q.bookAria); bb.setAttribute('data-state', (k === 'sec' || k === 'der') ? 'prep' : 'out'); }
-    if (bm) bm.setAttribute('aria-label', q.mockAria);
+    if (bl) bl.textContent = q.blank;
+    if (pr) pr.textContent = q.predict;
+    if (ex) ex.textContent = q.exam;
+    var b1 = $('strBtnBook'), b2 = $('strBtnMock'), b3 = $('strBtnPaid');
+    if (b1) b1.setAttribute('aria-label', '합격요약집 — ' + q.book + ' · 상세 구성 보기');
+    if (b2) b2.setAttribute('aria-label', '합격 실전모의고사 — ' + q.mock + ' · 무료 체험으로 이동');
+    if (b3) b3.setAttribute('aria-label', '구독서비스 — 요약집 · 모의고사 · 시즌권 (1회 결제) · 가격표 보기');
   }
 
   function bookRowsHtml(rows) {
@@ -2710,34 +2715,21 @@
   }
   function goQuick(kind) {
     if (kind === 'terms') {
-      selectLearnTab('lmTabTerms');
-      var sec = $('termsSec');
-      if (sec) { try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { sec.scrollIntoView(); } flashSec(sec); }
+      openLearn('terms', { push: true });
       toast('📖 ' + (certMode ? CERT[certMode].full + ' 250용어' : '금융용어 1,000용어') + ' 사전으로 이동');
     } else if (kind === 'mock') {
-      selectLearnTab('lmTabBlank');
-      var lm = $('learnModes');
-      if (lm) { try { lm.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { lm.scrollIntoView(); } }
-      flashSec($('mockStrip'));
+      openLearn('blank', { push: true });
       toast('📝 ' + (certMode ? CERT[certMode].full + ' 무료 체험 15문항' : '무료 체험 빈칸 60문항') + ' 문제풀이로 이동');
     } else if (kind === 'book') {
       openBookOv();
     }
   }
   function goPaidPlans() {
-    var el = $('paidPlans');
-    var fold = $('paidUnlockFold');
-    if (fold) fold.open = true;
-    if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); } flashSec(el); }
+    openView('paid', { push: true, fold: true });
   }
 
   function initQuickNav() {
-    var btns = document.querySelectorAll('#certQuick .certq-btn');
-    for (var i = 0; i < btns.length; i++) {
-      (function (b) {
-        b.addEventListener('click', function () { goQuick(b.getAttribute('data-quick')); });
-      })(btns[i]);
-    }
+    /* 3종 바로가기(용어·요약집·모의고사)는 2026-12-26 첫 화면 개편 후 3대 강점 카드·소형 타일·#bookOv 모달이 담당 */
     var ov = $('bookOv');
     if (ov) {
       ov.addEventListener('click', function (e) {
@@ -2761,6 +2753,210 @@
   }
 
   /* =====================================================================
+     ⑫ 🏠 첫 화면 초단순 뷰 전환 (2026-12-26)
+        · 홈(#homeView): 자격증 4버튼 + 3대 강점 큰 카드(요약집·실전모의고사·구독서비스) + 소형 배너 타일
+        · 상세(#detailView · 상단 ← 홈으로): dv-learn(용어·빈칸·약점 진단) · dv-exam(시험 안내·D-DAY·통계)
+          · dv-predict(예측 보드) · dv-paid(구독서비스 가격표·계좌) · dv-notice(독립 제작 고지)
+        · 기존 딥링크(#termsSec · #blankNote · #examTabs · #predictBoard · #paidPlans · #copyNotice)
+          는 해당 상세 화면을 바로 엽니다. · #cert-* / #tab-* 딥링크는 그대로 동작.
+     ===================================================================== */
+  var VIEW_META = {
+    learn:   { anchor: '#termsSec',     title: '📖 금융용어 사전 · 터치 카드' },
+    exam:    { anchor: '#examTabs',     title: '📚 4종 시험 안내 · D-DAY · 통계' },
+    predict: { anchor: '#predictBoard', title: '🎯 2027 출제 확률 예측 보드' },
+    paid:    { anchor: '#paidPlans',    title: '💎 구독서비스 · 가격표 · 계좌' },
+    notice:  { anchor: '#copyNotice',   title: '⚖️ 저작권 및 출처 고지' }
+  };
+  var LEARN_TITLES = {
+    terms: '📖 금융용어 사전 · 터치 카드',
+    blank: '📝 무료 체험 빈칸 · 합격 실전모의고사',
+    diag:  '📊 과목별 약점 진단 · 오답 복습'
+  };
+  /* 해시(기존 앵커 id) → 상세 화면 매핑 */
+  var ANCHOR_VIEW = {
+    termsSec: { view: 'learn', tab: 'terms', hash: '#termsSec' },
+    learnModes: { view: 'learn', tab: 'terms', hash: '#termsSec' },
+    termsPanel: { view: 'learn', tab: 'terms', hash: '#termsSec' },
+    blankNote: { view: 'learn', tab: 'blank', hash: '#blankNote' },
+    blankPanel: { view: 'learn', tab: 'blank', hash: '#blankNote' },
+    mockStrip: { view: 'learn', tab: 'blank', hash: '#blankNote' },
+    diagCard: { view: 'learn', tab: 'diag', hash: '#blankNote' },
+    examTabs: { view: 'exam', hash: '#examTabs' },
+    goalSec: { view: 'exam', hash: '#examTabs' },
+    predictBoard: { view: 'predict', hash: '#predictBoard' },
+    paidPlans: { view: 'paid', hash: '#paidPlans' },
+    paidUnlockFold: { view: 'paid', hash: '#paidPlans', fold: true },
+    paidUnlockedBox: { view: 'paid', hash: '#paidPlans', fold: true },
+    copyNotice: { view: 'notice', hash: '#copyNotice' }
+  };
+  var currentView = null;   /* null = 홈 | 'learn' | 'exam' | 'predict' | 'paid' | 'notice' */
+  var learnSelecting = false;   /* openLearn 이 프로그램적으로 탭을 바꾸는 동안 콜백 억제 */
+
+  function setViewHash(hash) {
+    try { history.replaceState(null, '', location.pathname + location.search + (hash || '')); } catch (e) {}
+  }
+  function pushViewHash(hash) {
+    try { history.pushState({ kv: hash || '' }, '', location.pathname + location.search + (hash || '')); }
+    catch (e) { try { if (hash) location.hash = hash; } catch (e2) {} }
+  }
+  function scrollTopNow() { try { window.scrollTo(0, 0); } catch (e) {} }
+  function scrollToEl(elOrId) {
+    var el = typeof elOrId === 'string' ? $(elOrId) : elOrId;
+    if (!el) { scrollTopNow(); return; }
+    try { el.scrollIntoView({ block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
+
+  function openView(name, opts) {
+    opts = opts || {};
+    var meta = VIEW_META[name];
+    var home = $('homeView'), det = $('detailView');
+    if (!meta || !home || !det) return;
+    currentView = name;
+    home.hidden = true;
+    det.hidden = false;
+    var dvs = document.querySelectorAll('#detailView .dv');
+    for (var i = 0; i < dvs.length; i++) dvs[i].hidden = dvs[i].getAttribute('data-dv') !== name;
+    if ($('dvTitle')) $('dvTitle').textContent = opts.title || meta.title;
+    var hash = opts.hash || meta.anchor;
+    if (opts.push) pushViewHash(hash); else setViewHash(hash);
+    if (opts.fold && $('paidUnlockFold')) $('paidUnlockFold').open = true;
+    if (opts.scrollTo) {
+      (function (target, flash) {
+        window.setTimeout(function () {
+          scrollToEl(target);
+          if (flash) flashSec(typeof flash === 'string' ? $(flash) : flash);
+        }, 30);
+      })(opts.scrollTo, opts.flash);
+    } else {
+      scrollTopNow();
+    }
+    var back = $('dvBack');
+    if (back) { try { back.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function goHome(opts) {
+    opts = opts || {};
+    var home = $('homeView'), det = $('detailView');
+    if (!home || !det) return;
+    currentView = null;
+    det.hidden = true;
+    home.hidden = false;
+    if (!opts.noHash) {
+      try { history.pushState({ kv: '' }, '', location.pathname + location.search); } catch (e) {}
+    }
+    scrollTopNow();
+  }
+
+  function openLearn(tab, opts) {
+    opts = opts || {};
+    var t = (tab === 'blank' || tab === 'diag') ? 'blank' : 'terms';
+    var title = LEARN_TITLES[tab] || LEARN_TITLES[t];
+    var hash = t === 'blank' ? '#blankNote' : '#termsSec';
+    learnSelecting = true;
+    selectLearnTab(t === 'blank' ? 'lmTabBlank' : 'lmTabTerms');
+    learnSelecting = false;
+    var o = { title: title, hash: hash, push: !!opts.push };
+    if (tab === 'diag') { o.scrollTo = 'diagCard'; o.flash = 'diagCard'; }
+    else if (tab === 'blank') { o.scrollTo = 'learnModes'; o.flash = 'mockStrip'; }
+    openView('learn', o);
+  }
+
+  function onLearnTabChange(tabId) {
+    if ($('dvTitle')) $('dvTitle').textContent = LEARN_TITLES[tabId] || LEARN_TITLES.terms;
+    setViewHash(tabId === 'blank' ? '#blankNote' : '#termsSec');
+  }
+
+  function routeAnchor(id) {
+    if (ANCHOR_VIEW[id]) {
+      var a = ANCHOR_VIEW[id];
+      if (a.view === 'learn') openLearn(a.tab || 'terms', { push: true });
+      else openView(a.view, { push: true, fold: !!a.fold });
+      return true;
+    }
+    if (id === 'groupInquiry' || id === 'groupBannerBtn') { openGroupInq(); return true; }
+    return false;
+  }
+
+  /* 해시 → 화면 (로드·hashchange·popstate 공용 · 히스토리 추가 없음) */
+  function routeFromHash() {
+    var h = location.hash || '';
+    var ck = parseCertHash(h);
+    if (ck) {
+      if (ck !== certMode) setCertMode(ck, { noHash: true });
+      if (currentView) goHome({ noHash: true });
+      return;
+    }
+    var tk = parseTabHash(h);
+    if (tk) {
+      if (certMode) { if (tk !== certMode) setCertMode(tk, { noHash: true }); }
+      else if (examSelectByKey) examSelectByKey(tk);
+      if (currentView) goHome({ noHash: true });
+      return;
+    }
+    var id = h.replace(/^#/, '');
+    if (id === 'groupInquiry') { openGroupInq(); if (currentView) goHome({ noHash: true }); return; }
+    if (id && ANCHOR_VIEW[id]) {
+      var a = ANCHOR_VIEW[id];
+      if (a.view === 'learn') openLearn(a.tab || 'terms');
+      else openView(a.view, { fold: !!a.fold });
+      return;
+    }
+    if (currentView) goHome({ noHash: true });
+  }
+
+  function initHomeViews() {
+    var back = $('dvBack');
+    if (back) back.addEventListener('click', function () { goHome(); });
+    var brand = $('brandHome');
+    if (brand) brand.addEventListener('click', function (e) { e.preventDefault(); if (currentView) goHome(); else scrollTopNow(); });
+    /* 🔥 3대 강점 주력 카드 */
+    var bBook = $('strBtnBook'), bMock = $('strBtnMock'), bPaid = $('strBtnPaid');
+    if (bBook) bBook.addEventListener('click', function () { openBookOv(); });
+    if (bMock) bMock.addEventListener('click', function () { goQuick('mock'); });
+    if (bPaid) bPaid.addEventListener('click', function () { goPaidPlans(); });
+    /* 🧩 소형 배너 타일 — 누르면 상세 화면 (그룹 문의 타일 #groupBannerBtn 은 initGroupInquiry 가 연결) */
+    var tiles = document.querySelectorAll('#homeTiles .tile[data-tile]');
+    for (var i = 0; i < tiles.length; i++) {
+      (function (t) {
+        var k = t.getAttribute('data-tile');
+        if (k === 'group') return;
+        t.addEventListener('click', function () {
+          if (k === 'terms') openLearn('terms', { push: true });
+          else if (k === 'blank') openLearn('blank', { push: true });
+          else if (k === 'diag') openLearn('diag', { push: true });
+          else if (k === 'predict') openView('predict', { push: true });
+          else if (k === 'exam') openView('exam', { push: true });
+          else if (k === 'notice') openView('notice', { push: true });
+        });
+      })(tiles[i]);
+    }
+    /* 내부 앵커 클릭 → 상세 화면 전환 (상세 안의 히어로 CTA · mockStrip 유료 안내 링크 등) */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var id = href.replace(/^#/, '');
+      if (!id) return;
+      if (ANCHOR_VIEW[id] || id === 'groupInquiry') {
+        e.preventDefault();
+        routeAnchor(id);
+      }
+    });
+    /* 상단 고정 도크(계좌 바 + 브랜드 바) 실제 높이를 CSS 변수로 — dvbar·탭 sticky 오프셋 정확히 */
+    var syncDockH = function () {
+      var tb = document.querySelector('.topbar');
+      if (tb) document.documentElement.style.setProperty('--topdock-h', Math.round(tb.getBoundingClientRect().height) + 'px');
+    };
+    syncDockH();
+    window.addEventListener('resize', syncDockH);
+    window.addEventListener('load', syncDockH);
+    window.addEventListener('hashchange', routeFromHash);
+    window.addEventListener('popstate', routeFromHash);
+    applyQuickLabels(certMode ? CERT[certMode] : null);
+    routeFromHash();
+  }
+
+  /* =====================================================================
      INIT
      ===================================================================== */
   function init() {
@@ -2776,6 +2972,7 @@
     initPredict();
     initAdmin();
     initCopyButtons();
+    initHomeViews();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

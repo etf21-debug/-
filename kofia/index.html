@@ -31,596 +31,714 @@
 <meta name="twitter:title" content="금융자격증 PASS — 펀드·증권·파생·투자자산운용사">
 <meta name="twitter:description" content="2025 PQI 공식 통계 · 무료 빈칸 암기노트 60문항 · 과목별 약점 진단 · 2027 예측 보드.">
 <meta name="twitter:image" content="https://wangpro.kr/pass/og-image.png">
-<link rel="stylesheet" href="style.css?v=20261226c">
-<script src="app.js?v=20261226c" defer></script>
+<link rel="stylesheet" href="style.css?v=20261226e">
+<script src="app.js?v=20261226e" defer></script>
 </head>
 <body>
 
 <header class="topbar">
-  <img class="seal-logo" src="/pass/icons/icon-192.png" width="42" height="42" alt="금융자격증 PASS 로고">
-  <div>
-    <div class="brand-title">금융자격증 <b>PASS</b></div>
-    <div class="brand-sub">펀드 · 증권 · 파생 · 투자자산운용사</div>
+  <!-- 📌 계좌번호 상단 고정 바 (2026-12-26 빨간 펜 지시 — 얇은 1줄 · 1탭 복사) -->
+  <div class="acctbar" id="acctTopBar" role="region" aria-label="입금 계좌 — 신한은행 110-554-361994 (예금주 유옥)">
+    <span class="acctbar-k" aria-hidden="true">💳</span>
+    <span class="acctbar-bank">신한은행</span>
+    <b class="acctbar-num">110-554-361994</b>
+    <span class="acctbar-holder">(예금주 유옥)</span>
+    <button type="button" class="acctbar-copy" id="topAcctCopy" data-sup-copy="110-554-361994" aria-label="신한은행 계좌번호 110-554-361994 복사">📋 복사</button>
   </div>
-  <span class="spacer"></span>
-  <a class="top-chip top-chip-link" href="#paidPlans" aria-label="금융자격증 PASS 유료 구독 가격표로 이동">💎 유료 구독</a>
-  <a class="top-chip top-chip-link" href="#termsSec" aria-label="금융용어 사전으로 이동">📖 금융용어 사전</a>
+  <div class="topbar-row">
+    <a class="brand" id="brandHome" href="./" aria-label="금융자격증 PASS 첫 화면으로">
+      <img class="seal-logo" src="/pass/icons/icon-192.png" width="36" height="36" alt="금융자격증 PASS 로고">
+      <span class="brand-tx">
+        <span class="brand-title">금융자격증 <b>PASS</b></span>
+        <span class="brand-sub">펀드 · 증권 · 파생 · 투자자산운용사</span>
+      </span>
+    </a>
+  </div>
 </header>
 
 <main class="wrap" id="top">
 
-  <!-- ================= 히어로 ================= -->
-  <section class="hero" aria-labelledby="heroTitle">
-    <div class="hero-glow" aria-hidden="true"></div>
+  <!-- ================= 🏠 첫 화면 (초단순) — 자격증 4버튼 · 3대 강점 큰 카드 · 소형 배너 타일 ================= -->
+  <div id="homeView" class="home">
 
-    <!-- ══════════ 🎯 4대 자격증 배너 — 누르면 해당 자격증 독립 학습 모드로 전환 ══════════ -->
-    <div class="certbn" id="certBn" role="group" aria-label="4대 자격증 독립 학습 모드 선택">
-      <p class="certbn-cap"><span aria-hidden="true">🎯</span> 자격증을 누르면 <b>독립 학습 모드</b>로 바로 시작합니다</p>
-      <div class="certbn-grid">
-        <button type="button" class="certbn-btn" id="certBtn-fund" data-cert="fund" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">💰</span><b class="certbn-nm">펀드</b></span><span class="certbn-sub">250용어 · 15문항</span><span class="certbn-chk" aria-hidden="true">✓</span></button>
-        <button type="button" class="certbn-btn" id="certBtn-sec" data-cert="sec" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">📈</span><b class="certbn-nm">증권</b></span><span class="certbn-sub">250용어 · 15문항</span><span class="certbn-chk" aria-hidden="true">✓</span></button>
-        <button type="button" class="certbn-btn" id="certBtn-der" data-cert="der" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">⚡</span><b class="certbn-nm">파생</b></span><span class="certbn-sub">250용어 · 15문항</span><span class="certbn-chk" aria-hidden="true">✓</span></button>
-        <button type="button" class="certbn-btn" id="certBtn-cim" data-cert="cim" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">🏆</span><b class="certbn-nm">투자자산운용사</b></span><span class="certbn-sub">250용어 · 15문항</span><span class="certbn-chk" aria-hidden="true">✓</span></button>
-      </div>
+    <section class="home-hero" aria-label="자격증 선택과 3대 강점">
 
-      <!-- ══ ⚡ 3종 바로가기 배너 — 📖 용어 · 📘 요약집 · 📝 모의고사 문제집 (전체 보기·독립 모드 모두 표시) ══ -->
-      <div class="certq" id="certQuick" role="group" aria-label="3종 바로가기 — 용어 사전 · 요약집 · 모의고사 문제집">
-        <p class="certq-cap"><span aria-hidden="true">⚡</span> 3종 바로가기 · <b id="certQuickScope">전체 4대 자격증</b></p>
-        <div class="certq-grid">
-          <button type="button" class="certq-btn" id="certQTerms" data-quick="terms" aria-controls="termsSec" aria-label="금융용어 사전으로 이동 — 전체 1,000용어"><span class="certq-top"><span class="certq-ico" aria-hidden="true">📖</span><b class="certq-nm">용어</b><span class="certq-go" aria-hidden="true">›</span></span><span class="certq-sub" id="certQTermsSub">1,000용어</span></button>
-          <button type="button" class="certq-btn" id="certQBook" data-quick="book" aria-haspopup="dialog" aria-controls="bookOv" aria-label="합격 요약집 안내 보기 — 전체 2종 출간"><span class="certq-top"><span class="certq-ico" aria-hidden="true">📘</span><b class="certq-nm">요약집</b><span class="certq-go" aria-hidden="true">›</span></span><span class="certq-sub" id="certQBookSub">2종 · 493쪽</span></button>
-          <button type="button" class="certq-btn" id="certQMock" data-quick="mock" aria-controls="blankPanel" aria-label="모의고사 문제집 · 문제풀이로 이동 — 무료 체험 60문항"><span class="certq-top"><span class="certq-ico" aria-hidden="true">📝</span><b class="certq-nm">모의고사</b><span class="certq-go" aria-hidden="true">›</span></span><span class="certq-sub" id="certQMockSub">완결 2,500문항</span></button>
+      <!-- ══════════ 🎯 4대 자격증 — 2×2 컴팩트 4버튼 (부제 '클릭' 통일 · ✓ 원형 배지 겹침 0) ══════════ -->
+      <div class="certbn certbn-home" id="certBn" role="group" aria-label="4대 자격증 독립 학습 모드 선택">
+        <p class="certbn-cap"><span aria-hidden="true">🎯</span> 자격증을 누르면 <b>그 자격증만</b> 집중 학습</p>
+        <div class="certbn-grid">
+          <button type="button" class="certbn-btn" id="certBtn-fund" data-cert="fund" aria-pressed="false" aria-label="펀드 독립 학습 모드"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">💰</span><b class="certbn-nm">펀드</b></span><span class="certbn-sub">클릭</span><span class="certbn-chk" aria-hidden="true">✓</span></button>
+          <button type="button" class="certbn-btn" id="certBtn-sec" data-cert="sec" aria-pressed="false" aria-label="증권 독립 학습 모드"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">📈</span><b class="certbn-nm">증권</b></span><span class="certbn-sub">클릭</span><span class="certbn-chk" aria-hidden="true">✓</span></button>
+          <button type="button" class="certbn-btn" id="certBtn-der" data-cert="der" aria-pressed="false" aria-label="파생 독립 학습 모드"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">⚡</span><b class="certbn-nm">파생</b></span><span class="certbn-sub">클릭</span><span class="certbn-chk" aria-hidden="true">✓</span></button>
+          <button type="button" class="certbn-btn" id="certBtn-cim" data-cert="cim" aria-pressed="false" aria-label="투자자산운용사 독립 학습 모드"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">🏆</span><b class="certbn-nm">투자자산운용사</b></span><span class="certbn-sub">클릭</span><span class="certbn-chk" aria-hidden="true">✓</span></button>
         </div>
       </div>
 
-      <div class="certbn-tools" id="certBnTools" hidden>
-        <span class="certbn-now" id="certNowTxt"></span>
-        <button type="button" class="certbn-mini certbn-all" id="certAllBtn">← 전체 4대 자격증 보기</button>
-        <button type="button" class="certbn-mini" id="certCopyBtn">🔗 링크 복사</button>
-      </div>
-    </div>
-
-    <p class="eyebrow">PASS · 합격 시리즈 · AI 스마트</p>
-    <h1 class="hero-title" id="heroTitle">금융자격증 <span>PASS</span></h1>
-    <p class="hero-sub" id="heroSub">펀드 · 증권 · 파생 · 투자자산운용사</p>
-    <div class="hero-badges">
-      <span class="hbadge hbadge-gold">AI 출제예측 · 빈칸암기</span>
-      <span class="hbadge">문제 중심 학습</span>
-      <span class="hbadge">과목별 약점 진단</span>
-      <span class="hbadge" id="heroBadgeFree">무료 체험 60문항</span>
-    </div>
-    <p class="hero-lead" id="heroLead">금융투자협회(KOFIA) <b>펀드 · 증권 · 파생 · 투자자산운용사</b> 4대 자격시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>와 시험 구조, <b>금융용어 사전 1,000용어 터치 카드</b>, <b>100% 자체 제작 빈칸 암기노트 60문항</b>, <b>2027 출제 확률 예측 보드</b>까지 무료로 시작하세요.</p>
-    <div class="hero-cta">
-      <a class="cta cta-gold" id="heroStartBtn" href="#blankNote">📝 문제 풀기 시작</a>
-      <a class="cta" id="heroTermsBtn" href="#termsSec">📖 금융용어 사전</a>
-      <a class="cta" id="heroPredictBtn" href="#predictBoard">🎯 2027 예측 보드</a>
-      <a class="cta cta-ghost" href="#examTabs">📚 4종 시험 안내</a>
-    </div>
-    <p class="hero-copy-note">※ 본 서비스의 모든 문제·빈칸·해설은 공개 법령과 일반 금융이론을 바탕으로 100% 자체 제작했으며, 한국금융투자협회 공식 교재·시험 문제와 무관합니다.</p>
-    <div class="hero-stats">
-      <div class="hs" data-hs="exp"><span data-hs-l>4개 자격 응시</span><b data-hs-v>65,314명</b><small data-hs-s>2025 PQI 합산</small></div>
-      <div class="hs" data-hs="rate"><span data-hs-l>평균 합격률</span><b data-hs-v>35.8%</b><small data-hs-s>취득 ÷ 응시 (계산)</small></div>
-      <div class="hs" data-hs="free"><span data-hs-l>무료 체험</span><b data-hs-v>60문항</b><small data-hs-s>빈칸 2~3개 · 과목별 15</small></div>
-      <div class="hs" data-hs="pred"><span data-hs-l>2027 예측</span><b data-hs-v>1,000 P</b><small data-hs-s>무료 가상 포인트</small></div>
-    </div>
-  </section>
-
-  <!-- ================= 🏢 금융권 지점·연수팀 단체(10인+) 문의 배너 ================= -->
-  <section class="sec groupbn" id="groupInquiry" aria-label="금융권 지점·연수팀 단체(10인+) 패키지 문의">
-    <button type="button" class="groupbn-btn" id="groupBannerBtn" aria-haspopup="dialog" aria-controls="groupInqOv">
-      <span class="groupbn-ico" aria-hidden="true">🏢</span>
-      <span class="groupbn-txt">
-        <b class="groupbn-title">금융권 지점·연수팀 단체(10인+) 패키지 문의</b>
-        <small class="groupbn-sub">15회/20회 모의고사 · 3과목 요약집 · 전용 코드 일괄 발급 · 웹앱 맞춤 견적 →</small>
-      </span>
-      <span class="groupbn-go" aria-hidden="true">›</span>
-    </button>
-  </section>
-
-  <!-- ================= 4종 자격시험 탭 ================= -->
-  <section class="sec" id="examTabs" aria-labelledby="examTabsTitle">
-    <div class="sec-head">
-      <h2 class="sec-title" id="examTabsTitle">📚 4종 자격시험 한눈에</h2>
-      <p class="sec-sub">2025년 PQI 자격취득현황(한국금융투자협회 입력) · 응시 인원 · 합격률 · 연 시행 횟수 · 시험 구조</p>
-    </div>
-    <div class="tabs" role="tablist" aria-label="금융자격증 4종 자격시험">
-      <button type="button" class="tab on" role="tab" id="tab-fund" aria-selected="true" aria-controls="panel-fund">💰 펀드<small>15,447명</small></button>
-      <button type="button" class="tab" role="tab" id="tab-sec" aria-selected="false" aria-controls="panel-sec" tabindex="-1">📈 증권<small>7,845명</small></button>
-      <button type="button" class="tab" role="tab" id="tab-der" aria-selected="false" aria-controls="panel-der" tabindex="-1">⚡ 파생<small>9,725명</small></button>
-      <button type="button" class="tab" role="tab" id="tab-cim" aria-selected="false" aria-controls="panel-cim" tabindex="-1">🏆 투운사<small>32,297명</small></button>
-    </div>
-
-    <!-- ── 💰 펀드 ── -->
-    <div class="tabpanel" id="panel-fund" role="tabpanel" aria-labelledby="tab-fund" data-subject="fund">
-      <div class="tab-summary">
-        <b>💰 펀드</b> — 펀드투자권유대행인 + 펀드투자권유자문인력 · 2025 PQI 응시 <b>15,447명</b> (5,005 + 10,442) · 취득 5,358명
-      </div>
-      <article class="exam-card">
-        <div class="ec-head">
-          <h3>💰 펀드투자권유대행인 <span class="tag">대행인</span></h3>
-          <span class="ec-rate">합격률 <b>33.39%</b></span>
-        </div>
-        <div class="stat-grid">
-          <div class="sg"><span>2025 응시</span><b>5,005명</b></div>
-          <div class="sg"><span>2025 취득</span><b>1,671명</b></div>
-          <div class="sg"><span>연 시행 횟수</span><b>2회</b></div>
-          <div class="sg"><span>문항 · 시간</span><b>100문항 · 120분</b></div>
-          <div class="sg"><span>합격 기준</span><b>과락 40% · 전체 60%</b></div>
-          <div class="sg"><span>응시료</span><b>50,000원</b></div>
-        </div>
-        <div class="kv-list">
-          <div class="kv"><span class="kv-k">응시 자격</span><div class="kv-v"><b>일반인</b> — 응시자격 제한 없음, 누구나 응시할 수 있습니다.</div></div>
-          <div class="kv"><span class="kv-k">1년 경력자</span><div class="kv-v">대행인 시험은 경력 요건이 없습니다. 다만 투자권유대행인·보험설계사로 1년 이상 종사한 경력은 자문인력 시험의 <b>투자자보호교육 수강 대상</b> 요건이 됩니다.</div></div>
-          <div class="kv"><span class="kv-k">시험 과목</span><div class="kv-v">투자 권유 50문항 (법규 13 · 직무윤리·투자자분쟁예방 14 · 펀드영업실무 8 · 투자권유 15) / 펀드 투자 30문항 (펀드 구성·이해 16 · 펀드평가 4 · 투자관리 10) / 부동산펀드 20문항 (법규 5 · 영업실무 15)</div></div>
-          <div class="kv"><span class="kv-k">대표 출제 영역</span>
-            <div class="kv-v">
-              <div class="bar-row"><span>투자 권유</span><div class="bar"><i style="width:50%"></i></div><b>50문항</b></div>
-              <div class="bar-row"><span>펀드 투자</span><div class="bar"><i style="width:30%"></i></div><b>30문항</b></div>
-              <div class="bar-row"><span>부동산펀드</span><div class="bar"><i style="width:20%"></i></div><b>20문항</b></div>
-            </div>
-          </div>
-        </div>
-        <a class="official-link" href="https://license.kofia.or.kr/" target="_blank" rel="noopener noreferrer">🏛️ 금융투자협회 자격시험센터 공식 안내 ↗</a>
-      </article>
-      <article class="exam-card">
-        <div class="ec-head">
-          <h3>💰 펀드투자권유자문인력 <span class="tag alt">자문인력</span></h3>
-          <span class="ec-rate">합격률 <b>35.31%</b></span>
-        </div>
-        <div class="stat-grid">
-          <div class="sg"><span>2025 응시</span><b>10,442명</b></div>
-          <div class="sg"><span>2025 취득</span><b>3,687명</b></div>
-          <div class="sg"><span>연 시행 횟수</span><b>3회</b></div>
-          <div class="sg"><span>문항 · 시간</span><b>100문항 · 120분</b></div>
-          <div class="sg"><span>합격 기준</span><b>과락 50% · 전체 70%</b></div>
-          <div class="sg"><span>응시료</span><b>50,000원 + 교육 별도</b></div>
-        </div>
-        <div class="kv-list">
-          <div class="kv"><span class="kv-k">응시 자격</span><div class="kv-v"><b>일반인</b> — 시험 전 관련 <b>투자자보호교육 이수 필수</b>. 교육 수강 대상이 아닌 일반인은 접수할 수 없습니다.</div></div>
-          <div class="kv"><span class="kv-k">1년 경력자</span><div class="kv-v">금융투자회사 등에서 <b>1년 이상 재직</b>(퇴직 포함), 투자권유대행인·보험설계사로 <b>1년 이상 종사</b>, 공무원 등은 투자자보호교육 수강 대상입니다.</div></div>
-          <div class="kv"><span class="kv-k">시험 과목</span><div class="kv-v">펀드일반 60문항 (법규 13 · 직무윤리 15 · 펀드영업실무 8 · 펀드 구성·이해 16 · 펀드 운용 4 · 펀드 평가 4) / 파생상품펀드 25문항 (법규 7 · 영업 8 · 투자·리스크관리 10) / 부동산펀드 15문항 (법규 5 · 영업실무 10)</div></div>
-          <div class="kv"><span class="kv-k">대표 출제 영역</span>
-            <div class="kv-v">
-              <div class="bar-row"><span>펀드일반</span><div class="bar"><i style="width:60%"></i></div><b>60문항</b></div>
-              <div class="bar-row"><span>파생상품펀드</span><div class="bar"><i style="width:25%"></i></div><b>25문항</b></div>
-              <div class="bar-row"><span>부동산펀드</span><div class="bar"><i style="width:15%"></i></div><b>15문항</b></div>
-            </div>
-          </div>
-        </div>
-        <a class="official-link" href="https://license.kofia.or.kr/" target="_blank" rel="noopener noreferrer">🏛️ 금융투자협회 자격시험센터 공식 안내 ↗</a>
-      </article>
-      <p class="src-note">출처 · 2025년 자격취득현황: 민간자격정보서비스(PQI) — 한국금융투자협회 입력값. 시험 구조·일정·응시료는 협회 공고 기준이며 변경될 수 있습니다.</p>
-    </div>
-
-    <!-- ── 📈 증권 ── -->
-    <div class="tabpanel" id="panel-sec" role="tabpanel" aria-labelledby="tab-sec" data-subject="sec" hidden>
-      <div class="tab-summary">
-        <b>📈 증권</b> — 증권투자권유대행인 + 증권투자권유자문인력 · 2025 PQI 응시 <b>7,845명</b> (2,429 + 5,416) · 취득 2,982명
-      </div>
-      <article class="exam-card">
-        <div class="ec-head">
-          <h3>📈 증권투자권유대행인 <span class="tag">대행인</span></h3>
-          <span class="ec-rate">합격률 <b>33.92%</b></span>
-        </div>
-        <div class="stat-grid">
-          <div class="sg"><span>2025 응시</span><b>2,429명</b></div>
-          <div class="sg"><span>2025 취득</span><b>824명</b></div>
-          <div class="sg"><span>연 시행 횟수</span><b>2회</b></div>
-          <div class="sg"><span>문항 · 시간</span><b>100문항 · 120분</b></div>
-          <div class="sg"><span>합격 기준</span><b>과락 40% · 전체 60%</b></div>
-          <div class="sg"><span>응시료</span><b>50,000원</b></div>
-        </div>
-        <div class="kv-list">
-          <div class="kv"><span class="kv-k">응시 자격</span><div class="kv-v"><b>일반인</b> — 응시자격 제한 없음, 누구나 응시할 수 있습니다.</div></div>
-          <div class="kv"><span class="kv-k">1년 경력자</span><div class="kv-v">대행인 시험은 경력 요건이 없습니다. 투자권유대행인·보험설계사 1년 이상 경력은 자문인력 시험의 투자자보호교육 수강 대상 요건이 됩니다.</div></div>
-          <div class="kv"><span class="kv-k">시험 과목</span><div class="kv-v">증권분석 및 증권시장 30문항 (경기분석 4 · 기본적 분석 3 · 기술적 분석 3 · 유가증권시장 8 · 코스닥시장 3 · 채권시장 7 · 기타 2) / 금융상품 및 윤리 50문항 (금융상품분석·투자전략 23 · 투자권유 및 고객관리 12 · 직무윤리 15) / 법규 및 규정 20문항</div></div>
-          <div class="kv"><span class="kv-k">대표 출제 영역</span>
-            <div class="kv-v">
-              <div class="bar-row"><span>금융상품 및 윤리</span><div class="bar"><i style="width:50%"></i></div><b>50문항</b></div>
-              <div class="bar-row"><span>증권분석·증권시장</span><div class="bar"><i style="width:30%"></i></div><b>30문항</b></div>
-              <div class="bar-row"><span>법규 및 규정</span><div class="bar"><i style="width:20%"></i></div><b>20문항</b></div>
-            </div>
-          </div>
-        </div>
-        <a class="official-link" href="https://license.kofia.or.kr/" target="_blank" rel="noopener noreferrer">🏛️ 금융투자협회 자격시험센터 공식 안내 ↗</a>
-      </article>
-      <article class="exam-card">
-        <div class="ec-head">
-          <h3>📈 증권투자권유자문인력 <span class="tag alt">자문인력</span></h3>
-          <span class="ec-rate">합격률 <b>39.84%</b></span>
-        </div>
-        <div class="stat-grid">
-          <div class="sg"><span>2025 응시</span><b>5,416명</b></div>
-          <div class="sg"><span>2025 취득</span><b>2,158명</b></div>
-          <div class="sg"><span>연 시행 횟수</span><b>3회</b></div>
-          <div class="sg"><span>문항 · 시간</span><b>100문항 · 120분</b></div>
-          <div class="sg"><span>합격 기준</span><b>과락 50% · 전체 70%</b></div>
-          <div class="sg"><span>응시료</span><b>50,000원 + 교육 별도</b></div>
-        </div>
-        <div class="kv-list">
-          <div class="kv"><span class="kv-k">응시 자격</span><div class="kv-v"><b>일반인</b> — 시험 전 관련 <b>투자자보호교육 이수 필수</b>. 교육 수강 대상이 아닌 일반인은 접수할 수 없습니다.</div></div>
-          <div class="kv"><span class="kv-k">1년 경력자</span><div class="kv-v">금융투자회사 등에서 <b>1년 이상 재직</b>(퇴직 포함), 투자권유대행인·보험설계사로 <b>1년 이상 종사</b>, 공무원 등은 투자자보호교육 수강 대상입니다.</div></div>
-          <div class="kv"><span class="kv-k">시험 과목</span><div class="kv-v">증권분석 및 증권시장 35문항 (경기분석 6 · 기본적 분석 5 · 기술적 분석 4 · 유가증권시장 8 · 코스닥시장 3 · 채권시장 7 · 기타 2) / 금융상품 및 직무윤리 30문항 (금융상품분석·투자전략 13 · 투자권유 및 고객관리 5 · 직무윤리 12) / 법규 및 세제 35문항 (자본시장 관련 법규 20 · 협회규정 4 · 회사법 6 · 증권세제 5)</div></div>
-          <div class="kv"><span class="kv-k">대표 출제 영역</span>
-            <div class="kv-v">
-              <div class="bar-row"><span>증권분석·증권시장</span><div class="bar"><i style="width:35%"></i></div><b>35문항</b></div>
-              <div class="bar-row"><span>법규 및 세제</span><div class="bar"><i style="width:35%"></i></div><b>35문항</b></div>
-              <div class="bar-row"><span>금융상품·직무윤리</span><div class="bar"><i style="width:30%"></i></div><b>30문항</b></div>
-            </div>
-          </div>
-        </div>
-        <a class="official-link" href="https://license.kofia.or.kr/" target="_blank" rel="noopener noreferrer">🏛️ 금융투자협회 자격시험센터 공식 안내 ↗</a>
-      </article>
-      <p class="src-note">출처 · 2025년 자격취득현황: 민간자격정보서비스(PQI) — 한국금융투자협회 입력값. 시험 구조·일정·응시료는 협회 공고 기준이며 변경될 수 있습니다.</p>
-    </div>
-
-    <!-- ── ⚡ 파생 ── -->
-    <div class="tabpanel" id="panel-der" role="tabpanel" aria-labelledby="tab-der" data-subject="der" hidden>
-      <div class="tab-summary">
-        <b>⚡ 파생</b> — 파생상품투자권유자문인력 · 2025 PQI 응시 <b>9,725명</b> · 취득 3,281명
-      </div>
-      <article class="exam-card">
-        <div class="ec-head">
-          <h3>⚡ 파생상품투자권유자문인력 <span class="tag alt">자문인력</span></h3>
-          <span class="ec-rate">합격률 <b>33.74%</b></span>
-        </div>
-        <div class="stat-grid">
-          <div class="sg"><span>2025 응시</span><b>9,725명</b></div>
-          <div class="sg"><span>2025 취득</span><b>3,281명</b></div>
-          <div class="sg"><span>연 시행 횟수</span><b>3회</b></div>
-          <div class="sg"><span>문항 · 시간</span><b>100문항 · 120분</b></div>
-          <div class="sg"><span>합격 기준</span><b>과락 50% · 전체 70%</b></div>
-          <div class="sg"><span>응시료</span><b>50,000원 + 교육 별도</b></div>
-        </div>
-        <div class="kv-list">
-          <div class="kv"><span class="kv-k">응시 자격</span><div class="kv-v"><b>일반인</b> — 시험 전 관련 <b>투자자보호교육 이수 필수</b>. 교육 수강 대상이 아닌 일반인은 접수할 수 없습니다.</div></div>
-          <div class="kv"><span class="kv-k">1년 경력자</span><div class="kv-v">금융투자회사 등에서 <b>1년 이상 재직</b>(퇴직 포함), 투자권유대행인·보험설계사로 <b>1년 이상 종사</b>, 공무원 등은 투자자보호교육 수강 대상입니다.</div></div>
-          <div class="kv"><span class="kv-k">시험 과목</span><div class="kv-v">파생상품 I 25문항 (선물 13 · 옵션 12) / 파생상품 II 25문항 (스왑 8 · 기타 파생상품·파생결합증권 17) / 리스크관리 및 직무윤리 25문항 (리스크관리 8 · 영업실무 5 · 직무윤리 12) / 파생상품법규 25문항 (자본시장 관련 법규 17 · 협회규정 4 · 거래소규정 4)</div></div>
-          <div class="kv"><span class="kv-k">대표 출제 영역</span>
-            <div class="kv-v">
-              <div class="bar-row"><span>파생상품 I</span><div class="bar"><i style="width:25%"></i></div><b>25문항</b></div>
-              <div class="bar-row"><span>파생상품 II</span><div class="bar"><i style="width:25%"></i></div><b>25문항</b></div>
-              <div class="bar-row"><span>리스크관리·직무윤리</span><div class="bar"><i style="width:25%"></i></div><b>25문항</b></div>
-              <div class="bar-row"><span>파생상품법규</span><div class="bar"><i style="width:25%"></i></div><b>25문항</b></div>
-            </div>
-          </div>
-        </div>
-        <a class="official-link" href="https://license.kofia.or.kr/" target="_blank" rel="noopener noreferrer">🏛️ 금융투자협회 자격시험센터 공식 안내 ↗</a>
-      </article>
-      <p class="src-note">출처 · 2025년 자격취득현황: 민간자격정보서비스(PQI) — 한국금융투자협회 입력값. 시험 구조·일정·응시료는 협회 공고 기준이며 변경될 수 있습니다.</p>
-    </div>
-
-    <!-- ── 🏆 투운사 ── -->
-    <div class="tabpanel" id="panel-cim" role="tabpanel" aria-labelledby="tab-cim" data-subject="cim" hidden>
-      <div class="tab-summary">
-        <b>🏆 투자자산운용사</b> — 2025 PQI 응시 <b>32,297명</b> · 취득 11,750명 · 4개 자격 중 최대 규모
-      </div>
-      <article class="exam-card">
-        <div class="ec-head">
-          <h3>🏆 투자자산운용사 <span class="tag alt">운용사</span></h3>
-          <span class="ec-rate">합격률 <b>36.38%</b></span>
-        </div>
-        <div class="stat-grid">
-          <div class="sg"><span>2025 응시</span><b>32,297명</b></div>
-          <div class="sg"><span>2025 취득</span><b>11,750명</b></div>
-          <div class="sg"><span>연 시행 횟수</span><b>4회</b></div>
-          <div class="sg"><span>문항 · 시간</span><b>100문항 · 120분</b></div>
-          <div class="sg"><span>합격 기준</span><b>과락 40% · 전체 70%</b></div>
-          <div class="sg"><span>응시료</span><b>50,000원</b></div>
-        </div>
-        <div class="kv-list">
-          <div class="kv"><span class="kv-k">응시 자격</span><div class="kv-v"><b>일반인</b> — 응시자격 제한 없음, 누구나 응시할 수 있습니다. (합격자 재응시·응시 제한자 제외)</div></div>
-          <div class="kv"><span class="kv-k">1년 경력자</span><div class="kv-v">응시 자격에 경력 요건은 없습니다. 다만 금융투자회사 1년 이상 근무자는 투자자산운용사 <b>등록교육 면제</b> 대상입니다.</div></div>
-          <div class="kv"><span class="kv-k">시험 과목</span><div class="kv-v">금융상품 및 세제 20문항 (세제·세무전략 7 · 금융상품 8 · 부동산 관련 상품 5) / 투자운용 및 전략 II·투자분석 30문항 (대안투자 5 · 해외증권 5 · 투자분석기법 12 · 리스크관리 8) / 직무윤리·법규·투자운용 및 전략 I 50문항 (직무윤리 5 · 자본시장 관련 법규 11 · 협회규정 3 · 주식 6 · 채권 6 · 파생상품 6 · 투자운용결과분석 4 · 거시경제 4 · 분산투자기법 5)</div></div>
-          <div class="kv"><span class="kv-k">대표 출제 영역</span>
-            <div class="kv-v">
-              <div class="bar-row"><span>직무윤리·법규·전략 I</span><div class="bar"><i style="width:50%"></i></div><b>50문항</b></div>
-              <div class="bar-row"><span>운용·전략 II·투자분석</span><div class="bar"><i style="width:30%"></i></div><b>30문항</b></div>
-              <div class="bar-row"><span>금융상품 및 세제</span><div class="bar"><i style="width:20%"></i></div><b>20문항</b></div>
-            </div>
-          </div>
-        </div>
-        <a class="official-link" href="https://license.kofia.or.kr/" target="_blank" rel="noopener noreferrer">🏛️ 금융투자협회 자격시험센터 공식 안내 ↗</a>
-      </article>
-      <p class="src-note">출처 · 2025년 자격취득현황: 민간자격정보서비스(PQI) — 한국금융투자협회 입력값. 시험 구조·일정·응시료는 협회 공고 기준이며 변경될 수 있습니다.</p>
-    </div>
-  </section>
-
-  <!-- ================= ⏱️ 시험 D-DAY · 학습 목표 ================= -->
-  <section class="sec" id="goalSec" aria-labelledby="goalTitle">
-    <div class="sec-head">
-      <h2 class="sec-title" id="goalTitle">⏱️ 시험 D-DAY · 학습 목표 카운터</h2>
-      <p class="sec-sub">2027년 시험 일정 기준 · 목표 시험을 고르면 D-DAY와 하루 목표 문항 수를 자동 계산합니다</p>
-    </div>
-    <div class="goal-card">
-      <div class="goal-main">
-        <label class="goal-lab" for="goalExam">목표 시험 선택</label>
-        <select id="goalExam" class="goal-select" aria-label="목표 시험 선택"></select>
-        <div class="goal-dday"><b id="goalDday">D-23</b><span id="goalExamName">증권투자권유자문인력 36회 · 2027-01-17</span></div>
-        <p class="goal-daily" id="goalDaily">남은 23일 · 하루 3문항이면 60문항 1회독</p>
-        <p class="goal-today" id="goalToday">오늘 확인한 문항 0 / 목표 3문항</p>
-      </div>
-      <div class="goal-steps">
-        <h3>단계별 학습 체크</h3>
-        <ol class="steps">
-          <li id="step1"><span class="step-n">1단계</span><span class="step-t">핵심 빈칸 60문항</span><span class="step-st" id="step1St">0/60</span></li>
-          <li id="step2"><span class="step-n">2단계</span><span class="step-t">오답 복습</span><span class="step-st" id="step2St">다시 볼래요 0개</span></li>
-          <li id="step3"><span class="step-n">3단계</span><span class="step-t">실전 타이핑 연습</span><span class="step-st" id="step3St">정답률 —</span></li>
-        </ol>
-        <p class="goal-note">※ 시험 일정은 한국금융투자협회 공고 기준(2027년)이며 변경될 수 있습니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 📖 금융용어 사전 · 터치 카드 1,000용어 (기본 학습 모드) ================= -->
-  <section class="sec" id="termsSec" aria-labelledby="termsTitle">
-    <span id="blankNote" class="anchor-alias" aria-hidden="true"></span>
-    <div class="sec-head">
-      <h2 class="sec-title" id="termsTitle">📖 금융용어 사전 · 터치 카드 <span class="count-badge">(1,000용어)</span></h2>
-      <p class="sec-sub" id="termsSub">💰 펀드 250 · 📈 증권 250 · ⚡ 파생 250 · 🏆 투운사 250 — 카드를 터치하면 핵심 정의 · 계산식 · 단골 함정이 펼쳐지고, 문제 풀이 중 <b>점선 밑줄 용어</b>를 터치하면 바로 설명 카드가 열립니다 · 100% 자체 작성 · 외부 전송 0</p>
-    </div>
-
-    <!-- 학습 모드 전환 탭 2개 (기본 선택: 🗂️ 금융용어 터치 카드) -->
-    <div class="lm-tabs" id="learnModes" role="tablist" aria-label="학습 모드 선택">
-      <button type="button" class="lm-tab on" role="tab" id="lmTabTerms" aria-selected="true" aria-controls="termsPanel">🗂️ 금융용어 터치 카드<small>1,000용어 · 사전 검색 · 인라인 팝업</small></button>
-      <button type="button" class="lm-tab" role="tab" id="lmTabBlank" aria-selected="false" aria-controls="blankPanel" tabindex="-1">📝 무료 체험 빈칸 암기노트<small>60문항</small></button>
-    </div>
-
-    <!-- ── 기본 모드: 📖 금융용어 사전 · 터치 카드 (1,000용어) ── -->
-    <div class="lm-panel" id="termsPanel" role="tabpanel" aria-labelledby="lmTabTerms">
-      <div class="term-search-row">
-        <div class="term-search">
-          <span class="term-search-ico" aria-hidden="true">🔎</span>
-          <input type="search" id="termSearch" class="term-search-inp" placeholder="용어·영문 약어·설명 검색 (예: VaR)" aria-label="금융용어 검색 — 한글 용어명·영문 약어(PER·CAPM·VaR·CB·BW)·설명 키워드" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-          <button type="button" class="term-search-clear" id="termSearchClear" aria-label="검색어 지우기">✕ 지우기</button>
-        </div>
-        <p class="term-search-count" id="termSearchCount" role="status" aria-live="polite">전체 1,000개</p>
-      </div>
-
-      <div class="term-bar">
-        <div class="term-sort" role="group" aria-label="정렬 방식">
-          <button type="button" class="sort-btn on" id="termSortSubject" data-sort="subject" aria-pressed="true">과목별</button>
-          <button type="button" class="sort-btn" id="termSortAlpha" data-sort="alpha" aria-pressed="false">가나다순</button>
-        </div>
-        <div class="blank-tools">
-          <button type="button" class="tool-btn" id="termShuffle">🔀 순서 섞기</button>
-          <button type="button" class="tool-btn" id="termReset">♻️ 초기화</button>
-        </div>
-      </div>
-
-      <div class="progress-wrap">
-        <div class="progress-bar" role="progressbar" aria-label="금융용어 외웠어요 진행률" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="termProgressBar"><i id="termProgressFill" style="width:0%"></i></div>
-        <p class="progress-text" id="termProgressText">⭕ 외웠어요 0 / 1,000 · 🔁 다시 볼래요 0 · 아직 안 본 용어 1,000</p>
-      </div>
-
-      <div class="chips" id="termFilters" role="group" aria-label="금융용어 과목별 필터">
-        <button type="button" class="chip on" data-tfilter="all">전체 <b>1,000</b></button>
-        <button type="button" class="chip" data-tfilter="fund">💰 펀드 <b>250</b></button>
-        <button type="button" class="chip" data-tfilter="sec">📈 증권 <b>250</b></button>
-        <button type="button" class="chip" data-tfilter="der">⚡ 파생 <b>250</b></button>
-        <button type="button" class="chip" data-tfilter="cim">🏆 투운사 <b>250</b></button>
-        <button type="button" class="chip chip-review" data-tfilter="review" id="termChipReview">❌ 다시 볼래요 <b id="termChipReviewCount">0</b></button>
-        <span class="scope-note" id="termScopeChip" hidden>🔒 전용 · 250용어</span>
-      </div>
-
-      <div class="term-status" id="termLoading" role="status" aria-live="polite">📖 금융용어 1,000개를 불러오는 중…</div>
-      <div class="term-status term-status-err" id="termError" hidden>⚠️ 금융용어를 불러오지 못했습니다. <button type="button" class="tool-btn" id="termRetry">다시 불러오기</button></div>
-      <div class="term-list" id="termList" aria-live="polite" hidden></div>
-      <p class="blank-empty" id="termEmpty" hidden>조건에 맞는 금융용어가 없습니다. 검색어나 필터를 바꿔 보세요.</p>
-      <div class="term-more-wrap"><button type="button" class="term-more-btn" id="termMore" hidden>더 보기 +25 <span id="termMoreLeft"></span></button></div>
-      <p class="src-note">※ 금융용어 1,000개(💰 펀드 250 · 📈 증권 250 · ⚡ 파생 250 · 🏆 투운사 250)의 모든 정의·계산식·비교·근거는 공개 법령(자본시장법·금융소비자보호법·상법·소득세법·부동산투자회사법 등)과 일반 금융이론·수학 공식을 바탕으로 100% 자체 작성했습니다. 한국금융투자협회 공식 교재·시험 문제와 무관합니다.</p>
-    </div>
-
-    <!-- ── 두 번째 모드: 📝 무료 체험 빈칸 암기노트 60문항 (탭 전환으로 이용) ── -->
-    <div class="lm-panel" id="blankPanel" role="tabpanel" aria-labelledby="lmTabBlank" hidden>
-      <div class="sec-head lm-subhead">
-        <h3 class="lm-subtitle" id="blankTitle">📝 무료 체험 빈칸 암기노트 <span class="count-badge">60문항</span></h3>
-        <p class="sec-sub" id="blankSub">펀드 15 · 증권 15 · 파생 15 · 투운사 15 — 문항당 빈칸 2~3개 · 100% 자체 제작 · 외부 전송 0</p>
-      </div>
-
-      <!-- ══ 📝 모의고사 문제집 안내 — 자격증별 정직 표기 (3종 바로가기 '모의고사'의 착지 패널) ══ -->
-      <p class="mockstrip" id="mockStrip" role="note">
-        <b class="mockstrip-k" id="mockStripK">📝 모의고사 문제집</b>
-        <span class="mockstrip-t" id="mockStripTxt">투자자산운용사 실전모의고사 <b>제1~4권 완결 20회 2,000문항</b> · 펀드 <b>완결판 단원 200 + 모의 3회 300 = 500문항</b> 수록 · 증권·파생 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>60문항</b></span>
-        <a class="mockstrip-a" href="#paidPlans">💳 유료 구독·수강 코드 안내 ›</a>
-      </p>
-
-      <!-- 과목별 정답률 · 약점 진단 -->
-    <div class="diag" id="diagCard" aria-live="polite">
-      <div class="diag-head">
-        <h3>📊 과목별 정답률 · 약점 진단</h3>
-        <button type="button" class="diag-review-btn" id="weakReviewBtn">❌ 오답·복습 모아보기 <span id="weakReviewCount">0</span></button>
-      </div>
-      <div class="diag-rows" id="diagRows"></div>
-      <p class="diag-weak" id="weakBanner">아직 데이터가 없습니다. 문제를 풀거나 ⭕/🔁를 누르면 약한 과목이 자동으로 표시됩니다.</p>
-    </div>
-
-    <!-- 조작 바 -->
-    <div class="blank-bar">
-      <div class="mode-switch" role="group" aria-label="암기 방식 선택">
-        <button type="button" class="mode-btn on" id="modeTouch" aria-pressed="true">👆 터치형 암기</button>
-        <button type="button" class="mode-btn" id="modeType" aria-pressed="false">⌨️ 직접 타이핑 채점</button>
-      </div>
-      <div class="blank-tools">
-        <button type="button" class="tool-btn" id="blankShuffle">🔀 순서 섞기</button>
-        <button type="button" class="tool-btn" id="blankReset">♻️ 초기화</button>
-      </div>
-    </div>
-
-    <div class="progress-wrap">
-      <div class="progress-bar" role="progressbar" aria-label="외웠어요 진행률" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="blankProgressBar"><i id="blankProgressFill" style="width:0%"></i></div>
-      <p class="progress-text" id="blankProgressText">⭕ 외웠어요 0 / 60 · 🔁 다시 볼래요 0 · 아직 안 본 문항 60</p>
-    </div>
-
-    <div class="chips" id="blankFilters" role="group" aria-label="과목별 필터">
-      <button type="button" class="chip on" data-filter="all">전체 <b>60</b></button>
-      <button type="button" class="chip" data-filter="fund">💰 펀드 <b>15</b></button>
-      <button type="button" class="chip" data-filter="sec">📈 증권 <b>15</b></button>
-      <button type="button" class="chip" data-filter="der">⚡ 파생 <b>15</b></button>
-      <button type="button" class="chip" data-filter="cim">🏆 투운사 <b>15</b></button>
-      <button type="button" class="chip chip-review" data-filter="review" id="chipReview">❌ 오답·복습 모아보기 <b id="chipReviewCount">0</b></button>
-      <span class="scope-note" id="blankScopeChip" hidden>🔒 전용 · 15문항</span>
-    </div>
-
-    <!-- 난이도 필터 — 전체 · 하 · 중 · 상 (과목 필터·자격증 독립 모드 안에서도 함께 동작) -->
-    <div class="chips chips-diff" id="diffFilters" role="group" aria-label="난이도 필터">
-      <span class="chips-k" aria-hidden="true">난이도</span>
-      <button type="button" class="chip on" data-dfilter="all">전체 <b id="diffChipAll">60</b></button>
-      <button type="button" class="chip chip-d-low" data-dfilter="하">하 <b id="diffChipLow">16</b></button>
-      <button type="button" class="chip chip-d-mid" data-dfilter="중">중 <b id="diffChipMid">28</b></button>
-      <button type="button" class="chip chip-d-high" data-dfilter="상">상 <b id="diffChipHigh">16</b></button>
-    </div>
-    <p class="diff-note" id="diffNote">※ 난이도·빈출 등급은 자체 문항 구조·과목 비중 기반 학습 참고 지표이며, 협회 공식 출제확률이 아닙니다.</p>
-
-    <div class="blank-list" id="blankList" aria-live="polite"></div>
-    <p class="blank-empty" id="blankEmpty" hidden>표시할 문항이 없습니다. 다른 필터를 골라 보세요.</p>
-      <p class="src-note">※ 모든 문항·빈칸·해설은 공개 법령(자본시장법·금융소비자보호법·소득세법 등)과 일반 금융이론을 바탕으로 100% 자체 작성했습니다. 한국금융투자협회 공식 교재·시험 문제와 무관합니다.</p>
-    </div>
-  </section>
-
-  <!-- ================= 🎯 2027 출제 확률 예측 보드 ================= -->
-  <section class="sec" id="predictBoard" aria-labelledby="predictTitle">
-    <div class="sec-head">
-      <h2 class="sec-title" id="predictTitle">🎯 2027 출제 확률 예측 보드</h2>
-      <p class="sec-sub" id="predictSub">무료 가상 포인트 1,000 P · 4개 영역 12문항 (펀드·증권·파생·투운사 각 3문항) · 현금화·환전 없는 순수 학습용</p>
-    </div>
-    <div class="pred-top">
-      <div class="pred-pts"><span>남은 포인트</span><b id="predPoints">1,000 P</b><small id="predUsed">사용 0 P</small></div>
-      <div class="pred-tier"><span>나의 예측 등급</span><b id="predTier">입문</b><small id="predCount">예측 0 / 12</small></div>
-      <button type="button" class="tool-btn" id="predReset">♻️ 예측 초기화</button>
-    </div>
-    <p class="pred-saved" id="predSaved" role="status" aria-live="polite"></p>
-    <div class="pred-list" id="predList"></div>
-    <p class="src-note">※ 예측 보드는 학습 동기용 자체 제작 게임형 UI이며, 실제 출제를 보장하지 않습니다. 포인트는 이 브라우저에만 저장되고 현금·상품으로 교환할 수 없습니다.</p>
-  </section>
-
-  <!-- ================= 💳 유료 구독 가격표 ================= -->
-  <section class="sec paidbn" id="paidPlans" aria-label="금융자격증 PASS 유료 구독 가격표 및 입금 계좌 안내">
-    <div class="paid-head">
-      <span class="paid-ico" aria-hidden="true">💳</span>
-      <div class="paid-headtxt">
-        <h2 class="paid-title">금융자격증 PASS 유료 구독 가격표</h2>
-        <p class="paid-sub">PASS 시리즈 · 자동결제 없는 1회성 기간권 · 예시 가격(추후 조정 가능)</p>
-      </div>
-      <span class="paid-chip">유료 구독</span>
-    </div>
-
-    <p class="paid-certnote" id="paidCertNote" hidden></p>
-
-    <ul class="paid-grid" aria-label="금융자격증 PASS 요금표">
-      <li class="paid-card">
-        <span class="paid-name">단과 월간</span>
-        <span class="paid-price">9,900<small>원 / 월</small></span>
-        <span class="paid-meta">1과목 · 📘 합격 요약집 + 단원문제</span>
-      </li>
-      <li class="paid-card paid-card-main">
-        <span class="paid-tag">추천</span>
-        <span class="paid-name">통합 월간</span>
-        <span class="paid-price">19,900<small>원 / 월</small></span>
-        <span class="paid-meta">4개 자격 전 과목 · 📘 요약집 + 📝 모의고사 15회</span>
-      </li>
-      <li class="paid-card">
-        <span class="paid-name">연 시험 시즌권</span>
-        <span class="paid-price">69,000<small>원</small></span>
-        <span class="paid-meta">2027년 시험 시즌 종료까지 · 요약집 + 모의고사 15회</span>
-      </li>
-      <li class="paid-card">
-        <span class="paid-name">📘 합격 요약집 + 단원문제 PDF</span>
-        <span class="paid-price">12,900<small>원</small></span>
-        <span class="paid-meta">합격 시리즈 · 합격 펀드·증권·파생·투자자산운용사</span>
-      </li>
-    </ul>
-
-    <div class="paid-struct" aria-label="금융자격증 PASS 유료 구성 핵심 2종">
-      <div class="ps-card">
-        <span class="ps-k">📘 합격 요약집 + 단원문제</span>
-        <span class="ps-v">핵심만 압축한 요약 + 단원별 문제</span>
-        <p class="ps-n">기본서 대신 <b>합격 시리즈</b>의 <b>합격 요약집(단원 문제 포함)</b>으로 핵심만 회독 — 합격 펀드 · 합격 증권 · 합격 파생 · 합격 투자자산운용사 4종, 공개 법령·공식 출제 범위 기반 100% 자체 제작.</p>
-      </div>
-      <div class="ps-card ps-main">
-        <span class="ps-k">📝 오리지널 실전모의고사 15회</span>
-        <span class="ps-v">해설 → 요약집 위치 연결</span>
-        <p class="ps-n">모의고사 해설마다 <b>요약집 위치 배지</b>(예: <span class="ps-badge">📘 요약 #03 · 법규</span>)를 표시해, 틀린 문제를 요약집에서 바로 찾아 회독합니다.</p>
-      </div>
-    </div>
-
-    <div class="paid-acct">
-      <span class="paid-acct-k">입금 계좌</span>
-      <span class="supbn-bank">신한은행</span>
-      <span class="supbn-num">110-554-361994</span>
-      <span class="supbn-holder">예금주 유옥</span>
-      <button type="button" class="supbn-btn" id="paidAcctCopy" data-sup-copy="110-554-361994" aria-label="신한은행 계좌번호 110-554-361994 복사">📋 계좌번호 복사</button>
-    </div>
-
-    <div class="paid-confirm">
-      <button type="button" class="paid-confirm-btn" id="paidConfirmCopy" data-copy="paid-confirm">📨 입금 확인 문구 복사</button>
-      <p class="paid-confirm-note">입금자명을 <b>수험생 본인 이름</b>으로 적어 주세요. 복사한 문구에 구독 상품·입금자명·입금일을 적어 정식 안내 채널로 보내 주시면 확인 후 이용을 열어 드립니다.</p>
-    </div>
-
-    <p class="paid-law">※ 정식 유료 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>
-
-    <!-- 🔓 유료 콘텐츠 열기 (고객용 · 수강 코드 입력) -->
-    <details class="plk-fold" id="paidUnlockFold">
-      <summary>🔓 이미 결제하셨나요? 수강 코드 입력</summary>
-      <div class="plk-in">
-        <p class="plk-desc">입금 확인 후 안내받은 <b>수강 코드</b>(예: KF-AB12-CD34)를 입력하면 이 브라우저에서 유료 콘텐츠가 열립니다.</p>
-        <div class="plk-row">
-          <label class="plk-lab" for="paidCodeInput">수강 코드</label>
-          <input type="text" class="plk-inp" id="paidCodeInput" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KF-XXXX-XXXX" aria-label="수강 코드 입력">
-          <button type="button" class="plk-btn" id="paidCodeApply">🔓 유료 콘텐츠 열기</button>
-        </div>
-        <p class="plk-msg" id="paidCodeMsg" role="status" aria-live="polite"></p>
-      </div>
-    </details>
-
-    <div class="plk-open" id="paidOpenBar" hidden>
-      <span class="plk-open-txt" id="paidOpenTxt">✅ 유료 콘텐츠 열림</span>
-      <button type="button" class="plk-lock" id="paidCodeLock">🔒 이 기기에서 잠금</button>
-    </div>
-
-    <section class="plu-box" id="paidUnlockedBox" hidden aria-label="유료 콘텐츠 열림 — 학습 자료 구성 안내">
-      <div class="plu-head">
-        <span class="plu-badge">🔓 유료 콘텐츠 열림</span>
-        <span class="plu-until" id="paidUnlockUntil"></span>
-      </div>
-      <h3 class="plu-title">금융자격증 PASS 유료 구독 — 학습 자료 구성</h3>
-      <div class="plu-grid">
-        <div class="plu-card">
-          <div class="plu-k">📘 합격 요약집 + 단원문제</div>
-          <div class="plu-v">핵심 회독</div>
-          <p class="plu-n">핵심만 압축한 요약집에 단원별 문제를 함께 구성했습니다.</p>
-        </div>
-        <div class="plu-card">
-          <div class="plu-k">📝 오리지널 실전모의고사 15회</div>
-          <div class="plu-v">15회 × 해설</div>
-          <p class="plu-n">100% 자체 제작. 해설마다 요약집 위치 배지(예: 📘 요약 #03 · 법규)를 연결합니다.</p>
-        </div>
-        <div class="plu-card">
-          <div class="plu-k">💎 빈칸 암기노트 풀버전</div>
-          <div class="plu-v">4과목 확장</div>
-          <p class="plu-n">무료 체험 60문항에 이어 과목별 전 범위 빈칸 노트를 순차 공개합니다.</p>
-        </div>
-      </div>
-      <div class="plu-chk">
-        <div class="plu-k">📂 향후 선생님 저서/원고 PDF·문제집 추가 안내 슬롯</div>
-        <p class="plu-n">이 영역은 선생님의 기존 저서·원고·문제집 PDF를 순차 추가하기 위한 안내 슬롯입니다. 자료가 준비되는 대로 입금 확인 후 안내받은 채널로 열람 방법을 보내 드립니다.</p>
-        <ul class="plu-list">
-          <li>1단계 — 무료 체험 빈칸 60문항(요약 영역 배지 예: 📘 요약 #F-01)으로 출제 영역 감 잡기</li>
-          <li>2단계 — 오답·복습 모아보기로 약한 과목 반복 회독</li>
-          <li>3단계 — 📝 오리지널 실전모의고사 15회 → 해설의 요약집 위치 배지(예: 📘 요약 #03 · 법규)로 바로 찾아 회독</li>
-        </ul>
-        <p class="plu-note">※ 자료 파일 발송·오픈 안내는 입금 확인 후 안내받은 채널로 보내 드립니다. 정식 자동 결제·PDF 발급은 준비 중이며, 이 화면은 열림 상태와 학습 구성을 보여 주는 안내판입니다.</p>
+      <!-- ══════════ 🔥 3대 강점 주력 카드 — 누르면 바로 상세/실행 ══════════ -->
+      <div class="strs" role="group" aria-label="3대 강점 — 누르면 상세로 이동">
+        <button type="button" class="str str-book" id="strBtnBook" data-str="book" aria-haspopup="dialog" aria-controls="bookOv">
+          <span class="str-ico" aria-hidden="true">📘</span>
+          <span class="str-tx"><b class="str-name">합격요약집</b><small class="str-sub" id="strBookSub">전체 2종 493쪽</small></span>
+          <span class="str-go" aria-hidden="true">구성 보기 ›</span>
+        </button>
+        <button type="button" class="str str-mock" id="strBtnMock" data-str="mock" aria-controls="blankPanel">
+          <span class="str-ico" aria-hidden="true">📝</span>
+          <span class="str-tx"><b class="str-name">합격 실전모의고사</b><small class="str-sub" id="strMockSub">전체 2,500문항 · 난이도·빈출 배지</small></span>
+          <span class="str-go" aria-hidden="true">무료 체험 ›</span>
+        </button>
+        <button type="button" class="str str-paid" id="strBtnPaid" data-str="paid" aria-controls="paidPlans">
+          <span class="str-ico" aria-hidden="true">💎</span>
+          <span class="str-tx"><b class="str-name">구독서비스</b><small class="str-sub" id="strPaidSub">요약집 · 모의고사 · 시즌권 (1회 결제)</small></span>
+          <span class="str-go" aria-hidden="true">가격표 ›</span>
+        </button>
       </div>
     </section>
-  </section>
 
-  <!-- ================= 독립 제작 고지 ================= -->
-  <section class="sec copy-notice" id="copyNotice" aria-label="저작권 및 출처 고지">
-    <h2 class="sec-title">⚖️ 저작권 및 출처 고지</h2>
-    <p class="copy-line">※ 본 서비스의 모든 문제·빈칸·해설은 공개 법령과 일반 금융이론을 바탕으로 100% 자체 제작했으며, 한국금융투자협회 공식 교재·시험 문제와 무관합니다.</p>
-    <p class="copy-line">※ 2025년 응시 인원·합격률·연 시행 횟수는 민간자격정보서비스(PQI)에 한국금융투자협회가 입력한 자격취득현황 값입니다. 시험 일정·응시료·합격 기준은 한국금융투자협회 자격시험센터(license.kofia.or.kr) 공식 공고를 확인하세요.</p>
-    <p class="copy-line">※ 본 서비스는 표준교재·기출문제·문제은행 등 어떠한 교재의 문장·문항·선지·해설도 복제·번안하지 않았습니다.</p>
-  </section>
+    <!-- ══════════ 🧩 나머지 기능 — 소형 배너 타일 (누르면 상세 화면으로 이동 · 상단 ← 홈으로) ══════════ -->
+    <nav class="tiles" id="homeTiles" aria-label="나머지 기능 — 누르면 상세 화면으로 이동">
+      <button type="button" class="tile" data-tile="terms" data-view="learn" aria-controls="termsSec">
+        <span class="tile-ico" aria-hidden="true">📖</span>
+        <span class="tile-tx"><b class="tile-name">금융용어 사전</b><small class="tile-sub" id="tileTermsSub">전체</small></span>
+        <span class="tile-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="tile" data-tile="blank" data-view="learn" aria-controls="blankPanel">
+        <span class="tile-ico" aria-hidden="true">📝</span>
+        <span class="tile-tx"><b class="tile-name">무료 빈칸 60문항</b><small class="tile-sub" id="tileBlankSub">난이도·빈출 배지</small></span>
+        <span class="tile-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="tile" data-tile="predict" data-view="predict" aria-controls="predictBoard">
+        <span class="tile-ico" aria-hidden="true">🎯</span>
+        <span class="tile-tx"><b class="tile-name">2027 출제예측 보드</b><small class="tile-sub" id="tilePredictSub">무료 1,000 P · 12문항</small></span>
+        <span class="tile-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="tile" data-tile="diag" data-view="learn" aria-controls="diagCard">
+        <span class="tile-ico" aria-hidden="true">📊</span>
+        <span class="tile-tx"><b class="tile-name">과목별 약점 진단·오답</b><small class="tile-sub">정답률 · 복습 모아보기</small></span>
+        <span class="tile-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="tile" id="groupBannerBtn" data-tile="group" aria-haspopup="dialog" aria-controls="groupInqOv">
+        <span class="tile-ico" aria-hidden="true">🏢</span>
+        <span class="tile-tx"><b class="tile-name">금융권 단체 10인+</b><small class="tile-sub">지점·연수팀 패키지 문의</small></span>
+        <span class="tile-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="tile" data-tile="exam" data-view="exam" aria-controls="examTabs">
+        <span class="tile-ico" aria-hidden="true">📚</span>
+        <span class="tile-tx"><b class="tile-name">시험 안내·D-DAY</b><small class="tile-sub" id="tileExamSub">4종 응시·합격률 통계</small></span>
+        <span class="tile-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="tile tile-wide" data-tile="notice" data-view="notice" aria-controls="copyNotice">
+        <span class="tile-ico" aria-hidden="true">⚖️</span>
+        <span class="tile-tx"><b class="tile-name">독립 제작 고지</b><small class="tile-sub">저작권 · 출처</small></span>
+        <span class="tile-go" aria-hidden="true">›</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= 📄 상세 화면 (카드·배너 클릭 시 전환 · 상단 ← 홈으로) ================= -->
+  <div id="detailView" hidden>
+    <div class="dvbar" id="dvBar">
+      <button type="button" class="dvback" id="dvBack">← 홈으로</button>
+      <span class="dvtitle" id="dvTitle">상세</span>
+    </div>
+
+    <!-- ── 📖 금융용어 사전 · 무료 체험 빈칸 · 약점 진단 ── -->
+    <div class="dv" id="dv-learn" data-dv="learn" hidden>
+      <section class="sec" id="termsSec" aria-labelledby="termsTitle">
+        <span id="blankNote" class="anchor-alias" aria-hidden="true"></span>
+        <div class="sec-head">
+          <h2 class="sec-title" id="termsTitle">📖 금융용어 사전 · 터치 카드 <span class="count-badge">(1,000용어)</span></h2>
+          <p class="sec-sub" id="termsSub">💰 펀드 250 · 📈 증권 250 · ⚡ 파생 250 · 🏆 투운사 250 — 카드를 터치하면 핵심 정의 · 계산식 · 단골 함정이 펼쳐지고, 문제 풀이 중 <b>점선 밑줄 용어</b>를 터치하면 바로 설명 카드가 열립니다 · 100% 자체 작성 · 외부 전송 0</p>
+        </div>
+
+        <!-- 학습 모드 전환 탭 2개 (기본 선택: 🗂️ 금융용어 터치 카드) -->
+        <div class="lm-tabs" id="learnModes" role="tablist" aria-label="학습 모드 선택">
+          <button type="button" class="lm-tab on" role="tab" id="lmTabTerms" aria-selected="true" aria-controls="termsPanel">🗂️ 금융용어 터치 카드<small>1,000용어 · 사전 검색 · 인라인 팝업</small></button>
+          <button type="button" class="lm-tab" role="tab" id="lmTabBlank" aria-selected="false" aria-controls="blankPanel" tabindex="-1">📝 무료 체험 빈칸 암기노트<small>60문항</small></button>
+        </div>
+
+        <!-- ── 기본 모드: 📖 금융용어 사전 · 터치 카드 (1,000용어) ── -->
+        <div class="lm-panel" id="termsPanel" role="tabpanel" aria-labelledby="lmTabTerms">
+          <div class="term-search-row">
+            <div class="term-search">
+              <span class="term-search-ico" aria-hidden="true">🔎</span>
+              <input type="search" id="termSearch" class="term-search-inp" placeholder="용어·영문 약어·설명 검색 (예: VaR)" aria-label="금융용어 검색 — 한글 용어명·영문 약어(PER·CAPM·VaR·CB·BW)·설명 키워드" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+              <button type="button" class="term-search-clear" id="termSearchClear" aria-label="검색어 지우기">✕ 지우기</button>
+            </div>
+            <p class="term-search-count" id="termSearchCount" role="status" aria-live="polite">전체 1,000개</p>
+          </div>
+
+          <div class="term-bar">
+            <div class="term-sort" role="group" aria-label="정렬 방식">
+              <button type="button" class="sort-btn on" id="termSortSubject" data-sort="subject" aria-pressed="true">과목별</button>
+              <button type="button" class="sort-btn" id="termSortAlpha" data-sort="alpha" aria-pressed="false">가나다순</button>
+            </div>
+            <div class="blank-tools">
+              <button type="button" class="tool-btn" id="termShuffle">🔀 순서 섞기</button>
+              <button type="button" class="tool-btn" id="termReset">♻️ 초기화</button>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-bar" role="progressbar" aria-label="금융용어 외웠어요 진행률" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="termProgressBar"><i id="termProgressFill" style="width:0%"></i></div>
+            <p class="progress-text" id="termProgressText">⭕ 외웠어요 0 / 1,000 · 🔁 다시 볼래요 0 · 아직 안 본 용어 1,000</p>
+          </div>
+
+          <div class="chips" id="termFilters" role="group" aria-label="금융용어 과목별 필터">
+            <button type="button" class="chip on" data-tfilter="all">전체 <b>1,000</b></button>
+            <button type="button" class="chip" data-tfilter="fund">💰 펀드 <b>250</b></button>
+            <button type="button" class="chip" data-tfilter="sec">📈 증권 <b>250</b></button>
+            <button type="button" class="chip" data-tfilter="der">⚡ 파생 <b>250</b></button>
+            <button type="button" class="chip" data-tfilter="cim">🏆 투운사 <b>250</b></button>
+            <button type="button" class="chip chip-review" data-tfilter="review" id="termChipReview">❌ 다시 볼래요 <b id="termChipReviewCount">0</b></button>
+            <span class="scope-note" id="termScopeChip" hidden>🔒 전용 · 250용어</span>
+          </div>
+
+          <div class="term-status" id="termLoading" role="status" aria-live="polite">📖 금융용어 1,000개를 불러오는 중…</div>
+          <div class="term-status term-status-err" id="termError" hidden>⚠️ 금융용어를 불러오지 못했습니다. <button type="button" class="tool-btn" id="termRetry">다시 불러오기</button></div>
+          <div class="term-list" id="termList" aria-live="polite" hidden></div>
+          <p class="blank-empty" id="termEmpty" hidden>조건에 맞는 금융용어가 없습니다. 검색어나 필터를 바꿔 보세요.</p>
+          <div class="term-more-wrap"><button type="button" class="term-more-btn" id="termMore" hidden>더 보기 +25 <span id="termMoreLeft"></span></button></div>
+          <p class="src-note">※ 금융용어 1,000개(💰 펀드 250 · 📈 증권 250 · ⚡ 파생 250 · 🏆 투운사 250)의 모든 정의·계산식·비교·근거는 공개 법령(자본시장법·금융소비자보호법·상법·소득세법·부동산투자회사법 등)과 일반 금융이론·수학 공식을 바탕으로 100% 자체 작성했습니다. 한국금융투자협회 공식 교재·시험 문제와 무관합니다.</p>
+        </div>
+
+        <!-- ── 두 번째 모드: 📝 무료 체험 빈칸 암기노트 60문항 (탭 전환으로 이용) ── -->
+        <div class="lm-panel" id="blankPanel" role="tabpanel" aria-labelledby="lmTabBlank" hidden>
+          <div class="sec-head lm-subhead">
+            <h3 class="lm-subtitle" id="blankTitle">📝 무료 체험 빈칸 암기노트 <span class="count-badge">60문항</span></h3>
+            <p class="sec-sub" id="blankSub">펀드 15 · 증권 15 · 파생 15 · 투운사 15 — 문항당 빈칸 2~3개 · 100% 자체 제작 · 외부 전송 0</p>
+          </div>
+
+          <!-- ══ 📝 모의고사 문제집 안내 — 자격증별 정직 표기 (3종 바로가기 '모의고사'의 착지 패널) ══ -->
+          <p class="mockstrip" id="mockStrip" role="note">
+            <b class="mockstrip-k" id="mockStripK">📝 모의고사 문제집</b>
+            <span class="mockstrip-t" id="mockStripTxt">투자자산운용사 실전모의고사 <b>제1~4권 완결 20회 2,000문항</b> · 펀드 실전모의고사 <b>제1권(1~5회 · 500문항) 완성 · 제2~3권(6~15회) 제작 중</b> · 증권·파생 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>60문항</b></span>
+            <a class="mockstrip-a" href="#paidPlans">💳 유료 구독·수강 코드 안내 ›</a>
+          </p>
+
+          <!-- 과목별 정답률 · 약점 진단 -->
+        <div class="diag" id="diagCard" aria-live="polite">
+          <div class="diag-head">
+            <h3>📊 과목별 정답률 · 약점 진단</h3>
+            <button type="button" class="diag-review-btn" id="weakReviewBtn">❌ 오답·복습 모아보기 <span id="weakReviewCount">0</span></button>
+          </div>
+          <div class="diag-rows" id="diagRows"></div>
+          <p class="diag-weak" id="weakBanner">아직 데이터가 없습니다. 문제를 풀거나 ⭕/🔁를 누르면 약한 과목이 자동으로 표시됩니다.</p>
+        </div>
+
+        <!-- 조작 바 -->
+        <div class="blank-bar">
+          <div class="mode-switch" role="group" aria-label="암기 방식 선택">
+            <button type="button" class="mode-btn on" id="modeTouch" aria-pressed="true">👆 터치형 암기</button>
+            <button type="button" class="mode-btn" id="modeType" aria-pressed="false">⌨️ 직접 타이핑 채점</button>
+          </div>
+          <div class="blank-tools">
+            <button type="button" class="tool-btn" id="blankShuffle">🔀 순서 섞기</button>
+            <button type="button" class="tool-btn" id="blankReset">♻️ 초기화</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" role="progressbar" aria-label="외웠어요 진행률" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="blankProgressBar"><i id="blankProgressFill" style="width:0%"></i></div>
+          <p class="progress-text" id="blankProgressText">⭕ 외웠어요 0 / 60 · 🔁 다시 볼래요 0 · 아직 안 본 문항 60</p>
+        </div>
+
+        <div class="chips" id="blankFilters" role="group" aria-label="과목별 필터">
+          <button type="button" class="chip on" data-filter="all">전체 <b>60</b></button>
+          <button type="button" class="chip" data-filter="fund">💰 펀드 <b>15</b></button>
+          <button type="button" class="chip" data-filter="sec">📈 증권 <b>15</b></button>
+          <button type="button" class="chip" data-filter="der">⚡ 파생 <b>15</b></button>
+          <button type="button" class="chip" data-filter="cim">🏆 투운사 <b>15</b></button>
+          <button type="button" class="chip chip-review" data-filter="review" id="chipReview">❌ 오답·복습 모아보기 <b id="chipReviewCount">0</b></button>
+          <span class="scope-note" id="blankScopeChip" hidden>🔒 전용 · 15문항</span>
+        </div>
+
+        <!-- 난이도 필터 — 전체 · 하 · 중 · 상 (과목 필터·자격증 독립 모드 안에서도 함께 동작) -->
+        <div class="chips chips-diff" id="diffFilters" role="group" aria-label="난이도 필터">
+          <span class="chips-k" aria-hidden="true">난이도</span>
+          <button type="button" class="chip on" data-dfilter="all">전체 <b id="diffChipAll">60</b></button>
+          <button type="button" class="chip chip-d-low" data-dfilter="하">하 <b id="diffChipLow">16</b></button>
+          <button type="button" class="chip chip-d-mid" data-dfilter="중">중 <b id="diffChipMid">28</b></button>
+          <button type="button" class="chip chip-d-high" data-dfilter="상">상 <b id="diffChipHigh">16</b></button>
+        </div>
+        <p class="diff-note" id="diffNote">※ 난이도·빈출 등급은 자체 문항 구조·과목 비중 기반 학습 참고 지표이며, 협회 공식 출제확률이 아닙니다.</p>
+
+        <div class="blank-list" id="blankList" aria-live="polite"></div>
+        <p class="blank-empty" id="blankEmpty" hidden>표시할 문항이 없습니다. 다른 필터를 골라 보세요.</p>
+          <p class="src-note">※ 모든 문항·빈칸·해설은 공개 법령(자본시장법·금융소비자보호법·소득세법 등)과 일반 금융이론을 바탕으로 100% 자체 작성했습니다. 한국금융투자협회 공식 교재·시험 문제와 무관합니다.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── 📚 4종 시험 안내 · D-DAY · 통계 ── -->
+    <div class="dv" id="dv-exam" data-dv="exam" hidden>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-glow" aria-hidden="true"></div>
+
+
+        <p class="eyebrow">PASS · 합격 시리즈 · AI 스마트</p>
+        <h1 class="hero-title" id="heroTitle">금융자격증 <span>PASS</span></h1>
+        <p class="hero-sub" id="heroSub">펀드 · 증권 · 파생 · 투자자산운용사</p>
+        <div class="hero-badges">
+          <span class="hbadge hbadge-gold">AI 출제예측 · 빈칸암기</span>
+          <span class="hbadge">문제 중심 학습</span>
+          <span class="hbadge">과목별 약점 진단</span>
+          <span class="hbadge" id="heroBadgeFree">무료 체험 60문항</span>
+        </div>
+        <p class="hero-lead" id="heroLead">금융투자협회(KOFIA) <b>펀드 · 증권 · 파생 · 투자자산운용사</b> 4대 자격시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>와 시험 구조, <b>금융용어 사전 1,000용어 터치 카드</b>, <b>100% 자체 제작 빈칸 암기노트 60문항</b>, <b>2027 출제 확률 예측 보드</b>까지 무료로 시작하세요.</p>
+        <div class="hero-cta">
+          <a class="cta cta-gold" id="heroStartBtn" href="#blankNote">📝 문제 풀기 시작</a>
+          <a class="cta" id="heroTermsBtn" href="#termsSec">📖 금융용어 사전</a>
+          <a class="cta" id="heroPredictBtn" href="#predictBoard">🎯 2027 예측 보드</a>
+          <a class="cta cta-ghost" href="#examTabs">📚 4종 시험 안내</a>
+        </div>
+        <p class="hero-copy-note">※ 본 서비스의 모든 문제·빈칸·해설은 공개 법령과 일반 금융이론을 바탕으로 100% 자체 제작했으며, 한국금융투자협회 공식 교재·시험 문제와 무관합니다.</p>
+        <div class="hero-stats">
+          <div class="hs" data-hs="exp"><span data-hs-l>4개 자격 응시</span><b data-hs-v>65,314명</b><small data-hs-s>2025 PQI 합산</small></div>
+          <div class="hs" data-hs="rate"><span data-hs-l>평균 합격률</span><b data-hs-v>35.8%</b><small data-hs-s>취득 ÷ 응시 (계산)</small></div>
+          <div class="hs" data-hs="free"><span data-hs-l>무료 체험</span><b data-hs-v>60문항</b><small data-hs-s>빈칸 2~3개 · 과목별 15</small></div>
+          <div class="hs" data-hs="pred"><span data-hs-l>2027 예측</span><b data-hs-v>1,000 P</b><small data-hs-s>무료 가상 포인트</small></div>
+        </div>
+      </section>
+
+      <!-- ================= 4종 자격시험 탭 ================= -->
+      <section class="sec" id="examTabs" aria-labelledby="examTabsTitle">
+        <div class="sec-head">
+          <h2 class="sec-title" id="examTabsTitle">📚 4종 자격시험 한눈에</h2>
+          <p class="sec-sub">2025년 PQI 자격취득현황(한국금융투자협회 입력) · 응시 인원 · 합격률 · 연 시행 횟수 · 시험 구조</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="금융자격증 4종 자격시험">
+          <button type="button" class="tab on" role="tab" id="tab-fund" aria-selected="true" aria-controls="panel-fund">💰 펀드<small>15,447명</small></button>
+          <button type="button" class="tab" role="tab" id="tab-sec" aria-selected="false" aria-controls="panel-sec" tabindex="-1">📈 증권<small>7,845명</small></button>
+          <button type="button" class="tab" role="tab" id="tab-der" aria-selected="false" aria-controls="panel-der" tabindex="-1">⚡ 파생<small>9,725명</small></button>
+          <button type="button" class="tab" role="tab" id="tab-cim" aria-selected="false" aria-controls="panel-cim" tabindex="-1">🏆 투운사<small>32,297명</small></button>
+        </div>
+
+        <!-- ── 💰 펀드 ── -->
+        <div class="tabpanel" id="panel-fund" role="tabpanel" aria-labelledby="tab-fund" data-subject="fund">
+          <div class="tab-summary">
+            <b>💰 펀드</b> — 펀드투자권유대행인 + 펀드투자권유자문인력 · 2025 PQI 응시 <b>15,447명</b> (5,005 + 10,442) · 취득 5,358명
+          </div>
+          <article class="exam-card">
+            <div class="ec-head">
+              <h3>💰 펀드투자권유대행인 <span class="tag">대행인</span></h3>
+              <span class="ec-rate">합격률 <b>33.39%</b></span>
+            </div>
+            <div class="stat-grid">
+              <div class="sg"><span>2025 응시</span><b>5,005명</b></div>
+              <div class="sg"><span>2025 취득</span><b>1,671명</b></div>
+              <div class="sg"><span>연 시행 횟수</span><b>2회</b></div>
+              <div class="sg"><span>문항 · 시간</span><b>100문항 · 120분</b></div>
+              <div class="sg"><span>합격 기준</span><b>과락 40% · 전체 60%</b></div>
+              <div class="sg"><span>응시료</span><b>50,000원</b></div>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="kv-k">응시 자격</span><div class="kv-v"><b>일반인</b> — 응시자격 제한 없음, 누구나 응시할 수 있습니다.</div></div>
+              <div class="kv"><span class="kv-k">1년 경력자</span><div class="kv-v">대행인 시험은 경력 요건이 없습니다. 다만 투자권유대행인·보험설계사로 1년 이상 종사한 경력은 자문인력 시험의 <b>투자자보호교육 수강 대상</b> 요건이 됩니다.</div></div>
+              <div class="kv"><span class="kv-k">시험 과목</span><div class="kv-v">투자 권유 50문항 (법규 13 · 직무윤리·투자자분쟁예방 14 · 펀드영업실무 8 · 투자권유 15) / 펀드 투자 30문항 (펀드 구성·이해 16 · 펀드평가 4 · 투자관리 10) / 부동산펀드 20문항 (법규 5 · 영업실무 15)</div></div>
+              <div class="kv"><span class="kv-k">대표 출제 영역</span>
+                <div class="kv-v">
+                  <div class="bar-row"><span>투자 권유</span><div class="bar"><i style="width:50%"></i></div><b>50문항</b></div>
+                  <div class="bar-row"><span>펀드 투자</span><div class="bar"><i style="width:30%"></i></div><b>30문항</b></div>
+                  <div class="bar-row"><span>부동산펀드</span><div class="bar"><i style="width:20%"></i></div><b>20문항</b></div>
+                </div>
+              </div>
+            </div>
+            <a class="official-link" href="https://license.kofia.or.kr/" target="_blank" rel="noopener noreferrer">🏛️ 금융투자협회 자격시험센터 공식 안내 ↗</a>
+          </article>
+          <article class="exam-card">
+            <div class="ec-head">
+              <h3>💰 펀드투자권유자문인력 <span class="tag alt">자문인력</span></h3>
+              <span class="ec-rate">합격률 <b>35.31%</b></span>
+            </div>
+            <div class="stat-grid">
+              <div class="sg"><span>2025 응시</span><b>10,442명</b></div>
+              <div class="sg"><span>2025 취득</span><b>3,687명</b></div>
+              <div class="sg"><span>연 시행 횟수</span><b>3회</b></div>
+              <div class="sg"><span>문항 · 시간</span><b>100문항 · 120분</b></div>
+              <div class="sg"><span>합격 기준</span><b>과락 50% · 전체 70%</b></div>
+              <div class="sg"><span>응시료</span><b>50,000원 + 교육 별도</b></div>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="kv-k">응시 자격</span><div class="kv-v"><b>일반인</b> — 시험 전 관련 <b>투자자보호교육 이수 필수</b>. 교육 수강 대상이 아닌 일반인은 접수할 수 없습니다.</div></div>
+              <div class="kv"><span class="kv-k">1년 경력자</span><div class="kv-v">금융투자회사 등에서 <b>1년 이상 재직</b>(퇴직 포함), 투자권유대행인·보험설계사로 <b>1년 이상 종사</b>, 공무원 등은 투자자보호교육 수강 대상입니다.</div></div>
+              <div class="kv"><span class="kv-k">시험 과목</span><div class="kv-v">펀드일반 60문항 (법규 13 · 직무윤리 15 · 펀드영업실무 8 · 펀드 구성·이해 16 · 펀드 운용 4 · 펀드 평가 4) / 파생상품펀드 25문항 (법규 7 · 영업 8 · 투자·리스크관리 10) / 부동산펀드 15문항 (법규 5 · 영업실무 10)</div></div>
+              <div class="kv"><span class="kv-k">대표 출제 영역</span>
+                <div class="kv-v">
+                  <div class="bar-row"><span>펀드일반</span><div class="bar"><i style="width:60%"></i></div><b>60문항</b></div>
+                  <div class="bar-row"><span>파생상품펀드</span><div class="bar"><i style="width:25%"></i></div><b>25문항</b></div>
+                  <div class="bar-row"><span>부동산펀드</span><div class="bar"><i style="width:15%"></i></div><b>15문항</b></div>
+                </div>
+              </div>
+            </div>
+            <a class="official-link" href="https://license.kofia.or.kr/" target="_blank" rel="noopener noreferrer">🏛️ 금융투자협회 자격시험센터 공식 안내 ↗</a>
+          </article>
+          <p class="src-note">출처 · 2025년 자격취득현황: 민간자격정보서비스(PQI) — 한국금융투자협회 입력값. 시험 구조·일정·응시료는 협회 공고 기준이며 변경될 수 있습니다.</p>
+        </div>
+
+        <!-- ── 📈 증권 ── -->
+        <div class="tabpanel" id="panel-sec" role="tabpanel" aria-labelledby="tab-sec" data-subject="sec" hidden>
+          <div class="tab-summary">
+            <b>📈 증권</b> — 증권투자권유대행인 + 증권투자권유자문인력 · 2025 PQI 응시 <b>7,845명</b> (2,429 + 5,416) · 취득 2,982명
+          </div>
+          <article class="exam-card">
+            <div class="ec-head">
+              <h3>📈 증권투자권유대행인 <span class="tag">대행인</span></h3>
+              <span class="ec-rate">합격률 <b>33.92%</b></span>
+            </div>
+            <div class="stat-grid">
+              <div class="sg"><span>2025 응시</span><b>2,429명</b></div>
+              <div class="sg"><span>2025 취득</span><b>824명</b></div>
+              <div class="sg"><span>연 시행 횟수</span><b>2회</b></div>
+              <div class="sg"><span>문항 · 시간</span><b>100문항 · 120분</b></div>
+              <div class="sg"><span>합격 기준</span><b>과락 40% · 전체 60%</b></div>
+              <div class="sg"><span>응시료</span><b>50,000원</b></div>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="kv-k">응시 자격</span><div class="kv-v"><b>일반인</b> — 응시자격 제한 없음, 누구나 응시할 수 있습니다.</div></div>
+              <div class="kv"><span class="kv-k">1년 경력자</span><div class="kv-v">대행인 시험은 경력 요건이 없습니다. 투자권유대행인·보험설계사 1년 이상 경력은 자문인력 시험의 투자자보호교육 수강 대상 요건이 됩니다.</div></div>
+              <div class="kv"><span class="kv-k">시험 과목</span><div class="kv-v">증권분석 및 증권시장 30문항 (경기분석 4 · 기본적 분석 3 · 기술적 분석 3 · 유가증권시장 8 · 코스닥시장 3 · 채권시장 7 · 기타 2) / 금융상품 및 윤리 50문항 (금융상품분석·투자전략 23 · 투자권유 및 고객관리 12 · 직무윤리 15) / 법규 및 규정 20문항</div></div>
+              <div class="kv"><span class="kv-k">대표 출제 영역</span>
+                <div class="kv-v">
+                  <div class="bar-row"><span>금융상품 및 윤리</span><div class="bar"><i style="width:50%"></i></div><b>50문항</b></div>
+                  <div class="bar-row"><span>증권분석·증권시장</span><div class="bar"><i style="width:30%"></i></div><b>30문항</b></div>
+                  <div class="bar-row"><span>법규 및 규정</span><div class="bar"><i style="width:20%"></i></div><b>20문항</b></div>
+                </div>
+              </div>
+            </div>
+            <a class="official-link" href="https://license.kofia.or.kr/" target="_blank" rel="noopener noreferrer">🏛️ 금융투자협회 자격시험센터 공식 안내 ↗</a>
+          </article>
+          <article class="exam-card">
+            <div class="ec-head">
+              <h3>📈 증권투자권유자문인력 <span class="tag alt">자문인력</span></h3>
+              <span class="ec-rate">합격률 <b>39.84%</b></span>
+            </div>
+            <div class="stat-grid">
+              <div class="sg"><span>2025 응시</span><b>5,416명</b></div>
+              <div class="sg"><span>2025 취득</span><b>2,158명</b></div>
+              <div class="sg"><span>연 시행 횟수</span><b>3회</b></div>
+              <div class="sg"><span>문항 · 시간</span><b>100문항 · 120분</b></div>
+              <div class="sg"><span>합격 기준</span><b>과락 50% · 전체 70%</b></div>
+              <div class="sg"><span>응시료</span><b>50,000원 + 교육 별도</b></div>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="kv-k">응시 자격</span><div class="kv-v"><b>일반인</b> — 시험 전 관련 <b>투자자보호교육 이수 필수</b>. 교육 수강 대상이 아닌 일반인은 접수할 수 없습니다.</div></div>
+              <div class="kv"><span class="kv-k">1년 경력자</span><div class="kv-v">금융투자회사 등에서 <b>1년 이상 재직</b>(퇴직 포함), 투자권유대행인·보험설계사로 <b>1년 이상 종사</b>, 공무원 등은 투자자보호교육 수강 대상입니다.</div></div>
+              <div class="kv"><span class="kv-k">시험 과목</span><div class="kv-v">증권분석 및 증권시장 35문항 (경기분석 6 · 기본적 분석 5 · 기술적 분석 4 · 유가증권시장 8 · 코스닥시장 3 · 채권시장 7 · 기타 2) / 금융상품 및 직무윤리 30문항 (금융상품분석·투자전략 13 · 투자권유 및 고객관리 5 · 직무윤리 12) / 법규 및 세제 35문항 (자본시장 관련 법규 20 · 협회규정 4 · 회사법 6 · 증권세제 5)</div></div>
+              <div class="kv"><span class="kv-k">대표 출제 영역</span>
+                <div class="kv-v">
+                  <div class="bar-row"><span>증권분석·증권시장</span><div class="bar"><i style="width:35%"></i></div><b>35문항</b></div>
+                  <div class="bar-row"><span>법규 및 세제</span><div class="bar"><i style="width:35%"></i></div><b>35문항</b></div>
+                  <div class="bar-row"><span>금융상품·직무윤리</span><div class="bar"><i style="width:30%"></i></div><b>30문항</b></div>
+                </div>
+              </div>
+            </div>
+            <a class="official-link" href="https://license.kofia.or.kr/" target="_blank" rel="noopener noreferrer">🏛️ 금융투자협회 자격시험센터 공식 안내 ↗</a>
+          </article>
+          <p class="src-note">출처 · 2025년 자격취득현황: 민간자격정보서비스(PQI) — 한국금융투자협회 입력값. 시험 구조·일정·응시료는 협회 공고 기준이며 변경될 수 있습니다.</p>
+        </div>
+
+        <!-- ── ⚡ 파생 ── -->
+        <div class="tabpanel" id="panel-der" role="tabpanel" aria-labelledby="tab-der" data-subject="der" hidden>
+          <div class="tab-summary">
+            <b>⚡ 파생</b> — 파생상품투자권유자문인력 · 2025 PQI 응시 <b>9,725명</b> · 취득 3,281명
+          </div>
+          <article class="exam-card">
+            <div class="ec-head">
+              <h3>⚡ 파생상품투자권유자문인력 <span class="tag alt">자문인력</span></h3>
+              <span class="ec-rate">합격률 <b>33.74%</b></span>
+            </div>
+            <div class="stat-grid">
+              <div class="sg"><span>2025 응시</span><b>9,725명</b></div>
+              <div class="sg"><span>2025 취득</span><b>3,281명</b></div>
+              <div class="sg"><span>연 시행 횟수</span><b>3회</b></div>
+              <div class="sg"><span>문항 · 시간</span><b>100문항 · 120분</b></div>
+              <div class="sg"><span>합격 기준</span><b>과락 50% · 전체 70%</b></div>
+              <div class="sg"><span>응시료</span><b>50,000원 + 교육 별도</b></div>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="kv-k">응시 자격</span><div class="kv-v"><b>일반인</b> — 시험 전 관련 <b>투자자보호교육 이수 필수</b>. 교육 수강 대상이 아닌 일반인은 접수할 수 없습니다.</div></div>
+              <div class="kv"><span class="kv-k">1년 경력자</span><div class="kv-v">금융투자회사 등에서 <b>1년 이상 재직</b>(퇴직 포함), 투자권유대행인·보험설계사로 <b>1년 이상 종사</b>, 공무원 등은 투자자보호교육 수강 대상입니다.</div></div>
+              <div class="kv"><span class="kv-k">시험 과목</span><div class="kv-v">파생상품 I 25문항 (선물 13 · 옵션 12) / 파생상품 II 25문항 (스왑 8 · 기타 파생상품·파생결합증권 17) / 리스크관리 및 직무윤리 25문항 (리스크관리 8 · 영업실무 5 · 직무윤리 12) / 파생상품법규 25문항 (자본시장 관련 법규 17 · 협회규정 4 · 거래소규정 4)</div></div>
+              <div class="kv"><span class="kv-k">대표 출제 영역</span>
+                <div class="kv-v">
+                  <div class="bar-row"><span>파생상품 I</span><div class="bar"><i style="width:25%"></i></div><b>25문항</b></div>
+                  <div class="bar-row"><span>파생상품 II</span><div class="bar"><i style="width:25%"></i></div><b>25문항</b></div>
+                  <div class="bar-row"><span>리스크관리·직무윤리</span><div class="bar"><i style="width:25%"></i></div><b>25문항</b></div>
+                  <div class="bar-row"><span>파생상품법규</span><div class="bar"><i style="width:25%"></i></div><b>25문항</b></div>
+                </div>
+              </div>
+            </div>
+            <a class="official-link" href="https://license.kofia.or.kr/" target="_blank" rel="noopener noreferrer">🏛️ 금융투자협회 자격시험센터 공식 안내 ↗</a>
+          </article>
+          <p class="src-note">출처 · 2025년 자격취득현황: 민간자격정보서비스(PQI) — 한국금융투자협회 입력값. 시험 구조·일정·응시료는 협회 공고 기준이며 변경될 수 있습니다.</p>
+        </div>
+
+        <!-- ── 🏆 투운사 ── -->
+        <div class="tabpanel" id="panel-cim" role="tabpanel" aria-labelledby="tab-cim" data-subject="cim" hidden>
+          <div class="tab-summary">
+            <b>🏆 투자자산운용사</b> — 2025 PQI 응시 <b>32,297명</b> · 취득 11,750명 · 4개 자격 중 최대 규모
+          </div>
+          <article class="exam-card">
+            <div class="ec-head">
+              <h3>🏆 투자자산운용사 <span class="tag alt">운용사</span></h3>
+              <span class="ec-rate">합격률 <b>36.38%</b></span>
+            </div>
+            <div class="stat-grid">
+              <div class="sg"><span>2025 응시</span><b>32,297명</b></div>
+              <div class="sg"><span>2025 취득</span><b>11,750명</b></div>
+              <div class="sg"><span>연 시행 횟수</span><b>4회</b></div>
+              <div class="sg"><span>문항 · 시간</span><b>100문항 · 120분</b></div>
+              <div class="sg"><span>합격 기준</span><b>과락 40% · 전체 70%</b></div>
+              <div class="sg"><span>응시료</span><b>50,000원</b></div>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="kv-k">응시 자격</span><div class="kv-v"><b>일반인</b> — 응시자격 제한 없음, 누구나 응시할 수 있습니다. (합격자 재응시·응시 제한자 제외)</div></div>
+              <div class="kv"><span class="kv-k">1년 경력자</span><div class="kv-v">응시 자격에 경력 요건은 없습니다. 다만 금융투자회사 1년 이상 근무자는 투자자산운용사 <b>등록교육 면제</b> 대상입니다.</div></div>
+              <div class="kv"><span class="kv-k">시험 과목</span><div class="kv-v">금융상품 및 세제 20문항 (세제·세무전략 7 · 금융상품 8 · 부동산 관련 상품 5) / 투자운용 및 전략 II·투자분석 30문항 (대안투자 5 · 해외증권 5 · 투자분석기법 12 · 리스크관리 8) / 직무윤리·법규·투자운용 및 전략 I 50문항 (직무윤리 5 · 자본시장 관련 법규 11 · 협회규정 3 · 주식 6 · 채권 6 · 파생상품 6 · 투자운용결과분석 4 · 거시경제 4 · 분산투자기법 5)</div></div>
+              <div class="kv"><span class="kv-k">대표 출제 영역</span>
+                <div class="kv-v">
+                  <div class="bar-row"><span>직무윤리·법규·전략 I</span><div class="bar"><i style="width:50%"></i></div><b>50문항</b></div>
+                  <div class="bar-row"><span>운용·전략 II·투자분석</span><div class="bar"><i style="width:30%"></i></div><b>30문항</b></div>
+                  <div class="bar-row"><span>금융상품 및 세제</span><div class="bar"><i style="width:20%"></i></div><b>20문항</b></div>
+                </div>
+              </div>
+            </div>
+            <a class="official-link" href="https://license.kofia.or.kr/" target="_blank" rel="noopener noreferrer">🏛️ 금융투자협회 자격시험센터 공식 안내 ↗</a>
+          </article>
+          <p class="src-note">출처 · 2025년 자격취득현황: 민간자격정보서비스(PQI) — 한국금융투자협회 입력값. 시험 구조·일정·응시료는 협회 공고 기준이며 변경될 수 있습니다.</p>
+        </div>
+      </section>
+
+      <!-- ================= ⏱️ 시험 D-DAY · 학습 목표 ================= -->
+      <section class="sec" id="goalSec" aria-labelledby="goalTitle">
+        <div class="sec-head">
+          <h2 class="sec-title" id="goalTitle">⏱️ 시험 D-DAY · 학습 목표 카운터</h2>
+          <p class="sec-sub">2027년 시험 일정 기준 · 목표 시험을 고르면 D-DAY와 하루 목표 문항 수를 자동 계산합니다</p>
+        </div>
+        <div class="goal-card">
+          <div class="goal-main">
+            <label class="goal-lab" for="goalExam">목표 시험 선택</label>
+            <select id="goalExam" class="goal-select" aria-label="목표 시험 선택"></select>
+            <div class="goal-dday"><b id="goalDday">D-23</b><span id="goalExamName">증권투자권유자문인력 36회 · 2027-01-17</span></div>
+            <p class="goal-daily" id="goalDaily">남은 23일 · 하루 3문항이면 60문항 1회독</p>
+            <p class="goal-today" id="goalToday">오늘 확인한 문항 0 / 목표 3문항</p>
+          </div>
+          <div class="goal-steps">
+            <h3>단계별 학습 체크</h3>
+            <ol class="steps">
+              <li id="step1"><span class="step-n">1단계</span><span class="step-t">핵심 빈칸 60문항</span><span class="step-st" id="step1St">0/60</span></li>
+              <li id="step2"><span class="step-n">2단계</span><span class="step-t">오답 복습</span><span class="step-st" id="step2St">다시 볼래요 0개</span></li>
+              <li id="step3"><span class="step-n">3단계</span><span class="step-t">실전 타이핑 연습</span><span class="step-st" id="step3St">정답률 —</span></li>
+            </ol>
+            <p class="goal-note">※ 시험 일정은 한국금융투자협회 공고 기준(2027년)이며 변경될 수 있습니다.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ── 🎯 2027 출제 확률 예측 보드 ── -->
+    <div class="dv" id="dv-predict" data-dv="predict" hidden>
+      <!-- ================= 🎯 2027 출제 확률 예측 보드 ================= -->
+      <section class="sec" id="predictBoard" aria-labelledby="predictTitle">
+        <div class="sec-head">
+          <h2 class="sec-title" id="predictTitle">🎯 2027 출제 확률 예측 보드</h2>
+          <p class="sec-sub" id="predictSub">무료 가상 포인트 1,000 P · 4개 영역 12문항 (펀드·증권·파생·투운사 각 3문항) · 현금화·환전 없는 순수 학습용</p>
+        </div>
+        <div class="pred-top">
+          <div class="pred-pts"><span>남은 포인트</span><b id="predPoints">1,000 P</b><small id="predUsed">사용 0 P</small></div>
+          <div class="pred-tier"><span>나의 예측 등급</span><b id="predTier">입문</b><small id="predCount">예측 0 / 12</small></div>
+          <button type="button" class="tool-btn" id="predReset">♻️ 예측 초기화</button>
+        </div>
+        <p class="pred-saved" id="predSaved" role="status" aria-live="polite"></p>
+        <div class="pred-list" id="predList"></div>
+        <p class="src-note">※ 예측 보드는 학습 동기용 자체 제작 게임형 UI이며, 실제 출제를 보장하지 않습니다. 포인트는 이 브라우저에만 저장되고 현금·상품으로 교환할 수 없습니다.</p>
+      </section>
+    </div>
+
+    <!-- ── 💎 구독서비스 · 가격표 · 계좌 ── -->
+    <div class="dv" id="dv-paid" data-dv="paid" hidden>
+      <!-- ================= 💳 유료 구독 가격표 ================= -->
+      <section class="sec paidbn" id="paidPlans" aria-label="금융자격증 PASS 유료 구독 가격표 및 입금 계좌 안내">
+        <div class="paid-head">
+          <span class="paid-ico" aria-hidden="true">💳</span>
+          <div class="paid-headtxt">
+            <h2 class="paid-title">금융자격증 PASS 구독서비스 가격표</h2>
+            <p class="paid-sub">1회 결제 · 코드 1번으로 시험일까지 · 확정 가격(2026-12-26)</p>
+          </div>
+          <span class="paid-chip">유료 구독</span>
+        </div>
+
+        <p class="paid-certnote" id="paidCertNote" hidden></p>
+
+                <!-- ══════════ 💰 1회 결제 주력 가격표 (2026-12-26 확정) — ① 펀드·증권·파생 3종 통일 ══════════ -->
+        <p class="paid-lead" id="paidLead"><b>지금 바로 이용</b> · 1회 결제 · 코드 1번으로 시험일까지 (앱 핵심 무료 + PDF·시즌권 1회 발급)</p>
+        <div class="price-grp" id="priceGrp3">
+          <h3 class="price-gh"><span class="price-gno" aria-hidden="true">①</span> 펀드 · 증권 · 파생 <small>3종 통일 · 1회 결제</small></h3>
+          <ul class="paid-grid price-grid-4" aria-label="펀드·증권·파생 3종 통일 가격표">
+            <li class="paid-card">
+              <span class="paid-name">📘 합격요약집 PDF</span>
+              <span class="paid-price">19,000<small>원</small></span>
+              <span class="paid-meta">단원문제 포함 · 펀드 완결판 181쪽</span>
+            </li>
+            <li class="paid-card">
+              <span class="paid-name">📝 실전모의고사 PDF (15회)</span>
+              <span class="paid-price">29,000<small>원</small></span>
+              <span class="paid-meta">15회 · 1,500문항 · 난이도·빈출 배지</span>
+            </li>
+            <li class="paid-card">
+              <span class="paid-name">🎟️ 단과 시즌권</span>
+              <span class="paid-price">49,000<small>원</small></span>
+              <span class="paid-meta">1개 자격 · 시험일까지</span>
+            </li>
+            <li class="paid-card paid-card-main">
+              <span class="paid-tag">추천</span>
+              <span class="paid-name">🏅 3종 통합 시즌권</span>
+              <span class="paid-price">99,000<small>원</small></span>
+              <span class="paid-meta">펀드·증권·파생 전체 · 시험일까지</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ══════════ 💰 1회 결제 주력 가격표 — ② 투자자산운용사 ══════════ -->
+        <div class="price-grp" id="priceGrpCim">
+          <h3 class="price-gh"><span class="price-gno" aria-hidden="true">②</span> 투자자산운용사 <small>1회 결제 · 요약집 3권 312쪽</small></h3>
+          <ul class="paid-grid price-grid-3" aria-label="투자자산운용사 가격표">
+            <li class="paid-card">
+              <span class="paid-name">📘 합격요약집 PDF (3권 312쪽)</span>
+              <span class="paid-price">29,000<small>원</small></span>
+              <span class="paid-meta">3과목 분책 세트 3권 · 312쪽</span>
+            </li>
+            <li class="paid-card">
+              <span class="paid-name">📝 실전모의고사 PDF (20회)</span>
+              <span class="paid-price">39,000<small>원</small></span>
+              <span class="paid-meta">20회 · 2,000문항 · 난이도·빈출 배지</span>
+            </li>
+            <li class="paid-card">
+              <span class="paid-name">🎟️ 단과 시즌권</span>
+              <span class="paid-price">79,000<small>원</small></span>
+              <span class="paid-meta">투자자산운용사 · 시험일까지</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ══════════ 💰 1회 결제 주력 가격표 — ③ 전 4종 올인원 시즌권 ══════════ -->
+        <div class="price-grp" id="priceGrpAll">
+          <h3 class="price-gh"><span class="price-gno" aria-hidden="true">③</span> 전 4종 올인원 시즌권 <small>가장 넓은 범위</small></h3>
+          <ul class="paid-grid price-grid-1" aria-label="전 4종 올인원 시즌권 가격표">
+            <li class="paid-card paid-card-main paid-card-all">
+              <span class="paid-tag">올인원</span>
+              <span class="paid-name">👑 전 4종 올인원 시즌권</span>
+              <span class="paid-price">149,000<small>원</small></span>
+              <span class="paid-meta">펀드 · 증권 · 파생 · 투자자산운용사 전 과목 · 시험일까지</span>
+            </li>
+          </ul>
+        </div>
+
+        <p class="paid-monthly" id="paidMonthlyNote">💳 <b>월간 자동결제 구독</b> — 월 19,000원~ (네이버 프리미엄콘텐츠 자동결제 오픈 예정)</p>
+        <p class="paid-paper" id="paidPaperNote">📚 <b>부크크 종이책은 별도 판매</b> — 합격 펀드투자권유대행인 요약집(POD) · 웹 구독·PDF 상품에 포함되지 않습니다.</p>
+
+<div class="paid-struct" aria-label="금융자격증 PASS 유료 구성 핵심 2종">
+          <div class="ps-card">
+            <span class="ps-k">📘 합격 요약집 + 단원문제</span>
+            <span class="ps-v">핵심만 압축한 요약 + 단원별 문제</span>
+            <p class="ps-n">기본서 대신 <b>합격 시리즈</b>의 <b>합격 요약집(단원 문제 포함)</b>으로 핵심만 회독 — 합격 펀드 · 합격 증권 · 합격 파생 · 합격 투자자산운용사 4종, 공개 법령·공식 출제 범위 기반 100% 자체 제작.</p>
+          </div>
+          <div class="ps-card ps-main">
+            <span class="ps-k">📝 오리지널 실전모의고사 15회·20회</span>
+            <span class="ps-v">해설 → 요약집 위치 연결</span>
+            <p class="ps-n">모의고사 해설마다 <b>요약집 위치 배지</b>(예: <span class="ps-badge">📘 요약 #03 · 법규</span>)를 표시해, 틀린 문제를 요약집에서 바로 찾아 회독합니다.</p>
+          </div>
+        </div>
+
+        <div class="paid-acct">
+          <span class="paid-acct-k">입금 계좌</span>
+          <span class="supbn-bank">신한은행</span>
+          <span class="supbn-num">110-554-361994</span>
+          <span class="supbn-holder">예금주 유옥</span>
+          <button type="button" class="supbn-btn" id="paidAcctCopy" data-sup-copy="110-554-361994" aria-label="신한은행 계좌번호 110-554-361994 복사">📋 계좌번호 복사</button>
+        </div>
+
+        <div class="paid-confirm">
+          <button type="button" class="paid-confirm-btn" id="paidConfirmCopy" data-copy="paid-confirm">📨 입금 확인 문구 복사</button>
+          <p class="paid-confirm-note">입금자명을 <b>수험생 본인 이름</b>으로 적어 주세요. 복사한 문구에 구독 상품·입금자명·입금일을 적어 정식 안내 채널로 보내 주시면 확인 후 이용을 열어 드립니다.</p>
+        </div>
+
+        <p class="paid-law">※ 정식 유료 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>
+
+        <!-- 🔓 유료 콘텐츠 열기 (고객용 · 수강 코드 입력) -->
+        <details class="plk-fold" id="paidUnlockFold">
+          <summary>🔓 이미 결제하셨나요? 수강 코드 입력</summary>
+          <div class="plk-in">
+            <p class="plk-desc">입금 확인 후 안내받은 <b>수강 코드</b>(예: KF-AB12-CD34)를 입력하면 이 브라우저에서 유료 콘텐츠가 열립니다.</p>
+            <div class="plk-row">
+              <label class="plk-lab" for="paidCodeInput">수강 코드</label>
+              <input type="text" class="plk-inp" id="paidCodeInput" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KF-XXXX-XXXX" aria-label="수강 코드 입력">
+              <button type="button" class="plk-btn" id="paidCodeApply">🔓 유료 콘텐츠 열기</button>
+            </div>
+            <p class="plk-msg" id="paidCodeMsg" role="status" aria-live="polite"></p>
+          </div>
+        </details>
+
+        <div class="plk-open" id="paidOpenBar" hidden>
+          <span class="plk-open-txt" id="paidOpenTxt">✅ 유료 콘텐츠 열림</span>
+          <button type="button" class="plk-lock" id="paidCodeLock">🔒 이 기기에서 잠금</button>
+        </div>
+
+        <section class="plu-box" id="paidUnlockedBox" hidden aria-label="유료 콘텐츠 열림 — 학습 자료 구성 안내">
+          <div class="plu-head">
+            <span class="plu-badge">🔓 유료 콘텐츠 열림</span>
+            <span class="plu-until" id="paidUnlockUntil"></span>
+          </div>
+          <h3 class="plu-title">금융자격증 PASS 유료 구독 — 학습 자료 구성</h3>
+          <div class="plu-grid">
+            <div class="plu-card">
+              <div class="plu-k">📘 합격 요약집 + 단원문제</div>
+              <div class="plu-v">핵심 회독</div>
+              <p class="plu-n">핵심만 압축한 요약집에 단원별 문제를 함께 구성했습니다.</p>
+            </div>
+            <div class="plu-card">
+              <div class="plu-k">📝 오리지널 실전모의고사 15회·20회</div>
+              <div class="plu-v">15·20회 × 해설</div>
+              <p class="plu-n">100% 자체 제작. 해설마다 요약집 위치 배지(예: 📘 요약 #03 · 법규)를 연결합니다.</p>
+            </div>
+            <div class="plu-card">
+              <div class="plu-k">💎 빈칸 암기노트 풀버전</div>
+              <div class="plu-v">4과목 확장</div>
+              <p class="plu-n">무료 체험 60문항에 이어 과목별 전 범위 빈칸 노트를 순차 공개합니다.</p>
+            </div>
+          </div>
+          <div class="plu-chk">
+            <div class="plu-k">📂 향후 선생님 저서/원고 PDF·문제집 추가 안내 슬롯</div>
+            <p class="plu-n">이 영역은 선생님의 기존 저서·원고·문제집 PDF를 순차 추가하기 위한 안내 슬롯입니다. 자료가 준비되는 대로 입금 확인 후 안내받은 채널로 열람 방법을 보내 드립니다.</p>
+            <ul class="plu-list">
+              <li>1단계 — 무료 체험 빈칸 60문항(요약 영역 배지 예: 📘 요약 #F-01)으로 출제 영역 감 잡기</li>
+              <li>2단계 — 오답·복습 모아보기로 약한 과목 반복 회독</li>
+              <li>3단계 — 📝 오리지널 실전모의고사 15회·20회 → 해설의 요약집 위치 배지(예: 📘 요약 #03 · 법규)로 바로 찾아 회독</li>
+            </ul>
+            <p class="plu-note">※ 자료 파일 발송·오픈 안내는 입금 확인 후 안내받은 채널로 보내 드립니다. 정식 자동 결제·PDF 발급은 준비 중이며, 이 화면은 열림 상태와 학습 구성을 보여 주는 안내판입니다.</p>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <!-- ── ⚖️ 독립 제작 고지 ── -->
+    <div class="dv" id="dv-notice" data-dv="notice" hidden>
+      <!-- ================= 독립 제작 고지 ================= -->
+      <section class="sec copy-notice" id="copyNotice" aria-label="저작권 및 출처 고지">
+        <h2 class="sec-title">⚖️ 저작권 및 출처 고지</h2>
+        <p class="copy-line">※ 본 서비스의 모든 문제·빈칸·해설은 공개 법령과 일반 금융이론을 바탕으로 100% 자체 제작했으며, 한국금융투자협회 공식 교재·시험 문제와 무관합니다.</p>
+        <p class="copy-line">※ 2025년 응시 인원·합격률·연 시행 횟수는 민간자격정보서비스(PQI)에 한국금융투자협회가 입력한 자격취득현황 값입니다. 시험 일정·응시료·합격 기준은 한국금융투자협회 자격시험센터(license.kofia.or.kr) 공식 공고를 확인하세요.</p>
+        <p class="copy-line">※ 본 서비스는 표준교재·기출문제·문제은행 등 어떠한 교재의 문장·문항·선지·해설도 복제·번안하지 않았습니다.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ══════════ ⚙️ 하단 도구 줄 — 독립 학습 모드일 때만 표시 (2026-12-26 상단에서 하단으로 이동) ══════════ -->
+  <div class="certbn-tools certbn-tools-bottom" id="certBnTools" hidden>
+    <span class="certbn-now" id="certNowTxt"></span>
+    <button type="button" class="certbn-mini certbn-all" id="certAllBtn">← 전체 4대 자격증 보기</button>
+    <button type="button" class="certbn-mini" id="certCopyBtn">🔗 링크 복사</button>
+  </div>
 
 </main>
 
