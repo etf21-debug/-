@@ -1,0 +1,193 @@
+/*!
+ * 🎧 voice-explain.css — 4대 PASS 공용 '음성 해설 바로 듣기' UI (2026-12-26 · v=ve1226a)
+ *  딥 에메랄드 × 샴페인 골드 · 슬림 미니 플레이어 · 카드 버튼 · 목록 상단 연속 듣기 바
+ */
+
+/* ---------- 카드 안 토글 버튼 ---------- */
+.ve-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 28px;
+  padding: 3px 9px;
+  margin: 0;
+  border-radius: 999px;
+  border: 1.5px solid #c9a24b;
+  background: #fdf6e0;
+  color: #0f3b2e;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 4px rgba(7, 35, 28, 0.08);
+  vertical-align: middle;
+}
+.ve-btn:hover { background: #fff7dd; }
+.ve-btn:active { transform: scale(0.97); }
+.ve-btn:focus-visible { outline: 2px solid #0f3b2e; outline-offset: 2px; }
+.ve-btn.is-playing {
+  background: linear-gradient(135deg, #0a2c23, #15503f);
+  border-color: #c9a24b;
+  color: #fdf4d8;
+  animation: ve-pulse 1.4s ease-in-out infinite;
+}
+@keyframes ve-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 75, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(201, 162, 75, 0); }
+}
+
+/* ---------- 목록 상단 [▶ 오답 전체 연속 듣기] 바 ---------- */
+.ve-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 9px 0 6px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 162, 75, 0.55);
+  background: linear-gradient(135deg, rgba(10, 44, 35, 0.06), rgba(201, 162, 75, 0.10));
+}
+.ve-bar[hidden] { display: none !important; }
+.ve-bar-play {
+  flex: 1 1 auto;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #c9a24b;
+  background: linear-gradient(135deg, #0a2c23 0%, #15503f 100%);
+  color: #fdf4d8;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 3px 10px rgba(7, 35, 28, 0.18);
+}
+.ve-bar-play:active { transform: scale(0.985); }
+.ve-bar-play.is-playing { background: linear-gradient(135deg, #7c2d12, #b45309); border-color: #fbd38d; }
+.ve-bar-meta {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #15503f;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+html[data-theme="dark"] .ve-bar-meta { color: #e7d48f; }
+html[data-theme="dark"] .ve-bar { background: rgba(201, 162, 75, 0.08); }
+html[data-theme="dark"] .ve-btn { background: #2a2617; color: #fdf4d8; border-color: #c9a24b; }
+html[data-theme="dark"] .ve-btn.is-playing { background: #0a2c23; }
+
+/* ---------- 하단 슬림 미니 플레이어 ---------- */
+.ve-player {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  width: calc(100% - 16px);
+  max-width: 520px;
+  padding: 5px 7px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(201, 162, 75, 0.85);
+  background: linear-gradient(135deg, #082923 0%, #0f3b2e 60%, #15503f 100%);
+  color: #fdf4d8;
+  box-shadow: 0 10px 28px rgba(3, 18, 15, 0.45);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+.ve-player[hidden] { display: none !important; }
+.ve-p-num {
+  flex: 0 0 auto;
+  min-width: 50px;
+  padding: 0 4px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: #f6e3a3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ve-p-btn {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 162, 75, 0.55);
+  background: rgba(255, 255, 255, 0.10);
+  color: #fdf4d8;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ve-p-btn:active { transform: scale(0.94); }
+.ve-p-main {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(145deg, #f8e39a, #c9a24b);
+  border-color: #f0d98a;
+  color: #082923;
+  font-size: 16px;
+}
+.ve-p-rate {
+  width: auto;
+  min-width: 48px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.ve-p-close { background: rgba(255, 255, 255, 0.04); color: #c7dad3; }
+@media (max-width: 359px) {
+  .ve-p-num { min-width: 42px; font-size: 11px; }
+  .ve-p-btn { width: 32px; height: 32px; font-size: 13px; }
+  .ve-p-main { width: 38px; height: 38px; }
+  .ve-p-rate { min-width: 42px; padding: 0 6px; font-size: 11px; }
+}
+
+/* ---------- 토스트 ---------- */
+.ve-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 110px;
+  transform: translateX(-50%) translateY(8px);
+  z-index: 420;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 75, 0.7);
+  background: #0a2c23;
+  color: #fdf4d8;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 10px 24px rgba(3, 18, 15, 0.35);
+}
+.ve-toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- 재생 중 카드 강조 ---------- */
+.ve-item.ve-is-playing {
+  box-shadow: 0 0 0 2px rgba(201, 162, 75, 0.65), 0 8px 20px rgba(7, 35, 28, 0.12);
+}

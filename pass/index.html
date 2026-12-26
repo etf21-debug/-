@@ -1379,6 +1379,12 @@ body[data-exam="2"] .pstb-btn[data-exam="2"]{border-color:#f7e2ae;background:lin
   .refhead-title{font-size:22px}
 }
 
+/* ===== 🎧 오답노트 — 정답·핵심 해설 펼침 (voice-explain.js 연동 · 2026-12-26) ===== */
+.wi-exp{margin:6px 0 8px;border:1px solid var(--line);border-radius:12px;background:#FBF8F1;padding:5px 9px}
+.wi-exp>summary{cursor:pointer;font-size:12px;font-weight:900;color:var(--em-800);list-style:none;padding:3px 0}
+.wi-exp>summary::-webkit-details-marker{display:none}
+.wi-exp .explain-box{margin-top:7px}
+
 </style>
 <!-- 🛡️ 기출 PASS 공용 보안 가드 (2026-12-24) — 복사·드래그·단축키 차단, 공식 [복사] 버튼 정상 허용, 인쇄 워터마크 -->
 <link rel="stylesheet" href="assets/pass-shield.css?v=passshield1226a">
@@ -1546,6 +1552,8 @@ body[data-exam="2"] .pstb-btn[data-exam="2"]{border-color:#f7e2ae;background:lin
 </div>
 
 <link rel="stylesheet" href="assets/textbook-badge.css?v=tb1226a">
+<link rel="stylesheet" href="assets/voice-explain.css?v=ve1226a">
+<script src="assets/voice-explain.js?v=ve1226a"></script>
 <script src="assets/textbook-badge.js?v=tb1226a"></script>
 <script src="assets/similar.js?v=passup1226a"></script>
 <script>
@@ -2989,6 +2997,10 @@ function renderResult(){
     '<details class="review-block" id="slowReviewBlock"><summary><span>⏱ 시간 많이 쓴 문항 TOP '+(r.top3||[]).length+' 해설 보기</span></summary><div class="review-list">'+slowHTML+'</div></details>'+
     '<section class="section">'+funnelHTML(true)+'</section>'+
     footerHTML();
+  if(window.VoiceExplain){
+    window.VoiceExplain.assign($('#reviewBlock'), '.review-item', r.wrongItems, function(it){ return veTextForQ(it.q); });
+    window.VoiceExplain.assign($('#slowReviewBlock'), '.review-item', slowItems, function(it){ return veTextForQ(it.q); });
+  }
 }
 function onResultClick(e){
   const el = e.target.closest('[data-action]'); if(!el) return;
@@ -3076,6 +3088,7 @@ function renderStudy(){
       '<button class="btn btn-outline btn-sm" data-action="study-prev" '+(SES.idx===0?'disabled':'')+'>← 이전</button>'+
       '<button class="btn btn-primary" data-action="study-next">'+(SES.idx === total-1 ? '학습 완료 ✓' : '다음 문제 →')+'</button>'+
     '</div>';
+  if(revealed && window.VoiceExplain) window.VoiceExplain.assign(root, '.qcard', [q], veTextForQ);
 }
 function renderStudyDone(root){
   const total = SES.qs.length;
@@ -3161,6 +3174,7 @@ function renderWrong(){
       const when = d ? ((d.getMonth()+1)+'.'+d.getDate()) : '';
       return '<div class="wrong-item"><div class="wi-top"><span class="pill pill-year">'+esc(yearRoundText(q.exam))+'</span><span class="pill subj-tag">'+esc(S.short||S.name)+'</span>'+unitPillHTML(q.id)+tbBadge(q.id)+'<span class="dq-no">'+esc(q.subjectName)+' · '+q.subjectNo+'번</span><span class="wi-count">'+((w.wrongCount||1))+'회 틀림</span>'+(q.lawUpdate?'<span class="law-mini">⚖️ 개정법령</span>':'')+'</div>'+
         '<div class="wi-stem">'+esc(q.stem)+'</div>'+(w.lastSec != null ? timeBadgeHTML(w.lastSec) : '')+'<div class="wi-meta">마지막 오답 '+esc(when)+(w.lastChoice?' · 내 답 '+CIRCLED[w.lastChoice-1]:'')+'</div>'+
+        '<details class="wi-exp"><summary>📖 정답 '+ansLabel(q)+' · 핵심 해설 보기</summary><div class="explain-box compact"><div class="ex-head"><span class="ans-pill">정답 '+ansLabel(q)+'</span><b>핵심 해설</b></div><div class="ex-body">'+esc(q.explain || '')+'</div>'+lawBoxHTML(q.lawUpdate)+'</div></details>'+
         '<div class="wi-actions"><button class="retry" data-action="wrong-retry-one" data-qid="'+q.id+'">다시 풀기</button><button class="retry" data-action="wrong-similar" data-qid="'+q.id+'">🔁 유사문제 5문항</button><button class="erase" data-action="wrong-erase" data-qid="'+q.id+'">완전 이해 — 삭제</button></div></div>';
     }).join('')+'</div>';
   }
@@ -3171,6 +3185,9 @@ function renderWrong(){
     listHTML+
     '<section class="section">'+funnelHTML(true)+'</section>'+
     footerHTML();
+  if(window.VoiceExplain && filtered.length){
+    window.VoiceExplain.assign(root.querySelector('.wrong-list') || root, '.wrong-item', filtered, veTextForQ);
+  }
   window.scrollTo(0,0);
 }
 function onWrongClick(e){
@@ -3934,7 +3951,29 @@ function updateVideoSection(){
   if(body) body.innerHTML = ytBodyHTML();
 }
 
+/* ============ 🎧 음성 해설 바로 듣기 (공용 모듈 voice-explain.js · 무료) ============ */
+function veTextForQ(q){
+  if(!q) return null;
+  let stem = q.stem || '';
+  if(q.body && q.body.length) stem += ' ' + q.body.join(' ');
+  let ex = q.explain || '';
+  if(q.lawUpdate) ex += ' 개정법령 체크. ' + [q.lawUpdate.title, q.lawUpdate.effective, q.lawUpdate.detail].filter(Boolean).join('. ');
+  if(q.answerNote) ex += ' 참고. ' + q.answerNote;
+  return { stem: stem, answer: q.answer, explain: ex };
+}
+function mountVoiceExplain(){
+  if(!window.VoiceExplain) return;
+  window.VoiceExplain.mount({
+    groups: [
+      { key:'wrong', container:'.wrong-list', item:'.wrong-item', barLabel:'▶ 오답 전체 연속 듣기', btnHost:'.wi-top' },
+      { key:'result', container:'.review-list', item:'.review-item', barLabel:'▶ 해설 전체 연속 듣기', btnHost:'.ri-head' },
+      { key:'study', container:'#screen-study', item:'.qcard', barMode:'none', btnHost:'.qmeta' }
+    ]
+  });
+}
+
 async function init(){
+  mountVoiceExplain();
   if(location.hash === '#passtalk'){ try{ location.replace('./talk.html'); return; }catch(e){} }
   // global delegated listeners
   /* 💳 유료 구독 안내 계좌 복사 — 여러 화면의 footer 공통 위임 */

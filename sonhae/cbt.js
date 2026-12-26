@@ -1753,7 +1753,27 @@
     }
   }
 
+  /* ============================================================
+     🎧 음성 해설 바로 듣기 (공용 모듈 voice-explain.js · 완전 무료)
+     ============================================================ */
+  function mountVoiceExplain() {
+    if (!window.VoiceExplain) return;
+    window.VoiceExplain.mount({
+      groups: [
+        { key: 'review', container: '#resReviewList', item: '.cbt-review-item', barLabel: '▶ 결과 해설 전체 연속 듣기' },
+        { key: 'notes', container: '#notesList', item: '.cbt-note-item', barLabel: '▶ 오답 전체 연속 듣기' }
+      ],
+      text: {
+        stem: '.cbt-rv-stem',
+        passage: '.cbt-rv-passage',
+        answer: '.cbt-rv-ansline',
+        explain: '.cbt-rv-note.is-ex, .cbt-rv-note.is-ans, .cbt-rv-note.is-law, .cbt-rv-note.is-sol'
+      }
+    });
+  }
+
   async function boot() {
+    mountVoiceExplain();
     S.wrong = readWrong();
     bindEvents();
     await loadManifestAndRender();

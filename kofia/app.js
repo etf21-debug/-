@@ -3117,6 +3117,36 @@
   }
 
   /* =====================================================================
+     🎧 음성 해설 바로 듣기 (공용 모듈 voice-explain.js · 완전 무료)
+        — 문제풀이 · 무료 암기노트 400선 해설 · 오답·복습 모아보기(#blankList) 전체 카드
+     ===================================================================== */
+  function voiceTextForBlankCard(el) {
+    var b = BLANK_BY_ID[el.getAttribute('data-qid')];
+    if (!b) return null;
+    var s = '';
+    for (var p = 0; p < b.parts.length; p++) {
+      var part = b.parts[p];
+      if (part.t === 'text') s += part.v;
+      else s += ((part.answers && part.answers[0]) || '');
+    }
+    return { sentence: s, explain: b.ex || '' };
+  }
+  function initVoiceExplain() {
+    if (!window.VoiceExplain) return;
+    window.VoiceExplain.mount({
+      groups: [{
+        key: 'blank400', container: '#blankList', item: '.bq',
+        barLabel: '▶ 해설 전체 연속 듣기', btnHost: '.bq-head',
+        scriptFor: voiceTextForBlankCard,
+        onBeforeSpeak: function (el) {
+          var ex = el.querySelector('.bq-ex');
+          if (ex && ex.hidden) ex.hidden = false;
+        }
+      }]
+    });
+  }
+
+  /* =====================================================================
      INIT
      ===================================================================== */
   function init() {
@@ -3128,6 +3158,7 @@
     initTerms();
     initTermSheet();
     initGroupInquiry();
+    initVoiceExplain();
     initBlank();
     kickBlanksLoad();
     initPredict();
