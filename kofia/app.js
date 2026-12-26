@@ -2357,7 +2357,32 @@
       '※ 정식 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.'
     ].join('\n');
   }
+  /* 🤝 친구 추천 1만 원 — 카톡으로 보낼 추천 문구 (링크만 깔끔히 · 연락처 없음) */
+  function referralCopyText() {
+    return [
+      '[금융자격증 PASS] 🤝 친구 추천 1만 원 이벤트',
+      '펀드·증권·파생·투자자산운용사 — 합격 시리즈로 한 번에!',
+      '',
+      '🎟️ 단과·통합·올인원 시즌권(49,000원 이상) 결제 시',
+      '· 추천인: 10,000원 할인쿠폰 또는 모바일 기프티콘',
+      '· 신규 친구: 첫 시즌권 3,000원 즉시 할인',
+      '',
+      '📝 입금 시 입금자 메모에 "추천인 이름/뒷4자리"를 적어 주세요.',
+      '   (예: 홍길동/1234 — 추천인 본인 이름/뒷4자리로)',
+      '※ 단품 PDF(19,000원 / 29,000원) 제외 · 1단계 추천만 인정 · 월 최대 5회 · 결제 취소·환불 시 보상 회수',
+      '',
+      '👉 https://wangpro.kr/kofia/'
+    ].join('\n');
+  }
   function initCopyButtons() {
+    var refCopy = $('referralCopyBtn');
+    if (refCopy) refCopy.addEventListener('click', function () {
+      copyText(referralCopyText(), function (ok) {
+        var note = $('referralCopyNote');
+        if (note) note.textContent = ok ? '📋 복사 완료 — 카카오톡에 붙여넣어 친구에게 보내 주세요.' : '⚠️ 복사가 막혔습니다 — 다시 눌러 주세요.';
+        toast(ok ? '📋 카톡 친구 추천 문구 복사 완료 — 카카오톡에 붙여넣기' : '⚠️ 복사가 막혔습니다 — 다시 눌러 주세요', 3000);
+      });
+    });
     var accts = document.querySelectorAll('[data-sup-copy]');
     for (var ai = 0; ai < accts.length; ai++) {
       (function (acct) {
@@ -2765,6 +2790,7 @@
     exam:    { anchor: '#examTabs',     title: '📚 4종 시험 안내 · D-DAY · 통계' },
     predict: { anchor: '#predictBoard', title: '🎯 2027 출제 확률 예측 보드' },
     paid:    { anchor: '#paidPlans',    title: '💎 구독서비스 · 가격표 · 계좌' },
+    referral:{ anchor: '#referral',     title: '🤝 친구 추천 이벤트 — 시즌권 결제 시 1만 원!' },
     notice:  { anchor: '#copyNotice',   title: '⚖️ 저작권 및 출처 고지' }
   };
   var LEARN_TITLES = {
@@ -2787,6 +2813,8 @@
     paidPlans: { view: 'paid', hash: '#paidPlans' },
     paidUnlockFold: { view: 'paid', hash: '#paidPlans', fold: true },
     paidUnlockedBox: { view: 'paid', hash: '#paidPlans', fold: true },
+    referral: { view: 'referral', hash: '#referral' },
+    referralSec: { view: 'referral', hash: '#referral' },
     copyNotice: { view: 'notice', hash: '#copyNotice' }
   };
   var currentView = null;   /* null = 홈 | 'learn' | 'exam' | 'predict' | 'paid' | 'notice' */
@@ -2926,6 +2954,7 @@
           else if (k === 'diag') openLearn('diag', { push: true });
           else if (k === 'predict') openView('predict', { push: true });
           else if (k === 'exam') openView('exam', { push: true });
+          else if (k === 'referral') openView('referral', { push: true });
           else if (k === 'notice') openView('notice', { push: true });
         });
       })(tiles[i]);
