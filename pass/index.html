@@ -816,6 +816,23 @@ a.pst-banner{text-decoration:none}
 .ppb-note{margin:7px 0 0;font-size:9.5px;font-weight:700;line-height:1.45;color:#9FB8AF;letter-spacing:-.01em;position:relative;z-index:1;word-break:keep-all}
 @media (min-width:560px){.ppb-copy{width:auto;margin-left:auto;padding:8px 18px}}
 @media (max-width:360px){.ppb-title{font-size:12.5px}.ppb-num{font-size:14px}}
+/* 🅱 초심플 3칸 패스 가격표 (2026-12-26 · 1회 결제 · 자동결제 없음) */
+.ppb-plans{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px;position:relative;z-index:1}
+.ppb-plan{border:1px solid rgba(212,175,55,.42);border-radius:13px;background:rgba(255,255,255,.07);padding:9px 10px 8px;min-width:0}
+.ppb-plan.reco{border:1.5px solid #F3D67A;background:linear-gradient(135deg,rgba(212,175,55,.24),rgba(255,255,255,.08));box-shadow:0 0 0 2px rgba(212,175,55,.18)}
+.ppb-plan-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ppb-plan-n{font-size:12.5px;font-weight:900;color:#FFF4CE;letter-spacing:-.02em;line-height:1.3}
+.ppb-reco{margin-left:auto;font-size:9px;font-weight:900;color:#221B00;background:linear-gradient(145deg,#FBEAAE,#D4AF37);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.ppb-plan-price{margin-top:2px;font-size:21px;font-weight:900;color:#FFE9A8;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.ppb-plan-price small{font-size:11px;font-weight:900;margin-left:1px;color:#E9D28A}
+.ppb-plan-term{margin-top:1px;font-size:10.5px;font-weight:800;color:#D3E3DD;line-height:1.4;word-break:keep-all}
+.ppb-plan-list{list-style:none;margin:5px 0 0;padding:0;display:grid;gap:2px}
+.ppb-plan-list li{position:relative;padding-left:11px;font-size:10.5px;font-weight:700;color:#C7DAD3;line-height:1.45;word-break:keep-all}
+.ppb-plan-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold);font-weight:900}
+.ppb-paynote{margin:7px 0 0;font-size:10.5px;font-weight:800;color:#FFE9A8;line-height:1.45;position:relative;z-index:1;word-break:keep-all}
+.ppb-paynote b{color:#fff}
+@media (min-width:600px){.ppb-plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}}
+@media (max-width:360px){.ppb-plan-price{font-size:19px}.ppb-plan{padding:8px 8px 7px}}
 
 /* ===== 🆓 무료 제공 콘텐츠 배너 (2026-12-25) — 💎 유료 가격표 바로 아래 · 딥 에메랄드 × 샴페인 골드 ===== */
 .fcb{margin:8px 12px 0;padding:11px 12px 10px;border-radius:18px;background:radial-gradient(130% 160% at 0% 0%,rgba(212,175,55,.2) 0%,rgba(212,175,55,0) 50%),linear-gradient(135deg,#0c3a31 0%,#11624f 48%,#1c7a61 100%);border:1.5px solid rgba(212,175,55,.74);color:#fff;box-shadow:0 10px 24px rgba(5,32,28,.22);position:relative;overflow:hidden}
@@ -1324,7 +1341,7 @@ body[data-exam="2"] .pstb-btn[data-exam="2"]{border-color:#f7e2ae;background:lin
 .apx-card b{font-size:13px;font-weight:900;color:var(--em-800);line-height:1.3}
 .apx-card small{font-size:10.5px;font-weight:800;color:var(--muted);line-height:1.4}
 
-/* 🤝 친구 추천 양쪽 1만 원 (시즌권 전용) — 상세 뷰 */
+/* 🤝 친구 추천 양쪽 1만 원 (1+2차 동차 올인원 전용) — 상세 뷰 */
 .refsec{position:relative;overflow:hidden;border-radius:22px;padding:14px 14px 13px;background:linear-gradient(140deg,#05201c 0%,#0a2f27 52%,#12503f 100%);border:1.5px solid rgba(212,175,55,.62);box-shadow:0 12px 28px rgba(5,32,28,.20);color:#f4fbf8}
 .refhead{display:flex;align-items:flex-start;gap:9px;position:relative;z-index:1}
 .refhead-ico{flex:0 0 36px;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;background:linear-gradient(145deg,#fbeaad,#d4af37);box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
@@ -1454,12 +1471,9 @@ body[data-exam="2"] .pstb-btn[data-exam="2"]{border-color:#f7e2ae;background:lin
             <label class="uadm-f"><span>이름 <em>*</em></span><input id="passCustName" maxlength="30" autocomplete="off" placeholder="예 : 홍길동"></label>
             <label class="uadm-f"><span>연락처</span><input id="passCustContact" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-XXXX-XXXX"></label>
             <label class="uadm-f"><span>상품</span><select id="passCustProduct" class="uadm-sel" aria-label="고객 구독 상품">
-              <option value="m1">1차 월 3,900</option>
-              <option value="m2">2차 월 3,900</option>
-              <option value="mc">동차 월 5,900</option>
-              <option value="se">2027 시즌권 29,000</option>
-              <option value="pdf">요약집·모의고사 PDF 5,900</option>
-              <option value="book">합격기본서 PDF 12,900</option>
+              <option value="p1">1차 입문 패스 29,000</option>
+              <option value="p2">2차 실전 프리미엄 79,000</option>
+              <option value="all">1+2차 동차 올인원 89,000</option>
             </select></label>
             <label class="uadm-f"><span>입금 확인일</span><input id="passCustPaid" type="date"></label>
             <label class="uadm-f"><span>만료일</span><input id="passCustExpire" type="date"></label>
@@ -1490,12 +1504,9 @@ body[data-exam="2"] .pstb-btn[data-exam="2"]{border-color:#f7e2ae;background:lin
           <div class="uadm-form-h">🎲 수강 코드 생성기 (CP-XXXX-XXXX)</div>
           <div class="uadm-grid">
             <label class="uadm-f"><span>상품</span><select id="passCodeProduct" class="uadm-sel" aria-label="수강 코드 상품">
-              <option value="m1">1차 월 3,900</option>
-              <option value="m2">2차 월 3,900</option>
-              <option value="mc">동차 월 5,900</option>
-              <option value="se">2027 시즌권 29,000</option>
-              <option value="pdf">요약집·모의고사 PDF 5,900</option>
-              <option value="book">합격기본서 PDF 12,900</option>
+              <option value="p1">1차 입문 패스 29,000</option>
+              <option value="p2">2차 실전 프리미엄 79,000</option>
+              <option value="all">1+2차 동차 올인원 89,000</option>
             </select></label>
             <label class="uadm-f"><span>만료일</span><input id="passCodeExpire" type="date"></label>
           </div>
@@ -1726,13 +1737,13 @@ function referralCopyText(){
     '[공인중개사 PASS] 🤝 친구 추천 이벤트 — 양쪽 1만 원!',
     '공인중개사 기출 15년치 3,000문항 · 합격 실전모의고사 · 합격요약집!',
     '',
-    '🎟️ 2027 시험일 시즌권(29,000원) 결제 시',
+    '🎟️ 1+2차 동차 올인원(89,000원) 결제 시',
     '· 추천인: 10,000원 할인쿠폰 또는 모바일 기프티콘',
-    '· 신규 친구: 첫 시즌권 10,000원 즉시 할인 (양쪽 모두 1만 원!)',
+    '· 신규 친구: 첫 동차 올인원 10,000원 즉시 할인 (양쪽 모두 1만 원!)',
     '',
     '📝 입금 시 입금자 메모에 "추천인 이름/뒷4자리"를 적어 주세요.',
     '   (예: 홍길동/1234 — 추천인 본인 이름/뒷4자리로)',
-    '※ 단품 PDF(5,900원 / 12,900원) 제외 · 1단계 추천만 인정 · 월 최대 5회 · 결제 취소·환불 시 보상 회수',
+    '※ 1차 입문 패스·2차 실전 프리미엄 단독 결제 제외 · 1단계 추천만 인정 · 월 최대 5회 · 결제 취소·환불 시 보상 회수',
     '',
     '👉 https://wangpro.kr/pass/'
   ].join('\n');
@@ -1938,7 +1949,7 @@ function footerHTML(opt){
     '<!-- 💳 공인중개사 PASS 유료 구독 안내 카드 (2026-12-25 · 하단 푸터) — 상단 #paidPriceBanner와 동일 요금·계좌 -->'+
     '<section class="supbn" id="supportBanner" aria-label="💳 공인중개사 PASS 유료 구독 안내 — 신한은행 110-554-361994 예금주 유옥">'+
       '<div class="supbn-top"><span class="supbn-title">💳 공인중개사 PASS 유료 구독 안내</span></div>'+
-      '<p class="supbn-desc">1·2차 월 3,900원 · 동차 5,900원 · 2027 시험일 시즌권 29,000원 · 요약집/모의고사 PDF 5,900원 · 합격기본서 PDF 12,900원 (자동결제 없는 1회성 기간권)</p>'+
+      '<p class="supbn-desc">1차 입문 패스 29,000원 · 2차 실전 프리미엄 79,000원 · 1+2차 동차 올인원 89,000원 (2027 시험일까지 · 1회 결제 · 자동결제 없음)</p>'+
       '<div class="supbn-acct">'+
         '<span class="supbn-bank">신한은행</span>'+
         '<span class="supbn-num">110-554-361994</span>'+
@@ -2242,7 +2253,7 @@ function homeViewHTML(){
         '<span class="str-go" aria-hidden="true">무료 체험 ›</span></button>' +
       '<button type="button" class="str str-paid" id="strBtnPaid" data-str="paid" data-view="paid" aria-controls="dv-paid">' +
         '<span class="str-ico" aria-hidden="true">💎</span>' +
-        '<span class="str-tx"><b class="str-name">구독서비스</b><small class="str-sub" id="strPaidSub">1차·2차 월 3,900 · 시즌권 29,000</small></span>' +
+        '<span class="str-tx"><b class="str-name">구독서비스</b><small class="str-sub" id="strPaidSub">1차 29,000 · 2차 79,000 · 동차 89,000</small></span>' +
         '<span class="str-go" aria-hidden="true">가격표 ›</span></button>' +
     '</div>' +
   '</section>';
@@ -2279,7 +2290,7 @@ function homeTilesHTML(){
       '<span class="tile-go" aria-hidden="true">›</span></button>' +
     '<button type="button" class="tile tile-referral" data-tile="referral" data-view="referral" aria-controls="dv-referral">' +
       '<span class="tile-ico" aria-hidden="true">🤝</span>' +
-      '<span class="tile-tx"><b class="tile-name">친구 추천 양쪽 1만 원</b><small class="tile-sub">시즌권 전용 · 1단계</small></span>' +
+      '<span class="tile-tx"><b class="tile-name">친구 추천 양쪽 1만 원</b><small class="tile-sub">동차 올인원 전용 · 1단계</small></span>' +
       '<span class="tile-go" aria-hidden="true">›</span></button>' +
   '</nav>';
 }
@@ -2401,8 +2412,8 @@ function dvPaidHTML(){
     paidUnlockHTML() +
     '<section class="sec dvsec dvsec-card" id="paidInfoSec" aria-label="구독서비스 이용 안내">' +
       '<h2 class="dvsec-title">💎 구독서비스 안내</h2>' +
-      '<p class="dvsec-sub">자동결제 없는 <b>1회성 기간권</b>입니다. 위 계좌로 입금 → 입금자명·상품을 안내 채널로 보내기 → 확인 후 수강 코드(<b>CP-XXXX-XXXX</b>) 안내 → 아래 <b>🔓 수강 코드 입력</b>에 코드를 넣으면 이 브라우저에서 유료 콘텐츠가 열립니다.</p>' +
-      '<p class="dvsec-sub">1차 월 3,900원 · 2차 월 3,900원 · 동차 월 5,900원 · 2027 시험일 시즌권(동차) 29,000원 · 요약집 PDF(권당) 5,900원 · 실전모의고사 10회 PDF 5,900원 · 합격기본서 PDF 12,900원.</p>' +
+      '<p class="dvsec-sub">자동결제 없는 <b>1회 결제 패스</b>입니다. 위 계좌로 입금 → 입금자명·상품을 안내 채널로 보내기 → 확인 후 수강 코드(<b>CP-XXXX-XXXX</b>) 안내 → 아래 <b>🔓 수강 코드 입력</b>에 코드를 넣으면 이 브라우저에서 유료 콘텐츠가 열립니다.</p>' +
+      '<p class="dvsec-sub">① 1차 입문 패스 29,000원 · 2차 2과목(부동산학개론·민법) 15개년 기출 · 요약집·기본서 PDF · 유료 심층 분석보고서<br>② 2차 실전 프리미엄 79,000원 · 2차 4과목 기출·요약 · 실전모의고사 · 유료 심층 분석보고서<br>③ 1+2차 동차 올인원 89,000원 · 1차 + 2차 전부 + 친구 추천 양쪽 1만 원 — 모두 2027 시험일까지.</p>' +
       '<p class="dvsec-note">※ 정식 유료 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다. 웹 문제풀이·오늘의 10문제·핵심 암기장 웹은 계속 0원 무료입니다.</p>' +
     '</section>' +
   '</div>';
@@ -2499,16 +2510,16 @@ function dvReferralHTML(){
       '<div class="refhead">' +
         '<span class="refhead-ico" aria-hidden="true">🤝</span>' +
         '<div class="refhead-tx">' +
-          '<p class="refhead-eyebrow">시즌권 전용 · 1단계 추천 이벤트</p>' +
+          '<p class="refhead-eyebrow">1+2차 동차 올인원 전용 · 1단계 추천 이벤트</p>' +
           '<h2 class="refhead-title" id="referralTitle">🤝 친구 추천 이벤트 — 양쪽 1만 원!</h2>' +
         '</div>' +
       '</div>' +
-      '<p class="reflead">친구에게 추천하면 <b>추천인 10,000원</b> 쿠폰·기프티콘 + <b>신규 친구 첫 시즌권 10,000원 즉시 할인</b> — <b>양쪽 모두 1만 원!</b></p>' +
+      '<p class="reflead">친구에게 추천하면 <b>추천인 10,000원</b> 쿠폰·기프티콘 + <b>신규 친구 첫 동차 올인원 10,000원 즉시 할인</b> — <b>양쪽 모두 1만 원!</b></p>' +
       '<div class="ref-cards">' +
         '<div class="ref-card">' +
           '<span class="ref-k">🎯 대상 · 누가 받나요?</span>' +
-          '<p class="ref-v"><b>2027 시험일 시즌권(29,000원)</b> 결제 시만 인정</p>' +
-          '<p class="ref-n">※ 1차·2차 월간, 단품 PDF(5,900원 / 12,900원) 제외 — 시즌권 결제만 해당됩니다.</p>' +
+          '<p class="ref-v"><b>1+2차 동차 올인원(89,000원)</b> 결제 시만 인정</p>' +
+          '<p class="ref-n">※ 1차 입문 패스·2차 실전 프리미엄 단독 결제는 제외 — 1+2차 동차 올인원 결제만 해당됩니다.</p>' +
         '</div>' +
         '<div class="ref-card ref-card-main">' +
           '<span class="ref-k">🎁 혜택 · 얼마를 받나요?</span>' +
@@ -2534,7 +2545,7 @@ function dvReferralHTML(){
           '<li>③ <b>결제 취소·환불 시 보상 회수</b></li>' +
         '</ul>' +
       '</div>' +
-      '<button type="button" class="ref-cta" data-view="paid">💎 시즌권 가격표 보기 ›</button>' +
+      '<button type="button" class="ref-cta" data-view="paid">💎 패스 가격표 보기 ›</button>' +
     '</section>' +
   '</div>';
 }
@@ -3424,7 +3435,7 @@ function freePdfModalHTML(){
       '<!-- 💳 공인중개사 PASS 유료 구독 안내 카드 (2026-12-25) — 무료 PDF 자료실 모달 하단 -->' +
       '<section class="supbn supbn-modal" id="supportBannerPdf" aria-label="💳 공인중개사 PASS 유료 구독 안내 — 신한은행 110-554-361994 예금주 유옥">' +
         '<div class="supbn-top"><span class="supbn-title">💳 공인중개사 PASS 유료 구독 안내</span></div>' +
-        '<p class="supbn-desc">1·2차 월 3,900원 · 동차 5,900원 · 2027 시험일 시즌권 29,000원 · 요약집/모의고사 PDF 5,900원 · 합격기본서 PDF 12,900원 (자동결제 없는 1회성 기간권)</p>' +
+        '<p class="supbn-desc">1차 입문 패스 29,000원 · 2차 실전 프리미엄 79,000원 · 1+2차 동차 올인원 89,000원 (2027 시험일까지 · 1회 결제 · 자동결제 없음)</p>' +
         '<div class="supbn-acct">' +
           '<span class="supbn-bank">신한은행</span>' +
           '<span class="supbn-num">110-554-361994</span>' +
@@ -3510,21 +3521,32 @@ function passTalkBannerHTML(){
     '<span class="pst-b-go">입장 ›</span>' +
   '</a>';
 }
-/* ===== 💎 공인중개사 PASS 유료 구독 가격표 + 신한은행 계좌 배너 (2026-12-25 · 최상단) =====
-   · 2026-12-25 오전 확정 인하 가격표 그대로: 1차/2차 월간 각 3,900원 · 동차 월간 5,900원 ·
-     2027 시험일 시즌권(동차) 29,000원 · 요약집 PDF(권당) 5,900원 ·
-     실전모의고사 10회 PDF 5,900원 · 합격기본서 PDF 12,900원
-   · 입금 계좌: 신한은행 110-554-361994 (예금주 유옥) — [📋 계좌 복사] 원클릭 + 토스트 */
+/* ===== 💎 공인중개사 PASS 유료 패스 3칸 가격표 + 신한은행 계좌 배너 (2026-12-26 B안 · 초심플 3칸 · 1회 결제) =====
+   · ① 1차 입문 패스 29,000원 — 2027 시험일까지 · 2과목 집중 적응
+        부동산학개론·민법(2과목) 15개년 기출 · 요약집·기본서 PDF · 유료 심층 분석보고서
+   · ② 2차 실전 프리미엄 79,000원 — 2027 시험일까지 · 4과목 고난도
+        중개사법·공법·공시·세법(4과목) 기출·요약 · 실전모의고사 · 유료 심층 분석보고서
+   · ③ 1+2차 동차 올인원 89,000원 (추천 · 골드 테두리) — 1차 + 2차 전부 + 친구 추천 양쪽 1만 원
+   · 1회 결제 · 자동결제 없음 / 입금 계좌: 신한은행 110-554-361994 (예금주 유옥) — [📋 계좌 복사] 원클릭 + 토스트 */
 function paidPriceBannerHTML(){
-  const PRICES = [
-    ['1차 월간','3,900원','1'], ['2차 월간','3,900원','2'], ['동차 월간','5,900원','12'],
-    ['2027 시험일 시즌권(동차)','29,000원','12'], ['요약집 PDF (권당)','5,900원','12'],
-    ['실전모의고사 10회 PDF','5,900원','12'], ['합격기본서 PDF','12,900원','12']
+  const PLANS = [
+    { id:'p1', no:'①', name:'1차 입문 패스', price:'29,000', term:'2027 시험일까지 · 2과목 집중 적응',
+      items:['부동산학개론·민법(2과목) 15개년 기출', '요약집·기본서 PDF', '유료 심층 분석보고서'] },
+    { id:'p2', no:'②', name:'2차 실전 프리미엄', price:'79,000', term:'2027 시험일까지 · 4과목 고난도',
+      items:['중개사법·공법·공시·세법(4과목) 기출·요약', '실전모의고사', '유료 심층 분석보고서'] },
+    { id:'all', no:'③', name:'1+2차 동차 올인원', price:'89,000', term:'1차 + 2차 전부 + 친구 추천 양쪽 1만 원', reco:'추천',
+      items:['1차 입문 패스 + 2차 실전 프리미엄 전부', '전 과목 실전모의고사 · 유료 심층 분석보고서', '친구 추천 양쪽 1만 원 이벤트'] }
   ];
-  const chips = PRICES.map(([label, price, ex]) => '<span class="ppb-chip exf" data-exam="'+ex+'"><small>'+label+'</small><b>'+price+'</b></span>').join('');
-  return '<section class="ppb" id="paidPriceBanner" aria-label="공인중개사 PASS 유료 구독 가격표 — 신한은행 110-554-361994 예금주 유옥">' +
-    '<div class="ppb-head"><span class="ppb-title"><span aria-hidden="true">💎</span> 공인중개사 PASS 유료 구독 <em>가격표</em></span><span class="ppb-tag">인하 가격</span></div>' +
-    '<div class="ppb-chips">' + chips + '</div>' +
+  const cards = PLANS.map(p => '<div class="ppb-plan' + (p.id === 'all' ? ' reco' : '') + '" data-plan="' + p.id + '">' +
+    '<div class="ppb-plan-top"><span class="ppb-plan-n">' + p.no + ' ' + p.name + '</span>' + (p.reco ? '<span class="ppb-reco">' + p.reco + '</span>' : '') + '</div>' +
+    '<div class="ppb-plan-price">' + p.price + '<small>원</small></div>' +
+    '<div class="ppb-plan-term">' + p.term + '</div>' +
+    '<ul class="ppb-plan-list">' + p.items.map(x => '<li>' + x + '</li>').join('') + '</ul>' +
+  '</div>').join('');
+  return '<section class="ppb" id="paidPriceBanner" aria-label="공인중개사 PASS 유료 패스 가격표 — 1차 입문 29,000 · 2차 실전 79,000 · 1+2차 동차 올인원 89,000 — 신한은행 110-554-361994 예금주 유옥">' +
+    '<div class="ppb-head"><span class="ppb-title"><span aria-hidden="true">💎</span> 공인중개사 PASS 유료 패스 <em>가격표</em></span><span class="ppb-tag">3가지 패스 · 1회 결제</span></div>' +
+    '<div class="ppb-plans">' + cards + '</div>' +
+    '<p class="ppb-paynote">💳 <b>1회 결제 · 자동결제 없음</b> — 입금 확인 후 수강 코드(CP-XXXX-XXXX)를 안내해 드립니다.</p>' +
     '<div class="ppb-acct"><span class="ppb-bank">신한은행</span><span class="ppb-num">110-554-361994</span><span class="ppb-holder">예금주 유옥</span>' +
       '<button type="button" class="ppb-copy" data-sup-copy="110-554-361994" data-copy-msg="📋 신한은행 110-554-361994 계좌번호를 복사했어요!" aria-label="신한은행 계좌번호 110-554-361994 복사">📋 계좌 복사</button></div>' +
     '<p class="ppb-note">※ 정식 유료 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>' +
@@ -3574,9 +3596,9 @@ function subjectBookBannerHTML(){
     const sumOut = !!(s.sum && s.sum.out);
     const bookOut = !!(s.book && s.book.out);
     const badge = sumOut ? '<span class="sbb-badge out">요약집 출간</span>' : '<span class="sbb-badge wait">준비 중</span>';
-    const sumChip = '<span class="sbb-chip ' + (sumOut ? 'out' : 'wait') + '"><span class="sbb-c1"><span class="sbb-ic" aria-hidden="true">📘</span><span class="sbb-ck">요약집</span><b class="sbb-pr">5,900원</b></span><span class="sbb-c2">' + (sumOut ? (esc(s.sum.pages) + ' · 출간') : '준비 중') + '</span></span>';
-    const bookChip = '<span class="sbb-chip ' + (bookOut ? 'out' : 'wait') + '"><span class="sbb-c1"><span class="sbb-ic" aria-hidden="true">📖</span><span class="sbb-ck">기본서</span><b class="sbb-pr">12,900원</b></span><span class="sbb-c2">' + (bookOut ? (esc(s.book.pages) + ' · 출간') : '준비 중') + '</span></span>';
-    const aria = esc(s.name) + ' 합격요약집 5,900원 · 합격기본서 12,900원 — ' + (sumOut ? '요약집 출간' : '준비 중');
+    const sumChip = '<span class="sbb-chip ' + (sumOut ? 'out' : 'wait') + '"><span class="sbb-c1"><span class="sbb-ic" aria-hidden="true">📘</span><span class="sbb-ck">요약집</span><b class="sbb-pr">패스 포함</b></span><span class="sbb-c2">' + (sumOut ? (esc(s.sum.pages) + ' · 출간') : '준비 중') + '</span></span>';
+    const bookChip = '<span class="sbb-chip ' + (bookOut ? 'out' : 'wait') + '"><span class="sbb-c1"><span class="sbb-ic" aria-hidden="true">📖</span><span class="sbb-ck">기본서</span><b class="sbb-pr">패스 포함</b></span><span class="sbb-c2">' + (bookOut ? (esc(s.book.pages) + ' · 출간') : '준비 중') + '</span></span>';
+    const aria = esc(s.name) + ' 합격요약집 · 합격기본서(패스 포함) — ' + (sumOut ? '요약집 출간' : '준비 중');
     return '<button type="button" class="sbb-card exf' + (sumOut ? '' : ' wait') + '" data-exam="' + (s.part === '1차' ? '1' : '2') + '" data-sbb="' + s.id + '" aria-label="' + aria + ' 안내 열기">' +
       '<span class="sbb-top"><span class="sbb-no">' + s.no + '</span><span class="sbb-part p' + (s.part === '1차' ? '1' : '2') + '">' + s.part + '</span>' + badge + '</span>' +
       '<span class="sbb-name">' + esc(s.name) + '</span>' +
@@ -3585,9 +3607,9 @@ function subjectBookBannerHTML(){
   }).join('');
   return '<section class="sbb" id="subjectBookBanner" aria-label="과목별 합격요약집 · 합격기본서 — 1차 2과목 · 2차 4과목">' +
     '<div class="sbb-head"><span class="sbb-title"><span aria-hidden="true">📚</span> 과목별 합격요약집 · 합격기본서</span><span class="sbb-tag">1·2차 6과목</span></div>' +
-    '<p class="sbb-sub">과목을 누르면 출간 상태 · 쪽수 · 가격 · 수강 코드 안내가 열립니다.</p>' +
+    '<p class="sbb-sub">과목을 누르면 출간 상태 · 쪽수 · 구성 · 수강 코드 안내가 열립니다.</p>' +
     '<div class="sbb-grid">' + cards + '</div>' +
-    '<p class="sbb-note">※ 출간된 PDF만 결제를 받습니다. 신한은행 110-554-361994 (예금주 유옥) 입금 확인 후 안내받은 수강 코드(CP-XXXX-XXXX)로 열람하며, 「준비 중」 과목은 아직 결제·다운로드가 없습니다.</p>' +
+    '<p class="sbb-note">※ 합격요약집·합격기본서 PDF는 유료 패스(1차 입문·2차 실전·1+2차 동차 올인원)에 포함됩니다. 신한은행 110-554-361994 (예금주 유옥) 입금 확인 후 안내받은 수강 코드(CP-XXXX-XXXX)로 열람하며, 「준비 중」 과목은 출간 후 순차 수록됩니다.</p>' +
   '</section>';
 }
 function sbbModalHTML(id){
@@ -3597,7 +3619,7 @@ function sbbModalHTML(id){
   const prod = (kind, o) => {
     const icon = kind === 'sum' ? '📘' : '📖';
     const nm = kind === 'sum' ? '합격요약집' : '합격기본서';
-    const price = kind === 'sum' ? '5,900원' : '12,900원';
+    const price = '패스 포함';
     if(!o || !o.out){
       return '<div class="sbbm-prod wait"><div class="sbbm-prod-top"><span class="sbbm-prod-k"><span aria-hidden="true">' + icon + '</span> ' + nm + '</span><span class="sbbm-badge wait">준비 중</span></div>' +
         '<div class="sbbm-prod-meta"><b class="dim">' + esc((o && o.pages) || '쪽수 미정') + '</b> · ' + price + (o && o.pts && o.pts.length ? '' : ' · 아직 출간 전') + '</div>' +
@@ -3678,9 +3700,9 @@ function paidUnlockHTML(){
       '<div class="plu-head"><span class="plu-badge">🔓 유료 콘텐츠 열림</span><span class="plu-until" id="paidUnlockUntil"></span></div>' +
       '<h3 class="plu-title">공인중개사 PASS 유료 구독 — 학습 자료 구성</h3>' +
       '<div class="plu-grid">' +
-        '<div class="plu-card"><div class="plu-k">📘 합격요약집 PDF</div><div class="plu-v">권당 5,900원</div><p class="plu-n">1권 부동산학개론 54쪽 체계 — 2026 최신경향 · 문제별 p.XX 페이지 연동. 나머지 과목은 순차 오픈.</p></div>' +
-        '<div class="plu-card"><div class="plu-k">📝 실전모의고사 10회 PDF</div><div class="plu-v">20회 · 4,000문항</div><p class="plu-n">1편 10회(기본 2,000문항) + 2편 고난도 10회(2,000문항) — 과목별 40문항 · 정답 8-8-8-8-8 · 50분 타이머.</p></div>' +
-        '<div class="plu-card"><div class="plu-k">📖 합격기본서 PDF</div><div class="plu-v">54쪽 · 12,900원</div><p class="plu-n">「2026 제37회 최신경향 부동산학개론 기본서」 초판 1쇄 — 15개년 출제빈도 그래프 · 문제별 p.XX 연동.</p></div>' +
+        '<div class="plu-card"><div class="plu-k">① 1차 입문 패스</div><div class="plu-v">29,000원</div><p class="plu-n">부동산학개론·민법 2과목 15개년 기출 · 요약집·기본서 PDF · 유료 심층 분석보고서 — 2027 시험일까지.</p></div>' +
+        '<div class="plu-card"><div class="plu-k">② 2차 실전 프리미엄</div><div class="plu-v">79,000원</div><p class="plu-n">중개사법·공법·공시·세법 4과목 기출·요약 · 실전모의고사(20회 4,000문항) · 유료 심층 분석보고서 — 2027 시험일까지.</p></div>' +
+        '<div class="plu-card"><div class="plu-k">③ 1+2차 동차 올인원</div><div class="plu-v">89,000원</div><p class="plu-n">1차 + 2차 전부 + 친구 추천 양쪽 1만 원 · 유료 심층 분석보고서 — 2027 시험일까지.</p></div>' +
       '</div>' +
       '<div class="plu-chk">' +
         '<div class="plu-k">✅ 학습 체크리스트</div>' +
@@ -4057,12 +4079,9 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
   var KEY_OPEN = "pass.paid.unlock.v1";
   var SEASON_END = "2027-10-30";
   var PRODUCTS = [
-    { id: "m1",   label: "1차 월 3,900",            name: "1차 월간",           days: 30 },
-    { id: "m2",   label: "2차 월 3,900",            name: "2차 월간",           days: 30 },
-    { id: "mc",   label: "동차 월 5,900",           name: "동차 월간",          days: 30 },
-    { id: "se",   label: "2027 시즌권 29,000",      name: "2027 시험일 시즌권",  days: 0, fixed: SEASON_END },
-    { id: "pdf",  label: "요약집·모의고사 PDF 5,900", name: "요약집·모의고사 PDF", days: 30 },
-    { id: "book", label: "합격기본서 PDF 12,900",    name: "합격기본서 PDF",     days: 30 }
+    { id: "p1",  label: "1차 입문 패스 29,000",     name: "1차 입문 패스",     days: 0, fixed: SEASON_END },
+    { id: "p2",  label: "2차 실전 프리미엄 79,000",  name: "2차 실전 프리미엄",  days: 0, fixed: SEASON_END },
+    { id: "all", label: "1+2차 동차 올인원 89,000",  name: "1+2차 동차 올인원",  days: 0, fixed: SEASON_END }
   ];
   var on = false, fails = 0, lockUntil = 0;
   var custExpireTouched = false, codeExpireTouched = false;
@@ -4521,7 +4540,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
       if (msg){ msg.className = "adm-msg"; msg.textContent = "🔒 이 브라우저에서 유료 콘텐츠를 잠갔습니다."; }
       toast("🔒 유료 콘텐츠 잠금 (이 브라우저)");
     } else {
-      setOpen({ on: true, until: SEASON_END, code: "ADMIN-PREVIEW", productId: "se", productLabel: "관리자 미리보기", source: "admin" });
+      setOpen({ on: true, until: SEASON_END, code: "ADMIN-PREVIEW", productId: "all", productLabel: "관리자 미리보기", source: "admin" });
       renderPaidUI();
       if (msg){ msg.className = "adm-msg"; msg.textContent = "🔓 이 브라우저에서 유료 콘텐츠를 열었습니다 · 만료 " + SEASON_END + " (관리자 미리보기)"; }
       toast("🔓 유료 콘텐츠 열림 · 관리자 미리보기");

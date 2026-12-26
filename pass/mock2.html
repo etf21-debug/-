@@ -322,6 +322,8 @@ details.unit-box[open] summary::after{content:"▴"}
 <!-- 🛡️ 기출 PASS 공용 보안 가드 (2026-12-24) — 복사·드래그·단축키 차단, 공식 [복사] 버튼 정상 허용, 인쇄 워터마크 -->
 <link rel="stylesheet" href="assets/pass-shield.css?v=passshield1224">
 <script src="assets/pass-shield.js?v=passshield1224"></script>
+<!-- 📊 시험 결과 상세보고서 · 유료 심층 분석보고서 (2026-12-26) -->
+<link rel="stylesheet" href="assets/score-report.css?v=sr1226a">
 <!-- ⚙️ 학습 설정 7종 · 🎯 풀이 모드 13종 · 🔎 검색 · 📝 메모 · 🌙 다크 (2026-12-24) -->
 <link rel="stylesheet" href="assets/study-tools.css?v=studytools1224p">
 <script src="assets/study-tools.js?v=studytools1224p" defer></script>
@@ -354,6 +356,7 @@ details.unit-box[open] summary::after{content:"▴"}
 <link rel="stylesheet" href="assets/textbook-badge.css?v=tb1224">
 <script src="assets/textbook-badge.js?v=tb1224"></script>
 <script src="assets/similar.js?v=passup1223"></script>
+<script src="assets/score-report.js?v=sr1226a"></script>
 <script>
 (function(){
 'use strict';
@@ -819,6 +822,58 @@ function mockTimeReportHTML(res, qs, meta){
       (chips ? '<div class="tr-chips">' + chips + '</div>' : '<div class="tr-sub">측정된 풀이 시간이 아직 없습니다.</div>') +
     '</div></section>';
 }
+/* ---------- 📊 시험 결과 상세보고서 · 유료 심층 분석보고서 (assets/score-report.js 2026-12-26) ---------- */
+function srJump(subjectId, subjectNo){
+  if (CUR.subj !== subjectId){
+    const r2 = getResult(CUR.mock, subjectId);
+    if (!r2){ toast('이 과목은 아직 채점 기록이 없습니다'); return; }
+    openResult(CUR.mock, subjectId);
+  }
+  requestAnimationFrame(() => {
+    const el2 = document.querySelector('#rq-' + subjectNo);
+    if (el2){ el2.scrollIntoView({behavior:'smooth', block:'center'}); el2.classList.add('hl'); setTimeout(() => el2.classList.remove('hl'), 1800); }
+    else toast('해당 문항 해설을 찾지 못했습니다');
+  });
+}
+function srOpenSubject(subjectId){
+  if (CUR.subj === subjectId){ window.scrollTo({top:0, behavior:'smooth'}); return; }
+  if (!getResult(CUR.mock, subjectId)){ toast('이 과목은 아직 채점 기록이 없습니다'); return; }
+  openResult(CUR.mock, subjectId);
+}
+function mountScoreReport(mock, subj, res){
+  const el = document.getElementById('srMount');
+  if (!el || !window.PassScoreReport) return;
+  const d = CACHE[mock] || DB;
+  if (!d) return;
+  const subs = subjectsOf(d);
+  const results = {};
+  subs.forEach(s => { const r = getResult(mock, s.id); if (r) results[s.id] = r; });
+  const qb = {};
+  subs.forEach(s => { qb[s.id] = qsOf(d, s.id); });
+  const hasDiff = d.questions.some(q => typeof q.difficulty === 'number');
+  const ed2 = !!(d.edition === 2 || d.mock2);
+  window.PassScoreReport.render(el, {
+    edition: ed2 ? 2 : 1,
+    editionLabel: ed2 ? '2편 고난도' : '1편',
+    round: mock,
+    title: (ed2 ? '2편 고난도 ' : '') + '제' + mock + '회 과목별 실전모의고사',
+    subjects: subs,
+    current: subj,
+    results: results,
+    questionsBySubject: qb,
+    unitPlan: d.unitPlan || {},
+    passRule: d.passRule || { average: 60, cutoff: 40 },
+    unitsIndexUrl: 'data/units-index.json',
+    unitsHref: 'units.html',
+    difficulty: hasDiff
+      ? { available: true, low: 3.56, high: 5.41,
+          method: '2편 내부 난이도 지표(0~10) — 지문·보기 길이, 판례·사례형, ㄱ/ㄴ/ㄷ 조합형, 계산형, 개정법령 가중',
+          basis: '2편 10회 전체 2,000문항 사분위(Q1 3.56 · Q3 5.41)' }
+      : { available: false, reason: '1편 모의고사 데이터에는 문항별 난이도 지표가 저장되어 있지 않습니다.' },
+    onJump: srJump,
+    onOpenSubject: srOpenSubject
+  });
+}
 function renderResult(mock, subj, res, filterWrong){
   const d = CACHE[mock]; if (!d) return;
   const qs = qsOf(d, subj), meta = SUBJ_MAP[subj];
@@ -862,6 +917,7 @@ function renderResult(mock, subj, res, filterWrong){
       '<div class="result-flag ' + (pass ? 'pass' : 'fail') + '">' + (pass ? '✓ 합격 기준(과목 40점) 통과' : '✕ 과락 — 40점 미만') + '</div>' +
       '<div class="result-meta"><div class="hstat"><b>' + correct + '</b>/40 정답</div><div class="hstat"><b>' + (40 - correct) + '</b>오답</div><div class="hstat"><b>' + elMin + '분 ' + elSec + '초</b>소요</div><div class="hstat"><b>8-8-8-8-8</b>정답 배분</div></div>' +
     '</div>' +
+    '<div id="srMount" class="sr-mount"></div>' +
     mockTimeReportHTML(res, qs, meta) +
     '<section class="section"><div class="sec-head"><h2 class="sec-title">8-8-8-8-8 정답 분포표' + (balanced ? '<span class="bal-badge">✓ ①~⑤ 각 8개 검증</span>' : '') + '</h2><p class="sec-sub">이 과목 40문항의 정답 분포입니다. 빠른 정답과 함께 확인하세요.</p></div>' +
       '<div class="card"><div class="dist-wrap"><table class="dist"><thead><tr><th>구분</th><th>①</th><th>②</th><th>③</th><th>④</th><th>⑤</th><th>합계</th></tr></thead><tbody>' +
@@ -879,6 +935,7 @@ function renderResult(mock, subj, res, filterWrong){
       '<button type="button" class="btn gold" data-act="retry-omr" data-subject="' + subj + '" data-mock="' + mock + '">📝 다시 풀기</button>' +
       '<button type="button" class="btn primary" data-act="go-round" data-round="' + mock + '">회차로</button>' +
     '</div>';
+  mountScoreReport(mock, subj, res);
 }
 
 /* ---------- STUDY (바로채점) ---------- */
