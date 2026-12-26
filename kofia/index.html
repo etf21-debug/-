@@ -31,8 +31,8 @@
 <meta name="twitter:title" content="금융자격증 PASS — 펀드·증권·파생·투자자산운용사">
 <meta name="twitter:description" content="2025 PQI 공식 통계 · 무료 빈칸 암기노트 60문항 · 과목별 약점 진단 · 2027 예측 보드.">
 <meta name="twitter:image" content="https://wangpro.kr/pass/og-image.png">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=20261226b">
+<script src="app.js?v=20261226b" defer></script>
 </head>
 <body>
 
@@ -52,16 +52,33 @@
   <!-- ================= 히어로 ================= -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-glow" aria-hidden="true"></div>
+
+    <!-- ══════════ 🎯 4대 자격증 배너 — 누르면 해당 자격증 독립 학습 모드로 전환 ══════════ -->
+    <div class="certbn" id="certBn" role="group" aria-label="4대 자격증 독립 학습 모드 선택">
+      <p class="certbn-cap"><span aria-hidden="true">🎯</span> 자격증을 누르면 <b>독립 학습 모드</b>로 바로 시작합니다</p>
+      <div class="certbn-grid">
+        <button type="button" class="certbn-btn" id="certBtn-fund" data-cert="fund" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">💰</span><b class="certbn-nm">펀드</b></span><span class="certbn-sub">250용어 · 15문항</span></button>
+        <button type="button" class="certbn-btn" id="certBtn-sec" data-cert="sec" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">📈</span><b class="certbn-nm">증권</b></span><span class="certbn-sub">250용어 · 15문항</span></button>
+        <button type="button" class="certbn-btn" id="certBtn-der" data-cert="der" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">⚡</span><b class="certbn-nm">파생</b></span><span class="certbn-sub">250용어 · 15문항</span></button>
+        <button type="button" class="certbn-btn" id="certBtn-cim" data-cert="cim" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">🏆</span><b class="certbn-nm">투자자산운용사</b></span><span class="certbn-sub">250용어 · 15문항</span></button>
+      </div>
+      <div class="certbn-tools" id="certBnTools" hidden>
+        <span class="certbn-now" id="certNowTxt"></span>
+        <button type="button" class="certbn-mini certbn-all" id="certAllBtn">← 전체 4대 자격증 보기</button>
+        <button type="button" class="certbn-mini" id="certCopyBtn">🔗 링크 복사</button>
+      </div>
+    </div>
+
     <p class="eyebrow">PASS · 합격 시리즈 · AI 스마트</p>
     <h1 class="hero-title" id="heroTitle">금융자격증 <span>PASS</span></h1>
-    <p class="hero-sub">펀드 · 증권 · 파생 · 투자자산운용사</p>
+    <p class="hero-sub" id="heroSub">펀드 · 증권 · 파생 · 투자자산운용사</p>
     <div class="hero-badges">
       <span class="hbadge hbadge-gold">AI 출제예측 · 빈칸암기</span>
       <span class="hbadge">문제 중심 학습</span>
       <span class="hbadge">과목별 약점 진단</span>
-      <span class="hbadge">무료 체험 60문항</span>
+      <span class="hbadge" id="heroBadgeFree">무료 체험 60문항</span>
     </div>
-    <p class="hero-lead">금융투자협회(KOFIA) <b>펀드 · 증권 · 파생 · 투자자산운용사</b> 4대 자격시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>와 시험 구조, <b>금융용어 사전 1,000용어 터치 카드</b>, <b>100% 자체 제작 빈칸 암기노트 60문항</b>, <b>2027 출제 확률 예측 보드</b>까지 무료로 시작하세요.</p>
+    <p class="hero-lead" id="heroLead">금융투자협회(KOFIA) <b>펀드 · 증권 · 파생 · 투자자산운용사</b> 4대 자격시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>와 시험 구조, <b>금융용어 사전 1,000용어 터치 카드</b>, <b>100% 자체 제작 빈칸 암기노트 60문항</b>, <b>2027 출제 확률 예측 보드</b>까지 무료로 시작하세요.</p>
     <div class="hero-cta">
       <a class="cta cta-gold" id="heroStartBtn" href="#blankNote">📝 문제 풀기 시작</a>
       <a class="cta" id="heroTermsBtn" href="#termsSec">📖 금융용어 사전</a>
@@ -70,10 +87,10 @@
     </div>
     <p class="hero-copy-note">※ 본 서비스의 모든 문제·빈칸·해설은 공개 법령과 일반 금융이론을 바탕으로 100% 자체 제작했으며, 한국금융투자협회 공식 교재·시험 문제와 무관합니다.</p>
     <div class="hero-stats">
-      <div class="hs"><span>4개 자격 응시</span><b>65,314명</b><small>2025 PQI 합산</small></div>
-      <div class="hs"><span>평균 합격률</span><b>35.8%</b><small>취득 ÷ 응시 (계산)</small></div>
-      <div class="hs"><span>무료 체험</span><b>60문항</b><small>빈칸 2~3개 · 과목별 15</small></div>
-      <div class="hs"><span>2027 예측</span><b>1,000 P</b><small>무료 가상 포인트</small></div>
+      <div class="hs" data-hs="exp"><span data-hs-l>4개 자격 응시</span><b data-hs-v>65,314명</b><small data-hs-s>2025 PQI 합산</small></div>
+      <div class="hs" data-hs="rate"><span data-hs-l>평균 합격률</span><b data-hs-v>35.8%</b><small data-hs-s>취득 ÷ 응시 (계산)</small></div>
+      <div class="hs" data-hs="free"><span data-hs-l>무료 체험</span><b data-hs-v>60문항</b><small data-hs-s>빈칸 2~3개 · 과목별 15</small></div>
+      <div class="hs" data-hs="pred"><span data-hs-l>2027 예측</span><b data-hs-v>1,000 P</b><small data-hs-s>무료 가상 포인트</small></div>
     </div>
   </section>
 
@@ -329,7 +346,7 @@
     <span id="blankNote" class="anchor-alias" aria-hidden="true"></span>
     <div class="sec-head">
       <h2 class="sec-title" id="termsTitle">📖 금융용어 사전 · 터치 카드 <span class="count-badge">(1,000용어)</span></h2>
-      <p class="sec-sub">💰 펀드 250 · 📈 증권 250 · ⚡ 파생 250 · 🏆 투운사 250 — 카드를 터치하면 핵심 정의 · 계산식 · 단골 함정이 펼쳐지고, 문제 풀이 중 <b>점선 밑줄 용어</b>를 터치하면 바로 설명 카드가 열립니다 · 100% 자체 작성 · 외부 전송 0</p>
+      <p class="sec-sub" id="termsSub">💰 펀드 250 · 📈 증권 250 · ⚡ 파생 250 · 🏆 투운사 250 — 카드를 터치하면 핵심 정의 · 계산식 · 단골 함정이 펼쳐지고, 문제 풀이 중 <b>점선 밑줄 용어</b>를 터치하면 바로 설명 카드가 열립니다 · 100% 자체 작성 · 외부 전송 0</p>
     </div>
 
     <!-- 학습 모드 전환 탭 2개 (기본 선택: 🗂️ 금융용어 터치 카드) -->
@@ -372,6 +389,7 @@
         <button type="button" class="chip" data-tfilter="der">⚡ 파생 <b>250</b></button>
         <button type="button" class="chip" data-tfilter="cim">🏆 투운사 <b>250</b></button>
         <button type="button" class="chip chip-review" data-tfilter="review" id="termChipReview">❌ 다시 볼래요 <b id="termChipReviewCount">0</b></button>
+        <span class="scope-note" id="termScopeChip" hidden>🔒 전용 · 250용어</span>
       </div>
 
       <div class="term-status" id="termLoading" role="status" aria-live="polite">📖 금융용어 1,000개를 불러오는 중…</div>
@@ -386,7 +404,7 @@
     <div class="lm-panel" id="blankPanel" role="tabpanel" aria-labelledby="lmTabBlank" hidden>
       <div class="sec-head lm-subhead">
         <h3 class="lm-subtitle" id="blankTitle">📝 무료 체험 빈칸 암기노트 <span class="count-badge">60문항</span></h3>
-        <p class="sec-sub">펀드 15 · 증권 15 · 파생 15 · 투운사 15 — 문항당 빈칸 2~3개 · 100% 자체 제작 · 외부 전송 0</p>
+        <p class="sec-sub" id="blankSub">펀드 15 · 증권 15 · 파생 15 · 투운사 15 — 문항당 빈칸 2~3개 · 100% 자체 제작 · 외부 전송 0</p>
       </div>
 
       <!-- 과목별 정답률 · 약점 진단 -->
@@ -423,6 +441,7 @@
       <button type="button" class="chip" data-filter="der">⚡ 파생 <b>15</b></button>
       <button type="button" class="chip" data-filter="cim">🏆 투운사 <b>15</b></button>
       <button type="button" class="chip chip-review" data-filter="review" id="chipReview">❌ 오답·복습 모아보기 <b id="chipReviewCount">0</b></button>
+      <span class="scope-note" id="blankScopeChip" hidden>🔒 전용 · 15문항</span>
     </div>
 
     <div class="blank-list" id="blankList" aria-live="polite"></div>
@@ -435,7 +454,7 @@
   <section class="sec" id="predictBoard" aria-labelledby="predictTitle">
     <div class="sec-head">
       <h2 class="sec-title" id="predictTitle">🎯 2027 출제 확률 예측 보드</h2>
-      <p class="sec-sub">무료 가상 포인트 1,000 P · 4개 영역 12문항 (펀드·증권·파생·투운사 각 3문항) · 현금화·환전 없는 순수 학습용</p>
+      <p class="sec-sub" id="predictSub">무료 가상 포인트 1,000 P · 4개 영역 12문항 (펀드·증권·파생·투운사 각 3문항) · 현금화·환전 없는 순수 학습용</p>
     </div>
     <div class="pred-top">
       <div class="pred-pts"><span>남은 포인트</span><b id="predPoints">1,000 P</b><small id="predUsed">사용 0 P</small></div>
@@ -457,6 +476,8 @@
       </div>
       <span class="paid-chip">유료 구독</span>
     </div>
+
+    <p class="paid-certnote" id="paidCertNote" hidden></p>
 
     <ul class="paid-grid" aria-label="금융자격증 PASS 요금표">
       <li class="paid-card">
