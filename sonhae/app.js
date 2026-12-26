@@ -1292,7 +1292,7 @@
   /* =====================================================================
      ⑫ 🏠 첫 화면 초단순 뷰 전환 (2026-12-26 · kofia 표준)
         · 홈(#homeView): 1차·2차 2버튼 + 3대 강점 큰 카드 + 소형 배너 타일 8종(2×4)
-        · 상세(#detailView · 상단 ← 홈으로): dv-book · dv-mock · dv-paid · dv-drill · dv-exam1
+        · 상세(#detailView · 상단 ← 홈으로): dv-book · dv-mock · dv-paid · dv-drill · dv-past · dv-exam1
           · dv-predict · dv-schedule · dv-flowmap · dv-envelope · dv-notice · dv-referral
         · 기존 딥링크(#paidPlans · #paidUnlockFold · #tab-exam1 · #tab-practice · #tab-predict
           · #tab-schedule 등)는 해당 상세 화면을 바로 엽니다.
@@ -1303,6 +1303,7 @@
     paid:     { anchor: '#paidPlans',    title: '💎 구독서비스 · 가격표 · 계좌' },
     drill:    { anchor: '#tab-practice', title: '✍️ 오늘의 2차 서술형' },
     exam1:    { anchor: '#tab-exam1',    title: '📘 1차 객관식 (준비 중)' },
+    past:     { anchor: '#tab-past',     title: '📚 기출문제 — 기출형 · 서술형 · 사진 채점' },
     predict:  { anchor: '#tab-predict',  title: '🎯 2027 출제 확률 예측 보드' },
     schedule: { anchor: '#tab-schedule', title: '📅 시험 안내 · D-DAY · 2027 일정' },
     flowmap:  { anchor: '#flowmapSec',   title: '🗺️ 상품별 암기 흐름도' },
@@ -1316,6 +1317,7 @@
     paidplans: { view: 'paid' }, paidunlockfold: { view: 'paid', fold: true }, paidunlockedbox: { view: 'paid', fold: true },
     supportbanner: { view: 'paid' },
     'tab-exam1': { view: 'exam1' }, 'panel-exam1': { view: 'exam1' }, exam1: { view: 'exam1' },
+    'tab-past': { view: 'past' }, 'dv-past': { view: 'past' }, 'panel-past': { view: 'past' }, past: { view: 'past' },
     'tab-practice': { view: 'drill' }, 'tab-drill': { view: 'drill' }, 'panel-drill': { view: 'drill' }, drill: { view: 'drill' }, practice: { view: 'drill' },
     'tab-predict': { view: 'predict' }, 'panel-predict': { view: 'predict' }, predict: { view: 'predict' },
     'tab-schedule': { view: 'schedule' }, 'panel-schedule': { view: 'schedule' }, schedule: { view: 'schedule' },
@@ -1323,11 +1325,11 @@
     copynotice: { view: 'notice' }, noticesec: { view: 'notice' },
     referral: { view: 'referral' }, referralsec: { view: 'referral' }
   };
-  var currentView = null;   /* null = 홈 | book · mock · paid · drill · exam1 · predict · schedule · flowmap · envelope · notice · referral */
+  var currentView = null;   /* null = 홈 | book · mock · paid · drill · past · exam1 · predict · schedule · flowmap · envelope · notice · referral */
   var examMode = null;      /* null | '1' | '2' — 1차·2차 시험 선택(강조 · 상세 필터) */
   var EXAM_KEY = 'sonhae.exam.v1';
   var EXAM_NOTE = {
-    '1': '<b>📘 1차 시험 선택됨</b> — 1차 합격기본서 61쪽 · 1차 실전모의고사 10회 750 강조 · 상세 화면도 1차 기준으로 필터됩니다 (다시 누르면 해제)',
+    '1': '<b>📘 1차 시험 선택됨</b> — 1차 합격기본서 61쪽 · 1차 실전모의고사 20회 1,500 강조 · 상세 화면도 1차 기준으로 필터됩니다 (다시 누르면 해제)',
     '2': '<b>✍️ 2차 시험 선택됨</b> — 2차 합격요약집 58코드 25쪽 · 2차 실전모의고사 20회 400 강조 · 상세 화면도 2차 기준으로 필터됩니다 (다시 누르면 해제)'
   };
 
@@ -1447,7 +1449,7 @@
     var e1 = $('examBtn1'), e2 = $('examBtn2');
     if (e1) e1.addEventListener('click', function () {
       if (examMode === '1') { setExamMode(null); showToast('↩️ 1차 선택 해제 — 1차·2차 전체 보기', 2200); }
-      else { setExamMode('1'); showToast('📘 1차 시험 선택 — 1차 기본서 61쪽 · 모의고사 10회 750 강조', 2600); }
+      else { setExamMode('1'); showToast('📘 1차 시험 선택 — 1차 기본서 61쪽 · 모의고사 20회 1,500 강조', 2600); }
     });
     if (e2) e2.addEventListener('click', function () {
       if (examMode === '2') { setExamMode(null); showToast('↩️ 2차 선택 해제 — 1차·2차 전체 보기', 2200); }
@@ -1459,6 +1461,8 @@
     if (bBook) bBook.addEventListener('click', function () { openView('book', { push: true }); });
     if (bMock) bMock.addEventListener('click', function () { openView('mock', { push: true }); });
     if (bPaid) bPaid.addEventListener('click', function () { openView('paid', { push: true, fold: true }); });
+    var bPast = $('pastBtn');
+    if (bPast) bPast.addEventListener('click', function () { openView('past', { push: true }); });
 
     /* 🧩 소형 배너 타일 — 상세 화면 전환 (링크 타일 daily·blank·blankpro 는 HTML 기본 이동) */
     var tiles = document.querySelectorAll('#homeTiles .tile[data-view]');
