@@ -481,11 +481,16 @@
     toastTimer = setTimeout(() => el.classList.remove('is-show'), ms);
   }
 
-  /* ---------- 테마 (2026-12-26 kofia 표준 초단순 개편 — 라이트 고정 · 다크 토글 제거) ---------- */
+  /* ---------- 테마 (2026-12-26 kofia 표준 초단순 개편 — 라이트 기본 · 수험생 도구 다크 설정 반영) ---------- */
   function applyTheme() {
-    document.documentElement.setAttribute('data-theme', 'light');
+    let dark = false;
+    try {
+      const tp = JSON.parse(localStorage.getItem('gosi7.tools.prefs.v1') || 'null');
+      if (tp && tp.dark) dark = true;
+    } catch (e) { /* 무시 */ }
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', '#0f3b2e');
+    if (meta) meta.setAttribute('content', dark ? '#171d21' : '#0f3b2e');
   }
   function toggleTheme() {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
