@@ -31,8 +31,8 @@
 <meta name="twitter:title" content="금융자격증 PASS — 펀드·증권·파생·투자자산운용사">
 <meta name="twitter:description" content="2025 PQI 공식 통계 · 무료 빈칸 암기노트 60문항 · 과목별 약점 진단 · 2027 예측 보드.">
 <meta name="twitter:image" content="https://wangpro.kr/pass/og-image.png">
-<link rel="stylesheet" href="style.css?v=20261226b">
-<script src="app.js?v=20261226b" defer></script>
+<link rel="stylesheet" href="style.css?v=20261226c">
+<script src="app.js?v=20261226c" defer></script>
 </head>
 <body>
 
@@ -57,11 +57,22 @@
     <div class="certbn" id="certBn" role="group" aria-label="4대 자격증 독립 학습 모드 선택">
       <p class="certbn-cap"><span aria-hidden="true">🎯</span> 자격증을 누르면 <b>독립 학습 모드</b>로 바로 시작합니다</p>
       <div class="certbn-grid">
-        <button type="button" class="certbn-btn" id="certBtn-fund" data-cert="fund" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">💰</span><b class="certbn-nm">펀드</b></span><span class="certbn-sub">250용어 · 15문항</span></button>
-        <button type="button" class="certbn-btn" id="certBtn-sec" data-cert="sec" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">📈</span><b class="certbn-nm">증권</b></span><span class="certbn-sub">250용어 · 15문항</span></button>
-        <button type="button" class="certbn-btn" id="certBtn-der" data-cert="der" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">⚡</span><b class="certbn-nm">파생</b></span><span class="certbn-sub">250용어 · 15문항</span></button>
-        <button type="button" class="certbn-btn" id="certBtn-cim" data-cert="cim" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">🏆</span><b class="certbn-nm">투자자산운용사</b></span><span class="certbn-sub">250용어 · 15문항</span></button>
+        <button type="button" class="certbn-btn" id="certBtn-fund" data-cert="fund" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">💰</span><b class="certbn-nm">펀드</b></span><span class="certbn-sub">250용어 · 15문항</span><span class="certbn-chk" aria-hidden="true">✓</span></button>
+        <button type="button" class="certbn-btn" id="certBtn-sec" data-cert="sec" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">📈</span><b class="certbn-nm">증권</b></span><span class="certbn-sub">250용어 · 15문항</span><span class="certbn-chk" aria-hidden="true">✓</span></button>
+        <button type="button" class="certbn-btn" id="certBtn-der" data-cert="der" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">⚡</span><b class="certbn-nm">파생</b></span><span class="certbn-sub">250용어 · 15문항</span><span class="certbn-chk" aria-hidden="true">✓</span></button>
+        <button type="button" class="certbn-btn" id="certBtn-cim" data-cert="cim" aria-pressed="false"><span class="certbn-top"><span class="certbn-ico" aria-hidden="true">🏆</span><b class="certbn-nm">투자자산운용사</b></span><span class="certbn-sub">250용어 · 15문항</span><span class="certbn-chk" aria-hidden="true">✓</span></button>
       </div>
+
+      <!-- ══ ⚡ 3종 바로가기 배너 — 📖 용어 · 📘 요약집 · 📝 모의고사 문제집 (전체 보기·독립 모드 모두 표시) ══ -->
+      <div class="certq" id="certQuick" role="group" aria-label="3종 바로가기 — 용어 사전 · 요약집 · 모의고사 문제집">
+        <p class="certq-cap"><span aria-hidden="true">⚡</span> 3종 바로가기 · <b id="certQuickScope">전체 4대 자격증</b></p>
+        <div class="certq-grid">
+          <button type="button" class="certq-btn" id="certQTerms" data-quick="terms" aria-controls="termsSec" aria-label="금융용어 사전으로 이동 — 전체 1,000용어"><span class="certq-top"><span class="certq-ico" aria-hidden="true">📖</span><b class="certq-nm">용어</b><span class="certq-go" aria-hidden="true">›</span></span><span class="certq-sub" id="certQTermsSub">1,000용어</span></button>
+          <button type="button" class="certq-btn" id="certQBook" data-quick="book" aria-haspopup="dialog" aria-controls="bookOv" aria-label="합격 요약집 안내 보기 — 전체 2종 출간"><span class="certq-top"><span class="certq-ico" aria-hidden="true">📘</span><b class="certq-nm">요약집</b><span class="certq-go" aria-hidden="true">›</span></span><span class="certq-sub" id="certQBookSub">2종 · 493쪽</span></button>
+          <button type="button" class="certq-btn" id="certQMock" data-quick="mock" aria-controls="blankPanel" aria-label="모의고사 문제집 · 문제풀이로 이동 — 무료 체험 60문항"><span class="certq-top"><span class="certq-ico" aria-hidden="true">📝</span><b class="certq-nm">모의고사</b><span class="certq-go" aria-hidden="true">›</span></span><span class="certq-sub" id="certQMockSub">완결 2,500문항</span></button>
+        </div>
+      </div>
+
       <div class="certbn-tools" id="certBnTools" hidden>
         <span class="certbn-now" id="certNowTxt"></span>
         <button type="button" class="certbn-mini certbn-all" id="certAllBtn">← 전체 4대 자격증 보기</button>
@@ -407,6 +418,13 @@
         <p class="sec-sub" id="blankSub">펀드 15 · 증권 15 · 파생 15 · 투운사 15 — 문항당 빈칸 2~3개 · 100% 자체 제작 · 외부 전송 0</p>
       </div>
 
+      <!-- ══ 📝 모의고사 문제집 안내 — 자격증별 정직 표기 (3종 바로가기 '모의고사'의 착지 패널) ══ -->
+      <p class="mockstrip" id="mockStrip" role="note">
+        <b class="mockstrip-k" id="mockStripK">📝 모의고사 문제집</b>
+        <span class="mockstrip-t" id="mockStripTxt">투자자산운용사 실전모의고사 <b>제1~4권 완결 20회 2,000문항</b> · 펀드 <b>완결판 단원 200 + 모의 3회 300 = 500문항</b> 수록 · 증권·파생 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>60문항</b></span>
+        <a class="mockstrip-a" href="#paidPlans">💳 유료 구독·수강 코드 안내 ›</a>
+      </p>
+
       <!-- 과목별 정답률 · 약점 진단 -->
     <div class="diag" id="diagCard" aria-live="polite">
       <div class="diag-head">
@@ -750,6 +768,25 @@
       <button type="button" class="kf-sheet-dict" id="kfSheetDict">📖 사전에서 크게 보기</button>
       <button type="button" class="kf-sheet-close2" id="kfSheetClose2">닫기</button>
     </div>
+  </div>
+</div>
+
+<!-- ══════════ 📘 합격 요약집 안내 모달 (3종 바로가기 → 요약집 · 자격증별 출간 현황 정직 표기) ══════════ -->
+<div id="bookOv" class="bookov" hidden role="dialog" aria-modal="true" aria-labelledby="bookOvTitle">
+  <div class="bookbox">
+    <div class="bookhead">
+      <div>
+        <div class="bookeyebrow" id="bookOvEyebrow">📘 합격 요약집</div>
+        <h2 class="booktitle" id="bookOvTitle">합격 요약집 안내</h2>
+      </div>
+      <button type="button" class="bookx" id="bookOvClose" aria-label="요약집 안내 닫기">✕</button>
+    </div>
+    <div class="bookbody" id="bookOvBody"></div>
+    <div class="bookfoot">
+      <button type="button" class="bookcta" id="bookOvPaid" data-book-act="paid">💳 유료 구독 · 수강 코드 안내 보기</button>
+      <button type="button" class="bookclose2" id="bookOvClose2">닫기</button>
+    </div>
+    <p class="booklaw">※ 요약집 PDF는 유료 구독 상품입니다. 무료 직접 다운로드·가짜 링크는 제공하지 않으며, 입금 확인 후 안내받은 수강 코드(KF-XXXX-XXXX)를 입력하면 열립니다.</p>
   </div>
 </div>
 

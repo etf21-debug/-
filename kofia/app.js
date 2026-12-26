@@ -128,6 +128,100 @@
   var examSelectByKey = null;
   var CERT_DEFAULTS = null;
 
+  /* ---------- ⚡ 3종 바로가기 배너 (📖 용어 · 📘 요약집 · 📝 모의고사 문제집) 메타 (2026-12-26) ---------- */
+  var QUICK_META = {
+    all: {
+      scope: '전체 4대 자격증',
+      terms: '1,000용어', book: '2종 · 493쪽', mock: '완결 2,500문항',
+      termsAria: '금융용어 사전으로 이동 — 전체 1,000용어',
+      bookAria: '합격 요약집 안내 보기 — 전체 2종 출간',
+      mockAria: '모의고사 문제집 · 문제풀이로 이동 — 무료 체험 60문항'
+    },
+    fund: {
+      scope: '💰 펀드',
+      terms: '250용어', book: '완결판 181쪽', mock: '500문항 수록',
+      termsAria: '펀드 금융용어 250용어 사전으로 이동',
+      bookAria: '합격 펀드 요약집 안내 보기 — 완결판 181쪽 출간',
+      mockAria: '펀드 모의고사 문제집 · 무료 체험 15문항 문제풀이로 이동'
+    },
+    cim: {
+      scope: '🏆 투자자산운용사',
+      terms: '250용어', book: '3권 312쪽', mock: '20회 2,000문항',
+      termsAria: '투자자산운용사 금융용어 250용어 사전으로 이동',
+      bookAria: '합격 투자자산운용사 요약집 안내 보기 — 3과목 분책 세트 3권 총 312쪽 출간',
+      mockAria: '투자자산운용사 모의고사 문제집 · 무료 체험 15문항 문제풀이로 이동'
+    },
+    sec: {
+      scope: '📈 증권',
+      terms: '250용어', book: '준비 중', mock: '무료 15문항',
+      termsAria: '증권 금융용어 250용어 사전으로 이동',
+      bookAria: '합격 증권 요약집 안내 보기 — 준비 중',
+      mockAria: '증권 모의고사 문제집 · 무료 체험 15문항 문제풀이로 이동 (정식 모의고사 PDF 준비 중)'
+    },
+    der: {
+      scope: '⚡ 파생',
+      terms: '250용어', book: '준비 중', mock: '무료 15문항',
+      termsAria: '파생 금융용어 250용어 사전으로 이동',
+      bookAria: '합격 파생 요약집 안내 보기 — 준비 중',
+      mockAria: '파생 모의고사 문제집 · 무료 체험 15문항 문제풀이로 이동 (정식 모의고사 PDF 준비 중)'
+    }
+  };
+
+  /* 합격 요약집 출간 현황 — 실제 보유 권수·쪽수만 정직 표기 (유료 PDF · 무료 직접 다운로드 없음) */
+  var BOOK_INFO = {
+    fund: {
+      key: 'fund', full: '펀드', icon: '💰',
+      name: '합격 펀드투자권유대행인 요약집 — 완결판',
+      status: 'out', statusTxt: '출간', sub: '완결판 181쪽 출간',
+      lead: '완결판 <b>181쪽</b> 출간 — 단원문제 포함 회독용 합격 요약집',
+      rows: [
+        ['분량', 'A4 181쪽 완결판'],
+        ['코드', '88코드 · [F-01] ~ [F-88]'],
+        ['구성', '단원 200 + 모의 3회 300 = 500문항'],
+        ['부록', '필수용어 174개']
+      ],
+      note: '「합격 시리즈」 합격 요약집(단원문제 포함) · 공개 법령·공개 출제범위 기반 100% 자체 제작'
+    },
+    cim: {
+      key: 'cim', full: '투자자산운용사', icon: '🏆',
+      name: '합격 투자자산운용사 요약집 — 3과목 분책 세트',
+      status: 'out', statusTxt: '출간', sub: '3과목 분책 세트 3권 총 312쪽 출간',
+      lead: '3과목 분책 세트 <b>3권 · 총 312쪽</b> 출간',
+      rows: [
+        ['제1권', '금융상품·세제·부동산 · 104쪽'],
+        ['제2권', '대안·분석·리스크 · 105쪽'],
+        ['제3권', '주식·채권·파생·윤리·법규 · 103쪽'],
+        ['합계', '3권 312쪽']
+      ],
+      note: '「합격 시리즈」 합격 투자자산운용사 요약집 · 공개 법령·공개 출제범위 기반 100% 자체 제작'
+    },
+    sec: {
+      key: 'sec', full: '증권', icon: '📈',
+      name: '합격 증권 요약집',
+      status: 'prep', statusTxt: '준비 중', sub: '준비 중',
+      lead: '합격 증권 요약집(단원문제 포함)은 <b>준비 중</b>입니다.',
+      rows: [],
+      note: '출간되면 이 화면에서 바로 안내드립니다. 가짜 미리보기·임시 링크는 제공하지 않습니다.'
+    },
+    der: {
+      key: 'der', full: '파생', icon: '⚡',
+      name: '합격 파생 요약집',
+      status: 'prep', statusTxt: '준비 중', sub: '준비 중',
+      lead: '합격 파생 요약집(단원문제 포함)은 <b>준비 중</b>입니다.',
+      rows: [],
+      note: '출간되면 이 화면에서 바로 안내드립니다. 가짜 미리보기·임시 링크는 제공하지 않습니다.'
+    }
+  };
+
+  /* 모의고사 문제집 안내 스트립 — 무료 체험 빈칸 패널 상단 (자격증별 정직 표기) */
+  var MOCK_STRIP = {
+    all: '투자자산운용사 실전모의고사 <b>제1~4권 완결 20회 2,000문항</b> · 펀드 <b>완결판 단원 200 + 모의 3회 300 = 500문항</b> 수록 · 증권·파생 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>60문항</b>',
+    fund: '합격 펀드 요약집 완결판 수록 — <b>단원 200 + 모의 3회 300 = 500문항</b> (유료 PDF) · 지금은 무료 체험 빈칸 <b>15문항</b>',
+    cim: '합격 투자자산운용사 실전모의고사 — <b>제1~4권 완결 20회 2,000문항</b> (유료 PDF) · 지금은 무료 체험 빈칸 <b>15문항</b>',
+    sec: '합격 증권 실전모의고사 — 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>15문항</b>으로 시작',
+    der: '합격 파생 실전모의고사 — 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>15문항</b>으로 시작'
+  };
+
   /* =====================================================================
      ① 무료 체험 빈칸 암기노트 60문항 — 100% 자체 작성
         [[정답|대체답|...]] = 빈칸
@@ -2298,7 +2392,8 @@
       blankTitle: $('blankTitle') ? $('blankTitle').innerHTML : '',
       blankSub: $('blankSub') ? $('blankSub').innerHTML : '',
       predictTitle: $('predictTitle') ? $('predictTitle').innerHTML : '',
-      predictSub: $('predictSub') ? $('predictSub').textContent : ''
+      predictSub: $('predictSub') ? $('predictSub').textContent : '',
+      mockStripTxt: $('mockStripTxt') ? $('mockStripTxt').innerHTML : ''
     };
   }
 
@@ -2360,6 +2455,7 @@
       }
       if (scopeT) { scopeT.hidden = false; scopeT.textContent = '🔒 ' + c.full + ' 전용 · 250용어'; }
       if (scopeB) { scopeB.hidden = false; scopeB.textContent = '🔒 ' + c.full + ' 전용 · 15문항'; }
+      if ($('mockStripTxt')) $('mockStripTxt').innerHTML = MOCK_STRIP[c.key] || MOCK_STRIP.all;
       document.title = c.full + ' PASS — 금융자격증 PASS | 합격 시리즈 · AI 스마트';
     } else {
       if ($('examTabsTitle')) $('examTabsTitle').innerHTML = d.examTitle;
@@ -2374,6 +2470,7 @@
       if (pn) pn.hidden = true;
       if (scopeT) scopeT.hidden = true;
       if (scopeB) scopeB.hidden = true;
+      if ($('mockStripTxt')) $('mockStripTxt').innerHTML = d.mockStripTxt;
       document.title = d.docTitle;
     }
   }
@@ -2397,6 +2494,7 @@
 
     applyHeroCert(c);
     applyCertLabels(c);
+    applyQuickLabels(c);
 
     if (c && examSelectByKey) examSelectByKey(c.key);
 
@@ -2484,11 +2582,147 @@
   }
 
   /* =====================================================================
+     ⑪ ⚡ 3종 바로가기 배너 — 📖 용어 · 📘 요약집 · 📝 모의고사 문제집 (2026-12-26)
+        · 전체 보기 / 독립 학습 모드 모두 표시 · 부제는 현재 선택 자격증 기준
+        · 용어 → 금융용어 사전 탭 활성화 + 스크롤
+        · 요약집 → #bookOv 모달 (자격증별 출간 현황 정직 표기 · 유료 PDF 직접 다운로드 없음)
+        · 모의고사 → 무료 체험 빈칸 암기노트 탭 활성화 + 스크롤 (#mockStrip 정직 안내)
+     ===================================================================== */
+  function applyQuickLabels(c) {
+    var k = (c && QUICK_META[c.key]) ? c.key : 'all';
+    var q = QUICK_META[k];
+    var sc = $('certQuickScope'), ts = $('certQTermsSub'), bs = $('certQBookSub'), ms = $('certQMockSub');
+    if (sc) sc.textContent = q.scope;
+    if (ts) ts.textContent = q.terms;
+    if (bs) bs.textContent = q.book;
+    if (ms) ms.textContent = q.mock;
+    var bt = $('certQTerms'), bb = $('certQBook'), bm = $('certQMock');
+    if (bt) bt.setAttribute('aria-label', q.termsAria);
+    if (bb) { bb.setAttribute('aria-label', q.bookAria); bb.setAttribute('data-state', (k === 'sec' || k === 'der') ? 'prep' : 'out'); }
+    if (bm) bm.setAttribute('aria-label', q.mockAria);
+  }
+
+  function bookRowsHtml(rows) {
+    if (!rows || !rows.length) return '';
+    var h = '<ul class="bookrows">';
+    for (var i = 0; i < rows.length; i++) h += '<li><span>' + esc(rows[i][0]) + '</span><b>' + esc(rows[i][1]) + '</b></li>';
+    return h + '</ul>';
+  }
+
+  function renderBookOv() {
+    var body = $('bookOvBody'); if (!body) return;
+    var eb = $('bookOvEyebrow'), tt = $('bookOvTitle');
+    var key = certMode;
+    if (key && BOOK_INFO[key]) {
+      var b = BOOK_INFO[key], c = CERT[key];
+      if (eb) eb.textContent = c.icon + ' ' + c.full + ' · 합격 요약집';
+      if (tt) tt.textContent = b.name;
+      var h = '<div class="bookstatus"><span class="bookbadge ' + (b.status === 'out' ? 'out' : 'prep') + '" id="bookOvBadge">' + esc(b.statusTxt) + '</span><span class="booklead" id="bookOvLead">' + b.lead + '</span></div>';
+      h += '<div id="bookOvDetail">' + bookRowsHtml(b.rows) + '</div>';
+      h += '<p class="booknote" id="bookOvNote">' + esc(b.note) + '</p>';
+      if (b.status === 'out') {
+        h += '<div class="bookpay"><b class="bookpay-k">💳 유료 구독 상품</b><p class="bookpay-n">요약집 PDF는 유료 구독 상품입니다. 입금 확인 후 안내받은 <b>수강 코드(KF-XXXX-XXXX)</b>를 입력하면 이 브라우저에서 열립니다. 무료 직접 다운로드·가짜 링크는 제공하지 않습니다.</p></div>';
+      } else {
+        h += '<div class="bookfree"><b class="bookfree-k">🎁 지금 무료로 시작</b><p>요약집이 나오기 전에는 무료 ' + esc(c.full) + ' 금융용어 250개와 무료 체험 빈칸 15문항으로 먼저 시작해 보세요.</p><div class="bookfree-btns"><button type="button" class="bookact" data-book-act="terms">📖 ' + esc(c.full) + ' 용어 250</button><button type="button" class="bookact" data-book-act="mock">📝 무료 체험 15문항</button></div></div>';
+      }
+      body.innerHTML = h;
+    } else {
+      if (eb) eb.textContent = '📘 합격 요약집 4종 현황';
+      if (tt) tt.textContent = '합격 요약집 출간 현황';
+      var a = '<p class="booknote booknote-top" id="bookOvAllNote">현재 <b>2종 출간</b>(펀드 완결판 181쪽 · 투자자산운용사 3과목 3권 312쪽), 증권·파생은 <b>준비 중</b>입니다. 자격증을 누르면 해당 요약집 안내로 이동합니다.</p><div class="booklist">';
+      var order = ['fund', 'cim', 'sec', 'der'];
+      for (var i = 0; i < order.length; i++) {
+        var k = order[i], bi = BOOK_INFO[k], ci = CERT[k];
+        a += '<button type="button" class="bookitem" data-book-act="cert" data-book-cert="' + k + '"><span class="bookitem-ico" aria-hidden="true">' + ci.icon + '</span><span class="bookitem-tx"><b>' + esc(ci.full) + '</b><small>' + esc(bi.sub) + '</small></span><span class="bookbadge ' + (bi.status === 'out' ? 'out' : 'prep') + '">' + esc(bi.statusTxt) + '</span><span class="bookitem-go" aria-hidden="true">›</span></button>';
+      }
+      a += '</div>';
+      body.innerHTML = a;
+    }
+  }
+
+  function openBookOv() {
+    renderBookOv();
+    var ov = $('bookOv'); if (!ov) return;
+    ov.hidden = false;
+    document.body.classList.add('kf-sheet-open');
+    try { $('bookOvClose').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeBookOv() {
+    var ov = $('bookOv'); if (!ov || ov.hidden) return;
+    ov.hidden = true;
+    document.body.classList.remove('kf-sheet-open');
+  }
+
+  function flashSec(el) {
+    if (!el) return;
+    el.classList.remove('quickflash');
+    void el.offsetWidth;
+    el.classList.add('quickflash');
+    setTimeout(function () { el.classList.remove('quickflash'); }, 1400);
+  }
+  function selectLearnTab(id) {
+    var tab = $(id);
+    if (tab && tab.getAttribute('aria-selected') !== 'true') { try { tab.click(); } catch (e) {} }
+  }
+  function goQuick(kind) {
+    if (kind === 'terms') {
+      selectLearnTab('lmTabTerms');
+      var sec = $('termsSec');
+      if (sec) { try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { sec.scrollIntoView(); } flashSec(sec); }
+      toast('📖 ' + (certMode ? CERT[certMode].full + ' 250용어' : '금융용어 1,000용어') + ' 사전으로 이동');
+    } else if (kind === 'mock') {
+      selectLearnTab('lmTabBlank');
+      var lm = $('learnModes');
+      if (lm) { try { lm.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { lm.scrollIntoView(); } }
+      flashSec($('mockStrip'));
+      toast('📝 ' + (certMode ? CERT[certMode].full + ' 무료 체험 15문항' : '무료 체험 빈칸 60문항') + ' 문제풀이로 이동');
+    } else if (kind === 'book') {
+      openBookOv();
+    }
+  }
+  function goPaidPlans() {
+    var el = $('paidPlans');
+    var fold = $('paidUnlockFold');
+    if (fold) fold.open = true;
+    if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); } flashSec(el); }
+  }
+
+  function initQuickNav() {
+    var btns = document.querySelectorAll('#certQuick .certq-btn');
+    for (var i = 0; i < btns.length; i++) {
+      (function (b) {
+        b.addEventListener('click', function () { goQuick(b.getAttribute('data-quick')); });
+      })(btns[i]);
+    }
+    var ov = $('bookOv');
+    if (ov) {
+      ov.addEventListener('click', function (e) {
+        if (e.target === ov) { closeBookOv(); return; }
+        var t = e.target && e.target.closest ? e.target.closest('[data-book-act]') : null;
+        if (!t) return;
+        var act = t.getAttribute('data-book-act');
+        if (act === 'cert') {
+          var k = t.getAttribute('data-book-cert');
+          if (k && CERT[k]) { setCertMode(k); renderBookOv(); }
+        } else if (act === 'terms') { closeBookOv(); goQuick('terms'); }
+        else if (act === 'mock') { closeBookOv(); goQuick('mock'); }
+        else if (act === 'paid') { closeBookOv(); goPaidPlans(); }
+      });
+    }
+    var x1 = $('bookOvClose'), x2 = $('bookOvClose2');
+    if (x1) x1.addEventListener('click', closeBookOv);
+    if (x2) x2.addEventListener('click', closeBookOv);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBookOv(); });
+    applyQuickLabels(certMode ? CERT[certMode] : null);
+  }
+
+  /* =====================================================================
      INIT
      ===================================================================== */
   function init() {
     initTabs();
     initCertMode();
+    initQuickNav();
     initGoal();
     initLearnModes();
     initTerms();

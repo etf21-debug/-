@@ -653,9 +653,9 @@ body.kf-sheet-open{overflow:hidden}
    2026-12-26 추가 — 🎯 4대 자격증 배너 · 독립 학습 모드
    ===================================================================== */
 .certbn{margin:0 0 14px;padding:11px 10px 10px;border-radius:16px;background:rgba(0,0,0,.18);border:1px solid rgba(212,175,55,.42)}
-.certbn-cap{margin:0 0 8px;font-size:11px;font-weight:800;color:#e9dcb2;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+.certbn-cap{margin:0 0 12px;font-size:11px;font-weight:800;color:#e9dcb2;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
 .certbn-cap b{color:#f7e2ae;font-weight:900}
-.certbn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.certbn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 7px}
 .certbn-btn{position:relative;appearance:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:52px;min-width:0;padding:8px 10px;border-radius:13px;border:1.5px solid rgba(212,175,55,.55);background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));color:#fff7dc;text-align:left;transition:background .15s,border-color .15s,color .15s}
 .certbn-btn:hover{background:rgba(212,175,55,.20)}
 .certbn-btn:focus-visible{outline:2px solid #fff4d2;outline-offset:2px}
@@ -665,7 +665,23 @@ body.kf-sheet-open{overflow:hidden}
 .certbn-sub{display:block;margin-top:2px;font-size:10px;font-weight:800;color:#cfe0d8;line-height:1.3;white-space:nowrap;letter-spacing:-.01em}
 .certbn-btn.on{background:linear-gradient(145deg,#fbeaad,#d4af37 60%,#bf9b33);border-color:#f7e2ae;color:#221b00;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
 .certbn-btn.on .certbn-sub{color:#5c4708}
-.certbn-btn.on::after{content:'✓';position:absolute;top:4px;right:7px;font-size:10px;font-weight:900;color:#221b00;line-height:1}
+/* ✓ 선택 배지 — 절대 위치(텍스트 영역 밖 상단 모서리) · 글자와 절대 겹치지 않음(2026-12-26) */
+.certbn-chk{position:absolute;top:-11px;right:0;z-index:2;display:none;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:linear-gradient(145deg,#155247,#0a2d27);border:1.5px solid #f7e2ae;color:#ffe9a8;font-size:9px;font-weight:900;line-height:1;box-shadow:0 3px 7px rgba(0,0,0,.45);pointer-events:none}
+.certbn-btn.on .certbn-chk{display:inline-flex}
+/* ══ 3종 바로가기 배너 (📖 용어 · 📘 요약집 · 📝 모의고사) — 전체 보기·독립 모드 공통 ══ */
+.certq{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(212,175,55,.35)}
+.certq-cap{margin:0 0 6px;font-size:10.5px;font-weight:800;color:#e9dcb2;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+.certq-cap b{color:#f7e2ae;font-weight:900}
+.certq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.certq-btn{position:relative;appearance:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:2px;min-height:52px;min-width:0;padding:7px 6px 7px 7px;border-radius:12px;border:1.5px solid rgba(212,175,55,.5);background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.05));color:#fff7dc;text-align:left;transition:background .15s,border-color .15s}
+.certq-btn:hover{background:rgba(212,175,55,.22)}
+.certq-btn:focus-visible{outline:2px solid #fff4d2;outline-offset:2px}
+.certq-top{display:flex;align-items:center;gap:3px;min-width:0;max-width:100%}
+.certq-ico{flex:0 0 auto;font-size:13px;line-height:1.2}
+.certq-nm{flex:0 1 auto;min-width:0;font-size:11.5px;font-weight:900;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
+.certq-go{margin-left:auto;flex:0 0 auto;font-size:13px;font-weight:900;color:#f3d878;line-height:1}
+.certq-sub{display:block;font-size:9.5px;font-weight:800;color:#cfe0d8;line-height:1.28;letter-spacing:-.02em;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.certq-btn[data-state="prep"] .certq-sub{color:#f3d878}
 .certbn-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(212,175,55,.35)}
 .certbn-now{flex:1 1 100%;font-size:10.5px;font-weight:900;color:#f3d878;line-height:1.35}
 .certbn-mini{appearance:none;cursor:pointer;font-family:inherit;font-size:11px;font-weight:900;color:#fff4d2;background:rgba(255,255,255,.10);border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:6px 10px;line-height:1.2;white-space:nowrap}
@@ -679,6 +695,9 @@ body.kf-sheet-open{overflow:hidden}
   .certbn-nm{font-size:14px}
   .certbn-sub{font-size:10.5px}
   .certbn-now{flex:0 1 auto;margin-right:auto}
+  .certq-nm{font-size:12.5px}
+  .certq-sub{font-size:10px}
+  .certq-btn{min-height:54px;padding:8px 10px}
 }
 /* 독립 학습 모드 — 스코프 칩 · 라벨 */
 .scope-note{display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:900;color:#221b00;background:linear-gradient(145deg,#f7e2ae,#d4af37);border:1.5px solid var(--gold-2);line-height:1.25;white-space:nowrap}
@@ -687,3 +706,55 @@ body.cert-mode #blankFilters .chip:not(.chip-review){display:none}
 #heroTitle.cert-long{font-size:clamp(26px,6.6vw,42px)}
 .paid-certnote{margin:0 0 12px;padding:10px 12px;border-radius:13px;font-size:12px;font-weight:800;line-height:1.55;color:#143a31;background:var(--gold-soft);border:1px solid var(--gold-line);border-left:4px solid var(--gold);word-break:keep-all}
 .paid-certnote b{font-weight:900;color:var(--em-800)}
+
+/* ═══════════════════════════════════════════════════════════════
+   2026-12-26 추가 — 📝 모의고사 문제집 안내 스트립 · 📘 요약집 모달 · 3종 바로가기
+   ═══════════════════════════════════════════════════════════════ */
+.mockstrip{margin:0 0 10px;padding:9px 11px;border-radius:13px;background:#fffaf0;border:1px solid var(--gold-line);border-left:4px solid var(--gold);font-size:11.5px;font-weight:700;line-height:1.55;color:#3c332a;word-break:keep-all}
+.mockstrip-k{display:block;font-size:12px;font-weight:900;color:#0d3b34;margin-bottom:2px}
+.mockstrip-t b{font-weight:900;color:#8a5a00}
+.mockstrip-a{display:inline-block;margin-top:5px;font-size:11px;font-weight:900;color:#0d3b34;text-decoration:underline;text-underline-offset:2px}
+.bookov{position:fixed;inset:0;z-index:10075;background:rgba(8,25,21,.82);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);padding:10px;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center}
+.bookov[hidden]{display:none!important}
+.bookbox{width:100%;max-width:460px;margin:8vh auto 24px;background:#FFFDF7;border:2px solid #D4AF37;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.48);color:#1B241F}
+.bookhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 14px 13px;background:radial-gradient(320px 140px at 100% 0%,rgba(212,175,55,.30),transparent 70%),linear-gradient(145deg,#0a2d27,#0d3b34 60%,#155247);color:#fff}
+.bookeyebrow{font-size:10.5px;font-weight:900;color:#f3d878;letter-spacing:.02em}
+.booktitle{margin:3px 0 0;font-size:16px;font-weight:900;letter-spacing:-.03em;line-height:1.3;word-break:keep-all}
+.bookx{flex:0 0 auto;appearance:none;cursor:pointer;border:1px solid rgba(212,175,55,.5);background:rgba(255,255,255,.08);color:#fff4d2;border-radius:10px;font-size:15px;font-weight:900;padding:5px 9px;line-height:1}
+.bookbody{padding:12px 12px 0}
+.bookstatus{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.bookbadge{flex:0 0 auto;display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:900;line-height:1.3;white-space:nowrap}
+.bookbadge.out{color:#221b00;background:linear-gradient(145deg,#f7e2ae,#d4af37);border:1px solid var(--gold-2)}
+.bookbadge.prep{color:#5c4306;background:#fff5d6;border:1px solid #e0c87a}
+.booklead{font-size:12.5px;font-weight:800;line-height:1.5;color:#143a31;word-break:keep-all}
+.booklead b{font-weight:900;color:#8a5a00}
+.bookrows{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.bookrows li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid #E7DEC8;background:#fff;font-size:12px;line-height:1.45}
+.bookrows li span{flex:0 0 auto;font-weight:800;color:#7a6a4a}
+.bookrows li b{font-weight:900;color:#12362d;text-align:right;word-break:keep-all}
+.booknote{margin:9px 0 0;font-size:11px;font-weight:700;line-height:1.55;color:#5f6a62;word-break:keep-all}
+.booknote-top{margin:0 0 8px}
+.bookpay,.bookfree{margin:10px 0 0;padding:10px 11px;border-radius:12px;border:1px solid var(--gold-line);background:var(--gold-soft)}
+.bookpay-k,.bookfree-k{display:block;font-size:12px;font-weight:900;color:#0d3b34;margin-bottom:3px}
+.bookpay-n,.bookfree p{margin:0;font-size:11.5px;font-weight:700;line-height:1.55;color:#3c332a;word-break:keep-all}
+.bookpay-n b{font-weight:900;color:#8a5a00}
+.bookfree-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.bookact{appearance:none;cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:900;color:#143a31;background:#fff;border:1.5px solid #C9B885;border-radius:10px;padding:8px 10px;line-height:1.25}
+.bookact:hover{background:#fff6dd}
+.booklist{display:grid;gap:6px}
+.bookitem{appearance:none;cursor:pointer;font-family:inherit;width:100%;display:flex;align-items:center;gap:8px;padding:10px 11px;border-radius:12px;border:1px solid #E7DEC8;background:#fff;text-align:left;color:#1B241F}
+.bookitem:hover{background:#fffaf0;border-color:#d4af37}
+.bookitem-ico{flex:0 0 auto;font-size:17px;line-height:1.2}
+.bookitem-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.bookitem-tx b{font-size:12.5px;font-weight:900;color:#0d3b34;line-height:1.35}
+.bookitem-tx small{font-size:10.5px;font-weight:800;color:#7a6a4a;line-height:1.35}
+.bookitem-go{flex:0 0 auto;font-size:15px;font-weight:900;color:#b59a4a;line-height:1}
+.bookfoot{display:flex;gap:6px;align-items:stretch;padding:12px 12px 0}
+.bookcta{flex:1 1 auto;appearance:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:900;color:#221b00;background:linear-gradient(145deg,#f7e2ae,#d4af37);border:1.5px solid var(--gold-2);border-radius:12px;padding:11px 8px;line-height:1.25;box-shadow:var(--shadow)}
+.bookclose2{flex:0 0 auto;appearance:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:900;color:#143a31;background:#fff;border:1.5px solid #d8cdb2;border-radius:12px;padding:11px 14px;line-height:1.25}
+.bookcta:focus-visible,.bookclose2:focus-visible,.bookact:focus-visible,.bookitem:focus-visible,.bookx:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.booklaw{margin:9px 12px 14px;font-size:10.3px;font-weight:700;color:#8a8477;line-height:1.5;word-break:keep-all}
+#learnModes{scroll-margin-top:70px}
+@keyframes kofiaQuickFlash{0%{box-shadow:0 0 0 0 rgba(212,175,55,.9)}100%{box-shadow:0 0 0 14px rgba(212,175,55,0)}}
+.quickflash{border-radius:14px;animation:kofiaQuickFlash 1.1s ease-out 1}
+@media (prefers-reduced-motion:reduce){.quickflash{animation:none}}
