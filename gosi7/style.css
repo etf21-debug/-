@@ -1824,9 +1824,35 @@ html[data-theme="dark"] .pred-stake.is-active { color: #15211d; }
   color: var(--gold-ink);
   white-space: nowrap;
 }
+.study-banner-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+/* 상·하권 합 354쪽 완결 배지 — 샴페인 골드 × 딥 에메랄드 (2026-12-26) */
+.study-banner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px 3px 8px;
+  border-radius: 999px;
+  border: 1px solid #c9a25a;
+  background: linear-gradient(135deg, #fbeecb 0%, #eccd8a 55%, #dcb365 100%);
+  color: #0f4a37;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px rgba(122, 90, 34, 0.22);
+}
+html[data-theme="dark"] .study-banner-badge { color: #12392c; border-color: #e3c47f; }
 .study-banner-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 7px;
 }
 .study-card {
@@ -1850,6 +1876,17 @@ html[data-theme="dark"] .pred-stake.is-active { color: #15211d; }
 .study-card:hover { filter: brightness(1.06); }
 .study-card:active { transform: scale(0.97); }
 .study-card-book { background: linear-gradient(150deg, #0d503c 0%, #146650 55%, #1d7a5e 100%); }
+.study-card-book1 {
+  background: linear-gradient(150deg, #0d503c 0%, #146650 55%, #1d7a5e 100%);
+  border-color: rgba(235, 209, 148, 0.78);
+}
+.study-card-book2 {
+  background: linear-gradient(150deg, #093b30 0%, #0f5648 55%, #237a6c 100%);
+  border-color: rgba(232, 190, 172, 0.72);
+}
+.study-card-book .study-ico { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28)); }
+.study-card-book .study-body .study-meta { color: #f6e3b4; font-weight: 800; }
+.study-card-book .study-body .study-sub { color: #ffffff; opacity: 0.9; }
 .study-card-exam {
   background: linear-gradient(150deg, #a97c34 0%, #c79e56 55%, #e0bc7a 100%);
   border-color: rgba(255, 255, 255, 0.35);
@@ -1882,18 +1919,27 @@ html[data-theme="dark"] .pred-stake.is-active { color: #15211d; }
 }
 .study-card-mock .study-cta { color: #ffe8cf; }
 .study-card-exam .study-cta { color: #0f4a37; }
+.study-card-book .study-cta {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(246, 227, 180, 0.16);
+  border: 1px solid rgba(246, 227, 180, 0.45);
+  color: #ffeec2;
+}
+.study-body strong { word-break: keep-all; }
 
 @media (min-width: 760px) {
   .study-banner { padding: 14px 16px 15px; margin: 0 0 16px; border-radius: 24px; }
   .study-banner-head { margin-bottom: 10px; }
   .study-banner-head h2 { font-size: 17px; }
   .study-banner-note { font-size: 12px; }
+  .study-banner-badge { font-size: 12px; padding: 4px 11px; }
   .study-banner-grid { gap: 10px; }
   .study-card {
     flex-direction: row;
     align-items: center;
     gap: 10px;
-    min-height: 64px;
+    min-height: 70px;
     padding: 12px 14px;
     border-radius: 18px;
   }
@@ -1901,6 +1947,19 @@ html[data-theme="dark"] .pred-stake.is-active { color: #15211d; }
   .study-body strong { font-size: 16px; }
   .study-body span { font-size: 12px; }
   .study-cta { margin-top: 0; margin-left: auto; padding-top: 0; font-size: 12px; }
+  .study-card-book .study-cta { padding: 4px 11px; }
+}
+
+@media (min-width: 1000px) {
+  .study-banner-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .study-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-height: 128px;
+    padding: 12px 13px 10px;
+  }
+  .study-cta { margin-top: auto; margin-left: 0; padding-top: 6px; }
 }
 
 @media (max-width: 359px) {
@@ -1911,6 +1970,8 @@ html[data-theme="dark"] .pred-stake.is-active { color: #15211d; }
   .study-body strong { font-size: 13px; }
   .study-body span { font-size: 9.5px; }
   .study-cta { font-size: 9.5px; }
+  .study-banner-badge { font-size: 10px; padding: 2px 7px; }
+  .study-card-book .study-cta { padding: 2px 6px; }
 }
 
 /* ---------- 자료 탭 — 무료 학습 PDF 2종 · 공식 기출 ---------- */
