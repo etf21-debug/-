@@ -1427,13 +1427,13 @@
       '[손해평가사 PASS] 🤝 친구 추천 이벤트 — 양쪽 1만 원!',
       '손해평가사 2차 합격요약집 · 실전모의고사 20회 400 · 상품별 암기 흐름도!',
       '',
-      '🎟️ 시즌권(49,000원 이상) 결제 시 — 2차 시험일 시즌권 79,000원',
+      '🎟️ 1+2차 동차 올인원(159,000원) 결제 시 — 1차 + 2차 전부 + 친구 추천 양쪽 1만 원',
       '· 추천인: 10,000원 할인쿠폰 또는 모바일 기프티콘',
-      '· 신규 친구: 첫 시즌권 10,000원 즉시 할인 (양쪽 모두 1만 원!)',
+      '· 신규 친구: 첫 동차 올인원 10,000원 즉시 할인 (양쪽 모두 1만 원!)',
       '',
       '📝 입금 시 입금자 메모에 "추천인 이름/뒷4자리"를 적어 주세요.',
       '   (예: 홍길동/1234 — 추천인 본인 이름/뒷4자리로)',
-      '※ 단품 PDF(12,900원 / 9,900원) 제외 · 1단계 추천만 인정 · 월 최대 5회 · 결제 취소·환불 시 보상 회수',
+      '※ 1차 입문 패스(19,000원) · 2차 실전 프리미엄(149,000원) 단품 결제 제외 · 1단계 추천만 인정 · 월 최대 5회 · 결제 취소·환불 시 보상 회수',
       '',
       '👉 https://wangpro.kr/sonhae/'
     ].join('\n');
@@ -1603,12 +1603,9 @@
   var KEY_OPEN = "sonhae.paid.unlock.v1";
   var SEASON_END = "2027-08-14";
   var PRODUCTS = [
-    { id: "m1",   label: "1차 월 7,900",     name: "1차 월간",            days: 30 },
-    { id: "m2",   label: "2차 월 14,900",    name: "2차 월간",            days: 30 },
-    { id: "m3",   label: "동차 월 19,900",   name: "동차 월간",           days: 30 },
-    { id: "se",   label: "시즌권 79,000",    name: "2차 시험일 시즌권",    days: 0, fixed: SEASON_END },
-    { id: "pdf1", label: "1차 기본서 PDF",   name: "1차 합격기본서 PDF",   days: 30 },
-    { id: "mock", label: "모의고사 10회 PDF", name: "모의고사 10회 PDF",   days: 30 }
+    { id: "p1",  label: "1차 입문 패스 19,000",   name: "1차 입문 패스",        days: 0, fixed: "2027-05-08" },
+    { id: "p2",  label: "2차 실전 프리미엄 149,000", name: "2차 실전 프리미엄",     days: 0, fixed: SEASON_END },
+    { id: "p12", label: "동차 올인원 159,000",     name: "1+2차 동차 올인원",     days: 0, fixed: SEASON_END }
   ];
   var on = false, fails = 0, lockUntil = 0;
   var custExpireTouched = false, codeExpireTouched = false;
@@ -1928,14 +1925,14 @@
     if (!ex) return;
     if (!force && custExpireTouched) return;
     var paid = ($("sonhaeCustPaid") && $("sonhaeCustPaid").value) || kstToday();
-    var p = productOf($("sonhaeCustProduct") ? $("sonhaeCustProduct").value : "m1");
+    var p = productOf($("sonhaeCustProduct") ? $("sonhaeCustProduct").value : "p1");
     ex.value = p.fixed ? p.fixed : addDaysYmd(paid, p.days || 30);
   }
   function syncCodeExpire(force){
     var ex = $("sonhaeCodeExpire");
     if (!ex) return;
     if (!force && codeExpireTouched) return;
-    var p = productOf($("sonhaeCodeProduct") ? $("sonhaeCodeProduct").value : "m1");
+    var p = productOf($("sonhaeCodeProduct") ? $("sonhaeCodeProduct").value : "p1");
     ex.value = p.fixed ? p.fixed : addDaysYmd(kstToday(), p.days || 30);
   }
   function ensureDefaults(){
@@ -2051,7 +2048,7 @@
       if (msg){ msg.className = "adm-msg"; msg.textContent = "🔒 이 브라우저에서 유료 콘텐츠를 잠갔습니다."; }
       toast("🔒 유료 콘텐츠 잠금 (이 브라우저)");
     } else {
-      setOpen({ on: true, until: SEASON_END, code: "ADMIN-PREVIEW", productId: "se", productLabel: "관리자 미리보기", source: "admin" });
+      setOpen({ on: true, until: SEASON_END, code: "ADMIN-PREVIEW", productId: "p12", productLabel: "관리자 미리보기", source: "admin" });
       renderPaidUI();
       if (msg){ msg.className = "adm-msg"; msg.textContent = "🔓 이 브라우저에서 유료 콘텐츠를 열었습니다 · 만료 " + SEASON_END + " (관리자 미리보기)"; }
       toast("🔓 유료 콘텐츠 열림 · 관리자 미리보기");
@@ -2062,6 +2059,7 @@
   function normCode(v){
     var s = String(v == null ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (s.indexOf("SP") === 0) s = s.slice(2);
+    else if (s.indexOf("CP") === 0) s = s.slice(2); /* CP-XXXX-XXXX 형식도 같은 코드로 인정 */
     if (s.length !== 8) return "";
     return "SP-" + s.slice(0, 4) + "-" + s.slice(4);
   }
@@ -2069,7 +2067,7 @@
     var inp = $("paidCodeInput"), msg = $("paidCodeMsg");
     var c = normCode(inp ? inp.value : "");
     if (!c){
-      if (msg){ msg.className = "plk-msg err"; msg.textContent = "코드 형식이 맞지 않습니다. 예: SP-AB12-CD34"; }
+      if (msg){ msg.className = "plk-msg err"; msg.textContent = "코드 형식이 맞지 않습니다. 예: SP-AB12-CD34 (CP-AB12-CD34 형식도 인정)"; }
       return;
     }
     var st = readList(KEY_CODE), cd = null;
