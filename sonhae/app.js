@@ -838,9 +838,9 @@
       msg = '📝 단답형 5문항 — 용어·핵심 수치·계산식 짧은 답안 집중 훈련 (정식 오픈 시 자동 활성화). 지금은 서술형 1문항으로 학습합니다.';
     }
     if (state.prefs.scope === '1') {
-      msg = (msg ? msg + ' ' : '') + '📘 1차 과목(객관식 3과목 75문항) — 큐넷 제1~12회(900문항) 순차 탑재 예정, 오픈 시 자동 활성화.';
+      msg = (msg ? msg + ' ' : '') + '📘 1차 과목(객관식 3과목 75문항) — 1차 온라인 CBT 시험장(cbt.html)에서 지금 바로 응시할 수 있어요 (공식 기출 900 · 모의 1,500).';
     } else if (state.prefs.scope === 'both') {
-      msg = (msg ? msg + ' ' : '') + '1·2차 둘 다 — 1차 객관식은 큐넷 제1~12회(900문항) 순차 탑재 예정(오픈 시 자동 활성화). 지금은 2차 서술형으로 학습합니다.';
+      msg = (msg ? msg + ' ' : '') + '1·2차 둘 다 — 1차 객관식은 1차 CBT 시험장(cbt.html)에서 바로 응시하고, 지금은 2차 서술형으로 학습합니다.';
     }
     var note = $('prefNote');
     if (note) { note.textContent = msg; note.hidden = !msg; }
@@ -1302,7 +1302,7 @@
     mock:     { anchor: '#mockSec',      title: '📝 합격 실전모의고사 — 무료 체험 · 상세' },
     paid:     { anchor: '#paidPlans',    title: '💎 구독서비스 · 가격표 · 계좌' },
     drill:    { anchor: '#tab-practice', title: '✍️ 오늘의 2차 서술형' },
-    exam1:    { anchor: '#tab-exam1',    title: '📘 1차 객관식 (준비 중)' },
+    exam1:    { anchor: '#tab-exam1',    title: '📘 1차 객관식 CBT (정식 오픈)' },
     past:     { anchor: '#tab-past',     title: '📚 기출문제 — 기출형 · 서술형 · 사진 채점' },
     predict:  { anchor: '#tab-predict',  title: '🎯 2027 출제 확률 예측 보드' },
     schedule: { anchor: '#tab-schedule', title: '📅 시험 안내 · D-DAY · 2027 일정' },
