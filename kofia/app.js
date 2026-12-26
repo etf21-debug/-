@@ -138,15 +138,15 @@
      · 모의고사 카드 부제 = 펀드 15회 / 투운사 20회 / 증권·파생 준비 중 ------------------------------ */
   var HOME_META = {
     all: {
-      terms: '전체', book: '전체 2종 493쪽', mock: '전체 2,500문항 · 난이도·빈출 배지',
+      terms: '전체', book: '전체 2종 493쪽', mock: '2,500문항 · 상·중·하 · ★★★★★',
       blank: '난이도·빈출 배지', predict: '무료 1,000 P · 12문항', exam: '4종 응시·합격률 통계'
     },
     fund: {
-      terms: '펀드', book: '완결판 181쪽', mock: '15회',
+      terms: '펀드', book: '완결판 181쪽', mock: '15회 · 상·중·하 · ★★★★★',
       blank: '15문항 · 난이도·빈출 배지', predict: '3문항 · 무료 1,000 P', exam: '펀드 시험 구조·D-DAY'
     },
     cim: {
-      terms: '투운사', book: '3권 312쪽', mock: '20회',
+      terms: '투운사', book: '3권 312쪽', mock: '20회 · 상·중·하 · ★★★★★',
       blank: '15문항 · 난이도·빈출 배지', predict: '3문항 · 무료 1,000 P', exam: '투운사 시험 구조·D-DAY'
     },
     sec: {
@@ -299,6 +299,29 @@
     if (last < q.length) out.push({ t: 'text', v: q.slice(last) });
     return out;
   }
+  /* =====================================================================
+     ⭐ 빈출 5단계 별점(★☆☆☆☆ ~ ★★★★★) — 2026-12-26 사용자 지시
+        "모의고사 문항 난이도 상,중,하 빈출빈도 ☆☆☆☆☆"
+        기존 빈출 3단계(★·★★·★★★)와 난이도(하·중·상)를 5단계 별점으로 세분화:
+          · 기존 ★★★(최빈출) → ★★★★★(5)
+          · 기존 ★★(빈출)   → 난이도 상(고난도) 또는 핵심 단원 대표 문항 ★★★★☆(4) / 그 외 ★★★☆☆(3)
+          · 기존 ★(심화)     → 난이도 중·상 ★★☆☆☆(2) / 난이도 하(기본 확인) ★☆☆☆☆(1)
+        자격증별 15문항 안에서 1~5점이 모두 나타나도록 핵심 단원 대표 문항(FREQ5_CORE) 3개만 4로 보정.
+        ※ 자체 문항 구조·과목 비중 기반 학습 참고 지표이며 협회 공식 출제확률이 아님 · % 표기 0
+     ===================================================================== */
+  var FREQ5_CORE = { dr04: 1, dr10: 1, cm04: 1 };   /* ★★(빈출) 중 핵심 단원 대표 문항 → ★★★★☆ */
+  var FREQ5_TXT = { 1: '기본 확인', 2: '기본', 3: '빈출', 4: '핵심', 5: '최빈출' };
+  function freq5Of(b) {
+    if (b.freq === 3) return 5;
+    if (b.freq === 2) return (b.diff === '상' || FREQ5_CORE[b.id]) ? 4 : 3;
+    return b.diff === '하' ? 1 : 2;
+  }
+  function stars5(n) {
+    var s = '';
+    for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆';
+    return s;
+  }
+
   var BLANK_BY_ID = {};
   var REF_PREFIX = { fund: 'F', sec: 'S', der: 'D', cim: 'C' };
   var refCount = { fund: 0, sec: 0, der: 0, cim: 0 };
@@ -307,6 +330,7 @@
     b.ref = REF_PREFIX[b.s] + '-' + pad2(++refCount[b.s]);
     b.parts = parseQ(b.q);
     b.nBlank = b.parts.filter(function (p) { return p.t === 'blank'; }).length;
+    b.f5 = freq5Of(b);
     BLANK_BY_ID[b.id] = b;
   });
   if (typeof window !== 'undefined') window.__KOFIA_BLANK_TOTAL = BLANKS.length;
@@ -477,6 +501,7 @@
 
   var filter = 'all';
   var diffFilter = 'all';   /* 'all' | '하' | '중' | '상' — 난이도 필터 (과목 필터·독립 모드와 AND 결합) */
+  var freqFilter = 'all';   /* 'all' | '1'~'5' — 빈출 별점(★☆☆☆☆~★★★★★) 필터 (과목·난이도·독립 모드와 AND 결합) */
   var revealMap = {};   /* qid → {idx:true} (터치형 정답 공개) */
   var hintMap = {};     /* qid → true */
   var checkMap = {};    /* qid → {res:[bool], vals:[str]} (타이핑 채점 결과) */
@@ -525,6 +550,7 @@
       if (!b) return false;
       if (certMode && b.s !== certMode) return false;
       if (diffFilter !== 'all' && b.diff !== diffFilter) return false;
+      if (freqFilter !== 'all' && String(b.f5) !== String(freqFilter)) return false;
       if (filter === 'all') return true;
       if (filter === 'review') return statusOf(id) === 'review';
       return b.s === filter;
@@ -557,20 +583,25 @@
     return html;
   }
 
-  /* 난이도(하·중·상) · 빈출(★~★★★) 배지 — 자체 문항 구조·과목 비중 기반 결정론적 등급 */
+  /* 난이도(하·중·상) · 빈출 5단계 별점(★☆☆☆☆~★★★★★) 배지 — 자체 문항 구조·과목 비중 기반 결정론적 등급
+     예: 난이도 상 · ★★★★★ / 난이도 중 · ★★★☆☆ / 난이도 하 · ★★☆☆☆ */
   function diffBadgeHTML(b) {
     var dcls = b.diff === '상' ? 'dg-high' : (b.diff === '중' ? 'dg-mid' : 'dg-low');
-    var stars = b.freq === 3 ? '★★★' : (b.freq === 2 ? '★★' : '★');
-    var ftxt = b.freq === 3 ? '핵심' : (b.freq === 2 ? '빈출' : '심화');
-    return '<span class="bq-diff ' + dcls + '" title="난이도 ' + b.diff + ' — 자체 문항 구조 점수 기반">난이도 ' + b.diff + '</span>' +
-      '<span class="bq-freq fq-' + b.freq + '" title="빈출 ' + stars + ' ' + ftxt + ' — 자체 문항 구조·과목 비중 기반">빈출 ' + stars + '</span>';
+    var f5 = b.f5 || freq5Of(b);
+    var stars = stars5(f5);
+    var ftxt = FREQ5_TXT[f5] || '';
+    return '<span class="bq-meta">' +
+      '<span class="bq-diff ' + dcls + '" title="난이도 ' + b.diff + ' — 자체 문항 구조 점수 기반">난이도 ' + b.diff + '</span>' +
+      '<span class="bq-sep" aria-hidden="true">·</span>' +
+      '<span class="bq-freq fq-' + f5 + '" title="빈출 별점 ' + stars + ' (' + ftxt + ') — 자체 문항 구조·과목 비중 기반" aria-label="빈출 별점 5단계 중 ' + f5 + '점 ' + ftxt + '">' + stars + '</span>' +
+      '</span>';
   }
 
   function blankCardHTML(b, i) {
     var st = statusOf(b.id);
     var badge = st === 'memorized' ? '⭕ 외웠어요' : (st === 'review' ? '🔁 다시 볼래요' : '새 문항');
     var html = '' +
-      '<article class="bq" data-qid="' + b.id + '" data-subj="' + b.s + '" data-status="' + st + '" data-diff="' + b.diff + '" data-freq="' + b.freq + '">' +
+      '<article class="bq" data-qid="' + b.id + '" data-subj="' + b.s + '" data-status="' + st + '" data-diff="' + b.diff + '" data-freq="' + b.freq + '" data-freq5="' + b.f5 + '">' +
       '<div class="bq-head">' +
         '<span class="bq-no">' + pad2(b.no) + '</span>' +
         '<span class="bq-chip ' + b.s + '">' + SUBJ[b.s].icon + ' ' + SUBJ[b.s].name + '</span>' +
@@ -604,6 +635,7 @@
     list.innerHTML = html.join('');
     termifyAll();
     updateDiffCounts();
+    updateFreqCounts();
     var empty = $('blankEmpty');
     if (empty) empty.hidden = ids.length > 0;
     updateBlankProgress();
@@ -723,6 +755,26 @@
     var chips = document.querySelectorAll('#diffFilters .chip');
     for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-dfilter') === f);
     renderBlankList();
+  }
+
+  /* 빈출 별점 필터 칩 — 전체 · ★☆☆☆☆ ~ ★★★★★ (과목·난이도·자격증 독립 모드와 AND 결합) */
+  function setFreqFilter(f) {
+    if (f !== '1' && f !== '2' && f !== '3' && f !== '4' && f !== '5') f = 'all';
+    freqFilter = f;
+    var chips = document.querySelectorAll('#freqFilters .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-ffilter') === f);
+    renderBlankList();
+  }
+
+  /* 빈출 별점 칩 개수 — 현재 학습 범위(전체 60 / 독립 모드 15문항) 기준 */
+  function updateFreqCounts() {
+    var c = { all: 0, '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 };
+    BLANKS.forEach(function (b) {
+      if (certMode && b.s !== certMode) return;
+      c.all++; c[String(b.f5)] = (c[String(b.f5)] || 0) + 1;
+    });
+    var map = { all: 'freqChipAll', '1': 'freqChip1', '2': 'freqChip2', '3': 'freqChip3', '4': 'freqChip4', '5': 'freqChip5' };
+    for (var k in map) { var el = $(map[k]); if (el) el.textContent = String(c[k]); }
   }
 
   /* 난이도 칩 개수 — 현재 학습 범위(전체 60 / 독립 모드 15문항) 기준 */
@@ -851,6 +903,7 @@
       saveBs();
       if (shuf) { shuf.classList.remove('on'); shuf.setAttribute('aria-pressed', 'false'); }
       setDiffFilter('all');
+      setFreqFilter('all');
       setFilter('all');
       toast('♻️ 빈칸 암기노트를 초기화했습니다');
     });
@@ -868,6 +921,13 @@
       var btn = e.target && e.target.closest ? e.target.closest('.chip') : null;
       if (!btn) return;
       setDiffFilter(btn.getAttribute('data-dfilter') || 'all');
+    });
+
+    var ffilters = $('freqFilters');
+    if (ffilters) ffilters.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.chip') : null;
+      if (!btn) return;
+      setFreqFilter(btn.getAttribute('data-ffilter') || 'all');
     });
 
     var weakBtn = $('weakReviewBtn');
@@ -2569,6 +2629,7 @@
     /* 학습 스코프 초기화 — 다른 자격증의 검색·필터가 섞이지 않게 */
     filter = 'all';
     diffFilter = 'all';
+    freqFilter = 'all';
     termFilter = 'all';
     termQuery = '';
     termShown = TERM_PAGE;
@@ -2578,6 +2639,8 @@
     for (var b = 0; b < bchips.length; b++) bchips[b].classList.toggle('on', bchips[b].getAttribute('data-filter') === 'all');
     var dchips = document.querySelectorAll('#diffFilters .chip');
     for (var dc = 0; dc < dchips.length; dc++) dchips[dc].classList.toggle('on', dchips[dc].getAttribute('data-dfilter') === 'all');
+    var fchips = document.querySelectorAll('#freqFilters .chip');
+    for (var fc = 0; fc < fchips.length; fc++) fchips[fc].classList.toggle('on', fchips[fc].getAttribute('data-ffilter') === 'all');
     var tchips = document.querySelectorAll('#termFilters .chip');
     for (var t = 0; t < tchips.length; t++) tchips[t].classList.toggle('on', tchips[t].getAttribute('data-tfilter') === 'all');
 
