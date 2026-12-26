@@ -1,6 +1,6 @@
 /* =====================================================================
    금융자격증 PASS — wangpro.kr/kofia/ app.js (2026-12-26)
-   · 4종 자격시험 탭 · D-DAY 목표 · 무료 빈칸 암기노트 60문항(100% 자체 작성)
+   · 4종 자격시험 탭 · D-DAY 목표 · 무료 암기노트 400선(과목당 100선 · 요약집 쪽수 표기 · 100% 자체 작성)
    · 과목별 정답률·약점 진단 · 2027 예측 보드(가상 포인트 1,000 P)
    · 유료 구독 수강 코드(KF-XXXX-XXXX) 잠금 · 관리자 모드(공용 PIN 해시)
    · 저장: 브라우저 localStorage 전용 · 외부 전송 0
@@ -85,7 +85,7 @@
       key: 'fund', full: '펀드', icon: '💰',
       h1: '펀드 <span>PASS</span>',
       sub: '펀드투자권유대행인 · 펀드투자권유자문인력',
-      lead: '펀드투자권유대행인·펀드투자권유자문인력 <b>2종 시험</b>을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 15,447명 · 합격률 34.7%)와 시험 구조, <b>펀드 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 빈칸 암기노트 15문항</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
+      lead: '펀드투자권유대행인·펀드투자권유자문인력 <b>2종 시험</b>을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 15,447명 · 합격률 34.7%)와 시험 구조, <b>펀드 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
       expLabel: '펀드 응시', expVal: '15,447명', expSub: '2025 PQI 합산',
       rateVal: '34.7%', rateSub: '취득 ÷ 응시 (계산)',
       freeSub: '빈칸 2~3개 · 펀드 단독',
@@ -96,7 +96,7 @@
       key: 'sec', full: '증권', icon: '📈',
       h1: '증권 <span>PASS</span>',
       sub: '증권투자권유대행인 · 증권투자권유자문인력',
-      lead: '증권투자권유대행인·증권투자권유자문인력 <b>2종 시험</b>을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 7,845명 · 합격률 38.0%)와 시험 구조, <b>증권 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 빈칸 암기노트 15문항</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
+      lead: '증권투자권유대행인·증권투자권유자문인력 <b>2종 시험</b>을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 7,845명 · 합격률 38.0%)와 시험 구조, <b>증권 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
       expLabel: '증권 응시', expVal: '7,845명', expSub: '2025 PQI 합산',
       rateVal: '38.0%', rateSub: '취득 ÷ 응시 (계산)',
       freeSub: '빈칸 2~3개 · 증권 단독',
@@ -107,7 +107,7 @@
       key: 'der', full: '파생', icon: '⚡',
       h1: '파생 <span>PASS</span>',
       sub: '파생상품투자권유자문인력 · 100문항 · 120분 · 70점 합격',
-      lead: '파생상품투자권유자문인력 시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 9,725명 · 합격률 33.7%)와 시험 구조, <b>파생 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 빈칸 암기노트 15문항</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
+      lead: '파생상품투자권유자문인력 시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 9,725명 · 합격률 33.7%)와 시험 구조, <b>파생 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
       expLabel: '파생 응시', expVal: '9,725명', expSub: '2025 PQI 합산',
       rateVal: '33.7%', rateSub: '취득 ÷ 응시 (계산)',
       freeSub: '빈칸 2~3개 · 파생 단독',
@@ -118,7 +118,7 @@
       key: 'cim', full: '투자자산운용사', icon: '🏆',
       h1: '투자자산운용사 <span>PASS</span>',
       sub: '투자자산운용사 · 100문항 · 120분 · 70점 합격',
-      lead: '투자자산운용사 시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 32,297명 · 합격률 36.4%)와 시험 구조, <b>투자자산운용사 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 빈칸 암기노트 15문항</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
+      lead: '투자자산운용사 시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 32,297명 · 합격률 36.4%)와 시험 구조, <b>투자자산운용사 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
       expLabel: '투자자산운용사 응시', expVal: '32,297명', expSub: '2025 PQI 합산',
       rateVal: '36.4%', rateSub: '취득 ÷ 응시 (계산)',
       freeSub: '빈칸 2~3개 · 투자자산운용사 단독',
@@ -138,24 +138,24 @@
      · 모의고사 카드 부제 = 펀드 15회 / 투운사 20회 / 증권·파생 준비 중 ------------------------------ */
   var HOME_META = {
     all: {
-      terms: '전체', book: '전체 2종 493쪽', mock: '2,500문항 · 상·중·하 · ★★★★★',
-      blank: '난이도·빈출 배지', predict: '무료 1,000 P · 12문항', exam: '4종 응시·합격률 통계'
+      terms: '전체', book: '전체 3종 617쪽', mock: '3,500문항 · 상·중·하 · ★★★★★',
+      blank: '과목당 100선 · 쪽수 표기', predict: '무료 1,000 P · 12문항', exam: '4종 응시·합격률 통계'
     },
     fund: {
-      terms: '펀드', book: '완결판 181쪽', mock: '15회 · 상·중·하 · ★★★★★',
-      blank: '15문항 · 난이도·빈출 배지', predict: '3문항 · 무료 1,000 P', exam: '펀드 시험 구조·D-DAY'
+      terms: '펀드', book: '완결판 182쪽', mock: '15회 완결 · 상·중·하 · ★★★★★',
+      blank: '100선 · 쪽수 표기', predict: '3문항 · 무료 1,000 P', exam: '펀드 시험 구조·D-DAY'
     },
     cim: {
-      terms: '투운사', book: '3권 312쪽', mock: '20회 · 상·중·하 · ★★★★★',
-      blank: '15문항 · 난이도·빈출 배지', predict: '3문항 · 무료 1,000 P', exam: '투운사 시험 구조·D-DAY'
+      terms: '투운사', book: '3권 312쪽', mock: '20회 완결 · 상·중·하 · ★★★★★',
+      blank: '100선 · 쪽수 표기', predict: '3문항 · 무료 1,000 P', exam: '투운사 시험 구조·D-DAY'
     },
     sec: {
-      terms: '증권', book: '준비 중', mock: '준비 중',
-      blank: '15문항 · 난이도·빈출 배지', predict: '3문항 · 무료 1,000 P', exam: '증권 시험 구조·D-DAY'
+      terms: '증권', book: '123쪽 · 80코드', mock: '준비 중',
+      blank: '100선 · 쪽수 표기', predict: '3문항 · 무료 1,000 P', exam: '증권 시험 구조·D-DAY'
     },
     der: {
       terms: '파생', book: '준비 중', mock: '준비 중',
-      blank: '15문항 · 난이도·빈출 배지', predict: '3문항 · 무료 1,000 P', exam: '파생 시험 구조·D-DAY'
+      blank: '100선 · 쪽수 표기', predict: '3문항 · 무료 1,000 P', exam: '파생 시험 구조·D-DAY'
     }
   };
 
@@ -164,10 +164,10 @@
     fund: {
       key: 'fund', full: '펀드', icon: '💰',
       name: '합격 펀드투자권유대행인 요약집 — 완결판',
-      status: 'out', statusTxt: '출간', sub: '완결판 181쪽 출간',
-      lead: '완결판 <b>181쪽</b> 출간 — 단원문제 포함 회독용 합격 요약집',
+      status: 'out', statusTxt: '출간', sub: '완결판 182쪽 출간',
+      lead: '완결판 <b>182쪽</b> 출간 — 단원문제 포함 회독용 합격 요약집',
       rows: [
-        ['분량', 'A4 181쪽 완결판'],
+        ['분량', 'A4 182쪽 완결판'],
         ['코드', '88코드 · [F-01] ~ [F-88]'],
         ['구성', '단원 200 + 모의 3회 300 = 500문항'],
         ['부록', '필수용어 174개']
@@ -189,11 +189,16 @@
     },
     sec: {
       key: 'sec', full: '증권', icon: '📈',
-      name: '합격 증권 요약집',
-      status: 'prep', statusTxt: '준비 중', sub: '준비 중',
-      lead: '합격 증권 요약집(단원문제 포함)은 <b>준비 중</b>입니다.',
-      rows: [],
-      note: '출간되면 이 화면에서 바로 안내드립니다. 가짜 미리보기·임시 링크는 제공하지 않습니다.'
+      name: '합격 증권투자권유대행인 요약집 — 암기코드 100선',
+      status: 'out', statusTxt: '출간', sub: '합격요약집 123쪽 · 80코드 · 암기코드 100선',
+      lead: '합격 증권투자권유대행인 요약집 <b>123쪽 · 80코드 · 암기코드 100선</b> 출간',
+      rows: [
+        ['분량', 'A4 123쪽'],
+        ['코드', '80코드 · [S-01] ~ [S-80]'],
+        ['부록', '암기코드 100선(빈칸) + 쪽수 색인'],
+        ['연결', '무료 암기노트 100선 → 요약 [S-XX] p.YY']
+      ],
+      note: '「합격 시리즈」 합격 증권투자권유대행인 요약집(암기코드 100선 포함) · 공개 법령·공개 출제범위 기반 100% 자체 제작'
     },
     der: {
       key: 'der', full: '파생', icon: '⚡',
@@ -207,86 +212,24 @@
 
   /* 모의고사 문제집 안내 스트립 — 무료 체험 빈칸 패널 상단 (자격증별 정직 표기) */
   var MOCK_STRIP = {
-    all: '투자자산운용사 실전모의고사 <b>제1~4권 완결 20회 2,000문항</b> · 펀드 실전모의고사 <b>제1권(1~5회 · 500문항) 완성 · 제2~3권(6~15회) 제작 중</b> · 증권·파생 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>60문항</b>',
-    fund: '합격 펀드 실전모의고사 — <b>제1권(1~5회 · 500문항) 완성 · 제2~3권(6~15회) 제작 중</b> (유료 PDF) · 지금은 무료 체험 빈칸 <b>15문항</b>',
-    cim: '합격 투자자산운용사 실전모의고사 — <b>제1~4권 완결 20회 2,000문항</b> (유료 PDF) · 지금은 무료 체험 빈칸 <b>15문항</b>',
-    sec: '합격 증권 실전모의고사 — 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>15문항</b>으로 시작',
-    der: '합격 파생 실전모의고사 — 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 체험 빈칸 <b>15문항</b>으로 시작'
+    all: '투자자산운용사 실전모의고사 <b>제1~4권 완결 20회 2,000문항</b> · 펀드 실전모의고사 <b>제1~3권 완결 15회 1,500문항</b> · 증권·파생 정식 모의고사 PDF <b>준비 중</b> · 총 <b>3,500문항 완결</b> · 지금은 무료 암기노트 <b>400선</b>',
+    fund: '합격 펀드 실전모의고사 — <b>제1~3권 완결 15회 1,500문항</b> (유료 PDF) · 지금은 무료 암기노트 <b>100선</b>',
+    cim: '합격 투자자산운용사 실전모의고사 — <b>제1~4권 완결 20회 2,000문항</b> (유료 PDF) · 지금은 무료 암기노트 <b>100선</b>',
+    sec: '합격 증권 실전모의고사 — 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 암기노트 <b>100선</b>으로 시작',
+    der: '합격 파생 실전모의고사 — 정식 모의고사 PDF <b>준비 중</b> · 지금은 무료 암기노트 <b>100선</b>으로 시작'
   };
 
   /* =====================================================================
-     ① 무료 체험 빈칸 암기노트 60문항 — 100% 자체 작성
-        [[정답|대체답|...]] = 빈칸
+     ① 무료 암기노트 400선 — data/blank-400.json 을 lazy-fetch 후 메모리 캐시(BLANKS)
+        💰 펀드 100 · 📈 증권 100 · ⚡ 파생 100 · 🏆 투운사 100 = 400문항 (100% 자체 작성)
+        · 펀드 → 완결판 182쪽 [F-XX] p.YY 대조 · 투운사 → 요약집 제1·2·3권(312쪽) 대조
+        · 증권 → 완성된 합격요약집 123쪽 · 80코드 [S-XX] p.YY 대조
+        · 파생 → 요약집 준비 중(단원 코드 [D-XX]만 정직 표기 · 가짜 쪽수 0건)
+        · 난이도(하·중·상) · 빈출 5단계 별점(★☆☆☆☆~★★★★★) 기본 탑재 · 임의 % 확률 표기 0건
+        · 외부 전송 0 · 같은 출처(data/)만 fetch
      ===================================================================== */
-  var BLANKS = [
-    /* ── 💰 펀드 15 ── */
-    { id: 'fd01', s: 'fund', area: '펀드일반', diff: '중', freq: 1, q: '자본시장법상 집합투자기구는 [[2인 이상]]의 투자자로부터 모은 금전 등을 투자자로부터 일임받아 [[집합투자재산]]으로서 투자·운용하는 것을 말한다.', hint: '투자자 수 + 재산의 명칭', ex: '자본시장법상 집합투자기구의 정의 — 2인 이상 투자자의 금전 등을 모아 집합투자재산으로 운용합니다.' },
-    { id: 'fd02', s: 'fund', area: '펀드일반', diff: '하', freq: 1, q: '투자신탁은 집합투자업자가 운용을 맡고, [[신탁업자]]가 집합투자재산을 [[보관·관리]]하는 구조이다.', hint: '운용은 집합투자업자, 보관은?', ex: '투자신탁은 운용(집합투자업자)과 보관·관리(신탁업자)가 분리된 구조입니다.' },
-    { id: 'fd03', s: 'fund', area: '펀드일반', diff: '상', freq: 3, q: '기준가격은 집합투자재산의 [[순자산액]]을 총좌수로 나눈 1좌당 가격이다. 순자산 120억 원, 총좌수 1,000만 좌이면 기준가격은 [[1,200원]]이다.', hint: '120억 ÷ 1,000만 좌', ex: '12,000,000,000원 ÷ 10,000,000좌 = 1,200원.' },
-    { id: 'fd04', s: 'fund', area: '법규·윤리', diff: '중', freq: 1, q: '금융소비자보호법상 판매업자는 투자자의 투자목적·재산상황·투자경험·위험감수능력을 확인한 뒤 그에게 [[적합]]한 금융상품을 권유해야 하며, 이를 [[적합성]] 원칙이라 한다.', hint: '두 빈칸은 같은 말의 원형과 명사형', ex: '금융소비자보호법 제17조 적합성 원칙.' },
-    { id: 'fd05', s: 'fund', area: '법규·윤리', diff: '중', freq: 2, q: '금융상품의 중요한 사항을 금융소비자가 이해할 수 있도록 설명해야 하는 의무를 [[설명]]의무라 하며, 이를 이행했음을 입증할 책임은 [[금융회사|판매업자]]에게 있다.', hint: '금소법상 입증책임의 주체', ex: '금융소비자보호법 제19조 설명의무 — 설명했음을 입증할 책임은 판매사(금융회사)에 있습니다.' },
-    { id: 'fd06', s: 'fund', area: '펀드세제', diff: '중', freq: 3, q: '국내 상장주식을 주로 담는 국내 주식형 공모펀드는 개인 투자자의 주식 매매차익에 [[비과세]]되고, 펀드에서 나온 분배금에는 지방소득세를 포함해 [[15.4%|15.4]]의 배당소득세가 원천징수된다.', hint: '소득세 14% + 지방소득세 1.4%', ex: '국내 주식형 공모펀드의 국내 상장주식 매매차익은 비과세, 분배금은 15.4% 배당소득세.' },
-    { id: 'fd07', s: 'fund', area: '펀드평가', diff: '상', freq: 2, q: '샤프지수는 포트폴리오 수익률에서 [[무위험]]수익률을 뺀 초과수익률을 수익률의 [[표준편차]]로 나눈 값이다. 수익률 12%, 무위험수익률 3%, 변동성 9%이면 샤프지수는 [[1.0|1]]이다.', hint: '(12% − 3%) ÷ 9%', ex: '(12 − 3) / 9 = 1.0.' },
-    { id: 'fd08', s: 'fund', area: '펀드평가', diff: '중', freq: 3, q: '트레이너지수는 초과수익률을 [[베타]]로 나눈 값이다. 수익률 12%, 무위험수익률 3%, 베타 1.2이면 트레이너지수는 [[7.5%|7.5]]이다.', hint: '(12% − 3%) ÷ 1.2', ex: '9% / 1.2 = 7.5%.' },
-    { id: 'fd09', s: 'fund', area: '펀드평가', diff: '상', freq: 2, q: 'CAPM 기대수익률은 무위험수익률 3%, 시장수익률 10%, 베타 1.2일 때 [[11.4%|11.4]]이고, 실제 수익률이 13%이면 젠슨 알파는 [[1.6%|1.6]]이다.', hint: '3% + 1.2 × (10% − 3%)', ex: '기대수익률 11.4%, 알파 = 13% − 11.4% = 1.6%.' },
-    { id: 'fd10', s: 'fund', area: '펀드평가', diff: '상', freq: 2, q: '펀드 수익률과 벤치마크 수익률 차이의 표준편차를 [[추적오차]]라 하고, 연간 초과수익률을 추적오차로 나눈 값을 [[정보비율]]이라 한다. 초과수익률 2.4%, 추적오차 3.0%이면 정보비율은 [[0.8]]이다.', hint: '2.4% ÷ 3.0%', ex: '정보비율 = 2.4 / 3.0 = 0.8.' },
-    { id: 'fd11', s: 'fund', area: '펀드일반', diff: '중', freq: 2, q: '펀드 분류상 주식에 자산총액의 [[60%|60]] 이상 투자하는 펀드를 주식형, 그보다 적게 투자하는 펀드를 [[혼합형]]이라 한다.', hint: '주식 비중 60% 기준', ex: '주식 60% 이상 = 주식형, 60% 미만 = 혼합형.' },
-    { id: 'fd12', s: 'fund', area: '펀드일반', diff: '하', freq: 1, q: '펀드의 총보수는 운용보수, [[판매]]보수, 수탁보수, [[사무관리]]보수의 합으로 기준가격에 반영된다.', hint: '판매사·수탁사·사무관리회사가 받는 보수', ex: '총보수 = 운용 + 판매 + 수탁 + 사무관리보수.' },
-    { id: 'fd13', s: 'fund', area: '법규·윤리', diff: '하', freq: 1, q: '금융투자업자는 신의성실의 원칙에 따라 [[투자자]]의 이익을 우선해야 하며, 자신의 이익과 고객의 이익이 충돌하는 상황을 [[이해상충]]이라 한다.', hint: '고객 이익 우선 / 자신과 고객의 이익 충돌', ex: '신의성실 원칙과 이해상충 방지 의무.' },
-    { id: 'fd14', s: 'fund', area: '부동산펀드', diff: '중', freq: 2, q: '부동산투자회사(리츠)는 총자산의 [[80%|80]] 이상을 부동산 등으로 구성하고, 배당가능이익의 [[90%|90]] 이상을 주주에게 배당해야 하며, 자기관리 리츠는 그 배당 비율이 50% 이상으로 완화된다.', hint: '부동산투자회사법 제25조·제28조', ex: '리츠는 총자산 80% 이상 부동산 등, 배당가능이익 90% 이상 배당(자기관리 리츠 50%).' },
-    { id: 'fd15', s: 'fund', area: '펀드일반', diff: '하', freq: 2, q: '공모펀드는 투자설명서에 원금 [[손실]] 가능성과 예금자보호 [[비대상|대상아님|대상이아님]]임을 기재하도록 되어 있다.', hint: '원금이 보장되지 않는다 / 예금자보호는?', ex: '펀드는 예금자보호 대상이 아니며 원금 손실이 가능합니다.' },
-
-    /* ── 📈 증권 15 ── */
-    { id: 'sc01', s: 'sec', area: '증권시장', diff: '중', freq: 1, q: '증권을 새로 발행해 기업 등이 자금을 조달하는 시장을 [[발행]]시장, 이미 발행된 증권이 투자자 간에 매매되는 시장을 [[유통]]시장(제2차시장)이라 한다.', hint: '1차시장 = 발행시장', ex: '발행시장(1차) / 유통시장(2차).' },
-    { id: 'sc02', s: 'sec', area: '증권분석', diff: '중', freq: 2, q: '주가수익비율(PER)은 주가를 주당순이익([[EPS]])으로 나눈 값이고, 주가순자산비율(PBR)은 주가를 주당순자산([[BPS]])으로 나눈 값이다.', hint: '이익(E)과 장부가치(Book)의 약자', ex: 'PER = 주가 / EPS, PBR = 주가 / BPS.' },
-    { id: 'sc03', s: 'sec', area: '증권분석', diff: '상', freq: 2, q: '자기자본이익률(ROE)은 당기순이익을 자기자본으로 나눈 비율이다. 자기자본 1,000억 원, 당기순이익 120억 원이면 ROE는 [[12%|12]]이며, PER이 10배라면 PBR은 ROE × PER = [[1.2배|1.2]]이다.', hint: '120 / 1,000 = 12%, 12% × 10배', ex: 'ROE 12%, PBR 1.2배.' },
-    { id: 'sc04', s: 'sec', area: '증권분석', diff: '상', freq: 3, q: 'CAPM에서 기대수익률은 무위험수익률 + [[베타]] × (시장 기대수익률 − 무위험수익률)이다. 무위험수익률 3%, 시장수익률 8%, 베타 1.5이면 기대수익률은 [[10.5%|10.5]]이다.', hint: '3% + 1.5 × 5%', ex: '3 + 1.5 × 5 = 10.5%.' },
-    { id: 'sc05', s: 'sec', area: '채권시장', diff: '하', freq: 2, q: '채권 가격과 시장금리는 [[반대]] 방향으로 움직인다. 표면금리가 시장금리보다 낮은 채권은 액면가보다 [[낮은]] 가격에 거래된다(할인채).', hint: '금리가 오르면 채권 가격은?', ex: '금리 상승 → 채권 가격 하락. 시장금리 > 표면금리면 할인 거래.' },
-    { id: 'sc06', s: 'sec', area: '채권시장', diff: '상', freq: 2, q: '듀레이션은 금리가 변할 때 채권 가격의 민감도를 나타내며, 만기가 길고 표면금리가 낮을수록 듀레이션은 [[크다|커진다|높다]]. 금리가 1%포인트 오르면 수정듀레이션 5인 채권 가격은 약 [[5%|5]] 하락한다.', hint: '수정듀레이션 × 금리 변동', ex: '듀레이션 5 × 1%포인트 = 약 5% 가격 하락.' },
-    { id: 'sc07', s: 'sec', area: '채권시장', diff: '하', freq: 2, q: '현재수익률은 연간 [[이자|이자액|쿠폰]]을 채권의 [[시장가격|가격]]으로 나눈 값이고, 만기수익률(YTM)은 만기까지 보유할 때 얻는 연평균 수익률이다.', hint: '쿠폰 ÷ 가격', ex: '현재수익률 = 연간 이자 / 시장가격.' },
-    { id: 'sc08', s: 'sec', area: '금융상품', diff: '중', freq: 2, q: '시장 전체의 움직임에 따라 발생하는 [[체계적]] 위험은 분산투자로 없앨 수 없으며, 개별 기업의 요인에서 비롯되는 [[비체계적]] 위험은 분산투자로 줄일 수 있다.', hint: '시장 위험 vs 개별 위험', ex: '체계적 위험은 분산 불가, 비체계적 위험은 분산 가능.' },
-    { id: 'sc09', s: 'sec', area: '금융상품', diff: '중', freq: 1, q: 'ETF는 거래소에 [[상장]]되어 주식처럼 매매되는 펀드로, 시장가격과 순자산가치([[NAV]])의 차이를 [[괴리율]]이라 한다.', hint: 'ETF 시장가 − NAV', ex: 'ETF 괴리율 = (시장가격 − NAV) / NAV.' },
-    { id: 'sc10', s: 'sec', area: '증권세제', diff: '중', freq: 3, q: '대주주가 아닌 개인이 국내 상장주식을 장내에서 매도해 얻은 차익은 [[비과세]]이며, 배당금에는 지방소득세 포함 [[15.4%|15.4]]의 배당소득세가 원천징수된다.', hint: '소액주주 장내 매매차익 / 배당세율', ex: '국내 상장주식 장내 매매차익은 대주주가 아니면 비과세, 배당은 15.4%.' },
-    { id: 'sc11', s: 'sec', area: '기술적분석', diff: '하', freq: 1, q: '단기 이동평균선이 장기선을 아래에서 위로 뚫는 [[골든크로스]]는 매수 신호로, 위에서 아래로 뚫는 [[데드크로스]]는 매도 신호로 보는 경우가 많다.', hint: '황금의 십자가 / 죽음의 십자가', ex: '골든크로스 = 상승 신호, 데드크로스 = 하락 신호.' },
-    { id: 'sc12', s: 'sec', area: '경기분석', diff: '하', freq: 1, q: '경기 침체기에는 [[채권]]이 상대적으로 유리하고, 경기 회복기에는 [[주식]]이 상대적으로 유리하다고 본다.', hint: '침체기 = 안전자산, 회복기 = 위험자산', ex: '경기 침체기 채권, 회복기 주식.' },
-    { id: 'sc13', s: 'sec', area: '증권분석', diff: '상', freq: 3, q: '고든 성장모형에서 주가는 내년 배당금 D1을 (요구수익률 r − [[배당성장률|성장률|g]])로 나눈 값이다. D1 1,200원, r 8%, g 2%이면 주가는 [[20,000원|20000원]]이다.', hint: '1,200 ÷ (8% − 2%)', ex: '1,200 / 0.06 = 20,000원.' },
-    { id: 'sc14', s: 'sec', area: '직무윤리', diff: '중', freq: 2, q: '금융투자업자는 고객에게 확정 수익을 보장하거나 손실을 보전해 주겠다고 약속하는 [[부당권유]] 행위를 해서는 안 되며, 고객이 이해할 수 있도록 중요한 사항을 알리는 [[설명]]의무를 다해야 한다.', hint: '금소법상 금지 행위 / 중요한 사항을 알리는 의무', ex: '부당권유 금지와 설명의무.' },
-    { id: 'sc15', s: 'sec', area: '증권시장', diff: '중', freq: 1, q: '유가증권시장은 대형·우량 기업, 코스닥시장은 [[중소·벤처 기업|벤처기업|중소기업]]이 주로 상장되며, 두 시장의 상장·매매거래 제도는 [[한국거래소|거래소]]가 운영한다.', hint: '코스닥의 주요 상장 기업 / 시장 운영 주체', ex: '코스닥은 중소·벤처기업 중심, 유가증권·코스닥 모두 한국거래소 운영.' },
-
-    /* ── ⚡ 파생 15 ── */
-    { id: 'dr01', s: 'der', area: '파생상품 I', diff: '하', freq: 2, q: '선물거래는 기초자산을 미래의 약정한 [[만기|인도일]]에 미리 정한 가격으로 사고팔 [[의무]]를 지는 계약이다.', hint: '양쪽 모두 의무를 진다', ex: '선물은 매수·매도 양 당사자 모두 의무를 집니다.' },
-    { id: 'dr02', s: 'der', area: '파생상품 I', diff: '중', freq: 2, q: '옵션 매수자는 계약을 이행할 [[권리]]만 있고 의무는 없으며, 그 대가로 매도자에게 [[프리미엄|옵션료]]을 지급한다.', hint: '권리만 있고 의무는 없다', ex: '옵션 매수자 = 권리, 매도자 = 의무, 대가 = 프리미엄.' },
-    { id: 'dr03', s: 'der', area: '파생상품 I', diff: '상', freq: 3, q: '콜옵션의 내재가치는 max(기초자산 가격 − 행사가격, [[0]])이며, 기초자산 가격이 행사가격보다 [[크면|클 때|큼]] 양(+)의 값이 된다.', hint: '음수가 될 수 없다', ex: '콜옵션 내재가치 = max(S − K, 0).' },
-    { id: 'dr04', s: 'der', area: '파생상품 I', diff: '중', freq: 2, q: '콜옵션에서 행사가격이 기초자산 시장가격보다 [[낮으면|낮을 때|낮음]] 내가격(ITM)이고, 행사가격이 시장가격보다 높으면 [[외가격|OTM]]이다.', hint: '행사가 < 시장가 = 내가격', ex: '콜옵션: K < S → ITM, K > S → OTM.' },
-    { id: 'dr05', s: 'der', area: '파생상품 I', diff: '중', freq: 2, q: '옵션 프리미엄은 [[내재가치]]와 시간가치의 합이며, 만기가 가까워질수록 [[시간]]가치는 줄어든다.', hint: '프리미엄 = 내재가치 + ?가치', ex: '프리미엄 = 내재가치 + 시간가치, 시간가치는 만기 접근 시 소멸.' },
-    { id: 'dr06', s: 'der', area: '파생상품 I', diff: '하', freq: 2, q: '베이시스는 현물가격에서 [[선물가격]]을 뺀 값이고, 만기가 가까워지면 선물가격은 현물가격에 [[수렴]]한다.', hint: '현물 − 선물', ex: '베이시스 = 현물 − 선물, 만기 수렴.' },
-    { id: 'dr07', s: 'der', area: '파생상품 I', diff: '상', freq: 3, q: '배당이 없는 주식의 이론 선물가격은 현물가격 × (1 + [[무위험]]이자율)로 계산된다. 현물 100,000원, 무위험금리 연 5%, 1년 만기이면 이론가격은 [[105,000원|105000원|105000]]이다.', hint: '100,000 × 1.05', ex: '100,000 × 1.05 = 105,000원.' },
-    { id: 'dr08', s: 'der', area: '파생상품 II', diff: '하', freq: 1, q: '이자율스왑은 한쪽이 [[고정]]금리를, 다른 쪽이 [[변동]]금리를 서로 교환하는 계약이다.', hint: '고정 ↔ 변동', ex: '이자율스왑 = 고정금리와 변동금리의 교환.' },
-    { id: 'dr09', s: 'der', area: '리스크관리', diff: '상', freq: 1, q: '옵션의 [[델타]]는 기초자산 가격 변화에 대한 옵션가격의 민감도이고, 콜옵션 매수의 델타는 [[0과 1 사이|0~1|0에서 1]]의 값을 갖는다.', hint: '기초자산 가격 민감도', ex: '콜옵션 매수 델타는 0~1, 풋옵션 매수 델타는 −1~0.' },
-    { id: 'dr10', s: 'der', area: '리스크관리', diff: '중', freq: 2, q: '변동성이 커질수록 옵션 가격은 [[상승]]하며 이를 측정하는 민감도는 [[베가]]이고, 만기까지 남은 시간이 줄면 옵션 가격은 하락하며 이는 세타로 측정한다.', hint: '변동성 민감도 = 베가', ex: '변동성 ↑ → 옵션가격 ↑ (베가 > 0).' },
-    { id: 'dr11', s: 'der', area: '리스크관리', diff: '하', freq: 3, q: '위험가치(VaR)는 주어진 [[신뢰수준]]과 보유기간 아래에서 발생할 수 있는 최대 [[손실]]로 정의된다.', hint: '신뢰수준·보유기간·최대 손실', ex: 'VaR = 일정 신뢰수준·보유기간의 최대 예상 손실.' },
-    { id: 'dr12', s: 'der', area: '파생상품 II', diff: '중', freq: 2, q: 'ELS는 주가 등 기초자산에 연계된 파생결합증권으로, [[예금자보호]] 대상이 아니며 원금 [[손실]]이 발생할 수 있다.', hint: '파생결합증권은 예금자보호?', ex: 'ELS·DLS는 예금자보호 대상이 아니고 원금 손실이 가능합니다.' },
-    { id: 'dr13', s: 'der', area: '리스크관리', diff: '중', freq: 1, q: '선물은 계약금액의 일부인 [[증거금]]만 내고 거래하므로 레버리지가 커지고, 옵션 매수자는 최대 손실이 지급한 [[프리미엄]]으로 제한된다.', hint: '계약금액의 일부만 내는 돈 / 옵션 매수자의 최대 손실', ex: '선물 거래는 증거금, 옵션 매수는 프리미엄이 최대 손실.' },
-    { id: 'dr14', s: 'der', area: '파생상품 II', diff: '중', freq: 1, q: '거래소 파생상품은 [[청산소|중앙청산소]]가 계약 상대방이 되며, 매일 평가손익을 반영해 증거금을 추가·반환하는 것을 [[일일정산|마크투마켓|마크 투 마켓]]이라 한다.', hint: '계약 상대방이 되는 기관 / 매일 평가손익 반영', ex: '중앙청산소(CCP)와 일일정산(마크 투 마켓).' },
-    { id: 'dr15', s: 'der', area: '파생상품법규', diff: '상', freq: 1, q: '파생상품은 [[기초자산]]의 가격·이자율·지수 등의 변동에 따라 가치가 결정되는 계약이며, 장외파생상품 거래정보는 [[거래정보저장소|TR]]에 등록·보고해야 한다.', hint: '가격 변동의 기준이 되는 자산 / 장외거래 정보를 모으는 곳', ex: '파생상품의 기초자산과 장외파생상품 거래정보저장소(TR).' },
-
-    /* ── 🏆 투운사 15 ── */
-    { id: 'cm01', s: 'cim', area: '투자운용', diff: '중', freq: 2, q: '집합투자업자는 [[신의성실]]의 원칙에 따라 집합투자재산을 운용해야 하며, 집합투자재산을 자기 재산과 [[구분]]하여 관리해야 한다.', hint: '선관주의·신의성실 / 자기 재산과 섞지 않는다', ex: '집합투자업자의 신의성실 의무와 집합투자재산의 구분 관리.' },
-    { id: 'cm02', s: 'cim', area: '투자운용', diff: '상', freq: 3, q: '집합투자업자는 동일 종목의 증권에 각 집합투자기구 자산총액의 [[10%|10]]를 초과하여 투자할 수 없으며(대통령령 예외), 같은 집합투자업자가 운용하는 전체 집합투자기구로 동일법인이 발행한 지분증권 총수의 [[20%|20]]를 초과해 투자할 수도 없다.', hint: '자본시장법 제81조 — 동일종목 10%, 전체 지분증권 20%', ex: '동일종목 10% 한도와 전체 집합투자기구 기준 지분증권 20% 한도.' },
-    { id: 'cm03', s: 'cim', area: '투자운용', diff: '하', freq: 2, q: '채권 포트폴리오의 금리위험을 측정하는 지표로 [[듀레이션]]과 [[컨벡시티]]가 있다.', hint: '금리 1차 민감도 / 곡률(2차)', ex: '듀레이션(1차)과 컨벡시티(2차).' },
-    { id: 'cm04', s: 'cim', area: '투자운용', diff: '중', freq: 2, q: '만기가 다양한 채권에 고르게 투자해 금리 변동에 유연하게 대응하는 전략은 [[사다리]]형, 장·단기 채권에 집중 투자하는 전략은 [[바벨]]형이다.', hint: '사다리 vs 양 끝(바벨)', ex: '사다리형(만기 분산)과 바벨형(장·단기 집중).' },
-    { id: 'cm05', s: 'cim', area: '투자운용', diff: '중', freq: 2, q: '주가수익비율(PER)과 주가순자산비율(PBR)이 낮은 주식을 주로 매수하는 전략은 [[가치주]] 투자, 매출·이익 성장성이 높은 주식을 매수하는 전략은 [[성장주]] 투자이다.', hint: '저평가 vs 고성장', ex: '가치주 투자와 성장주 투자.' },
-    { id: 'cm06', s: 'cim', area: '투자운용', diff: '상', freq: 2, q: '투자자의 위험·수익 목표에 맞춰 자산군 비중을 장기적으로 정하는 전략을 [[전략적]] 자산배분, 경기·시장 전망에 따라 단기적으로 비중을 조정하는 것을 [[전술적]] 자산배분이라 한다.', hint: '장기 목표 vs 단기 조정', ex: '전략적 자산배분(SAA)과 전술적 자산배분(TAA).' },
-    { id: 'cm07', s: 'cim', area: '투자분석', diff: '중', freq: 1, q: '현금흐름할인법(DCF)은 미래에 발생할 것으로 예상되는 [[현금흐름]]을 자본비용(할인율)으로 [[현재가치]]로 환산해 기업가치를 평가한다.', hint: '미래의 현금 → 현재 가치', ex: 'DCF = 미래 현금흐름의 현재가치 합.' },
-    { id: 'cm08', s: 'cim', area: '리스크관리', diff: '중', freq: 1, q: '시장위험을 측정하는 [[VaR|위험가치]]는 일정 신뢰수준에서 일정 기간 동안 예상되는 최대 손실이고, 스트레스 테스트는 [[극단|비상|위기]]적인 시나리오에서 손실 규모를 점검한다.', hint: '최대 손실 / 극한 시나리오', ex: 'VaR와 스트레스 테스트.' },
-    { id: 'cm09', s: 'cim', area: '법규·윤리', diff: '상', freq: 1, q: '상장법인의 임원이 공개되지 않은 중대한 정보를 이용해 주식을 거래하는 것은 [[내부자]]거래이고, 거짓 사실을 알리거나 시세를 조종하는 것은 [[불공정거래]]에 해당한다.', hint: '미공개 정보 이용 / 시세조종·부정거래', ex: '자본시장법상 불공정거래(내부자거래·시세조종·부정거래).' },
-    { id: 'cm10', s: 'cim', area: '세제', diff: '상', freq: 3, q: '대주주가 아닌 개인의 국내 상장주식 매매차익은 [[비과세]]되고, 채권·해외자산에 투자하는 공모펀드의 매매차익은 지방소득세를 포함해 [[15.4%|15.4]]로 과세된다.', hint: '국내 주식형 vs 채권·해외형', ex: '국내 상장주식 매매차익 비과세, 채권·해외형 공모펀드 매매차익 15.4%.' },
-    { id: 'cm11', s: 'cim', area: '투자운용', diff: '중', freq: 2, q: '환헤지를 하지 않은 해외펀드는 원화가 [[약세|약세로 전환]]가 되면 환차익이 발생하고, 환헤지형 펀드는 환율 변동에 따른 수익 변동이 [[줄어든다|작아진다|줄어들]]다.', hint: '원화 약세 = 달러 자산의 원화 환산 증가', ex: '원화 약세면 환노출 펀드에 환차익, 환헤지형은 환율 영향 축소.' },
-    { id: 'cm12', s: 'cim', area: '투자운용', diff: '중', freq: 3, q: '헤지펀드·사모펀드·부동산·인프라 등 전통적 자산 외 투자 대상을 통틀어 [[대안투자]]라 하며, 이들은 전통 자산과 [[낮은|다른]] 상관관계로 포트폴리오 분산 효과를 줄 수 있다.', hint: '전통 자산 외 투자 / 상관관계', ex: '대안투자와 분산 효과.' },
-    { id: 'cm13', s: 'cim', area: '거시경제', diff: '하', freq: 1, q: '중앙은행이 경기 둔화를 막기 위해 시중 유동성을 늘리면 일반적으로 시장금리는 [[하락]]하고 채권 가격은 [[상승]]한다.', hint: '금리와 채권 가격은 반대', ex: '유동성 확대 → 금리 하락 → 채권 가격 상승.' },
-    { id: 'cm14', s: 'cim', area: '투자운용', diff: '하', freq: 2, q: '벤치마크 지수의 수익률을 그대로 따라가려는 전략은 [[인덱스|패시브]] 운용, 지수를 초과하는 수익을 목표로 하는 전략은 [[액티브]] 운용이다.', hint: '지수 추종 vs 초과수익 추구', ex: '인덱스(패시브) 운용과 액티브 운용.' },
-    { id: 'cm15', s: 'cim', area: '투자분석', diff: '하', freq: 1, q: '펀드 수익률의 벤치마크 대비 초과수익률을 나타내는 지표로 [[알파]]가, 위험 조정 후 성과를 나타내는 지표로 [[샤프]]지수가 쓰인다.', hint: '초과수익 / 변동성 대비 초과수익', ex: '젠슨 알파와 샤프지수.' }
-  ];
+  var BLANK_URL = 'data/blank-400.json';
+  var BLANKS = [];
 
   /* 문항 파싱: [[정답|대체답]] → parts */
   function parseQ(q) {
@@ -306,12 +249,13 @@
           · 기존 ★★★(최빈출) → ★★★★★(5)
           · 기존 ★★(빈출)   → 난이도 상(고난도) 또는 핵심 단원 대표 문항 ★★★★☆(4) / 그 외 ★★★☆☆(3)
           · 기존 ★(심화)     → 난이도 중·상 ★★☆☆☆(2) / 난이도 하(기본 확인) ★☆☆☆☆(1)
-        자격증별 15문항 안에서 1~5점이 모두 나타나도록 핵심 단원 대표 문항(FREQ5_CORE) 3개만 4로 보정.
+        무료 암기노트 400선은 data/blank-400.json 의 star(1~5) 를 그대로 사용(자격증별 1~5점 자연 분포).
         ※ 자체 문항 구조·과목 비중 기반 학습 참고 지표이며 협회 공식 출제확률이 아님 · % 표기 0
      ===================================================================== */
   var FREQ5_CORE = { dr04: 1, dr10: 1, cm04: 1 };   /* ★★(빈출) 중 핵심 단원 대표 문항 → ★★★★☆ */
   var FREQ5_TXT = { 1: '기본 확인', 2: '기본', 3: '빈출', 4: '핵심', 5: '최빈출' };
   function freq5Of(b) {
+    if (b && b.star) return b.star;
     if (b.freq === 3) return 5;
     if (b.freq === 2) return (b.diff === '상' || FREQ5_CORE[b.id]) ? 4 : 3;
     return b.diff === '하' ? 1 : 2;
@@ -323,17 +267,56 @@
   }
 
   var BLANK_BY_ID = {};
-  var REF_PREFIX = { fund: 'F', sec: 'S', der: 'D', cim: 'C' };
-  var refCount = { fund: 0, sec: 0, der: 0, cim: 0 };
-  BLANKS.forEach(function (b, i) {
-    b.no = i + 1;
-    b.ref = REF_PREFIX[b.s] + '-' + pad2(++refCount[b.s]);
-    b.parts = parseQ(b.q);
-    b.nBlank = b.parts.filter(function (p) { return p.t === 'blank'; }).length;
-    b.f5 = freq5Of(b);
-    BLANK_BY_ID[b.id] = b;
-  });
-  if (typeof window !== 'undefined') window.__KOFIA_BLANK_TOTAL = BLANKS.length;
+  var blankReady = false, blankLoading = null, blankError = false;
+
+  function processBlanks(data) {
+    var list = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : []);
+    if (!list.length) throw new Error('empty blank data');
+    var out = [], byId = {};
+    for (var i = 0; i < list.length; i++) {
+      var raw = list[i] || {};
+      if (!raw.id || !raw.q) continue;
+      var b = {
+        id: String(raw.id), s: String(raw.s || 'fund'), area: String(raw.area || ''),
+        diff: (raw.diff === '상' || raw.diff === '중' || raw.diff === '하') ? raw.diff : '중',
+        star: (raw.star >= 1 && raw.star <= 5) ? Math.round(raw.star) : 3,
+        q: String(raw.q), hint: String(raw.hint || ''), ex: String(raw.ex || ''),
+        code: String(raw.code || ''), vol: raw.vol || null,
+        page: (typeof raw.page === 'number' && raw.page > 0) ? raw.page : null,
+        status: (raw.status === 'ready' && raw.page) ? 'ready' : 'prep',
+        no: out.length + 1
+      };
+      b.ref = b.code;
+      b.parts = parseQ(b.q);
+      b.nBlank = b.parts.filter(function (p) { return p.t === 'blank'; }).length;
+      b.f5 = b.star;
+      b.freq = b.star;
+      out.push(b); byId[b.id] = b;
+    }
+    BLANKS = out; BLANK_BY_ID = byId;
+    blankReady = true; blankError = false;
+    if (typeof window !== 'undefined') { window.__KOFIA_BLANK_TOTAL = BLANKS.length; window.__KOFIA_BLANKS = BLANKS; }
+    if (typeof bs !== 'undefined' && bs) {
+      if (!Array.isArray(bs.order) || bs.order.length !== BLANKS.length) bs.order = null;
+    }
+    return BLANKS;
+  }
+
+  function loadBlanks() {
+    if (blankReady) return Promise.resolve(BLANKS);
+    if (blankLoading) return blankLoading;
+    blankError = false;
+    blankLoading = fetch(BLANK_URL, { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (data) {
+      return processBlanks(data);
+    }).catch(function (err) {
+      blankLoading = null; blankError = true;
+      throw err;
+    });
+    return blankLoading;
+  }
 
   /* =====================================================================
      ①-2 📖 금융용어 사전 · 터치 카드 (1,000용어) — 100% 자체 작성 데이터
@@ -499,6 +482,8 @@
   if (typeof bs.shuffle !== 'boolean') bs.shuffle = false;
   if (!Array.isArray(bs.order) || bs.order.length !== BLANKS.length) bs.order = null;
 
+  var BS_PAGE = 20;       /* 무료 암기노트 400선 — 초기 20문항 → '더 보기' +20 (렉 0) */
+  var blankShown = BS_PAGE;
   var filter = 'all';
   var diffFilter = 'all';   /* 'all' | '하' | '중' | '상' — 난이도 필터 (과목 필터·독립 모드와 AND 결합) */
   var freqFilter = 'all';   /* 'all' | '1'~'5' — 빈출 별점(★☆☆☆☆~★★★★★) 필터 (과목·난이도·독립 모드와 AND 결합) */
@@ -597,6 +582,15 @@
       '</span>';
   }
 
+  /* 요약집 쪽수 배지 — 펀드 [F-XX] p.YY · 투운사 제N권 [C-XX] p.YY · 증권 [S-XX] p.YY · 파생 요약집 준비 중 [D-XX] */
+  function srcBadgeHTML(b) {
+    if (b.status === 'ready' && b.page) {
+      var volTxt = (b.s === 'cim' && b.vol) ? ('제' + b.vol + '권 ') : '';
+      return '<div class="bq-src ready" data-role="src"><span class="bq-src-k">📘 → 요약</span> ' + volTxt + '[' + esc(b.code) + '] p.' + pad2(b.page) + '</div>';
+    }
+    return '<div class="bq-src prep" data-role="src"><span class="bq-src-k">📘 요약집 준비 중</span> · [' + esc(b.code) + ']</div>';
+  }
+
   function blankCardHTML(b, i) {
     var st = statusOf(b.id);
     var badge = st === 'memorized' ? '⭕ 외웠어요' : (st === 'review' ? '🔁 다시 볼래요' : '새 문항');
@@ -606,7 +600,6 @@
         '<span class="bq-no">' + pad2(b.no) + '</span>' +
         '<span class="bq-chip ' + b.s + '">' + SUBJ[b.s].icon + ' ' + SUBJ[b.s].name + '</span>' +
         '<span class="bq-area">' + esc(b.area) + '</span>' +
-        '<span class="bq-ref" title="합격 요약집 대응 영역">📘 요약 #' + b.ref + '</span>' +
         diffBadgeHTML(b) +
         '<span class="bq-badge">' + badge + '</span>' +
       '</div>' +
@@ -622,26 +615,55 @@
         '<button type="button" class="abtn mem' + (st === 'memorized' ? ' on' : '') + '" data-act="mem">⭕ 외웠어요</button>' +
         '<button type="button" class="abtn rev' + (st === 'review' ? ' on' : '') + '" data-act="rev">🔁 다시 볼래요</button>' +
       '</div>' +
+      srcBadgeHTML(b) +
       '</article>';
     return html;
+  }
+
+  function blankState(state) {
+    var load = $('blankLoading'), err = $('blankError'), list = $('blankList'), more = $('blankMore'), empty = $('blankEmpty');
+    if (load) load.hidden = state !== 'loading';
+    if (err) err.hidden = state !== 'error';
+    if (list) list.hidden = state !== 'ready';
+    if (state !== 'ready') { if (more) more.hidden = true; if (empty) empty.hidden = true; }
   }
 
   function renderBlankList() {
     var list = $('blankList');
     if (!list) return;
+    if (!blankReady) { blankState(blankError ? 'error' : 'loading'); return; }
+    blankState('ready');
     var ids = filteredIds();
+    var shown = Math.min(ids.length, blankShown);
     var html = [];
-    for (var i = 0; i < ids.length; i++) html.push(blankCardHTML(BLANK_BY_ID[ids[i]], i));
+    for (var i = 0; i < shown; i++) html.push(blankCardHTML(BLANK_BY_ID[ids[i]], i));
     list.innerHTML = html.join('');
     termifyAll();
     updateDiffCounts();
     updateFreqCounts();
     var empty = $('blankEmpty');
     if (empty) empty.hidden = ids.length > 0;
+    var more = $('blankMore');
+    if (more) {
+      var left = ids.length - shown;
+      more.hidden = !(left > 0);
+      var ml = $('blankMoreLeft');
+      if (ml) ml.textContent = left > 0 ? '(남은 ' + fmtNum(left) + '문항 · 표시 ' + fmtNum(shown) + ' / ' + fmtNum(ids.length) + ')' : '';
+    }
     updateBlankProgress();
     updateDiag();
     updateSteps();
     updateGoalToday();
+  }
+
+  function kickBlanksLoad() {
+    if (blankReady) { renderBlankList(); return; }
+    blankState('loading');
+    loadBlanks().then(function () {
+      renderBlankList();
+    }).catch(function () {
+      blankState('error');
+    });
   }
 
   function updateBlankProgress() {
@@ -743,6 +765,7 @@
 
   function setFilter(f) {
     filter = f;
+    blankShown = BS_PAGE;
     var chips = document.querySelectorAll('#blankFilters .chip');
     for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-filter') === f);
     renderBlankList();
@@ -752,6 +775,7 @@
   function setDiffFilter(f) {
     if (f !== '하' && f !== '중' && f !== '상') f = 'all';
     diffFilter = f;
+    blankShown = BS_PAGE;
     var chips = document.querySelectorAll('#diffFilters .chip');
     for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-dfilter') === f);
     renderBlankList();
@@ -761,12 +785,13 @@
   function setFreqFilter(f) {
     if (f !== '1' && f !== '2' && f !== '3' && f !== '4' && f !== '5') f = 'all';
     freqFilter = f;
+    blankShown = BS_PAGE;
     var chips = document.querySelectorAll('#freqFilters .chip');
     for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-ffilter') === f);
     renderBlankList();
   }
 
-  /* 빈출 별점 칩 개수 — 현재 학습 범위(전체 60 / 독립 모드 15문항) 기준 */
+  /* 빈출 별점 칩 개수 — 현재 학습 범위(전체 400 / 독립 모드 100문항) 기준 */
   function updateFreqCounts() {
     var c = { all: 0, '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 };
     BLANKS.forEach(function (b) {
@@ -777,7 +802,7 @@
     for (var k in map) { var el = $(map[k]); if (el) el.textContent = String(c[k]); }
   }
 
-  /* 난이도 칩 개수 — 현재 학습 범위(전체 60 / 독립 모드 15문항) 기준 */
+  /* 난이도 칩 개수 — 현재 학습 범위(전체 400 / 독립 모드 100문항) 기준 */
   function updateDiffCounts() {
     var c = { all: 0, '하': 0, '중': 0, '상': 0 };
     BLANKS.forEach(function (b) {
@@ -889,6 +914,7 @@
           bs.order = arr;
         }
         saveBs();
+        blankShown = BS_PAGE;
         shuf.classList.toggle('on', !!bs.shuffle);
         shuf.setAttribute('aria-pressed', bs.shuffle ? 'true' : 'false');
         renderBlankList();
@@ -900,6 +926,7 @@
       if (!window.confirm('빈칸 암기노트 기록(외웠어요·다시 볼래요·정답률)을 모두 지울까요?')) return;
       bs = { v: 1, mode: bs.mode, shuffle: false, order: null, items: {} };
       revealMap = {}; hintMap = {}; checkMap = {};
+      blankShown = BS_PAGE;
       saveBs();
       if (shuf) { shuf.classList.remove('on'); shuf.setAttribute('aria-pressed', 'false'); }
       setDiffFilter('all');
@@ -929,6 +956,11 @@
       if (!btn) return;
       setFreqFilter(btn.getAttribute('data-ffilter') || 'all');
     });
+
+    var moreBtn = $('blankMore');
+    if (moreBtn) moreBtn.addEventListener('click', function () { blankShown += BS_PAGE; renderBlankList(); });
+    var bRetry = $('blankRetry');
+    if (bRetry) bRetry.addEventListener('click', function () { kickBlanksLoad(); });
 
     var weakBtn = $('weakReviewBtn');
     if (weakBtn) weakBtn.addEventListener('click', function () {
@@ -2417,15 +2449,15 @@
       '※ 정식 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.'
     ].join('\n');
   }
-  /* 🤝 친구 추천 1만 원 — 카톡으로 보낼 추천 문구 (링크만 깔끔히 · 연락처 없음) */
+  /* 🤝 친구 추천 양쪽 1만 원 — 카톡으로 보낼 추천 문구 (링크만 깔끔히 · 연락처 없음) */
   function referralCopyText() {
     return [
-      '[금융자격증 PASS] 🤝 친구 추천 1만 원 이벤트',
+      '[금융자격증 PASS] 🤝 친구 추천 이벤트 — 양쪽 1만 원!',
       '펀드·증권·파생·투자자산운용사 — 합격 시리즈로 한 번에!',
       '',
       '🎟️ 단과·통합·올인원 시즌권(49,000원 이상) 결제 시',
       '· 추천인: 10,000원 할인쿠폰 또는 모바일 기프티콘',
-      '· 신규 친구: 첫 시즌권 3,000원 즉시 할인',
+      '· 신규 친구: 첫 시즌권 10,000원 즉시 할인 (양쪽 모두 1만 원!)',
       '',
       '📝 입금 시 입금자 메모에 "추천인 이름/뒷4자리"를 적어 주세요.',
       '   (예: 홍길동/1234 — 추천인 본인 이름/뒷4자리로)',
@@ -2434,7 +2466,32 @@
       '👉 https://wangpro.kr/kofia/'
     ].join('\n');
   }
+  /* 🔥 D-14 봉투 모의고사 3회 · 1+1 — 스터디 1+1 초대 문구 (링크만 · 개인번호 없음) */
+  function liveMockCopyText() {
+    return [
+      '[금융자격증 PASS] 🔥 D-14 봉투 모의고사 3회 — 1+1 같이 풀기!',
+      '펀드·증권·파생·투자자산운용사 시험 2주 전, 전국 온라인 실시간 봉투 모의고사 3회',
+      '',
+      '· 혼자 19,000원 → 친구랑 둘이 1+1 = 19,000원 (인당 9,500원!)',
+      '· 봉투형 문제지·실전 OMR PDF + 타이머 실시간 3회',
+      '· 대표 1인이 19,000원 입금 후 2명 동시 응시권 발급',
+      '· 단과·통합·올인원 시즌권 구매자는 무료 포함!',
+      '',
+      '📝 입금 시 입금자명 옆에 팀원 이름(2명)을 적어 주세요.',
+      '※ 예정 이벤트 · 각 시험 D-14 오픈 (예: 제48회 투운사 2027-02-21 시작 예정)',
+      '',
+      '👉 https://wangpro.kr/kofia/'
+    ].join('\n');
+  }
   function initCopyButtons() {
+    var lmCopy = $('liveMockCopyBtn');
+    if (lmCopy) lmCopy.addEventListener('click', function () {
+      copyText(liveMockCopyText(), function (ok) {
+        var note = $('liveMockCopyNote');
+        if (note) note.textContent = ok ? '📋 복사 완료 — 카카오톡에 붙여넣어 스터디원에게 보내 주세요.' : '⚠️ 복사가 막혔습니다 — 다시 눌러 주세요.';
+        toast(ok ? '📋 스터디 1+1 초대 문구 복사 완료 — 카카오톡에 붙여넣기' : '⚠️ 복사가 막혔습니다 — 다시 눌러 주세요', 3000);
+      });
+    });
     var refCopy = $('referralCopyBtn');
     if (refCopy) refCopy.addEventListener('click', function () {
       copyText(referralCopyText(), function (ok) {
@@ -2536,13 +2593,13 @@
       h1.classList.toggle('cert-long', c.key === 'cim');
       if ($('heroSub')) $('heroSub').textContent = c.sub;
       if ($('heroLead')) $('heroLead').innerHTML = c.lead;
-      if ($('heroBadgeFree')) $('heroBadgeFree').textContent = '무료 체험 15문항';
+      if ($('heroBadgeFree')) $('heroBadgeFree').textContent = '무료 암기노트 100선';
       for (var i = 0; i < items.length; i++) {
         var k = items[i].getAttribute('data-hs');
         var l = items[i].querySelector('[data-hs-l]'), v = items[i].querySelector('[data-hs-v]'), s = items[i].querySelector('[data-hs-s]');
         if (k === 'exp') { if (l) l.textContent = c.expLabel; if (v) v.textContent = c.expVal; if (s) s.textContent = c.expSub; }
         else if (k === 'rate') { if (l) l.textContent = '합격률'; if (v) v.textContent = c.rateVal; if (s) s.textContent = c.rateSub; }
-        else if (k === 'free') { if (v) v.textContent = '15문항'; if (s) s.textContent = c.freeSub; }
+        else if (k === 'free') { if (v) v.textContent = '100선'; if (s) s.textContent = c.freeSub; }
         else if (k === 'pred') { if (v) v.textContent = '3문항'; if (s) s.textContent = c.predSub; }
       }
     } else {
@@ -2572,17 +2629,17 @@
       if ($('termsTitle')) $('termsTitle').innerHTML = '📖 금융용어 사전 · 터치 카드 <span class="count-badge">(' + c.full + ' 250용어)</span>';
       if ($('termsSub')) $('termsSub').innerHTML = c.icon + ' <b>' + c.full + ' 250용어</b> — 카드를 터치하면 핵심 정의 · 계산식 · 단골 함정이 펼쳐지고, 문제 풀이 중 <b>점선 밑줄 용어</b>를 터치하면 바로 설명 카드가 열립니다 · 100% 자체 작성 · 외부 전송 0';
       var lt = document.querySelector('#lmTabTerms small'); if (lt) lt.textContent = '250용어 · 사전 검색 · 인라인 팝업';
-      var lb = document.querySelector('#lmTabBlank small'); if (lb) lb.textContent = '15문항';
-      if ($('blankTitle')) $('blankTitle').innerHTML = '📝 무료 체험 빈칸 암기노트 <span class="count-badge">' + c.full + ' 15문항</span>';
-      if ($('blankSub')) $('blankSub').innerHTML = c.icon + ' ' + c.full + ' 15문항 — 문항당 빈칸 2~3개 · 100% 자체 제작 · 외부 전송 0';
+      var lb = document.querySelector('#lmTabBlank small'); if (lb) lb.textContent = '100문항';
+      if ($('blankTitle')) $('blankTitle').innerHTML = '📝 무료 암기노트 400선 <span class="count-badge">' + c.full + ' 100선</span>';
+      if ($('blankSub')) $('blankSub').innerHTML = c.icon + ' ' + c.full + ' 100문항 — 문항당 빈칸 2~3개 · 쪽수 표기 · 100% 자체 제작 · 외부 전송 0';
       if ($('predictTitle')) $('predictTitle').innerHTML = '🎯 2027 출제 확률 예측 보드 <span class="count-badge">' + c.full + ' 3문항</span>';
       if ($('predictSub')) $('predictSub').textContent = c.icon + ' ' + c.full + ' 3문항 집중 · 무료 가상 포인트 1,000 P · 현금화·환전 없는 순수 학습용';
       if (pn) {
         pn.hidden = false;
-        pn.innerHTML = '🎯 <b>' + c.full + ' 독립 학습 모드</b> — 무료: 빈칸 암기노트 <b>15문항</b> · 금융용어 <b>250용어</b> · 예측 보드 <b>3문항</b> / 유료: ' + c.paid + ' · ' + c.priceLine + ' · 전 4종 올인원 시즌권 149,000원';
+        pn.innerHTML = '🎯 <b>' + c.full + ' 독립 학습 모드</b> — 무료: 암기노트 <b>100선</b> · 금융용어 <b>250용어</b> · 예측 보드 <b>3문항</b> / 유료: ' + c.paid + ' · ' + c.priceLine + ' · 전 4종 올인원 시즌권 149,000원';
       }
       if (scopeT) { scopeT.hidden = false; scopeT.textContent = '🔒 ' + c.full + ' 전용 · 250용어'; }
-      if (scopeB) { scopeB.hidden = false; scopeB.textContent = '🔒 ' + c.full + ' 전용 · 15문항'; }
+      if (scopeB) { scopeB.hidden = false; scopeB.textContent = '🔒 ' + c.full + ' 전용 · 100문항'; }
       if ($('mockStripTxt')) $('mockStripTxt').innerHTML = MOCK_STRIP[c.key] || MOCK_STRIP.all;
       document.title = c.full + ' PASS — 금융자격증 PASS | 합격 시리즈 · AI 스마트';
     } else {
@@ -2630,6 +2687,7 @@
     filter = 'all';
     diffFilter = 'all';
     freqFilter = 'all';
+    blankShown = BS_PAGE;
     termFilter = 'all';
     termQuery = '';
     termShown = TERM_PAGE;
@@ -2760,13 +2818,13 @@
       if (b.status === 'out') {
         h += '<div class="bookpay"><b class="bookpay-k">💳 유료 구독 상품</b><p class="bookpay-n">요약집 PDF는 유료 구독 상품입니다. 입금 확인 후 안내받은 <b>수강 코드(KF-XXXX-XXXX)</b>를 입력하면 이 브라우저에서 열립니다. 무료 직접 다운로드·가짜 링크는 제공하지 않습니다.</p></div>';
       } else {
-        h += '<div class="bookfree"><b class="bookfree-k">🎁 지금 무료로 시작</b><p>요약집이 나오기 전에는 무료 ' + esc(c.full) + ' 금융용어 250개와 무료 체험 빈칸 15문항으로 먼저 시작해 보세요.</p><div class="bookfree-btns"><button type="button" class="bookact" data-book-act="terms">📖 ' + esc(c.full) + ' 용어 250</button><button type="button" class="bookact" data-book-act="mock">📝 무료 체험 15문항</button></div></div>';
+        h += '<div class="bookfree"><b class="bookfree-k">🎁 지금 무료로 시작</b><p>요약집이 나오기 전에는 무료 ' + esc(c.full) + ' 금융용어 250개와 무료 암기노트 100선으로 먼저 시작해 보세요.</p><div class="bookfree-btns"><button type="button" class="bookact" data-book-act="terms">📖 ' + esc(c.full) + ' 용어 250</button><button type="button" class="bookact" data-book-act="mock">📝 무료 암기노트 100선</button></div></div>';
       }
       body.innerHTML = h;
     } else {
       if (eb) eb.textContent = '📘 합격 요약집 4종 현황';
       if (tt) tt.textContent = '합격 요약집 출간 현황';
-      var a = '<p class="booknote booknote-top" id="bookOvAllNote">현재 <b>2종 출간</b>(펀드 완결판 181쪽 · 투자자산운용사 3과목 3권 312쪽), 증권·파생은 <b>준비 중</b>입니다. 자격증을 누르면 해당 요약집 안내로 이동합니다.</p><div class="booklist">';
+      var a = '<p class="booknote booknote-top" id="bookOvAllNote">현재 <b>3종 출간</b>(펀드 완결판 182쪽 · 투자자산운용사 3과목 3권 312쪽 · 증권 123쪽 · 80코드), 파생은 <b>준비 중</b>입니다. 자격증을 누르면 해당 요약집 안내로 이동합니다.</p><div class="booklist">';
       var order = ['fund', 'cim', 'sec', 'der'];
       for (var i = 0; i < order.length; i++) {
         var k = order[i], bi = BOOK_INFO[k], ci = CERT[k];
@@ -2807,7 +2865,7 @@
       toast('📖 ' + (certMode ? CERT[certMode].full + ' 250용어' : '금융용어 1,000용어') + ' 사전으로 이동');
     } else if (kind === 'mock') {
       openLearn('blank', { push: true });
-      toast('📝 ' + (certMode ? CERT[certMode].full + ' 무료 체험 15문항' : '무료 체험 빈칸 60문항') + ' 문제풀이로 이동');
+      toast('📝 ' + (certMode ? CERT[certMode].full + ' 무료 암기노트 100선' : '무료 암기노트 400선') + ' 문제풀이로 이동');
     } else if (kind === 'book') {
       openBookOv();
     }
@@ -2853,12 +2911,13 @@
     exam:    { anchor: '#examTabs',     title: '📚 4종 시험 안내 · D-DAY · 통계' },
     predict: { anchor: '#predictBoard', title: '🎯 2027 출제 확률 예측 보드' },
     paid:    { anchor: '#paidPlans',    title: '💎 구독서비스 · 가격표 · 계좌' },
-    referral:{ anchor: '#referral',     title: '🤝 친구 추천 이벤트 — 시즌권 결제 시 1만 원!' },
+    referral:{ anchor: '#referral',     title: '🤝 친구 추천 이벤트 — 양쪽 1만 원!' },
+    liveMock:{ anchor: '#liveMock',     title: '🔥 D-14 봉투 모의고사 3회 · 1+1' },
     notice:  { anchor: '#copyNotice',   title: '⚖️ 저작권 및 출처 고지' }
   };
   var LEARN_TITLES = {
     terms: '📖 금융용어 사전 · 터치 카드',
-    blank: '📝 무료 체험 빈칸 · 합격 실전모의고사',
+    blank: '📝 무료 암기노트 400선 · 합격 실전모의고사',
     diag:  '📊 과목별 약점 진단 · 오답 복습'
   };
   /* 해시(기존 앵커 id) → 상세 화면 매핑 */
@@ -2878,6 +2937,8 @@
     paidUnlockedBox: { view: 'paid', hash: '#paidPlans', fold: true },
     referral: { view: 'referral', hash: '#referral' },
     referralSec: { view: 'referral', hash: '#referral' },
+    liveMock: { view: 'liveMock', hash: '#liveMock' },
+    dvLiveMock: { view: 'liveMock', hash: '#liveMock' },
     copyNotice: { view: 'notice', hash: '#copyNotice' }
   };
   var currentView = null;   /* null = 홈 | 'learn' | 'exam' | 'predict' | 'paid' | 'notice' */
@@ -2946,6 +3007,7 @@
     learnSelecting = true;
     selectLearnTab(t === 'blank' ? 'lmTabBlank' : 'lmTabTerms');
     learnSelecting = false;
+    if (t === 'blank' && !blankReady) kickBlanksLoad();
     var o = { title: title, hash: hash, push: !!opts.push };
     if (tab === 'diag') { o.scrollTo = 'diagCard'; o.flash = 'diagCard'; }
     else if (tab === 'blank') { o.scrollTo = 'learnModes'; o.flash = 'mockStrip'; }
@@ -3018,6 +3080,7 @@
           else if (k === 'predict') openView('predict', { push: true });
           else if (k === 'exam') openView('exam', { push: true });
           else if (k === 'referral') openView('referral', { push: true });
+          else if (k === 'liveMock') openView('liveMock', { push: true });
           else if (k === 'notice') openView('notice', { push: true });
         });
       })(tiles[i]);
@@ -3061,6 +3124,7 @@
     initTermSheet();
     initGroupInquiry();
     initBlank();
+    kickBlanksLoad();
     initPredict();
     initAdmin();
     initCopyButtons();
