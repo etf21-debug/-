@@ -10,7 +10,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://*.ytimg.com; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; object-src 'none'; base-uri 'self'">
 <title>공인중개사 기출문제 PASS 37회 | 왕교수 무료 기출앱</title>
 <meta name="description" content="2026년 제37회 공인중개사 기출 200문항 무료 풀이. 실전 OMR·과락 판정·자동 오답노트·오늘의 기출 10문제·2026년 12월 현행 개정법령 체크. 한국산업인력공단(Q-Net) 공개 기출문제 기반.">
-<link rel="manifest" href="manifest.webmanifest?v=passpwa1225">
+<link rel="manifest" href="manifest.webmanifest?v=passpwa1226a">
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=passlogo20261220">
 <link rel="icon" type="image/png" sizes="192x192" href="logo-192.png?v=passlogo20261220">
 <link rel="icon" type="image/png" sizes="512x512" href="logo-512.png?v=passlogo20261220">
@@ -1082,19 +1082,259 @@ body.pwa-shown.with-nav .wrap{padding-bottom:calc(var(--navh) + 146px + env(safe
   .adm-rowbtns{flex-direction:row;width:100%}
   .adm-rowbtns .uadm-btn{flex:1 1 auto;text-align:center}
 }
+
+/* =====================================================================
+   2026-12-26 — 🏠 첫 화면 초단순 개편 (kofia · sonhae 표준)
+   · 계좌번호 상단 고정 바(30px 1줄) · 최소 브랜드 헤더 · 1차/2차 2버튼
+   · 3대 강점 큰 카드 · 소형 배너 타일 2×4 = 8 · 상세 화면(#detailView · ← 홈으로)
+   ===================================================================== */
+:root{--topdock-h:78px}
+.topbar{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0}
+.topbar-row{display:flex;align-items:center;gap:9px;padding:7px 14px;min-height:48px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;color:inherit;text-decoration:none}
+.brand:focus-visible{outline:2px solid #fff4d2;outline-offset:2px;border-radius:10px}
+.brand .seal-logo{width:34px;height:34px;flex:0 0 34px;border-radius:10px}
+.brand-tx{display:flex;flex-direction:column;min-width:0}
+.brand-title{display:block;font-size:15.5px;line-height:1.2;white-space:nowrap;font-weight:900;letter-spacing:-.02em}
+.brand-title b{color:var(--gold)}
+.acctbar{display:flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:4px 8px;background:linear-gradient(90deg,#f7e2ae 0%,#d4af37 52%,#f3d98c 100%);color:#221b00;font-size:11px;font-weight:900;letter-spacing:-.01em;line-height:1.15;border-bottom:1px solid rgba(120,90,0,.4);white-space:nowrap;position:relative;z-index:1}
+.acctbar-k{flex:0 0 auto;font-size:11px;line-height:1}
+.acctbar-bank{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#4f3c04}
+.acctbar-num{flex:0 0 auto;font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:0;color:#1c1600}
+.acctbar-holder{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#4f3c04}
+.acctbar-copy{flex:0 0 auto;appearance:none;cursor:pointer;font-family:inherit;font-size:10.5px;font-weight:900;color:#fff4d2;background:#0D3B34;border:1px solid #07231c;border-radius:999px;padding:3px 8px;line-height:1.15;white-space:nowrap}
+.acctbar-copy:active{transform:translateY(1px)}
+.acctbar-copy:focus-visible{outline:2px solid #0D3B34;outline-offset:1px}
+@media (max-width:370px){
+  .acctbar{gap:4px;padding:4px 6px}
+  .acctbar-bank,.acctbar-holder{font-size:10px}
+  .acctbar-num{font-size:11.5px}
+  .acctbar-copy{font-size:10px;padding:3px 7px}
+}
+@media (max-width:340px){.acctbar-bank{display:none}}
+
+/* ---------- 🏠 홈 : 1차·2차 2버튼 + 3대 강점 + 소형 배너 타일 2×4 ---------- */
+.home{padding:6px 14px 0}
+.home-hero{position:relative;overflow:hidden;border-radius:22px;padding:8px 10px 9px;color:#f4fbf8;background:linear-gradient(150deg,#05201c 0%,#0a2f27 48%,#12503f 100%);border:1px solid rgba(212,175,55,.45);box-shadow:0 16px 36px rgba(5,32,28,.2)}
+.exbn-home{margin:0 0 6px;padding:0;border:0;background:transparent;border-radius:0}
+.exbn-cap{margin:0 0 6px;padding:1px 2px 0;font-size:10.5px;font-weight:800;color:#e9dcb2;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+.exbn-cap b{color:#f7e2ae;font-weight:900}
+.exbn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.exbn-btn{position:relative;appearance:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:43px;min-width:0;padding:6px 9px;border-radius:12px;border:1.5px solid rgba(212,175,55,.55);background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));color:#fff7dc;text-align:left;transition:background .15s,border-color .15s,color .15s}
+.exbn-btn:hover{background:rgba(212,175,55,.20)}
+.exbn-btn:focus-visible{outline:2px solid #fff4d2;outline-offset:2px}
+.exbn-top{display:flex;align-items:center;gap:5px;min-width:0;max-width:100%}
+.exbn-ico{flex:0 0 auto;font-size:15px;line-height:1.2}
+.exbn-nm{font-size:13.5px;font-weight:900;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+.exbn-sub{display:block;margin-top:1px;font-size:10px;font-weight:800;color:#cfe0d8;line-height:1.3;white-space:nowrap;letter-spacing:-.01em}
+.exbn-btn.on{background:linear-gradient(145deg,#fbeaad,#d4af37 60%,#bf9b33);border-color:#f7e2ae;color:#221b00;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.exbn-btn.on .exbn-sub{color:#5c4708}
+.exbn-chk{position:absolute;top:5px;right:6px;z-index:2;display:none;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:linear-gradient(145deg,#155247,#0a2d27);border:1.5px solid #f7e2ae;color:#ffe9a8;font-size:9px;font-weight:900;line-height:1;box-shadow:0 3px 7px rgba(0,0,0,.45);pointer-events:none}
+.exbn-btn.on .exbn-chk{display:inline-flex}
+.exbn-note{margin:8px 0 0;padding:6px 9px;border-radius:10px;background:rgba(212,175,55,.20);border:1px dashed rgba(212,175,55,.55);font-size:10.5px;font-weight:800;color:#f3e6c2;line-height:1.5;word-break:keep-all;position:relative;z-index:1}
+.exbn-note b{color:#fff4d2;font-weight:900}
+
+/* 🔥 3대 강점 주력 카드 — ① 합격요약집·기본서(골드) ② 합격 실전모의고사(에메랄드) ③ 구독서비스(로즈골드) */
+.strs{display:grid;gap:8px}
+.str{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-width:0;min-height:68px;padding:10px 10px 10px 11px;border-radius:15px;border:1.5px solid rgba(212,175,55,.6);text-align:left;cursor:pointer;font-family:inherit;color:#fff7dc;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.05));transition:transform .12s ease,background .15s ease,border-color .15s ease;-webkit-tap-highlight-color:transparent}
+.str:active{transform:scale(.99)}
+.str:focus-visible{outline:2px solid #fff4d2;outline-offset:2px}
+.str-ico{flex:0 0 44px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:13px;font-size:23px;line-height:1;background:linear-gradient(145deg,#fbeaad,#d4af37 62%,#c9a24b);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px -6px rgba(0,0,0,.5)}
+.str-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.str-name{display:block;font-size:18.5px;font-weight:900;letter-spacing:-.03em;line-height:1.22;word-break:keep-all}
+.str-sub{display:block;font-size:12.3px;font-weight:800;line-height:1.35;color:#cfe0d8;letter-spacing:-.01em;word-break:keep-all}
+.str-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border-radius:999px;font-size:10.3px;font-weight:900;white-space:nowrap;letter-spacing:-.03em;color:#f7e2ae;background:rgba(0,0,0,.24);border:1px solid rgba(212,175,55,.45);line-height:1.2}
+.str-book{background:linear-gradient(145deg,#fbeaad 0%,#d4af37 58%,#bf9b33 100%);border-color:#f7e2ae;color:#221b00;box-shadow:0 12px 24px -12px rgba(0,0,0,.55)}
+.str-book .str-ico{background:linear-gradient(145deg,#0D3B34,#05201c);color:#ffe9a8;box-shadow:inset 0 0 0 1.5px rgba(247,226,174,.5)}
+.str-book .str-sub{color:#4d3d06}
+.str-book .str-go{color:#221b00;background:rgba(255,255,255,.5);border-color:rgba(120,90,0,.35)}
+.str-paid{background:linear-gradient(145deg,#8e4d59 0%,#b76e79 60%,#9c5a66 100%);border-color:#e7c5c8;color:#fff5f6}
+.str-paid .str-sub{color:#f6dfe1}
+.str-paid .str-go{color:#fff5f6;background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.42)}
+.str-mock{background:linear-gradient(145deg,#0a2d27 0%,#0D3B34 55%,#145247 100%);border-color:rgba(212,175,55,.7)}
+@media (max-width:360px){
+  .str{gap:9px;min-height:66px;padding:8px 8px 8px 9px}
+  .str-ico{flex-basis:40px;width:40px;height:40px;font-size:21px}
+  .str-name{font-size:17px}
+  .str-sub{font-size:11.3px}
+  .str-go{font-size:9.5px;padding:4px 6px}
+}
+
+/* 시험 선택 강조 — 1차/2차 모드에서 해당 표기를 살리고 다른 표기는 흐리게 */
+.ex{transition:opacity .15s ease}
+body[data-exam="1"] .ex[data-exam="2"],
+body[data-exam="2"] .ex[data-exam="1"]{opacity:.35}
+body[data-exam="1"] .ex[data-exam="1"],
+body[data-exam="2"] .ex[data-exam="2"]{font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+/* 상세 화면 카드 필터 — 1차(1)·2차(2)·공통(12) */
+.exf{transition:opacity .15s ease,outline-color .15s ease}
+body[data-exam="1"] .exf[data-exam="2"],
+body[data-exam="2"] .exf[data-exam="1"]{opacity:.38}
+body[data-exam="1"] .exf[data-exam="1"],
+body[data-exam="1"] .exf[data-exam="12"],
+body[data-exam="2"] .exf[data-exam="2"],
+body[data-exam="2"] .exf[data-exam="12"]{outline:2px solid var(--gold);outline-offset:1px}
+body[data-exam="1"] #home-quick .qsubj[data-part="2"],
+body[data-exam="2"] #home-quick .qsubj[data-part="1"]{opacity:.38}
+body[data-exam="1"] #home-quick .qsubj[data-part="1"],
+body[data-exam="2"] #home-quick .qsubj[data-part="2"]{outline:2px solid var(--gold);outline-offset:1px}
+
+/* 🧩 소형 배너 타일 (2열 × 4줄 = 8개 완벽 대칭) */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:4px;margin-top:6px}
+.tile{display:flex;align-items:center;gap:7px;width:100%;height:100%;min-width:0;min-height:43px;padding:4px 8px 4px 8px;border-radius:14px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow);text-align:left;text-decoration:none;cursor:pointer;font-family:inherit;color:var(--ink);transition:border-color .15s ease,background .15s ease;-webkit-tap-highlight-color:transparent}
+.tile:hover{border-color:var(--gold-line);background:var(--gold-bg)}
+.tile:active{transform:scale(.99)}
+.tile:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tile-ico{flex:0 0 28px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:linear-gradient(145deg,#fffaf0,#fdf4d8);border:1px solid var(--gold-line);font-size:15px;line-height:1}
+.tile-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tile-name{display:block;font-size:12.6px;font-weight:900;letter-spacing:-.03em;line-height:1.28;color:#0D3B34;word-break:keep-all}
+.tile-sub{display:block;font-size:10px;font-weight:800;line-height:1.3;color:var(--muted);letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.tile-go{flex:0 0 auto;font-size:16px;font-weight:900;line-height:1;color:#b59a4a}
+.tile-referral{background:linear-gradient(145deg,#fffaf0 0%,#fdf4d8 100%);border-color:var(--gold-line)}
+.tile-referral .tile-ico{background:linear-gradient(145deg,#fbeaad,#d4af37);border-color:var(--gold-2)}
+.tile-referral:hover{border-color:var(--gold);background:var(--gold-bg)}
+@media (max-width:370px){
+  .tile{gap:5px;padding:5px 6px}
+  .tile-ico{flex-basis:24px;width:24px;height:24px;font-size:13px;border-radius:8px}
+  .tile-name{font-size:11.8px;letter-spacing:-.04em}
+  .tile-sub{font-size:9.5px}
+  .tile-go{font-size:14px}
+}
+@media (min-width:720px){
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .tile{padding:10px}
+  .tile-ico{flex-basis:36px;width:36px;height:36px;font-size:18px}
+  .tile-name{font-size:13.5px}
+  .tile-sub{font-size:10.5px}
+}
+
+/* ---------- 📄 상세 화면 (dvbar sticky + dv-*) ---------- */
+.dvbar{position:sticky;top:var(--topdock-h,78px);z-index:36;display:flex;align-items:center;gap:8px;margin:0 12px 10px;padding:7px 8px;border-radius:14px;background:rgba(255,253,247,.97);border:1px solid var(--gold-line);box-shadow:0 6px 18px rgba(8,41,35,.10);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dvback{flex:0 0 auto;appearance:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:900;color:#221b00;background:linear-gradient(145deg,#f7e2ae,#d4af37);border:1.5px solid var(--gold-2);border-radius:999px;padding:8px 12px;line-height:1.2;white-space:nowrap}
+.dvback:active{transform:translateY(1px)}
+.dvback:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dvtitle{flex:1 1 auto;min-width:0;font-size:12px;font-weight:900;color:#0D3B34;letter-spacing:-.02em;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+#detailView .sec, #detailView .panel, #detailView .dvsec{scroll-margin-top:calc(var(--topdock-h,78px) + 60px)}
+.dvsec{margin:12px 12px 0}
+.dvsec-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.dvsec-eyebrow{margin:0;font-size:10.5px;font-weight:900;letter-spacing:.02em;color:var(--gold-2);line-height:1.4}
+.dvsec-title{margin:3px 0 0;font-size:20px;font-weight:900;letter-spacing:-.03em;color:var(--em-900);line-height:1.3;word-break:keep-all}
+.dvsec-badge{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:900;color:var(--gold-2);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:2px 9px;line-height:1.5;letter-spacing:-.01em;word-break:keep-all}
+.dvsec-sub{margin:7px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.dvsec-sub b{color:var(--em-800);font-weight:900}
+.dvsec-note{margin:9px 0 0;font-size:11px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.dvsub-k{margin:14px 0 6px;font-size:13px;font-weight:900;color:var(--em-800);letter-spacing:-.02em}
+.dvcta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.dvcta,.dvcta2{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border-radius:13px;font-size:12.5px;font-weight:900;text-decoration:none;cursor:pointer;font-family:inherit;line-height:1.3;text-align:center}
+.dvcta{color:#221b00;background:linear-gradient(145deg,#f7e2ae,#d4af37);border:1.5px solid var(--gold-2);box-shadow:0 8px 18px -10px rgba(0,0,0,.4)}
+.dvcta2{color:var(--em-800);background:#fff;border:1.5px solid var(--gold-line)}
+
+/* 🎁 무료 체험 · 기출 입구 (2열 카드) */
+.free-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.free-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;min-height:64px;padding:9px 26px 9px 10px;border-radius:14px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow);text-align:left;text-decoration:none;color:var(--ink);cursor:pointer;font-family:inherit}
+.free-card:hover{border-color:var(--gold-line);background:var(--gold-bg)}
+.free-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.free-name{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:var(--em-800);word-break:keep-all}
+.free-sub{display:block;font-size:10px;font-weight:800;color:var(--muted);line-height:1.4;word-break:keep-all}
+.free-go{position:absolute;right:8px;top:8px;font-size:14px;font-weight:900;color:var(--gold-2);line-height:1}
+
+/* ⚖️ 독립 제작 고지 */
+.copy-notice{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.copy-line{margin:9px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink-2);word-break:keep-all}
+.copy-line b{color:var(--em-800);font-weight:900}
+
+/* 📅 시험 안내 · D-DAY */
+.sched-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 12px 10px;box-shadow:var(--shadow);margin-top:8px}
+.sched-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;font-weight:900;color:var(--em-900);letter-spacing:-.02em;line-height:1.35}
+.sched-tag2{font-size:10px;font-weight:900;color:#221b00;background:linear-gradient(145deg,#fbeaad,#d4af37);border-radius:999px;padding:1px 7px;line-height:1.5}
+.sched-rows{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+.sched-rows li{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;line-height:1.45;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.sched-rows li span{color:var(--muted);font-weight:800;flex:0 0 auto}
+.sched-rows li b{color:var(--em-800);font-weight:900;text-align:right;word-break:keep-all}
+.sched-rows li.sched-key b{color:var(--gold-2)}
+.sched-exam{display:flex;align-items:flex-start;gap:8px;margin-top:7px;padding:8px 9px;border:1px solid var(--gold-line);border-radius:12px;background:linear-gradient(160deg,#fffaf0,#fff 70%)}
+.sched-tag{flex:0 0 auto;font-size:10px;font-weight:900;color:#221b00;background:linear-gradient(145deg,#fbeaad,#d4af37);border-radius:999px;padding:2px 7px;line-height:1.5;white-space:nowrap}
+.sched-tag.p2{background:linear-gradient(145deg,#0D3B34,#145247);color:#ffe9a8}
+.sched-ex-body{min-width:0;display:flex;flex-direction:column;gap:1px}
+.sched-ex-body b{font-size:12.5px;font-weight:900;color:var(--em-800);line-height:1.35;word-break:keep-all}
+.sched-ex-body small{font-size:10.5px;font-weight:800;color:var(--muted);line-height:1.4}
+.sched-src{margin:8px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+
+/* 🧑‍🏫 감정평가사 1차 */
+.apx-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.apx-card{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:14px;border:1px solid var(--gold-line);background:linear-gradient(160deg,#fffaf0,#fff 70%)}
+.apx-card b{font-size:13px;font-weight:900;color:var(--em-800);line-height:1.3}
+.apx-card small{font-size:10.5px;font-weight:800;color:var(--muted);line-height:1.4}
+
+/* 🤝 친구 추천 양쪽 1만 원 (시즌권 전용) — 상세 뷰 */
+.refsec{position:relative;overflow:hidden;border-radius:22px;padding:14px 14px 13px;background:linear-gradient(140deg,#05201c 0%,#0a2f27 52%,#12503f 100%);border:1.5px solid rgba(212,175,55,.62);box-shadow:0 12px 28px rgba(5,32,28,.20);color:#f4fbf8}
+.refhead{display:flex;align-items:flex-start;gap:9px;position:relative;z-index:1}
+.refhead-ico{flex:0 0 36px;width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;background:linear-gradient(145deg,#fbeaad,#d4af37);box-shadow:0 6px 14px -8px rgba(0,0,0,.6)}
+.refhead-tx{flex:1 1 auto;min-width:0}
+.refhead-eyebrow{margin:0;font-size:10.5px;font-weight:900;letter-spacing:.02em;color:var(--gold);line-height:1.4}
+.refhead-title{margin:3px 0 0;font-size:clamp(17px,4.8vw,22px);font-weight:900;letter-spacing:-.03em;line-height:1.3;color:#fff4d2;word-break:keep-all}
+.reflead{margin:10px 0 0;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(212,175,55,.42);font-size:12.5px;font-weight:800;line-height:1.55;color:#d7e6e0;word-break:keep-all;position:relative;z-index:1}
+.reflead b{color:#fff4d2;font-weight:900}
+.ref-cards{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;position:relative;z-index:1}
+.ref-card{padding:10px 11px 9px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.42);min-width:0}
+.ref-card-main{background:linear-gradient(160deg,rgba(212,175,55,.28) 0%,rgba(212,175,55,.07) 100%);border-color:rgba(212,175,55,.85)}
+.ref-k{display:block;font-size:11.5px;font-weight:900;color:var(--gold);line-height:1.4;letter-spacing:-.01em}
+.ref-v{margin:3px 0 0;font-size:13.5px;font-weight:900;color:#fff4d2;line-height:1.45;word-break:keep-all}
+.ref-v b{color:var(--gold);font-weight:900}
+.ref-n{margin:4px 0 0;font-size:11px;font-weight:700;color:#b9ccc4;line-height:1.55;word-break:keep-all}
+.ref-n b{color:#fff4d2;font-weight:900}
+.ref-copy{margin-top:11px;padding:10px 11px 9px;border-radius:14px;background:rgba(255,255,255,.075);border:1px dashed rgba(212,175,55,.55);position:relative;z-index:1}
+.ref-copy-btn{appearance:none;cursor:pointer;font-family:inherit;width:100%;min-height:48px;font-size:14px;font-weight:900;letter-spacing:-.02em;color:#221b00;background:linear-gradient(145deg,#fbeaad,#d4af37 60%,#bf9b33);border:1.5px solid #b8962b;border-radius:14px;padding:12px 14px;line-height:1.3;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.ref-copy-btn:active{transform:translateY(1px)}
+.ref-copy-btn:focus-visible{outline:2px solid #fff4d2;outline-offset:2px}
+.ref-copy-note{margin:7px 0 0;font-size:11.5px;font-weight:800;color:#f3d878;line-height:1.45;word-break:keep-all}
+.ref-copy-note:empty{display:none}
+.ref-copy-hint{margin:7px 0 0;font-size:11px;font-weight:700;color:#b9ccc4;line-height:1.55;word-break:keep-all}
+.ref-copy-hint b{color:#fff4d2;font-weight:900;overflow-wrap:anywhere}
+.ref-law{margin-top:11px;padding:10px 11px 9px;border-radius:14px;background:rgba(183,110,121,.13);border:1px solid rgba(231,197,200,.42);position:relative;z-index:1}
+.ref-law-h{display:block;font-size:11.5px;font-weight:900;color:#f3d878;line-height:1.4}
+.ref-law-list{margin:5px 0 0;padding:0;list-style:none}
+.ref-law-list li{margin:4px 0 0;font-size:11.5px;font-weight:700;color:#e3d9d5;line-height:1.55;word-break:keep-all}
+.ref-law-list li b{color:#fff4d2;font-weight:900}
+.ref-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:11px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1.5px solid rgba(212,175,55,.6);color:#fff4d2;font-size:13px;font-weight:900;font-family:inherit;cursor:pointer;position:relative;z-index:1}
+.ref-cta:hover{background:rgba(212,175,55,.2)}
+.ref-cta:focus-visible{outline:2px solid #fff4d2;outline-offset:2px}
+@media (min-width:720px){
+  .ref-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .refhead-title{font-size:22px}
+}
+
 </style>
 <!-- 🛡️ 기출 PASS 공용 보안 가드 (2026-12-24) — 복사·드래그·단축키 차단, 공식 [복사] 버튼 정상 허용, 인쇄 워터마크 -->
-<link rel="stylesheet" href="assets/pass-shield.css?v=passshield1224">
-<script src="assets/pass-shield.js?v=passshield1224"></script>
+<link rel="stylesheet" href="assets/pass-shield.css?v=passshield1226a">
+<script src="assets/pass-shield.js?v=passshield1226a"></script>
 <!-- ⚙️ 학습 설정 7종 · 🎯 풀이 모드 13종 · 🔎 검색 · 📝 메모 · 🌙 다크 (2026-12-24) -->
-<link rel="stylesheet" href="assets/study-tools.css?v=studytools1224p">
-<script src="assets/study-tools.js?v=studytools1224p" defer></script>
-<script src="assets/result-bar.js?v=resbar1224" defer></script>
-<link rel="stylesheet" href="/assets/brand-ai-chip.css?v=20261225">
+<link rel="stylesheet" href="assets/study-tools.css?v=studytools1226a">
+<script src="assets/study-tools.js?v=studytools1226a" defer></script>
+<script src="assets/result-bar.js?v=resbar1226a" defer></script>
+<link rel="stylesheet" href="/assets/brand-ai-chip.css?v=20261226a">
 </head>
 <body>
 <main id="app">
-  <section id="screen-home" class="screen active"><div class="wrap" id="homeBody"><div style="padding:40px 20px;text-align:center;color:#66736E">기출 데이터를 불러오는 중…</div></div></section>
+  <section id="screen-home" class="screen active">
+  <!-- ⬆ 📌 계좌번호 상단 고정 바(30px 1줄) + 최소 브랜드 헤더 (2026-12-26 · kofia·sonhae 표준) -->
+  <header class="topbar" id="topbar">
+    <div class="acctbar" id="acctTopBar" role="region" aria-label="입금 계좌 — 신한은행 110-554-361994 (예금주 유옥)">
+      <span class="acctbar-k" aria-hidden="true">💳</span>
+      <span class="acctbar-bank">신한은행</span>
+      <b class="acctbar-num">110-554-361994</b>
+      <span class="acctbar-holder">(예금주 유옥)</span>
+      <button type="button" class="acctbar-copy" id="topAcctCopy" data-sup-copy="110-554-361994" data-copy-msg="📋 신한은행 110-554-361994 계좌번호를 복사했어요!" aria-label="신한은행 계좌번호 110-554-361994 복사">📋 복사</button>
+    </div>
+    <div class="topbar-row">
+      <a class="brand" id="brandHome" href="./" aria-label="기출 PASS 공인중개사 첫 화면으로">
+        <img class="seal-logo" src="logo-pass.svg?v=passlogo20261220" width="34" height="34" alt="기출 PASS 로고">
+        <span class="brand-tx"><span class="brand-title" id="brandTitle">기출 PASS <b>공인중개사</b></span></span>
+      </a>
+    </div>
+  </header>
+  <div class="wrap" id="homeBody"><div style="padding:40px 20px;text-align:center;color:#66736E">기출 데이터를 불러오는 중…</div></div>
+  </section>
   <section id="screen-exam" class="screen"></section>
   <section id="screen-study" class="screen"></section>
   <section id="screen-result" class="screen"></section>
@@ -1236,9 +1476,9 @@ body.pwa-shown.with-nav .wrap{padding-bottom:calc(var(--navh) + 146px + env(safe
   <img id="lightboxImg" alt="문제 이미지 확대">
 </div>
 
-<link rel="stylesheet" href="assets/textbook-badge.css?v=tb1224">
-<script src="assets/textbook-badge.js?v=tb1224"></script>
-<script src="assets/similar.js?v=passup1223"></script>
+<link rel="stylesheet" href="assets/textbook-badge.css?v=tb1226a">
+<script src="assets/textbook-badge.js?v=tb1226a"></script>
+<script src="assets/similar.js?v=passup1226a"></script>
 <script>
 (function(){
 'use strict';
@@ -1283,26 +1523,162 @@ const TRACKS = {
 };
 let TRACK = 'broker';
 const PART_KEY = 'wangpro_pass_part_v1';
-let PART = (function(){ try{ const v = sessionStorage.getItem(PART_KEY); return (v === '1' || v === '2') ? v : 'all'; }catch(e){ return 'all'; } })();
+const HOME_EXAM_KEY = 'pass.home.exam.v1';
+let HOME_EXAM = (function(){
+  try{
+    const o = JSON.parse(localStorage.getItem(HOME_EXAM_KEY) || 'null');
+    if(o && (o.exam === '1' || o.exam === '2')) return o.exam;
+    const v = sessionStorage.getItem(PART_KEY);
+    return (v === '1' || v === '2') ? v : '';
+  }catch(e){ return ''; }
+})();
+let CUR_VIEW = null;   /* null = 홈 | book · mock · paid · schedule · appraiser · notice · referral · daily */
 function subjectPart(S){ if(!S) return ''; const g = String(S.group || S.period || ''); return g.indexOf('1차') === 0 ? '1' : (g.indexOf('2차') === 0 ? '2' : ''); }
-function effPart(){ return TRACK === 'broker' ? PART : 'all'; }
+function effPart(){ return TRACK === 'broker' ? (HOME_EXAM || 'all') : 'all'; }
 function partBadge(S){
   if(TRACK !== 'broker') return '';
   const p = subjectPart(S);
   if(!p) return '';
   return '<span class="pbadge p' + p + '">' + p + '차</span>';
 }
-function setPart(p){
-  p = (p === '1' || p === '2') ? p : 'all';
-  if(p === PART){ return; }
-  PART = p;
-  try{ sessionStorage.setItem(PART_KEY, PART); }catch(e){}
-  rerenderKeepScroll(() => renderHome(true));
-  if(DB.exam){
-    const list = DB.exam.subjects.filter(S => PART === 'all' || subjectPart(S) === PART);
-    toast(PART === 'all' ? '전체 5과목을 표시합니다' : (PART + '차 ' + list.length + '과목(' + list.map(S => S.short || S.name).join('·') + ')만 표시합니다'), 1900);
+/* =====================================================================
+   🏠 첫 화면 초단순 개편 상태 (2026-12-26 · kofia · sonhae 표준)
+     · 홈(#homeView): 1차·2차 2버튼 + 3대 강점 큰 카드 + 소형 배너 타일 2×4(8)
+     · 상세(#detailView · 상단 ← 홈으로): dv-book · dv-mock · dv-paid · dv-schedule
+       · dv-appraiser · dv-notice · dv-referral · dv-daily
+     · 기존 딥링크(#paidPriceBanner · #paidUnlockFold · #subjectBookBanner · #home-groups
+       · #home-subjects · #ddayBanner · #copyNotice 등)는 해당 상세를 바로 엽니다.
+   ===================================================================== */
+const EXAM_NOTE = {
+  '1': '<b>📘 1차 시험 선택됨</b> — 부동산학개론 54쪽 · 민법 58쪽 · 1차 기출 80문항 강조 · 상세 화면도 1차 기준으로 필터됩니다 (다시 누르면 해제)',
+  '2': '<b>📝 2차 시험 선택됨</b> — 2차 3과목(중개사법 · 부동산공법 · 공시·세법) 기출 강조 · 상세 화면도 2차 기준으로 필터됩니다 (다시 누르면 해제)'
+};
+const VIEW_META = {
+  book:      { anchor:'#bookSec',      title:'📘 합격요약집 · 기본서' },
+  mock:      { anchor:'#mockSec',      title:'📝 합격 실전모의고사 — 기출 풀이 · 무료 체험' },
+  paid:      { anchor:'#paidPlans',    title:'💎 구독서비스 · 가격표 · 계좌' },
+  schedule:  { anchor:'#scheduleSec',  title:'📅 시험 안내 · D-DAY · 2027 일정' },
+  appraiser: { anchor:'#appraiserSec', title:'🧑‍🏫 감정평가사 1차' },
+  notice:    { anchor:'#copyNotice',   title:'⚖️ 독립 제작 고지' },
+  referral:  { anchor:'#referralSec',  title:'🤝 친구 추천 양쪽 1만 원' },
+  daily:     { anchor:'#dailySec',     title:'📬 오늘의 기출 10문제' }
+};
+const ANCHOR_VIEW = {
+  'dv-book':'book', 'booksec':'book', 'subjectbookbanner':'book',
+  'dv-mock':'mock', 'mocksec':'mock', 'mocksec-q':'mock', 'home-groups':'mock', 'home-subjects':'mock', 'home-quick':'mock',
+  'freecontentbanner':'mock', 'home-mock':'mock', 'home-videos':'mock', 'home-shorts':'mock', 'home-passtalk':'mock',
+  'dv-paid':'paid', 'paidplans':'paid', 'paidpricebanner':'paid', 'paidunlockfold':'paid', 'paidunlockedbox':'paid', 'supportbanner':'paid',
+  'dv-schedule':'schedule', 'schedulesec':'schedule', 'ddaybanner':'schedule', 'home-law':'schedule', 'schedule':'schedule',
+  'dv-appraiser':'appraiser', 'appraisersec':'appraiser', 'appraiser':'appraiser',
+  'dv-notice':'notice', 'copynotice':'notice', 'noticesec':'notice',
+  'dv-referral':'referral', 'referralsec':'referral', 'referral':'referral',
+  'dv-daily':'daily', 'dailysec':'daily', 'home-daily':'daily', 'daily':'daily'
+};
+function saveHomeExam(){
+  try{ localStorage.setItem(HOME_EXAM_KEY, JSON.stringify({ exam: HOME_EXAM || '', updated: new Date().toISOString() })); }catch(e){}
+}
+function applyExamUI(){
+  const b1 = $('#examBtn1'), b2 = $('#examBtn2');
+  if(b1){ const on = HOME_EXAM === '1'; b1.classList.toggle('on', on); b1.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  if(b2){ const on = HOME_EXAM === '2'; b2.classList.toggle('on', on); b2.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  if(HOME_EXAM) document.body.setAttribute('data-exam', HOME_EXAM); else document.body.removeAttribute('data-exam');
+  const note = $('#examModeNote');
+  if(note){
+    if(HOME_EXAM){ note.innerHTML = EXAM_NOTE[HOME_EXAM]; note.hidden = false; }
+    else { note.textContent = ''; note.hidden = true; }
   }
 }
+function applyHomeState(){
+  const hv = $('#homeView'), dv = $('#detailView');
+  if(hv && dv){
+    hv.hidden = !!CUR_VIEW;
+    dv.hidden = !CUR_VIEW;
+    if(CUR_VIEW){
+      $$('#detailView .dv').forEach(el => { el.hidden = el.getAttribute('data-dv') !== CUR_VIEW; });
+      const t = $('#dvTitle'); if(t) t.textContent = (VIEW_META[CUR_VIEW] && VIEW_META[CUR_VIEW].title) || '상세';
+    }
+  }
+  const bt = $('#brandTitle');
+  if(bt) bt.innerHTML = TRACK === 'appraiser' ? '기출 PASS <b>감정평가사</b>' : '기출 PASS <b>공인중개사</b>';
+  applyExamUI();
+}
+function setViewHash(hash){ try{ history.replaceState(null, '', location.pathname + location.search + (hash || '')); }catch(e){} }
+function pushViewHash(hash){ try{ history.pushState({ pv: hash || '' }, '', location.pathname + location.search + (hash || '')); }catch(e){ try{ if(hash) location.hash = hash; }catch(e2){} } }
+function openView(name, opts){
+  opts = opts || {};
+  const meta = VIEW_META[name]; if(!meta) return;
+  CUR_VIEW = name;
+  applyHomeState();
+  const hash = opts.hash || meta.anchor;
+  if(opts.push) pushViewHash(hash); else setViewHash(hash);
+  if((name === 'paid' || opts.fold) && $('#paidUnlockFold')) $('#paidUnlockFold').open = true;
+  if(opts.scrollTo){
+    requestAnimationFrame(() => { const el = $(opts.scrollTo); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); });
+  } else { try{ window.scrollTo(0, 0); }catch(e){} }
+  const back = $('#dvBack'); if(back){ try{ back.focus({preventScroll:true}); }catch(e){} }
+}
+function goHome(opts){
+  opts = opts || {};
+  CUR_VIEW = null;
+  applyHomeState();
+  if(!opts.noHash){ try{ history.pushState({ pv: '' }, '', location.pathname + location.search); }catch(e){} }
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function routeFromHash(){
+  const h = decodeURIComponent(location.hash || '');
+  const id = h.replace(/^#/, '').toLowerCase();
+  if(id && ANCHOR_VIEW[id]){
+    openView(ANCHOR_VIEW[id], { fold: (id === 'paidunlockfold' || id === 'paidunlockedbox') });
+    return;
+  }
+  if(CUR_VIEW) goHome({ noHash: true });
+}
+function setPart(p){   /* part-tabs(전체·1차·2차) — 첫 화면 1차/2차 버튼과 같은 상태를 씁니다 */
+  p = (p === '1' || p === '2') ? p : '';
+  if(p === HOME_EXAM) return;
+  HOME_EXAM = p; saveHomeExam();
+  rerenderKeepScroll(() => renderHome(true));
+  if(DB.exam){
+    const list = DB.exam.subjects.filter(S => HOME_EXAM === '' || subjectPart(S) === HOME_EXAM);
+    toast(HOME_EXAM === '' ? '전체 5과목을 표시합니다' : (HOME_EXAM + '차 ' + list.length + '과목(' + list.map(S => S.short || S.name).join('·') + ')만 표시합니다'), 1900);
+  }
+}
+function toggleHomeExam(v){   /* 첫 화면 1차·2차 시험 버튼 — 누르면 강조·필터, 다시 누르면 해제 */
+  v = (v === '1' || v === '2') ? v : '';
+  const next = (HOME_EXAM === v) ? '' : v;
+  if(next === HOME_EXAM) return;
+  HOME_EXAM = next; saveHomeExam();
+  applyExamUI();
+  rerenderKeepScroll(() => renderHome(true));
+  if(DB.exam){
+    if(HOME_EXAM === '1'){
+      const list = DB.exam.subjects.filter(S => subjectPart(S) === '1');
+      toast('📘 1차 시험 선택 — ' + list.length + '과목(' + list.map(S => S.short || S.name).join('·') + ') 강조 · 다시 누르면 해제', 2300);
+    } else if(HOME_EXAM === '2'){
+      const list = DB.exam.subjects.filter(S => subjectPart(S) === '2');
+      toast('📝 2차 시험 선택 — ' + list.length + '과목(' + list.map(S => S.short || S.name).join('·') + ') 강조 · 다시 누르면 해제', 2300);
+    } else {
+      toast('↩️ 시험 선택 해제 — 1차·2차 전체 보기', 1900);
+    }
+  }
+}
+function referralCopyText(){
+  return [
+    '[공인중개사 PASS] 🤝 친구 추천 이벤트 — 양쪽 1만 원!',
+    '공인중개사 기출 15년치 3,000문항 · 합격 실전모의고사 · 합격요약집!',
+    '',
+    '🎟️ 2027 시험일 시즌권(29,000원) 결제 시',
+    '· 추천인: 10,000원 할인쿠폰 또는 모바일 기프티콘',
+    '· 신규 친구: 첫 시즌권 10,000원 즉시 할인 (양쪽 모두 1만 원!)',
+    '',
+    '📝 입금 시 입금자 메모에 "추천인 이름/뒷4자리"를 적어 주세요.',
+    '   (예: 홍길동/1234 — 추천인 본인 이름/뒷4자리로)',
+    '※ 단품 PDF(5,900원 / 12,900원) 제외 · 1단계 추천만 인정 · 월 최대 5회 · 결제 취소·환불 시 보상 회수',
+    '',
+    '👉 https://wangpro.kr/pass/'
+  ].join('\n');
+}
+
 const LAST_ROUND = {broker:37, appraiser:37};
 const FUNNEL_STEPS = [
   {step:1, title:'합격', place:'지금 여기 · wangpro.kr/pass/', desc:'큐넷 기출·최신 개정법령 무료 풀이', href:null, cta:'현재 단계'},
@@ -1513,7 +1889,7 @@ function footerHTML(opt){
       '<a class="supbn-more" href="#paidPriceBanner">💳 위 가격표 자세히 보기 ↑</a>'+
     '</section>'+
     '<a class="shopbn" href="https://wangpro.kr/shop/?src=pass" target="_blank" rel="noopener"><span class="shopbn-ico" aria-hidden="true">🛍️</span><span class="shopbn-tx"><b>왕교수 오늘의 인기템 · 직구 특가</b><small>왕프로 픽 쇼핑몰 · 오늘의 인기 상품</small></span><span class="shopbn-go" aria-hidden="true">보기 ›</span></a>'+
-    '<div class="footer-links"><a class="footer-link" href="./mock.html">📝 2027 과목별 실전모의고사 10회</a><a class="footer-link" href="./units.html">📚 단원별 문제풀이</a><a class="footer-link" href="./mock2.html">🔥 2편 고난도 모의고사 10회</a><a class="footer-link" href="pdf/pass_textbook_re_basic_2026-12-24.pdf" target="_blank" rel="noopener">📖 기본서 1권 (54쪽 PDF)</a><a class="footer-link" href="./mnemonics.html">🧠 핵심 암기장</a><a class="footer-link" href="./blank.html">🧩 빈칸 암기노트</a><a class="footer-link" href="./predict.html">🎯 2027 출제 확률 예측</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a></div>'+
+    '<div class="footer-links"><a class="footer-link" href="./mock.html">📝 2027 과목별 실전모의고사 10회</a><a class="footer-link" href="./units.html">📚 단원별 문제풀이</a><a class="footer-link" href="./mock2.html">🔥 2편 고난도 모의고사 10회</a><a class="footer-link" href="./mnemonics.html">🧠 핵심 암기장</a><a class="footer-link" href="./blank.html">🧩 빈칸 암기노트</a><a class="footer-link" href="./predict.html">🎯 2027 출제 확률 예측</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a></div>'+
     '<div class="footer-src"><b>출처</b> · '+esc(src.exam || '한국산업인력공단(Q-Net) 제37회 공인중개사 시험 공개 기출문제')+' · '+esc(src.answer || '최종정답')+'<br>'+esc(src.license || '공공누리 제1유형(출처표시)')+' 이용. '+esc(src.note || '해설과 개정법령 정리는 왕교수가 작성했으며 한국산업인력공단과 무관합니다.')+'</div>'+
     '<div class="footer-copy">© 2026 wangpro.kr/pass · 제'+round+'회 기준 · 개정법령 확인일 2026.12.20</div>'+
     '<!-- 🔑 관리자 모드 진입 (2026-12-25) — PIN 확인 후 고객관리·유료 콘텐츠 열기 -->'+
@@ -1587,7 +1963,7 @@ function dailyHTML(){
   const answered = pair.filter(q => ST.daily.answers[q.id]).length;
   const done = total > 0 && answered === total;
   const streak = (ST.streak && ST.streak.count) ? ST.streak.count : 0;
-  return '<section class="section"><div class="daily-card">'+
+  return '<section class="section" id="dailySec"><div class="daily-card">'+
     '<div class="daily-head"><div><span class="eyebrow">오늘의 데일리 루틴</span><h2>☀️ 오늘의 기출 10문제</h2><div class="daily-date">'+esc(prettyDate(ST.daily.date))+' · 제'+DB.exam.round+'회 기출에서 오늘의 10문제</div></div>'+
     '<div class="streak">🔥 <b>'+streak+'</b>일</div></div>'+
     '<div class="daily-banner '+(done?'done':'')+'"><span>'+(done?'🎉 오늘의 10문제 완료! 내일 또 만나요.':'오늘 '+answered+' / '+total+'문제 · 문제를 누르면 바로 채점돼요')+'</span>'+(done?'<span>+1일</span>':'')+'</div>'+
@@ -1695,27 +2071,120 @@ function shortsSectionHTML(){
     '<div class="psh-note">※ 영상은 유튜브 @etf21TV의 <b>📚 공인중개사 자격증 · 기출 PASS</b> 재생목록에 공개 업로드된 쇼츠입니다.</div>' +
     '</section>';
 }
-function renderHome(preserve){
-  const body = $('#homeBody');
-  if(!DB.exam){ return; }
-  ensureDaily();
+/* ============ 🏠 첫 화면 (초단순) + 📄 상세 화면 (2026-12-26) ============ */
+function homeViewHTML(){
+  const broker = TRACK === 'broker';
+  const exbn = broker
+    ? '<div class="exbn exbn-home" id="examBn" role="group" aria-label="1차·2차 시험 선택 — 누르면 그 시험만 집중 학습">' +
+        '<p class="exbn-cap"><span aria-hidden="true">🎯</span> 시험을 누르면 <b>그 시험만</b> 집중 학습</p>' +
+        '<div class="exbn-grid">' +
+          '<button type="button" class="exbn-btn" id="examBtn1" data-home-exam="1" aria-pressed="false" aria-label="1차 시험 — 부동산학개론·민법 · 누르면 1차만 강조·상세 필터"><span class="exbn-top"><span class="exbn-ico" aria-hidden="true">📘</span><b class="exbn-nm">1차 시험</b></span><span class="exbn-sub">클릭</span><span class="exbn-chk" aria-hidden="true">✓</span></button>' +
+          '<button type="button" class="exbn-btn" id="examBtn2" data-home-exam="2" aria-pressed="false" aria-label="2차 시험 — 중개사법·부동산공법·공시세법 · 누르면 2차만 강조·상세 필터"><span class="exbn-top"><span class="exbn-ico" aria-hidden="true">📝</span><b class="exbn-nm">2차 시험</b></span><span class="exbn-sub">클릭</span><span class="exbn-chk" aria-hidden="true">✓</span></button>' +
+        '</div>' +
+        '<p class="exbn-note" id="examModeNote" role="status" aria-live="polite" hidden></p>' +
+      '</div>'
+    : '<div class="exbn exbn-home apmode" id="examBn" role="group" aria-label="감정평가사 1차 학습 모드">' +
+        '<p class="exbn-cap"><span aria-hidden="true">🧑‍🏫</span> 지금 <b>감정평가사 1차</b> — 민법 · 부동산학원론 10개년 800문항</p>' +
+        '<div class="exbn-grid">' +
+          '<button type="button" class="exbn-btn" data-action="switch-track" data-track="broker" aria-label="공인중개사 기출로 전환"><span class="exbn-top"><span class="exbn-ico" aria-hidden="true">🏛️</span><b class="exbn-nm">공인중개사로 전환</b></span><span class="exbn-sub">클릭</span></button>' +
+        '</div>' +
+      '</div>';
+  return '<section class="home-hero" aria-label="시험 선택과 3대 강점">' + exbn +
+    '<div class="strs" role="group" aria-label="3대 강점 — 누르면 상세로 이동">' +
+      '<button type="button" class="str str-book" id="strBtnBook" data-str="book" data-view="book" aria-controls="dv-book">' +
+        '<span class="str-ico" aria-hidden="true">📘</span>' +
+        '<span class="str-tx"><b class="str-name">합격요약집 · 기본서</b><small class="str-sub" id="strBookSub">' + (broker ? '<span class="ex" data-exam="1">부동산학개론 54쪽</span> · <span class="ex" data-exam="1">민법 58쪽</span>' : '감정평가사 1차 교재 준비 중') + '</small></span>' +
+        '<span class="str-go" aria-hidden="true">구성 보기 ›</span></button>' +
+      '<button type="button" class="str str-mock" id="strBtnMock" data-str="mock" data-view="mock" aria-controls="dv-mock">' +
+        '<span class="str-ico" aria-hidden="true">📝</span>' +
+        '<span class="str-tx"><b class="str-name">합격 실전모의고사</b><small class="str-sub" id="strMockSub">15개년 3,000문항 · 1·2차 구분</small></span>' +
+        '<span class="str-go" aria-hidden="true">무료 체험 ›</span></button>' +
+      '<button type="button" class="str str-paid" id="strBtnPaid" data-str="paid" data-view="paid" aria-controls="dv-paid">' +
+        '<span class="str-ico" aria-hidden="true">💎</span>' +
+        '<span class="str-tx"><b class="str-name">구독서비스</b><small class="str-sub" id="strPaidSub">1차·2차 월 3,900 · 시즌권 29,000</small></span>' +
+        '<span class="str-go" aria-hidden="true">가격표 ›</span></button>' +
+    '</div>' +
+  '</section>';
+}
+function homeTilesHTML(){
+  return '<nav class="tiles" id="homeTiles" aria-label="나머지 기능 — 누르면 이동·상세 화면">' +
+    '<a class="tile" data-tile="daily" href="./daily.html">' +
+      '<span class="tile-ico" aria-hidden="true">📬</span>' +
+      '<span class="tile-tx"><b class="tile-name">오늘 10문제</b><small class="tile-sub">매일 1·2차 10문제</small></span>' +
+      '<span class="tile-go" aria-hidden="true">›</span></a>' +
+    '<a class="tile" data-tile="blank" href="./blank.html">' +
+      '<span class="tile-ico" aria-hidden="true">📝</span>' +
+      '<span class="tile-tx"><b class="tile-name">빈칸 암기노트</b><small class="tile-sub">60문장 · 150빈칸</small></span>' +
+      '<span class="tile-go" aria-hidden="true">›</span></a>' +
+    '<a class="tile" data-tile="talk" href="./talk.html">' +
+      '<span class="tile-ico" aria-hidden="true">💬</span>' +
+      '<span class="tile-tx"><b class="tile-name">PASS 합격톡</b><small class="tile-sub">스터디룸 · 커뮤니티</small></span>' +
+      '<span class="tile-go" aria-hidden="true">›</span></a>' +
+    '<button type="button" class="tile" data-tile="wrong" data-action="go-wrong">' +
+      '<span class="tile-ico" aria-hidden="true">🔍</span>' +
+      '<span class="tile-tx"><b class="tile-name">약점 진단 · 오답</b><small class="tile-sub">오답노트 · 다시 풀기</small></span>' +
+      '<span class="tile-go" aria-hidden="true">›</span></button>' +
+    '<button type="button" class="tile" data-tile="schedule" data-view="schedule" aria-controls="dv-schedule">' +
+      '<span class="tile-ico" aria-hidden="true">📅</span>' +
+      '<span class="tile-tx"><b class="tile-name">시험 안내 · D-DAY</b><small class="tile-sub">1·2차 일정 · 과목</small></span>' +
+      '<span class="tile-go" aria-hidden="true">›</span></button>' +
+    '<button type="button" class="tile" data-tile="appraiser" data-view="appraiser" aria-controls="dv-appraiser">' +
+      '<span class="tile-ico" aria-hidden="true">🧑‍🏫</span>' +
+      '<span class="tile-tx"><b class="tile-name">감정평가사 1차</b><small class="tile-sub">민법·학원론 10개년</small></span>' +
+      '<span class="tile-go" aria-hidden="true">›</span></button>' +
+    '<button type="button" class="tile" data-tile="notice" data-view="notice" aria-controls="dv-notice">' +
+      '<span class="tile-ico" aria-hidden="true">⚖️</span>' +
+      '<span class="tile-tx"><b class="tile-name">독립 제작 고지</b><small class="tile-sub">저작권 · 출처</small></span>' +
+      '<span class="tile-go" aria-hidden="true">›</span></button>' +
+    '<button type="button" class="tile tile-referral" data-tile="referral" data-view="referral" aria-controls="dv-referral">' +
+      '<span class="tile-ico" aria-hidden="true">🤝</span>' +
+      '<span class="tile-tx"><b class="tile-name">친구 추천 양쪽 1만 원</b><small class="tile-sub">시즌권 전용 · 1단계</small></span>' +
+      '<span class="tile-go" aria-hidden="true">›</span></button>' +
+  '</nav>';
+}
+function gichulHeroHTML(exam, lawCount){
+  const T = TRACKS[TRACK];
+  const round = exam.round;
+  return '<div class="hero">' +
+      '<span class="hero-kicker">Q-Net 공개 기출 · 공공누리 제1유형</span>' +
+      '<h1>제'+round+'회 '+(TRACK==='appraiser'?'민법·학원론 ':'기출 ')+exam.questions.length+'문항,<br><em>오늘 10문제</em>로 합격까지</h1>' +
+      '<p class="hero-sub">'+T.sub(exam)+'</p>' +
+      (TRACK==='broker' ? '<p class="hero-sub" style="margin:-6px 0 10px;color:#FEF3C7;font-weight:800">📝 제37회 200문항 「❌ 틀린 지문 → ⭕ 옳은 지문」 변환 해설 적용 · 제36~23회 순차 업데이트 중</p>' : '') +
+      '<div class="hero-stats"><div class="hstat"><b>'+exam.questions.length+'</b>문항</div><div class="hstat"><b>'+exam.subjects.length+'</b>과목</div>'+
+        (lawCount ? '<div class="hstat"><b>'+lawCount+'</b>개정법령</div>' : '<div class="hstat"><b>10</b>개년 로드맵</div>') +
+        '<div class="hstat"><b>0원</b>무료</div></div>' +
+      '<div class="round-picker"><label for="examSelect">회차 선택</label><div class="select-wrap"><select id="examSelect" aria-label="회차 선택">'+roundsOptions()+'</select></div></div>' +
+    '</div>';
+}
+function dvBookHTML(){
+  return '<div class="dv" id="dv-book" data-dv="book" hidden>' +
+    '<section class="sec dvsec dvsec-card" id="bookSec" aria-labelledby="bookTitle">' +
+      '<p class="dvsec-eyebrow">합격 시리즈 · 100% 자체 제작</p>' +
+      '<h2 class="dvsec-title" id="bookTitle">📘 합격요약집 · 기본서</h2>' +
+      '<p class="dvsec-badge">출간 — 부동산학개론 요약집 54쪽 · 민법 요약집 58쪽</p>' +
+      '<p class="dvsec-sub">공개 법령·기출 경향만으로 직접 쓴 합격 시리즈입니다. 지금 출간된 요약집 2종(부동산학개론 54쪽 · 민법 58쪽)만 결제를 받고, <b>2차 4과목 요약집과 합격기본서는 준비 중</b> 배지로 표시합니다.</p>' +
+      '<div class="dvcta-row"><button type="button" class="dvcta" data-view="paid">💎 구독서비스 가격표 보기 ›</button><button type="button" class="dvcta2" data-view="mock">📝 기출 풀이 보기 ›</button></div>' +
+    '</section>' +
+    subjectBookBannerHTML() +
+  '</div>';
+}
+function dvMockHTML(){
   const exam = DB.exam;
+  const T = TRACKS[TRACK];
+  const broker = TRACK === 'broker';
+  const EP = effPart();
   const lawCount = exam.questions.filter(q => q.lawUpdate).length;
   const wCount = wrongCountTotal();
   const wl = wrongList();
   const wBySub = {};
   wl.forEach(q => { wBySub[q.subject] = (wBySub[q.subject] || 0) + 1; });
-  const round = exam.round;
-
-  const T = TRACKS[TRACK];
-  const EP = effPart();
   const partSubs = exam.subjects.filter(S => EP === 'all' || subjectPart(S) === EP);
   const partGroups = exam.groups.filter(g => {
     if(EP === 'all') return true;
     const gs = g.subjects.map(id => subjectMeta(id, exam));
     return gs.length > 0 && gs.every(S => subjectPart(S) === EP);
   });
-  const partTabsHTML = TRACK === 'broker' ? (function(){
+  const partTabsHTML = broker ? (function(){
     const p1 = exam.subjects.filter(S => subjectPart(S) === '1');
     const p2 = exam.subjects.filter(S => subjectPart(S) === '2');
     const q1 = p1.reduce((a,S) => a + (S.count || 0), 0);
@@ -1728,27 +2197,17 @@ function renderHome(preserve){
     const em = T.groupEm(g);
     const gs = g.subjects.map(id => subjectMeta(id, exam));
     const gPart = (gs.length && gs.every(S => subjectPart(S) === '1')) ? '1' : ((gs.length && gs.every(S => subjectPart(S) === '2')) ? '2' : '');
-    return '<button class="group-card" data-action="exam-group" data-group="'+g.id+'" data-part="'+gPart+'"><strong>'+esc(g.name)+'</strong><span>'+esc(g.desc)+'</span><em>'+esc(em)+'</em></button>';
+    return '<button type="button" class="group-card exf" data-exam="'+gPart+'" data-action="exam-group" data-group="'+g.id+'" data-part="'+gPart+'"><strong>'+esc(g.name)+'</strong><span>'+esc(g.desc)+'</span><em>'+esc(em)+'</em></button>';
   }).join('');
-  const trackSwitchHTML = '<div class="track-switch" role="tablist" aria-label="시험 트랙 선택">'+
-    '<button class="ts-btn '+(TRACK==='broker'?'on':'')+'" role="tab" aria-selected="'+(TRACK==='broker')+'" data-action="switch-track" data-track="broker">🏛️ 공인중개사<small>1·2차 5과목 · 15개년</small></button>'+
-    '<button class="ts-btn '+(TRACK==='appraiser'?'on':'')+'" role="tab" aria-selected="'+(TRACK==='appraiser')+'" data-action="switch-track" data-track="appraiser">🏅 감정평가사<small>민법·부동산학원론 10개년</small></button>'+
-    '</div>';
-  const memoCardHTML = '<section class="section" id="home-memo"><a class="memo-card" href="./mnemonics.html"><span class="mc-ic">🧠</span><span class="mc-main"><b>공인중개사 핵심 암기장</b><small>6과목 두문자 107개 · 뜻 가리기 테스트 · 진도 저장</small></span><span class="mc-go">열기 →</span></a></section>';
-  const mockCardHTML = '<section class="section" id="home-mock"><a class="mock-card" href="./mock.html"><span class="mk-ic">📝</span><span class="mk-main"><b>2027 과목별 실전모의고사 10회</b><small>5과목×40문항 2,000문항 · 과목별 정답 8-8-8-8-8 · 실전 OMR</small></span><span class="mk-go">열기 →</span></a></section>';
-  const unitsCardHTML = '<section class="section" id="home-units"><a class="units-card" href="./units.html"><span class="uc-ic">📚</span><span class="uc-main"><b>단원별 문제풀이 · Q-Net 공식 단원 분류</b><small>15개년 3,000문항 · 6과목 31개 세부 단원 · 랜덤/순서 풀이 · 즉시 채점</small></span><span class="uc-go">열기 →</span></a></section>';
-  const mock2CardHTML = '<section class="section" id="home-mock2"><a class="mock-card" href="./mock2.html" style="background:linear-gradient(135deg,#3B1D12,#5A2A18 60%,#7A3B1F);border-color:rgba(255,170,90,.65)"><span class="mk-ic" style="background:rgba(255,170,90,.18);border-color:rgba(255,170,90,.5)">🔥</span><span class="mk-main"><b>2편 고난도 과목별 실전모의고사 10회</b><small>고난도 우선 선발 2,000문항 · 1편과 중복 최소화 · 큐넷 단원 비중 · 8-8-8-8-8</small></span><span class="mk-go" style="color:#FFC97A">열기 →</span></a></section>';
-
   const subjectsHTML = exam.subjects.map((S, i) => {
     if(EP !== 'all' && subjectPart(S) !== EP) return '';
     const wc = wBySub[S.id] || 0;
-    return '<article class="subj-card" data-part="'+subjectPart(S)+'"><div class="subj-idx">'+pad2(i+1)+'</div><div class="subj-main">'+
+    return '<article class="subj-card exf" data-exam="'+subjectPart(S)+'" data-part="'+subjectPart(S)+'"><div class="subj-idx">'+pad2(i+1)+'</div><div class="subj-main">'+
       '<div class="subj-top">'+partBadge(S)+'<span class="subj-name">'+esc(S.name)+'</span><span class="subj-period">'+esc(S.period)+'</span>'+(wc ? '<span class="subj-wrong-badge">오답 '+wc+'</span>' : '')+'</div>'+
       '<div class="subj-tagline">'+esc(S.tagline || '')+' · '+S.count+'문항</div>'+
       '<div class="subj-actions"><button class="mini-btn exam" data-action="exam-subject" data-subject="'+S.id+'">📝 실전 OMR</button><button class="mini-btn study" data-action="study-subject" data-subject="'+S.id+'">⚡ 바로 채점</button></div>'+
     '</div></article>';
   }).join('');
-
   const groupsSubTxt = EP === 'all'
     ? '실제 시험처럼 타이머·OMR 답안지로 풀고 과락까지 판정해요.'
     : (EP + '차 — ' + partGroups.filter(g => g.id !== 'g2').map(g => g.desc + ' (' + g.subjects.map(id => (subjectMeta(id, exam).short || subjectMeta(id, exam).name)).join('·') + ')').join(' / ') + ' · 실제 시험처럼 타이머·OMR 답안지로 풀고 과락까지 판정해요.');
@@ -1757,65 +2216,234 @@ function renderHome(preserve){
     : (EP + '차 ' + partSubs.length + '과목(' + partSubs.map(S => S.short || S.name).join('·') + ' · ' + partSubs.reduce((a,S) => a + (S.count || 0), 0) + '문항)만 표시 — 실전 OMR 또는 한 문제씩 바로 채점으로 풀어보세요.');
   const wrongPreview = wCount ? '<section class="section"><div class="wrong-preview"><div class="wp-icon">📕</div><div class="wp-main"><div class="wp-title">내 오답노트 · '+wCount+'문항</div><div class="wp-sub">틀린 문제만 모아 다시 풀고, 완전히 이해한 문항은 삭제하세요.</div></div><div class="wp-actions"><button class="wp-btn primary" data-action="wrong-retry">다시 풀기</button><button class="wp-btn ghost" data-action="go-wrong">목록 보기</button></div></div></section>'
     : '<section class="section"><div class="wrong-preview"><div class="wp-icon" style="background:var(--em-50);border-color:#CFE3D9">📗</div><div class="wp-main"><div class="wp-title">오답노트가 아직 비어 있어요</div><div class="wp-sub">실전 OMR이나 바로 채점에서 틀린 문제가 자동으로 여기 쌓입니다.</div></div></div></section>';
-
-  const bannerGridHTML = TRACK==='broker' ? (
-    '<nav class="pb-grid" aria-label="상단 직관 배너 — 공인중개사 기출문제·1편 모의고사·2편 고난도·기본서">'+
-      '<a class="pb-card pb-em" href="./units.html" aria-label="공인중개사 기출문제 — 단원별 15개년 3,000문항 풀기"><span class="pb-top"><span class="pb-ic" aria-hidden="true">📚</span><span class="pb-go" aria-hidden="true">→</span></span><span class="pb-tx"><b>공인중개사 기출문제</b><small>단원별 · 15개년 3,000문항</small></span></a>'+
-      '<a class="pb-card pb-gold" href="./mock.html" aria-label="1편 전과목 모의고사 10회 — 기본 1·2차 5과목 실전"><span class="pb-top"><span class="pb-ic" aria-hidden="true">📝</span><span class="pb-go" aria-hidden="true">→</span></span><span class="pb-tx"><b>1편 전과목 모의고사 10회</b><small>기본 · 1·2차 5과목 실전</small></span></a>'+
-      '<a class="pb-card pb-fire" href="./mock2.html" aria-label="2편 고난도 전과목 모의고사 10회 — 고난도 심화 50분 타이머"><span class="pb-top"><span class="pb-ic" aria-hidden="true">🔥</span><span class="pb-go" aria-hidden="true">→</span></span><span class="pb-tx"><b>2편 고난도 전과목 모의고사 10회</b><small>고난도 심화 · 50분 타이머</small></span></a>'+
-      '<a class="pb-card pb-book" href="' + PAY.textbookFile + '" target="_blank" rel="noopener" aria-label="기본서 1권 부동산학개론 54쪽 PDF 열기"><span class="pb-top"><span class="pb-ic" aria-hidden="true">📖</span><span class="pb-go" aria-hidden="true">↗</span></span><span class="pb-tx"><b>기본서</b><small>1권 부동산학개론 · 54쪽 PDF</small></span></a>'+
-    '</nav>'+
-    '<a class="daily-link" href="./daily.html" aria-label="매일 일일학습 — 1차 10·20 / 2차 10·20"><span class="dl-ic" aria-hidden="true">📅</span><span class="dl-main"><b>매일 일일학습 (1차 10·20 / 2차 10·20)</b><small>정답 제출 시 기출연도 · 합격요약집 페이지 표시</small></span><span class="dl-go" aria-hidden="true">풀기 →</span></a>'+
-    '<a class="predict-link" href="./predict.html" aria-label="2027 제38회 출제 확률 예측 보드 — 무료 가상 포인트"><span class="pl-ic" aria-hidden="true">🎯</span><span class="pl-main"><b>2027 제38회 출제 확률 예측 보드</b><small>12문항 YES/NO · 무료 가상 포인트 · 환전 불가</small></span><span class="pl-go" aria-hidden="true">참여 →</span></a>'+
-    '<a class="blank-link" href="./blank.html" aria-label="PASS 빈칸 암기노트 OO 뚫기 — 부동산학개론 60문장 150빈칸"><span class="bl-ic" aria-hidden="true">🧩</span><span class="bl-main"><b>PASS 빈칸 암기노트 (OO 뚫기)</b><small>부동산학개론 60문장 · 빈칸 150개 · 터치 정답·타이핑 채점</small></span><span class="bl-go" aria-hidden="true">열기 →</span></a>'
-  ) : '';
+  const topBlock =
+    '<section class="sec dvsec dvsec-card" id="mockSec" aria-labelledby="mockTitle">' +
+      '<p class="dvsec-eyebrow">100% 자체 제작 · 기출 15년치 3,000문항</p>' +
+      '<h2 class="dvsec-title" id="mockTitle">📝 합격 실전모의고사</h2>' +
+      '<p class="dvsec-badge">15개년 3,000문항 · 1·2차 구분</p>' +
+      '<p class="dvsec-sub">기출 풀이 · 실전모의고사 · 무료 체험을 한 곳에서. 회차를 고르고 실전 OMR 또는 과목별 바로 채점으로 풀어보세요.</p>' +
+      (broker ? (
+        '<h3 class="dvsub-k">🎁 무료 체험 — 지금 바로</h3>' +
+        '<div class="free-grid">' +
+          '<a class="free-card" href="./daily.html"><span class="free-name">☀️ 오늘의 기출 10문제</span><small class="free-sub">매일 1차 10·20 / 2차 10·20</small><span class="free-go" aria-hidden="true">›</span></a>' +
+          '<a class="free-card" href="./blank.html"><span class="free-name">🧩 빈칸 암기노트</span><small class="free-sub">부동산학개론 60문장 · 150빈칸</small><span class="free-go" aria-hidden="true">›</span></a>' +
+          '<a class="free-card" href="./predict.html"><span class="free-name">🎯 2027 출제 확률 예측</span><small class="free-sub">12문항 · 무료 가상 포인트 1,000 P</small><span class="free-go" aria-hidden="true">›</span></a>' +
+          '<a class="free-card" href="./mnemonics.html"><span class="free-name">🧠 핵심 암기장 107</span><small class="free-sub">6과목 두문자 · 뜻 가리기</small><span class="free-go" aria-hidden="true">›</span></a>' +
+          '<button type="button" class="free-card" data-view="daily"><span class="free-name">📬 이 화면에서 오늘 10문제</span><small class="free-sub">바로 풀기 · 자동 채점</small><span class="free-go" aria-hidden="true">›</span></button>' +
+        '</div>' +
+        '<h3 class="dvsub-k">📝 실전모의고사 · 단원별 기출</h3>' +
+        '<div class="free-grid">' +
+          '<a class="free-card" href="./mock.html"><span class="free-name">📝 1편 전과목 모의고사 10회</span><small class="free-sub">2,000문항 · 50분 타이머</small><span class="free-go" aria-hidden="true">›</span></a>' +
+          '<a class="free-card" href="./mock2.html"><span class="free-name">🔥 2편 고난도 모의고사 10회</span><small class="free-sub">2,000문항 · 고난도 심화</small><span class="free-go" aria-hidden="true">›</span></a>' +
+          '<a class="free-card" href="./units.html"><span class="free-name">📚 단원별 기출 3,000문항</span><small class="free-sub">Q-Net 공식 31개 단원</small><span class="free-go" aria-hidden="true">›</span></a>' +
+          '<button type="button" class="free-card" data-action="open-pay"><span class="free-name">📥 무료 PDF 자료실</span><small class="free-sub">기출 15년치 · 핵심 암기장</small><span class="free-go" aria-hidden="true">›</span></button>' +
+        '</div>'
+      ) : '<h3 class="dvsub-k">🧑‍🏫 감정평가사 1차 기출</h3><p class="dvsec-sub">민법 40문항 + 부동산학원론 40문항 — 아래에서 회차와 과목을 골라 바로 풀어보세요.</p>') +
+    '</section>';
+  return '<div class="dv" id="dv-mock" data-dv="mock" hidden>' +
+    topBlock +
+    (broker ? freeContentBannerHTML() : '') +
+    gichulHeroHTML(exam, lawCount) +
+    partTabsHTML +
+    subjectQuickHTML() +
+    '<section class="section" id="home-groups"><div class="sec-head"><div><h2 class="sec-title">실전 OMR로 풀기'+(EP!=='all'?' <span class="pbadge p'+EP+'">'+EP+'차</span>':'')+'</h2><p class="sec-sub">'+esc(groupsSubTxt)+'</p></div></div><div class="group-grid'+(TRACK==='broker' && partGroups.length===1?' single':'')+'">'+groupsHTML+'</div></section>' +
+    '<section class="section" id="home-subjects"><div class="sec-head"><div><h2 class="sec-title">과목별로 풀기'+(EP!=='all'?' <span class="pbadge p'+EP+'">'+EP+'차</span>':'')+'</h2><p class="sec-sub">'+esc(subsSubTxt)+'</p></div></div><div class="subject-list">'+subjectsHTML+'</div></section>' +
+    wrongPreview +
+    (broker ? videoSectionHTML() : '') +
+    (broker ? shortsSectionHTML() : '') +
+    (broker ? '<section class="section" id="home-passtalk">' + passTalkBannerHTML() + '</section>' : '') +
+  '</div>';
+}
+function dvPaidHTML(){
+  return '<div class="dv" id="dv-paid" data-dv="paid" hidden>' +
+    paidPriceBannerHTML() +
+    paidUnlockHTML() +
+    '<section class="sec dvsec dvsec-card" id="paidInfoSec" aria-label="구독서비스 이용 안내">' +
+      '<h2 class="dvsec-title">💎 구독서비스 안내</h2>' +
+      '<p class="dvsec-sub">자동결제 없는 <b>1회성 기간권</b>입니다. 위 계좌로 입금 → 입금자명·상품을 안내 채널로 보내기 → 확인 후 수강 코드(<b>CP-XXXX-XXXX</b>) 안내 → 아래 <b>🔓 수강 코드 입력</b>에 코드를 넣으면 이 브라우저에서 유료 콘텐츠가 열립니다.</p>' +
+      '<p class="dvsec-sub">1차 월 3,900원 · 2차 월 3,900원 · 동차 월 5,900원 · 2027 시험일 시즌권(동차) 29,000원 · 요약집 PDF(권당) 5,900원 · 실전모의고사 10회 PDF 5,900원 · 합격기본서 PDF 12,900원.</p>' +
+      '<p class="dvsec-note">※ 정식 유료 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다. 웹 문제풀이·오늘의 10문제·핵심 암기장 웹은 계속 0원 무료입니다.</p>' +
+    '</section>' +
+  '</div>';
+}
+function dvScheduleHTML(){
+  const broker = TRACK === 'broker';
+  let sched;
+  if(broker){
+    sched = '<div class="sched-card">' +
+        '<div class="sched-h">📅 2027년 제38회 공인중개사 시험 일정 <span class="sched-tag2">1·2차 동시</span></div>' +
+        '<ul class="sched-rows">' +
+          '<li><span>정기 원서접수</span><b>2027. 8. 2.(월) ~ 8. 6.(금)</b></li>' +
+          '<li><span>빈자리 추가접수</span><b>2027. 9. 30.(목) ~ 10. 1.(금)</b></li>' +
+          '<li class="sched-key"><span>시험일 (1차·2차)</span><b>2027. 10. 30.(토)</b></li>' +
+          '<li><span>합격자 발표</span><b>2027. 12. 1.(수)</b></li>' +
+        '</ul>' +
+        '<p class="sched-src">출처 · 한국산업인력공단(Q-Net) 2027년도 국가전문자격시험 시행일정 사전공고 제2026-192호(2026-11-27) · 최종 일정은 제38회 시행계획 공고 확인</p>' +
+      '</div>' +
+      '<div class="sched-card">' +
+        '<div class="sched-h">📚 시험 과목 — 1차 · 2차</div>' +
+        '<div class="sched-exam"><span class="sched-tag">1차</span><div class="sched-ex-body"><b>부동산학개론 · 민법 및 민사특별법</b><small>1차 1교시 · 2과목 80문항 · 100분</small></div></div>' +
+        '<div class="sched-exam"><span class="sched-tag p2">2차 1교시</span><div class="sched-ex-body"><b>공인중개사법령 및 중개실무 · 부동산공법</b><small>2과목 80문항 · 100분</small></div></div>' +
+        '<div class="sched-exam"><span class="sched-tag p2">2차 2교시</span><div class="sched-ex-body"><b>부동산공시법령 · 부동산세법</b><small>1과목 40문항 · 50분</small></div></div>' +
+        '<p class="sched-src">합격기준 · 1차 2과목, 2차 3과목 — 평균 60점 이상 + 각 과목 40점 이상 (매 과목 100점 만점)</p>' +
+      '</div>';
+  } else {
+    sched = '<div class="sched-card">' +
+        '<div class="sched-h">📅 2027년 제38회 감정평가사 1차 시험 일정</div>' +
+        '<ul class="sched-rows">' +
+          '<li><span>원서접수</span><b>2027. 2. 1. ~ 2. 5.</b></li>' +
+          '<li class="sched-key"><span>1차 시험일</span><b>2027. 4. 3.(토)</b></li>' +
+          '<li><span>합격자 발표</span><b>2027. 5. 6.</b></li>' +
+        '</ul>' +
+        '<p class="sched-src">출처 · 한국산업인력공단(Q-Net) 2027년도 국가전문자격시험 시행일정 사전공고 제2026-192호</p>' +
+      '</div>' +
+      '<div class="sched-card">' +
+        '<div class="sched-h">📚 감정평가사 1차 시험 과목</div>' +
+        '<div class="sched-exam"><span class="sched-tag">1차</span><div class="sched-ex-body"><b>민법 · 부동산학원론 (이 앱 무료 풀이 2과목)</b><small>민법 40문항 + 부동산학원론 40문항 = 80문항 · 10개년 800문항</small></div></div>' +
+        '<p class="sched-src">감정평가사 1차는 5과목(민법·경제학원론·부동산학원론·감정평가관계법규·회계학) — 이 앱은 민법·부동산학원론 2과목(80문항) 기준으로 합격을 판정합니다.</p>' +
+      '</div>';
+  }
+  const qnet = broker
+    ? '<a class="qnet" href="https://www.q-net.or.kr/cst003.do?id=cst00309&gSite=L&gId=08" target="_blank" rel="noopener">🏛️ 큐넷(Q-Net) 공인중개사 기출문제 바로가기 ↗</a>' +
+      '<a class="qnet ghost" href="https://www.q-net.or.kr/crf005.do?id=crf00503&gSite=L&gId=08&jmCd=9630" target="_blank" rel="noopener">📅 큐넷 공인중개사 시험일정·원서접수 ↗</a>'
+    : '<a class="qnet" href="https://www.q-net.or.kr/" target="_blank" rel="noopener">🏛️ 큐넷(Q-Net) 감정평가사 시험정보 바로가기 ↗</a>';
+  return '<div class="dv" id="dv-schedule" data-dv="schedule" hidden>' +
+    '<section class="sec dvsec" id="scheduleSec" aria-labelledby="scheduleTitle">' +
+      '<p class="dvsec-eyebrow">2027 제38회 · 한국산업인력공단 Q-Net 공고 기준</p>' +
+      '<h2 class="dvsec-title" id="scheduleTitle">📅 시험 안내 · D-DAY</h2>' +
+      '<p class="dvsec-sub">' + (broker ? '2027년 제38회 공인중개사 시험 — 1차와 2차를 <b>같은 날(2027. 10. 30.(토))</b> 동시 시행합니다.' : '2027년 제38회 감정평가사 1차 시험 — <b>2027. 4. 3.(토)</b>.') + '</p>' +
+    '</section>' +
+    ddayHTML() +
+    '<div class="dvsec">' + sched + '</div>' +
+    '<div class="section"><div class="quick-links">' + qnet + '</div></div>' +
+    lawBannerHTML() +
+  '</div>';
+}
+function dvAppraiserHTML(){
+  const current = TRACK === 'appraiser';
+  const trackSwitchHTML = '<div class="track-switch" role="tablist" aria-label="시험 트랙 선택">'+
+    '<button type="button" class="ts-btn '+(TRACK==='broker'?'on':'')+'" role="tab" aria-selected="'+(TRACK==='broker')+'" data-action="switch-track" data-track="broker">🏛️ 공인중개사<small>1·2차 5과목 · 15개년</small></button>'+
+    '<button type="button" class="ts-btn '+(TRACK==='appraiser'?'on':'')+'" role="tab" aria-selected="'+(TRACK==='appraiser')+'" data-action="switch-track" data-track="appraiser">🏅 감정평가사<small>민법·부동산학원론 10개년</small></button>'+
+    '</div>';
+  return '<div class="dv" id="dv-appraiser" data-dv="appraiser" hidden>' +
+    '<section class="sec dvsec dvsec-card" id="appraiserSec" aria-labelledby="appraiserTitle">' +
+      '<p class="dvsec-eyebrow">감정평가사 1차 · 민법 · 부동산학원론</p>' +
+      '<h2 class="dvsec-title" id="appraiserTitle">🧑‍🏫 감정평가사 1차</h2>' +
+      '<p class="dvsec-sub">감정평가사 1차 <b>민법 · 부동산학원론 10개년 800문항</b>을 무료로 풀 수 있습니다. 민법 400문항(10개년 × 40문항)과 부동산학원론 400문항을 개정법령 체크와 자동 오답노트로 풀어보세요.</p>' +
+      '<div class="apx-grid">' +
+        '<div class="apx-card"><b>📘 민법</b><small>10개년 400문항 · 회차 40문항</small></div>' +
+        '<div class="apx-card"><b>📗 부동산학원론</b><small>10개년 400문항 · 회차 40문항</small></div>' +
+      '</div>' +
+      trackSwitchHTML +
+      (current
+        ? '<div class="dvcta-row"><button type="button" class="dvcta" data-view="mock">📝 감정평가사 1차 기출 풀이 보기 ›</button></div>'
+        : '<div class="dvcta-row"><button type="button" class="dvcta" data-action="switch-track" data-track="appraiser">🏅 감정평가사 1차로 전환 — 800문항 풀기 ›</button></div>') +
+      '<p class="dvsec-note">※ 전환하면 첫 화면의 기출·과목이 감정평가사 1차(민법·부동산학원론) 기준으로 바뀝니다. 언제든 다시 공인중개사로 전환할 수 있습니다.</p>' +
+    '</section>' +
+  '</div>';
+}
+function dvNoticeHTML(){
+  return '<div class="dv" id="dv-notice" data-dv="notice" hidden>' +
+    '<section class="sec copy-notice dvsec" id="copyNotice" aria-label="저작권 및 출처 고지">' +
+      '<h2 class="dvsec-title">⚖️ 독립 제작 고지</h2>' +
+      '<p class="copy-line">※ 본 서비스의 기출문제·정답은 한국산업인력공단(Q-Net)이 공개한 기출문제(<b>공공누리 제1유형 · 출처표시</b>)를 바탕으로 하였으며, 해설과 2026년 12월 현행 개정법령 정리는 왕교수(왕프로)가 직접 작성했습니다. <b>한국산업인력공단과 무관</b>합니다.</p>' +
+      '<p class="copy-line">※ 어떤 학원·교재의 문제·해설도 복제하지 않았습니다. 합격요약집·합격기본서·실전모의고사는 공개 법령과 공개 기출 경향만으로 100% 자체 제작합니다.</p>' +
+      '<p class="copy-line">※ 출처: 한국산업인력공단(Q-Net) 공인중개사 공개 기출문제·최종정답, 감정평가사 1차 공개 기출문제 · 2027년도 국가전문자격시험 시행일정 사전공고 제2026-192호(2026-11-27) · 국가법령정보센터(law.go.kr).</p>' +
+    '</section>' +
+  '</div>';
+}
+function dvReferralHTML(){
+  return '<div class="dv" id="dv-referral" data-dv="referral" hidden>' +
+    '<section class="sec refsec dvsec" id="referralSec" aria-labelledby="referralTitle">' +
+      '<div class="refhead">' +
+        '<span class="refhead-ico" aria-hidden="true">🤝</span>' +
+        '<div class="refhead-tx">' +
+          '<p class="refhead-eyebrow">시즌권 전용 · 1단계 추천 이벤트</p>' +
+          '<h2 class="refhead-title" id="referralTitle">🤝 친구 추천 이벤트 — 양쪽 1만 원!</h2>' +
+        '</div>' +
+      '</div>' +
+      '<p class="reflead">친구에게 추천하면 <b>추천인 10,000원</b> 쿠폰·기프티콘 + <b>신규 친구 첫 시즌권 10,000원 즉시 할인</b> — <b>양쪽 모두 1만 원!</b></p>' +
+      '<div class="ref-cards">' +
+        '<div class="ref-card">' +
+          '<span class="ref-k">🎯 대상 · 누가 받나요?</span>' +
+          '<p class="ref-v"><b>2027 시험일 시즌권(29,000원)</b> 결제 시만 인정</p>' +
+          '<p class="ref-n">※ 1차·2차 월간, 단품 PDF(5,900원 / 12,900원) 제외 — 시즌권 결제만 해당됩니다.</p>' +
+        '</div>' +
+        '<div class="ref-card ref-card-main">' +
+          '<span class="ref-k">🎁 혜택 · 얼마를 받나요?</span>' +
+          '<p class="ref-v">추천인 <b>10,000원</b> 쿠폰·기프티콘 + 신규 친구 <b>10,000원 즉시 할인</b></p>' +
+          '<p class="ref-n">양쪽 모두 1만 원 · 1단계 고정 보상</p>' +
+        '</div>' +
+        '<div class="ref-card">' +
+          '<span class="ref-k">📝 참여 방법 · 어떻게 하나요?</span>' +
+          '<p class="ref-v">친구가 입금 시 입금자 메모에 <b>추천인 이름/뒷4자리</b> 기입</p>' +
+          '<p class="ref-n">예) 홍길동/1234 → 입금 확인 후 지급</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ref-copy">' +
+        '<button type="button" class="ref-copy-btn" id="referralCopyBtn" data-copy="referral" data-action="referral-copy">📋 카톡 친구 추천 문구 복사</button>' +
+        '<p class="ref-copy-note" id="referralCopyNote" role="status" aria-live="polite"></p>' +
+        '<p class="ref-copy-hint">복사한 문구를 카카오톡으로 친구에게 보내면 됩니다. 문구에는 <b>https://wangpro.kr/pass/</b> 링크만 담겨 있습니다.</p>' +
+      '</div>' +
+      '<div class="ref-law" aria-label="합법·안전 고지">' +
+        '<b class="ref-law-h">🛡️ 합법·안전 고지</b>' +
+        '<ul class="ref-law-list">' +
+          '<li>① <b>1단계 추천만 인정</b> — 친구의 친구(2단계) 보상은 없습니다 · 방문판매법 준수</li>' +
+          '<li>② <b>월 최대 5회 상한</b> · 현금 환불·재판매 불가</li>' +
+          '<li>③ <b>결제 취소·환불 시 보상 회수</b></li>' +
+        '</ul>' +
+      '</div>' +
+      '<button type="button" class="ref-cta" data-view="paid">💎 시즌권 가격표 보기 ›</button>' +
+    '</section>' +
+  '</div>';
+}
+function dvDailyHTML(){
+  return '<div class="dv" id="dv-daily" data-dv="daily" hidden>' + dailyHTML() + '</div>';
+}
+function detailViewHTML(){
+  return '<div id="detailView" hidden>' +
+    '<div class="dvbar" id="dvBar">' +
+      '<button type="button" class="dvback" id="dvBack" data-action="dv-back" aria-label="홈으로 돌아가기">← 홈으로</button>' +
+      '<span class="dvtitle" id="dvTitle">상세</span>' +
+    '</div>' +
+    dvBookHTML() + dvMockHTML() + dvPaidHTML() + dvScheduleHTML() + dvAppraiserHTML() + dvNoticeHTML() + dvReferralHTML() + dvDailyHTML() +
+  '</div>';
+}
+function renderHome(preserve){
+  const body = $('#homeBody');
+  if(!DB.exam){ return; }
+  ensureDaily();
   body.innerHTML =
-    '<!-- ✦ 왕365 · AI 스마트 시리즈 — 브랜드 보조 배지 (2026-12-25) -->'+
-    '<div class="w365ai-top"><span class="w365ai-chip"><b>AI</b> 출제예측 · 빈칸암기</span><span class="w365ai-strip">왕365 · <b>AI</b> 스마트 시리즈</span></div>'+
-    paidPriceBannerHTML()+
-    subjectBookBannerHTML()+
-    paidUnlockHTML()+
-    freeContentBannerHTML()+
-    '<header class="topbar"><img class="seal-logo" src="logo-pass.svg?v=passlogo20261220" width="42" height="42" alt="기출 PASS 합격 엠블럼"><div><div class="brand-title">'+T.brand+'</div><div class="brand-sub">왕교수 · wangpro.kr/pass</div></div><div class="top-right"><a class="top-chip top-memo" href="./mnemonics.html" aria-label="핵심 암기장 열기">🧠 암기장</a><button type="button" class="top-chip top-pay" data-action="open-pay" aria-label="기출·개정해설 PDF 무료 다운로드">📥 무료PDF</button></div></header>'+bannerGridHTML+
-    passSeriesHubHTML()+
-    trackSwitchHTML+
-    partTabsHTML+
-    '<div class="hero">'+
-      '<span class="hero-kicker">Q-Net 공개 기출 · 공공누리 제1유형</span>'+
-      '<h1>제'+round+'회 '+(TRACK==='appraiser'?'민법·학원론 ':'기출 ')+exam.questions.length+'문항,<br><em>오늘 10문제</em>로 합격까지</h1>'+
-      '<p class="hero-sub">'+T.sub(exam)+'</p>'+
-      (TRACK==='broker' ? '<p class="hero-sub" style="margin:-6px 0 10px;color:#FEF3C7;font-weight:800">📝 제37회 200문항 「❌ 틀린 지문 → ⭕ 옳은 지문」 변환 해설 적용 · 제36~23회 순차 업데이트 중</p>' : '')+
-      '<div class="hero-stats"><div class="hstat"><b>'+exam.questions.length+'</b>문항</div><div class="hstat"><b>'+exam.subjects.length+'</b>과목</div>'+(lawCount ? '<div class="hstat"><b>'+lawCount+'</b>개정법령</div>' : '<div class="hstat"><b>10</b>개년 로드맵</div>')+'<div class="hstat"><b>0원</b>무료</div></div>'+
-      '<div class="round-picker"><label for="examSelect">회차 선택</label><div class="select-wrap"><select id="examSelect" aria-label="회차 선택">'+roundsOptions()+'</select></div></div>'+
-    '</div>'+
-    ddayHTML()+
-    (TRACK==='broker' ? (unitsCardHTML + mockCardHTML + mock2CardHTML) : '')+
-    subjectQuickHTML()+
-    payCtaHTML()+
-    memoCardHTML+
-    payMemoCardHTML()+
-    '<section class="section" id="home-groups"><div class="sec-head"><div><h2 class="sec-title">실전 OMR로 풀기'+(EP!=='all'?' <span class="pbadge p'+EP+'">'+EP+'차</span>':'')+'</h2><p class="sec-sub">'+esc(groupsSubTxt)+'</p></div></div><div class="group-grid'+(TRACK==='broker' && partGroups.length===1?' single':'')+'">'+groupsHTML+'</div></section>'+
-    '<section class="section" id="home-subjects"><div class="sec-head"><div><h2 class="sec-title">과목별로 풀기'+(EP!=='all'?' <span class="pbadge p'+EP+'">'+EP+'차</span>':'')+'</h2><p class="sec-sub">'+esc(subsSubTxt)+'</p></div></div><div class="subject-list">'+subjectsHTML+'</div></section>'+
-    videoSectionHTML()+
-    lawBannerHTML()+
-    shortsSectionHTML()+
-    wrongPreview+
-    dailyHTML()+
-    '<section class="section" id="home-funnel">'+funnelHTML(false)+'</section>'+
-    '<section class="section" id="home-passtalk">'+passTalkBannerHTML()+'</section>'+
-    footerHTML({home:true});
+    '<div id="homeView" class="home">' + homeViewHTML() + homeTilesHTML() + '</div>' +
+    detailViewHTML() +
+    '<section class="section" id="home-funnel">' + funnelHTML(false) + '</section>' +
+    passSeriesHubHTML() +
+    footerHTML({ home: true });
   if(window.PASS_PAID && window.PASS_PAID.render) window.PASS_PAID.render();
+  applyHomeState();
   if(!preserve) window.scrollTo(0, 0);
 }
 
 function onHomeClick(e){
   const zoom = e.target.closest('[data-zoom]');
   if(zoom){ e.preventDefault(); openLightbox(zoom.getAttribute('data-zoom')); return; }
+  const vbtn = e.target.closest('[data-view]');
+  if(vbtn){ e.preventDefault(); openView(vbtn.getAttribute('data-view'), { push: true }); return; }
+  const hb = e.target.closest('[data-home-exam]');
+  if(hb){ e.preventDefault(); toggleHomeExam(hb.getAttribute('data-home-exam')); return; }
+  const paidAnchor = e.target.closest('a[href="#paidPriceBanner"],a[href="#paidPlans"],a[href="#paidUnlockFold"]');
+  if(paidAnchor){ e.preventDefault(); openView('paid', { push: true, fold: true }); return; }
   const el = e.target.closest('[data-action]');
   if(!el) return;
   const act = el.getAttribute('data-action');
   if(act === 'switch-track'){ switchTrack(el.getAttribute('data-track')); }
   else if(act === 'set-part'){ setPart(el.getAttribute('data-part')); }
+  else if(act === 'dv-back'){ goHome(); }
+  else if(act === 'referral-copy'){
+    copyText(referralCopyText(), '📋 카톡 친구 추천 문구를 복사했어요!');
+    const note = $('#referralCopyNote');
+    if(note){ note.textContent = '✅ 복사 완료 — 카카오톡으로 친구에게 붙여넣어 보내세요.'; setTimeout(() => { if(note.isConnected) note.textContent = ''; }, 3500); }
+  }
   else if(act === 'exam-group'){ startExamGroup(el.getAttribute('data-group')); }
   else if(act === 'exam-subject'){ startExamSubject(el.getAttribute('data-subject')); }
   else if(act === 'study-subject'){ startStudySubject(el.getAttribute('data-subject')); }
@@ -2639,10 +3267,6 @@ function freePdfModalHTML(){
     '<div class="pay-head"><div><div class="pay-kicker">왕교수 기출 PASS · 무료 PDF 자료실 (공인중개사 · 감정평가사)</div><h3 class="pay-title" id="payTitle">📥 전 회차·전 과목·암기장 100% 무료 공개</h3></div><button type="button" class="pay-x" data-pay="close" aria-label="닫기">✕</button></div>' +
     '<div class="pay-body">' +
       '<div class="pay-block" style="background:#F2F8F5;border-color:#B7DFCF"><div class="pay-tip" style="margin-top:0;color:var(--em-800)"><b>회원가입·로그인 없이 누구나 바로 열람·다운로드</b> — 모든 기출·개정해설·핵심 암기장 PDF가 100% 무료로 공개되어 있습니다.</div></div>' +
-      '<div class="pay-block" style="background:#FFFDF5;border-color:#E8CF87">' +
-        '<div class="pay-h">📖 공식 기본서 1권 <span class="pay-tag">무료</span></div>' +
-        payDlBtn('book') +
-      '</div>' +
       '<div class="pay-block">' +
         '<div class="pay-h">🏆 통합 PDF <span class="pay-tag">무료</span></div>' +
         payDlBtn('all') + payDlBtn('appr') + payDlBtn('memo') +
@@ -2747,11 +3371,11 @@ function passTalkBannerHTML(){
    · 입금 계좌: 신한은행 110-554-361994 (예금주 유옥) — [📋 계좌 복사] 원클릭 + 토스트 */
 function paidPriceBannerHTML(){
   const PRICES = [
-    ['1차 월간','3,900원'], ['2차 월간','3,900원'], ['동차 월간','5,900원'],
-    ['2027 시험일 시즌권(동차)','29,000원'], ['요약집 PDF (권당)','5,900원'],
-    ['실전모의고사 10회 PDF','5,900원'], ['합격기본서 PDF','12,900원']
+    ['1차 월간','3,900원','1'], ['2차 월간','3,900원','2'], ['동차 월간','5,900원','12'],
+    ['2027 시험일 시즌권(동차)','29,000원','12'], ['요약집 PDF (권당)','5,900원','12'],
+    ['실전모의고사 10회 PDF','5,900원','12'], ['합격기본서 PDF','12,900원','12']
   ];
-  const chips = PRICES.map(([label, price]) => '<span class="ppb-chip"><small>'+label+'</small><b>'+price+'</b></span>').join('');
+  const chips = PRICES.map(([label, price, ex]) => '<span class="ppb-chip exf" data-exam="'+ex+'"><small>'+label+'</small><b>'+price+'</b></span>').join('');
   return '<section class="ppb" id="paidPriceBanner" aria-label="공인중개사 PASS 유료 구독 가격표 — 신한은행 110-554-361994 예금주 유옥">' +
     '<div class="ppb-head"><span class="ppb-title"><span aria-hidden="true">💎</span> 공인중개사 PASS 유료 구독 <em>가격표</em></span><span class="ppb-tag">인하 가격</span></div>' +
     '<div class="ppb-chips">' + chips + '</div>' +
@@ -2807,7 +3431,7 @@ function subjectBookBannerHTML(){
     const sumChip = '<span class="sbb-chip ' + (sumOut ? 'out' : 'wait') + '"><span class="sbb-c1"><span class="sbb-ic" aria-hidden="true">📘</span><span class="sbb-ck">요약집</span><b class="sbb-pr">5,900원</b></span><span class="sbb-c2">' + (sumOut ? (esc(s.sum.pages) + ' · 출간') : '준비 중') + '</span></span>';
     const bookChip = '<span class="sbb-chip ' + (bookOut ? 'out' : 'wait') + '"><span class="sbb-c1"><span class="sbb-ic" aria-hidden="true">📖</span><span class="sbb-ck">기본서</span><b class="sbb-pr">12,900원</b></span><span class="sbb-c2">' + (bookOut ? (esc(s.book.pages) + ' · 출간') : '준비 중') + '</span></span>';
     const aria = esc(s.name) + ' 합격요약집 5,900원 · 합격기본서 12,900원 — ' + (sumOut ? '요약집 출간' : '준비 중');
-    return '<button type="button" class="sbb-card' + (sumOut ? '' : ' wait') + '" data-sbb="' + s.id + '" aria-label="' + aria + ' 안내 열기">' +
+    return '<button type="button" class="sbb-card exf' + (sumOut ? '' : ' wait') + '" data-exam="' + (s.part === '1차' ? '1' : '2') + '" data-sbb="' + s.id + '" aria-label="' + aria + ' 안내 열기">' +
       '<span class="sbb-top"><span class="sbb-no">' + s.no + '</span><span class="sbb-part p' + (s.part === '1차' ? '1' : '2') + '">' + s.part + '</span>' + badge + '</span>' +
       '<span class="sbb-name">' + esc(s.name) + '</span>' +
       '<span class="sbb-chips">' + sumChip + bookChip + '</span>' +
@@ -2874,11 +3498,12 @@ function closeSbbModal(){
 }
 function sbbGotoCode(){
   closeSbbModal();
+  if(CUR_VIEW !== 'paid') openView('paid', { push: true });
   const fold = document.getElementById('paidUnlockFold');
-  const wrap = document.getElementById('paidUnlockWrap');
   if(fold){ fold.open = true; }
-  if(wrap){ try{ wrap.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ wrap.scrollIntoView(); } }
   setTimeout(() => {
+    const wrap = document.getElementById('paidUnlockWrap');
+    if(wrap){ try{ wrap.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ wrap.scrollIntoView(); } }
     const inp = document.getElementById('paidCodeInput');
     if(inp){ try{ inp.focus({preventScroll:true}); }catch(e){} }
     toast('🔑 수강 코드(CP-XXXX-XXXX)를 입력해 주세요.', 2600);
@@ -3167,29 +3792,33 @@ async function init(){
     payModalEl.addEventListener('input', onPayInput);
     payModalEl.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target && e.target.id === 'payCodeInput'){ e.preventDefault(); tryUnlockCode(); } });
   }
-  window.addEventListener('hashchange', () => { if(location.hash === '#passtalk'){ try{ location.replace('./talk.html'); }catch(e){} } });
+  window.addEventListener('hashchange', () => { if(location.hash === '#passtalk'){ try{ location.replace('./talk.html'); }catch(e){} return; } routeFromHash(); });
+  window.addEventListener('popstate', () => { if(location.hash === '#passtalk'){ try{ location.replace('./talk.html'); }catch(e){} return; } routeFromHash(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape'){ if($('#payModal').classList.contains('show')) closePayModal(); if($('#lightbox').classList.contains('show')) closeLightbox(); if($('#modal').classList.contains('show')) closeModal(false); if($('#sbbModal') && !$('#sbbModal').hidden) closeSbbModal(); } });
   $$('.nav-btn').forEach(b => b.addEventListener('click', () => {
     const nav = b.getAttribute('data-nav');
-    if(nav === 'home'){ SES = null; showScreen('home'); renderHome(); }
+    if(nav === 'home'){ SES = null; CUR_VIEW = null; showScreen('home'); renderHome(); }
     else if(nav === 'wrong'){ SES = null; showScreen('wrong'); renderWrong(); }
-    else if(nav === 'exam'){ SES = null; showScreen('home'); renderHome(); requestAnimationFrame(() => { const el = $('#home-groups'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }); }
-    else if(nav === 'study'){ SES = null; showScreen('home'); renderHome(); requestAnimationFrame(() => { const el = $('#home-subjects'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }); }
+    else if(nav === 'exam'){ SES = null; showScreen('home'); renderHome(); openView('mock', { hash: '#home-groups' }); requestAnimationFrame(() => { const el = $('#home-groups'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }); }
+    else if(nav === 'study'){ SES = null; showScreen('home'); renderHome(); openView('mock', { hash: '#home-subjects' }); requestAnimationFrame(() => { const el = $('#home-subjects'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }); }
     else if(nav === 'pay'){ openPayModal(); }
   }));
+  const brandHomeEl = $('#brandHome');
+  if(brandHomeEl) brandHomeEl.addEventListener('click', e => { e.preventDefault(); if(CUR_VIEW) goHome(); else { try{ window.scrollTo(0, 0); }catch(_e){} } });
   if(window.PassSimilar){ PassSimilar.loadFixes().catch(() => {}); loadUnitNames(); }
   try{
     const qp0 = new URLSearchParams(location.search);
-    if(qp0.get('exam') === '1' || qp0.get('exam') === '2'){ PART = qp0.get('exam'); try{ sessionStorage.setItem(PART_KEY, PART); }catch(e){} }
+    if(qp0.get('exam') === '1' || qp0.get('exam') === '2'){ HOME_EXAM = qp0.get('exam'); saveHomeExam(); }
     const wantTrack = qp0.get('track') === 'appraiser' ? 'appraiser' : 'broker';
     try{ await loadVideoGuides(); }catch(e){}
     await loadTrack(wantTrack, wantTrack === 'appraiser' ? 37 : 37);
     showScreen('home');
     renderHome();
+    routeFromHash();
     try{
       const qp = new URLSearchParams(location.search);
       if(qp.get('wrong') === '1'){ showScreen('wrong'); renderWrong(); }
-      else if(qp.get('daily') === '1'){ requestAnimationFrame(() => { const el = $('.daily-card'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }); }
+      else if(qp.get('daily') === '1'){ openView('daily'); }
     }catch(e){}
   }catch(err){
     $('#homeBody').innerHTML = '<div style="padding:40px 20px;text-align:center"><div style="font-size:36px">⚠️</div><div style="font-weight:900;color:#082923;margin:8px 0 4px">기출 데이터를 불러오지 못했어요</div><div style="font-size:13px;color:#66736E">잠시 후 다시 열거나 wangpro.kr/pass/ 로 접속해 주세요.</div></div>';
@@ -3204,7 +3833,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
   'use strict';
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function(){
-      try { navigator.serviceWorker.register('./sw.js?v=passpwa1225', { scope: './' }).catch(function(){}); } catch(e) {}
+      try { navigator.serviceWorker.register('./sw.js?v=passpwa1226a', { scope: './' }).catch(function(){}); } catch(e) {}
     });
   }
   var KEY = 'pass.pwa.install.dismiss.v1';
