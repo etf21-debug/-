@@ -4,7 +4,7 @@
  * · 2차 서술형 3문항(drills.json) · 15분 타이머 · 당일 인증코드 · 답안 localStorage 자동 저장
  * · 키워드 자가 채점 루브릭 · 참고 답안 토글 · Streak · 복붙/탭 이탈/초고속 제출 감지
  * · 농금원(APFS) 2차 기본서 배너 · 구독 학습 설정(대상 과목·단답형5·서술형1/2) · 빈출 5품목 필터
- * · 계산형 3칸 작성 보조(산식·대입값·최종값·단위) · AI 질문 복사
+ * · 계산형 3칸 작성 보조(계산식·대입값·최종값·단위) · AI 질문 복사
  * · 🎯 2027 출제 확률 예측 보드(100% 무료 가상 포인트 · 환전 불가 · sonhae.predict.v1)
  * · 사용자 입력을 innerHTML 로 넣지 않음 — 모든 값은 textContent 로만 출력
  */
@@ -37,9 +37,9 @@
     {
       id: 'p1', cat: 'crop', catName: '🌾 빈출 5품목 · 벼', p: 86,
       q: '벼 — 종합위험 수확감소보장 계산형이 2027 2차에 또 나올까?',
-      sub: '가입금액·피해율·미보상감수량 3줄 산식 — 빈출 5품목 중 출제 1순위(22회)',
+      sub: '가입금액·피해율·미보상감수량 3줄 계산식 — 빈출 5품목 중 출제 1순위(22회)',
       point: '보험금 = 보험가입금액 × (피해율 − 자기부담비율), 피해율 = (평년수확량 − 수확량 − 미보상감수량) ÷ 평년수확량',
-      why: '벼는 2차 서술형·계산의 최다 출제 품목이자 종합위험 수확감소보장의 대표 품목입니다. 산식 3줄과 자기부담비율(10·15·20·30·40%)을 함께 묻는 형태가 반복됩니다.'
+      why: '벼는 2차 서술형·계산의 최다 출제 품목이자 종합위험 수확감소보장의 대표 품목입니다. 계산식 3줄과 자기부담비율(10·15·20·30·40%)을 함께 묻는 형태가 반복됩니다.'
     },
     {
       id: 'p2', cat: 'crop', catName: '🌾 빈출 5품목 · 사과', p: 78,
@@ -66,8 +66,8 @@
       id: 'p5', cat: 'second', catName: '📊 2차 이론·실무 · 보장방식', p: 88,
       q: '종합위험(수확감소·생산비) 보장방식이 2차 20문항의 절반 이상을 차지할까?',
       sub: '종합위험 수확감소 · 종합위험 생산비 · 특정위험(열거 재해) · 적과전 종합위험',
-      point: '보장방식 4갈래: 종합위험(수확감소·생산비) / 특정위험(약관 열거) / 적과전 종합위험(과수 4종) — 구조가 다르면 산식도 다릅니다.',
-      why: '벼·밭작물·과수 대부분이 종합위험방식이어서 2차 20문항 중 절반 이상은 종합위험 산식·절차에서 나옵니다.'
+      point: '보장방식 4갈래: 종합위험(수확감소·생산비) / 특정위험(약관 열거) / 적과전 종합위험(과수 4종) — 구조가 다르면 계산식도 다릅니다.',
+      why: '벼·밭작물·과수 대부분이 종합위험방식이어서 2차 20문항 중 절반 이상은 종합위험 계산식·절차에서 나옵니다.'
     },
     {
       id: 'p6', cat: 'second', catName: '📊 2차 이론·실무 · 비중 변화', p: 55,
@@ -559,7 +559,7 @@
     list.forEach(function (it, i) {
       if (!it.chk) return;
       var lab = many ? '문항 ' + (i + 1) + ' ' : '';
-      fl.appendChild(h('span', it.chk.f ? 'rflag ok' : 'rflag warn', (it.chk.f ? '✅ ' : '⚠️ ') + lab + '산식 ' + (it.chk.f ? '확인' : '미확인')));
+      fl.appendChild(h('span', it.chk.f ? 'rflag ok' : 'rflag warn', (it.chk.f ? '✅ ' : '⚠️ ') + lab + '계산식 ' + (it.chk.f ? '확인' : '미확인')));
       fl.appendChild(h('span', it.chk.u ? 'rflag ok' : 'rflag warn', (it.chk.u ? '✅ ' : '⚠️ ') + lab + '단위 ' + (it.chk.u ? '확인' : '미확인')));
     });
 
@@ -709,7 +709,7 @@
   }
   function stepTextFor(dayNo) {
     var v = stepVals(dayNo), parts = [];
-    if (v.f) parts.push('산식: ' + v.f);
+    if (v.f) parts.push('계산식: ' + v.f);
     if (v.s) parts.push('대입값: ' + v.s);
     if (v.u) parts.push('최종값·단위: ' + v.u);
     return parts.join(' ');
@@ -721,7 +721,7 @@
   function unitChecks(text) {
     var t = String(text || '');
     return {
-      f: /[=×÷]|산식|피해율\s*[-−]\s*자기부담비율/.test(t),
+      f: /[=×÷]|계산식|피해율\s*[-−]\s*자기부담비율/.test(t),
       u: /%|원|kg|㎡|마리|영업일|톤|포기|그루|평|ha|명|두|일/.test(t)
     };
   }
@@ -747,7 +747,7 @@
       (d.asks || []).forEach(function (a) { lines.push(a.no + ' ' + a.text + ' (' + a.pts + '점)'); });
     });
     lines.push('');
-    lines.push('위 문제의 답안을 손해평가사 2차 시험 답안 형식((1)(2)(3) 번호)으로 작성하고, 핵심 채점 키워드와 산식·대입값·최종값(단위)을 함께 짚어 주세요.');
+    lines.push('위 문제의 답안을 손해평가사 2차 시험 답안 형식((1)(2)(3) 번호)으로 작성하고, 핵심 채점 키워드와 계산식·대입값·최종값(단위)을 함께 짚어 주세요.');
     lines.push('※ 참고: 큐넷은 손해평가사 2차 확정답안을 공개하지 않습니다. 농금원 이론서·법령은 연도별로 개정될 수 있으니 구기준 주의 — 최신 개정판·현행 법령 기준으로 확인해 주세요.');
     return lines.join('\n');
   }
@@ -787,10 +787,11 @@
     var shown = btn ? (btn.getAttribute('data-sup-copy') || '') : '';
     var acct = shown.replace(/[^0-9]/g, '');
     if (!acct) return;
+    var origLabel = btn ? btn.textContent : '📋 계좌번호 복사';
     var done = function (ok) {
       if (ok && btn) {
         btn.textContent = '✅ 복사 완료!';
-        setTimeout(function () { btn.textContent = '📋 계좌번호 복사'; }, 2200);
+        setTimeout(function () { btn.textContent = origLabel; }, 2200);
       }
       showToast(ok ? '💳 계좌번호 복사 완료! (신한은행 ' + shown + ' · 예금주 유옥)' : '⚠️ 복사가 막혔습니다 — 계좌번호를 길게 눌러 복사하세요', 3200);
     };
@@ -834,7 +835,7 @@
     }
     var msg = '';
     if (state.prefs.type === 'short5') {
-      msg = '📝 단답형 5문항 — 용어·핵심 수치·산식 짧은 답안 집중 훈련 (정식 오픈 시 자동 활성화). 지금은 서술형 1문항으로 학습합니다.';
+      msg = '📝 단답형 5문항 — 용어·핵심 수치·계산식 짧은 답안 집중 훈련 (정식 오픈 시 자동 활성화). 지금은 서술형 1문항으로 학습합니다.';
     }
     if (state.prefs.scope === '1') {
       msg = (msg ? msg + ' ' : '') + '📘 1차 과목(객관식 3과목 75문항) — 큐넷 제1~12회(900문항) 순차 탑재 예정, 오픈 시 자동 활성화.';
@@ -1050,7 +1051,7 @@
     art.appendChild(rb);
     var rv = h('div', 'pred-review');
     rv.hidden = !open;
-    rv.appendChild(h('span', 'pred-review-k', '📌 복습 포인트 — 핵심 산식·조문 1줄'));
+    rv.appendChild(h('span', 'pred-review-k', '📌 복습 포인트 — 핵심 계산식·조문 1줄'));
     rv.appendChild(h('p', 'pred-review-p', item.point));
     rv.appendChild(h('span', 'pred-review-k', '🧭 출제 근거 (초기 참고 확률 ' + item.p + '%)'));
     rv.appendChild(h('p', 'pred-review-p', item.why));
@@ -1285,22 +1286,252 @@
       })(tabs[i]);
     }
 
-    /* 상단 3종 배너 — 1차 기출문제(#tab-exam1) · 2차 기출문제(#tab-practice) 탭 즉시 전환 */
-    var jumpers = document.querySelectorAll('[data-goto-tab]');
-    for (var ji = 0; ji < jumpers.length; ji++) {
-      (function (a) {
-        a.addEventListener('click', function (ev) {
-          var target = a.getAttribute('data-goto-tab');
-          if (!target || !document.getElementById('panel-' + target)) return;
-          if (ev && ev.preventDefault) ev.preventDefault();
-          var h = a.getAttribute('href') || '';
-          if (h.charAt(0) === '#' && window.history && history.replaceState) {
-            try { history.replaceState(null, '', h); } catch (e) {}
-          }
-          activateTab(target, true);
-        });
-      })(jumpers[ji]);
+    /* 상단 3종 배너(#tab-exam1 · #tab-practice)는 첫 화면 초단순 개편 후 앵커 라우터(ANCHOR_VIEW)가 상세 화면으로 연결 */
+  }
+
+  /* =====================================================================
+     ⑫ 🏠 첫 화면 초단순 뷰 전환 (2026-12-26 · kofia 표준)
+        · 홈(#homeView): 1차·2차 2버튼 + 3대 강점 큰 카드 + 소형 배너 타일 8종(2×4)
+        · 상세(#detailView · 상단 ← 홈으로): dv-book · dv-mock · dv-paid · dv-drill · dv-exam1
+          · dv-predict · dv-schedule · dv-flowmap · dv-envelope · dv-notice · dv-referral
+        · 기존 딥링크(#paidPlans · #paidUnlockFold · #tab-exam1 · #tab-practice · #tab-predict
+          · #tab-schedule 등)는 해당 상세 화면을 바로 엽니다.
+     ===================================================================== */
+  var VIEW_META = {
+    book:     { anchor: '#bookSec',      title: '📘 합격기본서 · 요약집' },
+    mock:     { anchor: '#mockSec',      title: '📝 합격 실전모의고사 — 무료 체험 · 상세' },
+    paid:     { anchor: '#paidPlans',    title: '💎 구독서비스 · 가격표 · 계좌' },
+    drill:    { anchor: '#tab-practice', title: '✍️ 오늘의 2차 서술형' },
+    exam1:    { anchor: '#tab-exam1',    title: '📘 1차 객관식 (준비 중)' },
+    predict:  { anchor: '#tab-predict',  title: '🎯 2027 출제 확률 예측 보드' },
+    schedule: { anchor: '#tab-schedule', title: '📅 시험 안내 · D-DAY · 2027 일정' },
+    flowmap:  { anchor: '#flowmapSec',   title: '🗺️ 상품별 암기 흐름도' },
+    envelope: { anchor: '#envelopeSec',  title: '📦 봉투 모의고사' },
+    notice:   { anchor: '#copyNotice',   title: '⚖️ 독립 제작 고지' },
+    referral: { anchor: '#referralSec',  title: '🤝 친구 추천 양쪽 1만 원' }
+  };
+  /* 해시(기존 앵커·탭 id) → 상세 화면 매핑 */
+  var ANCHOR_VIEW = {
+    booksec: { view: 'book' }, mocksec: { view: 'mock' },
+    paidplans: { view: 'paid' }, paidunlockfold: { view: 'paid', fold: true }, paidunlockedbox: { view: 'paid', fold: true },
+    supportbanner: { view: 'paid' },
+    'tab-exam1': { view: 'exam1' }, 'panel-exam1': { view: 'exam1' }, exam1: { view: 'exam1' },
+    'tab-practice': { view: 'drill' }, 'tab-drill': { view: 'drill' }, 'panel-drill': { view: 'drill' }, drill: { view: 'drill' }, practice: { view: 'drill' },
+    'tab-predict': { view: 'predict' }, 'panel-predict': { view: 'predict' }, predict: { view: 'predict' },
+    'tab-schedule': { view: 'schedule' }, 'panel-schedule': { view: 'schedule' }, schedule: { view: 'schedule' },
+    flowmapsec: { view: 'flowmap' }, envelopesec: { view: 'envelope' },
+    copynotice: { view: 'notice' }, noticesec: { view: 'notice' },
+    referral: { view: 'referral' }, referralsec: { view: 'referral' }
+  };
+  var currentView = null;   /* null = 홈 | book · mock · paid · drill · exam1 · predict · schedule · flowmap · envelope · notice · referral */
+  var examMode = null;      /* null | '1' | '2' — 1차·2차 시험 선택(강조 · 상세 필터) */
+  var EXAM_KEY = 'sonhae.exam.v1';
+  var EXAM_NOTE = {
+    '1': '<b>📘 1차 시험 선택됨</b> — 1차 합격기본서 61쪽 · 1차 실전모의고사 10회 750 강조 · 상세 화면도 1차 기준으로 필터됩니다 (다시 누르면 해제)',
+    '2': '<b>✍️ 2차 시험 선택됨</b> — 2차 합격요약집 58코드 25쪽 · 2차 실전모의고사 20회 400 강조 · 상세 화면도 2차 기준으로 필터됩니다 (다시 누르면 해제)'
+  };
+
+  function setViewHash(hash) {
+    try { history.replaceState(null, '', location.pathname + location.search + (hash || '')); } catch (e) {}
+  }
+  function pushViewHash(hash) {
+    try { history.pushState({ sv: hash || '' }, '', location.pathname + location.search + (hash || '')); }
+    catch (e) { try { if (hash) location.hash = hash; } catch (e2) {} }
+  }
+  function scrollTopNow() { try { window.scrollTo(0, 0); } catch (e) {} }
+
+  function openView(name, opts) {
+    opts = opts || {};
+    var meta = VIEW_META[name];
+    var home = $('homeView'), det = $('detailView');
+    if (!meta || !home || !det) return;
+    currentView = name;
+    home.hidden = true;
+    det.hidden = false;
+    var dvs = document.querySelectorAll('#detailView .dv');
+    for (var i = 0; i < dvs.length; i++) dvs[i].hidden = dvs[i].getAttribute('data-dv') !== name;
+    if ($('dvTitle')) $('dvTitle').textContent = opts.title || meta.title;
+    var hash = opts.hash || meta.anchor;
+    if (opts.push) pushViewHash(hash); else setViewHash(hash);
+    if (opts.fold && $('paidUnlockFold')) $('paidUnlockFold').open = true;
+    scrollTopNow();
+    var back = $('dvBack');
+    if (back) { try { back.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function goHome(opts) {
+    opts = opts || {};
+    var home = $('homeView'), det = $('detailView');
+    if (!home || !det) return;
+    currentView = null;
+    det.hidden = true;
+    home.hidden = false;
+    if (!opts.noHash) {
+      try { history.pushState({ sv: '' }, '', location.pathname + location.search); } catch (e) {}
     }
+    scrollTopNow();
+  }
+
+  function routeAnchor(id) {
+    var key = String(id || '').toLowerCase();
+    if (!ANCHOR_VIEW[key]) return false;
+    var a = ANCHOR_VIEW[key];
+    openView(a.view, { push: true, fold: !!a.fold });
+    return true;
+  }
+
+  /* 해시 → 화면 (로드·hashchange·popstate 공용 · 히스토리 추가 없음) */
+  function routeFromHash() {
+    var h = location.hash || '';
+    var id = h.replace(/^#/, '').toLowerCase();
+    if (id && ANCHOR_VIEW[id]) {
+      var a = ANCHOR_VIEW[id];
+      openView(a.view, { fold: !!a.fold });
+      return;
+    }
+    if (currentView) goHome({ noHash: true });
+  }
+
+  /* 🎯 1차 / 2차 시험 선택 — 누르면 그 시험만 강조 · 상세 필터 (다시 누르면 해제) */
+  function readExamSaved() {
+    try {
+      var o = JSON.parse(localStorage.getItem(EXAM_KEY) || 'null');
+      return (o && (o.exam === '1' || o.exam === '2')) ? o.exam : null;
+    } catch (e) { return null; }
+  }
+  function saveExamMode() {
+    try { localStorage.setItem(EXAM_KEY, JSON.stringify({ exam: examMode || '', updated: new Date().toISOString() })); } catch (e) {}
+  }
+  function applyExamUI() {
+    var b1 = $('examBtn1'), b2 = $('examBtn2');
+    if (b1) { b1.classList.toggle('on', examMode === '1'); b1.setAttribute('aria-pressed', examMode === '1' ? 'true' : 'false'); }
+    if (b2) { b2.classList.toggle('on', examMode === '2'); b2.setAttribute('aria-pressed', examMode === '2' ? 'true' : 'false'); }
+    if (examMode) document.body.setAttribute('data-exam', examMode); else document.body.removeAttribute('data-exam');
+    var note = $('examModeNote');
+    if (note) {
+      if (examMode) { note.innerHTML = EXAM_NOTE[examMode]; note.hidden = false; }
+      else { note.textContent = ''; note.hidden = true; }
+    }
+  }
+  function setExamMode(v) {
+    examMode = (v === '1' || v === '2') ? v : null;
+    saveExamMode();
+    applyExamUI();
+  }
+
+  /* 🤝 친구 추천 양쪽 1만 원 — 카톡으로 보낼 추천 문구 (링크만 · 개인번호 없음) */
+  function referralCopyText() {
+    return [
+      '[손해평가사 PASS] 🤝 친구 추천 이벤트 — 양쪽 1만 원!',
+      '손해평가사 2차 합격요약집 · 실전모의고사 20회 400 · 상품별 암기 흐름도!',
+      '',
+      '🎟️ 시즌권(49,000원 이상) 결제 시 — 2차 시험일 시즌권 79,000원',
+      '· 추천인: 10,000원 할인쿠폰 또는 모바일 기프티콘',
+      '· 신규 친구: 첫 시즌권 10,000원 즉시 할인 (양쪽 모두 1만 원!)',
+      '',
+      '📝 입금 시 입금자 메모에 "추천인 이름/뒷4자리"를 적어 주세요.',
+      '   (예: 홍길동/1234 — 추천인 본인 이름/뒷4자리로)',
+      '※ 단품 PDF(12,900원 / 9,900원) 제외 · 1단계 추천만 인정 · 월 최대 5회 · 결제 취소·환불 시 보상 회수',
+      '',
+      '👉 https://wangpro.kr/sonhae/'
+    ].join('\n');
+  }
+
+  function initHomeViews() {
+    var back = $('dvBack');
+    if (back) back.addEventListener('click', function () { goHome(); });
+    var brand = $('brandHome');
+    if (brand) brand.addEventListener('click', function (e) { e.preventDefault(); if (currentView) goHome(); else scrollTopNow(); });
+
+    /* 🎯 1차 / 2차 시험 2버튼 */
+    var e1 = $('examBtn1'), e2 = $('examBtn2');
+    if (e1) e1.addEventListener('click', function () {
+      if (examMode === '1') { setExamMode(null); showToast('↩️ 1차 선택 해제 — 1차·2차 전체 보기', 2200); }
+      else { setExamMode('1'); showToast('📘 1차 시험 선택 — 1차 기본서 61쪽 · 모의고사 10회 750 강조', 2600); }
+    });
+    if (e2) e2.addEventListener('click', function () {
+      if (examMode === '2') { setExamMode(null); showToast('↩️ 2차 선택 해제 — 1차·2차 전체 보기', 2200); }
+      else { setExamMode('2'); showToast('✍️ 2차 시험 선택 — 2차 요약집 58코드 25쪽 · 모의고사 20회 400 강조', 2600); }
+    });
+
+    /* 🔥 3대 강점 주력 카드 */
+    var bBook = $('strBtnBook'), bMock = $('strBtnMock'), bPaid = $('strBtnPaid');
+    if (bBook) bBook.addEventListener('click', function () { openView('book', { push: true }); });
+    if (bMock) bMock.addEventListener('click', function () { openView('mock', { push: true }); });
+    if (bPaid) bPaid.addEventListener('click', function () { openView('paid', { push: true, fold: true }); });
+
+    /* 🧩 소형 배너 타일 — 상세 화면 전환 (링크 타일 daily·blank·blankpro 는 HTML 기본 이동) */
+    var tiles = document.querySelectorAll('#homeTiles .tile[data-view]');
+    for (var i = 0; i < tiles.length; i++) {
+      (function (t) {
+        var k = t.getAttribute('data-tile');
+        t.addEventListener('click', function () {
+          if (!VIEW_META[k]) return;
+          openView(k, { push: true });
+        });
+      })(tiles[i]);
+    }
+
+    /* 상세 안의 버튼형 바로가기 ([data-open-view]) */
+    var openers = document.querySelectorAll('#detailView [data-open-view]');
+    for (var oi = 0; oi < openers.length; oi++) {
+      (function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-open-view');
+          if (VIEW_META[v]) openView(v, { push: true });
+        });
+      })(openers[oi]);
+    }
+
+    /* 내부 앵커 클릭 → 상세 화면 전환 (href="#paidPlans" · "#tab-exam1" 등) */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var id = href.replace(/^#/, '');
+      if (!id) return;
+      if (ANCHOR_VIEW[id.toLowerCase()]) {
+        e.preventDefault();
+        routeAnchor(id);
+      }
+    });
+
+    /* 🤝 친구 추천 — 1탭 카톡 문구 복사 */
+    var refCopy = $('referralCopyBtn');
+    if (refCopy) refCopy.addEventListener('click', function () {
+      fallbackCopyOrClipboard(referralCopyText(), function (ok) {
+        var note = $('referralCopyNote');
+        if (note) note.textContent = ok ? '📋 복사 완료 — 카카오톡에 붙여넣어 친구에게 보내 주세요.' : '⚠️ 복사가 막혔습니다 — 다시 눌러 주세요.';
+        showToast(ok ? '📋 카톡 친구 추천 문구 복사 완료 — 카카오톡에 붙여넣기' : '⚠️ 복사가 막혔습니다 — 다시 눌러 주세요', 3000);
+      });
+    });
+
+    /* 상단 고정 도크(계좌 바 + 브랜드 바) 실제 높이 → CSS 변수 */
+    var syncDockH = function () {
+      var tb = document.querySelector('.topbar');
+      if (tb) document.documentElement.style.setProperty('--topdock-h', Math.round(tb.getBoundingClientRect().height) + 'px');
+    };
+    syncDockH();
+    window.addEventListener('resize', syncDockH);
+    window.addEventListener('load', syncDockH);
+
+    window.addEventListener('hashchange', routeFromHash);
+    window.addEventListener('popstate', routeFromHash);
+
+    var sv = readExamSaved();
+    if (sv) { examMode = sv; applyExamUI(); }
+
+    routeFromHash();
+  }
+
+  function fallbackCopyOrClipboard(text, done) {
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text, done);
   }
 
   /* ---------- init ---------- */
@@ -1315,17 +1546,8 @@
     setInterval(renderHeroDates, 500);
     setInterval(function () { if (!state.timer.running) renderElapsed(); }, 500);
 
-    var htab = tabFromHash();
-    if (htab) {
-      activateTab(htab);
-      setTimeout(function () { activateTab(htab, true); }, 60);
-      /* 직접 링크(#tab-exam1 · #tab-practice)로 열었을 때 브라우저의 앵커 스크롤이 뒤늦게 덮어쓰는 것까지 막기 위해 load 뒤 한 번 더 맞춘다 */
-      window.addEventListener('load', function () { setTimeout(function () { activateTab(htab, true); }, 80); });
-    }
-    window.addEventListener('hashchange', function () {
-      var t = tabFromHash();
-      if (t) activateTab(t, true);
-    });
+    /* 첫 화면 초단순 뷰 전환 라우터 (해시 딥링크 #tab-exam1 · #tab-practice · #paidPlans 등 포함) */
+    initHomeViews();
 
     fetch('drills.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
@@ -1341,7 +1563,6 @@
           switchDay(state.day);
         }
         renderStreak();
-        if (htab) setTimeout(function () { activateTab(htab, true); }, 80);
       })
       .catch(function () {
         $('drillQuestion').textContent = '연습문제를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
