@@ -607,7 +607,8 @@
       var u = it.unit || '미분류';
       st.units[it.s][u] = (st.units[it.s][u] || 0) + 1;
 
-      var txt = it.stem + ' ' + it.choices.join(' ');
+      /* 발문·보기 + 해설(ex)·풀이(sol)·근거 조문(sr) 원문까지 함께 집계 */
+      var txt = it.stem + ' ' + it.choices.join(' ') + ' ' + (it.ex || '') + ' ' + (it.sol ? it.sol.join(' ') : '') + ' ' + (it.sr || '');
       var seen = {};
       var m;
       quoteRe.lastIndex = 0;
@@ -683,12 +684,12 @@
     });
     h += '</section>';
 
-    h += '<section class="g7t-stat-sec"><h3>📜 자주 나오는 핵심 법령 Top ' + st.lawTop.length + '<small>발문·보기에서 ｢법령명｣으로 인용된 문항 수 · 누르면 검색</small></h3>' +
+    h += '<section class="g7t-stat-sec"><h3>📜 자주 나오는 핵심 법령 Top ' + st.lawTop.length + '<small>발문·보기·해설에서 ｢법령명｣으로 인용된 문항 수 · 누르면 검색</small></h3>' +
       '<div class="g7t-kw">' + st.lawTop.map(function (l) {
         return '<button type="button" data-g7t-term="' + esc(l.name) + '">' + esc(l.name) + ' <b>' + fmtNum(l.n) + '</b></button>';
       }).join('') + '</div></section>';
 
-    h += '<section class="g7t-stat-sec"><h3>⚖️ 법령·조문 함께 인용 Top ' + st.pairTop.length + '<small>“○○법 제N조” 형태로 언급된 문항 수 · 누르면 검색</small></h3>' +
+    h += '<section class="g7t-stat-sec"><h3>⚖️ 법령·조문 함께 인용 Top ' + st.pairTop.length + '<small>“○○법 제N조” 형태로 원문에 나온 문항 수 · 누르면 검색</small></h3>' +
       '<div class="g7t-kw">' + st.pairTop.map(function (p) {
         var law = p.name.split(' 제')[0];
         return '<button type="button" data-g7t-term="' + esc(law) + '">' + esc(p.name) + ' <b>' + fmtNum(p.n) + '</b></button>';
