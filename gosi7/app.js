@@ -481,20 +481,11 @@
     toastTimer = setTimeout(() => el.classList.remove('is-show'), ms);
   }
 
-  /* ---------- 테마 ---------- */
+  /* ---------- 테마 (2026-12-26 kofia 표준 초단순 개편 — 라이트 고정 · 다크 토글 제거) ---------- */
   function applyTheme() {
-    const dark = state.theme === 'dark';
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    const btn = $('#themeToggle');
-    if (btn) {
-      btn.setAttribute('aria-pressed', String(dark));
-      btn.setAttribute('aria-label', dark ? '라이트 모드로 바꾸기' : '다크 모드 켜기');
-      btn.title = dark ? '라이트 모드' : '다크 모드';
-    }
-    const ic = $('#themeIcon');
-    if (ic) ic.textContent = dark ? '☀️' : '🌙';
+    document.documentElement.setAttribute('data-theme', 'light');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#171d21' : '#f8f3ea');
+    if (meta) meta.setAttribute('content', '#0f3b2e');
   }
   function toggleTheme() {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -1554,7 +1545,7 @@
     const rv = q.review;
     if (rv.assembly) {
       if (state.track !== 'assembly' && state.track !== 'all') { state.track = 'all'; save(); renderTrack(); renderSubjects(); }
-      activateTab('subjects');
+      openView('schedule');
       setTimeout(() => { const el = $('#assemblyCard'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); flashEl(el); } }, 80);
       toast('📍 국회 8급 고유 주의사항으로 이동했어요');
       return;
@@ -1653,26 +1644,270 @@
     toast('모든 기록을 지웠어요. 처음부터 다시 시작해요');
   }
 
-  /* ---------- 탭 ---------- */
+  /* =====================================================================
+     ⑬ 🏠 첫 화면 초단순 뷰 전환 (2026-12-26 · kofia 표준 · sonhae 쌍둥이)
+        · 홈(#homeView): 4과목 2×2 버튼 + 3대 강점 큰 카드 + 소형 배너 타일 8종(2×4)
+        · 상세(#detailView · 상단 ← 홈으로): dv-book · dv-mock · dv-paid · dv-psat
+          · dv-predict · dv-schedule · dv-notice · dv-today · dv-subjects · dv-notes · dv-info
+        · 기존 딥링크(#subjects · #predict · #notes · #info · #bookSec · #cbtBanner
+          · #studyDownloads · #officialPast · #copyNotice · #cbtWrongSection 등) 호환
+     ===================================================================== */
+  const VIEW_META = {
+    book:     { anchor: '#bookSec',        title: '📘 합격기본서 · 요약집 — 상권 179쪽 · 하권 175쪽' },
+    mock:     { anchor: '#mockSec',        title: '📝 합격 실전모의고사 — CBT 5,085문항 · 오답정리' },
+    paid:     { anchor: '#paidSec',        title: '💎 구독서비스 — 현재 100% 무료 공개' },
+    psat:     { anchor: '#psatSec',        title: '⏱️ 2027 PSAT 체험 — 25문항 · 60분' },
+    predict:  { anchor: '#panel-predict',  title: '🎯 2027 출제 확률 예측 보드' },
+    schedule: { anchor: '#ddayGrid',       title: '📅 시험 안내 · D-DAY — 7급 · 국회 8급 일정' },
+    notice:   { anchor: '#copyNotice',     title: '⚖️ 독립 제작 고지 — 공개 기출 출처' },
+    today:    { anchor: '#timerCard',      title: '⏱️ 오늘의 타이머 · 고시원 케어' },
+    subjects: { anchor: '#subjectList',    title: '📚 과목 · 단원 체크' },
+    notes:    { anchor: '#cbtWrongSection', title: '📝 오답노트 — 과목별 오답정리' },
+    info:     { anchor: '#officialPast',   title: '🔗 무료 자료 · 일정 · 백업' }
+  };
+  const ANCHOR_VIEW = {
+    home: null,
+    book: 'book', booksec: 'book', studybanner: 'book', studydownloads: 'book', studydl: 'book',
+    mock: 'mock', mocksec: 'mock', cbtbanner: 'mock', cbt: 'mock',
+    paid: 'paid', paidsec: 'paid', paidplans: 'paid',
+    psat: 'psat', psatsec: 'psat', psattitle: 'psat',
+    predict: 'predict', panelpredict: 'predict', predlist: 'predict', predictboard: 'predict',
+    schedule: 'schedule', ddaygrid: 'schedule', ddaytitle: 'schedule', timeline: 'schedule', assemblycard: 'schedule', certtitle: 'schedule',
+    notice: 'notice', copynotice: 'notice',
+    today: 'today', timercard: 'today', caretitle: 'today',
+    subjects: 'subjects', subjectlist: 'subjects', summarytitle: 'subjects', trackseg: 'subjects',
+    notes: 'notes', cbtwrongsection: 'notes', notelist: 'notes',
+    info: 'info', officialpast: 'info', linkstitle: 'info', datatitle: 'info'
+  };
+  const SUBJ_KEYS = ['adminlaw', 'econ', 'adminsci', 'const'];
+  const SUBJ_KEY = 'gosi7.subject.v1';
+  const SUBJ_INFO = {
+    adminlaw: { name: '행정법', icon: '⚖️', count: '1,506', cbt: 'cbt.html?subject=adminlaw', wrong: 'cbt.html?subject=adminlaw&mode=wrong' },
+    econ:     { name: '경제학', icon: '💹', count: '720',   cbt: 'cbt.html?subject=econ',     wrong: 'cbt.html?subject=econ&mode=wrong' },
+    adminsci: { name: '행정학', icon: '📊', count: '1,527', cbt: 'cbt.html?subject=adminsci', wrong: 'cbt.html?subject=adminsci&mode=wrong' },
+    const:    { name: '헌법',   icon: '📜', count: '1,082', cbt: 'cbt.html?subject=const',    wrong: 'cbt.html?subject=const&mode=wrong' }
+  };
+  let currentView = null;    /* null = 홈 | book · mock · paid · psat · predict · schedule · notice · today · subjects · notes · info */
+  let subjectMode = null;    /* null | 'adminlaw' | 'econ' | 'adminsci' | 'const' — 과목 집중 선택(강조 필터 · CBT 직링크) */
+
+  function setViewHash(hash) {
+    try { history.replaceState(null, '', location.pathname + location.search + (hash || '')); } catch (e) { /* 무시 */ }
+  }
+  function pushViewHash(hash) {
+    try { history.pushState({ sv: hash || '' }, '', location.pathname + location.search + (hash || '')); }
+    catch (e) { try { if (hash) location.hash = hash; } catch (e2) { /* 무시 */ } }
+  }
+  function scrollTopNow() { try { window.scrollTo(0, 0); } catch (e) { /* 무시 */ } }
+
+  function openView(name, opts) {
+    opts = opts || {};
+    const meta = VIEW_META[name];
+    const home = $('#homeView'), det = $('#detailView');
+    if (!meta || !home || !det) return;
+    currentView = name;
+    home.hidden = true;
+    det.hidden = false;
+    $$('#detailView .dv').forEach(d => { d.hidden = d.getAttribute('data-dv') !== name; });
+    const dt = $('#dvTitle');
+    if (dt) dt.textContent = opts.title || meta.title;
+    const hash = opts.hash || meta.anchor;
+    if (opts.push) pushViewHash(hash); else setViewHash(hash);
+    scrollTopNow();
+    const back = $('#dvBack');
+    if (back) { try { back.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }
+    if (name === 'predict') renderPredict();
+    if (name === 'notes') { renderNotes(); renderCbtWrong(); }
+    if (name === 'today') { renderStats(); renderTimer(); renderCare(); }
+  }
+
+  function goHome(opts) {
+    opts = opts || {};
+    const home = $('#homeView'), det = $('#detailView');
+    if (!home || !det) return;
+    currentView = null;
+    det.hidden = true;
+    home.hidden = false;
+    if (!opts.noHash) {
+      try { history.pushState({ sv: '' }, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
+    }
+    scrollTopNow();
+  }
+
+  function anchorKey(id) { return String(id || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function routeAnchor(id) {
+    const key = anchorKey(id);
+    if (!Object.prototype.hasOwnProperty.call(ANCHOR_VIEW, key)) return false;
+    const v = ANCHOR_VIEW[key];
+    if (v) openView(v, { push: true }); else goHome();
+    return true;
+  }
+
+  /* 해시 → 화면 (로드·hashchange·popstate 공용 · 히스토리 추가 없음) */
+  function routeFromHash() {
+    const h = location.hash || '';
+    const id = anchorKey(h.replace(/^#/, ''));
+    if (id && Object.prototype.hasOwnProperty.call(ANCHOR_VIEW, id)) {
+      const v = ANCHOR_VIEW[id];
+      if (v) openView(v);
+      else if (currentView) goHome({ noHash: true });
+      return;
+    }
+    if (currentView) goHome({ noHash: true });
+  }
+
+  /* 🎯 4과목 집중 선택 — 누르면 그 과목만 강조 · CBT 직링크 (다시 누르면 해제 · localStorage) */
+  function readSubjectSaved() {
+    try {
+      const o = JSON.parse(localStorage.getItem(SUBJ_KEY) || 'null');
+      return (o && SUBJ_KEYS.indexOf(o.subject) >= 0) ? o.subject : null;
+    } catch (e) { return null; }
+  }
+  function saveSubjectMode() {
+    try { localStorage.setItem(SUBJ_KEY, JSON.stringify({ subject: subjectMode || '', updated: new Date().toISOString() })); } catch (e) { /* 무시 */ }
+  }
+  function applySubjectUI() {
+    SUBJ_KEYS.forEach(k => {
+      const b = $('#subjBtn-' + k);
+      if (!b) return;
+      const on = subjectMode === k;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (subjectMode) document.body.setAttribute('data-subject', subjectMode);
+    else document.body.removeAttribute('data-subject');
+    const info = subjectMode ? SUBJ_INFO[subjectMode] : null;
+    const note = $('#subjModeNote');
+    if (note) {
+      if (info) {
+        note.innerHTML = `<b>${info.icon} ${info.name} 선택됨</b> — ${info.name}만 강조 · 다시 누르면 해제<a href="${info.cbt}">${info.icon} ${info.name} CBT ${info.count}제 바로 응시 →</a>`;
+        note.hidden = false;
+      } else { note.textContent = ''; note.hidden = true; }
+    }
+    const tc = $('#tileCbt'), tw = $('#tileWrong'), tcs = $('#tileCbtSub'), tws = $('#tileWrongSub');
+    if (tc) { tc.setAttribute('href', info ? info.cbt : 'cbt.html'); tc.classList.toggle('is-subj', !!info); }
+    if (tcs) tcs.textContent = info ? `${info.name} ${info.count}제 응시` : '기출 4,835 · 모의 250';
+    if (tw) { tw.setAttribute('href', info ? info.wrong : 'cbt.html?mode=wrong'); tw.classList.toggle('is-subj', !!info); }
+    if (tws) tws.textContent = info ? `${info.name} 오답만 다시 풀기` : '틀린 문제 자동 누적';
+  }
+  function setSubjectMode(key) {
+    subjectMode = (key && SUBJ_INFO[key]) ? key : null;
+    saveSubjectMode();
+    applySubjectUI();
+  }
+
+  /* ---------- 💳 입금 계좌번호 1탭 복사 (상단 고정 계좌 바 · 구독서비스 상세 공용) ---------- */
+  function fallbackCopy(text, done) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      done(!!ok);
+    } catch (e) { done(false); }
+  }
+  function copySupAcct(ev) {
+    const btn = ev && ev.currentTarget ? ev.currentTarget : null;
+    const shown = btn ? (btn.getAttribute('data-sup-copy') || '') : '';
+    const acct = shown.replace(/[^0-9]/g, '');
+    if (!acct) return;
+    const origLabel = btn ? btn.textContent : '📋 복사';
+    const done = ok => {
+      if (ok && btn) {
+        btn.textContent = '✅ 복사 완료!';
+        setTimeout(() => { btn.textContent = origLabel; }, 2200);
+      }
+      toast(ok ? `💳 계좌번호 복사 완료! (신한은행 ${shown} · 예금주 유옥)` : '⚠️ 복사가 막혔습니다 — 계좌번호를 길게 눌러 복사하세요', 3200);
+    };
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(acct).then(() => done(true), () => fallbackCopy(acct, done));
+        return;
+      }
+    } catch (e) { /* 무시 */ }
+    fallbackCopy(acct, done);
+  }
+
+  function initHomeViews() {
+    const back = $('#dvBack');
+    if (back) back.addEventListener('click', () => goHome());
+    const brand = $('#brandHome');
+    if (brand) brand.addEventListener('click', e => { e.preventDefault(); if (currentView) goHome(); else scrollTopNow(); });
+
+    /* 🎯 4과목 2×2 버튼 */
+    SUBJ_KEYS.forEach(k => {
+      const b = $('#subjBtn-' + k);
+      if (!b) return;
+      b.addEventListener('click', () => {
+        const info = SUBJ_INFO[k];
+        if (subjectMode === k) { setSubjectMode(null); toast(`↩️ ${info.name} 선택 해제 — 전체 과목 보기`, 2200); }
+        else { setSubjectMode(k); toast(`${info.icon} ${info.name} 선택 — ${info.name}만 강조 · CBT ${info.count}제 바로가기`, 2400); }
+      });
+    });
+
+    /* 🔥 3대 강점 주력 카드 */
+    const bBook = $('#strBtnBook'), bMock = $('#strBtnMock'), bPaid = $('#strBtnPaid');
+    if (bBook) bBook.addEventListener('click', () => openView('book', { push: true }));
+    if (bMock) bMock.addEventListener('click', () => openView('mock', { push: true }));
+    if (bPaid) bPaid.addEventListener('click', () => openView('paid', { push: true }));
+
+    /* 🧩 소형 배너 타일 — 상세 화면 전환 (직링크 타일 cbt·book1·book2·wrong 은 HTML 기본 이동) */
+    $$('#homeTiles .tile[data-view]').forEach(t => {
+      const k = t.getAttribute('data-tile');
+      t.addEventListener('click', () => { if (VIEW_META[k]) openView(k, { push: true }); });
+    });
+
+    /* 상세 안의 버튼형 바로가기 ([data-open-view]) · 푸터 링크 */
+    $$('#detailView [data-open-view], .foot-link[data-open-view]').forEach(b => {
+      b.addEventListener('click', e => {
+        const v = b.getAttribute('data-open-view');
+        if (!VIEW_META[v]) return;
+        e.preventDefault();
+        openView(v, { push: true });
+      });
+    });
+
+    /* 내부 앵커 클릭 → 상세 화면 전환 (href="#bookSec" · "#officialPast" 등) */
+    document.addEventListener('click', e => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      if (a.hasAttribute('data-open-view')) return;
+      const href = a.getAttribute('href') || '';
+      const id = href.replace(/^#/, '');
+      if (!id) return;
+      if (Object.prototype.hasOwnProperty.call(ANCHOR_VIEW, anchorKey(id))) {
+        e.preventDefault();
+        routeAnchor(id);
+      }
+    });
+
+    /* 상단 고정 도크(계좌 바 + 브랜드 바) 실제 높이 → CSS 변수 */
+    const syncDockH = () => {
+      const tb = document.querySelector('.topbar');
+      if (tb) document.documentElement.style.setProperty('--topdock-h', Math.round(tb.getBoundingClientRect().height) + 'px');
+    };
+    syncDockH();
+    window.addEventListener('resize', syncDockH);
+    window.addEventListener('load', syncDockH);
+
+    window.addEventListener('hashchange', routeFromHash);
+    window.addEventListener('popstate', routeFromHash);
+
+    const sv = readSubjectSaved();
+    if (sv) { subjectMode = sv; applySubjectUI(); }
+
+    routeFromHash();
+  }
+
+  /* ---------- 탭 (기존 호출 호환 — 새 뷰 라우터로 연결) ---------- */
   function activateTab(name, opts = {}) {
-    const valid = TAB_NAMES.includes(name) ? name : 'home';
-    $$('.tab[role="tab"]').forEach(t => {
-      const on = t.dataset.tab === valid;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      if (on && opts.focus) t.focus();
-    });
-    $$('.panel').forEach(p => {
-      const on = p.dataset.panel === valid;
-      p.classList.toggle('is-active', on);
-      p.hidden = !on;
-    });
-    try { history.replaceState(null, '', `#${valid}`); } catch (e) { /* 무시 */ }
-    if (!opts.noScroll) window.scrollTo(0, 0);
-    if (valid === 'home') { renderStats(); renderTimer(); renderCare(); }
-    if (valid === 'predict') renderPredict();
-    if (valid === 'notes') { renderNotes(); renderCbtWrong(); }
+    if (!name || name === 'home') { if (currentView) goHome(); return; }
+    if (VIEW_META[name]) openView(name, { push: false });
   }
 
   /* ---------- 날짜 넘어감 ---------- */
@@ -1831,6 +2066,7 @@
     if (cwl) cwl.addEventListener('click', onCbtWrongClick);
     const cwc = $('#cbtWrongClear');
     if (cwc) cwc.addEventListener('click', clearCbtWrong);
+    $$('[data-sup-copy]').forEach(b => b.addEventListener('click', copySupAcct));
     window.addEventListener('storage', e => { if (e.key === CBT_WRONG_KEY) renderCbtWrong(); });
     window.addEventListener('pageshow', () => renderCbtWrong());
 
@@ -1846,8 +2082,7 @@
     bindEvents();
     initTimer();
     renderAll();
-    const hash = (location.hash || '').replace('#', '');
-    activateTab(TAB_NAMES.includes(hash) ? hash : 'home', { noScroll: true });
+    initHomeViews();
     lastDayKey = todayKey();
     setInterval(() => { handleDayRollover(); renderDdays(); }, 30000);
   }
