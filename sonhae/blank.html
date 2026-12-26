@@ -33,6 +33,8 @@
 <meta name="twitter:image" content="https://wangpro.kr/sonhae/og-image.png">
 <link rel="stylesheet" href="assets/sonhae-shield.css">
 <script src="assets/sonhae-shield.js"></script>
+<link rel="stylesheet" href="assets/voice-explain.css?v=ve1226a">
+<script src="assets/voice-explain.js?v=ve1226a"></script>
 <style>
 :root{
   --em-950:#07231c; --em-900:#0a2c23; --em-800:#0f3b2e; --em-700:#15503f; --em-600:#1d6a55; --em-50:#eaf4ef;
@@ -268,9 +270,11 @@ img{max-width:100%}
   SUBJECTS.forEach(function(s){ subjById[s.id] = s; });
 
   var PARTS = {};
+  var NOTE_BY_ID = {};
   var blankTotal = 0;
   var seqNo = 0;
   NOTES.forEach(function(q){
+    NOTE_BY_ID[q.id] = q;
     q.no = ++seqNo;
     var parts = [], re = /\[\[(.+?)\]\]/g, m, last = 0, bi = 0;
     while((m = re.exec(q.t))){
@@ -671,12 +675,31 @@ img{max-width:100%}
   $("shuffleBtn").addEventListener("click", toggleShuffle);
   $("resetBtn").addEventListener("click", resetAll);
 
+  /* ===================== 🎧 음성 해설 바로 듣기 (공용 모듈 voice-explain.js · 무료) ===================== */
+  function voiceTextForBlank(el){
+    var q = NOTE_BY_ID[el.getAttribute("data-id")];
+    if(!q) return null;
+    var s = "";
+    PARTS[q.id].forEach(function(p){ s += (p.k === "t") ? p.v : primary(p.v); });
+    var hint = String(q.hint || "").replace(/^📗\s*2차 합격요약집\s*\[S2-\d+\]\s*p\.\d+\s*·\s*/, "");
+    return { sentence: s, hint: hint };
+  }
+  function mountVoiceExplain(){
+    if(!window.VoiceExplain) return;
+    window.VoiceExplain.mount({
+      groups: [
+        { key: "blank200", container: "#list", item: "article.card", barLabel: "▶ 해설 전체 연속 듣기", btnHost: ".c-head", scriptFor: voiceTextForBlank }
+      ]
+    });
+  }
+
   /* ===================== 초기화 ===================== */
   $("statQ").textContent = String(NOTES.length);
   $("statB").textContent = String(blankTotal);
   $("progWrap").setAttribute("aria-valuemax", String(NOTES.length));
   $("cntCalc").textContent = String(CALC_COUNT);
   document.documentElement.setAttribute("data-hints", String(HINT_COUNT));
+  mountVoiceExplain();
   render();
 })();
 </script>

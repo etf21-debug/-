@@ -655,6 +655,7 @@
         (R.track === 'mock' ? mockReviewHtml(q, it) : pastReviewHtml(q, it)) +
         '</div>';
       list.appendChild(d);
+      if (window.VoiceExplain) window.VoiceExplain.setText(d, voiceTextForCbt2(q, R.track));
     });
     // 첫 문항은 펼쳐서 루브릭 조정법을 보여줌
     if (list.firstChild) list.firstChild.open = true;
@@ -844,13 +845,18 @@
         '<span class="wb sc">' + w.score + ' / ' + w.points + '점</span>' +
         '<time>' + esc(date) + '</time></div>' +
         '<p class="wrong-tx">' + esc(stem) + '</p>' +
+        (w.track === 'mock' && q ? '<details class="wrong-exp"><summary>📘 모범답안 · 해설 보기</summary><div class="wrong-exp-body">' +
+          '<p><b>모범답안</b> ' + esc(q.answer || '') + '</p>' +
+          '<p><b>해설</b> ' + esc(String(q.explanation || '').replace(/^참고 답안[^\n]*\n/, '')) + '</p></div></details>' : '') +
         '<div class="wrong-btns">' +
         '<button type="button" class="btn btn-primary btn-sm" data-wact="retry" data-id="' + w.id + '" data-track="' + w.track + '" data-round="' + w.round + '">🔁 이 문제만 다시 풀기</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-wact="round" data-track="' + w.track + '" data-round="' + w.round + '">이 회차 다시 풀기</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-wact="del" data-id="' + w.id + '">삭제</button>' +
         '</div>';
       root.appendChild(d);
+      if (window.VoiceExplain) window.VoiceExplain.setText(d, voiceTextForCbt2(q, w.track));
     });
+    if (window.VoiceExplain) window.VoiceExplain.refresh();
   }
 
   function bindWrong() {
@@ -882,9 +888,37 @@
   }
 
   /* =========================================================
+     🎧 음성 해설 바로 듣기 (공용 모듈 voice-explain.js · 완전 무료)
+     ========================================================= */
+  function voiceTextForCbt2(q, track) {
+    if (!q) return null;
+    var t = { stem: (track === 'mock' ? q.question : q.text) || '' };
+    if (track === 'mock') {
+      var ex = '';
+      if (q.answer) ex += '모범답안. ' + q.answer + '. ';
+      if (q.explanation) ex += '해설. ' + String(q.explanation).replace(/^참고 답안[^\n]*\n?/, ' ');
+      t.explain = ex;
+    } else {
+      t.explain = '공식 확정답안과 채점기준은 비공개입니다. 자가 채점으로 점수를 입력해 주세요.';
+    }
+    return t;
+  }
+
+  function mountVoiceExplain() {
+    if (!window.VoiceExplain) return;
+    window.VoiceExplain.mount({
+      groups: [
+        { key: 'review', container: '#reviewList', item: '.rev-card', barLabel: '▶ 결과 해설 전체 연속 듣기' },
+        { key: 'wrong', container: '#wrongList', item: '.wrong-item', barLabel: '▶ 오답 전체 연속 듣기', btnHost: '.wrong-top' }
+      ]
+    });
+  }
+
+  /* =========================================================
      8) 부팅
      ========================================================= */
   function init() {
+    mountVoiceExplain();
     bindSetup(); bindExam(); bindResult(); bindWrong();
     updateSummary();
     loadAll();

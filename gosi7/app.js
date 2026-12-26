@@ -2080,11 +2080,45 @@
     window.addEventListener('beforeunload', save);
   }
 
+  /* =====================================================================
+     🎧 음성 해설 바로 듣기 (공용 모듈 voice-explain.js · 완전 무료)
+        — 과목별 오답정리(#cbtWrongList) + 내 오답노트(#noteList)
+     ===================================================================== */
+  function voiceTextForNoteCard(el) {
+    var id = el.getAttribute('data-id');
+    var arr = state.notes || [];
+    var n = null;
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) { n = arr[i]; break; }
+    if (!n) return null;
+    var ex = '';
+    if (n.reason) ex += '내가 틀린 이유. ' + n.reason + ' ';
+    if (n.summary) ex += '핵심 정리. ' + n.summary;
+    return { stem: n.unit || '오답노트', explain: ex };
+  }
+  function initVoiceExplain() {
+    if (!window.VoiceExplain) return;
+    window.VoiceExplain.mount({
+      groups: [
+        {
+          key: 'cbt-wrong', container: '#cbtWrongList', item: '.cbt-wrong-item',
+          barLabel: '▶ 오답 전체 연속 듣기', btnHost: '.cbt-wrong-item-head',
+          text: { stem: '.cbt-wrong-stem', answer: '.cbt-wrong-ans', explain: '.cbt-wrong-note' }
+        },
+        {
+          key: 'own-notes', container: '#noteList', item: '.note-card',
+          barLabel: '▶ 오답노트 전체 연속 듣기', btnHost: '.note-head',
+          scriptFor: voiceTextForNoteCard
+        }
+      ]
+    });
+  }
+
   function init() {
     loadState();
     buildSubjectOptions();
     applyTheme();
     bindEvents();
+    initVoiceExplain();
     initTimer();
     renderAll();
     initHomeViews();

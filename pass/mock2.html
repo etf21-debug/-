@@ -327,6 +327,9 @@ details.unit-box[open] summary::after{content:"▴"}
 <!-- ⚙️ 학습 설정 7종 · 🎯 풀이 모드 13종 · 🔎 검색 · 📝 메모 · 🌙 다크 (2026-12-24) -->
 <link rel="stylesheet" href="assets/study-tools.css?v=studytools1224p">
 <script src="assets/study-tools.js?v=studytools1224p" defer></script>
+<!-- 🎧 음성 해설 바로 듣기 (공용 모듈 · Web Speech API · 0원) -->
+<link rel="stylesheet" href="assets/voice-explain.css?v=ve1226a">
+<script src="assets/voice-explain.js?v=ve1226a"></script>
 </head>
 <body>
 <script>try{if(location.hash==="#passtalk")location.replace("./talk.html");window.addEventListener("hashchange",function(){if(location.hash==="#passtalk")location.replace("./talk.html");});}catch(e){}</script>
@@ -936,6 +939,7 @@ function renderResult(mock, subj, res, filterWrong){
       '<button type="button" class="btn primary" data-act="go-round" data-round="' + mock + '">회차로</button>' +
     '</div>';
   mountScoreReport(mock, subj, res);
+  if (window.VoiceExplain) window.VoiceExplain.assign('#resultBody', '.qcard.review', reviewQs, veTextForQ);
 }
 
 /* ---------- STUDY (바로채점) ---------- */
@@ -960,6 +964,7 @@ function renderStudy(){
     (st.answered ? '<button type="button" class="btn primary" data-act="study-next">' + (CUR.idx === qs.length - 1 ? '학습 마치기 ✓' : '다음 문제 →') + '</button>' : '<button type="button" class="btn" disabled>보기를 고르면 바로 채점</button>') +
   '</div>';
   $('#examBody').innerHTML = head + '<div class="exam-body" style="padding-bottom:120px">' + mockTimerStripHTML(qs) + card + '</div>' + bar;
+  if (st.answered && window.VoiceExplain) window.VoiceExplain.assign('#examBody', '.qcard', [q], veTextForQ);
 }
 function studyPick(n){
   const st = CUR.study;
@@ -1054,7 +1059,28 @@ $('#lightboxClose').addEventListener('click', () => $('#lightbox').classList.rem
 $('#lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox') $('#lightbox').classList.remove('open'); });
 $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
 
+/* ---------- 🎧 음성 해설 바로 듣기 (공용 모듈 voice-explain.js · 무료) ---------- */
+function veTextForQ(q) {
+  if (!q) return null;
+  var stem = q.stem || '';
+  if (q.body && q.body.length) stem += ' ' + q.body.join(' ');
+  var ex = q.explain || '';
+  if (q.lawUpdate) ex += ' 개정법령 체크. ' + [q.lawUpdate.title, q.lawUpdate.effective, q.lawUpdate.detail].filter(Boolean).join('. ');
+  if (q.answerNote) ex += ' 참고. ' + q.answerNote;
+  return { stem: stem, answer: q.answer, explain: ex };
+}
+function mountVoiceExplain() {
+  if (!window.VoiceExplain) return;
+  window.VoiceExplain.mount({
+    groups: [
+      { key: 'result', container: '#resultBody', item: '.qcard.review', barLabel: '▶ 해설 전체 연속 듣기', barMode: 'prepend' },
+      { key: 'study', container: '#examBody', item: '.qcard', barMode: 'none' }
+    ]
+  });
+}
+
 /* ---------- boot ---------- */
+mountVoiceExplain();
 if (window.PassSimilar) PassSimilar.loadFixes().catch(() => {});
 loadSet().catch(() => {});
 try{
