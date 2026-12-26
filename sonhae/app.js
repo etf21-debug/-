@@ -2176,6 +2176,17 @@
     if ($("sonhaePinInput")) $("sonhaePinInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); tryPin(); } });
     if ($("sonhaeAdmPinOv")) $("sonhaeAdmPinOv").addEventListener("click", function(e){ if (e.target === $("sonhaeAdmPinOv")) closePin(); });
     if ($("sonhaeAdmOv")) $("sonhaeAdmOv").addEventListener("click", function(e){ if (e.target === $("sonhaeAdmOv")) closePanel(); });
+
+    /* 2026-12-27 — 푸터 저작권 문구(© 2026 wangpro.kr/sonhae …) 5회 연속 탭(2.5초 이내) → 관리자 PIN 모달 (화면 노출 버튼 0) */
+    var copyTaps = [], COPY_TAP_NEED = 5, COPY_TAP_MS = 2500;
+    document.addEventListener("click", function(e){
+      var tc = e.target && e.target.closest ? e.target.closest(".footer-copy") : null;
+      if (!tc) return;
+      var nowT = Date.now();
+      copyTaps.push(nowT);
+      copyTaps = copyTaps.filter(function(x){ return nowT - x <= COPY_TAP_MS; });
+      if (copyTaps.length >= COPY_TAP_NEED){ copyTaps = []; openPin(); }
+    });
     document.addEventListener("keydown", function(e){
       if (e.key !== "Escape") return;
       if ($("sonhaeAdmPinOv") && !$("sonhaeAdmPinOv").hidden) closePin();

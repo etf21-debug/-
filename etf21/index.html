@@ -3346,7 +3346,7 @@ body.adm-open{overflow:hidden}
 <!-- 하단 — 1·2·3순위 연결 · 출강 이력 · 면책 · 유튜브 -->
 <footer style="margin-top:24px;padding:22px 16px calc(34px + env(safe-area-inset-bottom));background:var(--primary-deep);color:#B7CFC8;">
   <div style="max-width:1080px;margin:0 auto;font-size:12px;line-height:1.8;">
-    <div style="font-weight:900;color:#EAF6F2;margin-bottom:6px;">wangpro 복리 연구소 · 학습용 수치 시뮬레이션</div>
+    <div id="etfFootBrand" style="font-weight:900;color:#EAF6F2;margin-bottom:6px;">wangpro 복리 연구소 · 학습용 수치 시뮬레이션</div>
     <div>※ 본 페이지는 과거 데이터를 이용한 복리·적립의 수치 관계를 공부하는 <b>교육용 시뮬레이션 도구</b>입니다.
       금융투자상품의 매매·투자 자문·투자 권유를 목적으로 하지 않으며, 특정 종목·상품의 매수를 권유하지 않습니다.</div>
     <div>※ 모든 수치는 입력한 가정과 과거 데이터에 기반한 계산 결과이며, <b>미래의 수익이나 원금을 보장하지 않습니다.</b> 투자 판단과 결과의 책임은 이용자 본인에게 있습니다.</div>
@@ -3362,10 +3362,6 @@ body.adm-open{overflow:hidden}
         <button type="button" class="supbn-btn" id="supAcctCopy" onclick="copySupAcct(this)">📋 계좌번호 복사</button>
       </div>
     </section>
-    <div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <button type="button" class="adm-open" id="admOpenBtn" onclick="openAdmin()" aria-haspopup="dialog" aria-controls="admModal">⚙️ 관리자</button>
-      <span style="font-size:10.5px;color:#7E9A93;">계좌개설 안내·문의 접수 관리 · PIN 인증</span>
-    </div>
   </div>
 </footer>
 
@@ -11290,7 +11286,7 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
   /* POST 전용 Apps Script 웹앱 — 배포 후 URL을 여기에 넣으면 여러 기기의 접수가 시트로 모입니다. */
   var ACQ_ENDPOINT = "";
   var ACQ_SECRET = "etf21-acct-2026-12-18";
-  /* 관리자 PIN 292500 의 SHA-256 (평문 미저장) */
+  /* 관리자 PIN의 SHA-256 해시 (평문 미저장) */
   var ADM_PIN_SHA256 = "a380acc340adacaa748805db7995a2d1c57e750763d13642f5968c0e6abe3029";
   var ACQ_STATUS = { wait: "접수대기", done1: "안내완료", done2: "개설완료" };
 
@@ -11436,6 +11432,18 @@ window.MARKET_SNAPSHOT = {"schema":1,"updated_at_kst":"2026-12-18T07:06:24+09:00
     m.classList.add("hidden");
     document.body.classList.remove("adm-open");
   };
+
+  /* 2026-12-27 — 푸터 브랜드 문구 5회 연속 탭(2.5초 이내) → 관리자 PIN 모달 (화면 노출 버튼 0) */
+  (function () {
+    var taps = [], TAP_NEED = 5, TAP_MS = 2500, fb = $("etfFootBrand");
+    if (!fb) return;
+    fb.addEventListener("click", function () {
+      var t = Date.now();
+      taps.push(t);
+      taps = taps.filter(function (x) { return t - x <= TAP_MS; });
+      if (taps.length >= TAP_NEED) { taps = []; window.openAdmin(); }
+    });
+  })();
   window.admTryLogin = function () {
     var err = $("admErr");
     if (!err) return;
