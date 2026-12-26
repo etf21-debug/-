@@ -2393,6 +2393,17 @@
     if ($('kofiaPinInput')) $('kofiaPinInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tryPin(); } });
     if ($('kofiaAdmPinOv')) $('kofiaAdmPinOv').addEventListener('click', function (e) { if (e.target === $('kofiaAdmPinOv')) closePin(); });
     if ($('kofiaAdmOv')) $('kofiaAdmOv').addEventListener('click', function (e) { if (e.target === $('kofiaAdmOv')) closePanel(); });
+
+    /* 2026-12-27 — 푸터 저작권 문구(금융자격증 PASS · wangpro.kr/kofia/) 5회 연속 탭(2.5초 이내) → 관리자 PIN 모달 (화면 노출 버튼 0) */
+    var copyTaps = [], COPY_TAP_NEED = 5, COPY_TAP_MS = 2500;
+    document.addEventListener('click', function (e) {
+      var tc = e.target && e.target.closest ? e.target.closest('.foot-copy') : null;
+      if (!tc) return;
+      var nowT = Date.now();
+      copyTaps.push(nowT);
+      copyTaps = copyTaps.filter(function (x) { return nowT - x <= COPY_TAP_MS; });
+      if (copyTaps.length >= COPY_TAP_NEED) { copyTaps = []; openPin(); }
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if ($('kofiaAdmPinOv') && !$('kofiaAdmPinOv').hidden) closePin();

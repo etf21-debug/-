@@ -790,7 +790,6 @@
     </a>
     <div class="bar-act">
       <a class="bar-call" href="tel:01046052925">📞 전화</a>
-      <button type="button" class="admkey" id="sojeAdmBtn" aria-label="관리자 모드 열기" title="관리자 모드">🔑</button>
     </div>
   </div>
 </header>
@@ -2756,6 +2755,16 @@
       if ($("sojeAdmPinOv") && !$("sojeAdmPinOv").hidden) closePin();
       else if ($("sojeAdmOv") && !$("sojeAdmOv").hidden) closePanel();
     });
+    /* 2026-12-27 — 푸터 브랜드·상호 문구 5회 연속 탭(2.5초 이내) → 관리자 PIN */
+    var taps = [], TAP_NEED = 5, TAP_MS = 2500;
+    function onTap(){
+      var t = Date.now();
+      taps.push(t);
+      taps = taps.filter(function(x){ return t - x <= TAP_MS; });
+      if (taps.length >= TAP_NEED){ taps = []; openPin(); }
+    }
+    var tgs = document.querySelectorAll("footer .fbrand, footer .fline");
+    for (var ti = 0; ti < tgs.length; ti++) tgs[ti].addEventListener("click", onTap);
     var ses = false;
     try { ses = sessionStorage.getItem(ADM_SS) === "1"; } catch (e){}
     if (ses) unlock(false);

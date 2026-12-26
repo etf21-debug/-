@@ -777,7 +777,7 @@ html.hs-printok body{display:block!important}
         <button type="button" class="tool" id="toolHood">🏘️ 동네 핫플</button>
         <button type="button" class="tool" id="toolRegions">🗺 권역별 앱</button>
         <button type="button" class="tool" id="toolCall">📞 상담·방문</button>
-        <button type="button" class="tool" id="toolAdmin">🔐 관리자</button>
+        <button type="button" class="tool" id="toolAdmin" style="display:none!important" hidden aria-hidden="true" tabindex="-1">🔐 관리자</button>
       </div>
     </section>
 
@@ -849,7 +849,7 @@ html.hs-printok body{display:block!important}
     <button type="button" class="bn" data-nav="cmp"><i>⚖️</i>비교함</button>
     <button type="button" class="bn" data-nav="short"><i>🎬</i>쇼츠</button>
     <button type="button" class="bn" data-nav="call"><i>📞</i>상담</button>
-    <button type="button" class="bn" data-nav="admin"><i>🔐</i>관리자</button>
+    <button type="button" class="bn" data-nav="admin" style="display:none!important" hidden aria-hidden="true" tabindex="-1"><i>🔐</i>관리자</button>
   </div>
 </nav>
 
@@ -5271,6 +5271,18 @@ function bindApp(){
   $("#toolCall").onclick = openContact;
   if ($("#toolPoint")) $("#toolPoint").onclick = function(){ openPointShop(); };
   $("#toolAdmin").onclick = openAdmin;
+  /* 2026-12-27 — 푸터 사무소명(저작권 문구) 5회 연속 탭(2.5초 이내) → 관리자 PIN (화면 노출 버튼 0) */
+  (function(){
+    var taps = [], TAP_NEED = 5, TAP_MS = 2500;
+    var ft = document.querySelector("footer .f-row b") || document.querySelector("footer .f-row");
+    if (!ft) return;
+    ft.addEventListener("click", function(){
+      var t = Date.now();
+      taps.push(t);
+      taps = taps.filter(function(x){ return t - x <= TAP_MS; });
+      if (taps.length >= TAP_NEED){ taps = []; openAdmin(); }
+    });
+  })();
   aiBind();
   $$(".bn").forEach(function(b){
     b.onclick = function(){

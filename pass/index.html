@@ -1971,8 +1971,7 @@ function footerHTML(opt){
     '<div class="footer-links"><a class="footer-link" href="./mock.html">📝 2027 과목별 실전모의고사 10회</a><a class="footer-link" href="./units.html">📚 단원별 문제풀이</a><a class="footer-link" href="./mock2.html">🔥 2편 고난도 모의고사 10회</a><a class="footer-link" href="./mnemonics.html">🧠 핵심 암기장</a><a class="footer-link" href="./blank.html">🧩 빈칸 암기노트</a><a class="footer-link" href="./predict.html">🎯 2027 출제 확률 예측</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a></div>'+
     '<div class="footer-src"><b>출처</b> · '+esc(src.exam || '한국산업인력공단(Q-Net) 제37회 공인중개사 시험 공개 기출문제')+' · '+esc(src.answer || '최종정답')+'<br>'+esc(src.license || '공공누리 제1유형(출처표시)')+' 이용. '+esc(src.note || '해설과 개정법령 정리는 왕교수가 작성했으며 한국산업인력공단과 무관합니다.')+'</div>'+
     '<div class="footer-copy">© 2026 wangpro.kr/pass · 제'+round+'회 기준 · 개정법령 확인일 2026.12.20</div>'+
-    '<!-- 🔑 관리자 모드 진입 (2026-12-25) — PIN 확인 후 고객관리·유료 콘텐츠 열기 -->'+
-    '<div class="footer-adm"><button type="button" class="admkey" data-passadm="open"'+(window.PASS_ADMIN_ON?' on':'')+(opt&&opt.home?' id="passAdmBtn"':'')+' aria-label="관리자 모드 열기 — 고객관리 · 유료 콘텐츠 열기" title="관리자 모드">🔑 관리자</button></div></footer>';
+    '</footer>';
 }
 
 /* ============ HOME ============ */
@@ -4716,7 +4715,18 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
       else if ($("passAdmOv") && !$("passAdmOv").hidden) closePanel();
     });
 
-    /* 푸터 🔑 관리자 버튼 · 고객 수강 코드 바 — 화면 재렌더(renderHome)에도 살아있도록 문서 위임 */
+    /* 2026-12-27 — 푸터 저작권 문구(© 2026 wangpro.kr/pass …) 5회 연속 탭(2.5초 이내) → 관리자 PIN 모달 (화면 노출 버튼 0) */
+    var copyTaps = [], COPY_TAP_NEED = 5, COPY_TAP_MS = 2500;
+    document.addEventListener("click", function(e){
+      var tc = e.target && e.target.closest ? e.target.closest(".footer-copy") : null;
+      if (!tc) return;
+      var nowT = Date.now();
+      copyTaps.push(nowT);
+      copyTaps = copyTaps.filter(function(x){ return nowT - x <= COPY_TAP_MS; });
+      if (copyTaps.length >= COPY_TAP_NEED){ copyTaps = []; openPin(); }
+    });
+
+    /* 고객 수강 코드 바 — 화면 재렌더(renderHome)에도 살아있도록 문서 위임 */
     document.addEventListener("click", function(e){
       var t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
