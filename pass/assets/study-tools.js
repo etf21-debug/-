@@ -300,6 +300,18 @@
     var dk = $('[data-pst-dock="dark"]', DOCK);
     if (dk) dk.classList.toggle('on', !!SET.dark);
   }
+  /* 홈 화면 전용: 떠 있는 도구 바를 홈의 빈 자리(#homeToolsSlot)로 내려 배너·타일을 가리지 않게 한다.
+     slot 이 null 이면 다시 화면 하단에 떠 있는 원래 도구 바로 돌아온다. */
+  function setHomeSlot(slot) {
+    if (!DOCK) buildDock();
+    if (slot) {
+      if (DOCK.parentNode !== slot) slot.appendChild(DOCK);
+      DOCK.classList.add('in-flow');
+    } else if (DOCK.classList.contains('in-flow')) {
+      DOCK.classList.remove('in-flow');
+      if (DOCK.parentNode !== document.body) document.body.appendChild(DOCK);
+    }
+  }
 
   /* ================= 5) 시트(모달) ================= */
   var MASK = null, SHEET = null;   // SHEET={kind, extra}
@@ -1123,6 +1135,7 @@
     openSearch: function () { openSheet('search'); },
     openBoard: function () { openSheet('board'); },
     toggleDark: function () { SET.dark = !SET.dark; saveSet(); applyGlobalClasses(); paintDock(); },
+    setHomeSlot: setHomeSlot,
     setPool: setPool,
     clearPool: function () { POOL = null; },
     openQuestion: function (qid) { openPlayer([qid], 'review', '해설 보기', true); },

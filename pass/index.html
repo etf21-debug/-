@@ -1208,6 +1208,46 @@ body[data-exam="2"] #home-quick .qsubj[data-part="2"]{outline:2px solid var(--go
   .tile-sub{font-size:10.5px}
 }
 
+/* ---------- 📚 15개년 기출문제 과목별 바로 풀기 배너 (2026-12-26 · 딥 에메랄드 × 샴페인 골드 · 2×3) ---------- */
+.pstb{position:relative;overflow:hidden;margin-top:8px;border-radius:18px;padding:8px 9px 9px;color:#f4fbf8;background:linear-gradient(150deg,#05201c 0%,#0a2f27 48%,#12503f 100%);border:1px solid rgba(212,175,55,.45);box-shadow:0 12px 28px rgba(5,32,28,.16)}
+.pstb::before{content:"";position:absolute;width:180px;height:180px;right:-70px;top:-80px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.22),rgba(212,175,55,0) 68%);pointer-events:none}
+.pstb > *{position:relative;z-index:1}
+.pstb-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 2px 6px}
+.pstb-title{margin:0;font-size:12.4px;font-weight:900;letter-spacing:-.02em;color:#f7e2ae;line-height:1.3;word-break:keep-all}
+.pstb-total{flex:0 0 auto;font-size:9.8px;font-weight:900;color:#221b00;background:linear-gradient(145deg,#fbeaad,#d4af37);border-radius:999px;padding:3px 7px;line-height:1.2;white-space:nowrap}
+.pstb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pstb-btn{position:relative;appearance:none;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:7px;min-width:0;min-height:44px;padding:5px 7px;border-radius:12px;border:1.5px solid rgba(212,175,55,.5);background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.035));color:#fff7dc;text-align:left;transition:opacity .15s ease,filter .15s ease,border-color .15s ease,background .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
+.pstb-btn:hover{background:rgba(212,175,55,.20);border-color:rgba(247,226,174,.9)}
+.pstb-btn:active{transform:scale(.985)}
+.pstb-btn:focus-visible{outline:2px solid #fff4d2;outline-offset:2px}
+.pstb-ico{flex:0 0 28px;width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;background:linear-gradient(145deg,#fbeaad,#d4af37 62%,#c9a24b);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.pstb-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pstb-nm{display:block;font-size:11.8px;font-weight:900;letter-spacing:-.035em;line-height:1.22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pstb-meta{display:block;font-size:9.6px;font-weight:800;color:#cfe0d8;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+.pstb-go{flex:0 0 auto;font-size:14px;font-weight:900;line-height:1;color:#f7e2ae}
+/* 1차/2차 집중 버튼과 연동 — 고른 차수만 골드 강조, 반대 차수는 흐리게 */
+body[data-exam="1"] .pstb-btn[data-exam="2"],
+body[data-exam="2"] .pstb-btn[data-exam="1"]{opacity:.32;filter:saturate(.5)}
+body[data-exam="1"] .pstb-btn[data-exam="1"],
+body[data-exam="2"] .pstb-btn[data-exam="2"]{border-color:#f7e2ae;background:linear-gradient(145deg,rgba(212,175,55,.34),rgba(212,175,55,.14));box-shadow:0 0 0 1.5px rgba(247,226,174,.55)}
+@media (max-width:370px){
+  .pstb{padding:7px 8px 8px}
+  .pstb-title{font-size:11.5px}
+  .pstb-nm{font-size:10.7px}
+  .pstb-meta{font-size:9px}
+  .pstb-ico{flex-basis:25px;width:25px;height:25px;font-size:13.5px}
+  .pstb-btn{gap:5px;padding:5px 6px;min-height:42px}
+}
+@media (min-width:720px){
+  .pstb-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .pstb-title{font-size:14px}
+  .pstb-nm{font-size:13px}
+  .pstb-meta{font-size:10.5px}
+}
+/* 홈 화면 전용 인플로우 학습 도구 자리 — 떠 있는 도구 바가 배너·타일을 가리지 않도록 홈에서는 이 자리로 내려둔다 */
+.home-tools-slot{display:block;margin-top:6px}
+.home-tools-slot:empty{display:none}
+
 /* ---------- 📄 상세 화면 (dvbar sticky + dv-*) ---------- */
 .dvbar{position:sticky;top:var(--topdock-h,78px);z-index:36;display:flex;align-items:center;gap:8px;margin:0 12px 10px;padding:7px 8px;border-radius:14px;background:rgba(255,253,247,.97);border:1px solid var(--gold-line);box-shadow:0 6px 18px rgba(8,41,35,.10);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .dvback{flex:0 0 auto;appearance:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:900;color:#221b00;background:linear-gradient(145deg,#f7e2ae,#d4af37);border:1.5px solid var(--gold-2);border-radius:999px;padding:8px 12px;line-height:1.2;white-space:nowrap}
@@ -1309,8 +1349,8 @@ body[data-exam="2"] #home-quick .qsubj[data-part="2"]{outline:2px solid var(--go
 <link rel="stylesheet" href="assets/pass-shield.css?v=passshield1226a">
 <script src="assets/pass-shield.js?v=passshield1226a"></script>
 <!-- ⚙️ 학습 설정 7종 · 🎯 풀이 모드 13종 · 🔎 검색 · 📝 메모 · 🌙 다크 (2026-12-24) -->
-<link rel="stylesheet" href="assets/study-tools.css?v=studytools1226a">
-<script src="assets/study-tools.js?v=studytools1226a" defer></script>
+<link rel="stylesheet" href="assets/study-tools.css?v=studytools1226b">
+<script src="assets/study-tools.js?v=studytools1226b" defer></script>
 <script src="assets/result-bar.js?v=resbar1226a" defer></script>
 <link rel="stylesheet" href="/assets/brand-ai-chip.css?v=20261226a">
 </head>
@@ -1601,6 +1641,7 @@ function applyHomeState(){
   const bt = $('#brandTitle');
   if(bt) bt.innerHTML = TRACK === 'appraiser' ? '기출 PASS <b>감정평가사</b>' : '기출 PASS <b>공인중개사</b>';
   applyExamUI();
+  homeDockSync();
 }
 function setViewHash(hash){ try{ history.replaceState(null, '', location.pathname + location.search + (hash || '')); }catch(e){} }
 function pushViewHash(hash){ try{ history.pushState({ pv: hash || '' }, '', location.pathname + location.search + (hash || '')); }catch(e){ try{ if(hash) location.hash = hash; }catch(e2){} } }
@@ -1833,6 +1874,7 @@ function showScreen(name){
   $$('.screen').forEach(el => el.classList.toggle('active', el.id === 'screen-'+name));
   document.body.classList.toggle('with-nav', name === 'home' || name === 'wrong');
   updateNav();
+  if(typeof homeDockSync === 'function') homeDockSync();
   if(name !== 'result' && name !== 'wrong'){ /* keep scroll handling to callers */ }
   window.scrollTo(0, 0);
 }
@@ -2071,6 +2113,87 @@ function shortsSectionHTML(){
     '<div class="psh-note">※ 영상은 유튜브 @etf21TV의 <b>📚 공인중개사 자격증 · 기출 PASS</b> 재생목록에 공개 업로드된 쇼츠입니다.</div>' +
     '</section>';
 }
+/* ============ 📚 15개년 기출문제 과목별 바로 풀기 배너 (2026-12-26) ============
+   · 홈 진초록 히어로 박스 바로 아래 ~ 2×4 소형 타일 바로 위
+   · 6과목 = 1차 2과목(부동산학개론 · 민법 및 민사특별법) + 2차 4과목(공인중개사법령 · 부동산공법 · 부동산공시법령 · 부동산세법)
+   · 문항 수는 추정값이 아니라 데이터에서 그대로 계산합니다.
+     - 부동산학개론·민법·중개사법·공법 = 회차별 subject.count(40) × 전체 회차 수(15) = 600
+     - 부동산공시법령·부동산세법 = 데이터에는 한 과목(registry, 회차별 40문항)으로 묶여 있어
+       회차별 문항번호 1~24(지적·등기=공시법령) / 25~40(지방세·국세=세법)으로 나누며
+      15개 회차 모두 같은 경계입니다 → 공시법령 24×15=360 · 세법 16×15=240 (합 3,000)
+   · 배너를 누르면 그 과목 기출 풀이(바로 채점)가 곧바로 열립니다(현재 회차 기준). */
+const PAST_SUBJECTS = [
+  { key:'realty',    part:'1', ico:'📘', name:'부동산학개론' },
+  { key:'civil',     part:'1', ico:'⚖️', name:'민법 및 민사특별법' },
+  { key:'broker',    part:'2', ico:'📋', name:'공인중개사법령' },
+  { key:'publiclaw', part:'2', ico:'🏗️', name:'부동산공법' },
+  { key:'registry',  part:'2', ico:'🗺️', name:'부동산공시법령', seg:'gis' },
+  { key:'registry',  part:'2', ico:'💰', name:'부동산세법', seg:'tax' }
+];
+const PAST_REG_BOUND = 24;   /* 회차별 registry 문항 중 1~24 = 공시법령, 25~40 = 세법 */
+function pastSubjectData(){
+  const ex = DB.exam; if(!ex) return null;
+  const rounds = (DB.exams && DB.exams.rounds) ? DB.exams.rounds.filter(r => r.available !== false).length : 0;
+  if(!rounds) return null;
+  const per = {};
+  ['realty','civil','broker','publiclaw'].forEach(id => {
+    const S = (ex.subjects || []).find(x => x.id === id);
+    per[id] = S ? (S.count || 0) * rounds : 0;
+  });
+  const regs = (ex.questions || []).filter(q => q.subject === 'registry');
+  per.gis = regs.filter(q => q.subjectNo <= PAST_REG_BOUND).length * rounds;
+  per.tax = regs.filter(q => q.subjectNo > PAST_REG_BOUND).length * rounds;
+  const total = PAST_SUBJECTS.reduce((a, s) => a + (per[s.seg || s.key] || 0), 0);
+  return { rounds: rounds, per: per, total: total, round: ex.round };
+}
+function pastBannersHTML(){
+  if(TRACK !== 'broker') return '';
+  const d = pastSubjectData(); if(!d) return '';
+  const fmt = n => Number(n || 0).toLocaleString('ko-KR');
+  const items = PAST_SUBJECTS.map(s => {
+    const cnt = d.per[s.seg || s.key] || 0;
+    return '<button type="button" class="pstb-btn" data-exam="' + s.part + '" data-past-subject="' + s.key + '"' + (s.seg ? ' data-past-seg="' + s.seg + '"' : '') +
+      ' aria-label="' + s.name + ' 15개년 ' + fmt(cnt) + '문항 — 누르면 바로 기출 풀이 시작">' +
+      '<span class="pstb-ico" aria-hidden="true">' + s.ico + '</span>' +
+      '<span class="pstb-tx"><b class="pstb-nm">' + s.name + '</b><small class="pstb-meta">' + s.part + '차 · ' + fmt(cnt) + '문항</small></span>' +
+      '<span class="pstb-go" aria-hidden="true">›</span></button>';
+  }).join('');
+  const focus = HOME_EXAM === '1' ? '📘 1차 2과목 강조 중' : (HOME_EXAM === '2' ? '📝 2차 4과목 강조 중' : ('총 ' + fmt(d.total) + '문항'));
+  return '<section class="pstb" id="pastBn" aria-labelledby="pastBnTitle">' +
+    '<div class="pstb-head"><h2 class="pstb-title" id="pastBnTitle"><span aria-hidden="true">📚</span> 15개년 기출문제 과목별 바로 풀기</h2><span class="pstb-total" id="pastBnFocus">' + focus + '</span></div>' +
+    '<div class="pstb-grid">' + items + '</div>' +
+  '</section>';
+}
+function startPastSubject(subjectId, seg){
+  if(!DB.exam) return;
+  const S = subjectMeta(subjectId); if(!S) return;
+  let qs = DB.exam.questions.filter(q => q.subject === subjectId);
+  let title = S.name;
+  let subLabel = S.period + ' · ' + qs.length + '문항';
+  if(subjectId === 'registry' && seg){
+    const gis = seg !== 'tax';
+    qs = qs.filter(q => gis ? q.subjectNo <= PAST_REG_BOUND : q.subjectNo > PAST_REG_BOUND);
+    title = gis ? '부동산공시법령' : '부동산세법';
+    subLabel = S.period + ' · ' + (gis ? '지적·등기' : '지방세·국세') + ' · ' + qs.length + '문항';
+  }
+  if(!qs.length){ toast('이 과목의 기출문제를 찾지 못했어요.', 2200); return; }
+  /* 1차/2차 집중 필터가 반대 차수로 켜져 있으면 누른 과목 차수로 맞춰 둔다 */
+  const part = subjectPart(S);
+  if(HOME_EXAM && part && HOME_EXAM !== part){ HOME_EXAM = part; saveHomeExam(); }
+  SES = { mode:'study', source:'past', subjectId:subjectId, title:title, subtitle:subLabel,
+    qs:qs, picks:new Array(qs.length).fill(0), revealed:new Array(qs.length).fill(false), idx:0, done:false };
+  if(window.PassStudyTools) PassStudyTools.setPool(qs.map(q => q.id), '제' + DB.exam.round + '회 ' + title);
+  initSessionClock(SES, qs.length * RECOMMEND_SEC);
+  showScreen('study'); renderStudy(); window.scrollTo(0, 0); startSessionTimer();
+  toast('📚 ' + title + ' · 제' + DB.exam.round + '회 ' + qs.length + '문항 바로 풀이', 2200);
+}
+/* 홈에서는 떠 있는 학습 도구 바(#pstDock)를 새 배너·타일 아래 빈 자리로 내려 겹침 0px */
+function homeDockSync(){
+  if(!(window.PassStudyTools && PassStudyTools.setHomeSlot)) return;
+  const slot = (SCREEN === 'home' && !CUR_VIEW) ? $('#homeToolsSlot') : null;
+  PassStudyTools.setHomeSlot(slot && slot.isConnected ? slot : null);
+}
+
 /* ============ 🏠 첫 화면 (초단순) + 📄 상세 화면 (2026-12-26) ============ */
 function homeViewHTML(){
   const broker = TRACK === 'broker';
@@ -2414,7 +2537,9 @@ function renderHome(preserve){
   if(!DB.exam){ return; }
   ensureDaily();
   body.innerHTML =
-    '<div id="homeView" class="home">' + homeViewHTML() + homeTilesHTML() + '</div>' +
+    '<div id="homeView" class="home">' + homeViewHTML() + pastBannersHTML() + homeTilesHTML() +
+      '<div id="homeToolsSlot" class="home-tools-slot" aria-label="학습 도구 — 설정·출제·검색·모아·다크"></div>' +
+    '</div>' +
     detailViewHTML() +
     '<section class="section" id="home-funnel">' + funnelHTML(false) + '</section>' +
     passSeriesHubHTML() +
@@ -2427,6 +2552,8 @@ function renderHome(preserve){
 function onHomeClick(e){
   const zoom = e.target.closest('[data-zoom]');
   if(zoom){ e.preventDefault(); openLightbox(zoom.getAttribute('data-zoom')); return; }
+  const pb = e.target.closest('[data-past-subject]');
+  if(pb){ e.preventDefault(); startPastSubject(pb.getAttribute('data-past-subject'), pb.getAttribute('data-past-seg') || ''); return; }
   const vbtn = e.target.closest('[data-view]');
   if(vbtn){ e.preventDefault(); openView(vbtn.getAttribute('data-view'), { push: true }); return; }
   const hb = e.target.closest('[data-home-exam]');
