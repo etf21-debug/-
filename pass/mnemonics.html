@@ -218,6 +218,22 @@ a.top-chip.passtalk-mini{margin-left:auto;background:linear-gradient(135deg,#F8E
   .funnel{display:grid;grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ══════════ 📋 환불·청약철회 규정 (2026-12-28) — 결제 계좌 안내 아래 요약 + 푸터 접이식 ══════════ */
+.refund-notice{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);font-size:10.5px;font-weight:700;line-height:1.6;color:#c9d9d2;word-break:keep-all;position:relative;z-index:1}
+.refund-notice.light{background:#FFF8E6;border-color:rgba(184,138,30,.45);color:#5b4a1c}
+.refund-notice .refund-link{color:#f3d98c;font-weight:900;text-decoration:underline;text-underline-offset:2px}
+.refund-notice.light .refund-link{color:#8a5a00}
+.refund-fold{margin-top:14px;border-radius:14px;border:1px dashed rgba(212,175,55,.55);background:rgba(255,255,255,.06);padding:0 11px;position:relative;z-index:1}
+.refund-fold summary{cursor:pointer;list-style:none;padding:11px 0;font-size:12.5px;font-weight:900;color:#fff4d2;line-height:1.35;word-break:keep-all}
+.refund-fold summary::-webkit-details-marker{display:none}
+.refund-fold summary::before{content:"▸ ";color:var(--gold)}
+.refund-fold[open] summary::before{content:"▾ "}
+.refund-fold summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+.refund-in{padding:0 0 11px}
+.refund-list{margin:0;padding-left:18px;font-size:11.5px;line-height:1.7;color:#d5e4de;word-break:keep-all}
+.refund-list li{margin:0 0 5px;padding-left:2px}
+.refund-list li:last-child{margin-bottom:0}
+.refund-list b{color:#e9d8a5;font-weight:800}
 </style>
 <!-- 🛡️ 기출 PASS 공용 보안 가드 (2026-12-24) — 복사·드래그·단축키 차단, 공식 [복사] 버튼 정상 허용, 인쇄 워터마크 -->
 <link rel="stylesheet" href="assets/pass-shield.css?v=passshield1224">
@@ -341,8 +357,21 @@ a.top-chip.passtalk-mini{margin-left:auto;background:linear-gradient(135deg,#F8E
         <span class="supbn-holder">예금주 유옥</span>
         <button type="button" class="supbn-btn" data-sup-copy="110-554-361994" data-copy-msg="📋 신한은행 110-554-361994 계좌번호를 복사했어요!">📋 계좌번호 복사</button>
       </div>
-      <p class="supbn-note">※ 정식 유료 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>
+      <p class="supbn-note">※ 정식 유료 결제·이용약관은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>
+      <p class="refund-notice">결제 전 <a class="refund-link" href="#refundPolicy">환불·청약철회 규정</a>을 확인해 주세요. 무료 체험 제공 후 PDF 발송·열람 또는 이용권 오픈 개시 시 청약철회가 제한됩니다.</p>
     </section>
+    <details class="refund-fold" id="refundPolicy">
+      <summary>📋 환불·청약철회 규정</summary>
+      <div class="refund-in"><ol class="refund-list">
+        <li><b>적용 대상</b> — PDF 전자책·모의고사·시즌권 등 유료 디지털 콘텐츠(수동 계좌이체 1회 결제)</li>
+        <li><b>무료 체험 안내</b> — 결제 전 앱 내 무료 체험(기출·빈칸 암기노트·용어 사전 등)으로 구성과 품질을 미리 확인하실 수 있습니다. (전자상거래법 제17조 제6항 · 시행령 제21조의2)</li>
+        <li><b>전액 환불(청약철회)</b> — 입금 확인 후에도 PDF 파일 발송·다운로드·열람 또는 유료 이용권 오픈이 개시되기 전에는 결제일(입금일)로부터 7일 이내에 전액 환불됩니다.</li>
+        <li><b>청약철회 제한</b> — 디지털 콘텐츠 특성상 PDF 파일 발송·다운로드·열람 또는 유료 이용권 오픈이 개시된 이후에는 원칙적으로 환불이 제한됩니다. (단, 가분적 서비스 중 아직 제공이 개시되지 않은 부분은 제외)</li>
+        <li><b>오류·불일치 예외</b> — 표시·광고 내용과 다르거나 파일 손상·누락 등 하자가 있는 경우, 공급받은 날로부터 3개월 이내(그 사실을 안 날로부터 30일 이내)에 교환·수정 또는 환불을 요청하실 수 있습니다.</li>
+        <li><b>환불 신청 및 처리</b> — casok@naver.com 으로 신청(입금자명·결제 항목·환불 계좌 기재) → 확인 후 3영업일 이내 원입금 계좌로 환불(수수료 없음).</li>
+        <li><b>플랫폼 구매 건</b> — 유페이퍼·부크크·크몽·네이버 프리미엄콘텐츠 등 외부 플랫폼에서 구매한 상품은 해당 플랫폼의 환불 규정이 우선 적용됩니다.</li>
+      </ol></div>
+    </details>
     <div class="footer-links">
       <a class="footer-link" href="https://wangpro.kr/pass/">📝 기출앱</a>
       <a class="footer-link" href="https://wangpro.kr/119/">⚖️ 중개사 안심 365</a>
@@ -748,6 +777,17 @@ a.top-chip.passtalk-mini{margin-left:auto;background:linear-gradient(135deg,#F8E
     var fail = function(){ supToast("복사가 안 되면 길게 눌러 직접 복사해 주세요."); };
     if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(ok, function(){ fallbackCopy(txt, ok, fail); }); }
     else fallbackCopy(txt, ok, fail);
+  });
+  /* 📋 환불·청약철회 규정 (2026-12-28) — 결제 전 안내 링크 → 푸터 접이식 열고 이동 */
+  document.addEventListener("click", function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href="#refundPolicy"]') : null;
+    if (!a) return;
+    ev.preventDefault();
+    var d = document.getElementById("refundPolicy");
+    if (d) {
+      if (d.tagName === "DETAILS") d.open = true;
+      try { d.scrollIntoView({behavior:"smooth", block:"center"}); } catch (e) { d.scrollIntoView(); }
+    }
   });
 })();
 </script>
