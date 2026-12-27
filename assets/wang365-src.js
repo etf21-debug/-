@@ -1,7 +1,9 @@
 /*!
- * 📊 wang365 유입 채널 자동 추적 (WANG365_SRC) — /assets/wang365-src.js · 2026-12-26
+ * 📊 wang365 유입 채널 자동 추적 (WANG365_SRC) — /assets/wang365-src.js · 2026-12-26 · 2026-12-27 채널 확장
  * ---------------------------------------------------------------------------
- * · 주소의 ?src=daangn|yt|band|kakao|qr|blog|direct (또는 ?utm_source=) 를 감지해
+ * · 주소의 ?src=daangn|yt|band|kakao|tt|ev14|pk|qr|blog|direct (또는 ?utm_source=) 를 감지해
+ *   · 별칭 → 채널 : dg·danggeun → daangn · tiktok → tt · bd → band · pickle → pk · ev-14 → ev14
+ *   · ev14 = 2주 무료 이벤트(2026-12-28~2027-01-10) · tt = 틱톡 · pk = 피클 비서
  *   sessionStorage `wang365.src.s.v1` (이번 탭 세션) + localStorage `wang365.src.v1` (이 기기 · 30일 유효)에 기록
  * · localStorage 구조 : { v:1, days:30, first:{src,at}, last:{src,at}, counts:{채널:횟수}, updated:시각 }
  *   - first = 최초 유입 (30일 동안 첫 값 유지) · last = 최근 유입
@@ -9,7 +11,7 @@
  *   - updated 로부터 30일이 지나면 만료 → 다음 ?src= 접속 때 새로 시작
  * · 순수 클라이언트 JS · 외부 분석 스크립트(GA4 등) 없음 · 외부 서버 전송 0건 · 쿠키 0
  *   (설문 제출 등 기존 폼이 이미 보내는 요청에 값이 함께 실릴 때만 서버로 전달됩니다)
- * · 사용법 : <script src="/assets/wang365-src.js?v=20261226"></script>  → window.WANG365_SRC
+ * · 사용법 : <script src="/assets/wang365-src.js?v=20261227"></script>  → window.WANG365_SRC
  *   · state() 현재 기기 기록 · current() 지금 유입 채널 · groups()/line() 요약 · link(채널) 홍보 링크 · reset() 초기화
  *   · mount(카드요소, {base}) → 관리자 모달 안 카드 페인트 + 복사/초기화 버튼 연결
  *   · 관리자 카드 마크업은 각 앱이 그린다 (관리자 모달 안 · 일반 방문자 화면 미노출)
@@ -29,8 +31,12 @@
     { id: "qr",     label: "QR",     ico: "📱" },
     { id: "blog",   label: "블로그", ico: "📝" },
     { id: "direct", label: "직접",   ico: "🔗" },
+    { id: "tt",     label: "틱톡",   ico: "🎵" },
+    { id: "ev14",   label: "2주 무료 이벤트", ico: "🎁" },
+    { id: "pk",     label: "피클 비서", ico: "🥒" },
     { id: "etc",    label: "기타",   ico: "🔗" }
   ];
+  var GROUP_IDS = ["daangn", "yt", "band", "kakao", "tt", "ev14", "pk"];
   var CHID = {};
   for (var ci = 0; ci < CH.length; ci++) CHID[CH[ci].id] = CH[ci];
 
@@ -39,14 +45,17 @@
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
   function num(x){ x = Number(x); return (isFinite(x) && x > 0) ? Math.floor(x) : 0; }
 
-  /* ── 채널 이름 정규화 : ?src= · ?utm_source= 값 → daangn | yt | band | kakao | qr | blog | direct | etc ── */
+  /* ── 채널 이름 정규화 : ?src= · ?utm_source= 값 → daangn | yt | band | kakao | tt | ev14 | pk | qr | blog | direct | etc ── */
   function norm(v){
     var s = String(v == null ? "" : v).trim().toLowerCase();
     if (!s) return "";
-    if (/daangn|karrot|carrot|당근/.test(s)) return "daangn";
+    if (s === "dg" || /daangn|danggeun|karrot|carrot|당근/.test(s)) return "daangn";
+    if (s === "tt" || /tiktok|틱톡/.test(s)) return "tt";
     if (s === "yt" || /youtube|youtu\.be|유튜브/.test(s)) return "yt";
-    if (/band|밴드/.test(s)) return "band";
+    if (s === "bd" || /band|밴드/.test(s)) return "band";
     if (/kakao|카톡|카카오/.test(s)) return "kakao";
+    if (s === "pk" || /pickle|피클/.test(s)) return "pk";
+    if (/^ev[-_]?14$|^event[-_]?14$|2주\s*무료|무료\s*이벤트|free[-_ ]?event/.test(s)) return "ev14";
     if (s === "qr" || /qrcode|qr[-_ ]?code|큐알/.test(s)) return "qr";
     if (/blog|블로그|^naver/.test(s)) return "blog";
     if (/^(direct|directly|직접)/.test(s)) return "direct";
@@ -109,6 +118,7 @@
       var mine = String(location.hostname || "").toLowerCase().replace(/^www\./, "");
       if (!h || h === mine) return "";
       if (/daangn|karrot/.test(h)) return "daangn";
+      if (/(^|\.)tiktok\.com$|tiktok/.test(h)) return "tt";
       if (/(^|\.)band\.us$|bandapp/.test(h)) return "band";
       if (/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(h)) return "yt";
       if (/(^|\.)kakao\.com$|kakaotalk/.test(h)) return "kakao";
@@ -155,18 +165,17 @@
     try { sessionStorage.removeItem(SKEY); } catch(e){}
   }
 
-  /* ── 관리자 카드용 요약 (당근 · 유튜브 · 밴드 · 카톡 · 기타) ── */
+  /* ── 관리자 카드용 요약 (당근 · 유튜브 · 밴드 · 카톡 · 틱톡 · 2주 무료 이벤트 · 피클 비서 · 기타) ── */
   function groups(st){
     st = st || state();
-    var c = st.counts || {}, other = 0, k;
-    for (k in c){ if (has(c, k) && k !== "daangn" && k !== "yt" && k !== "band" && k !== "kakao") other += num(c[k]); }
-    return [
-      { id: "daangn", label: "당근",   ico: "🥕", n: num(c.daangn) },
-      { id: "yt",     label: "유튜브", ico: "▶️", n: num(c.yt) },
-      { id: "band",   label: "밴드",   ico: "🟢", n: num(c.band) },
-      { id: "kakao",  label: "카톡",   ico: "💬", n: num(c.kakao) },
-      { id: "other",  label: "기타",   ico: "🔗", n: other }
-    ];
+    var c = st.counts || {}, other = 0, k, out = [], i;
+    for (i = 0; i < GROUP_IDS.length; i++){
+      var gid = GROUP_IDS[i], gch = CHID[gid];
+      out.push({ id: gid, label: gch.label, ico: gch.ico, n: num(c[gid]) });
+    }
+    for (k in c){ if (has(c, k) && GROUP_IDS.indexOf(k) === -1) other += num(c[k]); }
+    out.push({ id: "other", label: "기타", ico: "🔗", n: other });
+    return out;
   }
   function line(st){
     var g = groups(st), a = [];
