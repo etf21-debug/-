@@ -2179,6 +2179,9 @@ header.topbar#jmTopbar .top-call{padding:8px 12px;font-size:13.5px;min-height:36
 .jmtile i{font-style:normal;font-size:10.3px;font-weight:700;color:#B9CCC4;letter-spacing:-.2px;line-height:1.3}
 .jmtile.t-bid{background:linear-gradient(150deg,#F7E3A0,#D4AF37 62%,#C09522);border-color:#8A6A1E;color:#08231D}
 .jmtile.t-bid b{color:#08231D}.jmtile.t-bid i{color:#4A3A12}
+/* 🏠 전체 매물 찾기 — '여수 매물' 섹션 바로 위 전체 폭 배너 (2026-12-27 · .jm-hszb 다크 에메랄드+골드 스타일 재사용) */
+.jm-qwrap.jm-allwrap{margin:2px 0 2px}
+.jm-allb{min-height:58px}
 .jmhero-bidnote{margin:6px 0 0;padding:6px 9px;border-radius:11px;background:#FFF9E3;border:1px solid #E3C46E;color:#5B4A14;font-size:11px;font-weight:700;line-height:1.4;letter-spacing:-.2px;word-break:keep-all}
 .jmhero-bidnote b{color:#0B3D2E;font-weight:900}
 
@@ -2316,7 +2319,7 @@ body:not(.jm-admin) #listingGrid .jmat-memo{display:none!important}
   .lcard .lprice{font-size:22px}
 }
 @media(min-width:800px){
-  .jmtiles-grid{grid-template-columns:repeat(4,1fr)}
+  .jmtiles-grid{grid-template-columns:1fr 1fr}
   .soje-title{font-size:17px}
 }
 @media print{.soje-top,.jmhero,.jmtiles,.jm-area-wrap,#jmSimpleBar{display:none!important}}
@@ -2388,8 +2391,6 @@ body:not(.jm-admin) #listingGrid .jmat-memo{display:none!important}
     <div class="jmtiles-grid">
       <button type="button" class="jmtile t-top5" id="tileTop5" aria-label="마피·급매 TOP 5 보기"><em>📉</em><b>마피·급매 TOP 5</b><i>최대 마피 우선</i></button>
       <button type="button" class="jmtile t-bid" id="tileBid" aria-label="희망 매수가 제시 — 내 희망가로 협의 중개"><em>💰</em><b>희망 매수가 제시</b><i>내 희망가로 협의·중개</i></button>
-      <button type="button" class="jmtile t-hs" id="tileHsz" aria-label="힐스테이트 시세판 열기"><em>🏢</em><b>힐스테이트 시세판</b><i>단지·동별 시세표</i></button>
-      <button type="button" class="jmtile t-all" id="tileAll" aria-label="전체 매물 찾기 — 매매·전세·월세"><em>🏠</em><b>전체 매물 찾기</b><i>매매·전세·월세</i></button>
     </div>
     <p class="jmhero-bidnote">💡 <b>네이버부동산·당근 등 다른 곳 관심 매물도</b> 매물 정보 + 희망 매수가만 제시하면 <b>협의·중개!</b></p>
   </div>
@@ -2398,7 +2399,7 @@ body:not(.jm-admin) #listingGrid .jmat-memo{display:none!important}
 <script>window.JM_SIMPLE_CFG = {"tel":"01030668574","telText":"010-3066-8574","rep":"육미진"};</script>
 <script id="jmSimpleHomeJs">
 /* ══════════ 🌹 장미부동산 초단순 첫 화면 — 매물 주인공 · 고객 주인공 (JMS_SIMPLE · 2026-12-27) ══════════
-   · 2×2 버튼 : 📉 마피·급매 TOP 5 · 💰 희망 매수가 제시 · 🏢 힐스테이트 시세판 · 🏠 전체 매물 찾기
+   · 1×2 버튼 : 📉 마피·급매 TOP 5 · 💰 희망 매수가 제시 (2026-12-27 : 🏢 힐스테이트 시세판 타일 삭제 — #jmHszBanner 강조 배너가 대신) · 🏠 전체 매물 찾기는 '여수 매물' 섹션 헤더 바로 위 전체 폭 배너(#jmAllBanner)로 이동
    · 하단 고정 1줄 : 📞 전화 상담 · 💰 매수가 제시 · 💬 문자
    · TOP 5 = 마피(마이너스 프리미엄) 큰 순 3건 + 장미 추천 급매 2건 — 본문·필드 프리미엄 불일치 의심 매물은 제외
    · 기능 삭제 0건 — 모든 기존 기능은 더보기(#moreDetails) 안에서 그대로 동작 */
@@ -2742,6 +2743,17 @@ body:not(.jm-admin) #listingGrid .jmat-memo{display:none!important}
     <button type="button" class="jm-mb" id="jmbCalc" data-jmb-sec="tools" aria-controls="moreDetails"><em aria-hidden="true">🧮</em><b>계산기</b><i>취득세·대출·수익률</i></button>
   </div>
 </div>
+  <!-- ⑤-1 전체 매물 찾기 — 2026-12-27 사용자 지시 : 상단 타일 → '🏠 여수 매물' 섹션 헤더 바로 위 전체 폭 배너로 이동 -->
+  <div class="jm-qwrap jm-allwrap" id="jmAllBanner">
+    <button type="button" class="jm-hszb jm-allb" id="tileAll" aria-label="전체 매물 찾기 — 매매·전세·월세">
+      <span class="jm-hszb-ico" aria-hidden="true">🏠</span>
+      <span class="jm-hszb-tx">
+        <b>전체 매물 찾기</b>
+        <i>매매·전세·월세 <span class="jm-hszb-go">바로 보기</span></i>
+      </span>
+      <span class="jm-hszb-arrow" aria-hidden="true">›</span>
+    </button>
+  </div>
   <!-- ⑥ 1-2. 여수 추천 확인 매물 -->
   <section class="section" id="listingSec">
     <div class="sec-head">
