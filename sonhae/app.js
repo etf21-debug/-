@@ -2235,3 +2235,17 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAdm);
   else initAdm();
 })();
+
+/* ══════════ 📋 환불·청약철회 규정 (2026-12-28) — 결제 전 안내 링크 → 푸터 접이식 열고 이동 ══════════ */
+(function(){
+  function openRefund(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href="#refundPolicy"]') : null;
+    if (!a) return;
+    var d = document.getElementById('refundPolicy');
+    if (!d) return;
+    e.preventDefault();
+    if (d.tagName === 'DETAILS') d.open = true;
+    try { d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) { d.scrollIntoView(); }
+  }
+  document.addEventListener('click', openRefund);
+})();
