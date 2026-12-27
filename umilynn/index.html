@@ -8926,6 +8926,41 @@ body.umi-admin .uadm-badge{display:inline-flex}
 .obk-cmsg{min-height:14px;margin:4px 0 0;font-size:10.6px;font-weight:800;color:#0f766e;word-break:keep-all;grid-column:1 / -1}
 .obk-cmsg.err{color:#A8433C}
 @media(max-width:430px){.obk-cform{grid-template-columns:1fr}}
+
+/* ══════════ 📊 계약현황 요약 · 📒 계약 원장 (관리자 전용 · 2026-12-27) ══════════ */
+.ucl-card .obk-sub b{color:#0D3B34}
+.ucl-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+@media(min-width:520px){.ucl-grid{grid-template-columns:1fr 1fr}}
+.ucl-box{border:1px solid #E1D7BE;border-radius:11px;background:#FBF7EE;padding:8px 9px}
+.ucl-h{display:block;font-size:11px;font-weight:900;color:#4B5347;letter-spacing:-.02em}
+.ucl-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.ucl-chip{display:inline-flex;align-items:baseline;gap:3px;font-size:10.6px;font-weight:800;border-radius:8px;padding:2px 6px;border:1px solid #D8CDB2;background:#fff;color:#4B5347;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ucl-chip b{font-size:11.4px;font-weight:900;color:#0D3B34}
+.ucl-chip.top{border-color:#B8962B;background:linear-gradient(145deg,#FFF5D6,#F7E2AE);color:#5A4308}
+.ucl-chip.top b{color:#5A4308}
+.ucl-chip.type{background:#F3F7F4;border-color:#CFE0D6}
+.ucl-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.ucl-ledger{margin-top:9px;padding-top:9px;border-top:1px dashed #D8CDB2}
+.ucl-ledger[hidden]{display:none!important}
+.ucl-lhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ucl-stat{font-size:10.8px;font-weight:800;color:#5F6A62;font-variant-numeric:tabular-nums}
+.ucl-row{border:1px solid #E7DEC8;border-radius:10px;padding:7px 8px;background:#fff}
+.ucl-row.vid{border-left:4px solid #2E7D6B;background:linear-gradient(90deg,#EEF8F4,#fff 55%)}
+.ucl-row.new{border-left:4px solid #D4AF37;background:linear-gradient(90deg,#FFF8E6,#fff 55%)}
+.ucl-rtop{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.ucl-ru{font-size:12.6px;font-weight:900;color:#143A31;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ucl-tag{display:inline-block;font-size:10px;font-weight:900;border-radius:7px;padding:1px 6px;line-height:1.5;white-space:nowrap;border:1px solid transparent}
+.ucl-tag.type{background:#F1EEE4;border-color:#D8CDB2;color:#4B5347}
+.ucl-tag.team{background:#E3F3EE;border-color:#B7DCCF;color:#0F5E52}
+.ucl-tag.kind-g{background:rgba(212,175,55,.20);border-color:#D4AF37;color:#7A5B12}
+.ucl-tag.kind-j{background:#0D3B34;border-color:#0D3B34;color:#F3D878}
+.ucl-tag.date{background:#fff;border-color:#E1D7BE;color:#5F6A62}
+.ucl-tag.new{background:#FFF3C4;border-color:#D4AF37;color:#6B4E06}
+.ucl-tag.vid{background:#E3F3EE;border-color:#B7DCCF;color:#0F5E52}
+.ucl-tag.local{background:#EDE9FF;border-color:#B9B0E8;color:#3C2F87}
+.ucl-meta{margin-top:3px;font-size:10.8px;font-weight:700;color:#44514A;line-height:1.55;word-break:break-all;font-variant-numeric:tabular-nums}
+.ucl-rnote{margin-top:2px;font-size:10.4px;font-weight:700;color:#7A7568;line-height:1.5;word-break:keep-all}
+.ucl-empty{margin:2px 0 0;padding:9px 10px;border:1px dashed #D8CDB2;border-radius:10px;font-size:11.2px;font-weight:700;color:#7A7568;line-height:1.55;background:#FBF7EE}
 </style>
 
 <button type="button" class="uadm-badge" id="umiAdmBadge" aria-label="관리자 모드 열기">🔓 관리자 · 하위 그룹</button>
@@ -8968,6 +9003,35 @@ body.umi-admin .uadm-badge{display:inline-flex}
         </div>
         <p class="wsrc-msg" role="status" aria-live="polite"></p>
       </section>
+      <!-- ══════════ 📊 계약현황 요약(내부 교육용) · 📒 계약 원장 — 관리자 모달 전용 · PIN 인증 후에만 렌더 · 2026-12-27 ══════════ -->
+      <section class="obk-card ucl-card" id="umiClCard" aria-labelledby="umiClTitle">
+        <span class="obk-kicker">🔒 관리자 전용 · 내부 교육자료 · PIN 인증 후에만 표시</span>
+        <h3 id="umiClTitle">📊 계약현황 요약 (내부 교육용)</h3>
+        <p class="obk-sub">가계약·정계약 구분 없이 모두 <b>‘계약’</b>으로 집계합니다. 요약에는 <b>총합계 · 거래 동별 개수 · 타입별 세대</b>만 표시합니다. 상세 원장은 [📒 계약 원장 펼치기]에서만 열립니다.</p>
+        <div class="obk-sum" id="umiClSum" role="status" aria-live="polite"></div>
+        <div class="ucl-grid">
+          <div class="ucl-box"><b class="ucl-h">🏢 동별 계약 세대 (많은 순)</b><div class="ucl-chips" id="umiClDong"></div></div>
+          <div class="ucl-box"><b class="ucl-h">📐 타입별 세대</b><div class="ucl-chips" id="umiClType"></div></div>
+        </div>
+        <div class="ucl-acts">
+          <button type="button" class="uadm-btn gold sm" id="umiClCopy">📋 요약 복사 (내부 교육용)</button>
+          <button type="button" class="uadm-btn sm" id="umiClToggle">📒 계약 원장 펼치기</button>
+        </div>
+        <p class="obk-msg" id="umiClMsg" role="status" aria-live="polite"></p>
+        <div class="ucl-ledger" id="umiClLedger" hidden>
+          <div class="ucl-lhead"><b class="ucl-h">📒 계약 원장 <span class="ucl-stat" id="umiClStat"></span></b></div>
+          <div class="obk-tabs" id="umiClTabs" role="tablist" aria-label="계약 원장 필터">
+            <button type="button" data-ucl-tab="all" class="on" aria-pressed="true">전체</button>
+            <button type="button" data-ucl-tab="g" aria-pressed="false">가계약</button>
+            <button type="button" data-ucl-tab="j" aria-pressed="false">정계약</button>
+            <button type="button" data-ucl-tab="vid" aria-pressed="false">🎬 영상 확인</button>
+            <button type="button" data-ucl-tab="new" aria-pressed="false">🆕 영상 신규</button>
+          </div>
+          <div class="obk-search"><input id="umiClQ" type="search" inputmode="search" autocomplete="off" placeholder="🔍 동·호수 · 담당자 · 계약자명 · 비고 검색" aria-label="계약 원장 검색"></div>
+          <div class="obk-clist" id="umiClList" aria-label="계약 원장 목록"></div>
+        </div>
+        <p class="obk-note">※ 누적 148세대 = 기존 143세대 + 최신 단톡방 영상에서 새로 확인한 5세대(영상에서 다시 확인된 기존 6세대는 1건으로 합침). 관리자 PIN 인증 전에는 이 카드의 내용이 복호화·렌더되지 않으며, [🔒 관리자 잠금]을 누르면 화면에서 즉시 지워집니다.</p>
+      </section>
       <!-- ══════════ 🔒 매도자 비공개 호가창 (관리자 모달 전용 · #resale localStorage 연동 · 2026-12-25) ══════════ -->
       <section class="obk-card" id="umiObkCard" aria-labelledby="umiObkTitle">
         <span class="obk-kicker">🔒 비공개 · 관리자 전용 · 일반 방문자 화면 미노출</span>
@@ -8986,7 +9050,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
         </div>
         <div class="obk-bulk" id="umiObkBulkBox" hidden>
           <label class="obk-bulk-l" for="umiObkBulkTa">📥 TSV · CSV · 공백 구분 붙여넣기 — 1줄에 1세대 (동호수 · 타입 · 본부팀 · 계약구분 · 체결일 · 비고). 헤더 줄은 자동으로 건너뜁니다.</label>
-          <textarea id="umiObkBulkTa" rows="5" spellcheck="false" autocomplete="off" placeholder="동호수&#9;타입&#9;본부팀&#9;계약구분&#9;체결일&#9;비고&#10;999-9999&#9;84A&#9;1본부 1팀&#9;가계약&#9;2026-01-01&#9;예시(실제 데이터 아님)"></textarea>
+          <textarea id="umiObkBulkTa" rows="5" spellcheck="false" autocomplete="off" placeholder="동호수&#9;타입&#9;본부팀&#9;계약구분&#9;체결일&#9;비고&#10;999-9999&#9;84A&#9;999본부 9팀&#9;가계약&#9;2026-01-01&#9;예시(실제 데이터 아님)"></textarea>
           <p class="obk-msg" id="umiObkBulkMsg" role="status" aria-live="polite"></p>
           <div class="obk-bulk-btns">
             <button type="button" class="uadm-btn gold" id="umiObkBulkMerge">💾 저장(기존 병합)</button>
@@ -9543,6 +9607,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
     try { if (window.USM_ADMIN && window.USM_ADMIN.refresh) window.USM_ADMIN.refresh(); } catch (e) {}
     try { if (window.UMIOBK && window.UMIOBK.render) window.UMIOBK.render(); } catch (e) {}
     try { if (window.UMISRC && window.UMISRC.paint) window.UMISRC.paint(); } catch (e) {}
+    try { if (window.UMICL && window.UMICL.render) window.UMICL.render(); } catch (e) {}
   }
   function closePanel(){
     var ov = $("umiAdmOv");
@@ -9598,6 +9663,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
     on = false;
     try { sessionStorage.removeItem(ADM_SS); } catch (e){}
     document.body.classList.remove("umi-admin");
+    try { if (window.UMICL && window.UMICL.purge) window.UMICL.purge(); } catch (e) {}
     if ($("umiAdmBtn")) $("umiAdmBtn").classList.remove("on");
     closePanel();
     document.body.style.overflow = "";
@@ -10383,6 +10449,290 @@ body.umi-admin .uadm-badge{display:inline-flex}
   else init();
 
   window.UMIOBK = { render: render, key: KEY, contractsKey: CKEY, renderContracts: renderContracts }; 
+})();
+</script>
+
+<script>
+/* ===== 📊 계약현황 요약(내부 교육용) · 📒 계약 원장 (UMICL) — 2026-12-27 =====
+   · 🔑 관리자 PIN 인증(body.umi-admin)일 때만 복호화·렌더 · 잠그면 즉시 삭제(purge) · 일반 방문자 화면 0
+   · 자료 = 기존 143세대(2026-12-26) + 2026-12-27 단톡방 영상에서 새로 확인한 5세대 = 누적 148세대
+     (영상에서 다시 확인된 기존 6세대 404-2301·309-1803·404-2201·406-205·403-203·314-605 는 1건으로 합침)
+   · 요약 카드·복사본은 가계약/정계약 구분 없이 '계약' · 본부·팀·담당자·계약자명·날짜 0
+   · 원장 상세는 XOR + base64url 로만 보관(소스에 동호수·실명 평문 0) · 서버 전송 0 · 개인 전화번호 0 */
+(function(){
+  "use strict";
+  var P = "umiCl";
+  var UCL_K = "umilynn-contracts-2026-12-27";
+  var UCL_PAYLOAD = "LjZLX0lfQx9TXkxYUFBTTTEPHhLelrjbganeoshFhcz9g_e1Sk1CVkBRUUJeHAMdAQYPHRAc2YTNht_sWV2DoeNNQlZQTUFWXw8QHBAUARPesIbc1chTTJXO-8fQ64Lhz0mP0_LHgbTeo5AYEhwDGkdVSY7__E7Bw_qEx_aN9slbwZK036-1GBIcAxpGXUtASUJecE80TEdCUk5GQx8QHBAOGXMQARDb0uyD3_2C-5BBQ0xGQlNVWUIfHwEGFAETAMaBj57b6UxIg-KtQUNMVl5DQVhRDx4SEBoPEx4dHgcoQTJOSl5dAFFfXVZeQ1tAMg8eEt6WuNuBqd6iyEWFzP2D97VKTUJWQFFRQl4cAB0CAQ8dEBzZhM2G3-xZX4Oh401CVlBNQVZfDxAcEBQBE96whtzVyFNMk97ux9DrguHPQVJGXh0HENCwvxHejafdxumF-cRGgo3ngvfsW0FSRl4dBRIeBgEBbwFpFUZdWkFLXlsPT01WQDNDT1aZnbLagbLBpI8PHhVHXVtaVF9fAFBfTFhQUIjHy8aEsBIAwL2yDx4VV0FLTlVMTAFBTUJWUE1TWENwHmsQBR0FHxwCAVdBS1RNLUwBQYXe9JjS55jmkBAcEAQdAwQAAwVYXVxOVUxfxtDXhcLyQVaZ_60QHBAUARMQARAVWU9LQFtMQh1PXzNYKUNQREcAAAAHFAETChlzFVlPhczshN2pj_rTXJ7B55nqtRsSHhQfAQAbHwZHQFhVW0JMHIjc1p_E4UNHnqGyEh4UDx0QDx4VV0FLTlVMgrDXhM7RSEGJxPPHgbTeo5ARAx8fBkVNi-rrToKN9oXd8J703lyfjbbdq64EEQMfHwZMT0VcVV4zAThNXURGTFFERQ8eEgoCbhMeD9iH9Yfa6JX70w9PTVxEQFdORUEAAwIQGg8A2Z6K3MPtSV-U4u4PT01MWFBDT1ZRARASHhQPHQIBAmpZNktfSVpDHFNfWFZeQ1tAMA8eEtiGrduBqd6iyE9FTkteXBtOXlxZQ1VBWFEc2YOK3ZuxEhvfu_VPRU5bQkwPT01MWFBDT1ZRAQIcAmsBahAeAgNYXFpcT0xCD1tbLVZeQ4nE88eBtN6jkBMeDwAHR1tEXUhDXBVBQ0xFmdLbn8WtEgLfuq0THg8QG1dPRU5bQkwPT01MWEJNUylfdhADAgIAAwAdARVZT1FYOExCD4nf7p7B5Y_hzg8eEgAGHwcfHAAaRF1LQFtchZ7bhNj0UlKO-PMPHhIQGg8THg8QG1dPRU5bQl4BUzJCL1BSU0BeHwEAARQBEwoZcxVZT4Pc-YTdqY_601ZeQ1FEQRsfAQMbHwgQARAFnt7Rh8_uTh6O4-5WXkNBWFEPHhIQGg8THg8QG0VBWTFVNUweU1tDRkFRVlZfDwoEcxQBE9idst3G6YX5xExCD1FfXEJfUFJZQB0QHBAExoKKxoS3VV6E4PlMQg9BQ0xWXkNBWFEPHhIQGh0dAnAebFdeWVlUXF4cQUNMTEYgQVhRwZKl2IWp3aeQGtvV6YT14UdMAUFdXkZETFJFXh4CEh4UHNqBldmB9U1bgfXuTAFBTUJWUE1BVl8PEBwQFAEBHh1vGy5PWlxMQ1wdUU1CVkpVIlZfD96Xs9yetd64jxVZT1tcS1hDHFJCXEFQTUFFmJ6K24S2DQffobIVWU9LQFtMQg9BQ0xWXkNBWEMBAm0ebQ8CAhgfBkFdW05VTFYZIk1CVpjR457Aqd6ljxQBEwAdAAFYXFtBSFpMAUFehcfKitX0UxrfvLIUARMQARAVWU9LQFtMQg9BQ15YQjxPL1EeAgYfBB0DEAEQD0EpS0Bbgs64idzqmOfcS5jTqd-pqh8PHRAfAgVDQFhdVF1eD09NX5_B2YjC8w0B3b62Dx0QDx4VV0FLTlVMTAFBg_PAmcHGTlPBkqXYhandp5Aa29Lsg9_9gvuQSk9fRV9TW1SRq6AQ3pa424Gp3qLIRYXM_YP3tUpPX0VfUlNWXx0eAG8adhMBHQQaRl1YTlVMVhkiTUJWmNHjnsCp3qWPFAETAB0AAVhcW0FJVkwBQV6Fx8qK1fRTHt-8shQBExABEBVZT0tAW0xCD0FDXlhCPE8vUR4CBh8AHQAQARAPQSxLQFuE3q2J3OqY59xBWFEfAgIEGxwDHxwAFVlPW4fK1oWb409bmf7hQVhRDx4SEBoPEx4PEBtXgfTYks7LF0OF3vSY0ueY5pASAQAbHQYSz7SlVYfZ7JPd6sH20k5FQExSRlEBAhwCawFqEB4CAVhfWVxLTEIPW1sqVl5DicTzx4G03qOQEx4PAAdHW0RdSENcFUFDTEWZ0tufxa0SA9-6rRMeDxAbV09FTltCTA9PTUxYQk1TKV92EAMCAAADAB0AFVlPUVg9TEIPid_unsHlj-HODx4SAAYfBx8cAxpGXUtAW1-FntuE2PRSUo748w8eEhAaDxMeDxAbV09FTltCXgFTMkIvUFJTQl4fAQAAFAETChl2FVlPg9z5hN2pj_rTXJ7G4p7Aqd6ljx8PHRAfAgVDQFhdVFxZD09NX5_B2YjC8w0B3b62Dx0QDx4VV0FLTlVMTAFBTUJEXlE-WCgPAQAEGx8EAh4QG1dVXS1bQkzH0--Ex_aN9slRARACAgQbHAMcHwVMT0VOSIXdlYjZ7lRDUY748w8eEhAaDxMeDxAbV09FTltCXgFTMkIvUFJTQ14cAgIQGg8JBmkQG1eByfmT3erB9tJGmNLlju3rBBAcEAQdAwQAAwZYXllOVUxfxtDXhcLyQVCZ_60QHBAUARMQARAVWU9LQFuC85mIz8tOUo3D4ZmettyniwXdlazYhPGB_NFQTl8cTl1WVJDn8VSfjafagbLBpI8F3pfxgPD0UE5fHE5cXlZeUU9ELgFpEgEGGhwDHQcVWU9RWDpMQg-J3-6eweWP4c4PHhIABh8HHxwAGkdbS0BbX4We24TY9FJTjvjzDx4S3quZ3ZWt3674T0VOlfPaxszXguzzQ09WQAECAAIaHQECDx4VRF9GXkBOgrTnhM34nvnrmNO4EBwQHMeJusG0u57h6U5VX0IcPkM1VkFRVFlBHQASHhQVBXYPHhWf3emGyuqCuN5NQlZAUVFCXhwDHQEGDx0QHNmEzYbf7Fldg6HjTUJWUE1BVl8PEBwQFAETEAECG0UwRTdbXV4aTl1eQVBNQUxHbhAcENydsdiettvg0EtAW1xeH1VCX0ZfU1JWXw8D24GOxoeyDQXa-e1LQFtMQg9BQ0xWXkNBWFEPHgAeBnAdaQ8BB0JAXFxKTEIPW1svVl5DicTzx4G03qOQEx4PAAdHW0RdS0NcG0FDTEWZ0tufxa0SAQPbobEQARDcxtmD3sRMQg-P8tqZ8f2Jw-8PHhIDBgEBAh0eB0VdS0BbTEIPQUNfWEM8Ty9RHgIHHwAdABABEA9BLEtAW4TerYnc6pjn3EFYUR8CAgQbHAAfHwoVWU9bh8rWhZvjT1iZ_uFBWFEPHhIQGg8THg8QG1dPRVxVXjMBOE1dREVMW0RBDx4SCgJpEx4P2If1h9rolfvTD09NXERAV05FQQADBRAaDwPZnorcw-1JXZTi7g9PTUxYUENPVlEBEBIeFA8dAgECalk2S19JWUMcV19fVl5DW0AyDx4S3pa424Gp3qLIRYXM_YP3tUpNQlZAUVFCXhwDHQACDx0QH9mEzYbf7Flbg6HjTUJWUE1BVl8PEBwQFAETEAECG0UwRTdbXV4aTl5bREFDT1ZLGXMSHhTHgbLHgbOZ-NROVUxcHVFZQ0VATFNBUQEQAdmFldqErRIGmOHpTlVMTAFBTUJWUE1BVl8PEBwCGh1sHnYQBEVaRF1MXlsPT01WQDNDT1aZnbLagbLBpI8PHhVHXVtaVF9cAFNaTFhQUIjHy8aEsBIHwL2yDx4VV0FLTlVMTAFBTUJWUE1TWENwHmsQBR0JHx8CBVdBS1RNKkwBQYXe9JjS55jmkBAcEAQdAwQAAwVYXFhOVUxfxtDXhcLyQVCZ_60QHBAUARMQARAVWU9LQFtMQh1PXzNYKUNQREsAAAAHFAETChlxFVlPg9z5hN2pj_rTVl5DUURBGx8BABsdBhABEAae3tGHz-5OG47j7lZeQ0FYUQ8eEhAaDxMeDxAbRUFZMVU1TB5TV0NBQlRBWFEVBnMQGg_bgq3YhPGB_NFbQkwfU11YWUNTTkRADx4SA92eidmbshdAgOXsW0JMD09NTFhQQ09WUQEQEh4GAQFvAWkVRl1RQUhdXhxBQ0xMRiBBWFHHgrDYhandp5AQG1dfWV5PQ18fTl5cVl5DUZ_AldmGshYc3L6tEBtXT0VOW0JMD09NTFhQQ09EXx1vHGkUHgEKAAMDRVxLQFtWWmxBQ0yewuGJx_fBp40QGg8DAh8EGkRfRF1ITEIPUYTdzJnX41RAwL6wEBoPEx4PEBtXT0VOW0JMD09fQkQvTThWQB0KHQMDHQIQARAPQSxLQFuE3q2J3OqY59xBWFEfAgIEGxwDHxwLFVlPWIfK1oWb409Wmf7hQVhRDx4SEBoPEx4PEBtXT0VcVV4zAThNXURKTFJBQxgQHBAOGXIQARDdxe2D3_2C-5BBQ0xGQlNVWUIfHwAEFAETA8aBj57b6UxLg-KtQUNMVl5DQVhRDx4SEBoPEx4dHgcoQTJOSl5WAFJZXkVQTUFMR2wQHBDcnbHYnrbb4NBLQFtcXh9VQl9FX1NaVl8PA9uBjsaHsg0L2vntS0BbTEIPQUNMVl5DQVhRDx4AHgZwHWkPAQdNQFhUSV1MAUFXWjVQTUGew63Yg7bauIwQARAFRV9fQUhcQx1VTUJWQIrQzJibshAB26GxEAEQFVlPS0BbTEIPQUNMVl5RT0QuAWkSAQYVHAMVAgJXQUtUTS1MAUGF3vSY0ueY5pAQHBAEHQMEAAMFWFxbTlVMX8bQ14XC8kFRmf-tEBwQFAETEAEQFVlPS0BbgvOZiM_LTlKL0_SZnrbcp4sNAAMAAA9dX4LfwYXYrUNXg_jySEOW9b8S2oK2x4K2waeKVVxbQUhcRhyI3NafxOFDRp6hshkSGQ3csa0S2vntSYDd_4We1k-CzcaK8OhTz7KkEtu4hd64jxeY9u1MlfDCx9DrguHPQYjs48a4pBLanZjetZYXn9XZgOfCTsH0w4XC8kGO7ebBr4gS27i13remFVldRVwkQjUPUF9WWUNYU0dRARAIBncPHRDHgref3u2A7NNMAUFdXkZETFJFXh8LEh4UHNqBldmB9U1bgfXuTAFBTUJWUE1BVl8PEBwQFAEBHh1vGy5PWlxBQ1wdU1pMWFBZVzdRARDagrbHgrbBp4pXQUteSVxYAFJeQ0ZKQ09WQcaBiNmArREKwL63V0FLTlVMTAFBTUJWUE1BVl8dHgBvGnYTAR0KGkdcWV9bQkwVVy5MWFCL0_SZnrbcp4sF3ZWs2ITxgfzRUExCD1FfXEJfUFJZQRoQHBAExoKKxoS3VV6E4PlMQg9BQ0xWXkNBWFEPHhIQGh0dAnAebFdeWVRUXFwdUE1CVkpVIlZfD96Qp9yetd64jx-Zze2B4PZHD09NXERAV05FQgABABAaDwPZnorcw-1JVJTi7g9PTUxYUENPVlEBEBIeFA8dAgECalk2S19JVkMfUV9bVl5DW0AwDx4S2Iat24Gp3qLIT0VOS15cG05eXFlCV0FYURzZg4rdm7ESGt-79U9FTltCTA9PTUxYUENPVlEBAhwCawFqEB4CD1hfWlxKTEIPW1tbNVBNQZjTuNiDttq4jBrBlbaf3u2A7NNHD09NXERAV05FQgAABhAaDwPZnorcw-1JX5Ti7g9PTUxYUENPVlEBEBIeFMGIhsahq1WB8vySwtYNjuzumOzkQ0xHGHMYCgJsEd61lt3N3UmAz_qCjfZGTFhCTVMpX3YQAwIOAAMBHQcVWU9RWDpMQg-J3-6eweWP4c4PHhIABh8HHxwAGkVbS0BbX4We24TY9FJYjvjzDx4SEBoPEx4PEBtXT0VOW0JeAVMyQi9QUlNMXh8GAAEUARMKGXMVWU-Fy_iE3amP-tNWXkNRREEbHwEDGx8EEAEQBZ7e0YfP7k4ejuPuVl5DQVhRDx4SEBoPEx4PEBtFQVkxVTVMHlNXQ0ZHUVBWXw8KBHMUARPejafdxumF-cRGgo3ngvfsW0NPVkEdAAYfBxwcABgQG1dfgt_BhditQ1yD-PJDT1ZRARASHhQPHRAPHhVXQVlASTNCdkFcXkxfU1ZERg8eEgoCbhMeD9iH9Yfa6JX70w9PTVxEQFdORUEAAAYQGg8D2Z6K3MPtSV2U4u4PT01MWFBDT1ZAAQIAAhodAQIPHhVEQlxMlffqxsDjguz6jcPhUQEQGtiOpd20odm79U9FXVVfMwE4TV1ES0xSREEPHhIKAmkTHg_Yh_WH2uiV-9MPT01cREBXTkVBAAAGEBoPANmeitzD7UldSYPirUFDTJjS9I_s-8awqBAaD9uLrdm48YbD6VtCTB5PX15EXlFTRFEBEAEAGR4AEsGrs57O5YDh5oKN9k1CVlBNUlhCcB5rEAUdCB8YAgRXQUtUTS9MAUGF3vSY0ueY5pAQHBAEHQMEAAMFWFxdTlVMX8bQ14XC8kFWmf-tEBwQFAETEAEQFVlPS0BbTEIdT18zWClDUERKAAcABxQBEwoZcRVZT4Pc-YTdqY_601ZeQ1FEQRsfAQAbHQcQARAGnt7Rh8_uTh6O4-5WXkNBWFEPHhIQGg8THg8QG0VBWTFVNUweU1ZDRUpRUFZfDwoEcxQBE9idst3G6YX5xExCD1FfXEJfUFFZQRkQHBAExoKKxoS3VVyE4PlMQg9BQ0xWXkNSWEMdAhwCBh0THg8QG1dPRV1VXjMBOE1dREtMUk1DHhAcEA4ZcBABENvV-IPf_YL7kEuDzvCf-PtdUQEQAgIEGxwDHB8ERU9FTkuF3ZWI2e5USozv9FEBEBIeFA8dEA8eFVdBS4Dk2oWNxlVOnsLhicf3waeNEgccHAAUEtXz_0mA2fuEnueD-8lajcPwnrSqGRIHHBwBHRAbRUFZMVU1TB5TVkNGQ1FQVl8PCgRzFAET2J2y3cbphfnETEIPUV9cQl9QUVlDGBAcEATGgorGhLdVXITg-UxCD0FDTFZeQ0FYUQ8eEhAaHR0CcB5sV15ZVVRcXB1QTUJWSlUiVl8P2ICy3J613riPFVlPW1xLWEMcUUJeQVBNQUWYnorbhLYNBt-hshVZT0tAW0xCD0FDTFZeQ0FYQwECbR5tDwICFB8FRl1aTlVMVhkiTUJWmNHjnsCp3qWPFAETAB0AAVhcW0FJV0wBQV2Fx8qK1fRTH9-8shQBExABEBVZT0tAW0xCD4_y2p_SxFlUmZ2y2oGywaSPDQMFWF1fREuF3ZWI2e5URIzv9FoN0LagFseBsseBs5n41ExIXEMdWkdcn8HZiMLzDQDdvrYEER0N37T1TYTg-U6CifKE3cFSjdrAmL6uENC2uRHfuIbb4NBJgeLqTsH9w4TH9o32yVPGqqDZvLkR3p2b2-3JSYbB3oKzz0-C496K1fRTwKul3quVEd-4ttvv-UtASUJecE80TEdCWE5GRx0DEh4UFQVzDx4Vn93phsrqgrjeTUJWQFFRQl4cAx0ADw8dEB_ZhM2G3-xZXYOh401CVlBNQVZfDxAcEBQBExABAhtFMEU3W11eFE5dWkRBQ09WSxlzEh4Ux4Gyx4GzmfjUTlVMXB1RWUNFQExTRVEBEALZhZXahK0SBZjh6U5VTEwBQU1CVlBNQVZfD96tht2NlAgN2If1h9rolfvTDVJeQ0ZESVGfwJXZhrIWFdy-rRsXl-v7TJPe7sfQ64Lhz0FSRl4dAxgA3Z6J2ZuyF0eA5exQTkENjuzuVJ_t41SfiaPbgYMN3YuZ2aTpTYvs7U6DuNeD-8lSjPjwU8GsnNiFqd2nkBLc7f2C5u1Ogp3Kg_bQUovbxJ-znhDeoYHahK0S2uz4hfHBToO454P04FJOQ5jKmdmjrhbGiLbHgZdPTYXM7ITdqY_601SeweeZ6rXerY4WHAMfHQcVWV1FXCRCNQ9QX1dZQFRTQVEBEAgGdQ8dEMeCt5_e7YDs00wBQV1eRkRMUkZeHAsSHhQf2oGV2YH1TVuB9e5MAUFNQlZQTUFWXw8QHBAUAQEeHW8bLk9aXUlDXx1WTUJWSlUgVl8P2ICy3J613riPFVlPW1xLWEMcUUJfTVBNQUWYnorbhLYNAALAvrdXQUtOVUxMAUFNQlZQTUFWXx0eAG8adhMBHAIaR11YTlVMVhkiTUJWmNHjnsCp3qWPFAETAB0AAVhcW0FJV0wBQV6Fx8qK1fRTGt-8shQBExABEBVZT0tAW0xCD0FDXlhCPE8vUR4DAB8PHQIQARAPQSxLQFuE3q2J3OqY59xBWFEfAgIEGxwDHxwGFVlPWIfK1oWb409Xmf7hQVhRDx4SEBoPEx4PEBtXT0VcVV4zAThNXUVCTFJEQxgQHBAOGXIQARDdxe2D3_2C-5BBQ0xGQlNVWUIfHwEAFAETA8aBj57b6UxLg-KtQUNMVl5DQVhRDx4SEBoPEx4dHgcoQTJOSl9eAFJcXkdQTUFMR2wQHBDcnbHYnrbb4NBLQFtcXh9VQl9GX1FaVl8PA9uBjsaHsg0E2vntS0BbTEIPQUNMVl5DQVhRDx4AHgZwHWkPAQZFQFhZSVtMAUFXWjdQTUGew63Yg7bauIwQARAFRV9fQUhcQxxRTUJWQ4rQzJibshAA26GxEAEQFVlPS0BbTEIPQUNMVl5RT0QuAWkSAQcdHAMbAgRXQUtUTS9MAUGF3vSY0ueY5pAQHBAEHQMEAAMFWFxcTlVMXMbQ14XC8kFWmf-tEBwQFAETEAEQFVlPS0BbgvOZiM_LTlKL0_SZnrbcp4sNAAAAAgBdXILfwYXYrUNdg_jySEOW9b8S2oK2x4K2waeKVVxbQUhbRh-I3NafxOFDQZ6hshkSGQ3csa0S2vntSYDd_4We1k-CzcaK8OhTz7KkEtu4hd64jxeY9u1MlfDCx9DrguHPQYjs48a4pBLanZjetZYXn9XZgOfCTsH0w4XC8kGO7ebBr4gS27i13remFVldRVwkQjUPUF5eWUNWU0VRARAIBncPHRDHgref3u2A7NNMAUFdXkZETFJFXh4CEh4UHNqBldmB9U1fgfXuTAFBTUJWUE1BVl8PEBwQ2o2k2J622-DQSYDZ6oO0-4PzyFJQUVlDGRIY3pap3Ku1EtvM2YL_5U6FgtuC9-Ge_NtdUQECHAJrAWoQHgMHWFxRXEpMQg9bWy9WXkOJxPPHgbTeo5ATHg8AB0dbRF1LQ1wdQUNMRZnS25_FrRIF37qtEx4PEBtXT0VOW0JMD09NgunGisPRSQ3YgLLcnrXeuI8XRF9EXExGX8bQ14XC8kFVmf-tGxDQsL8R2J2y3cbphfnETl8fTl1eXEOK0MyYm7IQB9uhsRsNHReY7ulMlOLuDY_L_5_B1EOYypnZo64Wz7GmDd-iwYH80VmD9alDg_DYmNLnmOaQEtuqpsa7pg3eh9yB8chZhNadj_HCVJ72z5_FrRLdq6PBrIoN36LxgfP4W0JeAVMyQi9QUlJEXhwLAAcUARMKGXEVWU-D3PmE3amP-tNWXkNRREEbHwEAGxwAEAEQBZ7e0YfP7k4fjuPuVl5DQVhRDx4SEBoPEx4PEBtFQVkxVTVMHlJfQ0ZCUVZWXw8KBHEUARPYnbLdxumF-cRMQg9RX1xCX1BSWUEaEBwQB8aCisaEt1VbhOD5TEIPQUNMVl5DQVhRDx4SEBodHQJwHmxXXlhcVFxfHVBNQlZKVSJWXw_YgLLcnrXeuI8VWU9bXEtYQxxSQlxNUE1BRZieituEtg0D36GyFVlPS0BbTEIPQUNMVl5DQVhDAQJtHm0PAgMdHwVHXVtOVUxWGSFNQlaY0eOewKnepY8UARMAHQABWFxYQUtXTAFBXYXHyorV9FMb37yyFAETEAEQFVlPS0BbTEIPQUNeWEI8Ty9RHgMAHwQfAQcPHhVNWSpOVUyEneOF3fCe9N5WXw8AAAAAAAAAAAIAV0FLXpLd1sbV705Cn-3jVl8PEBwQFAETEAEQFVlPS0BJQl5wTzRMR0NRTkZAHQASHhQVBXAPHhWf3emGyuqCuN5NQlZAUVFCXhwDHQAODx0QH9mEzYbf7FlYg6HjTUJWUE1BVl8PEBwQFAETEAECG0UwRTdbXV8dTl1dREdDT1ZLGXESHhTHgbLHgbOZ-NROVUxcHVFZQ0VATFNCUQEQAdmFldqErRICmOHpTlVMTAFBTUJWUE1BVl8PEBwCGh1sHnYQBERdRF5NXl8PT01WQDNDT1aZnbLagbLBpI8F3pD0h9rolfvTBEFDTEZCU1VZQhwfAgUUARMAxoGPntvpTEqD4q1BQ0xWXkNBWFEPHhIQGg8THh0eByhBMk5KX14AUVpeRlBNQUxHbxAcENydsdiettvg0EGA3u-EnueD-8lbQ09WQR0ABh8HHBwAGhAbV1-C38GF2K1DWYP48kNPVlEBEBIeFA8dEA8eFVdBWUBJM0J2QVxfRF9TVkRGDx4SCgJuEx4P2If1h9rolfvTD09NXERAV05FQQAAARAaDwPZnorcw-1JXZTi7g9PTUxYUENPVlEBEBIeFMGshsaSkk9Ng9z5hN2pj_rTVENQTkZLBQPbgY7Gh7INAweY4elFWYzov0OF3vSY0ueY5pASAQAbHQkaH9mEzYbf7Flbg6HjRk6W9PNDnsOt2IO22riMEhwAGkdcQV6S3dbG1e9ORZ_t411TAhLdsbYN3L6tEtvR_ILfzE6ClNeE_ehSg-PgU8CnhN6jkBHftrYXmfPFhsrqgrjeT4Xs4orp4FPBgpnerokR2JWC2-vBSYDuwoWb40-D7eeN_sxTwKe03qy5Ex4dHgcoQTJOSl9fAFZfW1ZeQ1tAMA8eEt6WuNuBqd6iyEWFzP2D97VKTUJWQFFRQl4cAx0BBg8dEBzZhM2G3-xZW4Oh401CVlBNQVZfDxAcEBQBE96whtzVyFNMk97ux9DrguHPQVJFXh8KENCwvxHejafdxumF-cRGgo3ngvfsW0FSRV4eAhIeBgEBbwFpFUZcWEFAXl0PT01WQDNDT1afjafagbLBpI8F3pfxgPD0UExCD1FfXEJfUFJZQB0QHBAHxoKKxoS3VViE4PlMQg9BQ0xWXkNBWFEPHhLeq5nakogIF5_d6YbK6oK43k9fRV9TW1SRq6AQ3pa424Gp3qLIRYXM_YP3tUpPX0VfUlNWXx0eAG8adhMBHAMaRF1ZWVtCTBVXLExYUI3D4ZmettyniwXdkqnfru1ES0BbXF4fVUJfRV9SU1ZfDwPbgY7Gh7INB9r57UtAW0xCD0FDTFZeQ0FYUcGvhNmWiAsSx4K3n97tgOzTRsHE7oTH9o32yVoNAwEfBBoR0KugF5nN_IbK6oK43keC1PaM-uxaDQMBHwUdEx4dHgcoQTJOSl9fAFJeXkdQTUFMR2wQHBDcnbHYnrbb4NBLQFtcXh9VQl9GX1FRVl8PANuBjsaHsg0E2vntS0BbTEIPQUNMVl5DQVhRDx4AHgZwHWkPAQZEQFheSVtMAUFXWjdQTUGew63Yg7bauIwQARAFRV9fQUhcQx1bTUJWQ4rQzJibshAH26GxEAEQFVlPS0BbTEIPQUNMmO_ViNTWFxLagrbHgrbBp4pVXFhBS1tGHIjc1p_E4UNCnqGyGRLUq6MSx4K3n97tgOzTThxRQl5MWlCIx8vGhLASA8C9sgQSGFWA6uxZg-KtQ4PK5ZnS1lSflIbboaoN07K5Etrg2YX5xE6DtudPgurei9Dwn7iPENmuvdq4uRLbxcSF9N1OhJXTg_DYUo302JibshDfr7jdr5US2uDphfbtTEIdT18zWClDUEVCAAMDAgcPHRAcAg40T0VOk97ux9DrguHPQ09WQR0ABh8HHxwDHhAbV1yC38GF2K1DWIP48kNPVlEBEBIeFA8dEA8eFVdBWUBJM0J2QVxfRV9QV0RADx4SCgJsEx4P2If1h9rolfvTD09NXERAV05FQgAACRAaDwDZnorcw-1JVJTi7g9PTUxYUENPVlEBEBIeFA8dAgECalk2S19IX0McVl9fVl5DUkRKbBAcENqNpNiettvg0EGA2eqDtPtGTFhQU1NGRQADAR8FHRMeDwPcxtWC2vlOXMDv70xYUENPVlEBEBIeFA8dEMGvg57NzFZZhN6tidzqmOfcQ0VCAAAIEtSroxLBkqKf3u2A7NNGwcPrg-3qSENFQgABABAaHR0CcB5sV15YXVRfWx1WTUJWSlUgVl8P2ICy3J613riPFVlPW1xLWEMcUkJcQVBNQUWYnorbhLYNB9-hshVZT0tAW0xCD0FDTFZeQ0FYQwECbR5tDwIDHB8GQ11aTlVMVhkiTUJWmNHjnsCp3qWPFAETAB0AAVhcWEFLVkwBQV2Fx8qK1fRTGN-8shQBExABEBVZT0tAW0xCD0FDXlhCPE8vUR4DAR8HGwEHDx4VTVkqTlVMhJ3jhd3wnvTeVl8PAAAAAAAAAwAAD1dBS12S3dbG1e9OQZ_t41ZfDxAcEBQBExABEBVZT0tASUJecE80TEdDUE5FSx0DEh4UHAELbBAbV4fZ7JPd6sH20kxYUFNTRkUAAwIfBxQTHg8D3MbVgtr5TlvA7-9MWFBDT1ZRARASHhQPHRAPHgdZXTRAIkxdHFJCX01CUkFYURUGcRAaD9uCrdiE8YH80VtCTB9TXVhZQ1NORUAPHhID3Z6J2ZuyF02A5exbQkwPT01MWFBDT1ZRARASHgYBAW8BaRVGXFhBSFdeGEFDTExGIkFYUcGSpdiFqd2nkBrb0uyD3_2C-5BKTUJWQFFRQl4cAx0AAA8dEBzZhM2G3-xZW4Oh401CVlBNQVZfDxAcEBQBExABAhtFMEU3W11fHE5dXERDQ09WQh0LcRAaD9uCrdiE8YH80VtCTB9TXVhZQ1NORkUPHhID3Z6J2ZuyF0CA5exbQkzH2u-C8MOKzMhRARDbt47BlrLBuq9XQUtdSUJeHVNDXkRCQUhUmJ2u3I-ixrq6DQAHUE9FTkhcQR9bT4Lt9orA-J-1utySow8dEAfYj_2B7-CS4u4NodhOlvLaQ5jTuNiDttq4jN6prheZ8_iA_d9MAVJDXyleOkFHQhwfAgAGGBMeDwoDNk9FTpXO-8fQ64Lhz0mP1PfAq6gbFAETAB0AAVhcWEFKXkwBQV6Fx8qK1fRTG9-8shQBExABEBVZT0tAW0xCD4_y2p_SxFlUmZ2y2oGywaSPBd6Q9Ifa6JX70wRDXl9ZQFlDlvW_EtySo8eCtsGnil2ByeiU9_YEQ15fWUFRQVhDAQJtHm0PAgMcHwVGXVhOVUxfHVouTFhQi9P0mZ623KeLDx0QHwIFQ0BYXlRfWg9PTVyfwdmIwvMNAd2-tg8dEA8eFVdBS05VTEwBQYPzwJnBxk5Tx4Kw2IWp3aeQEgZEQFtVUV-FntuE2PRSUFOZ_60bENCwvxHYnbLdxumF-cROXx9OXlpcQIrQzJibshAB26GxGw0dF5ju6UyU4u4Nj8v_n8HUQ5jKmdmjrhbPsaYN36LBgfzRWYP1qUOD8NiY0ueY5pAS26qmxrumDd6H3IHxyFmE1p2P8cJUnvbPn8WtEt2ro8Gsig3fovGB8_hbQl4BUzJCL1BSUkVeHwEABxQBEwoZcRVZT4Pc-YTdqY_601ZeQ1FEQRsfAQMbHwcQARAGnt7Rh8_uThqO4-5WXkNBWFEPHhIQGg8THg8QG0VBWTFVNUweUl1DRUJTQVhRHAIJcBQBE9idst3G6YX5xExCD1FfXEJfUFFZQx8QHBAHxoKKxoS3VV6E4PlMQg9BQ0xWXkNBWFEPHhIQGh0dAnAebFdeWF5UX14YQUNMTEYiQVhRx4Kw2IWp3aeQEBtXX1leT0NfH05fWFZeQ1KfwJXZhrIWHty-rRAbV09FTltCTA9PTUxYUENPRF8dbxxpFB4AAAABB0ZPRU5BWi8PT02ExPKL0PCfuI8SHhQfAQAbHwZEQFtZW0JMH4jc1p_E4UNBnqGyEh4UDx0QDx4VV0FLTlVMTAFTQ14pXjpBR0IfHwQCAw8dEBUGdFdBS4bJ7oSe54P7yVBNQUZDHwQdAwQAAwIPHhVEhtrUktjuDVaC4vRQTUFWXw8QHBAUARMQARAVWV1FXCRCNQ9QXlxZRFFWVl8PCgRxFAET3o2n3cbphfnERoKN54L37FtDT1ZBHQAGHwccHAEdEBtXX4LfwYXYrUNag_jyQ09WUQEQEh4UDx0QDx4VmfDdh9nLVA2J3-6eweWP4c4NAwEfBBgZAMaBj57b6UxPg-KtSk-M8uBBj9Pyx4G03qOQEQMcHwVNRVuHytaFm-NPW5n-4UpUkaugEN6WuNuBqd6iyEWFzP2D97VKT19FX1JTXEHGgYjZgK0RB8C-t1xNRkyU7e4NjuPuVJ7F8p_AmBLci4LGoq4N0LfhTYT5zYL7kEOC9fBSjf3YmZ623KeLDdqqvdm94U2F3NCC9olDhdbEnv_PVJ-6ntuEtg3cq7jeqs1NhPn9gvS5QUNeWEI8Ty9RHgMCHw4dAxABEAZFVCtOVUyEneOF3fCe9N5WXw8AAAAAAAADAAAPV0FLXpLd1sbV705Mn-3jVl8PEBwQFAETEAEQFVlPS0BJQl5wTzRMR0NTTk1DHxAcEAcdCHAPHhWf3emGyuqCuN5NQlZAUVFCXhwDHQAODx0QH9mEzYbf7FlWg6HjTUJWUE1BVl8PEBwQFAETEAECG0UwRTdbXV8fTl5fREBDT1ZCHQtyEBoP24Kt2ITxgfzRW0JMH1NdWFlDUE5GRg8eEgPdnonZm7IXQoDl7FtCTA9PTUxYUENPVlEBENyvgsaRlxcS29X4g9_9gvuQS4PJ9ZjS55jmkBsQAwcAAwYFA9zG1YLa-U5fwO_vrMNDUVo1Wg3QtqAWx4Gyx4GzmfjUTEhfQx9WR1-fwdmIwvMNBd2-tu-GAx0LdVxNRkyU7e4NjuPuVJ7F8p_AmBLci4LGoq7vhdr27YXy_E6CruKD88BSg-PgU8CnhN6jkBHftrYXmfPFhsrqgrjeT4Xs4orp4FPBgpnerokR2JWC2-vBSYHg-4Kw20-D4faN-eBRAQIcAmsBahAeAwVYXF1cS0xCD1JfVzZQTUGew63Yg7bauIwQARAFRV9fQUhcQxxXTUJWQIrQzJibshAD26GxEAEQFVlPS0BbTEIPQUNMVl5RT0QuAWkSAQcfHAMbAgVXQUtdSVcsD09NhMTyi9Dwn7iPEh4UHwEAGx8GR0BYWFtCTB-I3NafxOFDQZ6hshIeFA8dEA8eFVdBS05VTEwBU0NeKV46QUdCHh8CAgcPHRAcAQIhT0VOk97ux9DrguHPQ09WQR0ABh8HHxwDHxAbV1yC38GF2K1DWIP48kNPVlEBEBIeFA8dEA8eFZnw3YfZy1QNid_unsHlj-HODQMBHwQVGQDGgY-e2-lMQYPirUpPjPLgQYnE88eBtN6jkBEDHx8GR0VYh8rWhZvjT1mZ_uFKVFwN37OyFsC9sg3ek-SG2tlZgteZiPzyVJDh91SeuIbcp4sN3KmpEtvrwYPf_YL7kEOE9uSZ6_dUn52b3KqSDduKnd6p2U2F-9WF2K1DgvfhnvzbVJ64ttyoog8dAgECalk2S19IXUMfU11MWFBQUEEnDx4S2Iat24Gp3qLIT0VOS15cG05eX1lAWUFYURzZg4rdm7ESHt-79U9FTltCTA9PTUxYUENPVlEBAhwCawFqEB4DA1hcWV5bQkwcUFovVl5DicTzx4G03qOQEx4PAAdHW0RdSENcFEFDTEWZ0tufxa0SA9-6rRMeDxAbV09FTltCTA9PTUxYQk1TKV92EAMDAgAEAh4QG1dcWlk4TEIPid_unsHlj-HODx4SAAYfBx8cABpEXktAW1yFntuE2PRSUI748w8eEhAaDxMeDxAbV09FTltCXgFTMkIvUFJSQF4bAgUQGg8JBmgQG1eH2eyT3erB9tJMWFBTU0ZFAAMCHwQYEx4PANzG1YLa-U5fwO_vTFhQQ09WUQEQAR4GHQEeHQIHV0FLXVZfWw2P9uqf0e2P7PvBkqUQGg8THhweByhBMk5KX1oAVF9bVl5DW0A2Dx4S2Iat24Gp3qLIT0VOS15cG05eXFlDU0FYURzZg4rdm7ESHt-79U9FTltCTA9PTUxYUENPVlEBAhwCawFqEB4DA1hUWV5bQkwcUFovVl5DicTzx4G03qOQEx4PAAdHW0RdS0NeGEFDTEWZ0tufxa0SBt-6rRMeDxAbV09FTltCTA9PTUxYQk1TKV92EAMDAgAIAh4QG1dcWlk4TEIPid_unsHlj-HODx4SAAYfBx8cABpEXEtAW1yFntuE2PRSUI748w8eEhAaDxMeDxAbV09FTltCXgFTMkIvUFJSQF4cAgADFAETChl0FVlPg9z5hN2pj_rTVl5DUURBGx8BABscAxABEAae3tGHz-5OFI7j7lZeQ0FYUQ8eEhAaDxMeDxAbRUFZMVU1TB5SW0NFQlFQVl8PAwMHdw8dEMeCt5_e7YDs00wBQV1eRkRMUkZeHQcSHhQf2oGV2YH1TViB9e5MAUFNQlZQTUFWXw8QHBAUAQEeHW8bLk9aXU1DXxxTXUxYUFBQQTIPHhLYhq3bganeoshPRU5LXlwbTl5fWUBVQVhRHNmDit2bsRIf37v1T0VOW0JMD09NTFhQQ09WUQECHAJrAWoQHgMDWFxYXExMQg9bWytWXkOJxPPHgbTeo5ATHg8AB0dbRF1LQ18fQUNMRZnS25_FrRIG37qtEx4PEBtXT0VOW0JMD09NTFhCTVMpX3YQAwMCAAAGHQAVWU9YX0wvTAFBhd70mNLnmOaQGtyVt8eCtsGnilxPRU5LXlwbTl5fWUBXQVhRH9mDit2bsRIe37v1T0VOW0JMD09NTFhQQ09WUQECHAJrAWoQHgMDWFxdXExMQg9bWytWXkOP1ObHgbTeo5AZ3o222uz1QE5VTFwdUVlDRUNMUUdRARAB2YWV2oStEgGY4elOVUxMAUFNQlZQTUFWXw_Zv6vbtYnepaoXnt7phsvTTAFTQ14pXjpBQEMcHwICBw8dEBUGdldBS4bJ7oSe54P7yVBNQUZDHwQdAwQAAAEPHhVEhtrUktjuDVaC4vRQTUFWXw8QHBAUARMQARDb6NmCzNxUTsfT74TH9o32yVvBlbHYhandp5AbF0RcRF5MRlzG0NeFwvJBVZn_rRsQ0LC_Edidst3G6YX5xE5fH05eXVxDitDMmJuyEAfbobEbDR0XmO7pTJTi7g2Py_-fwdRDmMqZ2aOuFs-xpg3fosGB_NFZg_WpQ4Pw2JjS55jmkBLbqqbGu6YN3ofcgfHIWYTWnY_xwlSe9s-fxa0S3aujwayKDd-i8YHz-FtCXgFTMkIvUFVTRV4fAgIQGg8JBmkQG1eH2eyT3erB9tJMWFBTU0ZFAAMCHwYVEx4PA9zG1YLa-U5XwO_vTFhQQ09WUQEQEh4UDx0QDx4HWV00QCJMWh1SQlpEQENPVksZdhIeFMeBsseBs5n41E5VTFwdUVlDRUNMUU1RARAB2YWV2oStEgSY4elOVUxMAUFNQlZQTUFWXw8QHAIaHWwedhADRVxEWklcTAFBV1owUE1BnsOt2IO22riMEAEQBUVfX0FIX0MfVE1CVkOK0MyYm7IQAduhsRABEBVZT0tAW0xCD0FDTFZeUU9ELgFpEgYGHBwFHQAVWU9RWD1MQg-J3-6eweWP4c4F3pez3J613riPHldBS15JXFgAUl5DRkZDT1ZBxoGI2YCtEQfAvrdXQUtOVUxMAUFNQlZQTUFWXx0eAG8adhMGHQMaTV1bTlVMVhkiTUJWnsH2nsCp3qWPHsGWs8eBs5n41EVbQkwfU11YWUNQTkZFDx4SAN2eidmbshdAgOXsW0JMD09NTFhQQ09WUQEQEh4GAQFvAWkVQV1YQUBeXA9PTVZANkNPVpmdstqBssGkjw8eFUddW1pUX18AUVpMWFBQiMfLxoSwEgXAvbIPHhVXQUtOVUxMAUFNQlZQTVNYQ3AeaxACHQAfHAIHR09FTkFaKg9PTYTE8ovQ8J-4jxIeFB8BABsfBkRAW1pbQkwciNzWn8ThQ0VDwL6wEBoPEx4PEBtXT0VOW0JMD09fQkQvTThWRx0BHQAGHBMeDwoDNE9FTpPe7sfQ64Lhz0NPVkEdAAYfBx8cAxQQG1dcgt_BhditQ1qD-PJDT1ZRARASHhQPHRAPHhVXQVlASTNCdkFbXkdfU1NHUQEQCAZ3Dx0Qx4K3n97tgOzTTAFBXV5GRExSRl4fBxIeFBzagZXZgfVNX4H17kwBQYXe4Z_0-5_5tRAcENydpN-1rtvu_UmO__xOx9rvgv7LjPvwW8awmN-4lRjesY7c1PFJh9PrhZ7jTUJWRU1TREMBAgACFAETEAEQ29X4g9_9gvuQj-vyVJ7_8pj3nN6ptt2OvRLvhRdfh9Hklejixu_vTFhDTVMpX3YQBAICAAMCGBAbV1VdLVtCTMfT74TH9o32yVEBEAICBBscAx8fBkdPRU5Ihd2ViNnuVEWM7_RRARASHhQPHRAPHhVXQUtOVV5CHT5DNVZGUVdZQR8CARAaDwkGbBAbV4fZ7JPd6sH20kxYUFNTRkUAAwIfBBkTHg8A3MbVgtr5TljA7-9MWFBDT1ZRARABHgYdAR4dAgdXQUtOVUxEHlJfhfvrQVJDQxzfqIrdjK0SwaqTmfPshsHmTAFSQ14pXjpBQEMZHwIBBhwTHg8KAzRPRU6T3u7H0OuC4c9DT1ZBHQAGHwcfHAAZEBtXX4LfwYXYrUNdg_jyQ09WUQEQEh4UGx0EHQIbRV1ZTlVMTAFBg_PAmcHGTlPHgrDYhandp5ASBkdAWF5RX4We24TY9FJQjvjzBBLStKQNAwIfBBpEX0ReTU5cxtDXhcLyQVGZ_60S2oK2x4K2waeKVYH3wJL938H9ykaZ6_SP6csN36W22relGw3wgFVHg9TxguihiOPuVLDWQ16fjafagbLBpI_BtquZ8_iA_d9MAVJDXileOkFAQxkfAgcGHBMeDwoDNE9FTpPe7sfQ64Lhz0NPVkEdAAYfBx8cAx8QG1dfgt_BhditQ12D-PJDT1ZRARASHhQPHRAPHhVXQVlASTNCdkFbXkFfU1NHUQEQCAZ3Dx0Qx4K3n97tgOzTTAFBXV5GRExSRl4dBxIeFB_agZXZgfVNUYH17kwBQU1CVlBNQVZfDxAcEBQBAR4dbxsuT11cTENcHVVNQlZKVSBWXw_YgLLcnrXeuI8VWU9bXEtYQxxSQlxBUE1BRZieituEtg0J36GyFVlPS0BbTEIPQUNMVl5DQVhDAQJtHm0PBQIbHwVFXEtAW1ZabEFDTJ7C4YnH98GnjRAaDwMCHwQaRF9EXE5MQg9ShN3MmdfjVETAvrAQGg8THg8QG1dPRU5bQkwPT19CRC9NOFZHHQQdAAYYEx4PCgM2T0VOk97ux9DrguHPQ09WQR0ABh8HHxwAGBAbV1yC38GF2K1DXIP48kNPVp-Mgtyung8dEMGvg5nP7IHi5kwBQVpCREJRT0RDHRAcEAcfHgAUEtvs6YLP9YL2pY_P-1ZeQ0mey6Xetr7dobES74UXl-3STJXO-8fQ64Lhz43n6FPBrKHespwTHhweByhBMk5NXlgAUV9eRlBNQUxHbxAcENydsdiettvg0EtAW1xeH1VCX0ZfUFpWXw8D24GOxoeyDQHa-e1LQFtMQg9BQ0xWXkNBWFEPHgAeBnAdaQ8GB0NAW15JX0wBQVdaNVBNQZ7DrdiDttq4jBABEAVFX19BSFxDHVBNQlZDitDMmJuyEAHbobEQARAVWU9LQFtMQg9BQ0xWXlFPRC4BaRIGBhscABkCBVdBS1RNLEwBQYXe9JjS55jmkBAcEAQdAwQAAwVYXF1OVUxcxtDXhcLyQVKZ_60QHBAUARMQARAVWU9LQFtMQh1PXzNYKUNXREQABgAAFAETChlwFVlPg9z5hN2pj_rTVl5DUURBGx8BABsfARABEAae3tGHz-5OGI7j7lZeQ0FYUQ8eEhAaDxMeDxAbRUFZMVU1TBlTWENCQlBBWFEVBnYQGg_bgq3YhPGB_NFbQkwfU11YWUNTTkVBDx4SAN2eidmbshdEgOXsW0JMD09NTFhQQ09WUQEQEh4GAQFvAWkVQV1eQU9eXQ9PTVZAMENPVp-Np9qBssGkjw8eFUddW1pUX18AUVpMWFBTiMfLxoSwEgPAvbIPHhVXQUtOVUxMAUFNQlZQTVNYQ3Bv";
+  var CKEY = "umilynn.admin.contracts.v1";
+  var F = ["u","t","k","d","b","m","c","p","e","r","v","n"];
+  var cache = null, cTab = "all", cQuery = "", lastAdmin = false;
+
+  function $(id){ return document.getElementById(P + id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function isAdmin(){
+    return !!(document.body && document.body.classList && document.body.classList.contains("umi-admin"));
+  }
+  function normUnit(v){
+    var s = String(v == null ? "" : v).replace(/\u00a0/g, " ").trim();
+    if (!s) return "";
+    var m = s.match(/^(\d{2,3})\s*[-.·\/ ]\s*(\d{1,4})$/);
+    if (!m) m = s.match(/^(\d{2,3})\s*동\s*(\d{1,4})\s*호?$/);
+    if (!m) m = s.match(/^(\d{2,3})-?(\d{3,4})\s*호?$/);
+    if (!m) return "";
+    var d = parseInt(m[1], 10), h = parseInt(m[2], 10);
+    if (!d || !h) return "";
+    return d + "-" + h;
+  }
+  function b64ToBytes(s){
+    s = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), out = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function decodeLedger(){
+    if (cache) return cache;
+    var out = [];
+    try {
+      var b = b64ToBytes(UCL_PAYLOAD), i;
+      for (i = 0; i < b.length; i++) b[i] = b[i] ^ (UCL_K.charCodeAt(i % UCL_K.length) & 255);
+      var json = new TextDecoder("utf-8").decode(b);
+      var arr = JSON.parse(json);
+      for (i = 0; i < arr.length; i++){
+        var r = arr[i], o = {};
+        for (var j = 0; j < F.length; j++) o[F[j]] = r[j] == null ? "" : r[j];
+        out.push(o);
+      }
+    } catch (e){ out = []; }
+    cache = out;
+    return cache;
+  }
+  function readLocal(){
+    try {
+      var o = JSON.parse(localStorage.getItem(CKEY) || "null");
+      if (o && Array.isArray(o.contracts)) return o.contracts;
+    } catch (e){}
+    return [];
+  }
+  function copyRec(e){
+    var o = {};
+    for (var i = 0; i < F.length; i++) o[F[i]] = e[F[i]];
+    return o;
+  }
+  function merged(){
+    var base = decodeLedger(), map = {}, list = [], i;
+    for (i = 0; i < base.length; i++){
+      var k = normUnit(base[i].u);
+      if (!k) continue;
+      var e = copyRec(base[i]); e.u = k;
+      map[k] = e; list.push(e);
+    }
+    var loc = readLocal();
+    for (i = 0; i < loc.length; i++){
+      var c = loc[i];
+      if (!c || typeof c !== "object") continue;
+      var u = normUnit(c.unit);
+      if (!u || map[u]) continue;   /* 같은 동·호수는 1건으로 합침(이중 집계 방지) */
+      var n = { u: u, t: String(c.type || ""), k: String(c.kind || ""), d: String(c.date || ""), b: String(c.team || ""), m: "", c: "", p: "", e: "", r: String(c.note || ""), v: 0, n: 0, loc: 1 };
+      map[u] = n; list.push(n);
+    }
+    list.sort(function(a, b){
+      var pa = String(a.u).split("-"), pb = String(b.u).split("-");
+      var d1 = parseInt(pa[0], 10) || 0, d2 = parseInt(pb[0], 10) || 0;
+      if (d1 !== d2) return d1 - d2;
+      return (parseInt(pa[1], 10) || 0) - (parseInt(pb[1], 10) || 0);
+    });
+    return list;
+  }
+  function isGyeYak(k){ return /^가계약/.test(String(k || "")); }
+  function kindClass(k){
+    if (isGyeYak(k)) return "kind-g";
+    if (/정계약|직계약/.test(String(k || ""))) return "kind-j";
+    return "type";
+  }
+  function stats(list){
+    var dong = {}, type = {}, i;
+    for (i = 0; i < list.length; i++){
+      var d = String(list[i].u).split("-")[0];
+      dong[d] = (dong[d] || 0) + 1;
+      var t = String(list[i].t || "").trim() || "기타";
+      type[t] = (type[t] || 0) + 1;
+    }
+    var dongs = Object.keys(dong).map(function(k){ return { k: k, n: dong[k] }; }).sort(function(a, b){ return b.n - a.n || (parseInt(a.k, 10) - parseInt(b.k, 10)); });
+    var types = Object.keys(type).map(function(k){ return { k: k, n: type[k] }; }).sort(function(a, b){ return b.n - a.n || a.k.localeCompare(b.k); });
+    return { total: list.length, dongs: dongs, types: types };
+  }
+  function summaryText(s){
+    var lines = [];
+    lines.push("📊 중흥S-클래스 우미린 계약 현황 (내부 교육용)");
+    lines.push("총 계약 " + s.total + "세대 · 거래 동 " + s.dongs.length + "개 동");
+    lines.push("※ 가계약·정계약 구분 없이 모두 계약으로 집계");
+    lines.push("");
+    lines.push("■ 동별 계약 세대");
+    for (var i = 0; i < s.dongs.length; i++) lines.push(s.dongs[i].k + "동 " + s.dongs[i].n + "세대");
+    lines.push("");
+    lines.push("■ 타입별 세대");
+    for (var j = 0; j < s.types.length; j++) lines.push(s.types[j].k + " " + s.types[j].n + "세대");
+    lines.push("");
+    lines.push("※ 내부 교육자료용");
+    return lines.join("\n");
+  }
+  function chipHtml(items, cls){
+    return items.map(function(x, i){
+      return '<span class="ucl-chip ' + cls + (i === 0 ? " top" : "") + '"><b>' + esc(cls === "type" ? x.k : x.k + "동") + '</b> ' + x.n + '세대</span>';
+    }).join("");
+  }
+  function renderSummary(s){
+    var sum = $("Sum"), dEl = $("Dong"), tEl = $("Type");
+    if (sum) sum.innerHTML = '총합계 <b>' + s.total + '</b>세대 · 거래 동 <b>' + s.dongs.length + '</b>개 동 · <b>계약</b> 처리(가계약·정계약 구분 없음)';
+    if (dEl) dEl.innerHTML = chipHtml(s.dongs, "dong");
+    if (tEl) tEl.innerHTML = chipHtml(s.types, "type");
+  }
+  function filtered(list){
+    var q = String(cQuery || "").trim().toLowerCase();
+    var qd = q.replace(/[^0-9]/g, "");
+    return list.filter(function(e){
+      if (cTab === "g" && !isGyeYak(e.k)) return false;
+      if (cTab === "j" && !(String(e.k || "").trim() && !isGyeYak(e.k))) return false;
+      if (cTab === "vid" && !e.v) return false;
+      if (cTab === "new" && !e.n) return false;
+      if (!q) return true;
+      var hay = (e.u + " " + e.t + " " + e.k + " " + e.d + " " + e.b + " " + e.m + " " + e.c + " " + e.p + " " + e.e + " " + e.r).toLowerCase();
+      if (hay.indexOf(q) >= 0) return true;
+      if (qd.length >= 2 && (e.u.replace("-", "").indexOf(qd) >= 0 || e.u.indexOf(q) >= 0)) return true;
+      return false;
+    });
+  }
+  function rowHtml(e){
+    var meta = [];
+    if (e.b) meta.push("🏢 " + esc(e.b));
+    if (e.m) meta.push("담당 " + esc(e.m));
+    if (e.c) meta.push("계약자 " + esc(e.c));
+    if (e.p) meta.push("입금 " + esc(e.p));
+    if (e.e) meta.push("⏳ " + esc(e.e));
+    if (e.d) meta.push("📅 " + esc(e.d));
+    var tags = "";
+    if (e.t) tags += '<span class="ucl-tag type">' + esc(e.t) + '</span>';
+    if (e.k) tags += '<span class="ucl-tag ' + kindClass(e.k) + '">' + esc(e.k) + '</span>';
+    if (e.n) tags += '<span class="ucl-tag new">🆕 영상 신규</span>';
+    else if (e.v) tags += '<span class="ucl-tag vid">🎬 영상 확인</span>';
+    if (e.loc) tags += '<span class="ucl-tag local">📥 직접 추가</span>';
+    return '<div class="ucl-row' + (e.n ? " new" : (e.v ? " vid" : "")) + '">' +
+      '<div class="ucl-rtop"><b class="ucl-ru">' + esc(e.u) + '</b>' + tags + '</div>' +
+      (meta.length ? '<div class="ucl-meta">' + meta.join(" · ") + '</div>' : '') +
+      (e.r ? '<div class="ucl-rnote">' + esc(e.r) + '</div>' : '') +
+      '</div>';
+  }
+  function renderLedger(list){
+    var el = $("List"), statEl = $("Stat"), tabsEl = $("Tabs");
+    if (!el) return;
+    var counts = { all: list.length, g: 0, j: 0, vid: 0, "new": 0 };
+    for (var i = 0; i < list.length; i++){
+      if (isGyeYak(list[i].k)) counts.g++;
+      else if (String(list[i].k || "").trim()) counts.j++;
+      if (list[i].v) counts.vid++;
+      if (list[i].n) counts["new"]++;
+    }
+    if (tabsEl){
+      var bs = tabsEl.querySelectorAll("button[data-ucl-tab]");
+      var names = { all: "전체", g: "가계약", j: "정계약", vid: "🎬 영상 확인", "new": "🆕 영상 신규" };
+      for (var b = 0; b < bs.length; b++){
+        var tab = bs[b].getAttribute("data-ucl-tab");
+        var on = tab === cTab;
+        bs[b].classList.toggle("on", on);
+        bs[b].setAttribute("aria-pressed", on ? "true" : "false");
+        bs[b].textContent = names[tab] + " " + (counts[tab] || 0);
+      }
+    }
+    var rows = filtered(list);
+    if (statEl) statEl.textContent = (cQuery || cTab !== "all") ? ("표시 " + rows.length + " / " + list.length + "세대") : ("전체 " + list.length + "세대");
+    if (!rows.length){
+      el.innerHTML = '<p class="ucl-empty">' + (cQuery ? "‘" + esc(cQuery) + "’ 검색 결과가 없습니다." : "이 탭에 해당하는 세대가 없습니다.") + '</p>';
+      return;
+    }
+    el.innerHTML = rows.map(rowHtml).join("");
+  }
+  function render(){
+    if (!isAdmin()){ purge(); return; }
+    var list = merged();
+    renderSummary(stats(list));
+    renderLedger(list);
+  }
+  function purge(){
+    cache = null;
+    var ids = ["Sum", "Dong", "Type", "List", "Stat"];
+    for (var i = 0; i < ids.length; i++){ var el = $(ids[i]); if (el) el.innerHTML = ""; }
+    var m = $("Msg"); if (m) m.textContent = "";
+    if ($("Ledger")) $("Ledger").hidden = true;
+    if ($("Toggle")) $("Toggle").textContent = "📒 계약 원장 펼치기";
+    if ($("Q")) $("Q").value = "";
+    cTab = "all"; cQuery = "";
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.width = "1px"; ta.style.height = "1px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e){ return false; }
+  }
+  function copySummary(){
+    if (!isAdmin()) return;
+    var msgEl = $("Msg");
+    var txt = summaryText(stats(merged()));
+    function done(ok){
+      if (!msgEl) return;
+      msgEl.className = "obk-msg" + (ok ? "" : " err");
+      msgEl.textContent = ok ? "📋 계약현황 요약(총합계·동별·타입별)을 복사했습니다. 내부 교육자료에 그대로 붙여넣으세요." : "복사하지 못했습니다. 브라우저 클립보드 권한을 확인해 주세요.";
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(legacyCopy(txt)); });
+      } else done(legacyCopy(txt));
+    } catch (e){ done(legacyCopy(txt)); }
+  }
+  function sync(){
+    var a = isAdmin();
+    if (a === lastAdmin){
+      var s = $("Sum");
+      if (a && s && !s.innerHTML) render();
+      return;
+    }
+    lastAdmin = a;
+    if (a) render(); else purge();
+  }
+  function init(){
+    var card = $("Card");
+    if (card) card.addEventListener("click", function(e){
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var tabB = t.closest("button[data-ucl-tab]");
+      if (tabB){ cTab = tabB.getAttribute("data-ucl-tab") || "all"; if (isAdmin()) render(); return; }
+    });
+    if ($("Toggle")) $("Toggle").addEventListener("click", function(){
+      var led = $("Ledger");
+      if (!led || !isAdmin()) return;
+      led.hidden = !led.hidden;
+      $("Toggle").textContent = led.hidden ? "📒 계약 원장 펼치기" : "📒 계약 원장 접기";
+      if (!led.hidden) render();
+    });
+    if ($("Copy")) $("Copy").addEventListener("click", copySummary);
+    if ($("Q")) $("Q").addEventListener("input", function(){ cQuery = $("Q").value || ""; if (isAdmin()) renderLedger(merged()); });
+    try { window.addEventListener("storage", function(e){ if ((!e.key || e.key === CKEY) && isAdmin()) render(); }); } catch (e){}
+    try { new MutationObserver(function(){ sync(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] }); } catch (e){}
+    sync();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  window.UMICL = { render: render, purge: purge, summary: function(){ return summaryText(stats(merged())); } };
 })();
 </script>
 
