@@ -2609,9 +2609,35 @@ header.topbar#jmTopbar .top-call{padding:8px 12px;font-size:13.5px;min-height:36
 
 /* ⑤ 지역 칩 1줄 */
 .jm-area-wrap{padding-top:8px}
-#areaChips{flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px;margin:0}
-#areaChips .chip{flex:0 0 auto;padding:7px 14px;font-size:12.5px;font-weight:800;background:#fff;border:1.5px solid #E3D8C2}
+#areaChips{flex-wrap:wrap!important;overflow-x:visible!important;gap:6px;margin:0}
+#areaChips .chip{flex:0 0 auto;padding:7px 12px;font-size:12.5px;font-weight:800;background:#fff;border:1.5px solid #E3D8C2}
 #areaChips .chip.active{background:#0D3B34;border-color:#0D3B34;color:#FFE28A}
+
+/* ⑤-0 ＋ 더보기 바로가기 배너 — 노란 안내 박스 아래·지역 칩 바로 위 (2026-12-27 사용자 지시) */
+.jm-morebanner{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 8px;padding:10px 12px;border-radius:15px;
+  border:1.5px solid #D4AF37;background:linear-gradient(145deg,#0F4A3D 0%,#0D3B34 55%,#092B25 100%);color:#FFF7E2;
+  box-shadow:0 12px 22px -16px rgba(8,41,35,.9),inset 0 1px 0 rgba(255,255,255,.08);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.jm-morebanner:active{transform:translateY(1px)}
+.jm-morebanner .jmb-ico{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#F7E3A0,#D4AF37 65%);color:#08231D;font-size:17px;font-weight:900;line-height:1}
+.jm-morebanner .jmb-tx{flex:1 1 auto;min-width:0;display:block}
+.jm-morebanner .jmb-tx b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.35px;color:#FFE9A8;line-height:1.25}
+.jm-morebanner .jmb-tx i{display:block;font-style:normal;margin-top:2px;font-size:10.6px;font-weight:700;color:#C7DBD1;line-height:1.4;letter-spacing:-.15px;word-break:keep-all}
+.jm-morebanner .jmb-go{flex:0 0 auto;font-size:15px;font-weight:900;color:#FFE28A;line-height:1}
+#moreDetails{scroll-margin-top:58px}
+/* 더보기 맨 위 — ⬆ 매물 목록으로 돌아가기 */
+.jmm-backlist{display:inline-flex;align-items:center;gap:4px;margin:0 0 8px;padding:7px 12px;border-radius:999px;border:1.5px solid #D8CBAE;background:#FFF9EC;color:#0B3D2E;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer}
+.jmm-backlist:active{transform:translateY(1px)}
+/* 카드 [📋 매물정보 보기] — 기존 원문 버튼과 같은 자리·같은 골드 스타일 (2026-12-27) */
+.lbtn.lbtn-info{background:linear-gradient(135deg,#F7E3A0,#D4AF37 62%,#C09522);color:#08231D;box-shadow:0 8px 14px -10px rgba(212,175,55,.9)}
+/* 🔒 관리자 전용 매물 출처·원문 링크 (5탭 숨김 + PIN · body.jm-admin 에서만 렌더) */
+.lbtn.lbtn-srcadmin{background:linear-gradient(135deg,#3B2B63,#5B3F8C)!important;color:#FFE9A8!important;font-size:11.8px!important;line-height:1.22;box-shadow:none!important}
+.jmph-srcadmin{background:linear-gradient(135deg,#3B2B63,#5B3F8C)!important;color:#FFE9A8!important}
+.jmph-info{background:linear-gradient(135deg,#0D3B34,#145045);color:#F5E3AB}
+/* 상세 모달 — 관리자 전용 출처 박스 */
+.jmd-srcadmin{margin:8px 0 2px;padding:8px 10px;border-radius:11px;background:rgba(91,63,140,.28);border:1px solid rgba(212,175,55,.55);font-size:11.5px;font-weight:800;color:#FFE9A8;line-height:1.5;word-break:keep-all}
+.jmd-srcadmin[hidden]{display:none!important}
+.jmd-srcadmin a{color:#FFE28A;text-decoration:underline}
 
 /* ⑥ 매물 카드 — 사진·가격·P·타입·동/층·네이버 원문·전화만 시원하고 크게 */
 #listingSec{margin-top:10px}
@@ -2957,6 +2983,21 @@ window.OFFICE_CONFIG = {
     try { var c = window.OFFICE_CONFIG || {}; var s = _sc(); return String(c.repName || s.rep || "유옥") + " 대표 " + String(c.tel || s.telText || s.tel || "061-684-2220"); } catch (e){ return "유옥 대표 061-684-2220"; }
   };
 
+  /* 📋 매물정보 보기 — 일반 고객용 버튼 → 우리 앱 상세 모달(#jsxDetail · JM-NDA 1회 확인 래퍼 그대로 통과) */
+  window.jmOpenInfo = function(btn){
+    try {
+      var idx = parseInt((btn && btn.getAttribute) ? btn.getAttribute("data-jm-info-idx") : "-1", 10);
+      if (isNaN(idx)) idx = -1;
+      var it = (idx >= 0 && typeof LISTINGS !== "undefined" && LISTINGS && LISTINGS[idx]) ? LISTINGS[idx] : null;
+      if (!it && btn && btn.closest){
+        var card = btn.closest(".lcard");
+        var i2 = card ? parseInt(card.getAttribute("data-jm-idx"), 10) : -1;
+        if (i2 >= 0 && typeof LISTINGS !== "undefined" && LISTINGS) it = LISTINGS[i2];
+      }
+      if (it && typeof window.jsxDetail === "function"){ window.jsxDetail(it); }
+    } catch (e){}
+  };
+
   /* 사진이 없는 매물 — 사진 슬롯만 깔끔하게(네이버 원문 버튼은 카드 아래 큰 버튼으로) */
   window.jmSimplePhotoHtml = function(item){
     var ps = (typeof jmPhotoList === "function") ? jmPhotoList(item) : [];
@@ -3111,6 +3152,24 @@ window.OFFICE_CONFIG = {
     var back = $("top5Back"); if (back) back.addEventListener("click", goAll);
     var mb = $("moreBidBtn"); if (mb) mb.addEventListener("click", openBid);
     var ai = $("moreAiBtn"); if (ai) ai.addEventListener("click", function(){ var b = $("jmfAiBtn"); if (b) b.click(); });
+    /* ＋ 더보기 배너 → #moreDetails 열고 부드럽게 이동 · ⬆ 매물 목록으로 돌아가기 (2026-12-27) */
+    var _mdb = $("jmMoreBanner"), _mdd = $("moreDetails");
+    if (_mdb && _mdd){
+      _mdb.addEventListener("click", function(){
+        _mdd.open = true;
+        _mdb.setAttribute("aria-expanded", "true");
+        setTimeout(function(){ try { _mdd.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2){ _mdd.scrollIntoView(); } }, 70);
+      });
+      _mdd.addEventListener("toggle", function(){
+        _mdb.setAttribute("aria-expanded", _mdd.open ? "true" : "false");
+        var _ar = $("jmMoreBannerArrow"); if (_ar) _ar.textContent = _mdd.open ? "▴" : "▾";
+      });
+    }
+    var _mbl = $("jmmBackList");
+    if (_mbl) _mbl.addEventListener("click", function(){
+      if (_mdd) _mdd.open = false;
+      scrollToId("jmAreaRow");
+    });
 
     /* 가시 지역 칩을 누르면 TOP 5 모드 해제 */
     Array.prototype.forEach.call(document.querySelectorAll("#areaChips .chip"), function(c){
@@ -3160,6 +3219,12 @@ window.OFFICE_CONFIG = {
 
 <div class="wrap">
 <!-- ⑤ 지역 칩 1줄 — 누르면 바로 매물 카드 -->
+<!-- ⑤-0 ＋ 더보기 바로가기 배너 — 원터치로 #moreDetails 열고 부드럽게 이동 (2026-12-27 사용자 지시) -->
+<button type="button" class="jm-morebanner" id="jmMoreBanner" aria-controls="moreDetails" aria-expanded="false" aria-label="더보기 — 분양 안내·급매 알림·입주장 시세표·AI 매물찾기·쇼츠·취향·운세·계산기 바로가기 열기">
+  <span class="jmb-ico" aria-hidden="true">📋</span>
+  <span class="jmb-tx"><b>＋ 더보기 · 편의기능 바로가기</b><i>분양 안내 · 급매 알림 · 입주장 시세표 · AI 매물찾기 · 쇼츠 · 취향·운세 · 계산기</i></span>
+  <span class="jmb-go" id="jmMoreBannerArrow" aria-hidden="true">▾</span>
+</button>
 <div class="wrap jm-area-wrap" id="jmAreaRow">
   <div class="chips row-scroll" id="areaChips" role="group" aria-label="지역 선택">
     <button class="chip active" data-area="전체">전체</button>
@@ -3205,6 +3270,7 @@ window.OFFICE_CONFIG = {
       <span class="jmm-tx"><b>더보기</b><i>분양 안내 · 급매 알림 · 입주장 시세표 · AI 매물찾기 · 쇼츠 · 취향·운세 · 계산기 · 기타 안내</i></span>
     </summary>
     <div class="jmm-body">
+      <button type="button" class="jmm-backlist" id="jmmBackList">⬆ 매물 목록으로 돌아가기</button>
       <div class="jmm-quick">
         <button type="button" class="jmm-qbtn" id="moreBidBtn">💰 희망 매수가 제시</button>
         <button type="button" class="jmm-qbtn" id="moreAiBtn">💬 AI 비서 상담</button>
@@ -6773,6 +6839,7 @@ window.OFFICE_CONFIG = {
       </div>
       <button type="button" onclick="jsxDetailClose()" style="border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:6px 11px;font-weight:800;font-size:12.5px;cursor:pointer;">✕</button>
     </div>
+    <div class="jmd-srcadmin" id="jsxDSsrcAdmin" hidden></div>
     <!-- ‹ 이전 매물 / 다음 매물 › — 현재 필터된 목록 기준, 같은 모달에서 내용만 교체(히스토리 추가 없음) -->
     <div class="jmnv-bar" id="jsxDNav">
       <button type="button" class="jmnv-btn" id="jsxDNavPrev" onclick="jmDetailStep(-1)" aria-label="이전 매물 보기">‹ 이전 매물</button>
@@ -6820,7 +6887,7 @@ window.OFFICE_CONFIG = {
               <a class="jmob-links-a" href="https://www.reb.or.kr/" target="_blank" rel="noopener noreferrer">한국부동산원 ↗</a>
               <a class="jmob-links-a" href="https://www.realtyprice.kr/" target="_blank" rel="noopener noreferrer">공시가격 알리미 ↗</a>
             </div>
-            <p class="jmob-src" id="jmobSrc">출처 · 실거래 국토교통부 실거래가 공개시스템(확인일 2026.12.13) · 공시가 국토교통부 주택 공시가격 정보 2026-01-01 기준 · 시세 참고 장미앱 공개 매물 호가 자동 계산</p>
+            <p class="jmob-src" id="jmobSrc">기준 · 실거래 국토교통부 실거래가 공개시스템(확인일 2026.12.13) · 공시가 국토교통부 주택 공시가격 정보 2026-01-01 기준 · 시세 참고 장미앱 공개 매물 호가 자동 계산</p>
             <details class="jmob-edit" id="jmobEdit">
               <summary><b>✏️ 기준가 3종 직접 입력</b><span>공식 조회에서 확인한 값이 있으면 덮어쓰기</span></summary>
               <div class="jmob-form">
@@ -7908,8 +7975,9 @@ function jmSrcAdminText(it){
 /* 잠금(비관리자 전환) 시 관리자 전용 원출처가 남아 있는 숨김 컨테이너까지 비운다 */
 function jmAdminPurgeSrc(){
   if (jmIsAdminMode()) return;
-  var ids = ["hszmBody", "admItems", "jmncRoot", "jmncBox", "agiList", "lawQueueList", "hszCmpBody", "hszDongCmpBody"];
+  var ids = ["hszmBody", "admItems", "jmncRoot", "jmncBox", "agiList", "lawQueueList", "hszCmpBody", "hszDongCmpBody", "jsxDSsrcAdmin"];
   for (var i = 0; i < ids.length; i++){ try { var el = document.getElementById(ids[i]); if (el) el.innerHTML = ""; } catch (e){} }
+  try { var _sbx = document.getElementById("jsxDSsrcAdmin"); if (_sbx) _sbx.hidden = true; } catch (e){}
   try { var o1 = document.querySelector(".jmadm-ov"); if (o1) o1.hidden = true; } catch (e){}
   try { var o2 = document.getElementById("jmncOv"); if (o2) o2.hidden = true; } catch (e){}
   try { var o3 = document.getElementById("hszTableModal"); if (o3) o3.hidden = true; } catch (e){}
@@ -10016,7 +10084,8 @@ function jmPhotoEsc(v){
   return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 /* ══════════ 📷 JM_PHOTO_SLOT (2026-12-26) — 사진 없는 매물 카드·상세의 사진 슬롯 ══════════
-   · 🖼️ 네이버 매물 사진·원문 보기 → 매물에 저장된 공개 원문 주소(it.url)를 새 창으로 연다(핫링크·복제 없음)
+   · 🔒 2026-12-27 고객 지시 : 매물 출처·원문(네이버 원문 주소 it.url)은 5탭 숨김 관리자 인증(body.jm-admin)일 때만 [🔒 관리자 · 매물 출처·원문 보기]로 렌더
+   · 일반 고객 : 출처·원문 없이 [📋 매물정보 보기] → 우리 앱 상세 모달(#jsxDetail)만 · 카드 버튼도 render() 에서 같게 처리
    · 📷 사진 추가 (관리자) → 관리자 PIN 확인 후 이 매물 사진 업로더(#jmPhotoOv)를 연다 */
 function jmPhotoUrlOf(item){
   var u = (item && typeof item.url === "string") ? item.url.trim() : "";
@@ -10034,10 +10103,16 @@ function jmPhotoSlotHtml(item, mode){
   var oc = window.OFFICE_CONFIG || {};
   var who = (oc.repName || "유옥") + " 대표 " + (oc.tel || "061-684-2220");
   var tel = oc.tel || "061-684-2220";
-  var naver = /naver\.com/i.test(u);
+  /* 🔒 2026-12-27 : 매물 출처·원문 링크는 5탭 숨김 관리자 인증(body.jm-admin)일 때만 —
+     일반 고객에게는 출처 부동산·네이버 원문을 렌더하지 않는다(우리 앱 매물정보만). */
+  var _isAdmSrc = (typeof jmIsAdminMode === "function" && jmIsAdminMode());
   var acts = "";
-  if (u){
-    acts += '<a class="jmph-btn jmph-naver" href="' + jmPhotoEsc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="' + (naver ? "네이버 매물 사진과 원문 새 창에서 보기" : "매물 원문 새 창에서 보기") + '">' + (naver ? "🖼️ 네이버 매물 사진·원문 보기" : "🖼️ 매물 사진·원문 보기") + '</a>';
+  if (u && _isAdmSrc){
+    acts += '<a class="jmph-btn jmph-naver jmph-srcadmin" href="' + jmPhotoEsc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="관리자 전용 매물 출처와 원문 새 창에서 보기">🔒 관리자 · 매물 출처·원문 보기</a>';
+  }
+  if (mode !== "detail" && !_isAdmSrc){
+    var _iIdx = -1; try { _iIdx = (typeof LISTINGS !== "undefined" && LISTINGS) ? LISTINGS.indexOf(item) : -1; } catch (e) {}
+    acts += '<button type="button" class="jmph-btn jmph-info" data-jm-info-idx="' + _iIdx + '" onclick="event.stopPropagation(); if(window.jmOpenInfo) window.jmOpenInfo(this);" aria-label="상세 매물정보 보기">📋 매물정보 보기</button>';
   }
   acts += '<button type="button" class="jmph-btn jmph-add" data-photo-add="' + jmPhotoEsc(key) + '" aria-label="이 매물에 사진 추가 (관리자)">📷 사진 추가 (관리자)</button>';
   if (mode === "detail"){
@@ -10288,7 +10363,12 @@ function render(){
     const premTag = (typeof window.jmPremHtml === "function") ? window.jmPremHtml(item) : "";
     const nvUrl = (typeof jmPhotoUrlOf === "function") ? jmPhotoUrlOf(item) : "";
     const photoHtml = (typeof window.jmSimplePhotoHtml === "function") ? window.jmSimplePhotoHtml(item) : jmLgalHtml(item);
-    const naverA = nvUrl ? `<a class="lbtn lbtn-naver" href="${jmPhotoEsc(nvUrl)}" target="_blank" rel="noopener noreferrer" aria-label="네이버 매물 사진과 원문 새 창에서 보기" onclick="event.stopPropagation()">🖼️ 네이버 매물 사진·원문 보기</a>` : "";
+    /* 🔒 2026-12-27 고객 지시 : 일반 고객에게는 출처 부동산·네이버 원문 링크를 보이지 않는다.
+       [📋 매물정보 보기] = 우리 앱 상세 모달(#jsxDetail · JM-NDA 통과 후) · [🔒 관리자 · 매물 출처·원문 보기] = 5탭 숨김 관리자 인증(body.jm-admin)일 때만 */
+    const hasOwnPhotos = ((typeof jmPhotoList === "function") && jmPhotoList(item).length > 0);
+    const infoBtn = `<button class="lbtn lbtn-info" type="button" data-jm-info-idx="${LISTINGS.indexOf(item)}" aria-label="${hasOwnPhotos ? "매물 사진과 상세 매물정보 보기" : "상세 매물정보 보기"}" onclick="event.stopPropagation(); jmOpenInfo(this)">${hasOwnPhotos ? "🖼️ 사진·매물정보 보기" : "📋 매물정보 보기"}</button>`;
+    const adminSrcA = (nvUrl && typeof jmIsAdminMode === "function" && jmIsAdminMode()) ? `<a class="lbtn lbtn-naver lbtn-srcadmin" href="${jmPhotoEsc(nvUrl)}" target="_blank" rel="noopener noreferrer" aria-label="관리자 전용 매물 출처와 원문 새 창에서 보기" onclick="event.stopPropagation()">🔒 관리자 · 매물 출처·원문 보기</a>` : "";
+    const actA = adminSrcA || infoBtn;
     const photoKey = (typeof jmPhotoKeyOf === "function") ? jmPhotoKeyOf(item) : "";
     const jCardAttr = (typeof jsxAttr === "function" && typeof jsxKey === "function") ? jsxAttr(jsxKey(item)) : "";
     return `
@@ -10309,8 +10389,8 @@ function render(){
           <div class="ltitle"><span class="jm-dbadge" aria-label="상세 보기">👆 상세보기 ›</span>${(item.src && (typeof jmCoShowSrc !== "function" || jmCoShowSrc(item)))?`<span class="b-src">${item.src}</span>`:""}${item.title} · ${item.dong}</div>
           <div class="lprice">${item.price}</div>
           <div class="lspec">${item.spec}</div>
-          <div class="lactions lsimple${naverA ? "" : " only-tel"}">
-            ${naverA}
+          <div class="lactions lsimple${actA ? "" : " only-tel"}">
+            ${actA}
             <a class="lbtn lbtn-tel" href="tel:${(typeof window.jmOfficeTel === "function") ? window.jmOfficeTel() : "0616842220"}" onclick="event.stopPropagation()" aria-label="전화 문의 ${(typeof window.jmOfficeTelText === "function") ? window.jmOfficeTelText() : "061-684-2220"}">📞 전화</a>
           </div>
           <details class="lmore">
@@ -13538,6 +13618,17 @@ function jsxDetail(it) {
   if (t) t.textContent = it.title;
   var sub = document.getElementById("jsxDSsub");
   if (sub) sub.textContent = it.area + " · " + it.dong + (it.date ? " · " + it.date + " 확인" : "") + (typeof jmCodeOf === "function" && jmCodeOf(it) ? " · 매물번호 " + jmCodeOf(it) : "") + ((typeof jmSrcAdminText === "function" && jmSrcAdminText(it)) ? " · " + jmSrcAdminText(it) : "");
+  /* 🔒 2026-12-27 : 상세 모달 매물 출처·원문 박스 — 관리자 인증(body.jm-admin)일 때만 표시, 일반 고객은 비움 */
+  var _sbox = document.getElementById("jsxDSsrcAdmin");
+  if (_sbox){
+    var _admSrc = (typeof jmIsAdminMode === "function" && jmIsAdminMode());
+    _sbox.hidden = !_admSrc;
+    if (_admSrc){
+      var _su = (typeof jmSrcUrl === "function") ? jmSrcUrl(it) : "";
+      _sbox.innerHTML = ((typeof jmAdminSrcBadge === "function") ? jmAdminSrcBadge(it, "detail") : "") +
+        (_su ? ' · <a class="jmd-srcadmin-a" href="' + ((typeof jmSrcEsc === "function") ? jmSrcEsc(_su) : _su) + '" target="_blank" rel="noopener noreferrer">🔒 관리자 · 매물 출처·원문 보기 ↗</a>' : "");
+    } else { _sbox.innerHTML = ""; }
+  }
   var pr = document.getElementById("jsxDSprice");
   if (pr) pr.textContent = it.price;
   var ch = document.getElementById("jsxDSchips");
@@ -16022,6 +16113,7 @@ window.jmSha256 = (function(){
       var t = e.target;
       if(!t || !t.closest) return;
       if(t.closest(".jmad-badge")) return;
+      if(t.closest(".lbtn-srcadmin, .jmph-srcadmin, .jm-srcbdg a, .jmd-srcadmin a")) return; /* 🔒 관리자 출처·원문 링크는 카드 상세로 가로채지 않고 새 창으로 연다 */
       var card = t.closest(".lcard, .bcard");
       if(!card) return;
       e.preventDefault();
@@ -17313,6 +17405,7 @@ window.JMADM = (function(){
       '<p class="jmadm-listinfo" id="admListInfo"></p>' +
       '<input class="jmadm-search" id="admSearch" type="search" inputmode="search" autocomplete="off" placeholder="🔎 매물번호 · 네이버 · 교차로 · 단지 · 중개사무소 검색" aria-label="매물 검색">' +
       '<div class="jmadm-filters" id="admFilters"></div>' +
+      '<p class="jmadm-hint" id="admSrcHint" style="margin:0 0 8px">🔒 관리자 전용 · <b>매물 출처·원문</b> — 매물 카드를 누르면 원출처(플랫폼·부동산·원본번호·원본 링크)가 열리고, 카드의 <b>[🔒 관리자 · 매물 출처·원문 보기]</b> 버튼으로 바로 이동합니다. <b>[🔎 네이버]</b> 필터 = 네이버 원문이 있는 매물.</p>' +
       '<div id="admItems"></div>';
   }
   function syncHtml(){
@@ -30642,7 +30735,7 @@ function jmDetailStep(d) {
     if (src){
       var mt = (typeof REAL_TRADE_META !== "undefined" && REAL_TRADE_META) ? REAL_TRADE_META : ((OB_DATA && OB_DATA.meta && OB_DATA.meta.trade) || {});
       var mo = (OB_DATA && OB_DATA.meta && OB_DATA.meta.official) || {};
-      src.textContent = "출처 · 실거래 " + (mt.src || "국토교통부 실거래가 공개시스템") + " (" + (mt.checked || "2026.12.13") + " 확인) · 공시가 국토교통부 주택 공시가격 정보 " + (mo.baseDate || "2026-01-01") + " 기준 · 시세 참고 장미앱 등록 호가 자동 계산";
+      src.textContent = "기준 · 실거래 " + (mt.src || "국토교통부 실거래가 공개시스템") + " (" + (mt.checked || "2026.12.13") + " 확인) · 공시가 국토교통부 주택 공시가격 정보 " + (mo.baseDate || "2026-01-01") + " 기준 · 시세 참고 장미앱 등록 호가 자동 계산";
     }
   }
 
@@ -30950,7 +31043,7 @@ function jmDetailStep(d) {
 <script src="agent-tools.js" defer></script>
 <script src="/assets/pwa-install-bar.js?v=20261225" id="wang365PwaInstallScript" data-slug="jangmi" data-app="장미부동산" data-offset-bottom="92px" defer></script>
 
-<!-- ══════════ 📷 JM_PHOTO_ADD:START (2026-12-26) — 매물 사진 복구 · 사진 추가(관리자) · 네이버 매물 사진·원문 보기 ══════════ -->
+<!-- ══════════ 📷 JM_PHOTO_ADD:START (2026-12-26) — 매물 사진 복구 · 사진 추가(관리자) · 2026-12-27 출처·원문은 관리자 전용 ══════════ -->
 <style id="jmPhotoAddCss">
 .jmph-box{height:auto;min-height:86px;padding:11px 10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
 .jmph-box .jmph-t{font-size:12px;font-weight:900;color:#6F6A5F}
