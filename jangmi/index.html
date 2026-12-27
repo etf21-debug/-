@@ -2680,6 +2680,18 @@ header.topbar#jmTopbar .top-call{padding:8px 12px;font-size:13.5px;min-height:36
 .lactions.lsimple .lbtn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 6px;border-radius:12px;font-size:13.6px;font-weight:900;letter-spacing:-.3px;border:0;cursor:pointer;text-align:center}
 .lbtn.lbtn-naver{background:linear-gradient(135deg,#F7E3A0,#D4AF37 62%,#C09522);color:#08231D;box-shadow:0 8px 14px -10px rgba(212,175,55,.9)}
 .lbtn.lbtn-tel{background:linear-gradient(150deg,#11543F,#0D3B34);color:#FFE28A;border:1.5px solid rgba(212,175,55,.65)!important}
+/* 💰 매물 카드별 희망 매수가 제시 배너 (2026-12-27 사용자 지시 — [매물정보 보기]·[전화] 아래, [법정 표시] 위 · 딥 에메랄드 × 샴페인 골드) */
+.jm-cardbid{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:44px;margin:8px 0 0;padding:8px 10px;box-sizing:border-box;
+  border-radius:12px;border:1.5px solid rgba(232,206,134,.9);color:#FFF4D2;font-family:inherit;cursor:pointer;overflow:hidden;
+  background:radial-gradient(120% 130% at 100% 0%,rgba(212,175,55,.26),transparent 60%),linear-gradient(145deg,#11543F 0%,#0D3B34 52%,#062019 100%);
+  font-size:13.4px;font-weight:900;letter-spacing:-.35px;line-height:1.2;white-space:nowrap;
+  box-shadow:0 10px 18px -14px rgba(8,41,35,.95),inset 0 1px 0 rgba(255,255,255,.08);-webkit-tap-highlight-color:transparent}
+.jm-cardbid::before{content:"";position:absolute;left:0;right:0;top:0;height:2.5px;background:linear-gradient(90deg,#A9822C,#F5E3AB 35%,#D4AF37 65%,#F0D68A)}
+.jm-cardbid:active{transform:translateY(1px)}
+.jm-cardbid:focus-visible{outline:3px solid #FFE28A;outline-offset:2px}
+.jm-cardbid b{color:#FFE28A;font-weight:900}
+.agi-item .jm-cardbid{margin:9px 0 0}
+@media(max-width:359px){.jm-cardbid{font-size:12.2px;letter-spacing:-.5px}}
 .lcard details.lmore{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
 .lcard details.lmore>summary{cursor:pointer;font-size:11.8px;font-weight:800;color:#7A7568;padding:4px 0;list-style:none}
 .lcard details.lmore>summary::-webkit-details-marker{display:none}
@@ -3012,6 +3024,46 @@ window.OFFICE_CONFIG = {
         if (i2 >= 0 && typeof LISTINGS !== "undefined" && LISTINGS) it = LISTINGS[i2];
       }
       if (it && typeof window.jsxDetail === "function"){ window.jsxDetail(it); }
+    } catch (e){}
+  };
+
+  /* 💰 매물별 희망 매수가 제시 배너 (2026-12-27 사용자 지시 — "매수가 제시는 각각 매물에 배너 달아 주세요")
+     · 이 매물의 매물번호·제목·호가를 들고 기존 '희망 매수가 제시' 화면으로 바로 연결
+     · 장미(본앱 · JMBID 희망가 역제시 패널 있음) : JMBID.want("buyer") + jsxDetail(이 매물)
+       → 이 매물 상세 모달(#jsxDetail · JM-NDA 1회 확인 래퍼 그대로) + 매수자 희망가 패널(#jmbidPanel)로 자동 스크롤·호가 프리필
+     · 24 · 카카오(계열 앱 · JMBID 패널 없음) : 기존 '희망 매수가 제시' 상담 접수 폼(#consult · #f-item)에 이 매물 정보를 채워 연결 */
+  window.jmCardBidItem = function(it){
+    try {
+      if (!it) return;
+      if (window.JMBID && typeof window.JMBID.want === "function" && typeof window.jsxDetail === "function"){
+        window.JMBID.want("buyer");
+        window.jsxDetail(it);
+        return;
+      }
+      var md = document.getElementById("moreDetails"); if (md && !md.open) md.open = true;
+      var code = (typeof jmCodeOf === "function") ? jmCodeOf(it) : "";
+      var label = (code ? "[매물번호 " + code + "] " : "") + "[" + (it.area || "") + "] " + (it.title || "") + " " + (it.dong || "") + " (" + (it.type || "") + " " + (it.price || "") + ")";
+      if (typeof window.inquireItem === "function"){ window.inquireItem("희망 매수가 제시 — " + label); return; }
+      var sec = document.getElementById("listingSec"); if (sec) sec.scrollIntoView({behavior:"smooth"});
+    } catch (e){}
+  };
+  window.jmCardBid = function(btn){
+    try {
+      var it = null;
+      if (btn && btn.getAttribute){
+        var bi = parseInt(btn.getAttribute("data-jm-bid-idx"), 10);
+        if (!isNaN(bi) && bi >= 0 && typeof LISTINGS !== "undefined" && LISTINGS && LISTINGS[bi]) it = LISTINGS[bi];
+        if (!it){
+          var gi = parseInt(btn.getAttribute("data-jm-bid-bargain"), 10);
+          if (!isNaN(gi) && gi >= 0 && typeof TODAY_BARGAINS !== "undefined" && TODAY_BARGAINS && TODAY_BARGAINS[gi]) it = TODAY_BARGAINS[gi];
+        }
+      }
+      if (!it && btn && btn.closest){
+        var card = btn.closest(".lcard");
+        var ci = card ? parseInt(card.getAttribute("data-jm-idx"), 10) : -1;
+        if (ci >= 0 && typeof LISTINGS !== "undefined" && LISTINGS && LISTINGS[ci]) it = LISTINGS[ci];
+      }
+      if (it) window.jmCardBidItem(it);
     } catch (e){}
   };
 
@@ -10445,6 +10497,7 @@ function render(){
             ${actA}
             <a class="lbtn lbtn-tel" href="tel:${(typeof window.jmOfficeTel === "function") ? window.jmOfficeTel() : "0616842220"}" onclick="event.stopPropagation()" aria-label="전화 문의 ${(typeof window.jmOfficeTelText === "function") ? window.jmOfficeTelText() : "061-684-2220"}">📞 전화</a>
           </div>
+          <button type="button" class="jm-cardbid" data-jm-bid-idx="${LISTINGS.indexOf(item)}" onclick="event.stopPropagation(); if(window.jmCardBid) window.jmCardBid(this)" aria-label="이 매물 희망 매수가 제시 — 이 매물의 호가 기준 협의 중개">💰 <b>이 매물</b> 희망 매수가 제시 · 협의</button>
           <details class="lmore">
             <summary>＋ 법정 표시 · 계산·비교 도구</summary>
             ${lawBoxHtml(item)}
@@ -10506,6 +10559,7 @@ function renderBargains(){
           <button class="lbtn lbtn-inq" type="button" onclick="inquireItem('${label.replace(/'/g,"\\'")}')">📋 이 매물 문의</button>
           <a class="lbtn lbtn-tel" href="tel:0616842220">📞 전화 문의</a>
         </div>
+        <button type="button" class="jm-cardbid" data-jm-bid-bargain="${i}" onclick="event.stopPropagation(); if(window.jmCardBid) window.jmCardBid(this)" aria-label="이 매물 희망 매수가 제시 — 이 매물의 호가 기준 협의 중개">💰 <b>이 매물</b> 희망 매수가 제시 · 협의</button>
       </article>`;
   }).join("");
   const sub = document.getElementById("bargainSub");
@@ -26542,6 +26596,7 @@ window.JMNC = (function(){
       + '<span class="agi-date">' + esc(it.date || "-") + ' 확인</span>'
       + '<span class="agi-open">상세보기 ▸</span></div>'
       + (hits.length ? '<div class="agi-hits">' + hits.join("") + '</div>' : '')
+      + '<button type="button" class="jm-cardbid agi-bid" data-agi-bid="' + pos + '" onclick="event.stopPropagation(); if(window.AGI_FINDER && window.AGI_FINDER.bid) window.AGI_FINDER.bid(' + pos + ')" aria-label="이 매물 희망 매수가 제시 — 이 매물의 호가 기준 협의 중개">💰 <b>이 매물</b> 희망 매수가 제시 · 협의</button>'
       + '</article>';
   }
 
@@ -26630,6 +26685,11 @@ window.JMNC = (function(){
       if (typeof window.jsxDetail === "function"){ window.jsxDetail(r.it); return; }
     } catch(e){}
   }
+  /* 💰 이 매물 희망 매수가 제시 배너 (2026-12-27) — 그 결과 매물을 들고 jmCardBidItem 으로 */
+  function bidAt(pos){
+    var r = st.res[pos]; if (!r || !r.it) return;
+    try { if (typeof window.jmCardBidItem === "function") window.jmCardBidItem(r.it); } catch(e){}
+  }
 
   function fillForm(){
     var q = st.q || (($("agiInput") && $("agiInput").value) || "").trim();
@@ -26684,6 +26744,7 @@ window.JMNC = (function(){
       });
       list.addEventListener("keydown", function(e){
         if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target && e.target.closest && e.target.closest("a,button")) return; /* 2026-12-27 : 카드 안 배너 버튼은 자기 동작만 */
         var card = e.target && e.target.closest ? e.target.closest(".agi-item") : null;
         if (!card) return;
         e.preventDefault();
@@ -26694,7 +26755,7 @@ window.JMNC = (function(){
     if (more) more.addEventListener("click", function(){ st.shown += PAGE; paint(); });
     var cta = $("agiCtaBtn");
     if (cta) cta.addEventListener("click", fillForm);
-    try { window.AGI_FINDER = { run: run, parse: parseQuery, last: function(){ return st.res; }, open: openCard, refresh: paint }; } catch(e){}
+    try { window.AGI_FINDER = { run: run, parse: parseQuery, last: function(){ return st.res; }, open: openCard, bid: bidAt, refresh: paint }; } catch(e){}
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
