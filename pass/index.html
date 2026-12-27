@@ -1385,6 +1385,23 @@ body[data-exam="2"] .pstb-btn[data-exam="2"]{border-color:#f7e2ae;background:lin
 .wi-exp>summary::-webkit-details-marker{display:none}
 .wi-exp .explain-box{margin-top:7px}
 
+/* ══════════ 📋 환불·청약철회 규정 (2026-12-28) — 결제 계좌 안내 아래 요약 + 푸터 접이식 ══════════ */
+.refund-notice{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);font-size:10.5px;font-weight:700;line-height:1.6;color:#c9d9d2;word-break:keep-all;position:relative;z-index:1}
+.refund-notice.light{background:#FFF8E6;border-color:rgba(184,138,30,.45);color:#5b4a1c}
+.refund-notice .refund-link{color:#f3d98c;font-weight:900;text-decoration:underline;text-underline-offset:2px}
+.refund-notice.light .refund-link{color:#8a5a00}
+.refund-fold{margin-top:14px;border-radius:14px;border:1px dashed rgba(212,175,55,.55);background:rgba(255,255,255,.06);padding:0 11px;position:relative;z-index:1}
+.refund-fold summary{cursor:pointer;list-style:none;padding:11px 0;font-size:12.5px;font-weight:900;color:#fff4d2;line-height:1.35;word-break:keep-all}
+.refund-fold summary::-webkit-details-marker{display:none}
+.refund-fold summary::before{content:"▸ ";color:var(--gold)}
+.refund-fold[open] summary::before{content:"▾ "}
+.refund-fold summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+.refund-in{padding:0 0 11px}
+.refund-list{margin:0;padding-left:18px;font-size:11.5px;line-height:1.7;color:#d5e4de;word-break:keep-all}
+.refund-list li{margin:0 0 5px;padding-left:2px}
+.refund-list li:last-child{margin-bottom:0}
+.refund-list b{color:#e9d8a5;font-weight:800}
+
 </style>
 <!-- 🛡️ 기출 PASS 공용 보안 가드 (2026-12-24) — 복사·드래그·단축키 차단, 공식 [복사] 버튼 정상 허용, 인쇄 워터마크 -->
 <link rel="stylesheet" href="assets/pass-shield.css?v=passshield1226a">
@@ -1966,9 +1983,21 @@ function footerHTML(opt){
         '<span class="supbn-holder">예금주 유옥</span>'+
         '<button type="button" class="supbn-btn" data-sup-copy="110-554-361994" data-copy-msg="📋 신한은행 110-554-361994 계좌번호를 복사했어요!">📋 계좌번호 복사</button>'+
       '</div>'+
-      '<p class="supbn-note">※ 정식 유료 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>'+
+      '<p class="supbn-note">※ 정식 유료 결제·이용약관은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>'+
       '<a class="supbn-more" href="#paidPriceBanner">💳 위 가격표 자세히 보기 ↑</a>'+
     '</section>'+
+    '<details class="refund-fold" id="refundPolicy">'+
+      '<summary>📋 환불·청약철회 규정</summary>'+
+      '<div class="refund-in"><ol class="refund-list">'+
+        '<li><b>적용 대상</b> — PDF 전자책·모의고사·시즌권 등 유료 디지털 콘텐츠(수동 계좌이체 1회 결제)</li>'+
+        '<li><b>무료 체험 안내</b> — 결제 전 앱 내 무료 체험(기출·빈칸 암기노트·용어 사전 등)으로 구성과 품질을 미리 확인하실 수 있습니다. (전자상거래법 제17조 제6항 · 시행령 제21조의2)</li>'+
+        '<li><b>전액 환불(청약철회)</b> — 입금 확인 후에도 PDF 파일 발송·다운로드·열람 또는 유료 이용권 오픈이 개시되기 전에는 결제일(입금일)로부터 7일 이내에 전액 환불됩니다.</li>'+
+        '<li><b>청약철회 제한</b> — 디지털 콘텐츠 특성상 PDF 파일 발송·다운로드·열람 또는 유료 이용권 오픈이 개시된 이후에는 원칙적으로 환불이 제한됩니다. (단, 가분적 서비스 중 아직 제공이 개시되지 않은 부분은 제외)</li>'+
+        '<li><b>오류·불일치 예외</b> — 표시·광고 내용과 다르거나 파일 손상·누락 등 하자가 있는 경우, 공급받은 날로부터 3개월 이내(그 사실을 안 날로부터 30일 이내)에 교환·수정 또는 환불을 요청하실 수 있습니다.</li>'+
+        '<li><b>환불 신청 및 처리</b> — casok@naver.com 으로 신청(입금자명·결제 항목·환불 계좌 기재) → 확인 후 3영업일 이내 원입금 계좌로 환불(수수료 없음).</li>'+
+        '<li><b>플랫폼 구매 건</b> — 유페이퍼·부크크·크몽·네이버 프리미엄콘텐츠 등 외부 플랫폼에서 구매한 상품은 해당 플랫폼의 환불 규정이 우선 적용됩니다.</li>'+
+      '</ol></div>'+
+    '</details>'+
     '<a class="shopbn" href="https://wangpro.kr/shop/?src=pass" target="_blank" rel="noopener"><span class="shopbn-ico" aria-hidden="true">🛍️</span><span class="shopbn-tx"><b>왕교수 오늘의 인기템 · 직구 특가</b><small>왕프로 픽 쇼핑몰 · 오늘의 인기 상품</small></span><span class="shopbn-go" aria-hidden="true">보기 ›</span></a>'+
     '<div class="footer-links"><a class="footer-link" href="./mock.html">📝 2027 과목별 실전모의고사 10회</a><a class="footer-link" href="./units.html">📚 단원별 문제풀이</a><a class="footer-link" href="./mock2.html">🔥 2편 고난도 모의고사 10회</a><a class="footer-link" href="./mnemonics.html">🧠 핵심 암기장</a><a class="footer-link" href="./blank.html">🧩 빈칸 암기노트</a><a class="footer-link" href="./predict.html">🎯 2027 출제 확률 예측</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a></div>'+
     '<div class="footer-src"><b>출처</b> · '+esc(src.exam || '한국산업인력공단(Q-Net) 제37회 공인중개사 시험 공개 기출문제')+' · '+esc(src.answer || '최종정답')+'<br>'+esc(src.license || '공공누리 제1유형(출처표시)')+' 이용. '+esc(src.note || '해설과 개정법령 정리는 왕교수가 작성했으며 한국산업인력공단과 무관합니다.')+'</div>'+
@@ -2423,7 +2452,7 @@ function dvPaidHTML(){
       '<h2 class="dvsec-title">💎 구독서비스 안내</h2>' +
       '<p class="dvsec-sub">자동결제 없는 <b>1회 결제 패스</b>입니다. 위 계좌로 입금 → 입금자명·상품을 안내 채널로 보내기 → 확인 후 수강 코드(<b>CP-XXXX-XXXX</b>) 안내 → 아래 <b>🔓 수강 코드 입력</b>에 코드를 넣으면 이 브라우저에서 유료 콘텐츠가 열립니다.</p>' +
       '<p class="dvsec-sub">① 1차 입문 패스 29,000원 · 1차 2과목(부동산학개론·민법) 15개년 기출 · 요약집·기본서 PDF · 유료 심층 분석보고서<br>② 2차 실전 프리미엄 79,000원 · 2차 4과목 기출·요약 · 실전모의고사 · 유료 심층 분석보고서<br>③ 1+2차 동차 올인원 89,000원 · 1차 + 2차 전부 + 친구 추천 양쪽 1만 원 — 모두 2027 시험일까지.</p>' +
-      '<p class="dvsec-note">※ 정식 유료 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다. 웹 문제풀이·오늘의 10문제·핵심 암기장 웹은 계속 0원 무료입니다.</p>' +
+      '<p class="dvsec-note">※ 정식 유료 결제·이용약관은 사업자/통신판매업 등록 완료 후 정식 고지됩니다. 웹 문제풀이·오늘의 10문제·핵심 암기장 웹은 계속 0원 무료입니다.</p>' +
     '</section>' +
   '</div>';
 }
@@ -3385,6 +3414,7 @@ function payApplyHTML(){
       '<div class="pay-h">2. 입금 계좌 <span class="pay-price" id="payPrice">1,000원</span></div>' +
       '<div class="pay-acc"><div class="pa-main"><span class="pa-bank">우리은행</span> <b id="payAccNo">1005-704-516027</b> <span class="pa-holder">예금주: 유옥</span></div><button type="button" class="btn btn-gold btn-sm pay-copy" data-pay="copy-acc">📋 계좌번호 1초 복사</button></div>' +
       '<div class="pay-tip">위 계좌로 선택한 금액을 입금한 뒤, 아래에 입금자명·받을 이메일을 적어 신청해 주세요. 입금 확인 후 <b>해제 코드</b>를 문자·이메일로 보내드립니다.</div>' +
+      '<p class="refund-notice light">결제 전 <a class="refund-link" href="#refundPolicy">환불·청약철회 규정</a>을 확인해 주세요. 무료 체험 제공 후 PDF 발송·열람 또는 이용권 오픈 개시 시 청약철회가 제한됩니다.</p>' +
     '</div>' +
     '<div class="pay-block">' +
       '<div class="pay-h">3. 입금 신청 정보</div>' +
@@ -3460,7 +3490,7 @@ function freePdfModalHTML(){
           '<span class="supbn-holder">예금주 유옥</span>' +
           '<button type="button" class="supbn-btn" data-sup-copy="110-554-361994" data-copy-msg="📋 신한은행 110-554-361994 계좌번호를 복사했어요!">📋 계좌번호 복사</button>' +
         '</div>' +
-        '<p class="supbn-note">※ 정식 유료 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>' +
+        '<p class="supbn-note">※ 정식 유료 결제·이용약관은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>' +
       '</section>' +
     '</div>' +
     '<div class="pay-foot">공인중개사 15년치 3,000문항 · 감정평가사 1차 10년치 800문항 · 핵심 암기장 107카드 — 전부 무료 공개</div>' +
@@ -3567,7 +3597,8 @@ function paidPriceBannerHTML(){
     '<p class="ppb-paynote">💳 <b>1회 결제 · 자동결제 없음</b> — 입금 확인 후 수강 코드(CP-XXXX-XXXX)를 안내해 드립니다.</p>' +
     '<div class="ppb-acct"><span class="ppb-bank">신한은행</span><span class="ppb-num">110-554-361994</span><span class="ppb-holder">예금주 유옥</span>' +
       '<button type="button" class="ppb-copy" data-sup-copy="110-554-361994" data-copy-msg="📋 신한은행 110-554-361994 계좌번호를 복사했어요!" aria-label="신한은행 계좌번호 110-554-361994 복사">📋 계좌 복사</button></div>' +
-    '<p class="ppb-note">※ 정식 유료 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>' +
+    '<p class="ppb-note">※ 정식 유료 결제·이용약관은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>' +
+    '<p class="refund-notice">결제 전 <a class="refund-link" href="#refundPolicy">환불·청약철회 규정</a>을 확인해 주세요. 무료 체험 제공 후 PDF 발송·열람 또는 이용권 오픈 개시 시 청약철회가 제한됩니다.</p>' +
   '</section>';
 }
 /* ===== 🆓 무료 제공 콘텐츠 배너 (2026-12-25 · 💎 유료 가격표 바로 아래) — 가입·결제 없이 0원 =====
@@ -3655,7 +3686,7 @@ function sbbModalHTML(id){
         '<button type="button" class="sbbm-copy" data-sup-copy="110-554-361994" data-copy-msg="📋 신한은행 110-554-361994 계좌번호를 복사했어요!">📋 계좌 복사</button></div>' +
       '<p class="sbbm-pay-n">입금 확인 후 안내받은 <b>수강 코드</b>(예: CP-AB12-CD34)를 입력하면 이 브라우저에서 유료 콘텐츠가 열립니다. 수강 코드는 입금 확인 후 안내받은 채널로 보내 드립니다.</p>' +
       '<div class="sbbm-btns"><button type="button" class="sbbm-btn gold" data-sbb-code>🔓 수강 코드 입력하러 가기</button><button type="button" class="sbbm-btn" data-sbb-close>닫기</button></div>' +
-      '<p class="sbbm-note">※ 정식 유료 결제·이용약관·환불 기준은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>' +
+      '<p class="sbbm-note">※ 정식 유료 결제·이용약관은 사업자/통신판매업 등록 완료 후 정식 고지됩니다.</p>' +
     '</div>'
   ) : '';
   const waitBlock = anyOut ? '' : (
@@ -3988,6 +4019,18 @@ async function init(){
     b.textContent = '✅ 계좌번호 복사 완료!';
     b.classList.add('ok');
     setTimeout(() => { if(b.isConnected){ b.textContent = orig; b.classList.remove('ok'); } }, 2200);
+  });
+  /* 📋 환불·청약철회 규정 (2026-12-28) — 결제 전 안내 링크 → 푸터 접이식 열고 이동 (PDF 모달 안이면 모달 닫고) */
+  document.addEventListener('click', e => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href="#refundPolicy"]') : null;
+    if(!a) return;
+    e.preventDefault();
+    if(a.closest('#payModal')){ try{ closePayModal(); }catch(_e){} }
+    const d = document.getElementById('refundPolicy');
+    if(d){
+      if(d.tagName === 'DETAILS') d.open = true;
+      try{ d.scrollIntoView({behavior:'smooth', block:'center'}); }catch(_e){ d.scrollIntoView(); }
+    }
   });
   $('#screen-home').addEventListener('click', onHomeClick);
   /* 📚 과목별 합격요약집 · 합격기본서 배너 → #sbbModal 안내 (2026-12-26) — renderHome 재렌더에도 살아있도록 문서 위임 */
