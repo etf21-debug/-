@@ -2685,6 +2685,8 @@ body:not(.jm-scrolled) #wang365PwaInstall{display:none!important}
 #psbSlim{display:none!important}
 #jmbidQuick{display:none!important}
 #jmfFab{display:none!important}
+.jmf-player:not(.on){display:none!important}
+.jmf-player.on{bottom:calc(84px + env(safe-area-inset-bottom))!important}
 body:not(.jm-admin) #jmatDock{display:none!important}
 body:not(.jm-admin) #listingGrid .jmat-mark,
 body:not(.jm-admin) #listingGrid .jmat-spec,
@@ -2884,6 +2886,274 @@ window.OFFICE_CONFIG = {
   </div>
 </section>
 <!-- ══════════ 🌹 초단순 첫 화면 (JM_SIMPLE:TOP:END) ══════════ -->
+<script>window.JM_SIMPLE_CFG = {"tel":"0616842220","telText":"061-684-2220","rep":"유옥"};</script>
+<script id="jmSimpleHomeJs">
+/* ══════════ 🌹 장미부동산 초단순 첫 화면 — 매물 주인공 · 고객 주인공 (JMS_SIMPLE · 2026-12-27) ══════════
+   · 2×2 버튼 : 📉 마피·급매 TOP 5 · 💰 희망 매수가 제시 · 🏢 힐스테이트 시세판 · 🏠 전체 매물 찾기
+   · 하단 고정 1줄 : 📞 전화 상담 · 💰 매수가 제시 · 💬 문자
+   · TOP 5 = 마피(마이너스 프리미엄) 큰 순 3건 + 장미 추천 급매 2건 — 본문·필드 프리미엄 불일치 의심 매물은 제외
+   · 기능 삭제 0건 — 모든 기존 기능은 더보기(#moreDetails) 안에서 그대로 동작 */
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  var SS = window.JM_SIMPLE = window.JM_SIMPLE || { top5: false };
+
+  /* ── P(프리미엄) — 분양권만 · 본문(매물 설명) vs 필드 불일치 의심 검사 ── */
+  function premOf(it){
+    var o = it && it.aud && it.aud.original;
+    if (!o) return null;
+    var p = o.premium;
+    return (typeof p === "number" && isFinite(p)) ? p : null;
+  }
+  function premMismatch(it){
+    var o = (it && it.aud && it.aud.original) || {};
+    var p = premOf(it);
+    if (p === null) return false;
+    var d = String(o.desc || "");
+    if (!d) return false;
+    if (/무피/.test(d) && p !== 0) return true;
+    var m = d.match(/프리미엄\s*[:：]?\s*(?:￦|₩)?\s*(-?\+?\s*[0-9][0-9,\.]*)\s*(억|만\s*원|원|만)?/);
+    if (!m) return false;
+    var num = parseFloat(String(m[1]).replace(/[^0-9\.\-]/g, ""));
+    if (!isFinite(num)) return false;
+    var unit = m[2] || "";
+    var won;
+    if (unit === "억") won = num * 10000;
+    else if (unit === "만" || unit === "만원") won = num;
+    else if (unit === "원" || (!unit && Math.abs(num) >= 100000)) won = num / 10000;
+    else won = num;
+    return Math.abs(won - p) > 1;
+  }
+  function premWon(p){
+    return (p < 0 ? "-" : (p > 0 ? "+" : "")) + Math.abs(p).toLocaleString("ko-KR") + "만원";
+  }
+  window.jmPremOf = premOf;
+  window.jmPremMismatch = premMismatch;
+  window.jmPremWon = premWon;
+  window.jmPremHtml = function(it){
+    if (!it || it.type !== "분양권") return "";
+    var p = premOf(it);
+    if (p === null) return '<span class="b-prem zero">P 문의</span>';
+    if (premMismatch(it)) return '<span class="b-prem warn" title="매물 설명의 프리미엄과 데이터가 달라 확인 중입니다">P ⚠ 확인 중</span>';
+    if (p < 0) return '<span class="b-prem minus">마피 P ' + premWon(p) + '</span>';
+    if (p === 0) return '<span class="b-prem zero">무피 P 0</span>';
+    return '<span class="b-prem plus">P ' + premWon(p) + '</span>';
+  };
+
+  /* 관리자 모드 전용 — 사진 추가 버튼 (일반 방문자에게는 CSS 로 숨김) */
+  window.jmSimpleAdminPhotoBtn = function(key){
+    return '<button type="button" class="lbtn jmph-add" data-photo-add="' + String(key).replace(/"/g, '&quot;') + '" aria-label="이 매물에 사진 추가 (관리자)">📷 사진 추가 (관리자)</button>';
+  };
+
+  /* 사무소 연락처 — OFFICE_CONFIG 기준(계열 앱은 각자 번호) */
+  function _sc(){ return window.JM_SIMPLE_CFG || {}; }
+  window.jmOfficeTel = function(){
+    try { var c = window.OFFICE_CONFIG || {}; var s = _sc(); return String(c.tel || s.tel || "061-684-2220").replace(/[^0-9]/g, "") || "0616842220"; } catch (e){ return "0616842220"; }
+  };
+  window.jmOfficeTelText = function(){
+    try { var c = window.OFFICE_CONFIG || {}; var s = _sc(); return String(c.tel || s.telText || s.tel || "061-684-2220"); } catch (e){ return "061-684-2220"; }
+  };
+  window.jmOfficeWho = function(){
+    try { var c = window.OFFICE_CONFIG || {}; var s = _sc(); return String(c.repName || s.rep || "유옥") + " 대표 " + String(c.tel || s.telText || s.tel || "061-684-2220"); } catch (e){ return "유옥 대표 061-684-2220"; }
+  };
+
+  /* 사진이 없는 매물 — 사진 슬롯만 깔끔하게(네이버 원문 버튼은 카드 아래 큰 버튼으로) */
+  window.jmSimplePhotoHtml = function(item){
+    var ps = (typeof jmPhotoList === "function") ? jmPhotoList(item) : [];
+    if (ps.length && typeof jmLgalHtml === "function") return jmLgalHtml(item);
+    return '<div class="lgal lgal-none jmph-box jmph-simple">' +
+      '<span class="jmph-t">📷 현장 사진 준비 중</span>' +
+      '<em class="jmph-s">사진 요청은 ' + window.jmOfficeWho() + ' · 실제 매물 사진만 올려 드립니다</em>' +
+      '</div>';
+  };
+
+  /* ── 마피·급매 TOP 5 ── */
+  function uniqKey(it){ return [it.title, it.dong, it.spec, it.price].join("|"); }
+  var _t5cache = null, _t5sig = "";
+  function buildTop5(){
+    var pool = (typeof publicPool === "function") ? publicPool() : [];
+    if (_t5cache && _t5sig === pool.length) return _t5cache;
+    var byOid = {};
+    pool.forEach(function(x){ if (!x) return; if (x.oid) byOid[String(x.oid)] = x; if (x.url) byOid["u:" + x.url] = x; });
+    var barge = [];
+    try {
+      (typeof TODAY_BARGAINS !== "undefined" ? TODAY_BARGAINS : []).forEach(function(b){
+        var m = byOid[String(b.oid || "")] || byOid["u:" + String(b.url || "")];
+        if (m && barge.indexOf(m) < 0) barge.push(m);
+      });
+    } catch (e){}
+    var seen = {}, mp = [];
+    pool.forEach(function(it){
+      if (!it || it.type !== "분양권") return;
+      var p = premOf(it);
+      if (p === null || p >= 0) return;
+      if (premMismatch(it)) return;
+      var k = uniqKey(it);
+      if (seen[k]) return;
+      seen[k] = 1;
+      mp.push({ it: it, p: p });
+    });
+    mp.sort(function(a, b){ return a.p - b.p || String(a.it.jmCode || "").localeCompare(String(b.it.jmCode || "")); });
+    var out = [], used = {};
+    var nB = Math.min(2, barge.length), nM = Math.max(0, 5 - nB);
+    var i;
+    for (i = 0; i < mp.length && out.length < nM; i++){
+      if (barge.indexOf(mp[i].it) >= 0) continue;
+      used[String(mp[i].it.oid || mp[i].it.jmCode)] = 1;
+      out.push({ it: mp[i].it, tag: "마피 " + premWon(mp[i].p) });
+    }
+    for (i = 0; i < barge.length && i < nB; i++){
+      out.push({ it: barge[i], tag: "추천 급매" });
+    }
+    for (i = 0; i < mp.length && out.length < 5; i++){
+      var id = String(mp[i].it.oid || mp[i].it.jmCode);
+      if (used[id]) continue;
+      used[id] = 1;
+      out.push({ it: mp[i].it, tag: "마피 " + premWon(mp[i].p) });
+    }
+    _t5cache = out.slice(0, 5); _t5sig = pool.length;
+    return _t5cache;
+  }
+  window.jmTop5List = buildTop5;
+  window.jmTop5Items = function(){ return buildTop5().map(function(x){ return x.it; }); };
+  window.jmTop5Badge = function(it){
+    if (!window.JM_SIMPLE.top5) return "";
+    var arr = buildTop5();
+    for (var i = 0; i < arr.length; i++){
+      if (arr[i].it === it) return '<span class="b-t5">TOP ' + (i + 1) + ' · ' + arr[i].tag + '</span>';
+    }
+    return "";
+  };
+
+  /* ── 공통 동작 ── */
+  function scrollToId(id){
+    var el = $(id); if (!el) return;
+    var hdr = document.querySelector("header.topbar");
+    var hh = hdr ? hdr.getBoundingClientRect().height : 50;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - (hh + 8);
+    window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: "smooth" });
+  }
+  function resetList(){
+    try { selArea = "전체"; selType = "전체"; qText = ""; onlyTrade = false; under3 = false; selSort = "기본"; } catch (e){}
+    var q = $("qInput"); if (q) q.value = "";
+    var s = $("jmcSort"); if (s) s.value = "기본";
+    try { if (typeof rtSyncChip === "function") rtSyncChip(); } catch (e){}
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll("#areaChips .chip, #areaChipsMore .chip"), function(c){
+        c.classList.toggle("active", c.getAttribute("data-area") === "전체");
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("#typeChips .chip"), function(c){
+        c.classList.toggle("active", c.getAttribute("data-type") === "전체");
+      });
+    } catch (e){}
+    try { if (typeof selFeat !== "undefined" && selFeat){ selFeat.bargain = false; selFeat.new = false; selFeat.view = false; } } catch (e){}
+    try {
+      var fc = document.querySelectorAll("#jmcFeatChips [data-feat]");
+      for (var i = 0; i < fc.length; i++){ fc[i].classList.remove("active"); fc[i].setAttribute("aria-pressed", "false"); }
+    } catch (e){}
+    try {
+      if (typeof PICK !== "undefined" && PICK && PICK.mode){
+        PICK.mode = ""; PICK.sel = ""; PICK.fromBirth = "";
+        if (typeof pickSave === "function") pickSave();
+        if (typeof pickSyncUI === "function") pickSyncUI();
+        if (typeof pickPaintNote === "function") pickPaintNote();
+      }
+    } catch (e){}
+    try { if (typeof qtSync === "function") qtSync(); } catch (e){}
+  }
+  function goTop5(){
+    window.JM_SIMPLE.top5 = true;
+    resetList();
+    try { render(); } catch (e){}
+    scrollToId("listingSec");
+  }
+  function goAll(){
+    window.JM_SIMPLE.top5 = false;
+    resetList();
+    try { render(); } catch (e){}
+    scrollToId("listingSec");
+  }
+  function openBid(){
+    try {
+      if (window.JMBID_HERO && typeof window.JMBID_HERO.open === "function"){ window.JMBID_HERO.open("buyer"); return; }
+    } catch (e){}
+    try {
+      if (window.JMBID && typeof window.JMBID.want === "function"){
+        window.JMBID.want("buyer");
+        var pool = (typeof publicPool === "function") ? publicPool() : [];
+        if (pool.length && typeof window.jsxDetail === "function") window.jsxDetail(pool[0]);
+        else scrollToId("listingSec");
+        return;
+      }
+    } catch (e2){}
+    /* JMBID(희망가 역제시) 패널이 없는 계열 앱 — 상담 접수 폼으로 바로 연결 */
+    try {
+      var d = $("moreDetails"); if (d && !d.open) d.open = true;
+      if (typeof window.inquireItem === "function"){ window.inquireItem("희망 매수가 제시 — 매물 정보 + 희망 매수가만 주시면 협의·중개"); return; }
+    } catch (e3){}
+    scrollToId("listingSec");
+  }
+  function openHsBoard(){
+    try { if (window.HSZ && typeof window.HSZ.open === "function"){ window.HSZ.open(); return; } } catch (e){}
+    try {
+      var d = $("moreDetails"); if (d && !d.open) d.open = true;
+      scrollToId("hsBoardBanner");
+    } catch (e2){}
+  }
+  window.JMSimple = { top5: goTop5, all: goAll, bid: openBid, hsz: openHsBoard };
+
+  function bind(){
+    var t5 = $("tileTop5"); if (t5) t5.addEventListener("click", goTop5);
+    var tb = $("tileBid"); if (tb) tb.addEventListener("click", openBid);
+    var th = $("tileHsz"); if (th) th.addEventListener("click", openHsBoard);
+    var ta = $("tileAll"); if (ta) ta.addEventListener("click", goAll);
+    var sb = $("jsbarBid"); if (sb) sb.addEventListener("click", openBid);
+    var back = $("top5Back"); if (back) back.addEventListener("click", goAll);
+    var mb = $("moreBidBtn"); if (mb) mb.addEventListener("click", openBid);
+    var ai = $("moreAiBtn"); if (ai) ai.addEventListener("click", function(){ var b = $("jmfAiBtn"); if (b) b.click(); });
+
+    /* 가시 지역 칩을 누르면 TOP 5 모드 해제 */
+    Array.prototype.forEach.call(document.querySelectorAll("#areaChips .chip"), function(c){
+      c.addEventListener("click", function(){
+        if (window.JM_SIMPLE.top5){ window.JM_SIMPLE.top5 = false; try { render(); } catch (e){} }
+        Array.prototype.forEach.call(document.querySelectorAll("#areaChipsMore .chip"), function(x){ x.classList.remove("active"); });
+      });
+    });
+    /* 더보기 안 '그 밖의 지역' 칩 */
+    Array.prototype.forEach.call(document.querySelectorAll("#areaChipsMore .chip"), function(c){
+      c.addEventListener("click", function(){
+        var a = c.getAttribute("data-area") || "전체";
+        try { selArea = a; } catch (e){}
+        Array.prototype.forEach.call(document.querySelectorAll("#areaChips .chip, #areaChipsMore .chip"), function(x){
+          x.classList.toggle("active", (x === c) || (a === "전체" && x.getAttribute("data-area") === "전체"));
+        });
+        if (window.JM_SIMPLE.top5){ window.JM_SIMPLE.top5 = false; }
+        try { render(); } catch (e){}
+      });
+    });
+    /* 검색·거래 필터를 쓰면 TOP 5 모드 해제 */
+    var qi = $("qInput");
+    if (qi) qi.addEventListener("input", function(){ if (window.JM_SIMPLE.top5){ window.JM_SIMPLE.top5 = false; try { render(); } catch (e){} } });
+    Array.prototype.forEach.call(document.querySelectorAll("#typeChips .chip, #quickTags .qt"), function(c){
+      c.addEventListener("click", function(){ if (window.JM_SIMPLE.top5){ window.JM_SIMPLE.top5 = false; try { render(); } catch (e){} } });
+    });
+  }
+  /* 맨 위(첫 화면)에서는 홈화면 설치 바를 숨기고, 스크롤하면 보이게 */
+  var _scT = 0;
+  function onScroll(){
+    if (_scT) return;
+    _scT = setTimeout(function(){
+      _scT = 0;
+      try { document.body.classList.toggle("jm-scrolled", (window.pageYOffset || document.documentElement.scrollTop || 0) > 220); } catch (e){}
+    }, 120);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind();
+})();
+</script>
+
 
 
 <h1 class="sr-only">여수 아파트 매물 실시간 확인 · 웅천·소호·학동·죽림 매매·전세·분양권 — 장미공인중개사무소</h1>
@@ -10041,7 +10311,7 @@ function render(){
           <div class="lspec">${item.spec}</div>
           <div class="lactions lsimple${naverA ? "" : " only-tel"}">
             ${naverA}
-            <a class="lbtn lbtn-tel" href="tel:0616842220" onclick="event.stopPropagation()" aria-label="전화 문의 061-684-2220">📞 전화</a>
+            <a class="lbtn lbtn-tel" href="tel:${(typeof window.jmOfficeTel === "function") ? window.jmOfficeTel() : "0616842220"}" onclick="event.stopPropagation()" aria-label="전화 문의 ${(typeof window.jmOfficeTelText === "function") ? window.jmOfficeTelText() : "061-684-2220"}">📞 전화</a>
           </div>
           <details class="lmore">
             <summary>＋ 법정 표시 · 계산·비교 도구</summary>
@@ -10053,8 +10323,8 @@ function render(){
             ${(typeof j4ToolsHtml === "function" ? j4ToolsHtml(item) : "")}
             ${(typeof jsxPickBtn === "function" ? jsxPickBtn(item) : "")}
             <div class="lmore-acts">
-              <button class="lbtn jpsm-cardbtn" type="button" data-jpsm-idx="${LISTINGS.indexOf(item)}" data-jpsm-card="${jCardAttr}" onclick="event.stopPropagation(); jpsmFromCard(this)">🎬 쇼츠 만들기</button>
-              <button class="lbtn brs-cardbtn" type="button" data-brs-cardbtn="1" data-brs-card="${jCardAttr}" onclick="event.stopPropagation(); brScanFromCard(this)">🔍 구조 줌 분석</button>
+              ${(typeof jpsmFromCard === "function") ? `<button class="lbtn jpsm-cardbtn" type="button" data-jpsm-idx="${LISTINGS.indexOf(item)}" data-jpsm-card="${jCardAttr}" onclick="event.stopPropagation(); jpsmFromCard(this)">🎬 쇼츠 만들기</button>` : ""}
+              ${(typeof brScanFromCard === "function") ? `<button class="lbtn brs-cardbtn" type="button" data-brs-cardbtn="1" data-brs-card="${jCardAttr}" onclick="event.stopPropagation(); brScanFromCard(this)">🔍 구조 줌 분석</button>` : ""}
               <button class="lbtn lbtn-inq" type="button" onclick="event.stopPropagation(); inquireItem('${label.replace(/'/g,"\\'")}')">📋 이 매물 문의</button>
               ${(photoKey && typeof window.jmSimpleAdminPhotoBtn === "function") ? window.jmSimpleAdminPhotoBtn(photoKey) : ""}
             </div>
@@ -10076,7 +10346,8 @@ function renderBargains(){
   const _bargains = TODAY_BARGAINS.filter(function(x){ return (!(typeof jmBlockedFromCustomer === "function") || !jmBlockedFromCustomer(x)) && _inPubPool(x); });
   if(!_bargains.length){ if(bsec) bsec.style.display = "none"; return; }
   if(bsec) bsec.style.display = "";
-  grid.innerHTML = _bargains.map((b, i) => {
+  grid.innerHTML = TODAY_BARGAINS.map((b, i) => {
+    if (_bargains.indexOf(b) < 0) return ""; /* 내린 매물·보관함 매물 제외 — data-jm-idx 는 TODAY_BARGAINS 원래 순번 유지 */
     const label = `${(typeof jmCodeOf === "function" && jmCodeOf(b)) ? "[매물번호 " + jmCodeOf(b) + "] " : ""}[오늘의 급매] [${b.area}] ${b.title} ${b.dong} (${b.type} ${b.price})`;
     return `
       <article class="bcard" data-jm-idx="${i}"${(typeof jsxAttr === "function" && typeof jsxKey === "function") ? ` data-jsx-card="${jsxAttr(jsxKey(b))}"` : ""}>
@@ -30962,252 +31233,6 @@ html.jmpa-open, html.jmpa-open body{overflow:hidden}
 })();
 </script>
 <!-- ══════════ 📷 JM_PHOTO_ADD:END ══════════ -->
-
-<script id="jmSimpleHomeJs">
-/* ══════════ 🌹 장미부동산 초단순 첫 화면 — 매물 주인공 · 고객 주인공 (JMS_SIMPLE · 2026-12-27) ══════════
-   · 2×2 버튼 : 📉 마피·급매 TOP 5 · 💰 희망 매수가 제시 · 🏢 힐스테이트 시세판 · 🏠 전체 매물 찾기
-   · 하단 고정 1줄 : 📞 전화 상담 · 💰 매수가 제시 · 💬 문자
-   · TOP 5 = 마피(마이너스 프리미엄) 큰 순 3건 + 장미 추천 급매 2건 — 본문·필드 프리미엄 불일치 의심 매물은 제외
-   · 기능 삭제 0건 — 모든 기존 기능은 더보기(#moreDetails) 안에서 그대로 동작 */
-(function(){
-  "use strict";
-  function $(id){ return document.getElementById(id); }
-  var SS = window.JM_SIMPLE = window.JM_SIMPLE || { top5: false };
-
-  /* ── P(프리미엄) — 분양권만 · 본문(매물 설명) vs 필드 불일치 의심 검사 ── */
-  function premOf(it){
-    var o = it && it.aud && it.aud.original;
-    if (!o) return null;
-    var p = o.premium;
-    return (typeof p === "number" && isFinite(p)) ? p : null;
-  }
-  function premMismatch(it){
-    var o = (it && it.aud && it.aud.original) || {};
-    var p = premOf(it);
-    if (p === null) return false;
-    var d = String(o.desc || "");
-    if (!d) return false;
-    if (/무피/.test(d) && p !== 0) return true;
-    var m = d.match(/프리미엄\s*[:：]?\s*(?:￦|₩)?\s*(-?\+?\s*[0-9][0-9,\.]*)\s*(억|만\s*원|원|만)?/);
-    if (!m) return false;
-    var num = parseFloat(String(m[1]).replace(/[^0-9\.\-]/g, ""));
-    if (!isFinite(num)) return false;
-    var unit = m[2] || "";
-    var won;
-    if (unit === "억") won = num * 10000;
-    else if (unit === "만" || unit === "만원") won = num;
-    else if (unit === "원" || (!unit && Math.abs(num) >= 100000)) won = num / 10000;
-    else won = num;
-    return Math.abs(won - p) > 1;
-  }
-  function premWon(p){
-    return (p < 0 ? "-" : (p > 0 ? "+" : "")) + Math.abs(p).toLocaleString("ko-KR") + "만원";
-  }
-  window.jmPremOf = premOf;
-  window.jmPremMismatch = premMismatch;
-  window.jmPremWon = premWon;
-  window.jmPremHtml = function(it){
-    if (!it || it.type !== "분양권") return "";
-    var p = premOf(it);
-    if (p === null) return '<span class="b-prem zero">P 문의</span>';
-    if (premMismatch(it)) return '<span class="b-prem warn" title="매물 설명의 프리미엄과 데이터가 달라 확인 중입니다">P ⚠ 확인 중</span>';
-    if (p < 0) return '<span class="b-prem minus">마피 P ' + premWon(p) + '</span>';
-    if (p === 0) return '<span class="b-prem zero">무피 P 0</span>';
-    return '<span class="b-prem plus">P ' + premWon(p) + '</span>';
-  };
-
-  /* 관리자 모드 전용 — 사진 추가 버튼 (일반 방문자에게는 CSS 로 숨김) */
-  window.jmSimpleAdminPhotoBtn = function(key){
-    return '<button type="button" class="lbtn jmph-add" data-photo-add="' + String(key).replace(/"/g, '&quot;') + '" aria-label="이 매물에 사진 추가 (관리자)">📷 사진 추가 (관리자)</button>';
-  };
-
-  /* 사진이 없는 매물 — 사진 슬롯만 깔끔하게(네이버 원문 버튼은 카드 아래 큰 버튼으로) */
-  window.jmSimplePhotoHtml = function(item){
-    var ps = (typeof jmPhotoList === "function") ? jmPhotoList(item) : [];
-    if (ps.length && typeof jmLgalHtml === "function") return jmLgalHtml(item);
-    return '<div class="lgal lgal-none jmph-box jmph-simple">' +
-      '<span class="jmph-t">📷 현장 사진 준비 중</span>' +
-      '<em class="jmph-s">사진 요청은 유옥 대표 061-684-2220 · 실제 매물 사진만 올려 드립니다</em>' +
-      '</div>';
-  };
-
-  /* ── 마피·급매 TOP 5 ── */
-  function uniqKey(it){ return [it.title, it.dong, it.spec, it.price].join("|"); }
-  var _t5cache = null, _t5sig = "";
-  function buildTop5(){
-    var pool = (typeof publicPool === "function") ? publicPool() : [];
-    if (_t5cache && _t5sig === pool.length) return _t5cache;
-    var byOid = {};
-    pool.forEach(function(x){ if (!x) return; if (x.oid) byOid[String(x.oid)] = x; if (x.url) byOid["u:" + x.url] = x; });
-    var barge = [];
-    try {
-      (typeof TODAY_BARGAINS !== "undefined" ? TODAY_BARGAINS : []).forEach(function(b){
-        var m = byOid[String(b.oid || "")] || byOid["u:" + String(b.url || "")];
-        if (m && barge.indexOf(m) < 0) barge.push(m);
-      });
-    } catch (e){}
-    var seen = {}, mp = [];
-    pool.forEach(function(it){
-      if (!it || it.type !== "분양권") return;
-      var p = premOf(it);
-      if (p === null || p >= 0) return;
-      if (premMismatch(it)) return;
-      var k = uniqKey(it);
-      if (seen[k]) return;
-      seen[k] = 1;
-      mp.push({ it: it, p: p });
-    });
-    mp.sort(function(a, b){ return a.p - b.p || String(a.it.jmCode || "").localeCompare(String(b.it.jmCode || "")); });
-    var out = [], used = {};
-    var nB = Math.min(2, barge.length), nM = Math.max(0, 5 - nB);
-    var i;
-    for (i = 0; i < mp.length && out.length < nM; i++){
-      if (barge.indexOf(mp[i].it) >= 0) continue;
-      used[String(mp[i].it.oid || mp[i].it.jmCode)] = 1;
-      out.push({ it: mp[i].it, tag: "마피 " + premWon(mp[i].p) });
-    }
-    for (i = 0; i < barge.length && i < nB; i++){
-      out.push({ it: barge[i], tag: "장미 추천 급매" });
-    }
-    for (i = 0; i < mp.length && out.length < 5; i++){
-      var id = String(mp[i].it.oid || mp[i].it.jmCode);
-      if (used[id]) continue;
-      used[id] = 1;
-      out.push({ it: mp[i].it, tag: "마피 " + premWon(mp[i].p) });
-    }
-    _t5cache = out.slice(0, 5); _t5sig = pool.length;
-    return _t5cache;
-  }
-  window.jmTop5List = buildTop5;
-  window.jmTop5Items = function(){ return buildTop5().map(function(x){ return x.it; }); };
-  window.jmTop5Badge = function(it){
-    if (!window.JM_SIMPLE.top5) return "";
-    var arr = buildTop5();
-    for (var i = 0; i < arr.length; i++){
-      if (arr[i].it === it) return '<span class="b-t5">TOP ' + (i + 1) + ' · ' + arr[i].tag + '</span>';
-    }
-    return "";
-  };
-
-  /* ── 공통 동작 ── */
-  function scrollToId(id){
-    var el = $(id); if (!el) return;
-    var hdr = document.querySelector("header.topbar");
-    var hh = hdr ? hdr.getBoundingClientRect().height : 50;
-    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - (hh + 8);
-    window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: "smooth" });
-  }
-  function resetList(){
-    try { selArea = "전체"; selType = "전체"; qText = ""; onlyTrade = false; under3 = false; selSort = "기본"; } catch (e){}
-    var q = $("qInput"); if (q) q.value = "";
-    var s = $("jmcSort"); if (s) s.value = "기본";
-    try { if (typeof rtSyncChip === "function") rtSyncChip(); } catch (e){}
-    try {
-      Array.prototype.forEach.call(document.querySelectorAll("#areaChips .chip, #areaChipsMore .chip"), function(c){
-        c.classList.toggle("active", c.getAttribute("data-area") === "전체");
-      });
-      Array.prototype.forEach.call(document.querySelectorAll("#typeChips .chip"), function(c){
-        c.classList.toggle("active", c.getAttribute("data-type") === "전체");
-      });
-    } catch (e){}
-    try { if (typeof selFeat !== "undefined" && selFeat){ selFeat.bargain = false; selFeat.new = false; selFeat.view = false; } } catch (e){}
-    try {
-      var fc = document.querySelectorAll("#jmcFeatChips [data-feat]");
-      for (var i = 0; i < fc.length; i++){ fc[i].classList.remove("active"); fc[i].setAttribute("aria-pressed", "false"); }
-    } catch (e){}
-    try {
-      if (typeof PICK !== "undefined" && PICK && PICK.mode){
-        PICK.mode = ""; PICK.sel = ""; PICK.fromBirth = "";
-        if (typeof pickSave === "function") pickSave();
-        if (typeof pickSyncUI === "function") pickSyncUI();
-        if (typeof pickPaintNote === "function") pickPaintNote();
-      }
-    } catch (e){}
-    try { if (typeof qtSync === "function") qtSync(); } catch (e){}
-  }
-  function goTop5(){
-    window.JM_SIMPLE.top5 = true;
-    resetList();
-    try { render(); } catch (e){}
-    scrollToId("listingSec");
-  }
-  function goAll(){
-    window.JM_SIMPLE.top5 = false;
-    resetList();
-    try { render(); } catch (e){}
-    scrollToId("listingSec");
-  }
-  function openBid(){
-    try {
-      if (window.JMBID_HERO && typeof window.JMBID_HERO.open === "function"){ window.JMBID_HERO.open("buyer"); return; }
-    } catch (e){}
-    try {
-      if (window.JMBID && typeof window.JMBID.want === "function") window.JMBID.want("buyer");
-      var pool = (typeof publicPool === "function") ? publicPool() : [];
-      if (pool.length && typeof window.jsxDetail === "function") window.jsxDetail(pool[0]);
-      else scrollToId("listingSec");
-    } catch (e2){ scrollToId("listingSec"); }
-  }
-  function openHsBoard(){
-    try { if (window.HSZ && typeof window.HSZ.open === "function"){ window.HSZ.open(); return; } } catch (e){}
-    try {
-      var d = $("moreDetails"); if (d && !d.open) d.open = true;
-      scrollToId("hsBoardBanner");
-    } catch (e2){}
-  }
-  window.JMSimple = { top5: goTop5, all: goAll, bid: openBid, hsz: openHsBoard };
-
-  function bind(){
-    var t5 = $("tileTop5"); if (t5) t5.addEventListener("click", goTop5);
-    var tb = $("tileBid"); if (tb) tb.addEventListener("click", openBid);
-    var th = $("tileHsz"); if (th) th.addEventListener("click", openHsBoard);
-    var ta = $("tileAll"); if (ta) ta.addEventListener("click", goAll);
-    var sb = $("jsbarBid"); if (sb) sb.addEventListener("click", openBid);
-    var back = $("top5Back"); if (back) back.addEventListener("click", goAll);
-    var mb = $("moreBidBtn"); if (mb) mb.addEventListener("click", openBid);
-    var ai = $("moreAiBtn"); if (ai) ai.addEventListener("click", function(){ var b = $("jmfAiBtn"); if (b) b.click(); });
-
-    /* 가시 지역 칩을 누르면 TOP 5 모드 해제 */
-    Array.prototype.forEach.call(document.querySelectorAll("#areaChips .chip"), function(c){
-      c.addEventListener("click", function(){
-        if (window.JM_SIMPLE.top5){ window.JM_SIMPLE.top5 = false; try { render(); } catch (e){} }
-        Array.prototype.forEach.call(document.querySelectorAll("#areaChipsMore .chip"), function(x){ x.classList.remove("active"); });
-      });
-    });
-    /* 더보기 안 '그 밖의 지역' 칩 */
-    Array.prototype.forEach.call(document.querySelectorAll("#areaChipsMore .chip"), function(c){
-      c.addEventListener("click", function(){
-        var a = c.getAttribute("data-area") || "전체";
-        try { selArea = a; } catch (e){}
-        Array.prototype.forEach.call(document.querySelectorAll("#areaChips .chip, #areaChipsMore .chip"), function(x){
-          x.classList.toggle("active", (x === c) || (a === "전체" && x.getAttribute("data-area") === "전체"));
-        });
-        if (window.JM_SIMPLE.top5){ window.JM_SIMPLE.top5 = false; }
-        try { render(); } catch (e){}
-      });
-    });
-    /* 검색·거래 필터를 쓰면 TOP 5 모드 해제 */
-    var qi = $("qInput");
-    if (qi) qi.addEventListener("input", function(){ if (window.JM_SIMPLE.top5){ window.JM_SIMPLE.top5 = false; try { render(); } catch (e){} } });
-    Array.prototype.forEach.call(document.querySelectorAll("#typeChips .chip, #quickTags .qt"), function(c){
-      c.addEventListener("click", function(){ if (window.JM_SIMPLE.top5){ window.JM_SIMPLE.top5 = false; try { render(); } catch (e){} } });
-    });
-  }
-  /* 맨 위(첫 화면)에서는 홈화면 설치 바를 숨기고, 스크롤하면 보이게 */
-  var _scT = 0;
-  function onScroll(){
-    if (_scT) return;
-    _scT = setTimeout(function(){
-      _scT = 0;
-      try { document.body.classList.toggle("jm-scrolled", (window.pageYOffset || document.documentElement.scrollTop || 0) > 220); } catch (e){}
-    }, 120);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind();
-})();
-</script>
 
 </body>
 </html>
