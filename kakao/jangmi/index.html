@@ -2188,17 +2188,33 @@ header.topbar#jmTopbar .top-call{padding:8px 12px;font-size:13.5px;min-height:36
 #areaChips .chip{flex:0 0 auto;padding:7px 12px;font-size:12.5px;font-weight:800;background:#fff;border:1.5px solid #E3D8C2}
 #areaChips .chip.active{background:#0D3B34;border-color:#0D3B34;color:#FFE28A}
 
-/* ⑤-0 ＋ 더보기 바로가기 배너 — 노란 안내 박스 아래·지역 칩 바로 위 (2026-12-27 사용자 지시) */
-.jm-morebanner{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 8px;padding:10px 12px;border-radius:15px;
-  border:1.5px solid #D4AF37;background:linear-gradient(145deg,#0F4A3D 0%,#0D3B34 55%,#092B25 100%);color:#FFF7E2;
-  box-shadow:0 12px 22px -16px rgba(8,41,35,.9),inset 0 1px 0 rgba(255,255,255,.08);font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.jm-morebanner:active{transform:translateY(1px)}
-.jm-morebanner .jmb-ico{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-  background:linear-gradient(135deg,#F7E3A0,#D4AF37 65%);color:#08231D;font-size:17px;font-weight:900;line-height:1}
-.jm-morebanner .jmb-tx{flex:1 1 auto;min-width:0;display:block}
-.jm-morebanner .jmb-tx b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.35px;color:#FFE9A8;line-height:1.25}
-.jm-morebanner .jmb-tx i{display:block;font-style:normal;margin-top:2px;font-size:10.6px;font-weight:700;color:#C7DBD1;line-height:1.4;letter-spacing:-.15px;word-break:keep-all}
-.jm-morebanner .jmb-go{flex:0 0 auto;font-size:15px;font-weight:900;color:#FFE28A;line-height:1}
+/* ⑤-0 편의기능 개별 배너 — 2026-12-27 사용자 지시 : 지역 칩 삭제 · 통합 더보기 배너 → ① 힐스테이트 입주장 시세표 전체 폭 강조 + ② 2×3 개별 배너 */
+.jm-qwrap{display:flex;flex-direction:column;gap:8px;margin:8px 0 8px}
+.jm-hszb{position:relative;display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border-radius:16px;
+  border:1.5px solid rgba(232,206,134,.88);color:#FFF7E2;font-family:inherit;text-align:left;cursor:pointer;overflow:hidden;
+  background:radial-gradient(120% 120% at 100% 0%,rgba(212,175,55,.32),transparent 60%),linear-gradient(145deg,#11543F 0%,#0D3B34 52%,#062019 100%);
+  box-shadow:0 14px 26px -18px rgba(8,41,35,.95),inset 0 1px 0 rgba(255,255,255,.08);-webkit-tap-highlight-color:transparent}
+.jm-hszb::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#A9822C,#F5E3AB 35%,#D4AF37 65%,#F0D68A)}
+.jm-hszb:active{transform:translateY(1px)}
+.jm-hszb-ico{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;line-height:1;
+  background:linear-gradient(135deg,#F7E3A0,#D4AF37 62%,#C09522);color:#08231D;box-shadow:0 8px 16px -10px rgba(0,0,0,.8)}
+.jm-hszb-tx{flex:1 1 auto;min-width:0;display:block}
+.jm-hszb-kicker{display:block;font-size:9.6px;font-weight:900;letter-spacing:.05em;line-height:1.3;color:#E8CE86}
+.jm-hszb-tx b{display:block;margin-top:1px;font-size:15px;font-weight:900;letter-spacing:-.4px;line-height:1.28;color:#FFF7E2;word-break:keep-all}
+.jm-hszb-tx i{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-style:normal;margin-top:1px;font-size:11.5px;font-weight:800;letter-spacing:-.25px;line-height:1.35;color:#FFE9A8}
+.jm-hszb-go{display:inline-block;padding:1px 7px;border-radius:999px;background:rgba(212,175,55,.2);border:1px solid rgba(232,206,134,.62);color:#FFE28A;font-size:10.4px;font-weight:900;white-space:nowrap}
+.jm-hszb-arrow{flex:0 0 auto;font-size:18px;font-weight:900;color:#FFE28A;line-height:1}
+.jm-moregrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jm-mb{display:flex;flex-direction:column;align-items:flex-start;min-height:62px;padding:8px 10px 9px;border-radius:14px;cursor:pointer;font-family:inherit;text-align:left;min-width:0;
+  border:1.5px solid rgba(212,175,55,.72);background:linear-gradient(150deg,#11543F,#0D3B34 55%,#082923);color:#FFF7E2;
+  box-shadow:0 12px 22px -18px rgba(8,41,35,.9);-webkit-tap-highlight-color:transparent}
+.jm-mb:active{transform:translateY(1px)}
+.jm-mb em{font-style:normal;font-size:17px;line-height:1.15}
+.jm-mb b{font-size:14.2px;font-weight:900;letter-spacing:-.35px;color:#FFE9A8;line-height:1.25}
+.jm-mb i{font-style:normal;font-size:10.2px;font-weight:700;color:#B9CCC4;letter-spacing:-.2px;line-height:1.3;word-break:keep-all}
+.jm-mb.jm-mb-ai{border-color:#8A6A1E;background:linear-gradient(150deg,#F7E3A0,#D4AF37 62%,#C09522);box-shadow:0 12px 20px -14px rgba(212,175,55,.9)}
+.jm-mb.jm-mb-ai b{color:#08231D}.jm-mb.jm-mb-ai i{color:#4A3A12}
+@media(max-width:359px){.jm-mb{padding:7px 8px 8px}.jm-mb b{font-size:13.2px}.jm-mb i{font-size:9.6px}.jm-hszb-tx b{font-size:14px}}
 #moreDetails{scroll-margin-top:58px}
 /* 더보기 맨 위 — ⬆ 매물 목록으로 돌아가기 */
 .jmm-backlist{display:inline-flex;align-items:center;gap:4px;margin:0 0 8px;padding:7px 12px;border-radius:999px;border:1.5px solid #D8CBAE;background:#FFF9EC;color:#0B3D2E;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer}
@@ -2619,23 +2635,44 @@ body:not(.jm-admin) #listingGrid .jmat-memo{display:none!important}
     var back = $("top5Back"); if (back) back.addEventListener("click", goAll);
     var mb = $("moreBidBtn"); if (mb) mb.addEventListener("click", openBid);
     var ai = $("moreAiBtn"); if (ai) ai.addEventListener("click", function(){ var b = $("jmfAiBtn"); if (b) b.click(); });
-    /* ＋ 더보기 배너 → #moreDetails 열고 부드럽게 이동 · ⬆ 매물 목록으로 돌아가기 (2026-12-27) */
-    var _mdb = $("jmMoreBanner"), _mdd = $("moreDetails");
-    if (_mdb && _mdd){
-      _mdb.addEventListener("click", function(){
-        _mdd.open = true;
-        _mdb.setAttribute("aria-expanded", "true");
-        setTimeout(function(){ try { _mdd.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2){ _mdd.scrollIntoView(); } }, 70);
-      });
-      _mdd.addEventListener("toggle", function(){
-        _mdb.setAttribute("aria-expanded", _mdd.open ? "true" : "false");
-        var _ar = $("jmMoreBannerArrow"); if (_ar) _ar.textContent = _mdd.open ? "▴" : "▾";
-      });
+    /* 2026-12-27 : 통합 더보기 배너 → 개별 배너(힐스테이트 입주장 시세표 강조 + 2×3) · #moreDetails 열고 해당 섹션으로 스크롤 */
+    var _mdd = $("moreDetails");
+    function _jmOpenSec(secId, focusId){
+      if (!_mdd) return;
+      _mdd.open = true;
+      setTimeout(function(){
+        var el = $(secId);
+        if (!el) return;
+        var hdr = document.querySelector("header.topbar");
+        var hh = hdr ? hdr.getBoundingClientRect().height : 50;
+        var slim = $("psbSlim");
+        var sh = (slim && getComputedStyle(slim).display !== "none") ? slim.getBoundingClientRect().height : 0;
+        var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - (hh + sh + 10);
+        try { window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: "smooth" }); } catch (e){ window.scrollTo(0, Math.max(0, Math.round(y))); }
+        if (focusId){
+          setTimeout(function(){
+            var fi = $(focusId);
+            if (fi){ try { fi.focus({ preventScroll: true }); } catch (e){ try { fi.focus(); } catch (e2){} } }
+          }, 520);
+        }
+      }, 100);
     }
+    Array.prototype.forEach.call(document.querySelectorAll("#jmMoreGrid [data-jmb-sec]"), function(b){
+      b.addEventListener("click", function(){
+        _jmOpenSec(b.getAttribute("data-jmb-sec"), b.getAttribute("data-jmb-focus") || "");
+      });
+    });
+    if (_mdd) _mdd.addEventListener("toggle", function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#jmMoreGrid [data-jmb-sec]"), function(b){
+        b.setAttribute("aria-expanded", _mdd.open ? "true" : "false");
+      });
+    });
+    var _mhb = $("jmHszBanner");
+    if (_mhb) _mhb.addEventListener("click", openHsBoard);
     var _mbl = $("jmmBackList");
     if (_mbl) _mbl.addEventListener("click", function(){
       if (_mdd) _mdd.open = false;
-      scrollToId("jmAreaRow");
+      scrollToId("listingSec");
     });
 
     /* 가시 지역 칩을 누르면 TOP 5 모드 해제 */
@@ -2685,21 +2722,25 @@ body:not(.jm-admin) #listingGrid .jmat-memo{display:none!important}
 <h1 class="sr-only">여수 아파트 매물 실시간 확인 · 웅천·소호·학동·죽림 매매·전세·분양권 — 여수카카오공인중개사사무소</h1>
 
 <div class="wrap">
-<!-- ⑤ 지역 칩 1줄 — 누르면 바로 매물 카드 -->
-<!-- ⑤-0 ＋ 더보기 바로가기 배너 — 원터치로 #moreDetails 열고 부드럽게 이동 (2026-12-27 사용자 지시) -->
-<button type="button" class="jm-morebanner" id="jmMoreBanner" aria-controls="moreDetails" aria-expanded="false" aria-label="더보기 — 분양 안내·급매 알림·입주장 시세표·AI 매물찾기·쇼츠·취향·운세·계산기 바로가기 열기">
-  <span class="jmb-ico" aria-hidden="true">📋</span>
-  <span class="jmb-tx"><b>＋ 더보기 · 편의기능 바로가기</b><i>분양 안내 · 급매 알림 · 입주장 시세표 · AI 매물찾기 · 쇼츠 · 취향·운세 · 계산기</i></span>
-  <span class="jmb-go" id="jmMoreBannerArrow" aria-hidden="true">▾</span>
-</button>
-<div class="wrap jm-area-wrap" id="jmAreaRow">
-  <div class="chips row-scroll" id="areaChips" role="group" aria-label="지역 선택">
-    <button class="chip active" data-area="전체">전체</button>
-    <button class="chip" data-area="죽림">죽림</button>
-    <button class="chip" data-area="소제지구">소제</button>
-    <button class="chip" data-area="웅천동">웅천</button>
+<!-- ⑤-0 편의기능 개별 배너 — 2026-12-27 사용자 지시 : 지역 칩 삭제 · 통합 더보기 배너 → 힐스테이트 입주장 시세표 전체 폭 강조 배너 + 2×3 개별 배너 -->
+<div class="jm-qwrap" id="jmQuickBanners">
+  <button type="button" class="jm-hszb" id="jmHszBanner" aria-haspopup="dialog" aria-controls="hszTableModal" aria-label="힐스테이트 죽림 더 프라우드 매물·입주장 시세표 바로 보기">
+    <span class="jm-hszb-ico" aria-hidden="true">🏢</span>
+    <span class="jm-hszb-tx">
+      <span class="jm-hszb-kicker">HILLSTATE · 입주장 전용관</span>
+      <b>힐스테이트 죽림 더 프라우드</b>
+      <i>매물·입주장 시세표 <span class="jm-hszb-go">바로 보기</span></i>
+    </span>
+    <span class="jm-hszb-arrow" aria-hidden="true">›</span>
+  </button>
+  <div class="jm-moregrid" id="jmMoreGrid" role="group" aria-label="편의기능 바로가기">
+    <button type="button" class="jm-mb jm-mb-ai" id="jmbAi" data-jmb-sec="agiFinderBanner" data-jmb-focus="agiInput" aria-controls="moreDetails" aria-label="AI 매물찾기 — 한 줄로 조건 검색 입력창 열기"><em aria-hidden="true">🤖</em><b>AI 매물찾기</b><i>한 줄로 조건 검색</i></button>
+    <button type="button" class="jm-mb" id="jmbFeatured" data-jmb-sec="featured" aria-controls="moreDetails"><em aria-hidden="true">🏷️</em><b>분양 안내</b><i>중흥 우미린 등 분양</i></button>
+    <button type="button" class="jm-mb" id="jmbAlert" data-jmb-sec="alertSec" aria-controls="moreDetails"><em aria-hidden="true">🔔</em><b>급매 알림</b><i>찾는 매물 먼저 연락</i></button>
+    <button type="button" class="jm-mb" id="jmbShorts" data-jmb-sec="jmShortsGallery" aria-controls="moreDetails"><em aria-hidden="true">📺</em><b>쇼츠</b><i>오늘의 매물 영상</i></button>
+    <button type="button" class="jm-mb" id="jmbTaste" data-jmb-sec="sajuPanel" aria-controls="moreDetails"><em aria-hidden="true">✨</em><b>취향·운세</b><i>사주·타로·MBTI</i></button>
+    <button type="button" class="jm-mb" id="jmbCalc" data-jmb-sec="tools" aria-controls="moreDetails"><em aria-hidden="true">🧮</em><b>계산기</b><i>취득세·대출·수익률</i></button>
   </div>
-  <p class="area-etc-note" id="areaEtcNote" hidden></p>
 </div>
   <!-- ⑥ 1-2. 여수 추천 확인 매물 -->
   <section class="section" id="listingSec">
