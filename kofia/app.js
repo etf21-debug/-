@@ -2696,6 +2696,7 @@
     applyHeroCert(c);
     applyCertLabels(c);
     applyQuickLabels(c);
+    applyFundVideoVisibility(c);
 
     if (c && examSelectByKey) examSelectByKey(c.key);
 
@@ -3128,6 +3129,105 @@
   }
 
   /* =====================================================================
+     ⑫ 🎬 1호 펀드 합격요약집 동영상 강의 배너 (2026-12-28)
+        · 전체 보기 · 펀드 독립 학습 모드에서만 표시 (증권·파생·투운사 모드에서는 숨김)
+        · 다음 강 공개 시 아래 FUND_LECTURES 의 url 한 줄만 채우면 '바로 보기'가 켜진다
+        · url 있음 → ▶ 바로 보기(유튜브 새 탭) / url 없는 첫 강 → 업로드 준비 중 / 나머지 → 순차 제작 중
+        · 편성 근거: reports/fund_lecture_series_plan_2026-12-28.md (1호 펀드 v3 · 전체 11강 88코드)
+     ===================================================================== */
+  var FUND_LECTURES = [
+    { ep: 1, code: 'F-01~F-10', dur: '10:52', title: 'Ch.1 법규 — 자본시장법·집합투자기구 기초', url: 'https://www.youtube.com/watch?v=c7kywK-M7P0' },
+    { ep: 2, code: 'F-11~F-16', dur: '10:58', title: 'Ch.1 법규 — 보수·수수료 구조 · 금융소비자보호법 6대 판매원칙', url: '' },
+    { ep: 3, code: 'F-17~F-26', dur: '', title: 'Ch.2 직무윤리·투자자분쟁예방 — 금지행위·이해상충·대행인·분쟁조정', url: '' },
+    { ep: 4, code: 'F-27~F-35', dur: '', title: 'Ch.3 펀드영업실무 — 설정·판매·기준가격·분배·환매·공시', url: '' },
+    { ep: 5, code: 'F-36~F-45', dur: '', title: 'Ch.4 투자권유 실무 — 고객 정보 파악·성향분석·적합성·설명·숙려·상담', url: '' },
+    { ep: 6, code: 'F-46~F-52', dur: '', title: 'Ch.5 펀드 구성·이해(전반) — 주식형/채권형/혼합형·운용 스타일·MMF·ETF·레버리지·재간접·TDF', url: '' },
+    { ep: 7, code: 'F-53~F-58', dur: '', title: 'Ch.5 펀드 구성·이해(후반) — ELF·ELS·DLS·환헤지·비용·과세·절세계좌·펀드 선택', url: '' },
+    { ep: 8, code: 'F-59~F-66', dur: '', title: 'Ch.6 펀드 평가 — 수익률·위험 측정·위험조정성과·듀레이션·ETF 평가·벤치마크', url: '' },
+    { ep: 9, code: 'F-67~F-74', dur: '', title: 'Ch.7 투자 관리 — 포트폴리오 이론·자산배분·경기국면·금리·환율·적립식·VaR', url: '' },
+    { ep: 10, code: 'F-75~F-80', dur: '', title: 'Ch.8 부동산펀드 관련 법규 — 부동산집합투자기구·리츠', url: '' },
+    { ep: 11, code: 'F-81~F-88', dur: '', title: 'Ch.9 부동산펀드 영업실무 — 유형·NOI/Cap Rate·LTV/DSCR·실사·리스크·고객 설명·세제', url: '' }
+  ];
+  /* 상태: url 있음 = ready / url 없는 첫 강 = prep(업로드 준비 중) / 나머지 = soon(순차 제작 중) */
+  function fundLectureState(i) {
+    if (FUND_LECTURES[i].url) return 'ready';
+    for (var k = 0; k < FUND_LECTURES.length; k++) {
+      if (!FUND_LECTURES[k].url) return k === i ? 'prep' : 'soon';
+    }
+    return 'soon';
+  }
+  function renderFundVideo() {
+    var sec = $('fundVideoBanner'); if (!sec) return;
+    var firstReady = -1, firstPrep = -1, lastSoon = -1;
+    for (var i = 0; i < FUND_LECTURES.length; i++) {
+      var st = fundLectureState(i);
+      if (st === 'ready' && firstReady < 0) firstReady = i;
+      if (st === 'prep') firstPrep = i;
+      if (st === 'soon') lastSoon = i;
+    }
+    /* 대표 CTA · 썸네일 = 첫 공개 강의(유튜브 새 탭) */
+    if (firstReady >= 0) {
+      var L0 = FUND_LECTURES[firstReady];
+      var cta = $('fvbanCta'), thumb = $('fvbanThumb');
+      if (cta) {
+        cta.href = L0.url;
+        cta.innerHTML = '<span aria-hidden="true">▶</span> ' + esc(L0.ep) + '강 바로 보기 <small>' + esc(L0.code) + (L0.dur ? ' · ' + esc(L0.dur) : '') + '</small>';
+      }
+      if (thumb) thumb.href = L0.url;
+    }
+    /* 한 줄 안내 — 업로드 준비 중 / 순차 제작 중 */
+    var line = $('fvbanLine');
+    if (line) {
+      var parts = [];
+      if (firstPrep >= 0) {
+        var P = FUND_LECTURES[firstPrep];
+        parts.push(P.ep + '강(' + P.code + (P.dur ? ' · ' + P.dur : '') + ') 업로드 준비 중');
+      }
+      if (lastSoon > firstPrep) {
+        var F = FUND_LECTURES[firstPrep + 1], S = FUND_LECTURES[lastSoon];
+        parts.push(F.ep + '강~' + S.ep + '강(' + F.code.split('~')[0] + '~' + S.code.split('~').pop() + ') 순차 제작 중');
+      }
+      if (!parts.length && firstReady >= 0) parts.push('전체 ' + FUND_LECTURES.length + '강 공개');
+      line.textContent = parts.join(' · ');
+    }
+    /* 펼침 패널 — 전체 강의 편성 목록 */
+    var list = $('fvbanList');
+    if (list) {
+      var h = '';
+      for (var j = 0; j < FUND_LECTURES.length; j++) {
+        var L2 = FUND_LECTURES[j], st2 = fundLectureState(j);
+        h += '<li class="fvban-row is-' + st2 + '">'
+          + '<span class="fvban-ep">' + esc(L2.ep) + '강</span>'
+          + '<span class="fvban-tx2"><b class="fvban-rng">' + esc(L2.code) + (L2.dur ? ' <small>· ' + esc(L2.dur) + '</small>' : '') + '</b>'
+          + '<small class="fvban-part">' + esc(L2.title) + '</small></span>';
+        if (st2 === 'ready') h += '<a class="fvban-go" href="' + esc(L2.url) + '" target="_blank" rel="noopener noreferrer">▶ 바로 보기 ↗</a>';
+        else if (st2 === 'prep') h += '<span class="fvban-state is-prep">업로드 준비 중</span>';
+        else h += '<span class="fvban-state">순차 제작 중</span>';
+        h += '</li>';
+      }
+      list.innerHTML = h;
+    }
+  }
+  function applyFundVideoVisibility(c) {
+    var sec = $('fundVideoBanner'); if (!sec) return;
+    /* 전체 보기(null) · 펀드 모드만 표시 — 증권·파생·투운사 모드에서는 숨김 */
+    sec.hidden = !!(c && c.key !== 'fund');
+  }
+  function initFundVideo() {
+    var sec = $('fundVideoBanner'); if (!sec) return;
+    renderFundVideo();
+    applyFundVideoVisibility(certMode ? CERT[certMode] : null);
+    var more = $('fvbanMore'), list = $('fvbanList');
+    if (more && list) {
+      more.addEventListener('click', function () {
+        var open = list.hidden;
+        list.hidden = !open;
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+  }
+
+  /* =====================================================================
      🎧 음성 해설 바로 듣기 (공용 모듈 voice-explain.js · 완전 무료)
         — 문제풀이 · 무료 암기노트 400선 해설 · 오답·복습 모아보기(#blankList) 전체 카드
      ===================================================================== */
@@ -3176,6 +3276,7 @@
     initAdmin();
     initCopyButtons();
     initHomeViews();
+    initFundVideo();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
