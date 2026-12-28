@@ -366,7 +366,7 @@
       html += '<div class="' + cls + '">';
       html += '<div class="usvs-gtop">';
       if (g.again) {
-        html += '<span class="usvs-fire cnt">🔥 ' + (g.count >= 2 ? "재접수 ×" + g.count : "이름 중복 " + g.count + "회") + "</span>";
+        html += '<span class="usvs-fire cnt">🔥 ' + (g.count >= 2 ? "재접수 ×" + g.count : "이름 중복 " + g.count + "회") + " · 상담 가능성↑</span>";
       }
       html += '<span class="usvs-name">' + esc(g.name) + "</span>";
       if (g.phone) {
