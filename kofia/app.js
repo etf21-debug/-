@@ -3136,46 +3136,57 @@
         · 편성 근거: reports/fund_lecture_series_plan_2026-12-28.md (1호 펀드 v3 · 전체 11강 88코드)
      ===================================================================== */
   var FUND_LECTURES = [
-    { ep: 1, code: 'F-01~F-10', dur: '10:52', title: 'Ch.1 법규 — 자본시장법·집합투자기구 기초', url: 'https://www.youtube.com/watch?v=c7kywK-M7P0' },
-    { ep: 2, code: 'F-11~F-16', dur: '10:58', title: 'Ch.1 법규 — 보수·수수료 구조 · 금융소비자보호법 6대 판매원칙', url: 'https://www.youtube.com/watch?v=AwIAggRiwwU' },
-    { ep: 3, code: 'F-17~F-26', dur: '11:45', title: 'Ch.2 직무윤리·투자자분쟁예방 — 금지행위·이해상충·대행인·분쟁조정', url: 'https://www.youtube.com/watch?v=2exVIgWVNxs' },
-    { ep: 4, code: 'F-27~F-35', dur: '', title: 'Ch.3 펀드영업실무 — 설정·판매·기준가격·분배·환매·공시', url: '' },
-    { ep: 5, code: 'F-36~F-45', dur: '', title: 'Ch.4 투자권유 실무 — 고객 정보 파악·성향분석·적합성·설명·숙려·상담', url: '' },
-    { ep: 6, code: 'F-46~F-52', dur: '', title: 'Ch.5 펀드 구성·이해(전반) — 주식형/채권형/혼합형·운용 스타일·MMF·ETF·레버리지·재간접·TDF', url: '' },
-    { ep: 7, code: 'F-53~F-58', dur: '', title: 'Ch.5 펀드 구성·이해(후반) — ELF·ELS·DLS·환헤지·비용·과세·절세계좌·펀드 선택', url: '' },
-    { ep: 8, code: 'F-59~F-66', dur: '', title: 'Ch.6 펀드 평가 — 수익률·위험 측정·위험조정성과·듀레이션·ETF 평가·벤치마크', url: '' },
-    { ep: 9, code: 'F-67~F-74', dur: '', title: 'Ch.7 투자 관리 — 포트폴리오 이론·자산배분·경기국면·금리·환율·적립식·VaR', url: '' },
-    { ep: 10, code: 'F-75~F-80', dur: '', title: 'Ch.8 부동산펀드 관련 법규 — 부동산집합투자기구·리츠', url: '' },
-    { ep: 11, code: 'F-81~F-88', dur: '', title: 'Ch.9 부동산펀드 영업실무 — 유형·NOI/Cap Rate·LTV/DSCR·실사·리스크·고객 설명·세제', url: '' }
+    { ep: 1, code: 'F-01~F-10', dur: '10:52', title: 'Ch.1 법규 — 자본시장법·집합투자기구 기초', id: 'c7kywK-M7P0', at: '', ts: 0, teacher: '3D 멘토' },
+    { ep: 2, code: 'F-11~F-16', dur: '10:58', title: 'Ch.1 법규 — 보수·수수료 구조 · 금융소비자보호법 6대 판매원칙', id: 'AwIAggRiwwU', at: '', ts: 0, teacher: '3D 멘토' },
+    { ep: 3, code: 'F-17~F-26', dur: '11:45', title: 'Ch.2 직무윤리·투자자분쟁예방 — 금지행위·이해상충·대행인·분쟁조정', id: '2exVIgWVNxs', at: '', ts: 0, teacher: '3D 멘토' },
+    { ep: 4, code: 'F-27~F-35', dur: '10:45', title: 'Ch.3 펀드영업실무 — 설정·판매·기준가격·분배·환매·공시', id: '81jg3-MtDG4', at: '12/30 21:00', ts: 1798632000000, teacher: '3D 멘토' },
+    { ep: 5, code: 'F-36~F-45', dur: '11:18', title: 'Ch.4 투자권유 실무 — 고객 정보 파악·성향분석·적합성·설명·숙려·상담', id: 'PkBpIARHZsY', at: '12/31 21:00', ts: 1798718400000, teacher: '3D 멘토' },
+    { ep: 6, code: 'F-46~F-52', dur: '9:04', title: 'Ch.5 펀드 구성·이해(전반) — 주식형/채권형/혼합형·운용 스타일·MMF·ETF·레버리지·재간접·TDF', id: 'w7mgQOZxzB4', at: '1/1 21:00', ts: 1798804800000, teacher: '3D 멘토' },
+    { ep: 7, code: 'F-53~F-58', dur: '8:22', title: 'Ch.5 펀드 구성·이해(후반) — ELF·ELS·DLS·환헤지·비용·과세·절세계좌·펀드 선택', id: 'oI6ScGmsk4Y', at: '1/2 21:00', ts: 1798891200000, teacher: '3D 멘토' },
+    { ep: 8, code: 'F-59~F-66', dur: '11:30', title: 'Ch.6 펀드 평가 — 수익률·위험 측정·위험조정성과·듀레이션·ETF 평가·벤치마크', id: 'jQBffQ1JADQ', at: '1/3 21:00', ts: 1798977600000, teacher: '안교성 님' },
+    { ep: 9, code: 'F-67~F-74', dur: '11:24', title: 'Ch.7 투자 관리 — 포트폴리오 이론·자산배분·경기국면·금리·환율·적립식·VaR', id: '_QGrpi48Qns', at: '1/4 21:00', ts: 1799064000000, teacher: '안교성 님' },
+    { ep: 10, code: 'F-75~F-80', dur: '10:55', title: 'Ch.8 부동산펀드 관련 법규 — 부동산집합투자기구·리츠', id: 'rbJm1nx2cCg', at: '1/5 21:00', ts: 1799150400000, teacher: '유옥 대표 · 투자권유대행인 · 장미공인중개사' },
+    { ep: 11, code: 'F-81~F-88', dur: '11:56', title: 'Ch.9 부동산펀드 영업실무 — 유형·NOI/Cap Rate·LTV/DSCR·실사·리스크·고객 설명·세제', id: 'HwcS9keZ6Z0', at: '1/6 21:00', ts: 1799236800000, teacher: '유옥 대표 · 투자권유대행인 · 장미공인중개사' }
   ];
-  /* 상태: url 있음 = ready / url 없는 첫 강 = prep(업로드 준비 중) / 나머지 = soon(순차 제작 중) */
+  var FUND_BOOK_URL = 'https://etf21.upaper.kr/content/1238960';
+  var FUND_CLIP_URL = 'https://www.inflearn.com/clip/2974';
+  var fundLectureNow = -1;   /* 인앱 강의실 모달에 열려 있는 강의 인덱스(0-based) */
+  function fundLectureWatch(L) { return 'https://www.youtube.com/watch?v=' + L.id; }
+  function fundLectureEmbed(L) { return 'https://www.youtube-nocookie.com/embed/' + L.id + '?rel=0'; }
+  function fundLectureUpcoming(L) { return !!(L && L.ts && Date.now() < L.ts); }
+  /* 상태: 공개(scheduled 시각 지남) = ready / 공개 전 = upcoming / id 없는 첫 강 = prep / 나머지 = soon */
   function fundLectureState(i) {
-    if (FUND_LECTURES[i].url) return 'ready';
+    var L = FUND_LECTURES[i];
+    if (L.id) return fundLectureUpcoming(L) ? 'upcoming' : 'ready';
     for (var k = 0; k < FUND_LECTURES.length; k++) {
-      if (!FUND_LECTURES[k].url) return k === i ? 'prep' : 'soon';
+      if (!FUND_LECTURES[k].id) return k === i ? 'prep' : 'soon';
     }
     return 'soon';
   }
   function renderFundVideo() {
     var sec = $('fundVideoBanner'); if (!sec) return;
-    var firstReady = -1, firstPrep = -1, lastSoon = -1;
+    var firstReady = -1, firstPrep = -1, lastSoon = -1, firstUp = -1, lastUp = -1;
     for (var i = 0; i < FUND_LECTURES.length; i++) {
       var st = fundLectureState(i);
       if (st === 'ready' && firstReady < 0) firstReady = i;
+      if (st === 'upcoming') { if (firstUp < 0) firstUp = i; lastUp = i; }
       if (st === 'prep') firstPrep = i;
       if (st === 'soon') lastSoon = i;
     }
-    /* 대표 CTA · 썸네일 = 첫 공개 강의(유튜브 새 탭) */
+    /* 대표 CTA · 썸네일 = 첫 공개 강의 → 인앱 강의실 모달 */
     if (firstReady >= 0) {
       var L0 = FUND_LECTURES[firstReady];
       var cta = $('fvbanCta'), thumb = $('fvbanThumb');
       if (cta) {
-        cta.href = L0.url;
+        cta.setAttribute('data-fv-ep', L0.ep);
         cta.innerHTML = '<span aria-hidden="true">▶</span> ' + esc(L0.ep) + '강 바로 보기 <small>' + esc(L0.code) + (L0.dur ? ' · ' + esc(L0.dur) : '') + '</small>';
       }
-      if (thumb) thumb.href = L0.url;
+      if (thumb) {
+        thumb.setAttribute('data-fv-ep', L0.ep);
+        thumb.setAttribute('aria-label', '1호 펀드 합격요약집 동영상 강의 ' + L0.ep + '강 — 앱에서 바로 수강하기');
+      }
     }
-    /* 한 줄 안내 — 업로드 준비 중 / 순차 제작 중 */
+    /* 한 줄 안내 — 업로드 준비 중 / 순차 제작 중 / 공개 예정 */
     var line = $('fvbanLine');
     if (line) {
       var parts = [];
@@ -3187,10 +3198,15 @@
         var F = FUND_LECTURES[firstPrep + 1], S = FUND_LECTURES[lastSoon];
         parts.push(F.ep + '강~' + S.ep + '강(' + F.code.split('~')[0] + '~' + S.code.split('~').pop() + ') 순차 제작 중');
       }
-      if (!parts.length && firstReady >= 0) parts.push('전체 ' + FUND_LECTURES.length + '강 공개');
+      if (!parts.length && firstReady >= 0) {
+        if (firstUp >= 0) {
+          var U1 = FUND_LECTURES[firstUp], U2 = FUND_LECTURES[lastUp];
+          parts.push(U1.ep + '강~' + U2.ep + '강은 ' + U1.at.split(' ')[0] + '~' + U2.at.split(' ')[0] + ' 매일 21:00 최초 공개(Premiere) 예정');
+        } else parts.push('전체 ' + FUND_LECTURES.length + '강 공개');
+      }
       line.textContent = parts.join(' · ');
     }
-    /* 펼침 패널 — 전체 강의 편성 목록 */
+    /* 펼침 패널 — 전체 강의 편성 목록 (클릭 → 인앱 강의실 모달) */
     var list = $('fvbanList');
     if (list) {
       var h = '';
@@ -3199,8 +3215,9 @@
         h += '<li class="fvban-row is-' + st2 + '">'
           + '<span class="fvban-ep">' + esc(L2.ep) + '강</span>'
           + '<span class="fvban-tx2"><b class="fvban-rng">' + esc(L2.code) + (L2.dur ? ' <small>· ' + esc(L2.dur) + '</small>' : '') + '</b>'
-          + '<small class="fvban-part">' + esc(L2.title) + '</small></span>';
-        if (st2 === 'ready') h += '<a class="fvban-go" href="' + esc(L2.url) + '" target="_blank" rel="noopener noreferrer">▶ 바로 보기 ↗</a>';
+          + '<small class="fvban-part">' + esc(L2.title) + (L2.teacher ? ' · ' + esc(L2.teacher) : '') + '</small></span>';
+        if (st2 === 'ready') h += '<button type="button" class="fvban-go" data-fv-ep="' + esc(L2.ep) + '">▶ 바로 보기</button>';
+        else if (st2 === 'upcoming') h += '<button type="button" class="fvban-go is-upcoming" data-fv-ep="' + esc(L2.ep) + '">' + esc(L2.at) + ' 공개 예정</button>';
         else if (st2 === 'prep') h += '<span class="fvban-state is-prep">업로드 준비 중</span>';
         else h += '<span class="fvban-state">순차 제작 중</span>';
         h += '</li>';
@@ -3213,6 +3230,53 @@
     /* 전체 보기(null) · 펀드 모드만 표시 — 증권·파생·투운사 모드에서는 숨김 */
     sec.hidden = !!(c && c.key !== 'fund');
   }
+  /* 🎬 인앱 강의실 모달 — youtube-nocookie.com/embed/{id}?rel=0 · 이전/다음 강 · 실전모의고사 · 합본 문제집 */
+  function openFundLecture(ep) {
+    var modal = $('fvlModal'); if (!modal) return;
+    var idx = -1;
+    for (var i = 0; i < FUND_LECTURES.length; i++) if (FUND_LECTURES[i].ep === ep) { idx = i; break; }
+    if (idx < 0) return;
+    var L = FUND_LECTURES[idx], wait = fundLectureUpcoming(L);
+    fundLectureNow = idx;
+    var box = $('fvlFrameBox'), frame = $('fvlFrame');
+    if (box) box.classList.toggle('is-wait', wait);
+    if (frame) {
+      if (wait) frame.removeAttribute('src');
+      else frame.src = fundLectureEmbed(L);
+      frame.setAttribute('title', '1호 펀드 합격요약집 동영상 강의 ' + L.ep + '강 ' + L.code + ' — ' + L.title);
+    }
+    if ($('fvlWait')) $('fvlWait').hidden = !wait;
+    if ($('fvlWaitBadge')) $('fvlWaitBadge').textContent = L.at + ' 공개 예정';
+    if ($('fvlWaitT')) $('fvlWaitT').textContent = L.ep + '강 ' + L.code + ' — ' + L.title;
+    if ($('fvlWaitS')) $('fvlWaitS').textContent = wait ? '최초 공개(Premiere) 예정 강입니다. 공개 시각이 되면 이 자리에서 바로 재생됩니다.' : '';
+    if ($('fvlEp')) $('fvlEp').textContent = L.ep + '강';
+    if ($('fvlTitle')) $('fvlTitle').textContent = L.ep + '강 ' + L.code + ' — ' + L.title;
+    if ($('fvlCode')) $('fvlCode').textContent = L.code;
+    if ($('fvlDur')) { $('fvlDur').textContent = L.dur || ''; $('fvlDur').hidden = !L.dur; }
+    if ($('fvlTeacher')) $('fvlTeacher').textContent = L.teacher || '';
+    var prev = $('fvlPrev'), next = $('fvlNext');
+    if (prev) {
+      prev.disabled = idx <= 0;
+      prev.setAttribute('data-fv-ep', idx > 0 ? FUND_LECTURES[idx - 1].ep : '');
+    }
+    if (next) {
+      next.disabled = idx >= FUND_LECTURES.length - 1;
+      next.setAttribute('data-fv-ep', idx < FUND_LECTURES.length - 1 ? FUND_LECTURES[idx + 1].ep : '');
+    }
+    if ($('fvlBook')) $('fvlBook').href = FUND_BOOK_URL;
+    if ($('fvlClip')) $('fvlClip').href = FUND_CLIP_URL;
+    modal.hidden = false;
+    document.body.classList.add('fvl-open');
+    var x = $('fvlClose'); if (x) x.focus();
+  }
+  function closeFundLecture() {
+    var modal = $('fvlModal'); if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    var frame = $('fvlFrame'); if (frame) frame.removeAttribute('src');
+    document.body.classList.remove('fvl-open');
+    fundLectureNow = -1;
+    var cta = $('fvbanCta'); if (cta && !$('fundVideoBanner').hidden) cta.focus();
+  }
   function initFundVideo() {
     var sec = $('fundVideoBanner'); if (!sec) return;
     renderFundVideo();
@@ -3223,6 +3287,33 @@
         var open = list.hidden;
         list.hidden = !open;
         more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+    /* 배너 CTA · 썸네일 · 강별 버튼 → 인앱 강의실 모달 */
+    sec.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-fv-ep]') : null;
+      if (!t) return;
+      var ep = parseInt(t.getAttribute('data-fv-ep'), 10);
+      if (!ep) return;
+      if (t.tagName === 'A') e.preventDefault();
+      openFundLecture(ep);
+    });
+    var modal = $('fvlModal');
+    if (modal) {
+      if ($('fvlClose')) $('fvlClose').addEventListener('click', closeFundLecture);
+      if ($('fvlOv')) $('fvlOv').addEventListener('click', closeFundLecture);
+      if ($('fvlPrev')) $('fvlPrev').addEventListener('click', function () {
+        var ep = parseInt(this.getAttribute('data-fv-ep'), 10); if (ep) openFundLecture(ep);
+      });
+      if ($('fvlNext')) $('fvlNext').addEventListener('click', function () {
+        var ep = parseInt(this.getAttribute('data-fv-ep'), 10); if (ep) openFundLecture(ep);
+      });
+      if ($('fvlExam')) $('fvlExam').addEventListener('click', function () {
+        closeFundLecture();
+        if (typeof openView === 'function') openView('exam', { push: true });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeFundLecture();
       });
     }
   }
