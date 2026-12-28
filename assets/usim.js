@@ -89,18 +89,23 @@
     window.addEventListener("hashchange", openByHash);
     openByHash();
 
-    /* 첫 화면 맨 아래 상호 5회 연속 탭(2.5초) → 관리자 PIN (기존 푸터 5회 탭과 같은 숨은 진입) */
+    /* 첫 화면 맨 아래 상호 5회 연속 탭(2.5초) → 관리자 PIN (기존 푸터 5회 탭과 같은 숨은 진입)
+       · 5회를 채운 뒤 탭이 350ms 멈추면 연다 — 6~7회 계속 빠르게 탭해도 방금 열린 PIN 창이
+         이어지는 탭의 배경 클릭으로 곧바로 닫히지 않게 한다(2.5초 창·5회 기준은 그대로). */
     var tapEl = $("usimAdmTap");
     if (tapEl) {
-      var taps = [], NEED = 5, MS = 2500;
+      var taps = [], NEED = 5, MS = 2500, settle = null;
       tapEl.addEventListener("click", function () {
         var t = Date.now();
         taps.push(t);
         taps = taps.filter(function (x) { return t - x <= MS; });
         if (taps.length >= NEED) {
-          taps = [];
-          var fn = app === "soje" ? window.SOJE_ADMIN_OPEN_PIN : window.UMI_ADMIN_OPEN_PIN;
-          if (typeof fn === "function") { try { fn(); } catch (e) {} }
+          clearTimeout(settle);
+          settle = setTimeout(function () {
+            taps = []; settle = null;
+            var fn = app === "soje" ? window.SOJE_ADMIN_OPEN_PIN : window.UMI_ADMIN_OPEN_PIN;
+            if (typeof fn === "function") { try { fn(); } catch (e) {} }
+          }, 350);
         }
       });
     }
