@@ -3137,8 +3137,8 @@
      ===================================================================== */
   var FUND_LECTURES = [
     { ep: 1, code: 'F-01~F-10', dur: '10:52', title: 'Ch.1 법규 — 자본시장법·집합투자기구 기초', url: 'https://www.youtube.com/watch?v=c7kywK-M7P0' },
-    { ep: 2, code: 'F-11~F-16', dur: '10:58', title: 'Ch.1 법규 — 보수·수수료 구조 · 금융소비자보호법 6대 판매원칙', url: '' },
-    { ep: 3, code: 'F-17~F-26', dur: '', title: 'Ch.2 직무윤리·투자자분쟁예방 — 금지행위·이해상충·대행인·분쟁조정', url: '' },
+    { ep: 2, code: 'F-11~F-16', dur: '10:58', title: 'Ch.1 법규 — 보수·수수료 구조 · 금융소비자보호법 6대 판매원칙', url: 'https://www.youtube.com/watch?v=AwIAggRiwwU' },
+    { ep: 3, code: 'F-17~F-26', dur: '11:45', title: 'Ch.2 직무윤리·투자자분쟁예방 — 금지행위·이해상충·대행인·분쟁조정', url: 'https://www.youtube.com/watch?v=2exVIgWVNxs' },
     { ep: 4, code: 'F-27~F-35', dur: '', title: 'Ch.3 펀드영업실무 — 설정·판매·기준가격·분배·환매·공시', url: '' },
     { ep: 5, code: 'F-36~F-45', dur: '', title: 'Ch.4 투자권유 실무 — 고객 정보 파악·성향분석·적합성·설명·숙려·상담', url: '' },
     { ep: 6, code: 'F-46~F-52', dur: '', title: 'Ch.5 펀드 구성·이해(전반) — 주식형/채권형/혼합형·운용 스타일·MMF·ETF·레버리지·재간접·TDF', url: '' },
