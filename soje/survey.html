@@ -32,6 +32,8 @@
 <script src="/assets/copy-guard.js?v=20261221" defer></script>
 <!-- 📊 유입 채널 자동 추적 (?src= / utm_source → localStorage wang365.src.v1 · 외부 전송 0 · 화면 표시 없음 · 2026-12-26) -->
 <script src="/assets/wang365-src.js?v=20261226"></script>
+<link rel="stylesheet" href="/assets/usim.css?v=20261228">
+<script src="/assets/usim.js?v=20261228" defer></script>
 <style>
   :root{
     --ivory:#FAF7F2;
@@ -235,6 +237,51 @@
     html{scroll-behavior:auto}
     .prog-fill{transition:none}
   }
+</style>
+<style>
+/* ══════════ 🔑 1분 설문 관리자(접수 현황) — /soje/index.html 관리자 모달 CSS 재사용 · PIN 인증 후에만 표시 · 2026-12-28 ══════════ */
+.uadm-ov{position:fixed;inset:0;z-index:10080;background:rgba(8,25,21,.82);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);padding:10px;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center}
+.uadm-ov[hidden]{display:none!important}
+.uadm-box{width:100%;max-width:600px;margin:6px auto 24px;background:#FFFDF7;border:2px solid #D4AF37;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.48);color:#1B241F}
+.uadm-head{position:relative;padding:15px 48px 14px 16px;background:radial-gradient(320px 140px at 100% 0%,rgba(212,175,55,.30),transparent 70%),linear-gradient(145deg,#0B322B,#14503F 68%,#1C6355);color:#fff}
+.uadm-kicker{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.04em;color:#F3D878;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:3px 9px;margin-bottom:6px;background:rgba(212,175,55,.16)}
+.uadm-head h2{margin:0;font-size:17.5px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.uadm-head p{margin:4px 0 0;font-size:11.3px;color:#C7DBD1;line-height:1.5}
+.uadm-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.36);color:#fff;font-size:15px;font-weight:900;line-height:1;cursor:pointer}
+.uadm-body{padding:12px 12px 16px}
+.uadm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.uadm-stat{font-size:11.5px;font-weight:800;color:#4B5347}
+.uadm-stat b{color:#0D3B34}
+.uadm-btn{font-family:inherit;font-size:12px;font-weight:900;border-radius:10px;padding:9px 11px;cursor:pointer;border:1px solid #C9B885;background:#fff;color:#143A31;white-space:nowrap}
+.uadm-btn.gold{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-color:#B8962B;color:#2A2306}
+.uadm-btn.dark{background:#0D3B34;border-color:#0D3B34;color:#F3D878}
+.uadm-btn.danger{background:#fff;border-color:#E0B4AE;color:#A8433C}
+.uadm-btn.sm{padding:6px 9px;font-size:11px;border-radius:8px}
+.uadm-btn:disabled{opacity:.35;cursor:default}
+.uadm-note{margin:9px 0 0;font-size:10.4px;font-weight:600;color:#7A7568;line-height:1.55}
+.uadm-note b{color:#0f3d2e}
+.uadm-pinbox{width:100%;max-width:340px;margin:14vh auto 0;background:#FFFDF7;border:2px solid #D4AF37;border-radius:18px;padding:16px;box-shadow:0 26px 60px rgba(0,0,0,.48);color:#1B241F}
+.uadm-pinhead{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:900;color:#0D3B34}
+.uadm-pinhead button{border:0;background:none;font-size:17px;color:#8A8477;cursor:pointer;padding:2px 6px}
+.uadm-pinbox p{margin:8px 0 0;font-size:11.5px;font-weight:700;color:#5F6A62;line-height:1.5}
+.uadm-pin{width:100%;margin-top:9px;text-align:center;letter-spacing:.5em;font-size:21px;font-weight:900;padding:10px 8px 10px 14px;border-radius:11px;border:1.5px solid #C9B885;background:#fff;color:#143A31;font-family:inherit}
+.uadm-pin:focus{outline:none;border-color:#B8962B;box-shadow:0 0 0 3px rgba(212,175,55,.24)}
+.uadm-pinerr{min-height:16px;color:#A8433C!important;font-weight:800!important;margin-top:5px!important}
+.uadm-pinbtns{display:flex;gap:7px;margin-top:7px}
+.uadm-pinbtns button{flex:1;padding:11px 8px;border-radius:10px;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;border:1px solid #C9B885;background:#fff;color:#143A31}
+.uadm-pinbtns button.gold{background:linear-gradient(145deg,#F7E2AE,#D4AF37 62%,#BF9B33);border-color:#B8962B;color:#2A2306}
+@media(max-width:430px){.uadm-grid{grid-template-columns:1fr}.uadm-head h2{font-size:16px}}
+.obk-card{border:1.5px solid #D4AF37;border-radius:14px;padding:11px 11px 10px;background:linear-gradient(180deg,#FFFBF0,#FFFDF7);margin-bottom:12px}
+.obk-kicker{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.02em;color:#7A5B12;background:rgba(212,175,55,.18);border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:2px 8px;line-height:1.4}
+.obk-card h3{margin:5px 0 0;font-size:15.5px;font-weight:900;color:#0D3B34;letter-spacing:-.03em;line-height:1.3}
+.obk-sub{margin:4px 0 0;font-size:11px;font-weight:700;color:#5F6A62;line-height:1.5;word-break:keep-all}
+.obk-sub b{color:#0D3B34}
+.obk-sum{margin-top:9px;padding:8px 10px;border-radius:10px;background:#0D3B34;color:#F3D878;font-size:11.6px;font-weight:900;line-height:1.5;word-break:keep-all;font-variant-numeric:tabular-nums}
+.obk-sum b{color:#FFF6DC}
+.obk-sum.empty{background:#F3EEE0;color:#5F6A62;font-weight:800}
+.obk-msg{min-height:15px;margin:6px 0 0;font-size:11px;font-weight:800;color:#0f766e;word-break:keep-all}
+.obk-msg.err{color:#A8433C}
+.obk-note{margin:9px 0 0;font-size:10.4px;font-weight:700;color:#7A7568;line-height:1.55;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -477,6 +524,72 @@
     </div>
   </div>
 </footer>
+
+<!-- ══════════ 🔑 1분 설문 관리자 모드 (SURVEYADM:START) — 2026-12-28 · /soje/index.html 관리자 모달 재사용 ══════════
+     · 진입 : 하단 푸터 ‘장미공인중개사사무소’ 상호를 2.5초 안에 5회 연속 탭 → 6자리 관리자 PIN(기존과 동일한 해시)
+     · 응답 원본은 비공개 Google 설문 시트에만 있다 → 이 공개 HTML/JS에는 응답자 실명·전화번호 0건
+     · 붙여넣은 내용은 화면 메모리에만(서버·localStorage 저장 0) · [🔒 관리자 잠금] 시 즉시 삭제 ══════════ -->
+<div id="sojeAdmPinOv" class="uadm-ov" hidden role="dialog" aria-modal="true" aria-label="관리자 PIN 확인">
+  <div class="uadm-pinbox">
+    <div class="uadm-pinhead"><span>🔐 관리자 확인</span><button type="button" id="sojePinX" aria-label="닫기">✕</button></div>
+    <p>관리자 PIN 6자리를 입력해 주세요. (5회 틀리면 1분 잠금)</p>
+    <input id="sojePinInput" class="uadm-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••" aria-label="관리자 PIN">
+    <p class="uadm-pinerr" id="sojePinErr" role="alert"></p>
+    <div class="uadm-pinbtns">
+      <button type="button" id="sojePinCancel">취소</button>
+      <button type="button" class="gold" id="sojePinOk">잠금 해제</button>
+    </div>
+  </div>
+</div>
+
+<div id="sojeAdmOv" class="uadm-ov" hidden role="dialog" aria-modal="true" aria-labelledby="sojeAdmTitle">
+  <div class="uadm-box">
+    <div class="uadm-head">
+      <span class="uadm-kicker">🔑 관리자 모드 · 소제 1분 설문</span>
+      <h2 id="sojeAdmTitle">1분 설문 접수 현황 관리자</h2>
+      <p>관리자 전용 화면입니다. 구글 설문 응답 시트에서 복사한 응답을 붙여넣어 <b>1분 설문 접수 현황(재접수 고객 🔥)</b>을 한곳에서 확인합니다. 일반 고객 화면에는 표시되지 않습니다.</p>
+      <button type="button" class="uadm-x" id="sojeAdmClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="uadm-body">
+      <!-- ══════════ 📋 1분 설문 접수 현황 (재접수 고객 🔥 강조) — 관리자 모달 전용 · PIN 인증 후에만 표시 · 2026-12-28 ══════════
+           · 설문 응답 원본은 비공개 Google 설문 시트에만 있다 → 이 공개 HTML/JS에는 응답자 데이터 0.
+           · 시트에서 복사한 응답을 붙여넣으면 이 화면 메모리에서만 분석(서버·localStorage 저장 없음 · 잠금 시 즉시 삭제). ══════════ -->
+      <section class="obk-card usvs-card" id="sojeSvCard" data-usvs="soje" aria-labelledby="sojeSvTitle">
+        <span class="obk-kicker">🔒 관리자 전용 · PIN 인증 후에만 표시 · 붙여넣은 내용은 서버·파일 저장 없음</span>
+        <h3 id="sojeSvTitle">📋 1분 설문 접수 현황 <small>🔥 재접수 고객 강조</small></h3>
+        <p class="obk-sub">구글 설문 응답 시트에서 <b>응답 범위 복사</b> → 아래 칸에 붙여넣고 [🔎 분석]을 누르면 <b>1분 설문([1분설문]) 접수</b>만 골라 <b>같은 연락처·이름 2회 이상 재접수 고객을 맨 위 🔥</b>로 보여 줍니다.</p>
+        <div class="usvs-acts">
+          <a class="uadm-btn sm" href="https://docs.google.com/spreadsheets/d/1UPB1UtoRjvFhvjF9BQLLhAHXJUDGdAvfnAVdPcm_g7A/edit" target="_blank" rel="noopener">📗 설문 응답 시트 열기 ↗</a>
+          <button type="button" class="uadm-btn sm gold" id="sojeSvPaste">📋 클립보드 붙여넣어 분석</button>
+          <button type="button" class="uadm-btn sm" id="sojeSvDemo">🧪 예시 보기</button>
+        </div>
+        <textarea id="sojeSvTa" class="usvs-ta" rows="4" spellcheck="false" autocomplete="off" aria-label="설문 응답 붙여넣기" placeholder="구글 시트에서 응답 범위(A~F열)를 복사해 여기에 붙여넣으세요. 헤더 줄·빈 줄은 자동으로 건너뜁니다.&#10;예) 2026. 12. 27 오전 1:30:16	홍길동	010-0000-0000	[1분설문] 이번 주 가능	[1분설문] 접수번호 SV-… | 평형:84㎡ | 시기:… | 궁금:… | 방문:… | 마케팅동의:Y	동의합니다"></textarea>
+        <div class="usvs-btns">
+          <button type="button" class="uadm-btn gold" id="sojeSvRun">🔎 분석</button>
+          <button type="button" class="uadm-btn" id="sojeSvClear">지우기</button>
+        </div>
+        <p class="obk-msg" id="sojeSvMsg" role="status" aria-live="polite"></p>
+        <div class="usvs-sum" id="sojeSvSum" role="status" aria-live="polite"></div>
+        <div class="usvs-chips" id="sojeSvChips" role="group" aria-label="설문 접수 필터" hidden>
+          <button type="button" data-usvs-filter="all" class="on">전체</button>
+          <button type="button" data-usvs-filter="again">🔥 재접수만</button>
+          <button type="button" data-usvs-filter="agree">마케팅 동의 Y</button>
+        </div>
+        <div class="usvs-list" id="sojeSvList" aria-label="1분 설문 접수 목록"></div>
+        <div class="usvs-foot">
+          <button type="button" class="uadm-btn sm" id="sojeSvCopy" disabled>📋 요약 복사 (🔥 재접수 먼저)</button>
+        </div>
+        <p class="usvs-note">※ 붙여넣은 내용은 이 화면의 <b>메모리에만</b> 있으며 어디에도 저장·전송되지 않습니다. [🔒 관리자 잠금]을 누르면 즉시 지워집니다. 연락은 <b>마케팅 동의 Y</b> 고객에게는 유옥 팀장 1:1 안내, <b>N</b> 고객에게는 설문 결과·경품 안내 목적으로만!</p>
+      </section>
+      <div class="uadm-bar">
+        <span class="uadm-stat" id="sojeAdmStat">🔑 1분 설문 관리자 모드 · PIN 확인됨</span>
+        <button type="button" class="uadm-btn sm" id="sojeAdmLock">🔒 관리자 잠금</button>
+      </div>
+      <p class="uadm-note">저장 위치 : 없음(메모리 전용) — 붙여넣은 설문 응답은 이 화면 메모리에만 있으며 서버·localStorage 어디에도 저장되지 않습니다. [🔒 관리자 잠금]을 누르면 즉시 지워집니다. 이 화면은 하단 푸터의 <b>장미공인중개사사무소</b> 상호를 2.5초 안에 5회 탭 → 관리자 PIN 확인 후에만 열리며, 일반 고객 화면에는 표시되지 않습니다.</p>
+    </div>
+  </div>
+</div>
+<!-- ══════════ 🔑 1분 설문 관리자 모드 (SURVEYADM:END) ══════════ -->
 
 <script>
 (function(){
@@ -777,6 +890,180 @@
   }
 
   progress();
+})();
+</script>
+
+<!-- ══════════ 🔑 1분 설문 관리자 PIN 게이트 (SOJEADM 축약) — 푸터 상호 5회 탭 → PIN → 패널 · 잠금 시 메모리 즉시 삭제 ══════════ -->
+<script>
+/* ===== 🔑 소제앱 관리자 모드 (SOJEADM) — /soje/index.html 관리자 모드와 같은 PIN 해시 재사용(평문 저장 0) · 진입: 푸터 상호 5회 탭 → PIN ===== */
+(function(){
+  "use strict";
+  var PIN_SALT = "wangpro:umilynn:adm:v1:"; /* /umilynn/ 관리자 모드와 같은 소금·해시 */
+  var PIN_SHA  = "7ccfec0d089b74a0f63b477745aea5f445a8f75c76c92fa1d3c3837bfe964aa4"; /* SHA-256(소금 + 관리자 PIN) — 평문 없음 */
+  var ADM_SS   = "WANGPRO_SOJE_ADMIN";
+  var on = false, fails = 0, lockUntil = 0;
+
+  var sha256hex = (function(){
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    function rotr(x, n){ return ((x >>> n) | (x << (32 - n))) >>> 0; }
+    return function(str){
+      var bytes = [], i, c, c2, cp;
+      str = String(str == null ? "" : str);
+      for (i = 0; i < str.length; i++){
+        c = str.charCodeAt(i);
+        if (c < 0x80) bytes.push(c);
+        else if (c < 0x800) bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+        else if (c < 0xD800 || c >= 0xE000) bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+        else {
+          i++; c2 = str.charCodeAt(i);
+          cp = 0x10000 + ((c & 0x3FF) << 10) + (c2 & 0x3FF);
+          bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        }
+      }
+      var len = bytes.length, bitLen = len * 8;
+      var hi = Math.floor(bitLen / 4294967296), lo = (bitLen % 4294967296) >>> 0;
+      bytes.push(0x80);
+      while (bytes.length % 64 !== 56) bytes.push(0);
+      bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+      bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+      var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+      var W = [], t, off, s0, s1, S0, S1, ch, mj, t1, t2, a, b, cc, d, e, f, g, h;
+      for (off = 0; off < bytes.length; off += 64){
+        for (t = 0; t < 16; t++){
+          W[t] = ((bytes[off + t * 4] << 24) | (bytes[off + t * 4 + 1] << 16) |
+                  (bytes[off + t * 4 + 2] << 8) | bytes[off + t * 4 + 3]) >>> 0;
+        }
+        for (t = 16; t < 64; t++){
+          s0 = (rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3)) >>> 0;
+          s1 = (rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10)) >>> 0;
+          W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+        }
+        a = H[0]; b = H[1]; cc = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+        for (t = 0; t < 64; t++){
+          S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+          ch = ((e & f) ^ ((~e) & g)) >>> 0;
+          t1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+          mj = ((a & b) ^ (a & cc) ^ (b & cc)) >>> 0;
+          t2 = (S0 + mj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = cc; cc = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0;
+        H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+      }
+      var out = "";
+      for (i = 0; i < 8; i++) out += ("00000000" + H[i].toString(16)).slice(-8);
+      return out;
+    };
+  })();
+
+  function $(id){ return document.getElementById(id); }
+  function openPanel(){
+    var ov = $("sojeAdmOv");
+    if (!ov) return;
+    ov.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closePanel(){
+    var ov = $("sojeAdmOv");
+    if (ov) ov.hidden = true;
+    if (!on && $("sojeAdmPinOv") && $("sojeAdmPinOv").hidden) document.body.style.overflow = "";
+  }
+  function openPin(){
+    if (on){ openPanel(); return; }
+    var ov = $("sojeAdmPinOv");
+    if (!ov) return;
+    ov.hidden = false;
+    $("sojePinErr").textContent = "";
+    $("sojePinInput").value = "";
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ try { $("sojePinInput").focus(); } catch (e){} }, 30);
+  }
+  function closePin(){
+    var ov = $("sojeAdmPinOv");
+    if (ov) ov.hidden = true;
+    if (!on) document.body.style.overflow = "";
+  }
+  window.SOJE_ADMIN_OPEN_PIN = openPin; /* 푸터 상호 5회 탭 → 관리자 PIN */
+  function tryPin(){
+    var now = Date.now(), err = $("sojePinErr");
+    if (now < lockUntil){
+      err.textContent = "잠금 중입니다. " + Math.ceil((lockUntil - now) / 1000) + "초 뒤에 다시 시도해 주세요.";
+      return;
+    }
+    var v = String($("sojePinInput").value || "").replace(/\D/g, "");
+    if (v.length === 6 && sha256hex(PIN_SALT + v) === PIN_SHA){
+      fails = 0;
+      try { sessionStorage.setItem(ADM_SS, "1"); } catch (e){}
+      closePin();
+      unlock(true);
+      return;
+    }
+    fails++;
+    if (fails >= 5){
+      lockUntil = now + 60000; fails = 0;
+      err.textContent = "5회 틀렸습니다. 1분 동안 잠깁니다.";
+    } else {
+      err.textContent = "관리자 PIN이 맞지 않습니다. (" + fails + "회)";
+    }
+    $("sojePinInput").value = "";
+    try { $("sojePinInput").focus(); } catch (e){}
+  }
+  function unlock(openNow){
+    on = true;
+    document.body.classList.add("soje-admin");
+    if ($("sojeAdmBtn")) $("sojeAdmBtn").classList.add("on");
+    if (openNow) openPanel();
+  }
+  function lock(){
+    on = false;
+    try { sessionStorage.removeItem(ADM_SS); } catch (e){}
+    document.body.classList.remove("soje-admin");
+    if ($("sojeAdmBtn")) $("sojeAdmBtn").classList.remove("on");
+    try { if (window.USIM_SURVEY && window.USIM_SURVEY.purge) window.USIM_SURVEY.purge(); } catch (e) {}
+    closePanel();
+    document.body.style.overflow = "";
+  }
+  function init(){
+    if ($("sojeAdmBtn")) $("sojeAdmBtn").addEventListener("click", openPin);
+    if ($("sojeAdmClose")) $("sojeAdmClose").addEventListener("click", closePanel);
+    if ($("sojeAdmLock")) $("sojeAdmLock").addEventListener("click", lock);
+    if ($("sojePinX")) $("sojePinX").addEventListener("click", closePin);
+    if ($("sojePinCancel")) $("sojePinCancel").addEventListener("click", closePin);
+    if ($("sojePinOk")) $("sojePinOk").addEventListener("click", tryPin);
+    if ($("sojePinInput")) $("sojePinInput").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); tryPin(); } });
+    if ($("sojeAdmPinOv")) $("sojeAdmPinOv").addEventListener("click", function(e){ if (e.target === $("sojeAdmPinOv")) closePin(); });
+    if ($("sojeAdmOv")) $("sojeAdmOv").addEventListener("click", function(e){ if (e.target === $("sojeAdmOv")) closePanel(); });
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape") return;
+      if ($("sojeAdmPinOv") && !$("sojeAdmPinOv").hidden) closePin();
+      else if ($("sojeAdmOv") && !$("sojeAdmOv").hidden) closePanel();
+    });
+    /* 2026-12-27 — 푸터 브랜드·상호 문구 5회 연속 탭(2.5초 이내) → 관리자 PIN */
+    var taps = [], TAP_NEED = 5, TAP_MS = 2500;
+    function onTap(){
+      var t = Date.now();
+      taps.push(t);
+      taps = taps.filter(function(x){ return t - x <= TAP_MS; });
+      if (taps.length >= TAP_NEED){ taps = []; openPin(); }
+    }
+    var tgs = document.querySelectorAll("footer .fbrand, footer .fline");
+    for (var ti = 0; ti < tgs.length; ti++) tgs[ti].addEventListener("click", onTap);
+    var ses = false;
+    try { ses = sessionStorage.getItem(ADM_SS) === "1"; } catch (e){}
+    if (ses) unlock(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
 </script>
 </body>
