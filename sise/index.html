@@ -49,6 +49,7 @@ h1 em{font-style:normal;color:var(--gold)}
 .search{position:relative}
 .search input{width:100%;height:48px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;padding:0 44px 0 42px;font-size:16px;color:var(--ink);outline:none;-webkit-appearance:none}
 .search input:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(13,59,52,.12)}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px;pointer-events:none}
 .search .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#EFEADD;color:#5E6E69;width:30px;height:30px;border-radius:50%;font-size:15px;display:none}
 .search.has .clr{display:block}
@@ -67,7 +68,7 @@ h1 em{font-style:normal;color:var(--gold)}
 
 /* ── result bar ── */
 .resultbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px}
-.resultbar .cnt{font-size:14px;font-weight:800;color:var(--em)}
+.resultbar .cnt{font-size:14px;font-weight:800;color:var(--em);word-break:keep-all}
 .resultbar .cnt span{font-weight:600;color:var(--muted)}
 .resultbar select{height:36px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;padding:0 8px;font-size:13.5px;font-weight:700;color:var(--ink)}
 .note{font-size:12px;color:var(--muted);margin:0 0 12px;word-break:keep-all}
@@ -80,11 +81,17 @@ h1 em{font-style:normal;color:var(--gold)}
 .cardhead h2{margin:0;font-size:17px;font-weight:900;letter-spacing:-.02em;word-break:keep-all;flex:1 1 auto;line-height:1.3}
 .regionpill{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--em);background:#EAF1EE;border:1px solid #CFE0DA;border-radius:999px;padding:2px 8px;margin-top:2px;white-space:nowrap}
 .cardcnt{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:3px;white-space:nowrap}
+.cxflags{display:flex;flex-wrap:wrap;gap:5px;padding:0 14px 2px}
+.flag{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;white-space:nowrap;line-height:1.5}
+.flag.rental{background:#EAF1EE;color:var(--em);border:1px solid #CFE0DA}
+.flag.renew{background:#FBF3DA;color:#6B5410;border:1px solid #EBD9A2}
+.flag.renew b{font-weight:900;font-variant-numeric:tabular-nums}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 12px 4px}
 .kpi{background:#F7F3EA;border:1px solid #ECE4D2;border-radius:11px;padding:8px 8px 7px;min-width:0}
 .kpi .k{font-size:11px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:4px}
 .kpi .k i{display:inline-block;width:7px;height:7px;border-radius:2px;font-style:normal}
 .kpi .v{font-size:clamp(13.5px,2.9vw,16px);font-weight:900;color:var(--em);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.kpi .v small{display:block;font-size:10px;font-weight:700;color:var(--muted);line-height:1.15;margin-bottom:1px;letter-spacing:0}
 .kpi .d{font-size:10.5px;color:var(--muted);line-height:1.3;word-break:keep-all;font-variant-numeric:tabular-nums}
 .kpi.sale .k i{background:var(--sale)} .kpi.jeonse .k i{background:var(--jeonse)} .kpi.monthly .k i{background:var(--monthly)}
 .kpi.empty .v{color:#A9B4B0}
@@ -114,6 +121,7 @@ h1 em{font-style:normal;color:var(--gold)}
 .tbl td.s{font-weight:800}
 .tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
 .tag.sale{background:#0D3B34;color:#FFF3CF} .tag.jeonse{background:#F3E3B0;color:#5E4A05} .tag.monthly{background:#DCEBE6;color:#155045}
+.tag.k{background:#FCFAF3;color:#6B5B32;border:1px solid #DCCFAE;margin-right:0;margin-left:2px;font-weight:700}
 .deallist{max-height:none}
 .mini{display:block;width:100%;border:1.5px solid var(--line2);border-radius:10px;background:#fff;color:var(--em);font-weight:800;font-size:12.5px;padding:8px;margin-top:2px}
 .emptybox{text-align:center;padding:40px 16px;color:var(--muted);font-size:14.5px}
@@ -158,6 +166,7 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
       <span class="badge solid">국토교통부 실거래가 신고 기준</span>
       <span class="badge">매매 · 전세 · 월세</span>
       <span class="badge">여수시 전체 · 해제 신고 거래 제외</span>
+      <span class="badge">전세·월세 신규 / 갱신 구분</span>
     </div>
     <div class="hstats" id="hstats" aria-label="전체 거래 건수">
       <div class="hstat"><b id="hsSale">–</b><span>매매</span></div>
@@ -186,6 +195,13 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
       <button class="tab" data-type="monthly" aria-pressed="false">월세</button>
     </div>
 
+    <div class="rowlabel">계약구분 <span style="font-weight:600;letter-spacing:0">(전세·월세)</span></div>
+    <div class="chips" id="ctChips" role="group" aria-label="계약구분 선택">
+      <button class="chip" data-ct="all" aria-pressed="true">전체</button>
+      <button class="chip" data-ct="new" aria-pressed="false">신규만 <small id="ctNewN"></small></button>
+      <button class="chip" data-ct="renew" aria-pressed="false">갱신만 <small id="ctRenewN"></small></button>
+    </div>
+
     <div class="rowlabel">전용면적</div>
     <div class="chips" id="areaChips" role="group" aria-label="전용면적 선택">
       <button class="chip" data-area="all" aria-pressed="true">전체</button>
@@ -200,15 +216,16 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
   <div class="resultbar">
     <div class="cnt" id="cntLine">불러오는 중…</div>
     <select id="sort" aria-label="정렬">
+      <option value="sale" selected>매매 많은 순</option>
       <option value="deals">거래 많은 순</option>
       <option value="recent">최근 거래 순</option>
       <option value="name">이름순</option>
     </select>
   </div>
-  <p class="note">금액 단위는 만 원 · <b>매매</b>는 실거래 금액, <b>전세</b>는 보증금, <b>월세</b>는 보증금/월세입니다. 59㎡ 칩은 전용 70㎡ 미만, 84㎡ 칩은 70㎡ 이상~100㎡ 미만, 100㎡+ 칩은 100㎡ 이상입니다.</p>
+  <p class="note">금액 단위는 만 원 · <b>매매</b>=실거래 금액, <b>전세</b>=보증금, <b>월세</b>=보증금/월세 · 59㎡=전용 70㎡ 미만, 84㎡=70㎡ 이상~100㎡ 미만, 100㎡+=100㎡ 이상. <b>계약구분(신규·갱신)</b>은 국토교통부 전월세 자료에만 있습니다. <b>임대단지</b> 배지는 부영·사랑으로부영·행복주택 등 임대 브랜드 단지, <b>갱신 N%</b>는 기간 내 전세·월세 신규·갱신 중 갱신 비율입니다.</p>
 
   <section id="cards" aria-live="polite"></section>
-  <div class="emptybox" id="empty" hidden><b>조건에 맞는 거래가 없어요</b>검색어나 지역·거래유형·면적 칩을 바꿔 보세요.</div>
+  <div class="emptybox" id="empty" hidden><b>조건에 맞는 거래가 없어요</b>검색어나 지역·거래유형·계약구분·면적 칩을 바꿔 보세요.</div>
   <button class="loadmore" id="moreBtn" type="button" hidden>더 보기</button>
 </main>
 
@@ -219,6 +236,7 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
       <div id="srcNotice"><b>출처: 국토교통부 실거래가 공개시스템 (여수시 법정동코드 46130) · 신고 시차로 최신 계약이 일부 늦게 반영될 수 있습니다.</b></div>
       <div id="srcBasis">기준일 2026-12-28 · 조회 계약일 2026-07-01 ~ 2026-12-28 (자료 최종 계약일 2026-12-24)</div>
       <div style="margin-top:6px">주택 매매 거래는 계약일부터 30일 이내 신고 의무가 있어 최근 1개월 계약분은 일부가 아직 반영되지 않았을 수 있습니다. 해제(취소) 신고된 매매 거래는 시세 왜곡을 막기 위해 제외했습니다.</div>
+      <div style="margin-top:6px">전세·월세의 <b>계약구분(신규·갱신)</b>은 국토교통부 전월세 실거래가 원자료의 계약구분 컬럼을 그대로 반영했습니다. 원자료에 구분이 없는 계약은 신규·갱신 필터에서 제외됩니다.</div>
       <div style="margin-top:6px">이 자료는 국토교통부 공개 데이터를 계약일 기준으로 정리한 <b>참고용 시세</b>이며, 개별 매물의 호가·거래 조건이 아닙니다. 법적 효력이 없습니다. 투자 판단과 계약의 책임은 이용자에게 있습니다.</div>
     </div>
 
@@ -241,11 +259,12 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
   var $ = function(s, r){ return (r||document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
-  var state = { q:"", region:"", type:"all", area:"all", sort:"deals", limit:24 };
-  var D = null, cxById = {}, regionLabelByKey = {};
+  var state = { q:"", region:"", type:"all", ct:"all", area:"all", sort:"sale", limit:24 };
+  var D = null, cxById = {}, regionLabelByKey = {}, cxRent = {};
   var openCards = {}, dealLimits = {};
   var TYPE_LABEL = { sale:"매매", jeonse:"전세", monthly:"월세" };
   var TYPE_NAME = { all:"전체", sale:"매매", jeonse:"전세", monthly:"월세" };
+  var CT_NAME = { all:"전체", "new":"신규", renew:"갱신" };
   var AREA_LABEL = { all:"전체", "59":"59㎡형", "84":"84㎡형", "100":"100㎡+" };
 
   function nfmt(n){ return (n==null? "–" : Number(n).toLocaleString("ko-KR")); }
@@ -288,6 +307,7 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
     for(var i=0;i<D.deals.length;i++){
       var d = D.deals[i];
       if(!matchType(d.t)) continue;
+      if(state.ct !== "all" && (d.t === "sale" || d.k !== state.ct)) continue;
       if(!matchArea(d.a)) continue;
       var cx = cxById[d.c];
       if(!cx) continue;
@@ -383,7 +403,7 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
       var s = latestDeal(list, "sale"), j = latestDeal(list, "jeonse"), m = latestDeal(list, "monthly");
       return kpiHtml("sale","매매", s ? amt(s.p) : "거래 없음", s ? dealSub(s) : "", !s) +
              kpiHtml("jeonse","전세", j ? amt(j.p) : "거래 없음", j ? dealSub(j) : "", !j) +
-             kpiHtml("monthly","월세", m ? ("보증금 " + amt(m.p)) : "거래 없음", m ? ("월 " + nfmt(m.r) + "만 · " + dealSub(m)) : "", !m);
+             kpiHtml("monthly","월세", m ? ("<small>보증금</small>" + amt(m.p)) : "거래 없음", m ? ("월 " + nfmt(m.r) + "만 · " + dealSub(m)) : "", !m);
     }
     var tt = state.type;
     var latest = latestDeal(list, tt);
@@ -422,7 +442,7 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
     h += '<table class="tbl"><thead><tr><th>계약일</th><th>유형</th><th>전용</th><th>층</th><th>금액(만 원)</th></tr></thead><tbody>';
     for(var k=0;k<show.length;k++){
       var d = show[k];
-      h += '<tr><td>'+d.d+'</td><td style="text-align:left"><span class="tag '+d.t+'">'+TYPE_LABEL[d.t]+'</span></td><td>'+d.a.toFixed(2)+'㎡</td><td>'+(d.f!=null? d.f : "–")+'</td><td class="s">'+(d.t==="monthly" ? (nfmt(d.p)+" / "+nfmt(d.r)) : nfmt(d.p))+'</td></tr>';
+      h += '<tr><td>'+d.d+'</td><td style="text-align:left"><span class="tag '+d.t+'">'+TYPE_LABEL[d.t]+'</span>'+(d.k ? '<span class="tag k">'+(d.k==="new"?"신규":"갱신")+'</span>' : '')+'</td><td>'+d.a.toFixed(2)+'㎡</td><td>'+(d.f!=null? d.f : "–")+'</td><td class="s">'+(d.t==="monthly" ? (nfmt(d.p)+" / "+nfmt(d.r)) : nfmt(d.p))+'</td></tr>';
     }
     h += '</tbody></table>';
     if(deals.length > lim){
@@ -431,11 +451,24 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
     return h;
   }
 
+  function isRentalBrand(name){ return /부영|사랑으로|행복주택/.test(name); }
+  function cxFlagsHtml(cx){
+    var s = cxRent[cx.id]; if(!s) return "";
+    var k = s.renew + s.nw; if(k < 10) return "";
+    var pct = Math.round(s.renew / k * 100);
+    var rental = isRentalBrand(cx.name);
+    var h = "";
+    if(rental) h += '<span class="flag rental" title="부영·사랑으로부영·행복주택 등 임대 브랜드 단지">임대단지</span>';
+    if(rental || pct >= 70) h += '<span class="flag renew" title="기간 내 전월세 계약구분 기준 · 갱신 '+s.renew+'건 / 신규 '+s.nw+'건">갱신 <b>'+pct+'%</b></span>';
+    return h;
+  }
   function cardHtml(cx, list){
     var tt = trendType(list);
     var isOpen = !!openCards[cx.id];
     var h = '<article class="card'+(isOpen?' open':'')+'" data-cid="'+cx.id+'">';
     h += '<div class="cardhead"><h2>'+esc(cx.name)+'</h2><span class="regionpill">'+esc(regionLabelByKey[cx.region]||cx.region)+'</span><span class="cardcnt">'+list.length+'건</span></div>';
+    var fl = cxFlagsHtml(cx);
+    if(fl) h += '<div class="cxflags">'+fl+'</div>';
     h += '<div class="kpis">'+kpisFor(list)+'</div>';
     h += '<div class="trendwrap"><div class="trendtitle"><span>' + trendTitle(tt) + '</span><span>2026.07 ~ 12 · 만 원</span></div>' + trendSvg(list, tt) + '</div>';
     h += '<button class="toggle" type="button" data-toggle="'+cx.id+'" aria-expanded="'+(isOpen?'true':'false')+'">'+(isOpen?'상세 접기':'월별 추이표 · 거래 내역 보기')+' <span class="arr">▼</span></button>';
@@ -449,6 +482,7 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
   function sortComplexes(arr){
     if(state.sort === "name") return arr.sort(function(a,b){ return a.cx.name.localeCompare(b.cx.name, "ko"); });
     if(state.sort === "recent") return arr.sort(function(a,b){ return a.latest < b.latest ? 1 : a.latest > b.latest ? -1 : b.list.length - a.list.length; });
+    if(state.sort === "sale") return arr.sort(function(a,b){ return (b.saleCount - a.saleCount) || (b.list.length - a.list.length) || (a.latest < b.latest ? 1 : -1); });
     return arr.sort(function(a,b){ return b.list.length - a.list.length || (a.latest < b.latest ? 1 : -1); });
   }
 
@@ -476,12 +510,13 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
     for(var cid in byCx){
       var list = byCx[cid], cx = cxById[cid];
       var latest = list.reduce(function(a,d){ return d.d > a ? d.d : a; }, "");
-      arr.push({ cx: cx, list: list, latest: latest });
+      var saleN = 0; for(var j=0;j<list.length;j++){ if(list[j].t === "sale") saleN++; }
+      arr.push({ cx: cx, list: list, latest: latest, saleCount: saleN });
     }
     sortComplexes(arr);
     var totalDeals = 0; for(var i=0;i<arr.length;i++) totalDeals += arr[i].list.length;
 
-    $("#cntLine").innerHTML = '<b>'+arr.length.toLocaleString("ko-KR")+'곳</b> <span>· 거래 '+nfmt(totalDeals)+'건 · '+TYPE_NAME[state.type]+' · '+AREA_LABEL[state.area]+(state.region? ' · '+esc(regionLabelByKey[state.region]||state.region):'')+(state.q? ' · "'+esc(state.q)+'"':'')+'</span>';
+    $("#cntLine").innerHTML = '<b>'+arr.length.toLocaleString("ko-KR")+'곳</b> <span>· 거래 '+nfmt(totalDeals)+'건 · '+TYPE_NAME[state.type]+(state.ct!=="all" ? ' · '+CT_NAME[state.ct]+'만' : '')+' · '+AREA_LABEL[state.area]+(state.region? ' · '+esc(regionLabelByKey[state.region]||state.region):'')+(state.q? ' · "'+esc(state.q)+'"':'')+'</span>';
 
     var page = arr.slice(0, state.limit);
     var html = "";
@@ -525,6 +560,15 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
       var b = e.target.closest("[data-type]"); if(!b) return;
       state.type = b.getAttribute("data-type"); state.limit = 24;
       $$("#typeTabs [data-type]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      if(state.type === "sale" && state.ct !== "all"){ state.ct = "all"; setPressed("#ctChips", "ct", "all"); }
+      render();
+    });
+
+    $("#ctChips").addEventListener("click", function(e){
+      var b = e.target.closest("[data-ct]"); if(!b) return;
+      state.ct = b.getAttribute("data-ct"); state.limit = 24;
+      if(state.ct !== "all" && state.type === "sale"){ state.type = "all"; setPressed("#typeTabs", "type", "all"); }
+      $$("#ctChips [data-ct]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       render();
     });
 
@@ -559,14 +603,26 @@ footer h3{color:var(--gold-l);font-size:14px;margin:0 0 8px}
         D.complexes.forEach(function(c){ cxById[c.id] = c; });
         D.regions.forEach(function(r){ regionLabelByKey[r.key] = r.label; });
 
+        cxRent = {};
+        D.deals.forEach(function(d){
+          if(d.k !== "new" && d.k !== "renew") return;
+          var o = cxRent[d.c] || (cxRent[d.c] = { renew:0, nw:0 });
+          if(d.k === "renew") o.renew++; else o.nw++;
+        });
+        var cc = D.counts || {};
+        var nN = $("#ctNewN"), nR = $("#ctRenewN");
+        if(nN) nN.textContent = nfmt(cc.contract_new || 0);
+        if(nR) nR.textContent = nfmt(cc.contract_renew || 0);
+
         var per = D.period || {};
         $("#heroSub").innerHTML = "국토교통부 실거래가 신고 기준 · <b>" + per.from + " ~ " + per.to + "</b> 계약분 · 기준일 <b>" + D.basis_date + "</b>";
         $("#srcNotice").innerHTML = "<b>" + esc(D.source_notice) + "</b>";
-        $("#srcBasis").textContent = "기준일 " + D.basis_date + " · 조회 계약일 " + per.from + " ~ " + per.to + " (자료 최종 계약일 " + (per.data_through || per.to) + ") · 해제 신고 매매 " + nfmt(D.counts.excluded_cancelled_sale) + "건 제외";
+        $("#srcBasis").textContent = "기준일 " + D.basis_date + " · 조회 계약일 " + per.from + " ~ " + per.to + " (자료 최종 계약일 " + (per.data_through || per.to) + ") · 해제 신고 매매 " + nfmt(D.counts.excluded_cancelled_sale) + "건 제외 · 전월세 신규 " + nfmt(cc.contract_new || 0) + "건 · 갱신 " + nfmt(cc.contract_renew || 0) + "건";
 
         renderChips();
         bind();
         setPressed("#typeTabs", "type", state.type);
+        setPressed("#ctChips", "ct", state.ct);
         setPressed("#areaChips", "area", state.area);
         render();
       })
