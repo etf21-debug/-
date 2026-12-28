@@ -2510,3 +2510,14 @@ body[data-subject="const"] #predList .pred-card[data-cat="constitution"]{opacity
 .foot-link:hover{background:var(--gold-bg);border-color:var(--gold)}
 .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 html[data-theme="dark"]{color-scheme:light}
+
+/* ══════════ 📱 하단 6칸 고정 바 (2026-12-28) — /pass/ 기준 원본(디자인·높이·색·활성 표시·safe-area) 그대로 재사용 ══════════ */
+:root{--pbnav-h:64px}
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:820px;z-index:44;background:rgba(8,41,35,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(212,175,55,.38);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.bottom-nav .nav-btn{text-decoration:none;border:0;background:none;color:#A9C2BA;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit;font-size:10.5px;font-weight:800;line-height:1.2;cursor:pointer;border-radius:12px;min-height:50px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.bottom-nav .nav-btn .nic{font-size:17px;line-height:1.1}
+.bottom-nav .nav-btn.on{color:var(--gold)}
+.bottom-nav .nav-btn.on .nic{filter:drop-shadow(0 0 6px rgba(212,175,55,.3))}
+.bottom-nav .nav-btn:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+@media (max-width:360px){.bottom-nav .nav-btn{font-size:9.5px;padding-left:0;padding-right:0}.bottom-nav .nav-btn .nic{font-size:16px}}
+body{padding-bottom:calc(var(--pbnav-h) + 24px + env(safe-area-inset-bottom,0px))}
