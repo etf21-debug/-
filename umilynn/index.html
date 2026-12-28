@@ -2108,6 +2108,18 @@ body.rs-typing .umi-ai-fab{opacity:0 !important;visibility:hidden !important;poi
 .bo-disc{margin:0;padding:10px 11px;border-radius:11px;background:#FFF4EF;border:1px solid #EDC9BE;font-size:10.6px;font-weight:700;color:#7A4A3C;line-height:1.58;word-break:keep-all}
 .bo-disc b{display:block;margin-bottom:2px;font-size:11.2px;font-weight:900;color:#8A3524}
 .bo-src{margin:0;font-size:10px;font-weight:700;color:#8A8477;line-height:1.55;text-align:center}
+
+/* 🎬 유옥 팀장 5분 해설 영상 — #booyoungModal 인앱 유튜브 플레이어 (BOOYOUNG VIDEO:START · 2026-12-29) */
+.bo-vid{position:relative;overflow:hidden;border:2px solid #D4AF37;border-radius:16px;padding:10px 10px 11px;background:radial-gradient(300px 150px at 100% 0%,rgba(212,175,55,.36),transparent 70%),linear-gradient(150deg,#0B3D2E 0%,#0D4437 52%,#06211C 100%);box-shadow:0 16px 34px -16px rgba(8,41,35,.8);color:#F4E7C2}
+.bo-vid::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,#FBEAAD,#D4AF37 55%,#A9822C)}
+.bo-vid-h{margin:4px 0 9px;font-size:15px;font-weight:900;letter-spacing:-.035em;line-height:1.32;color:#FFF6DC;word-break:keep-all;text-align:center}
+.bo-vid-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1.5px solid rgba(212,175,55,.7);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 12px 22px -14px #000}
+.bo-vid-frame iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+.bo-vid-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px;padding:0 2px}
+.bo-vid-meta{font-size:10.8px;font-weight:800;color:#D9C58B;letter-spacing:-.02em;line-height:1.4}
+.bo-vid-link{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:36px;padding:7px 13px;border-radius:999px;background:linear-gradient(145deg,#FBEAAD,#E3C25A 58%,#D4AF37);border:1px solid #B8962B;color:#082923;font-size:12px;font-weight:900;letter-spacing:-.02em;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 10px 20px -12px rgba(0,0,0,.7)}
+.bo-vid-link:active{transform:translateY(1px)}
+@media(min-width:560px){.bo-vid{padding:14px 14px 13px}.bo-vid-h{font-size:17px}.bo-vid-meta{font-size:11.6px}}
 </style>
 
 </head>
@@ -13854,6 +13866,19 @@ body.umi-admin .uadm-badge{display:inline-flex}
     </div>
     <div class="bo-mbody">
 
+      <!-- ══════════ 🎬 유옥 팀장 5분 해설 영상 — 인앱 유튜브 플레이어 (BOOYOUNG VIDEO:START · 2026-12-29)
+           · videoId m1RfCpYv2R8 (@etf21TV 공개 · 5분 8초) · 모달을 처음 열 때 iframe src를 연결한다(초기 로딩 0) ══════════ -->
+      <section class="bo-vid" aria-labelledby="boVidH">
+        <h3 class="bo-vid-h" id="boVidH">🎬 유옥 팀장 5분 해설 영상 — 시세차익, 누가 가져가는가?</h3>
+        <div class="bo-vid-frame">
+          <iframe id="booyoungVideoFrame" data-src="https://www.youtube-nocookie.com/embed/m1RfCpYv2R8?rel=0" title="웅천부영 분양전환 시세차익 누가 가져가는가｜일반분양 vs 공공임대 비교 · 중흥 우미린 갈아타기 (유옥 팀장)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="bo-vid-foot">
+          <span class="bo-vid-meta">5분 8초 · 유튜브 왕교수 주식재테크TV</span>
+          <a class="bo-vid-link" href="https://www.youtube.com/watch?v=m1RfCpYv2R8" target="_blank" rel="noopener">유튜브에서 크게 보기 ↗</a>
+        </div>
+      </section>
+
       <section class="bo-sec" aria-labelledby="boH1">
         <h3 class="bo-h" id="boH1"><span class="n">1</span> 여수 부영 실제 분양전환가 추이 <small>전용 84㎡ · 언론·시의회 기록</small></h3>
         <div class="bo-clist">
@@ -13984,6 +14009,13 @@ body.umi-admin .uadm-badge{display:inline-flex}
   var banner = document.getElementById("booyoungBanner");
   var closeBtn = document.getElementById("booyoungClose");
   var lastFocus = null;
+  var vidFrame = document.getElementById("booyoungVideoFrame");
+  function loadVideo(){
+    if (vidFrame && !vidFrame.getAttribute("src")) {
+      var vsrc = vidFrame.getAttribute("data-src");
+      if (vsrc) vidFrame.setAttribute("src", vsrc);
+    }
+  }
   function isOpen(){ return !ov.hidden; }
   function setHash(on){
     try{
@@ -13999,6 +14031,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
     ov.hidden = false;
     document.body.style.overflow = "hidden";
     setHash(true);
+    loadVideo();
     if (closeBtn) setTimeout(function(){ try{ closeBtn.focus({preventScroll:true}); }catch(e){} }, 30);
   }
   function close(){
