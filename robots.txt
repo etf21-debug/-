@@ -1,5 +1,5 @@
-# wangpro.kr robots.txt — 검색 개방 A안 적용 (2026-12-20) · 복리연구소·장미앱 추가 개방 (2026-12-22)
-# 공개(검색 허용): / (왕365 대문) · /umilynn/ (우미린 분양) · /privacy.html · /pass/ · /pass/mnemonics.html · /119/ · /shop/ · /hakwon119/ · /bohum119/ · /trash119/ · /etf21/ · /jangmi/
+# wangpro.kr robots.txt — 검색 개방 A안 적용 (2026-12-20) · 복리연구소·장미앱 추가 개방 (2026-12-22) · AI 검색(GEO) 크롤러 허용 (2026-12-28)
+# 공개(검색 허용): / (왕365 대문) · /umilynn/ (우미린 분양) · /soje/ · /bojo/ (지원금 안심 365) · /privacy.html · /pass/ · /pass/mnemonics.html · /119/ · /shop/ · /hakwon119/ · /bohum119/ · /trash119/ · /etf21/ · /jangmi/ · /kofia/ · /sonhae/ · /gosi7/ · /llms.txt · /sitemap.xml
 # 비공개(12-17 보안 방침 유지 — 크롤링 차단): 중개사·분양·운세·업종 앱
 
 User-agent: *
@@ -34,8 +34,52 @@ Disallow: /promo/
 Disallow: /sample/
 Disallow: /together/
 Disallow: /scripts/
-
-# 2026-12-24 보안 강화: 내 기기 전용 시험 관리 페이지 — 색인 차단(noindex 메타와 이중 차단)
 Disallow: /hakwon119/exam.html
+
+# 2026-12-28 AI 검색(GEO) 크롤러 허용 — 공개 페이지만 수집·인용 가능, 비공개 경로 차단 규칙은 위와 동일
+# (robots.txt 규칙상 개별 User-agent 그룹이 있으면 '*' 규칙 대신 그 그룹이 적용되므로 Disallow 목록을 그대로 반복합니다.
+#  머리말 우선(first-match) 파서에서도 비공개 경로가 막히도록 Disallow 를 먼저, Allow: / 를 마지막에 둡니다.)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+Disallow: /24/
+Disallow: /kakao/
+Disallow: /lee/
+Disallow: /yeoun/
+Disallow: /singi/
+Disallow: /goldrich/
+Disallow: /songhyun/
+Disallow: /hosu/
+Disallow: /hwang/
+Disallow: /park/
+Disallow: /daangn/
+Disallow: /guard/
+Disallow: /beommu/
+Disallow: /stock-fortune/
+Disallow: /juyeok/
+Disallow: /tojeong/
+Disallow: /tarot/
+Disallow: /mbti/
+Disallow: /zodiac/
+Disallow: /clinic/
+Disallow: /tutor/
+Disallow: /auto/
+Disallow: /tax/
+Disallow: /insure/
+Disallow: /interior/
+Disallow: /solar/
+Disallow: /deck/
+Disallow: /promo/
+Disallow: /sample/
+Disallow: /together/
+Disallow: /scripts/
+Disallow: /hakwon119/exam.html
+Allow: /
 
 Sitemap: https://wangpro.kr/sitemap.xml
