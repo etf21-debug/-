@@ -2697,6 +2697,7 @@
     applyCertLabels(c);
     applyQuickLabels(c);
     applyFundVideoVisibility(c);
+    applyInvmgrVideoVisibility(c);
 
     if (c && examSelectByKey) examSelectByKey(c.key);
 
@@ -3319,6 +3320,150 @@
   }
 
   /* =====================================================================
+     ⑬ 🎬 3호 투자자산운용사 동영상 강의 배너·인앱 강의실 (2026-12-29)
+        · 전체 보기 · 투운사(cim) 독립 학습 모드에서만 표시 (펀드·증권·파생 모드에서는 숨김)
+        · 유튜브 공개 완료: 요약 1강 W4wcY8Zkz2s (11:58) · 요약 2강 aRQSXuQ26Eo (11:57) → 클릭 즉시 인앱 재생
+        · 실전모의고사 100문항 전수: 제1회 EP01~05 · 제2회 EP06~10 유튜브 업로드 예정(완강 1시간 39분) · 제3회 EP11~ 제작 진행 중
+        · 다음 강 공개 시 아래 INVMGR_LECTURES 의 id 한 줄을 채우면 '▶ 바로 보기'가 켜진다
+        · 편성 근거: reports/inv_mgr_lecture_series_plan_2026-12-28.md · reports/invmgr_mock_full100_plan_2026-12-29.md
+     ===================================================================== */
+  var INVMGR_LECTURES = [
+    { ep: 1, code: 'C-01A~C-02D', dur: '11:58', title: '금융상품 4유형·집합투자기구 6종 — 금융상품 및 세제 UNIT 01~02', id: 'W4wcY8Zkz2s', teacher: '3D 금융 멘토 · 투자자산운용사 이론·법규·세제' },
+    { ep: 2, code: 'C-03A~C-03E', dur: '11:57', title: '집합투자기구의 기관·기준가격·환매·보수 — 금융상품 및 세제 UNIT 03', id: 'aRQSXuQ26Eo', teacher: '안교성 님 · 투자자산운용사 계산문제 전담' }
+  ];
+  /* 실전모의고사 100문항 전수 편성 — 아직 유튜브 업로드 전(id 없음) → 상태 표시만 */
+  var INVMGR_MOCK_ROUNDS = [
+    { round: '제1회', badge: '1회', eps: 'EP01~05', time: '완강 1시간 39분', state: 'upcoming', stateTxt: '유튜브 업로드 예정' },
+    { round: '제2회', badge: '2회', eps: 'EP06~10', time: '완강 1시간 39분', state: 'upcoming', stateTxt: '유튜브 업로드 예정' },
+    { round: '제3회', badge: '3회', eps: 'EP11~', time: '', state: 'prep', stateTxt: '제작 진행 중' }
+  ];
+  var invmgrLectureNow = -1;   /* 투운사 인앱 강의실 모달에 열려 있는 강의 인덱스(0-based) */
+  function invmgrEmbed(L) { return 'https://www.youtube-nocookie.com/embed/' + L.id + '?rel=0&cc_load_policy=0&modestbranding=1&playsinline=1'; }
+  function renderInvmgrVideo() {
+    var sec = $('invmgrVideoBanner'); if (!sec) return;
+    /* 대표 CTA · 썸네일 = 요약 1강 → 인앱 강의실 모달 */
+    if (INVMGR_LECTURES.length) {
+      var L0 = INVMGR_LECTURES[0];
+      var cta = $('ivbanCta');
+      if (cta) cta.innerHTML = '<span aria-hidden="true">▶</span> 요약 ' + esc(L0.ep) + '강 바로 보기 <small>' + esc(L0.code) + ' · ' + esc(L0.dur) + '</small>';
+    }
+    var line = $('ivbanLine');
+    if (line) line.textContent = '요약 1~2강 공개 · 요약 3~16강 제작 예정 · 실전모의고사 100문항 전수 제1회~2회(EP01~EP10) 유튜브 업로드 예정 · 제3회(EP11~) 제작 진행 중';
+    /* 펼침 패널 — 요약 1~2강(바로 보기) + 요약 3~16강 + 실전모의고사 100문항 전수 제1~3회 */
+    var list = $('ivbanList');
+    if (list) {
+      var h = '';
+      for (var i = 0; i < INVMGR_LECTURES.length; i++) {
+        var L = INVMGR_LECTURES[i];
+        h += '<li class="fvban-row is-ready">'
+          + '<span class="fvban-ep">요약 ' + esc(L.ep) + '강</span>'
+          + '<span class="fvban-tx2"><b class="fvban-rng">' + esc(L.code) + (L.dur ? ' <small>· ' + esc(L.dur) + '</small>' : '') + '</b>'
+          + '<small class="fvban-part">' + esc(L.title) + (L.teacher ? ' · ' + esc(L.teacher) : '') + '</small></span>'
+          + (L.id ? '<button type="button" class="fvban-go" data-iv-ep="' + esc(L.ep) + '">▶ 바로 보기</button>' : '<span class="fvban-state is-prep">제작 예정</span>')
+          + '</li>';
+      }
+      h += '<li class="fvban-row is-soon">'
+        + '<span class="fvban-ep">요약</span>'
+        + '<span class="fvban-tx2"><b class="fvban-rng">3강~16강 <small>· C-04A~C-48</small></b>'
+        + '<small class="fvban-part">금융소득세·양도세·절세계좌·법규·거시·포트폴리오·주식·채권·파생·리스크</small></span>'
+        + '<span class="fvban-state is-prep">제작 예정</span></li>';
+      for (var j = 0; j < INVMGR_MOCK_ROUNDS.length; j++) {
+        var R = INVMGR_MOCK_ROUNDS[j];
+        h += '<li class="fvban-row is-' + esc(R.state) + '">'
+          + '<span class="fvban-ep">' + esc(R.badge) + '</span>'
+          + '<span class="fvban-tx2"><b class="fvban-rng">100문항 전수 ' + esc(R.eps) + (R.time ? ' <small>· ' + esc(R.time) + '</small>' : '') + '</b>'
+          + '<small class="fvban-part">' + esc(R.round) + ' 1~100번 전 문항 풀이 · ' + esc(R.stateTxt) + '</small></span>'
+          + '<span class="fvban-state' + (R.state === 'prep' ? ' is-prep' : '') + '">' + esc(R.stateTxt) + '</span></li>';
+      }
+      list.innerHTML = h;
+    }
+  }
+  function applyInvmgrVideoVisibility(c) {
+    var sec = $('invmgrVideoBanner'); if (!sec) return;
+    /* 전체 보기(null) · 투운사(cim) 모드만 표시 — 펀드·증권·파생 모드에서는 숨김 */
+    sec.hidden = !!(c && c.key !== 'cim');
+  }
+  /* 🎬 투운사 인앱 강의실 모달 — youtube-nocookie.com/embed/{id}?rel=0&cc_load_policy=0&modestbranding=1&playsinline=1 · 이전/다음 강 · 실전모의고사 */
+  function openInvmgrLecture(ep) {
+    var modal = $('ivlModal'); if (!modal) return;
+    var idx = -1;
+    for (var i = 0; i < INVMGR_LECTURES.length; i++) if (INVMGR_LECTURES[i].ep === ep) { idx = i; break; }
+    if (idx < 0) return;
+    var L = INVMGR_LECTURES[idx];
+    if (!L.id) return;
+    invmgrLectureNow = idx;
+    var frame = $('ivlFrame');
+    if (frame) {
+      frame.src = invmgrEmbed(L);
+      frame.setAttribute('title', '3호 투자자산운용사 동영상 강의 요약 ' + L.ep + '강 ' + L.code + ' — ' + L.title);
+    }
+    if ($('ivlEp')) $('ivlEp').textContent = '요약 ' + L.ep + '강';
+    if ($('ivlTitle')) $('ivlTitle').textContent = '요약 ' + L.ep + '강 ' + L.code + ' — ' + L.title;
+    if ($('ivlCode')) $('ivlCode').textContent = L.code;
+    if ($('ivlDur')) { $('ivlDur').textContent = L.dur || ''; $('ivlDur').hidden = !L.dur; }
+    if ($('ivlTeacher')) $('ivlTeacher').textContent = L.teacher || '';
+    var prev = $('ivlPrev'), next = $('ivlNext');
+    if (prev) {
+      prev.disabled = idx <= 0;
+      prev.setAttribute('data-iv-ep', idx > 0 ? INVMGR_LECTURES[idx - 1].ep : '');
+    }
+    if (next) {
+      next.disabled = idx >= INVMGR_LECTURES.length - 1;
+      next.setAttribute('data-iv-ep', idx < INVMGR_LECTURES.length - 1 ? INVMGR_LECTURES[idx + 1].ep : '');
+    }
+    modal.hidden = false;
+    document.body.classList.add('fvl-open');
+    var x = $('ivlClose'); if (x) x.focus();
+  }
+  function closeInvmgrLecture() {
+    var modal = $('ivlModal'); if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    var frame = $('ivlFrame'); if (frame) frame.removeAttribute('src');
+    document.body.classList.remove('fvl-open');
+    invmgrLectureNow = -1;
+    var cta = $('ivbanCta'); if (cta && $('invmgrVideoBanner') && !$('invmgrVideoBanner').hidden) cta.focus();
+  }
+  function initInvmgrVideo() {
+    var sec = $('invmgrVideoBanner'); if (!sec) return;
+    renderInvmgrVideo();
+    applyInvmgrVideoVisibility(certMode ? CERT[certMode] : null);
+    var more = $('ivbanMore'), list = $('ivbanList');
+    if (more && list) {
+      more.addEventListener('click', function () {
+        var open = list.hidden;
+        list.hidden = !open;
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+    /* 배너 CTA · 썸네일 · 강별 버튼 → 인앱 강의실 모달 */
+    sec.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-iv-ep]') : null;
+      if (!t) return;
+      var ep = parseInt(t.getAttribute('data-iv-ep'), 10);
+      if (!ep) return;
+      openInvmgrLecture(ep);
+    });
+    var modal = $('ivlModal');
+    if (modal) {
+      if ($('ivlClose')) $('ivlClose').addEventListener('click', closeInvmgrLecture);
+      if ($('ivlOv')) $('ivlOv').addEventListener('click', closeInvmgrLecture);
+      if ($('ivlPrev')) $('ivlPrev').addEventListener('click', function () {
+        var ep = parseInt(this.getAttribute('data-iv-ep'), 10); if (ep) openInvmgrLecture(ep);
+      });
+      if ($('ivlNext')) $('ivlNext').addEventListener('click', function () {
+        var ep = parseInt(this.getAttribute('data-iv-ep'), 10); if (ep) openInvmgrLecture(ep);
+      });
+      if ($('ivlExam')) $('ivlExam').addEventListener('click', function () {
+        closeInvmgrLecture();
+        if (typeof openView === 'function') openView('exam', { push: true });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeInvmgrLecture();
+      });
+    }
+  }
+
+  /* =====================================================================
      🎧 음성 해설 바로 듣기 (공용 모듈 voice-explain.js · 완전 무료)
         — 문제풀이 · 무료 암기노트 400선 해설 · 오답·복습 모아보기(#blankList) 전체 카드
      ===================================================================== */
@@ -3368,6 +3513,7 @@
     initCopyButtons();
     initHomeViews();
     initFundVideo();
+    initInvmgrVideo();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
