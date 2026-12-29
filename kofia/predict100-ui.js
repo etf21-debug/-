@@ -4,19 +4,19 @@
  * · 데이터: predict100.js (window.KOFIA_PREDICT100 · 자체 제작 100문항)
  * · 기능: 자격증 필터(전체 100 · 투운사 55 · 펀드 15 · 증권 15 · 파생 15) ·
  *         내 포인트(P) · 연속 정답 콤보(🔥) · 오늘의 3문제 미션(0/3) · 등급 배지 ·
- *         출제 유력도 % + 👍/👎 투표(localStorage 집계 반영) ·
+ *         출제 유력도 % + 👍/👎 투표(0표 시작 · localStorage 내 투표만 집계 · userBase 0) ·
  *         50P/100P/200P 걸고 4지선다 즉시 풀이 → 즉시 채점 · 한 줄 해설 · 약점 코드 [C-XX] ·
  *         3연속 +50P / 5연속 +100P 콤보 보너스 · 📤 내 예측 성적표 공유(복사) ·
  *         하단 CTA(무료 3분 진단기 · 계산 공식 1장 PDF · 인프런 투운사 595쪽 합본 34,900원)
  * · 100% 무료 학습 포인트(P) 전용 — 현금화·환전·유료 충전·현물 경품 연동 0건
- * · localStorage 'kofia.p100.v1' (이 브라우저에만 저장) · 외부 전송 0 · 주관식 입력란 없음
+ * · localStorage 'kofia.p100.v2' (이 브라우저에만 저장) · 외부 전송 0 · 주관식 입력란 없음
  */
 (function () {
   'use strict';
   var D = window.KOFIA_PREDICT100;
   if (!D || !D.items || !D.items.length) return;
 
-  var KEY = 'kofia.p100.v1';
+  var KEY = 'kofia.p100.v2';
   var DEFAULT_POINTS = 1000;
   var STAKES = [50, 100, 200];
   var TIERS = [
@@ -52,7 +52,7 @@
   /* ── 상태 ── */
   function freshState() {
     return {
-      v: 1, points: DEFAULT_POINTS, solved: {}, votes: {},
+      v: 2, points: DEFAULT_POINTS, solved: {}, votes: {},
       streak: 0, best: 0, stake: 50,
       today: { d: kstToday(), ids: [], rewarded: false },
       filter: 'all', pos: 0
@@ -61,7 +61,7 @@
   function loadState() {
     var s = null;
     try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { s = null; }
-    if (!s || typeof s !== 'object' || s.v !== 1) return freshState();
+    if (!s || typeof s !== 'object' || s.v !== 2) return freshState();
     var f = freshState();
     s.points = (typeof s.points === 'number' && isFinite(s.points)) ? Math.max(0, Math.floor(s.points)) : f.points;
     if (!s.solved || typeof s.solved !== 'object') s.solved = {};
@@ -127,12 +127,10 @@
     else if (v === -1) p = p - Math.max(1, Math.round(q.prob * 0.12));
     return Math.max(5, Math.min(99, p));
   }
+  /* ── 표 집계: 0표 시작 · 이 브라우저에서 내가 누른 투표만 ±1 (허위 참여자 수 0 · userBase 0) ── */
   function voteCounts(q) {
     var v = state.votes[q.id] || 0;
-    return {
-      up: Math.round(q.prob * 0.4) + (v === 1 ? 1 : 0),
-      down: Math.round((100 - q.prob) * 0.4) + (v === -1 ? 1 : 0)
-    };
+    return { up: v === 1 ? 1 : 0, down: v === -1 ? 1 : 0 };
   }
 
   /* ── HUD ── */
@@ -189,7 +187,7 @@
     h.push('<div class="p100-votes">' +
       '<button type="button" class="p100-vote up' + (v === 1 ? ' on' : '') + '" id="p100VoteUp" data-vote="1" aria-pressed="' + (v === 1 ? 'true' : 'false') + '">👍 출제될 듯</button>' +
       '<button type="button" class="p100-vote down' + (v === -1 ? ' on' : '') + '" id="p100VoteDown" data-vote="-1" aria-pressed="' + (v === -1 ? 'true' : 'false') + '">👎 낮을 듯</button>' +
-      '<span class="p100-agg" id="p100VoteAgg">집계 👍 ' + vc.up + ' · 👎 ' + vc.down + '</span></div>');
+      '<span class="p100-agg" id="p100VoteAgg" title="0표 시작 · 이 브라우저에서 내가 누른 투표만 집계합니다">집계 👍 ' + vc.up + ' · 👎 ' + vc.down + '</span></div>');
     h.push('<div class="p100-meta"><span class="p100-tag d-' + diffCls(q.diff) + '">난이도 ' + esc(q.diff) + '</span>' +
       '<span class="p100-tag st s' + q.stars + '">빈출 ' + stars(q.stars) + '</span>' +
       '<span class="p100-tag code">약점 코드 ' + esc(q.code) + '</span></div>');
