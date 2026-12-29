@@ -85,7 +85,7 @@
       key: 'fund', full: '펀드', icon: '💰',
       h1: '펀드 <span>PASS</span>',
       sub: '펀드투자권유대행인 · 펀드투자권유자문인력',
-      lead: '펀드투자권유대행인·펀드투자권유자문인력 <b>2종 시험</b>을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 15,447명 · 합격률 34.7%)와 시험 구조, <b>펀드 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
+      lead: '펀드투자권유대행인·펀드투자권유자문인력 <b>2종 시험</b>을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 15,447명 · 합격률 34.7%)와 시험 구조, <b>펀드 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제동형 적중 예상 100선</b>까지 무료로 집중 학습하세요.',
       expLabel: '펀드 응시', expVal: '15,447명', expSub: '2025 PQI 합산',
       rateVal: '34.7%', rateSub: '취득 ÷ 응시 (계산)',
       freeSub: '빈칸 2~3개 · 펀드 단독',
@@ -96,7 +96,7 @@
       key: 'sec', full: '증권', icon: '📈',
       h1: '증권 <span>PASS</span>',
       sub: '증권투자권유대행인 · 증권투자권유자문인력',
-      lead: '증권투자권유대행인·증권투자권유자문인력 <b>2종 시험</b>을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 7,845명 · 합격률 38.0%)와 시험 구조, <b>증권 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
+      lead: '증권투자권유대행인·증권투자권유자문인력 <b>2종 시험</b>을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 7,845명 · 합격률 38.0%)와 시험 구조, <b>증권 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제동형 적중 예상 100선</b>까지 무료로 집중 학습하세요.',
       expLabel: '증권 응시', expVal: '7,845명', expSub: '2025 PQI 합산',
       rateVal: '38.0%', rateSub: '취득 ÷ 응시 (계산)',
       freeSub: '빈칸 2~3개 · 증권 단독',
@@ -107,7 +107,7 @@
       key: 'der', full: '파생', icon: '⚡',
       h1: '파생 <span>PASS</span>',
       sub: '파생상품투자권유자문인력 · 100문항 · 120분 · 70점 합격',
-      lead: '파생상품투자권유자문인력 시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 9,725명 · 합격률 33.7%)와 시험 구조, <b>파생 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
+      lead: '파생상품투자권유자문인력 시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 9,725명 · 합격률 33.7%)와 시험 구조, <b>파생 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제동형 적중 예상 100선</b>까지 무료로 집중 학습하세요.',
       expLabel: '파생 응시', expVal: '9,725명', expSub: '2025 PQI 합산',
       rateVal: '33.7%', rateSub: '취득 ÷ 응시 (계산)',
       freeSub: '빈칸 2~3개 · 파생 단독',
@@ -118,7 +118,7 @@
       key: 'cim', full: '투자자산운용사', icon: '🏆',
       h1: '투자자산운용사 <span>PASS</span>',
       sub: '투자자산운용사 · 100문항 · 120분 · 70점 합격',
-      lead: '투자자산운용사 시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 32,297명 · 합격률 36.4%)와 시험 구조, <b>투자자산운용사 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제 확률 예측 3문항</b>까지 무료로 집중 학습하세요.',
+      lead: '투자자산운용사 시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 32,297명 · 합격률 36.4%)와 시험 구조, <b>투자자산운용사 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제동형 적중 예상 100선</b>까지 무료로 집중 학습하세요.',
       expLabel: '투자자산운용사 응시', expVal: '32,297명', expSub: '2025 PQI 합산',
       rateVal: '36.4%', rateSub: '취득 ÷ 응시 (계산)',
       freeSub: '빈칸 2~3개 · 투자자산운용사 단독',
@@ -139,23 +139,23 @@
   var HOME_META = {
     all: {
       terms: '전체', book: '전체 4종 750쪽', mock: '6,500문항 · 4종 완결 · ★★★★★',
-      blank: '과목당 100선 · 쪽수 표기', predict: '무료 1,000 P · 12문항', exam: '4종 응시·합격률 통계'
+      blank: '과목당 100선 · 쪽수 표기', predict: '무료 1,000 P · 100선', exam: '4종 응시·합격률 통계'
     },
     fund: {
       terms: '펀드', book: '완결판 182쪽', mock: '15회 · 1,500문항 완결 ★★★★★',
-      blank: '100선 · 쪽수 표기', predict: '3문항 · 무료 1,000 P', exam: '펀드 시험 구조·D-DAY'
+      blank: '100선 · 쪽수 표기', predict: '15문항 · 무료 1,000 P', exam: '펀드 시험 구조·D-DAY'
     },
     cim: {
       terms: '투운사', book: '3권 312쪽', mock: '20회 · 2,000문항 완결 ★★★★★',
-      blank: '100선 · 쪽수 표기', predict: '3문항 · 무료 1,000 P', exam: '투운사 시험 구조·D-DAY'
+      blank: '100선 · 쪽수 표기', predict: '55문항 · 무료 1,000 P', exam: '투운사 시험 구조·D-DAY'
     },
     sec: {
       terms: '증권', book: '123쪽 · 80코드', mock: '15회 · 1,500문항 완결 ★★★★★',
-      blank: '100선 · 쪽수 표기', predict: '3문항 · 무료 1,000 P', exam: '증권 시험 구조·D-DAY'
+      blank: '100선 · 쪽수 표기', predict: '15문항 · 무료 1,000 P', exam: '증권 시험 구조·D-DAY'
     },
     der: {
       terms: '파생', book: '133쪽 · SVG 19종', mock: '15회 · 1,500문항 완결 ★★★★★',
-      blank: '100선 · 쪽수 표기', predict: '3문항 · 무료 1,000 P', exam: '파생 시험 구조·D-DAY'
+      blank: '100선 · 쪽수 표기', predict: '15문항 · 무료 1,000 P', exam: '파생 시험 구조·D-DAY'
     }
   };
 
@@ -396,25 +396,7 @@
     return false;
   }
 
-  /* =====================================================================
-     ② 2027 출제 확률 예측 보드 12문항
-     ===================================================================== */
-  var PREDICTS = [
-    { id: 'fd_p1', s: 'fund', q: '2027년 펀드 시험에서 출제 비중이 가장 큰 세부 영역은?', opts: ['펀드 구성·이해', '법규(금융소비자보호법 포함)', '부동산펀드 영업실무', '펀드평가'] },
-    { id: 'fd_p2', s: 'fund', q: '금융소비자보호법상 판매원칙 중 2027년에도 단골로 출제될 것으로 보는 것은?', opts: ['적합성·적정성 원칙', '청약철회 절차', '펀드 결산 절차', '수탁보수 산정'] },
-    { id: 'fd_p3', s: 'fund', q: '부동산펀드에서 숫자로 자주 묻는 항목으로 가장 유력한 것은?', opts: ['배당가능이익 90% 이상 배당', '동일종목 50% 한도', '환매수수료 5%', '최소 설정액 1억 원'] },
-    { id: 'sc_p1', s: 'sec', q: '증권 1과목(35문항)에서 문항이 가장 많은 영역은?', opts: ['유가증권시장(8문항)', '채권시장(7문항)', '경기분석(6문항)', '코스닥시장(3문항)'] },
-    { id: 'sc_p2', s: 'sec', q: '2027년 증권 세제에서 핵심으로 다뤄질 가능성이 큰 것은?', opts: ['배당소득세 15.4%', '증권거래세 전면 폐지', '양도차익 전면 과세', 'ISA 과세 전환'] },
-    { id: 'sc_p3', s: 'sec', q: '증권 3과목(35문항)에서 비중이 가장 큰 영역은?', opts: ['자본시장 관련 법규(20문항)', '회사법(6문항)', '증권세제(5문항)', '협회규정(4문항)'] },
-    { id: 'dr_p1', s: 'der', q: '옵션에서 계산형으로 가장 자주 나올 것으로 보는 유형은?', opts: ['콜옵션 내재가치', '스왑 명목금액', 'ETF 괴리율', 'PER 산정'] },
-    { id: 'dr_p2', s: 'der', q: '파생상품법규 25문항 중 비중이 가장 큰 것은?', opts: ['자본시장 관련 법규(17문항)', '한국거래소규정(4문항)', '한국금융투자협회규정(4문항)', '증권세제(0문항)'] },
-    { id: 'dr_p3', s: 'der', q: '리스크관리 영역에서 계산형으로 자주 나올 지표는?', opts: ['델타', '베이시스', 'NAV', 'PER'] },
-    { id: 'cm_p1', s: 'cim', q: '투운사 3과목(50문항) 중 비중이 가장 큰 세부 영역은?', opts: ['자본시장 관련 법규(11문항)', '주식투자운용(6문항)', '채권투자운용(6문항)', '파생상품투자운용(6문항)'] },
-    { id: 'cm_p2', s: 'cim', q: '투운사 합격 기준으로 2027년에도 유력한 조합은?', opts: ['과목별 40% + 전체 70%', '과목별 50% + 전체 60%', '과목별 40% + 전체 60%', '과목별 50% + 전체 70%'] },
-    { id: 'cm_p3', s: 'cim', q: '투운사 1과목에서 다뤄질 가능성이 큰 세제 주제는?', opts: ['금융소득 2,000만 원 종합과세', '법인세율 인상', '상속세 공제 확대', '부가가치세 면세'] }
-  ];
-  var PRED_STAKES = [50, 100, 200];
-  var PRED_TOTAL = 1000;
+  /* ② 2027 예측 보드는 별도 모듈로 분리 — predict100.js(자체 제작 100문항 데이터) · predict100-ui.js(게임 UI) */
 
   /* =====================================================================
      ③ 2027 시험 일정 (목표 D-DAY)
@@ -1748,128 +1730,19 @@
   }
 
   /* =====================================================================
-     ⑦ 2027 예측 보드
+     ⑦ 자체 예측 시스템 · 2027 출제동형 적중 예상 100선 (predict100.js · predict100-ui.js 별도 모듈)
+        · 기존 12문항 예측 보드 → 자체 제작 100문항 게임 보드로 전면 교체 (2026-12-29)
+        · app.js 는 자격증 독립 모드(certMode)와 UI 모듈을 연결하는 얇은 브리지만 담당
      ===================================================================== */
-  var PRED_KEY = 'kofia.predict.v1';
-  var pred = readJSON(PRED_KEY, null) || { v: 1, points: PRED_TOTAL, picks: {} };
-  if (!pred.picks || typeof pred.picks !== 'object') pred.picks = {};
-
-  function predUsed() {
-    var s = 0;
-    PREDICTS.forEach(function (p) { if (pred.picks[p.id]) s += pred.picks[p.id].stake || 0; });
-    return s;
-  }
-  function predRemaining() { return PRED_TOTAL - predUsed(); }
-  function savePred() { writeJSON(PRED_KEY, pred); }
-  function predTier(n) {
-    if (n === 0) return '입문';
-    if (n <= 4) return '관찰자';
-    if (n <= 8) return '분석가';
-    if (n <= 11) return '예측 고수';
-    return '완주 — 2027 합격 예언가';
-  }
-  function visiblePredicts() {
-    return PREDICTS.filter(function (p) { return !certMode || p.s === certMode; });
-  }
   function renderPred() {
-    var list = $('predList');
-    if (!list) return;
-    var html = [];
-    var rem = predRemaining();
-    var vis = visiblePredicts();
-    vis.forEach(function (p) {
-      var pk = pred.picks[p.id];
-      var chosen = pk ? pk.opt : -1;
-      var stake = pk ? pk.stake : 0;
-      html.push('<article class="pq' + (chosen >= 0 ? ' picked' : '') + '" data-pid="' + p.id + '">');
-      html.push('<div class="pq-head"><span class="pq-no">' + SUBJ[p.s].icon + ' ' + SUBJ[p.s].name + '</span>' +
-        '<span class="bq-area">2027 예측 ' + (vis.indexOf(p) + 1) + ' / ' + vis.length + '</span>' +
-        (chosen >= 0 ? '<span class="bq-badge" style="background:var(--gold-soft);color:#6d4c05">선택: ' + esc(p.opts[chosen]) + ' · ' + stake + ' P</span>' : '<span class="bq-badge">미선택</span>') +
-        '</div>');
-      html.push('<p class="pq-q">' + esc(p.q) + '</p>');
-      html.push('<div class="pq-opts" role="group" aria-label="' + esc(p.q) + '">');
-      p.opts.forEach(function (op, oi) {
-        html.push('<button type="button" class="pq-opt' + (chosen === oi ? ' on' : '') + '" data-act="opt" data-opt="' + oi + '">' +
-          (chosen === oi ? '✓ ' : '') + esc(op) + '</button>');
-      });
-      html.push('</div>');
-      html.push('<div class="pq-stakes"><span>거는 포인트</span>');
-      PRED_STAKES.forEach(function (st) {
-        var need = chosen >= 0 ? st - stake : st;
-        var dis = chosen < 0 || (st !== stake && need > rem);
-        html.push('<button type="button" class="stake-btn' + (stake === st ? ' on' : '') + '" data-act="stake" data-stake="' + st + '"' + (dis ? ' disabled' : '') + '>' + st + ' P</button>');
-      });
-      html.push('</div>');
-      html.push('<p class="pq-note">' + (chosen >= 0 ? '내 선택을 다시 누르면 예측을 취소하고 포인트를 돌려받습니다.' : '보기를 고르면 기본 50 P가 배정됩니다.') + '</p>');
-      html.push('</article>');
-    });
-    list.innerHTML = html.join('');
-    termifyAll();
-
-    var pts = $('predPoints'), used = $('predUsed'), tier = $('predTier'), cnt = $('predCount');
-    if (pts) pts.textContent = rem.toLocaleString('ko-KR') + ' P';
-    if (used) used.textContent = '사용 ' + predUsed().toLocaleString('ko-KR') + ' P';
-    var n = 0; vis.forEach(function (p) { if (pred.picks[p.id]) n++; });
-    var tierN = certMode && vis.length ? Math.round(n * PREDICTS.length / vis.length) : n;
-    if (tier) tier.textContent = predTier(tierN);
-    if (cnt) cnt.textContent = '예측 ' + n + ' / ' + vis.length;
-  }
-  function setPredMsg(msg) {
-    var el = $('predSaved');
-    if (el) el.textContent = msg;
+    if (window.KOFIA_PREDICT100_UI && window.KOFIA_PREDICT100_UI.syncCert) {
+      window.KOFIA_PREDICT100_UI.syncCert(certMode);
+    }
   }
   function initPredict() {
-    var list = $('predList');
-    if (list) list.addEventListener('click', function (e) {
-      var btn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
-      if (!btn) return;
-      var pq = btn.closest('.pq');
-      if (!pq) return;
-      var pid = pq.getAttribute('data-pid');
-      var act = btn.getAttribute('data-act');
-      var rem = predRemaining();
-      if (act === 'opt') {
-        var oi = parseInt(btn.getAttribute('data-opt'), 10);
-        var cur = pred.picks[pid];
-        if (cur && cur.opt === oi) {
-          delete pred.picks[pid];
-          savePred(); renderPred();
-          setPredMsg('↩️ 예측을 취소하고 포인트를 돌려받았습니다 · 남은 포인트 ' + predRemaining().toLocaleString('ko-KR') + ' P');
-          return;
-        }
-        if (!cur) {
-          var st = 50;
-          if (rem < st) { setPredMsg('⚠️ 남은 포인트가 부족합니다 (' + rem + ' P) — 다른 예측의 포인트를 줄여 보세요.'); return; }
-          pred.picks[pid] = { opt: oi, stake: st };
-        } else {
-          pred.picks[pid].opt = oi;
-        }
-        savePred(); renderPred();
-        setPredMsg('💾 예측 저장됨 · ' + kstToday() + ' · 남은 포인트 ' + predRemaining().toLocaleString('ko-KR') + ' P');
-        return;
-      }
-      if (act === 'stake') {
-        var cur2 = pred.picks[pid];
-        if (!cur2) return;
-        var ns = parseInt(btn.getAttribute('data-stake'), 10);
-        if (cur2.stake === ns) return;
-        if (ns - cur2.stake > rem) { setPredMsg('⚠️ 남은 포인트가 부족합니다 (' + rem + ' P 남음)'); return; }
-        cur2.stake = ns;
-        savePred(); renderPred();
-        setPredMsg('💾 포인트 조정 저장됨 · 남은 포인트 ' + predRemaining().toLocaleString('ko-KR') + ' P');
-      }
-    });
-    var rst = $('predReset');
-    if (rst) rst.addEventListener('click', function () {
-      if (!window.confirm('예측 보드의 모든 선택과 포인트를 처음(1,000 P)으로 되돌릴까요?')) return;
-      pred = { v: 1, points: PRED_TOTAL, picks: {} };
-      savePred(); renderPred();
-      setPredMsg('♻️ 예측 보드를 초기화했습니다 · 1,000 P');
-      toast('♻️ 예측 보드 초기화 · 1,000 P');
-    });
-    renderPred();
-    var n = 0; PREDICTS.forEach(function (p) { if (pred.picks[p.id]) n++; });
-    if (n > 0) setPredMsg('💾 이 브라우저에 저장된 예측 ' + n + '건을 불러왔습니다.');
+    if (window.KOFIA_PREDICT100_UI && window.KOFIA_PREDICT100_UI.init) {
+      window.KOFIA_PREDICT100_UI.init();
+    }
   }
 
   /* =====================================================================
@@ -2616,7 +2489,7 @@
         if (k === 'exp') { if (l) l.textContent = c.expLabel; if (v) v.textContent = c.expVal; if (s) s.textContent = c.expSub; }
         else if (k === 'rate') { if (l) l.textContent = '합격률'; if (v) v.textContent = c.rateVal; if (s) s.textContent = c.rateSub; }
         else if (k === 'free') { if (v) v.textContent = '100선'; if (s) s.textContent = c.freeSub; }
-        else if (k === 'pred') { if (v) v.textContent = '3문항'; if (s) s.textContent = c.predSub; }
+        else if (k === 'pred') { if (v) v.textContent = (c.key === 'cim' ? '55문항' : '15문항'); if (s) s.textContent = '무료 학습 포인트'; }
       }
     } else {
       h1.innerHTML = d.heroH1;
@@ -2648,11 +2521,10 @@
       var lb = document.querySelector('#lmTabBlank small'); if (lb) lb.textContent = '100문항';
       if ($('blankTitle')) $('blankTitle').innerHTML = '📝 무료 암기노트 400선 <span class="count-badge">' + c.full + ' 100선</span>';
       if ($('blankSub')) $('blankSub').innerHTML = c.icon + ' ' + c.full + ' 100문항 — 문항당 빈칸 2~3개 · 쪽수 표기 · 100% 자체 제작 · 외부 전송 0';
-      if ($('predictTitle')) $('predictTitle').innerHTML = '🎯 2027 출제 확률 예측 보드 <span class="count-badge">' + c.full + ' 3문항</span>';
-      if ($('predictSub')) $('predictSub').textContent = c.icon + ' ' + c.full + ' 3문항 집중 · 무료 가상 포인트 1,000 P · 현금화·환전 없는 순수 학습용';
+      if ($('predictSub')) $('predictSub').textContent = c.icon + ' ' + c.full + ' ' + (c.key === 'cim' ? 55 : 15) + '문항 집중 필터 · 무료 학습 포인트(P) 전용 · 현금화·환전 없음';
       if (pn) {
         pn.hidden = false;
-        pn.innerHTML = '🎯 <b>' + c.full + ' 독립 학습 모드</b> — 무료: 암기노트 <b>100선</b> · 금융용어 <b>250용어</b> · 예측 보드 <b>3문항</b> / 유료: ' + c.paid + ' · ' + c.priceLine + ' · 전 4종 올인원 시즌권 149,000원';
+        pn.innerHTML = '🎯 <b>' + c.full + ' 독립 학습 모드</b> — 무료: 암기노트 <b>100선</b> · 금융용어 <b>250용어</b> · 예측 보드 <b>100선</b> / 유료: ' + c.paid + ' · ' + c.priceLine + ' · 전 4종 올인원 시즌권 149,000원';
       }
       if (scopeT) { scopeT.hidden = false; scopeT.textContent = '🔒 ' + c.full + ' 전용 · 250용어'; }
       if (scopeB) { scopeB.hidden = false; scopeB.textContent = '🔒 ' + c.full + ' 전용 · 100문항'; }
@@ -2927,7 +2799,7 @@
   var VIEW_META = {
     learn:   { anchor: '#termsSec',     title: '📖 금융용어 사전 · 터치 카드' },
     exam:    { anchor: '#examTabs',     title: '📚 4종 시험 안내 · D-DAY · 통계' },
-    predict: { anchor: '#predictBoard', title: '🎯 2027 출제 확률 예측 보드' },
+    predict: { anchor: '#predictBoard', title: '🎯 자체 예측 시스템 · 2027 출제동형 적중 예상 100선' },
     paid:    { anchor: '#paidPlans',    title: '💎 구독서비스 · 가격표 · 계좌' },
     referral:{ anchor: '#referral',     title: '🤝 친구 추천 이벤트 — 양쪽 1만 원!' },
     liveMock:{ anchor: '#liveMock',     title: '🔥 D-14 봉투 모의고사 3회 · 1+1' },
