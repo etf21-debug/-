@@ -3371,8 +3371,8 @@
         var R = INVMGR_MOCK_ROUNDS[j];
         h += '<li class="fvban-row is-' + esc(R.state) + '">'
           + '<span class="fvban-ep">' + esc(R.badge) + '</span>'
-          + '<span class="fvban-tx2"><b class="fvban-rng">100문항 전수 ' + esc(R.eps) + (R.time ? ' <small>· ' + esc(R.time) + '</small>' : '') + '</b>'
-          + '<small class="fvban-part">' + esc(R.round) + ' 1~100번 전 문항 풀이 · ' + esc(R.stateTxt) + '</small></span>'
+          + '<span class="fvban-tx2"><b class="fvban-rng">100문항 전수 ' + esc(R.eps) + '</b>'
+          + '<small class="fvban-part">' + esc(R.round) + ' 1~100번 전 문항 풀이' + (R.time ? ' · ' + esc(R.time) : '') + '</small></span>'
           + '<span class="fvban-state' + (R.state === 'prep' ? ' is-prep' : '') + '">' + esc(R.stateTxt) + '</span></li>';
       }
       list.innerHTML = h;
