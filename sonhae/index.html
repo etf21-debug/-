@@ -34,9 +34,10 @@
 <meta name="twitter:image" content="https://wangpro.kr/sonhae/og-image.png">
 <link rel="stylesheet" href="assets/sonhae-shield.css">
 <script src="assets/sonhae-shield.js"></script>
-<link rel="stylesheet" href="style.css?v=20261229b">
+<link rel="stylesheet" href="style.css?v=20261230a">
 <link rel="stylesheet" href="assets/pass-tools.css?v=shtools1226a">
 <script src="app.js?v=20261228a" defer></script>
+<script src="ubbang-notice.js?v=20261230a" defer></script>
 <script src="assets/pass-tools.js?v=shtools1226a" defer></script>
 <!-- 📊 유입 채널 자동 추적 (?src= / utm_source → localStorage wang365.src.v1 · 외부 전송 0 · 화면 표시 없음 · 2026-12-27) -->
 <script src="/assets/wang365-src.js?v=20261227"></script>
@@ -64,6 +65,21 @@
 
   <!-- ================= 🏠 첫 화면 (초단순) — 1차·2차 2버튼 · 3대 강점 큰 카드 · 소형 배너 타일 2×4 ================= -->
   <div id="homeView" class="home">
+
+    <!-- ══════════ 🔔 2027 업방 공개 알림 + 손평 2차 실전 워크북 샘플 18쪽 무료 배너 (2026-12-30) ══════════ -->
+    <section class="ubbang-bn" id="ubbangBn" aria-label="2027 업무방법서 공개 알림과 손해평가사 2차 실전 워크북 샘플 18쪽 무료 다운로드">
+      <div class="ubbang-bn-head">
+        <span class="ubbang-bn-ico" aria-hidden="true">🔔</span>
+        <span class="ubbang-bn-tx">
+          <b class="ubbang-bn-title">2027 업방 공개 즉시 변경점 요약 무료 알림 · 실전 워크북 샘플 18쪽 무료 보기</b>
+          <small class="ubbang-bn-sub">2027년 2~3월 공식 확정 후 본권·강의 오픈 · 구버전 구매 전 확인!</small>
+        </span>
+      </div>
+      <div class="ubbang-bn-act">
+        <a class="ubbang-btn sample" id="ubbangSampleBtn" href="assets/sonhae_2nd_workbook_sample_2027.pdf" download="손평2차_실전워크북_v3_샘플_2027.pdf" aria-label="손해평가사 2차 실전 워크북 샘플 18쪽 무료 PDF 다운로드">📄 워크북 샘플 18쪽 무료 보기</a>
+        <button type="button" class="ubbang-btn notify" id="ubbangNotifyBtn" aria-haspopup="dialog" aria-controls="ubbangModal">🔔 업방 공개 알림 신청</button>
+      </div>
+    </section>
 
     <section class="home-hero" aria-label="시험 선택과 3대 강점">
 
@@ -1279,6 +1295,27 @@
       </div>
       <p class="uadm-note">저장 위치 : 이 브라우저 localStorage(<b>sonhae.admin.customers.v1</b> · <b>sonhae.admin.codes.v1</b> · <b>sonhae.paid.unlock.v1</b>) — 서버로 전송되지 않습니다. 이 화면은 관리자 PIN 확인 후에만 열리며 일반 고객 화면에는 표시되지 않습니다. 관리자 PIN은 평문으로 저장하지 않습니다.</p>
     </div>
+  </div>
+</div>
+
+<!-- ══════════ 🔔 2027 업방 공개 알림 신청 모달 (정보통신망법 제50조 수신 동의 체크 → 메일·문자 신청 · 2026-12-30) ══════════ -->
+<div class="ubbang-modal" id="ubbangModal" role="dialog" aria-modal="true" aria-labelledby="ubbangModalTitle" hidden>
+  <div class="ubbang-modal-back" id="ubbangModalBack"></div>
+  <div class="ubbang-modal-card" role="document">
+    <button type="button" class="ubbang-modal-x" id="ubbangModalClose" aria-label="알림 신청 창 닫기">✕</button>
+    <h2 class="ubbang-modal-title" id="ubbangModalTitle">🔔 2027 업방 공개 알림 신청</h2>
+    <p class="ubbang-modal-lead">농금원 <b>업무방법서(업방)</b>가 <b>2027년 2~3월</b> 공개되면, <b>바뀐 부분만 요약</b>해 무료로 알려드립니다. <small>(2027년 제13회 손해평가사 2차 대비 · 구버전 구매 전 확인)</small></p>
+    <label class="ubbang-consent" for="ubbangConsent">
+      <input type="checkbox" id="ubbangConsent">
+      <span><b>[필수] 수신 동의</b> — 정보통신망법 제50조에 따라 2027 업방 공개 알림·변경점 요약(광고성 정보) 수신에 동의합니다. 동의는 언제든 철회할 수 있습니다.</span>
+    </label>
+    <p class="ubbang-modal-note" id="ubbangConsentNote" role="status" aria-live="polite">동의에 체크하면 아래 신청 버튼이 열립니다.</p>
+    <div class="ubbang-modal-btns">
+      <a class="ubbang-mbtn mail" id="ubbangMailBtn" href="#" aria-disabled="true" rel="nofollow">📧 메일로 신청하기</a>
+      <a class="ubbang-mbtn sms" id="ubbangSmsBtn" href="#" aria-disabled="true" rel="nofollow">📞 문자로 신청하기</a>
+    </div>
+    <button type="button" class="ubbang-mbtn copy" id="ubbangCopyBtn" disabled>📋 신청 문구 복사</button>
+    <p class="ubbang-modal-foot">보내실 내용에 <b>이름·받을 이메일(또는 전화번호)</b>만 적어 주세요. 받은 정보는 알림 발송에만 쓰고 발송 후 바로 파기합니다. · 문의 <b>casok@naver.com</b></p>
   </div>
 </div>
 
