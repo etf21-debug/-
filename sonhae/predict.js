@@ -1,7 +1,8 @@
 /*!
  * 🎯 손해평가사 1차 — AI vs 수험생 100문제 출제 확률 대결 (sonhae/predict.js)
  * · 데이터: sonhae/predict100.js (window.SONHAE_PREDICT100)
- * · 저장: 이 브라우저 localStorage 'sonhae.predict100.v1' 만 — 서버 전송 0 · 외부 API 0
+ * · 저장: 이 브라우저 localStorage 'sonhae.predict100.v2' 만 — 서버 전송 0 · 외부 API 0
+ * · v2 (2026-12-29): v3 신유형 30문항 반영 — stem 줄바꿈 보기(ㄱ./ㄴ./ㄷ./ㄹ.·○··) 시험지 박스 렌더 · predict_basis 출제 근거 1줄 배지(AI 예측 % 아래 + 채점 후 해설 상단)
  * · 초기 수험생 투표 0표(허위 참여자 수 없음) — 실제 투표한 것만 집계
  * · 100% 무료 학습 포인트(P) 전용: 현금화·환전·경품·유료 충전 0
  * · 2026-12-29 신설
@@ -11,7 +12,7 @@
   var DATA = window.SONHAE_PREDICT100;
   if (!DATA || !DATA.questions) return;
 
-  var KEY = 'sonhae.predict100.v1';
+  var KEY = 'sonhae.predict100.v2';
   var START_POINTS = 1000;
   var STAKES = [50, 100, 200];
   var MISSION_N = 3;
@@ -47,10 +48,31 @@
     return id;
   }
 
+  /* ───────── v3 출제 근거 배지 · 보기 박스 ───────── */
+  function basisBadge(q, extraCls) {
+    if (!q || !q.predict_basis) return '';
+    return '<p class="pq-pbasis' + (extraCls ? ' ' + extraCls : '') + '"><span class="pq-pbasis-k">📌 출제 근거</span>' + esc(q.predict_basis) + '</p>';
+  }
+  function stemHTML(q) {
+    var lines = String(q.stem == null ? '' : q.stem).split('\n');
+    var lead = lines.shift();
+    var h = '<div class="pq-stem" id="stem-' + q.id + '"><span class="pq-lead">' + esc(lead) + '</span>';
+    if (lines.length) {
+      h += '<div class="pq-box" role="group" aria-label="보기 박스">';
+      for (var i = 0; i < lines.length; i++) {
+        if (!String(lines[i]).trim()) continue;
+        h += '<span class="pq-bline">' + esc(lines[i]) + '</span>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
   /* ───────── 상태 ───────── */
   function blankState() {
     return {
-      v: 1, points: START_POINTS, stake: 50, combo: 0, bestCombo: 0,
+      v: 2, points: START_POINTS, stake: 50, combo: 0, bestCombo: 0,
       votes: {}, solved: {}, missionRewardDate: '', startedAt: Date.now()
     };
   }
@@ -187,6 +209,7 @@
       line = '내 포인트가 50P 미만이라 무료 연습으로 채점했어요 (포인트 변동 없음)';
     }
     h += '<p class="pq-pointline">' + esc(line) + '</p>';
+    h += basisBadge(q, 'pq-rbasis');
     h += '<span class="pq-explabel">해설</span>';
     h += '<p class="pq-explain">' + esc(q.explain) + '</p>';
     if (q.notes && q.notes.length) {
@@ -220,8 +243,9 @@
     h += '<div class="pq-prob-row"><span class="pq-ai">🤖 AI 예측 <b>' + q.aiProb + '%</b></span>' +
          '<span class="pq-topic">출제 예상 포인트 · ' + esc(q.topic) + '</span></div>';
     h += '<div class="pq-bar" aria-hidden="true"><span style="width:' + q.aiProb + '%"></span></div>';
+    h += basisBadge(q);
     h += '</div>';
-    h += '<p class="pq-stem" id="stem-' + q.id + '">' + esc(q.stem) + '</p>';
+    h += stemHTML(q);
     h += '<div class="pq-vote" role="group" aria-label="내 예측 투표 — 이 포인트가 출제될까요?">';
     h += '<button type="button" class="pq-vbtn up' + (v === 'high' ? ' is-on' : '') + '" data-act="vote" data-vote="high" aria-pressed="' + (v === 'high' ? 'true' : 'false') + '">🔥 출제될 듯</button>';
     h += '<button type="button" class="pq-vbtn down' + (v === 'low' ? ' is-on' : '') + '" data-act="vote" data-vote="low" aria-pressed="' + (v === 'low' ? 'true' : 'false') + '">💤 낮을 듯</button>';
