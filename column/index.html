@@ -332,6 +332,18 @@ a{color:#0B5A4A}
 .newcol b{display:block;margin-top:5px;font-size:13.5px;font-weight:900;color:#0B3D2E;letter-spacing:-.3px;line-height:1.4}
 .newcol span.nc-sub{display:block;margin-top:3px;font-size:11.5px;font-weight:700;color:#5B4A14;line-height:1.5}
 .newcol em{display:inline-block;margin-top:6px;font-style:normal;font-size:11.5px;font-weight:900;color:#0B5A4A;border-bottom:1px solid #0B5A4A}
+.col-all{margin:12px 0 0;padding:11px 12px 10px;border-radius:15px;background:linear-gradient(140deg,#11543F,#0D3B34 55%,#062019);border:1.5px solid #E8CE86;box-shadow:0 10px 22px -20px rgba(8,41,35,.6);color:#F6F1E2}
+.col-all-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}
+.col-all-h b{font-size:12.5px;font-weight:900;color:#F7E3A0;letter-spacing:-.3px;line-height:1.4}
+.col-all-h span{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#CFE3DA;white-space:nowrap}
+.col-all ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.col-all li a{display:flex;align-items:flex-start;gap:7px;padding:7px 9px;border-radius:10px;background:rgba(255,253,246,.08);border:1px solid rgba(232,206,134,.35);text-decoration:none;color:#FFFDF6;font-size:11.8px;font-weight:800;line-height:1.45}
+.col-all li a:active{background:rgba(232,206,134,.22)}
+.col-all .ca-no{flex:0 0 auto;display:inline-block;margin-top:1px;padding:1px 7px;border-radius:999px;background:linear-gradient(135deg,#F7E3A0,#D4AF37 60%,#C09522);color:#08231D;font-size:10px;font-weight:900;letter-spacing:-.2px}
+.col-all .ca-t{min-width:0;flex:1 1 auto}
+.col-all .ca-go{flex:0 0 auto;color:#F7E3A0;font-weight:900}
+.col-all li.cur a{background:rgba(232,206,134,.16);border-color:#E8CE86}
+@media(max-width:360px){.col-all-h{flex-wrap:wrap}.col-all-h span{width:100%}}
 
 /* ── 푸터 ── */
 footer{margin:20px 0 0;padding:16px 0 26px;background:#0B2A24;color:#C7DBD1;border-top:3px solid var(--gold)}
@@ -372,7 +384,7 @@ footer a{color:#F0DC9A}
 <div class="w365ai-top"><span class="w365ai-chip"><b>왕교수</b> 칼럼 · AI 검색·인용 최적화</span></div>
 
 <main class="wrap">
-  <section class="hero" aria-labelledby="articleTitle">
+  <section class="hero" id="article-1" aria-labelledby="articleTitle">
     <span class="hero-badge">📰 왕교수 칼럼 · 1호</span>
     <h1 id="articleTitle">여수 소제 중흥 우미린과 죽림 힐스테이트,<br>84A 분양가는 얼마나 차이 날까?</h1>
     <p class="hero-sub">2026.4.24 입주자모집공고(중흥) · 2024.4.12 입주자모집공고(힐스테이트)<br>공급안내표 수치로 그대로 비교한 84A 최고가 정리</p>
@@ -390,6 +402,17 @@ footer a{color:#F0DC9A}
     <button type="button" class="sh-btn sh-share" data-share="share">📤 공유하기</button>
   </section>
 
+  <!-- ══════════ 📚 왕교수 칼럼 전체 목록 (총 4편) ══════════ -->
+  <nav class="col-all" id="all-columns" aria-label="왕교수 칼럼 전체 목록">
+    <div class="col-all-h"><b>📚 왕교수 칼럼 전체 목록 (총 4편)</b><span>눌러서 바로 이동 ↗</span></div>
+    <ol>
+      <li><a href="/column/why-soje-district-2026-12.html"><span class="ca-no">4호</span><span class="ca-t">왜 소제지구인가 — 차창 밖 여수 구도심의 현실</span><span class="ca-go" aria-hidden="true">↗</span></a></li>
+      <li><a href="/column/umilynn-modelhouse-2026-12.html"><span class="ca-no">3호</span><span class="ca-t">중흥 우미린 모델하우스 위치·주차 (사진 10장)</span><span class="ca-go" aria-hidden="true">↗</span></a></li>
+      <li><a href="/column/museon-oneroom-2026-12.html"><span class="ca-no">2호</span><span class="ca-t">여수 무선 원룸 밀집 골목 현장 기록</span><span class="ca-go" aria-hidden="true">↗</span></a></li>
+      <li class="cur"><a href="#article-1"><span class="ca-no">1호</span><span class="ca-t">여수 중흥 우미린 vs 힐스테이트 84A 분양가 비교</span><span class="ca-go" aria-hidden="true">↗</span></a></li>
+    </ol>
+  </nav>
+
   <!-- ══════════ 최신 칼럼 4호 카드 ══════════ -->
   <a class="newcol" href="/column/why-soje-district-2026-12.html" id="column-4-card">
     <span class="newcol-tag">NEW · 칼럼 4호</span>
@@ -402,7 +425,7 @@ footer a{color:#F0DC9A}
   <a class="newcol" href="/column/umilynn-modelhouse-2026-12.html" id="column-3-card">
     <span class="newcol-tag">칼럼 3호</span>
     <b>여수 소제지구 중흥 우미린 모델하우스, 어디에 있고 어떻게 가나요?</b>
-    <span class="nc-sub">현장 사진 7장으로 보는 위치 · 전용 자갈 주차장 · 주차 · 관람 안내</span>
+    <span class="nc-sub">현장 사진 10장으로 보는 위치 · 전용 자갈 주차장 · 주차 · 관람 안내</span>
     <em>칼럼 3호 읽기 →</em>
   </a>
 
@@ -636,7 +659,7 @@ footer a{color:#F0DC9A}
       </li>
       <li>
         <span class="col-no">3호</span>
-        <div><b><a href="/column/umilynn-modelhouse-2026-12.html">여수 소제지구 중흥 우미린 모델하우스 방문 위치·주차·관람 안내</a></b><i>게시 · 2026.12.29 · 현장 사진 7장</i></div>
+        <div><b><a href="/column/umilynn-modelhouse-2026-12.html">여수 소제지구 중흥 우미린 모델하우스 방문 위치·주차·관람 안내</a></b><i>게시 · 2026.12.29 · 현장 사진 10장</i></div>
         <span class="badge on">게시</span>
       </li>
       <li>
