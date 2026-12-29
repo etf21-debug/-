@@ -8432,6 +8432,48 @@ let under3 = false;   /* ⚡ 인기 태그 '💎 3억 이하' */
 let selSort = "기본";
 let selFeat = { bargain: false, new: false, view: false };
 
+/* 🥇 기본 노출 순서 (2026-12-29 개편) — ① 힐스테이트 죽림 더 프라우드(A2BL·A3BL·A4BL … 변형 포함) ② 학동 e편한세상 ③ 국토부 실거래가 매매 많은 단지 순 ④ 나머지 · 부영·포레스트 임대는 맨 뒤.
+   같은 순위 안은 원래 순서(최신 확인일) 유지 — 사용자가 정렬을 바꾸면(selSort low/high/cheapSale) 기존 정렬을 그대로 따른다. */
+var JM_BASE_SALE = {
+  /* PUB.a 단지명(괄호·공백 제거) : 매매 건수 — sise/data.json 2026-12-28 기준 t=sale 집계 (괄호 안은 시세표 단지명) */
+  "신동아파밀리에": 40,             /* 신동아파밀리에 */
+  "주은금호": 31,                   /* 여수주은금호2,3단지 */
+  "힐스테이트죽림젠트리스": 30,
+  "여수웅천포레나2단지": 18,         /* 포레나여수웅천2단지 */
+  "죽림양우내안애": 15,             /* 죽림양우내안애아파트 */
+  "미평주공": 14,                   /* 미평주공2단지 */
+  "대성베르힐": 12,
+  "신월금호": 11,                   /* 금호타운 */
+  "금호": 11,                       /* 금호(소호) */
+  "아주타운": 11,
+  "돌산청솔2단지": 9,               /* 청솔2차 */
+  "무선주공": 7,                    /* 무선주공2차 */
+  "경남": 4,                        /* 국동경남 */
+  "대광로제비앙센텀29": 3,
+  "신기우림필유": 3,                /* 우림필유아파트 */
+  "여수장성우미린": 3,              /* 우미린(안산동) */
+  "여수엑스포타운시티프라디움2단지": 3,
+  "프레지던트": 3,
+  "신기주공4단지": 1                /* 주공4 */
+};
+function jmBaseKey(title){
+  return String(title || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, "").toLowerCase();
+}
+function jmBaseScore(it){
+  var k = jmBaseKey(it && it.title);
+  if (/부영|포레스트/.test(k)) return 1000000;               /* ④ 맨 뒤 — 부영·포레스트 임대 */
+  if (k.indexOf("힐스테이트죽림더프라우드") >= 0) return 1;     /* ① */
+  if (/[e이]편한세상/.test(k)) return 2;                     /* ② 학동 e편한세상 */
+  var n = JM_BASE_SALE[k];
+  if (n) return 1000 - n;                                   /* ③ 국토부 실거래 매매 많은 순 */
+  return 100000;                                             /* ④ 나머지 */
+}
+function jmBaseSort(arr){
+  var dec = arr.map(function(it, i){ return { it: it, i: i, s: jmBaseScore(it) }; });
+  dec.sort(function(a, b){ return a.s - b.s || a.i - b.i; }); /* 같은 순위는 원래 순서 유지 */
+  return dec.map(function(x){ return x.it; });
+}
+
 /* ===== 🔮 사주·오행 맞춤 매물 (SAJU:PANEL:START)
    오행마다 여수 동네와 매물 특성을 이어, 고른 기운에 맞는 매물만 남긴다.
    · 수(水) 물이 고이는 자리 — 바다를 낀 소호동
@@ -11428,6 +11470,9 @@ function jmcSortList(arr){
       if (ra === rb) return (jmcItemPrice(a) || 0) - (jmcItemPrice(b) || 0);
       return ra - rb;
     });
+  } else if (selSort === "기본" && typeof jmBaseSort === "function"){
+    /* 🥇 2026-12-29 기본 추천순 — 취향 맞춤(PICK)·TOP 5 모드에서는 기존 순서를 그대로 둔다 */
+    if (!(typeof PICK !== "undefined" && PICK && PICK.mode) && !(typeof JM_SIMPLE !== "undefined" && JM_SIMPLE && JM_SIMPLE.top5)) out = jmBaseSort(out);
   }
   return out;
 }
