@@ -1402,6 +1402,16 @@ body[data-exam="2"] .pstb-btn[data-exam="2"]{border-color:#f7e2ae;background:lin
 .refund-list li:last-child{margin-bottom:0}
 .refund-list b{color:#e9d8a5;font-weight:800}
 
+/* ===== 🎯 AI vs 수험생 100문제 출제 확률 대결 1줄 배너 (2026-12-29) — 홈 히어로 바로 아래 ===== */
+.p100-bn{display:flex;align-items:center;gap:8px;margin:10px 16px 0;padding:10px 12px;border-radius:15px;text-decoration:none;background:linear-gradient(135deg,#07231c 0%,#0b3d2e 55%,#15503f 100%);border:1.5px solid var(--gold);box-shadow:0 8px 18px rgba(5,32,28,.18);color:#FEF3C7}
+.p100-bn:active{transform:scale(.995)}
+.p100-bn-ic{flex:0 0 30px;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(201,169,110,.18);border:1px solid rgba(201,169,110,.6);font-size:16px}
+.p100-bn-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.p100-bn-t{display:block;font-size:12.6px;font-weight:900;letter-spacing:-.03em;line-height:1.3;color:#FEF3C7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p100-bn-s{display:block;font-size:10.5px;font-weight:700;line-height:1.3;color:#C9DBD4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p100-bn-go{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#221B00;background:var(--gold);border-radius:999px;padding:5px 9px;white-space:nowrap}
+@media (max-width:360px){.p100-bn{margin:9px 14px 0;padding:8px 10px;gap:6px}.p100-bn-t{font-size:11.5px}.p100-bn-s{font-size:9.5px}.p100-bn-go{font-size:10.5px;padding:4px 7px}}
+
 </style>
 <!-- 🛡️ 기출 PASS 공용 보안 가드 (2026-12-24) — 복사·드래그·단축키 차단, 공식 [복사] 버튼 정상 허용, 인쇄 워터마크 -->
 <link rel="stylesheet" href="assets/pass-shield.css?v=passshield1226a">
@@ -1999,7 +2009,7 @@ function footerHTML(opt){
       '</ol></div>'+
     '</details>'+
     '<a class="shopbn" href="https://wangpro.kr/shop/?src=pass" target="_blank" rel="noopener"><span class="shopbn-ico" aria-hidden="true">🛍️</span><span class="shopbn-tx"><b>왕교수 오늘의 인기템 · 직구 특가</b><small>왕프로 픽 쇼핑몰 · 오늘의 인기 상품</small></span><span class="shopbn-go" aria-hidden="true">보기 ›</span></a>'+
-    '<div class="footer-links"><a class="footer-link" href="./mock.html">📝 2027 과목별 실전모의고사 10회</a><a class="footer-link" href="./units.html">📚 단원별 문제풀이</a><a class="footer-link" href="./mock2.html">🔥 2편 고난도 모의고사 10회</a><a class="footer-link" href="./mnemonics.html">🧠 핵심 암기장</a><a class="footer-link" href="./blank.html">🧩 빈칸 암기노트</a><a class="footer-link" href="./predict.html">🎯 2027 출제 확률 예측</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a></div>'+
+    '<div class="footer-links"><a class="footer-link" href="./mock.html">📝 2027 과목별 실전모의고사 10회</a><a class="footer-link" href="./units.html">📚 단원별 문제풀이</a><a class="footer-link" href="./mock2.html">🔥 2편 고난도 모의고사 10회</a><a class="footer-link" href="./mnemonics.html">🧠 핵심 암기장</a><a class="footer-link" href="./blank.html">🧩 빈칸 암기노트</a><a class="footer-link" href="./predict.html">🎯 AI vs 수험생 100문제 대결</a><a class="footer-link" href="https://wangpro.kr/etf21/">📈 복리연구소</a></div>'+
     '<div class="footer-src"><b>출처</b> · '+esc(src.exam || '한국산업인력공단(Q-Net) 제37회 공인중개사 시험 공개 기출문제')+' · '+esc(src.answer || '최종정답')+'<br>'+esc(src.license || '공공누리 제1유형(출처표시)')+' 이용. '+esc(src.note || '해설과 개정법령 정리는 왕교수가 작성했으며 한국산업인력공단과 무관합니다.')+'</div>'+
     '<div class="footer-copy">© 2026 wangpro.kr/pass · 제'+round+'회 기준 · 개정법령 확인일 2026.12.20</div>'+
     '</footer>';
@@ -2261,6 +2271,17 @@ function homeDockSync(){
   PassStudyTools.setHomeSlot(slot && slot.isConnected ? slot : null);
 }
 
+/* ===== 🎯 AI vs 수험생 100문제 출제 확률 대결 1줄 배너 → ./predict.html (2026-12-29) =====
+   · 홈 히어로 바로 아래 1줄 · 공인중개사 트랙에서만 표시 (감정평가사 트랙 제외) */
+function predict100BannerHTML(){
+  if(TRACK !== 'broker') return '';
+  return '<a class="p100-bn" id="predictBn" href="./predict.html" aria-label="공인중개사 1차 AI vs 수험생 100문제 출제 확률 대결 — 기출이 뜨기 전, AI와 한판">' +
+    '<span class="p100-bn-ic" aria-hidden="true">🎯</span>' +
+    '<span class="p100-bn-tx"><b class="p100-bn-t">AI vs 수험생 100문제 출제 확률 대결</b>' +
+      '<small class="p100-bn-s">민법 50 · 학개론 50 · 4지선다 즉시 풀이 · 무료</small></span>' +
+    '<span class="p100-bn-go">한판 ›</span></a>';
+}
+
 /* ============ 🏠 첫 화면 (초단순) + 📄 상세 화면 (2026-12-26) ============ */
 function homeViewHTML(){
   const broker = TRACK === 'broker';
@@ -2417,7 +2438,7 @@ function dvMockHTML(){
         '<div class="free-grid">' +
           '<a class="free-card" href="./daily.html"><span class="free-name">☀️ 오늘의 기출 10문제</span><small class="free-sub">매일 1차 10·20 / 2차 10·20</small><span class="free-go" aria-hidden="true">›</span></a>' +
           '<a class="free-card" href="./blank.html"><span class="free-name">🧩 빈칸 암기노트</span><small class="free-sub">부동산학개론 60문장 · 150빈칸</small><span class="free-go" aria-hidden="true">›</span></a>' +
-          '<a class="free-card" href="./predict.html"><span class="free-name">🎯 2027 출제 확률 예측</span><small class="free-sub">12문항 · 무료 가상 포인트 1,000 P</small><span class="free-go" aria-hidden="true">›</span></a>' +
+          '<a class="free-card" href="./predict.html"><span class="free-name">🎯 AI vs 수험생 100문제 대결</span><small class="free-sub">민법 50 · 학개론 50 · 4지선다 즉시 풀이</small><span class="free-go" aria-hidden="true">›</span></a>' +
           '<a class="free-card" href="./mnemonics.html"><span class="free-name">🧠 핵심 암기장 107</span><small class="free-sub">6과목 두문자 · 뜻 가리기</small><span class="free-go" aria-hidden="true">›</span></a>' +
           '<button type="button" class="free-card" data-view="daily"><span class="free-name">📬 이 화면에서 오늘 10문제</span><small class="free-sub">바로 풀기 · 자동 채점</small><span class="free-go" aria-hidden="true">›</span></button>' +
         '</div>' +
@@ -2604,7 +2625,7 @@ function renderHome(preserve){
   if(!DB.exam){ return; }
   ensureDaily();
   body.innerHTML =
-    '<div id="homeView" class="home">' + homeViewHTML() + pastBannersHTML() + homeTilesHTML() +
+    '<div id="homeView" class="home">' + homeViewHTML() + predict100BannerHTML() + pastBannersHTML() + homeTilesHTML() +
       '<div id="homeToolsSlot" class="home-tools-slot" aria-label="학습 도구 — 설정·출제·검색·모아·다크"></div>' +
     '</div>' +
     detailViewHTML() +
@@ -3603,7 +3624,7 @@ function paidPriceBannerHTML(){
 }
 /* ===== 🆓 무료 제공 콘텐츠 배너 (2026-12-25 · 💎 유료 가격표 바로 아래) — 가입·결제 없이 0원 =====
    · 6개 원터치 칩: 📚 기출 15년치(units.html) · 🧠 핵심 암기장(mnemonics.html) · 📅 매일 일일학습(daily.html) ·
-     🎯 출제 확률 예측(predict.html) · 💬 PASS 합격톡(talk.html) · 📥 무료 PDF 자료실(open-pay → 무료 PDF 자료실 모달) */
+     🎯 AI vs 수험생 100문제 출제 확률 대결(predict.html) · 💬 PASS 합격톡(talk.html) · 📥 무료 PDF 자료실(open-pay → 무료 PDF 자료실 모달) */
 function freeContentBannerHTML(){
   return '<section class="fcb" id="freeContentBanner" aria-label="🆓 무료 제공 콘텐츠 — 가입·결제 없이 0원">' +
     '<div class="fcb-head"><span class="fcb-title"><span aria-hidden="true">🆓</span> 무료로 바로 이용하는 콘텐츠</span><span class="fcb-tag">가입·결제 없이 0원</span></div>' +
@@ -3611,7 +3632,7 @@ function freeContentBannerHTML(){
       '<a class="fcb-chip" href="./units.html" aria-label="기출 15년치 3,000문항 — 단원별 기출 풀이로 이동"><span class="fcb-ic" aria-hidden="true">📚</span><span class="fcb-tx"><b>기출 15년치</b><small>3,000문항</small></span><span class="fcb-go" aria-hidden="true">›</span></a>' +
       '<a class="fcb-chip" href="./mnemonics.html" aria-label="핵심 암기장 107카드 — 핵심 암기장으로 이동"><span class="fcb-ic" aria-hidden="true">🧠</span><span class="fcb-tx"><b>핵심 암기장</b><small>107카드</small></span><span class="fcb-go" aria-hidden="true">›</span></a>' +
       '<a class="fcb-chip" href="./daily.html" aria-label="매일 일일학습 1·2차 10·20 — 일일학습으로 이동"><span class="fcb-ic" aria-hidden="true">📅</span><span class="fcb-tx"><b>매일 일일학습</b><small>1·2차 10·20</small></span><span class="fcb-go" aria-hidden="true">›</span></a>' +
-      '<a class="fcb-chip" href="./predict.html" aria-label="출제 확률 예측 — 무료 가상 포인트로 참여"><span class="fcb-ic" aria-hidden="true">🎯</span><span class="fcb-tx"><b>출제 확률 예측</b><small>무료 가상 포인트</small></span><span class="fcb-go" aria-hidden="true">›</span></a>' +
+      '<a class="fcb-chip" href="./predict.html" aria-label="AI vs 수험생 100문제 출제 확률 대결 — 무료로 참여"><span class="fcb-ic" aria-hidden="true">🎯</span><span class="fcb-tx"><b>AI vs 수험생 100문제</b><small>민법 50·학개론 50</small></span><span class="fcb-go" aria-hidden="true">›</span></a>' +
       '<a class="fcb-chip" href="./talk.html" aria-label="PASS 합격톡 — 입장코드 6386 수험생 대화방"><span class="fcb-ic" aria-hidden="true">💬</span><span class="fcb-tx"><b>PASS 합격톡</b><small>입장코드 6386</small></span><span class="fcb-go" aria-hidden="true">›</span></a>' +
       '<button type="button" class="fcb-chip" data-action="open-pay" aria-label="무료 PDF 자료실 — 전 회차·전 과목 무료 PDF 열기"><span class="fcb-ic" aria-hidden="true">📥</span><span class="fcb-tx"><b>무료 PDF 자료실</b><small>전 회차·전 과목 무료</small></span><span class="fcb-go" aria-hidden="true">›</span></button>' +
     '</div>' +
