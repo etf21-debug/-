@@ -1,22 +1,22 @@
 /*!
  * 🎯 공인중개사 1차 — AI vs 수험생 100문제 출제 확률 대결 (pass/predict.js)
- * · 데이터: pass/predict100.js (window.PASS_PREDICT100)
- * · 저장: 이 브라우저 localStorage 'pass.predict100.v1' 만 — 서버 전송 0 · 외부 API 0
+ * · 데이터: pass/predict100.js (window.PASS_PREDICT100) — 실제 시험과 같은 5지선다(①~⑤) 100문항
+ * · 저장: 이 브라우저 localStorage 'pass.predict100.v2' 만 — 서버 전송 0 · 외부 API 0
  * · 초기 수험생 투표 0표(허위 참여자 수 없음) — 실제 투표한 것만 집계
  * · 100% 무료 학습 포인트(P) 전용: 현금화·환전·경품·유료 충전 0
- * · 2026-12-29 신설
+ * · 2026-12-29 신설 · 2026-12-29 5지선다(①~⑤) 복구(v2 — 이전 버전 캐시와 키 분리) + 문항별 출제 근거 표시
  */
 (function () {
   'use strict';
   var DATA = window.PASS_PREDICT100;
   if (!DATA || !DATA.questions) return;
 
-  var KEY = 'pass.predict100.v1';
+  var KEY = 'pass.predict100.v2';
   var START_POINTS = 1000;
   var STAKES = [50, 100, 200];
   var MISSION_N = 3;
   var MISSION_REWARD = 100;
-  var CNO = ['①', '②', '③', '④'];
+  var CNO = ['①', '②', '③', '④', '⑤'];
   var TIERS = [
     { min: 30, name: '👑 수석 예측가' },
     { min: 15, name: '🏆 예측 달인' },
@@ -48,7 +48,7 @@
   /* ───────── 상태 ───────── */
   function blankState() {
     return {
-      v: 1, points: START_POINTS, stake: 50, combo: 0, bestCombo: 0,
+      v: 2, points: START_POINTS, stake: 50, combo: 0, bestCombo: 0,
       votes: {}, solved: {}, missionRewardDate: '', startedAt: Date.now()
     };
   }
@@ -74,7 +74,7 @@
         var v = s.solved[id], q = QMAP[id];
         if (!q || !v) return;
         var c = Number(v.c);
-        if (c < 1 || c > 4) return;
+        if (c < 1 || c > 5) return;
         out.solved[id] = {
           c: c, ok: c === q.answer, s: Number(v.s) || 0, b: Number(v.b) || 0,
           ts: Number(v.ts) || Date.now()
@@ -195,6 +195,10 @@
       line = '내 포인트가 50P 미만이라 무료 연습으로 채점했어요 (포인트 변동 없음)';
     }
     h += '<p class="pq-pointline">' + esc(line) + '</p>';
+    if (q.reasonDetail || q.reason) {
+      h += '<div class="pq-reasonbox"><b class="pq-reasonbox-t">📊 출제 근거 — 실제 기출 이력</b>' +
+           '<p class="pq-reasonbox-b">' + esc(q.reasonDetail || q.reason) + '</p></div>';
+    }
     h += '<span class="pq-explabel">해설</span>';
     h += '<p class="pq-explain">' + esc(q.explain) + '</p>';
     h += '<p class="pq-basis">출처: ' + esc(q.srcLabel) + ' · ' + esc(q.subjectShort) + ' ' + esc(q.unit) + (q.lawUpdated ? ' · ⚖️ 최신 개정 반영' : '') + '</p>';
@@ -222,6 +226,7 @@
          '<span class="pq-topic">' + esc(q.srcLabel) + ' 기출</span></div>';
     h += '<div class="pq-bar" aria-hidden="true"><span style="width:' + q.aiProb + '%"></span></div>';
     h += '</div>';
+    if (q.reason) h += '<p class="pq-reason">' + esc(q.reason) + '</p>';
     h += '<p class="pq-stem" id="stem-' + q.id + '">' + esc(q.stem) + '</p>';
     h += bodyHTML(q);
     h += '<div class="pq-vote" role="group" aria-label="내 예측 투표 — 이 문제가 출제될까요?">';
@@ -229,8 +234,8 @@
     h += '<button type="button" class="pq-vbtn down' + (v === 'low' ? ' is-on' : '') + '" data-act="vote" data-vote="low" aria-pressed="' + (v === 'low' ? 'true' : 'false') + '">💤 낮을 듯</button>';
     h += '</div>';
     h += '<p class="pq-vres" data-role="vres">' + voteResHTML(q.id) + '</p>';
-    h += '<div class="pq-choices" role="group" aria-label="4지선다 보기 — 누르면 즉시 채점">';
-    for (var c = 1; c <= 4; c++) {
+    h += '<div class="pq-choices" role="group" aria-label="5지선다 보기 — 누르면 즉시 채점">';
+    for (var c = 1; c <= 5; c++) {
       var cls = 'pq-choice';
       var dis = '';
       if (st) {
@@ -251,7 +256,7 @@
   function renderList() {
     var qs = DATA.questions.filter(function (q) { return filter === 'all' || q.subject === filter; });
     $('listCap').textContent = '📋 ' + (filter === 'all' ? '전체' : subjShort(filter)) + ' ' + qs.length +
-      '문항 · 카드마다 ① 내 예측 투표 → ② 걸고 4지선다 즉시 풀이';
+      '문항 · 카드마다 ① 내 예측 투표 → ② 걸고 5지선다 즉시 풀이';
     var html = '';
     for (var i = 0; i < qs.length; i++) html += cardHTML(qs[i]);
     $('list').innerHTML = html;
@@ -309,7 +314,7 @@
     var q = QMAP[id];
     if (!q) return;
     if (state.solved[id]) return;
-    if (!(c >= 1 && c <= 4)) return;
+    if (!(c >= 1 && c <= 5)) return;
     var card = document.querySelector('.pq[data-id="' + id + '"]');
     var stake = effStake();
     var ok = (c === q.answer);
