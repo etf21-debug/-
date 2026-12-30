@@ -300,6 +300,21 @@
   var WRONG_HREF = './game-hub.html#bossCard';
   var WRONG_LABEL = '오답 한 문제만 더 풀기 →';
 
+  /* ================= ⛵ 판옥선 레이스 영상 · 누구나 참가 (공인 PASS 전용 · 2026-12-31) =================
+     · 유튜브로 나가지 않고 앱 안에서 바로 보는 72초 영상 (pass/media/ 경량 MP4 · 포스터)
+     · 누구나 익명 별명으로 참가 → 이 브라우저(localStorage) + ?join= 공유 링크로 합류
+     · 영상 속 익명 3척(공-은·공-정·공-연)은 「체험 예시」 배지로 실제 참가자와 분리 */
+  var IS_PASS = APP === 'pass';
+  var RACE_VIDEO = 'media/gongin1_panokseon_race_72s_540.mp4';
+  var RACE_POSTER = 'media/gongin1_panokseon_race_thumb_540.jpg';
+  var JKEY = 'wproadmap.join.v1.' + APP;
+  var JOIN_EXAMPLES = [
+    { n: '공-은', s: 70 },
+    { n: '공-정', s: 68 },
+    { n: '공-연', s: 64 }
+  ];
+  var join = null, jGoal = 70;
+
   /* ================= 유틸 ================= */
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -446,6 +461,9 @@
       '<p class="pr-lead" id="prHeroLead"><b>' + esc(CFG.sub) + '</b> — 점수를 기록하면 내 판옥선 ⛵가 합격의 길을 달립니다.</p>' +
       '<p class="pr-hero-note">로그인·서버 0원 · 이 브라우저(localStorage)에만 저장 · 외부 전송 0</p>' +
     '</section>' +
+
+    /* ---------- ⛵ 판옥선 레이스 72초 영상 + 🏁 누구나 참가 (공인 PASS 전용) ---------- */
+    (IS_PASS ? raceVideoJoinHTML() : '') +
 
     /* ---------- 1. 내 합격 목표 & 코스 설정 ---------- */
     '<section class="pr-card" id="prGoalCard" aria-labelledby="prGoalH">' +
@@ -1338,6 +1356,17 @@
       if (t.closest('#prGroupRankCopy')) { copyText(groupRankText(), '🏁 그룹 순위 복사 완료 — 스터디방에 붙여넣기!'); return; }
       if (t.closest('#prShareBtn')) { shareOut(shareText()); return; }
 
+      /* ⛵ 판옥선 레이스 영상 · 누구나 참가 (공인 PASS 전용) */
+      if (IS_PASS) {
+        var jg = t.closest('[data-jgoal]');
+        if (jg && jg.closest('#prJGoals')) { jGoal = Number(jg.getAttribute('data-jgoal')) || 70; updateJoinChips(); return; }
+        if (t.closest('#prJGo')) { doJoin(); return; }
+        if (t.closest('#prJCopyLink')) { copyMyJoinLink(); return; }
+        if (t.closest('#prJShare')) { shareMyJoin(); return; }
+        if (t.closest('#prJArriveGo')) { focusJoinForm(); return; }
+        if (t.closest('#prVFull')) { openVideoFull(); return; }
+      }
+
       if (t.closest('#prCelX') || t.closest('#prCelClose') || t.closest('#prCelOv')) { closeCelebration(); return; }
       if (t.closest('#prCelShare')) { shareOut(shareText()); return; }
     });
@@ -1399,6 +1428,7 @@
       }
       if (e.key === 'Enter' && t.id === 'prScoreInput') { e.preventDefault(); doCommitFromInputs(); return; }
       if (e.key === 'Enter' && t.id === 'prImportText') { e.preventDefault(); doImportFromText(); return; }
+      if (IS_PASS && e.key === 'Enter' && t.id === 'prJNick') { e.preventDefault(); doJoin(); return; }
       if (e.key === 'Escape') { if (!$('prSheet').hidden) closeGate(); if (!$('prCel').hidden) closeCelebration(); }
     });
   }
@@ -1605,6 +1635,249 @@
     shareOut('💌 엄마·아빠, 저 합격길 걷고 있어요! 힘들 때 힘이 되는 한마디 응원 부탁해요. 👉 ' + CFG.shareUrl);
   }
 
+  /* ================= ⛵ 판옥선 레이스 영상 + 🏁 누구나 참가 (공인 PASS 전용) ================= */
+  function raceVideoJoinHTML() {
+    var gateOpts = GATE_META.map(function (g, i) {
+      return '<option value="' + (i + 1) + '">' + (i + 1) + '관문 · ' + esc(g.short) + '</option>';
+    }).join('');
+    var jGoals = [60, 70, 80, 90].map(function (g) {
+      return '<button type="button" class="pr-chip" data-jgoal="' + g + '" aria-pressed="false">' + g + '점</button>';
+    }).join('');
+    return '' +
+    /* ---------- ⛵ 판옥선 레이스 72초 영상 (앱 안에서 바로 재생) ---------- */
+    '<section class="pr-card pr-vcard" id="prVideoCard" aria-labelledby="prVideoH">' +
+      '<div class="pr-vhead"><span class="pr-vbadge">▶ 앱에서 바로 보는 72초 영상</span><span class="pr-vmeta">유튜브 안 거침 · 광고 0 · 로그인 0</span></div>' +
+      '<h2 class="pr-h2" id="prVideoH">⛵ 제1회 공인1 명량대첩 판옥선 레이스</h2>' +
+      '<p class="pr-sub">여수 선소에서 진도 울돌목까지 — 7관문 합격길을 달리는 72초 판옥선 레이스 영상을 공인 PASS 앱 안에서 바로 재생합니다.</p>' +
+      '<div class="pr-vbox">' +
+        '<video id="prRaceVideo" class="pr-video" controls playsinline preload="metadata" poster="' + RACE_POSTER + '" width="540" height="960" aria-label="제1회 공인1 명량대첩 판옥선 레이스 72초 영상">' +
+          '<source src="' + RACE_VIDEO + '" type="video/mp4">' +
+          '이 브라우저는 영상 재생을 지원하지 않습니다. <a href="' + RACE_VIDEO + '">영상 파일 내려받기</a>' +
+        '</video>' +
+      '</div>' +
+      '<div class="pr-vlinks">' +
+        '<button type="button" class="pr-vlink" id="prVFull">⛶ 전체화면 보기</button>' +
+        '<a class="pr-vlink" href="' + RACE_VIDEO + '" download="공인1_판옥선레이스_72초.mp4">⬇ 영상 파일 저장</a>' +
+      '</div>' +
+      '<p class="pr-note">※ 유튜브로 나가지 않고 이 앱 안에서 바로 재생됩니다 · 영상 속 3척(공-은·공-연·공-정)은 <b>체험 예시</b>입니다.</p>' +
+    '</section>' +
+
+    /* ---------- 🏁 누구나 판옥선 레이스 참가하기 ---------- */
+    '<section class="pr-card pr-jcard" id="prJoinCard" aria-labelledby="prJoinH">' +
+      '<h2 class="pr-h2" id="prJoinH">🏁 누구나 판옥선 레이스 참가하기</h2>' +
+      '<p class="pr-sub">로그인·서버비 0원 · 개인정보(실명·전화번호·이메일) 0건 — 익명 별명만 적고 내 판옥선을 출발시키세요!</p>' +
+      '<div class="pr-jarrive" id="prJArrive" hidden><p id="prJArriveTx"></p><button type="button" class="pr-btn pr-btn-gold pr-btn-block" id="prJArriveGo">⛵ 나도 참가하기 — 내 판옥선 출발시키기</button></div>' +
+      '<div class="pr-jform" id="prJForm">' +
+        '<div class="pr-jfield"><label class="pr-label" for="prJNick">닉네임 · 익명 별명 (최대 12자)</label>' +
+          '<input type="text" id="prJNick" class="pr-jin" maxlength="12" autocomplete="off" placeholder="예: 공-민 · 여수 수험생"></div>' +
+        '<div class="pr-jfield"><span class="pr-label">목표 점수</span><div class="pr-chips" id="prJGoals">' + jGoals + '</div></div>' +
+        '<div class="pr-jfield"><label class="pr-label" for="prJGate">현재 관문 (여수 선소 ~ 진도 울돌목)</label>' +
+          '<select id="prJGate" class="pr-jin">' + gateOpts + '</select></div>' +
+        '<div class="pr-jgrid">' +
+          '<label>오늘 푼 문항 수 (선택)<input type="number" id="prJQ" class="pr-jin" inputmode="numeric" min="0" max="999" placeholder="예: 30"></label>' +
+          '<label>오늘 점수 (선택)<input type="number" id="prJS" class="pr-jin" inputmode="numeric" min="0" max="100" placeholder="예: 72"></label>' +
+        '</div>' +
+        '<button type="button" class="pr-btn pr-btn-gold pr-btn-block" id="prJGo">⛵ 내 판옥선 출발시키기!</button>' +
+        '<p class="pr-jstatus" id="prJStatus" role="status" aria-live="polite"></p>' +
+      '</div>' +
+      '<div class="pr-jout" id="prJOut" hidden>' +
+        '<span class="pr-jout-k">🔗 내 배 링크 — 탭 한 번이면 친구·스터디원이 같은 레이스에 합류!</span>' +
+        '<p class="pr-jlink" id="prJLink"></p>' +
+        '<span class="pr-jout-k">💬 카톡·밴드 복사용 참가 문구</span>' +
+        '<p class="pr-jtext" id="prJText"></p>' +
+        '<div class="pr-jout-btns">' +
+          '<button type="button" class="pr-btn pr-btn-out pr-btn-block" id="prJCopyLink">📋 내 배 링크 복사</button>' +
+          '<button type="button" class="pr-btn pr-btn-gold pr-btn-block" id="prJShare">📤 공유하기 (카톡·밴드)</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pr-jboard-head"><h3>🏁 판옥선 레이스 참가 보드</h3><span class="pr-jcount" id="prJCount"></span></div>' +
+      '<div class="pr-lanes" id="prJBoard"></div>' +
+      '<p class="pr-note">※ 「내 배」= 이 폰에서 출발시킨 내 판옥선 · 「친구 링크」= 공유 링크(?join=)로 함께 들어온 친구 배 · 「체험 예시」= 영상 속 익명 3척(공-은 70 · 공-정 68 · 공-연 64)으로 실제 참가자가 아닙니다. 서버 없이 이 브라우저(localStorage)에만 저장·외부 전송 0건 · 실명·전화번호·이메일은 적지 마세요.</p>' +
+    '</section>';
+  }
+
+  function joinStateLoad() {
+    var d = { me: null, friends: [] };
+    try {
+      var s = JSON.parse(localStorage.getItem(JKEY) || 'null');
+      if (s && typeof s === 'object') {
+        if (s.me && typeof s.me === 'object') d.me = jNorm(s.me);
+        if (Array.isArray(s.friends)) d.friends = s.friends.map(jNorm).filter(function (x) { return !!x; }).slice(-30);
+      }
+    } catch (e) { /* 무시 */ }
+    return d;
+  }
+  function joinStateSave() { try { localStorage.setItem(JKEY, JSON.stringify(join)); } catch (e) { /* 무시 */ } }
+  function cleanNick(raw) {
+    return String(raw == null ? '' : raw).replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
+  }
+  function jNorm(o) {
+    if (!o || typeof o !== 'object') return null;
+    var n = cleanNick(o.n); if (!n) return null;
+    var goal = Math.round(Number(o.o)); if ([60, 70, 80, 90].indexOf(goal) < 0) goal = 70;
+    var gate = Math.round(Number(o.g)); if (!isFinite(gate)) gate = 1; gate = clamp(gate, 1, 7);
+    var q = Math.round(Number(o.q)); if (!isFinite(q)) q = 0; q = clamp(q, 0, 999);
+    var sc = null;
+    if (o.s !== null && typeof o.s !== 'undefined' && o.s !== '' && isFinite(Number(o.s))) sc = clamp(Math.round(Number(o.s)), 0, 100);
+    var t = Number(o.t); if (!isFinite(t) || t <= 0) t = Date.now();
+    return { n: n, o: goal, g: gate, q: q, s: sc, t: t };
+  }
+  function joinEncode(p) { return b64uEncode(JSON.stringify({ n: p.n, o: p.o, g: p.g, q: p.q, s: p.s, t: p.t })); }
+  function joinDecode(code) {
+    try {
+      if (!code || code.length > 400 || !/^[A-Za-z0-9_\-]+$/.test(code)) return null;
+      return jNorm(JSON.parse(b64uDecode(code)));
+    } catch (e) { return null; }
+  }
+  function joinLink(p) { return location.origin + location.pathname + '?join=' + joinEncode(p); }
+  function joinShareText(p) {
+    var extra = ' · 목표 ' + p.o + '점';
+    if (p.q) extra += ' · 오늘 ' + p.q + '문항';
+    if (p.s !== null && typeof p.s === 'number') extra += ' (' + p.s + '점)';
+    return '⛵ 제1회 공인1 명량대첩 판옥선 레이스 — ' + p.n + ' 님이 ' + p.g + '관문 ' + GATE_META[p.g - 1].short + '에서 출발!' + extra + ' 너도 판옥선 타고 합격길 달리자 👉 ' + joinLink(p);
+  }
+  function gateFromScore(s) {
+    var c = 0;
+    for (var i = 0; i < NEED_BASE.length; i++) { if (s >= NEED_BASE[i]) c = i + 1; else break; }
+    return clamp(c + 1, 1, 7);
+  }
+  function updateJoinChips() {
+    var els = document.querySelectorAll('#prJGoals [data-jgoal]');
+    for (var i = 0; i < els.length; i++) {
+      var on = Number(els[i].getAttribute('data-jgoal')) === jGoal;
+      els[i].classList.toggle('on', on); els[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function fillJoinForm() {
+    if (!IS_PASS || !join) return;
+    var me = join.me;
+    if (me) {
+      jGoal = me.o;
+      if ($('prJNick') && document.activeElement !== $('prJNick')) $('prJNick').value = me.n;
+      if ($('prJGate')) $('prJGate').value = String(me.g);
+      if ($('prJQ')) $('prJQ').value = me.q ? String(me.q) : '';
+      if ($('prJS')) $('prJS').value = (me.s !== null && typeof me.s === 'number') ? String(me.s) : '';
+    }
+    updateJoinChips();
+  }
+  function doJoin() {
+    if (!IS_PASS || !join) return;
+    var nick = cleanNick($('prJNick') ? $('prJNick').value : '');
+    if (!nick) { toast('익명 별명(닉네임)을 먼저 적어 주세요 — 예: 공-민'); try { $('prJNick').focus(); } catch (e) {} return; }
+    if ((nick.match(/\d/g) || []).length >= 7 || nick.indexOf('@') >= 0) { toast('전화번호·이메일은 적지 마세요 — 익명 별명만!'); return; }
+    var gate = clamp(Math.round(Number($('prJGate') ? $('prJGate').value : 1)) || 1, 1, 7);
+    var qRaw = String($('prJQ') ? $('prJQ').value : '').trim();
+    var q = qRaw === '' ? 0 : clamp(Math.round(Number(qRaw)) || 0, 0, 999);
+    var sRaw = String($('prJS') ? $('prJS').value : '').trim();
+    var sc = null;
+    if (sRaw !== '' && isFinite(Number(sRaw))) sc = clamp(Math.round(Number(sRaw)), 0, 100);
+    var prev = join.me;
+    var p = { n: nick, o: jGoal, g: gate, q: q, s: sc, t: Date.now() };
+    join.me = p;
+    joinStateSave();
+    renderJoin();
+    if (prev) toast('🔄 ' + nick + ' 님의 판옥선을 새로 출발시켰습니다 — ' + gate + '관문 ' + GATE_META[gate - 1].short, 2600);
+    else toast('⛵ ' + nick + ' 님의 판옥선이 ' + gate + '관문 ' + GATE_META[gate - 1].short + '에서 출발했습니다!', 2800);
+  }
+  function copyMyJoinLink() {
+    if (!join || !join.me) { toast('먼저 ⛵ 내 판옥선 출발시키기! 를 눌러 주세요'); return; }
+    copyText(joinLink(join.me), '📋 내 배 링크 복사 완료 — 카톡·밴드에 붙여넣기!');
+  }
+  function shareMyJoin() {
+    if (!join || !join.me) { toast('먼저 ⛵ 내 판옥선 출발시키기! 를 눌러 주세요'); return; }
+    shareOut(joinShareText(join.me));
+  }
+  function focusJoinForm() {
+    var inp = $('prJNick'); if (!inp) return;
+    try { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { inp.scrollIntoView(); } catch (e2) {} }
+    setTimeout(function () { try { inp.focus(); } catch (e3) {} }, 250);
+  }
+  function openVideoFull() {
+    var v = $('prRaceVideo'); if (!v) return;
+    try {
+      if (v.requestFullscreen) { v.requestFullscreen(); return; }
+      if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); return; }
+      if (v.webkitRequestFullscreen) { v.webkitRequestFullscreen(); return; }
+    } catch (e) { /* 아래 폴백 */ }
+    try { window.open(v.currentSrc || RACE_VIDEO, '_blank', 'noopener'); } catch (e2) {}
+  }
+  function queryJoin() {
+    var params; try { params = new URLSearchParams(location.search); } catch (e) { return; }
+    var jq = params.get('join'); if (!jq) return;
+    var p = joinDecode(jq); if (!p) return;
+    var isMine = !!(join.me && join.me.n === p.n && join.me.t === p.t);
+    if (isMine) return;
+    var dup = join.friends.some(function (f) { return f.n === p.n && f.t === p.t; });
+    if (!dup) join.friends.push(p);
+    if (join.friends.length > 30) join.friends = join.friends.slice(-30);
+    joinStateSave();
+    var tx = $('prJArriveTx'), box = $('prJArrive');
+    if (tx && box) {
+      tx.innerHTML = '⛵ <b>' + esc(p.n) + '</b> 님이 <b>' + p.g + '관문 ' + esc(GATE_META[p.g - 1].short) + '</b>에서 판옥선을 출발시켰습니다! (목표 ' + p.o + '점' + (p.q ? ' · 오늘 ' + p.q + '문항' : '') + (p.s !== null && typeof p.s === 'number' ? ' · 오늘 ' + p.s + '점' : '') + ')';
+      box.hidden = false;
+    }
+    setTimeout(function () { toast('⛵ ' + p.n + ' 님의 판옥선이 레이스 보드에 합류했습니다 — 나도 참가해 보세요!', 3200); }, 600);
+  }
+  function renderJoin() {
+    if (!IS_PASS || !join) return;
+    var b = $('prJBoard'); if (!b) return;
+    var rows = [];
+    if (join.me) rows.push({ n: join.me.n, o: join.me.o, g: join.me.g, q: join.me.q, s: join.me.s, t: join.me.t, kind: 'me' });
+    join.friends.forEach(function (f) { rows.push({ n: f.n, o: f.o, g: f.g, q: f.q, s: f.s, t: f.t, kind: 'friend' }); });
+    JOIN_EXAMPLES.forEach(function (x) { rows.push({ n: x.n, o: x.s, g: gateFromScore(x.s), q: 0, s: x.s, t: 0, kind: 'ex' }); });
+    rows.sort(function (a, b2) {
+      var ae = a.kind === 'ex' ? 1 : 0, be = b2.kind === 'ex' ? 1 : 0;
+      if (ae !== be) return ae - be;
+      return b2.g - a.g || b2.o - a.o || b2.q - a.q || a.t - b2.t;
+    });
+    var html = '', realRank = 0, fi = 0;
+    rows.forEach(function (r) {
+      var ex = r.kind === 'ex';
+      if (!ex) realRank++;
+      var medal, color;
+      if (ex) { medal = '예시'; color = '#8aa3b8'; }
+      else {
+        medal = RANK_MEDAL[realRank - 1] || (realRank + '위');
+        color = r.kind === 'me' ? '#c9a96e' : LANE_COLORS[(fi++) % LANE_COLORS.length];
+      }
+      var leftPct = 4 + ((r.g - 1) / 6) * 88;
+      var nameBadge = r.kind === 'me' ? '<span class="pr-jbadge is-me">내 배</span>' : r.kind === 'friend' ? '<span class="pr-jbadge is-friend">친구 링크</span>' : '<span class="pr-jbadge is-ex">체험 예시 · 실제 참가자 아님</span>';
+      var scoreTx = ex ? r.s + '점' : '목표 ' + r.o + '점';
+      var badges = '<span class="pr-goalpt">' + r.g + '관문 · ' + esc(GATE_META[r.g - 1].short) + '</span>';
+      if (ex) {
+        badges += '<span class="pr-goalpt">영상 속 익명 3척 (실제 참가자 아님)</span>';
+      } else {
+        if (r.q) badges += '<span class="pr-goalpt">👟 오늘 ' + r.q + '문항</span>';
+        if (r.s !== null && typeof r.s === 'number') badges += '<span class="pr-goalpt">🏅 오늘 ' + r.s + '점</span>';
+      }
+      html += '<div class="pr-lane pr-jlane' + (ex ? ' is-ex' : '') + (r.kind === 'me' ? ' is-me' : '') + ((realRank === 1 && !ex) ? ' is-leader' : '') + '" data-jrow="' + esc(r.kind) + '">' +
+        '<div class="pr-lane-top">' +
+          '<span class="pr-rank">' + medal + '</span>' +
+          '<b class="pr-lane-name"><i class="pr-lane-dot" style="background:' + color + '"></i>' + esc(r.n) + nameBadge + '</b>' +
+          '<span class="pr-lane-score">' + scoreTx + '</span>' +
+        '</div>' +
+        '<div class="pr-track"><span class="pr-track-fill" style="background:linear-gradient(90deg,' + hexA(color, .18) + ',' + hexA(color, .8) + ')" data-left="' + leftPct.toFixed(1) + '"></span><span class="pr-track-car" data-left="' + leftPct.toFixed(1) + '">⛵</span><span class="pr-track-flag">🏁</span></div>' +
+        '<div class="pr-lane-badges">' + badges + '</div>' +
+      '</div>';
+    });
+    b.innerHTML = html;
+    animateTracks(b);
+    var cnt = $('prJCount');
+    if (cnt) cnt.textContent = '내 배 ' + (join.me ? 1 : 0) + '척 · 친구 링크 ' + join.friends.length + '척 · 체험 예시 3척(실제 참가자 아님)';
+
+    var out = $('prJOut');
+    if (out) {
+      if (join.me) {
+        out.hidden = false;
+        if ($('prJLink')) $('prJLink').textContent = joinLink(join.me);
+        if ($('prJText')) $('prJText').textContent = joinShareText(join.me);
+        if ($('prJStatus')) $('prJStatus').textContent = '✅ ' + join.me.n + ' 님의 판옥선이 ' + join.me.g + '관문 ' + GATE_META[join.me.g - 1].short + '에서 출발했습니다! (목표 ' + join.me.o + '점' + (join.me.q ? ' · 오늘 ' + join.me.q + '문항' : '') + (join.me.s !== null && typeof join.me.s === 'number' ? ' · 오늘 ' + join.me.s + '점' : '') + ')';
+      } else {
+        out.hidden = true;
+      }
+    }
+  }
+
   /* ================= 시작 ================= */
   function queryImport() {
     var params;
@@ -1630,6 +1903,7 @@
     buildMap();
     bind();
     queryImport();
+    if (IS_PASS) { join = joinStateLoad(); queryJoin(); fillJoinForm(); renderJoin(); }
     updateVehicle();
     updateGoalCard();
     updateMap(false);

@@ -2300,6 +2300,15 @@ function predict100BannerHTML(){
     '<span class="p100-bn-go">한판 ›</span></a>';
 }
 
+/* ===== ⛵ 판옥선 레이스 72초 영상 + 누구나 참가 1줄 배너 → ./roadmap.html (2026-12-31) =====
+   · 홈 히어로 바로 아래 1줄 · 앱 안에서 바로 보는 영상, 익명 참가 (공인·감정 트랙 공통) */
+function roadmapBannerHTML(){
+  return '<a class="gamebn" id="roadmapBnHome" href="./roadmap.html" aria-label="판옥선 레이스 72초 영상 보기 — 앱에서 바로 재생, 누구나 익명으로 참가">' +
+    '<span class="gamebn-ico" aria-hidden="true">⛵</span>' +
+    '<span class="gamebn-tx"><b>72초 판옥선 레이스 영상</b> 앱에서 바로 보고 누구나 참가</span>' +
+    '<span class="gamebn-go" aria-hidden="true">›</span></a>';
+}
+
 /* ===== 🎮 공부 게임 3종 세트 1줄 배너 → ./game-hub.html (2026-12-29) =====
    · 홈 히어로 바로 아래 1줄 · 공인중개사 트랙에서만 표시 (감정평가사 트랙 제외) */
 function gameHubBannerHTML(){
@@ -2669,7 +2678,7 @@ function renderHome(preserve){
   if(!DB.exam){ return; }
   ensureDaily();
   body.innerHTML =
-    '<div id="homeView" class="home">' + homeViewHTML() + gameHubBannerHTML() + predict100BannerHTML() + pastBannersHTML() + homeTilesHTML() + inviteBannerHTML() +
+    '<div id="homeView" class="home">' + homeViewHTML() + roadmapBannerHTML() + gameHubBannerHTML() + predict100BannerHTML() + pastBannersHTML() + homeTilesHTML() + inviteBannerHTML() +
       '<div id="homeToolsSlot" class="home-tools-slot" aria-label="학습 도구 — 설정·출제·검색·모아·다크"></div>' +
     '</div>' +
     detailViewHTML() +
