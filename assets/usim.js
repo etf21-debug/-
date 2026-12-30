@@ -173,7 +173,7 @@
   /* ══════════════════════════════════════════════════════════════
      3) 📋 1분 설문 접수 현황 (관리자 모달 전용 · 붙여넣기 분석)
      ══════════════════════════════════════════════════════════════ */
-  var SURVEY = { s: null, prefix: "", filter: "all", subs: [], others: 0, groups: [] };
+  var SURVEY = { s: null, prefix: "", filter: "all", subs: [], others: 0, groups: [], parsed: false, saved: false };
 
   function digits(s) { return String(s == null ? "" : s).replace(/\D/g, ""); }
   function normPhone(s) {
@@ -329,7 +329,7 @@
     var subs = SURVEY.subs, groups = SURVEY.groups;
     if (!SURVEY.parsed) {
       sumEl.innerHTML = "";
-      listEl.innerHTML = '<p class="usvs-empty">아직 분석한 설문이 없습니다.<br>구글 설문 응답 시트에서 응답 범위를 복사해 위 칸에 붙여넣고 [🔎 분석]을 눌러 주세요.</p>';
+      listEl.innerHTML = '<p class="usvs-empty">아직 표시할 설문이 없습니다.<br>관리자 PIN 인증 직후 <b>저장된 실제 접수(암호문)</b>가 자동으로 복호화되어 여기에 표시됩니다. 또는 구글 설문 응답 시트에서 응답 범위를 복사해 위 칸에 붙여넣고 [🔎 분석]을 눌러 주세요.</p>';
       if (chips) chips.hidden = true;
       if (copyBtn) copyBtn.disabled = true;
       return;
@@ -344,7 +344,7 @@
     var weekCnt = subs.filter(function (s) { return s.ts && s.ts.getTime() >= weekAgo; }).length;
     var agreeCnt = subs.filter(function (s) { return s.agreeY; }).length;
 
-    sumEl.innerHTML = "📋 1분 설문 <b>" + total + "건</b> · 응답자 <b>" + subjects + "명</b>"
+    sumEl.innerHTML = (SURVEY.saved ? "<b>🔐 실제 접수(암호문 복호화)</b> · " : "") + "📋 1분 설문 <b>" + total + "건</b> · 응답자 <b>" + subjects + "명</b>"
       + " · <span class=\"hot\">🔥 재접수 " + againCnt + "명</span>"
       + " · 오늘 <b>" + todayCnt + "건</b> · 최근 7일 <b>" + weekCnt + "건</b>"
       + " · 마케팅 동의 <b>Y " + agreeCnt + "건</b>"
@@ -409,6 +409,7 @@
     SURVEY.others = res.others;
     SURVEY.groups = groupSubs(res.subs);
     SURVEY.parsed = true;
+    SURVEY.saved = false;
     SURVEY.filter = "all";
     svRender();
     if (!res.subs.length) {
@@ -417,6 +418,24 @@
     }
     var again = SURVEY.groups.filter(function (g) { return g.again; }).length;
     svMsg((fromClipboard ? "📋 클립보드에서 붙여넣어 분석했습니다. " : "✅ 분석 완료 — ") + "1분 설문 " + res.subs.length + "건 · 응답자 " + SURVEY.groups.length + "명 · 🔥 재접수 " + again + "명" + (res.others ? " (다른 접수 " + res.others + "건 제외)" : ""));
+    return true;
+  }
+
+  /* 🔐 저장된 실제 접수(암호문 복호화본 · UMISVS 가 PIN 인증 직후 호출) — 입력칸은 건드리지 않는다 */
+  function svShowSaved(text) {
+    text = String(text == null ? "" : text);
+    if (!text.trim()) return false;
+    var res = parseRows(text);
+    if (!res.subs.length) return false;
+    SURVEY.subs = res.subs;
+    SURVEY.others = res.others;
+    SURVEY.groups = groupSubs(res.subs);
+    SURVEY.parsed = true;
+    SURVEY.saved = true;
+    SURVEY.filter = "all";
+    svRender();
+    var again = SURVEY.groups.filter(function (g) { return g.again; }).length;
+    svMsg("🔐 저장된 실제 설문 접수 " + res.subs.length + "건 · 응답자 " + SURVEY.groups.length + "명 · 🔥 재접수 " + again + "명 — 시트 응답을 암호문에서 복호화해 바로 표시했습니다. (관리자 잠금 시 즉시 삭제)", false);
     return true;
   }
 
@@ -476,7 +495,7 @@
   ].join("\n");
 
   function svPurge() {
-    SURVEY.subs = []; SURVEY.groups = []; SURVEY.others = 0; SURVEY.parsed = false; SURVEY.filter = "all";
+    SURVEY.subs = []; SURVEY.groups = []; SURVEY.others = 0; SURVEY.parsed = false; SURVEY.saved = false; SURVEY.filter = "all";
     var ta = svEl("SvTa"); if (ta) ta.value = "";
     svMsg("");
     svRender();
@@ -531,7 +550,8 @@
     svRender();
   }
 
-  window.USIM_SURVEY = { purge: svPurge };
+  window.USIM_SURVEY = { purge: svPurge, showSaved: svShowSaved,
+    notice: function (t, err) { svMsg(t, err); } };
 
   ready(function () {
     initSimple();
