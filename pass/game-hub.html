@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="🎮 공부 게임 3종 세트 — 공인중개사 PASS">
 <meta name="twitter:description" content="오답 보스전 · 연속 출석 얼음 방패 · 60초 타임어택 — 5지선다 무료 학습 포인트(P) 전용.">
 <meta name="twitter:image" content="https://wangpro.kr/pass/og-image.png?v=passlogo20261220">
-<link rel="stylesheet" href="game-hub.css?v=20261229a">
+<link rel="stylesheet" href="game-hub.css?v=20261230a">
 </head>
 <body>
 
@@ -99,6 +99,9 @@
       <p class="gh-card-status" id="bossStatus">📚 쌓인 오답 0개 · 언제든 연습 모드 입장</p>
       <p class="gh-card-meta" id="bossMeta">정답 = 공격 · 3연속 = 크리티컬 공격 · 격파 0회</p>
       <button type="button" class="gh-btn gh-btn-gold" id="bossStart">⚔️ 오답 보스전 입장</button>
+      <button type="button" class="gh-btn gh-btn-out gh-bigbtn" id="chCopyAll">📋 오답 전체 복사</button>
+      <button type="button" class="gh-btn gh-btn-line gh-chbtn" id="chMake">⚔️ 스터디 도전장 만들기</button>
+      <p class="gh-chmeta" id="chMeta">내 오답으로 스터디원에게 도전장 보내기 · 3~15문항 · 받은 전적 0승 0무 0패</p>
     </article>
 
     <!-- 🔥 연속 출석 + 얼음 방패 -->
@@ -132,6 +135,7 @@
 
   <!-- ================= 🎯 게임 진행 무대 (JS 렌더) ================= -->
   <section class="gh-stage" id="stage" hidden aria-label="게임 진행">
+    <div class="gh-chbanner" id="chBanner" role="status" aria-live="polite" hidden></div>
     <div class="gh-stage-head">
       <b class="gh-stage-title" id="stageTitle">게임</b>
       <button type="button" class="gh-stage-x" id="stageClose" aria-label="게임 닫기">✕ 닫기</button>
@@ -146,6 +150,7 @@
       <li><b>🔥 연속 출석 + 🛡️ 얼음 방패</b> — 하루에 <b>3문제</b>만 풀면 <b>연속 +1일</b>. <b>7일 연속</b> 달성일에는 그날 보상이 <b>2배</b>. <b>얼음 방패</b>는 주 1회 자동 지급되고, 하루 빠져도 연속 기록을 지켜 줍니다.</li>
       <li><b>⚔️ 오답 보스전</b> — 틀린 문항은 자동으로 <b>오답 뱅크</b>에 쌓입니다. <b>오답 5개 이상</b>이면 진짜 보스전(오답 5~7문항) 오픈, 언제든 <b>연습 모드</b>도 가능. 정답은 공격, 3연속 정답은 <b>크리티컬(2 데미지)</b>, 오답은 보스 반격(내 HP −1). 격파 시 <b>승리 배지 + 포인트 폭발</b>.</li>
       <li><b>⚡ 60초 타임어택</b> — 60초 카운트다운 동안 빠르게 5지선다(①~⑤). <b>속도 보너스</b>와 <b>콤보 보너스</b>로 점수를 쌓고 <b>BEST SCORE</b>를 갱신하세요. 끝나면 <b>결과 카드 복사</b>.</li>
+      <li><b>⚔️ 스터디 오답 보스전 도전장</b> — 내 오답(보완할 문제) <b>3~15문항</b>으로 <b>도전장 링크</b>를 만들어 카톡·밴드 스터디원에게 보내세요. 링크만 열면 <b>같은 순서</b>로 문제가 열리고 <b>목표 점수</b>로 승·무·패를 가립니다. <b>📋 오답 전체 복사</b>로 문제·선지·내 답·정답·해설을 한 번에 복사할 수 있어요. (로그인·서버 0원)</li>
     </ul>
   </section>
 
@@ -163,6 +168,7 @@
     </div>
     <textarea class="gh-sharetext" id="shareText" readonly rows="10" aria-label="공유할 결과 카드 문구"></textarea>
     <button type="button" class="gh-btn gh-btn-gold" id="shareCopy">📋 결과 카드 복사하기</button>
+    <button type="button" class="gh-btn gh-btn-out" id="shareNative" hidden>📤 바로 공유하기 (카톡·밴드)</button>
     <p class="gh-copyms" id="shareCopyMsg" role="status" aria-live="polite"></p>
   </div>
 </div>
@@ -170,6 +176,6 @@
 <div class="gh-toast" id="ghToast" role="status" aria-live="polite" hidden></div>
 
 <script src="predict100.js?v=20261229a" defer></script>
-<script src="game-hub.js?v=20261229a" defer></script>
+<script src="game-hub.js?v=20261230a" defer></script>
 </body>
 </html>
