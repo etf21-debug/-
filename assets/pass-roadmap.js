@@ -761,7 +761,7 @@
     /* 머리말 */
     var gEl = $('prMapGate'), nEl = $('prMapNeed');
     if (cleared >= 7) {
-      gEl.textContent = '🏆 ' + GATE_META[6].short + ' — 명량대첩 대승! 완주';
+      gEl.textContent = '🏆 ' + GATE_META[6].short + ' · 명량대첩 대승!';
       nEl.textContent = '목표 ' + state.goal + '점 달성 · 7개 관문 모두 통과!';
     } else {
       gEl.textContent = (cur + 1) + '관문 ' + GATE_META[cur].ico + ' ' + GATE_META[cur].short + ' 도전 중';
@@ -841,7 +841,10 @@
     if (pts.length) {
       var lp = pts[pts.length - 1];
       var lx = Math.min(Math.max(lp.x, L + 16), W - R - 4);
-      s += '<text x="' + lx.toFixed(1) + '" y="' + Math.max(11, lp.y - 9).toFixed(1) + '" text-anchor="' + (lp.x > W - 50 ? 'end' : 'middle') + '" font-size="12" font-weight="900" fill="#0b3d2e">' + lp.v + '점</text>';
+      /* 마지막 점이 목표선·기준선에 붙으면 값 라벨을 아래로 내려 겹침 방지 */
+      var nearLine = Math.abs(lp.y - yOf(state.goal)) < 14 || Math.abs(lp.y - yOf(CFG.cutValue)) < 14;
+      var ly = nearLine ? Math.min(H - 3, lp.y + 16) : Math.max(11, lp.y - 9);
+      s += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + (lp.x > W - 50 ? 'end' : 'middle') + '" font-size="12" font-weight="900" fill="#0b3d2e">' + lp.v + '점</text>';
     }
     s += '</svg>';
     return s;
