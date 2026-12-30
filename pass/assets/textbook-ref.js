@@ -129,8 +129,8 @@
       if (sec.items && sec.items.length) {
         h += '<div class="tbref-items"><div class="tbref-items-h">이 쪽에서 다루는 항목</div><ul>' + sec.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
       }
-      h += '<p class="tbref-paidmsg">전체 설명·조문 원문은 <b>' + esc(book.name || '기본서') + ' p.' + esc(page) + '</b>에 있습니다.<br>이 앱의 합격기본서는 유료 구독에 포함된 PDF예요.</p>' +
-        '<a class="tbref-primary" href="' + esc(book.buyUrl || M.buyUrl || 'index.html') + '">📚 ' + esc(M.name || '') + ' 합격기본서 안내 보기 →</a>';
+      h += '<p class="tbref-paidmsg">전체 설명·조문 원문은 <b>' + esc(book.name || '기본서') + ' p.' + esc(page) + '</b>에 있습니다.<br>이 앱의 합격요약집·기본서는 유료 구독에 포함된 PDF예요.</p>' +
+        '<a class="tbref-primary" href="' + esc(book.buyUrl || M.buyUrl || 'index.html') + '">📚 ' + esc(M.name || '') + ' 합격요약집·기본서 안내 보기 →</a>';
     }
     openHTML(h);
   }
