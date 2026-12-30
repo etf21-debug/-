@@ -633,6 +633,8 @@
     renderReview();
   }
 
+  function tbRef2(q) { try { var id = q && q.id; return (window.TBRef && id) ? window.TBRef.btn(id) : ''; } catch (e) { return ''; } }
+
   function renderReview() {
     var list = $('reviewList');
     list.innerHTML = '';
@@ -683,6 +685,7 @@
     if (q.summaryRef) {
       h += '<p class="qref" style="margin:0">📗 2차 합격요약집 [' + esc(q.summaryCode) + '] p.' + (q.summaryPage < 10 ? '0' + q.summaryPage : q.summaryPage) + (q.codeTitle ? ' · ' + esc(q.codeTitle) : '') + '</p>';
     }
+    h += tbRef2(q);
     return h;
   }
 

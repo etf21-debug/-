@@ -303,6 +303,9 @@ a.top-chip.passtalk-mini{background:linear-gradient(135deg,#F8E38E 0%,#E9CA63 30
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<link rel="stylesheet" href="assets/textbook-ref.css?v=tb1230a">
+<script src="data/textbook-map.js?v=tb1230a"></script>
+<script src="assets/textbook-ref.js?v=tb1230a"></script>
 <script>
 (function(){
 'use strict';
@@ -605,6 +608,7 @@ function correctPositions(it){
 function pickedLabel(it, orig){ const pos = it.order.indexOf(orig); return pos >= 0 ? CIRCLED[pos] : ''; }
 
 /* ---------- review card ---------- */
+function tbRef(qid){ return (window.TBRef && qid) ? TBRef.btn(qid) : ''; }
 function reviewCardHTML(it, idx, picked, ok){
   const q = it.q; const S = SUBJECTS[q.subject] || { short:q.subjectName || q.subject, part:'1', icon:'📘' };
   const labels = !!q.optionsAreLabels;
@@ -625,7 +629,7 @@ function reviewCardHTML(it, idx, picked, ok){
   h += '<div class="explain-box"><div class="ex-head"><span class="ans-pill">정답 ' + correctPositions(it).join(' ') + '</span>';
   if (picked != null && !ok) h += '<span class="my-ans bad">내 답 ' + pickedLabel(it, picked) + '</span>';
   else if (picked == null) h += '<span class="my-ans">미응답</span>';
-  h += '<b class="ex-title">핵심 해설</b></div>';
+  h += '<b class="ex-title">핵심 해설</b></div>' + tbRef(q.id);
   h += '<div class="ex-body">' + esc(shiftText(q.explain || '', it)) + '</div>';
   if (q.answerNote) h += '<div class="ans-note">📌 ' + esc(shiftText(q.answerNote, it)) + '</div>';
   h += lawHTML(q.lawUpdate, it);

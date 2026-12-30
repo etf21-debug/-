@@ -1597,6 +1597,9 @@ body[data-exam="2"] .pstb-btn[data-exam="2"]{border-color:#f7e2ae;background:lin
 <link rel="stylesheet" href="assets/textbook-badge.css?v=tb1226a">
 <link rel="stylesheet" href="assets/voice-explain.css?v=ve1226a">
 <script src="assets/voice-explain.js?v=ve1226a"></script>
+<link rel="stylesheet" href="assets/textbook-ref.css?v=tb1230a">
+<script src="data/textbook-map.js?v=tb1230a"></script>
+<script src="assets/textbook-ref.js?v=tb1230a"></script>
 <script src="assets/textbook-badge.js?v=tb1226a"></script>
 <script src="assets/similar.js?v=passup1226a"></script>
 <script>
@@ -1633,6 +1636,7 @@ function unitPillHTML(qid){
   return '<span class="pill pill-unit" data-qid="' + esc(qid) + '" hidden></span>';
 }
 function tbBadge(qid){ return (window.PassTextbook && PassTextbook.badge) ? PassTextbook.badge(qid) : ''; }
+function tbRef(qid){ return (window.TBRef && qid) ? TBRef.btn(qid) : ''; }
 const SUBJECT_ORDER = ['realty','civil','broker','publiclaw','registry'];
 const STORAGE_KEY = 'wangpro_pass37_v1';
 const TRACKS = {
@@ -2904,7 +2908,7 @@ function questionInnerHTML(q, opts){
     (q.image ? '<div class="imgwrap"><img class="q-img" src="'+esc(q.image.src)+'" alt="'+esc(q.image.alt)+'" data-zoom="'+esc(q.image.src)+'" loading="lazy"><div class="img-hint">이미지를 누르면 크게 볼 수 있어요</div></div>' : '');
   html += '<div class="opts '+(q.optionsAreLabels?'labels':'')+'">'+optionButtonsHTML(q, {selected:sel, revealed:revealed, action:opts.action, disabled:opts.disabled})+'</div>';
   if(revealed){
-    html += '<div class="explain-box"><div class="ex-head"><span class="ans-pill">정답 '+ansLabel(q)+'</span><b>핵심 해설</b>'+tbBadge(q.id)+(sel && !isRight(q, sel) ? '<span class="ri-wrong">내 답 '+CIRCLED[sel-1]+'</span>' : '')+'</div>'+(opts.timeSec != null ? timeBadgeHTML(opts.timeSec) : '')+'<div class="ex-body">'+esc(q.explain)+'</div>'+lawBoxHTML(q.lawUpdate)+fixHTMLFor(q.id)+'</div>';
+    html += '<div class="explain-box"><div class="ex-head"><span class="ans-pill">정답 '+ansLabel(q)+'</span><b>핵심 해설</b>'+(sel && !isRight(q, sel) ? '<span class="ri-wrong">내 답 '+CIRCLED[sel-1]+'</span>' : '')+'</div>'+tbRef(q.id)+(opts.timeSec != null ? timeBadgeHTML(opts.timeSec) : '')+'<div class="ex-body">'+esc(q.explain)+'</div>'+lawBoxHTML(q.lawUpdate)+fixHTMLFor(q.id)+'</div>';
   }
   return html;
 }
@@ -3049,8 +3053,8 @@ function reviewItemHTML(it, qSecs, idAttr, isWrong){
   const q = it.q, S = subjectMeta(q.subject);
   const sec = (qSecs && qSecs[it.idx] != null) ? qSecs[it.idx] : null;
   const selHTML = it.sel ? '<span class="ri-wrong">내 답 '+CIRCLED[it.sel-1]+'</span>' : '<span class="ri-wrong">미응답</span>';
-  return '<div class="review-item"'+(idAttr?' id="'+idAttr+'"':'')+'><div class="ri-head"><span class="ri-no">'+esc(S.short||S.name)+' '+q.subjectNo+'번</span><span class="ri-year">'+esc(yearRoundText(q.exam))+'</span>'+unitPillHTML(q.id)+tbBadge(q.id)+selHTML+'<span class="ri-right">정답 '+ansLabel(q)+'</span>'+(q.lawUpdate?'<span class="law-mini">⚖️ 개정법령</span>':'')+'</div>'+
-    (sec != null ? timeBadgeHTML(sec) : '')+
+  return '<div class="review-item"'+(idAttr?' id="'+idAttr+'"':'')+'><div class="ri-head"><span class="ri-no">'+esc(S.short||S.name)+' '+q.subjectNo+'번</span><span class="ri-year">'+esc(yearRoundText(q.exam))+'</span>'+unitPillHTML(q.id)+selHTML+'<span class="ri-right">정답 '+ansLabel(q)+'</span>'+(q.lawUpdate?'<span class="law-mini">⚖️ 개정법령</span>':'')+'</div>'+
+    tbRef(q.id)+(sec != null ? timeBadgeHTML(sec) : '')+
     '<div class="ri-stem">'+esc(q.stem)+'</div><div class="ri-ans">'+(q.image?'<button class="btn btn-sm btn-soft" data-action="res-zoom" data-src="'+esc(q.image.src)+'" style="height:32px;margin:4px 0 6px">문제 자료 이미지 보기</button><br>':'')+'<b>핵심 해설</b> · '+esc(q.explain)+'</div>'+lawBoxHTML(q.lawUpdate)+fixHTMLFor(q.id)+  (isWrong ? '<button type="button" class="sim-btn" data-action="res-similar" data-qid="'+esc(q.id)+'">🔁 유사문제 5문항 집중풀기</button>' : '')+'</div>';
 }
 function renderResult(){
@@ -3265,7 +3269,7 @@ function renderWrong(){
       const when = d ? ((d.getMonth()+1)+'.'+d.getDate()) : '';
       return '<div class="wrong-item"><div class="wi-top"><span class="pill pill-year">'+esc(yearRoundText(q.exam))+'</span><span class="pill subj-tag">'+esc(S.short||S.name)+'</span>'+unitPillHTML(q.id)+tbBadge(q.id)+'<span class="dq-no">'+esc(q.subjectName)+' · '+q.subjectNo+'번</span><span class="wi-count">'+((w.wrongCount||1))+'회 틀림</span>'+(q.lawUpdate?'<span class="law-mini">⚖️ 개정법령</span>':'')+'</div>'+
         '<div class="wi-stem">'+esc(q.stem)+'</div>'+(w.lastSec != null ? timeBadgeHTML(w.lastSec) : '')+'<div class="wi-meta">마지막 오답 '+esc(when)+(w.lastChoice?' · 내 답 '+CIRCLED[w.lastChoice-1]:'')+'</div>'+
-        '<details class="wi-exp"><summary>📖 정답 '+ansLabel(q)+' · 핵심 해설 보기</summary><div class="explain-box compact"><div class="ex-head"><span class="ans-pill">정답 '+ansLabel(q)+'</span><b>핵심 해설</b></div><div class="ex-body">'+esc(q.explain || '')+'</div>'+lawBoxHTML(q.lawUpdate)+'</div></details>'+
+        '<details class="wi-exp"><summary>📖 정답 '+ansLabel(q)+' · 핵심 해설 보기</summary><div class="explain-box compact"><div class="ex-head"><span class="ans-pill">정답 '+ansLabel(q)+'</span><b>핵심 해설</b></div>'+tbRef(q.id)+'<div class="ex-body">'+esc(q.explain || '')+'</div>'+lawBoxHTML(q.lawUpdate)+'</div></details>'+
         '<div class="wi-actions"><button class="retry" data-action="wrong-retry-one" data-qid="'+q.id+'">다시 풀기</button><button class="retry" data-action="wrong-similar" data-qid="'+q.id+'">🔁 유사문제 5문항</button><button class="erase" data-action="wrong-erase" data-qid="'+q.id+'">완전 이해 — 삭제</button></div></div>';
     }).join('')+'</div>';
   }

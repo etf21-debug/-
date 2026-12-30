@@ -426,6 +426,9 @@ details.unit-box[open] summary::after{content:"▴"}
 </div>
 
 <link rel="stylesheet" href="assets/textbook-badge.css?v=tb1224">
+<link rel="stylesheet" href="assets/textbook-ref.css?v=tb1230a">
+<script src="data/textbook-map.js?v=tb1230a"></script>
+<script src="assets/textbook-ref.js?v=tb1230a"></script>
 <script src="assets/textbook-badge.js?v=tb1224"></script>
 <script src="assets/similar.js?v=passup1223"></script>
 <script>
@@ -678,6 +681,7 @@ async function startQuiz(){
   renderQuiz();
 }
 function tbBadge(qid){ return (window.PassTextbook && PassTextbook.badge) ? PassTextbook.badge(qid) : ''; }
+function tbRef(qid){ return (window.TBRef && qid) ? TBRef.btn(qid) : ''; }
 function qHead(q){
   const u = UNIT[QZ.unit] || {};
   const area = AREA[u.area] || {};
@@ -705,7 +709,7 @@ function optsHTML(q, sel, answered){
 }
 function explainHTML(q, sel){
   let h = '<div class="q-exp"><div class="ex-head">' + (sel === q.answer ? '<span style="color:var(--ok)">✓ 정답</span> · ' : '<span style="color:var(--bad)">✕ 오답</span> · ') +
-    '정답 <span class="ans">' + CIRCLED[q.answer - 1] + '</span>' + (sel ? ' · 내 답 ' + CIRCLED[sel - 1] : '') + tbBadge(q.id) + '</div>' + escBr(q.explain || '') + '</div>';
+    '정답 <span class="ans">' + CIRCLED[q.answer - 1] + '</span>' + (sel ? ' · 내 답 ' + CIRCLED[sel - 1] : '') + '</div>' + tbRef(q.id) + escBr(q.explain || '') + '</div>';
   if (q.lawUpdate) h += '<div class="q-law"><div class="law-head">◆ 개정법령 체크 — ' + esc(q.lawUpdate.title || '') + '</div><div class="law-eff">' + esc(q.lawUpdate.effective || '') + '</div>' + escBr(q.lawUpdate.detail || '') + '</div>';
   if (q.answerNote) h += '<div class="q-exp" style="background:var(--gold-bg);border-color:var(--gold-line)"><span class="ex-note">※ ' + escBr(q.answerNote) + '</span></div>';
   return h;
@@ -753,7 +757,7 @@ function renderDone(){
   const u = UNIT[QZ.unit] || {};
   const wrongHTML = wrongs.length ? wrongs.map(w =>
       '<div class="wrong-card"><div class="wc-top"><span class="qt-pill">' + esc(u.name || '') + '</span><span class="qt-pill" style="background:#FCEDED;color:#8A3A3A;border-color:#F0C0C0">' + esc(yearRoundLabel(w.q._round || w.q.exam)) + ' · ' + w.q.subjectNo + '번</span></div>' +
-      '<div class="wc-stem">' + esc(w.q.stem) + '</div><div class="wc-ans">정답 ' + CIRCLED[w.q.answer - 1] + (w.sel ? ' · 내 답 ' + CIRCLED[w.sel - 1] : ' · 미응답') + '</div>' + simBtn(w.q.id) + '</div>').join('')
+      '<div class="wc-stem">' + esc(w.q.stem) + '</div><div class="wc-ans">정답 ' + CIRCLED[w.q.answer - 1] + (w.sel ? ' · 내 답 ' + CIRCLED[w.sel - 1] : ' · 미응답') + '</div>' + tbRef(w.q.id) + simBtn(w.q.id) + '</div>').join('')
     : '<div class="card"><div class="tip">틀린 문항이 없습니다. 완벽해요! 🎉 이 단원의 유사문제로 실력을 더 다져보세요.</div></div>';
   $('#doneBody').innerHTML =
     '<div class="exam-top"><button type="button" class="back-btn" data-act="go-home">← 단원 목록</button><div class="ex-title">' + esc(u.name || '') + ' · 학습 완료</div></div>' +

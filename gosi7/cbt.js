@@ -1344,7 +1344,7 @@
       const srcText = q.source === 'mock' ? (S.manifest.mock.source || '') : ((S.manifest.subjects[q.subject] || {}).source || '');
       notes.push(`<p class="cbt-rv-src">출처: ${esc(srcText)}</p>`);
 
-      return `<details class="cbt-review-item" data-qidx="${r.i}">
+      return `<details class="cbt-review-item" data-qidx="${r.i}" data-qid="${esc(q.id || '')}">
         <summary>
           <span class="cbt-rv-no">${r.i + 1}</span>
           <span class="cbt-rv-res ${resCls}" aria-label="${r.correct ? '정답' : (r.blank ? '미응답' : '오답')}">${resIco}</span>
