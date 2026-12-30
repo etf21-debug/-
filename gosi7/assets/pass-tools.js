@@ -927,7 +927,9 @@
       if (!body) return;
       var wrap = document.createElement('div');
       wrap.className = 'g7t-inline-actions';
-      wrap.innerHTML = '<button type="button" class="g7t-sim-btn" data-g7t="sim-cbt">🔁 유사 문제 추천 — 비슷한 기출 바로 복습</button>';
+      var qid0 = el.getAttribute('data-qid') || '';
+      var tbHtml = (qid0 && window.TBRef && window.TBRef.btn) ? window.TBRef.btn(qid0) : '';
+      wrap.innerHTML = tbHtml + '<button type="button" class="g7t-sim-btn" data-g7t="sim-cbt">🔁 유사 문제 추천 — 비슷한 기출 바로 복습</button>';
       var anchor = body.querySelector('.cbt-rv-ansline');
       if (anchor && anchor.nextSibling) body.insertBefore(wrap, anchor.nextSibling);
       else body.appendChild(wrap);

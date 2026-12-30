@@ -35,6 +35,8 @@
   var msgTimer = null;
   var flashTimer = null;
 
+  function tbRefHTML(id) { try { return (window.TBRef && window.TBRef.btn && id) ? window.TBRef.btn(id) : ''; } catch (e) { return ''; } }
+
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -226,6 +228,7 @@
       }
       h.push('<div class="p100-result ' + (solved.ok ? 'ok' : 'bad') + '" id="p100Result"><span class="r1">' + r1 + '</span><span class="r2">' + r2 + '</span></div>');
       h.push('<div class="p100-explain" id="p100Explain"><span class="lab">💬 한 줄 해설</span>' + esc(q.explain) + '</div>');
+      h.push(tbRefHTML(q.id));
       h.push('<div class="p100-weakline"><span>📌 약점 코드</span><span class="c">' + esc(q.code) + '</span><span>' + esc(q.subject) + ' · 난이도 ' + esc(q.diff) + ' · 빈출 ' + stars(q.stars) + '</span></div>');
     }
     h.push('<div class="p100-nav">' +

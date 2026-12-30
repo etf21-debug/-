@@ -487,6 +487,10 @@
         }
 
         li.appendChild(head); li.appendChild(qp); li.appendChild(ol); li.appendChild(exp);
+        if (window.TBRef && window.TBRef.btn) {
+          var tbHtml = window.TBRef.btn('inv:' + q.n);
+          if (tbHtml) { var tbWrap = document.createElement('div'); tbWrap.innerHTML = tbHtml; if (tbWrap.firstChild) li.appendChild(tbWrap.firstChild); }
+        }
         rl.appendChild(li);
       })(i);
     }

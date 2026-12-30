@@ -141,6 +141,9 @@
     if (!q.pageRef) return '';
     return q.track === 'mock' ? `📘 기본서 ${q.pageRef}` : `📘 기본서 참고 ${q.pageRef}`;
   }
+  function tbRef(q) {
+    try { const id = q && (q.id || q.i); return (window.TBRef && id) ? window.TBRef.btn(id) : ''; } catch (e) { return ''; }
+  }
   function sourceText(q) {
     if (q.track === 'mock') return '100% 자체 제작 — 손해평가사 1차 실전 모의고사 20회(2026-12-26) · 공개 법령·일반 이론 기반';
     return `한국산업인력공단(Q-Net) 손해평가사 제${q.round}회(${q.year || ''}) 1차 공개 기출문제·최종정답 (공공누리 제1유형 출처표시)`;
@@ -1274,7 +1277,6 @@
     if (q.track === 'mock' && q.topic) metaChips.push(`<span class="cbt-meta-chip">주제 · ${esc(q.topic)}</span>`);
     if (q.diff) metaChips.push(`<span class="cbt-meta-chip">난이도 ${esc(q.diff)}</span>`);
     if (q.stars) metaChips.push(`<span class="cbt-meta-chip is-gold" aria-label="빈출 ${q.stars}단계 별점">${starsStr(q.stars)}</span>`);
-    if (q.pageRef) metaChips.push(`<span class="cbt-meta-chip is-emerald">${esc(pageText(q))}</span>`);
 
     const notes = [];
     if (q.multi) notes.push(`<div class="cbt-rv-note is-multi"><strong>복수정답 문항 (공식 최종정답표)</strong>공식 정답은 ${esc(correctLabel(q))} — 정답 보기 중 하나를 골라도 정답으로 처리했어요.</div>`);
@@ -1284,7 +1286,6 @@
       notes.push(`<div class="cbt-rv-note is-ex"><strong>🔎 보기별 해설</strong><ul class="cbt-rv-onotes">${q.optionNotes.map((t, i) => `<li class="${i + 1 === cAns[0] && !q.multi ? 'is-ans' : ''}">${esc(t)}</li>`).join('')}</ul></div>`);
     }
     if (q.lawRef) notes.push(`<p class="cbt-rv-src">근거 법조: ${esc(q.lawRef)}</p>`);
-    if (q.pageRef) notes.push(`<p class="cbt-rv-src">${q.track === 'mock' ? '기본서 참조' : '기본서 주제 참고(단원 기준)'}: ${esc(q.pageRef)}</p>`);
     notes.push(`<p class="cbt-rv-src">출처: ${esc(sourceText(q))}</p>`);
 
     return `<div class="cbt-rv-meta">${metaChips.join('')}</div>
@@ -1292,6 +1293,7 @@
       ${q.passage ? `<div class="cbt-rv-passage">${esc(q.passage)}</div>` : ''}
       <div class="cbt-rv-choices">${choicesHtml}</div>
       <p class="cbt-rv-ansline">정답 <b>${esc(correctLabel(q))}</b> · ${opts.mineLabel || '내 답'} <b>${esc(answerLabel(mine))}</b>${opts.resultHtml || ''}</p>
+      ${tbRef(q)}
       ${notes.join('')}`;
   }
 

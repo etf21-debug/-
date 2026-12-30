@@ -723,6 +723,8 @@ a.top-chip.passtalk-mini{margin-left:auto;background:linear-gradient(135deg,#F8E
   syncToolButtons();
   if (state.testMode) testBtn.textContent = "🙉 테스트 모드 켜짐";
   try{ var _exq = new URLSearchParams(location.search).get("exam"); if (_exq === "1" || _exq === "2") state.part = _exq; }catch(e){}
+  try{ var _sq = new URLSearchParams(location.search).get("subject"); if (_sq && /^(realty|civil|broker|publiclaw|registry|tax)$/.test(_sq)) { state.subject = _sq; state.part = "all"; } }catch(e){}
+  try{ var _qq = new URLSearchParams(location.search).get("q"); if (_qq) { state.query = _qq; searchEl.value = _qq; clearEl.classList.add("show"); } }catch(e){}
 
   fetch(DATA_URL, {cache: "no-cache"})
     .then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })

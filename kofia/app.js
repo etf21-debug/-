@@ -593,6 +593,7 @@
       '<p class="bq-text" data-role="qtext">' + blankTextHTML(b, i) + '</p>' +
       '<div class="bq-hint" data-role="hint"' + (hintMap[b.id] ? '' : ' hidden') + '>💡 힌트 · ' + esc(b.hint) + '</div>' +
       '<div class="bq-ex" data-role="ex"' + (st !== 'new' || (checkMap[b.id]) || (revealMap[b.id]) ? '' : ' hidden') + '>📘 해설 · ' + esc(b.ex) + '</div>' +
+      ((window.TBRef && window.TBRef.btn) ? window.TBRef.btn(b.id) : '') +
       '<div class="bq-feedback" data-role="fb" role="status"></div>' +
       '<div class="bq-actions">' +
         '<button type="button" class="abtn" data-act="hint">💡 힌트</button>' +

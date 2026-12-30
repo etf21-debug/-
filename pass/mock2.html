@@ -357,6 +357,9 @@ details.unit-box[open] summary::after{content:"▴"}
 </div>
 
 <link rel="stylesheet" href="assets/textbook-badge.css?v=tb1224">
+<link rel="stylesheet" href="assets/textbook-ref.css?v=tb1230a">
+<script src="data/textbook-map.js?v=tb1230a"></script>
+<script src="assets/textbook-ref.js?v=tb1230a"></script>
 <script src="assets/textbook-badge.js?v=tb1224"></script>
 <script src="assets/similar.js?v=passup1223"></script>
 <script src="assets/score-report.js?v=sr1226a"></script>
@@ -583,6 +586,7 @@ function renderRound(){
 
 /* ---------- question renderer ---------- */
 function tbBadge(qid){ return (window.PassTextbook && PassTextbook.badge) ? PassTextbook.badge(qid) : ''; }
+function tbRef(qid){ return (window.TBRef && qid) ? TBRef.btn(qid) : ''; }
 function qHeadHTML(q, showAnswer){
   const sy = Number(q.sourceExam || q.exam || 0);
   return '<div class="q-head"><span class="qno">' + pad2(q.subjectNo) + '</span><span>번</span>' +
@@ -624,7 +628,7 @@ function fixHtmlFor(q){
 function explainHTML(q, selected, showWrongNote, timeSec){
   const ok = selected === q.answer;
   let h = '<div class="q-exp"><div class="ex-head">' + (showWrongNote ? (ok ? '<span style="color:var(--ok)">✓ 정답</span>' : '<span style="color:var(--bad)">✕ 오답</span> · ') : '') +
-    '정답 <span class="ans">' + CIRCLED[q.answer - 1] + '</span>' + (selected ? ' · 내 답 ' + (selected ? CIRCLED[selected - 1] : '-') : '') + tbBadge(srcQid(q)) + '</div>' + (timeSec != null ? timeBadgeHTML(timeSec) : '') + escBr(q.explain || '') + '</div>';
+    '정답 <span class="ans">' + CIRCLED[q.answer - 1] + '</span>' + (selected ? ' · 내 답 ' + (selected ? CIRCLED[selected - 1] : '-') : '') + '</div>' + tbRef(srcQid(q)) + (timeSec != null ? timeBadgeHTML(timeSec) : '') + escBr(q.explain || '') + '</div>';
   if (q.lawUpdate){
     const lw = q.lawUpdate;
     h += '<div class="q-law"><div class="law-head">◆ 개정법령 체크 — ' + esc(lw.title || '') + '</div><div class="law-eff">' + esc(lw.effective || '') + '</div>' + escBr(lw.detail || '') + '</div>';
