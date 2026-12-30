@@ -1,0 +1,43 @@
+/*!
+ * 💌 「1초 초대장 공유 + 홈 화면 고정」 카드 — wangpro.kr 공용 (/assets/app-invite.css · 2026-12-30)
+ * ---------------------------------------------------------------------------
+ * 대상 5개 앱: /umilynn/ · /kofia/ · /sonhae/ · /pass/ · /gosi7/
+ * · 딥 에메랄드 × 샴페인 골드 카드 1블록을 홈 첫 화면 안에만 추가한다 (기존 카드·타일·스크립트 무수정)
+ * · 버튼 동작은 /assets/app-invite.js — [data-w365inv="share"] / [data-w365inv="install"]
+ * · 토스트(#w365InvToast) · 안내 모달(#w365InvModal)은 스크립트가 body 끝에 1회 생성
+ * · 외부 요청 0 · 쿠키 0 · 폰트 상속
+ */
+.w365inv{position:relative;overflow:hidden;margin:10px 0 0;padding:12px 12px 11px;border-radius:18px;border:1.5px solid #D4AF37;color:#F4E7C2;background:radial-gradient(300px 140px at 100% 0%,rgba(212,175,55,.30),transparent 72%),linear-gradient(150deg,#0B3D2E 0%,#0A302B 55%,#06211C 100%);box-shadow:0 14px 30px -18px rgba(8,41,35,.85);box-sizing:border-box;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:13px;font-weight:700;line-height:1.35;letter-spacing:-.02em;text-align:left;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+.w365inv::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;pointer-events:none;background:linear-gradient(90deg,#F3D878,#D4AF37 45%,#C85A53 78%,#F3D878)}
+.w365inv *,.w365inv *::before,.w365inv *::after{box-sizing:border-box}
+/* umilynn 초단순 첫 화면(.usim-stack, grid gap 10px)에서는 여백 겹침 0 */
+.usim-stack>.w365inv{margin-top:0}
+.w365inv-k{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;border:1px solid rgba(243,216,120,.65);background:rgba(243,216,120,.14);color:#FFE7A3;font-size:10.5px;font-weight:900;line-height:1.5;letter-spacing:-.01em}
+.w365inv-title{margin:7px 0 0;padding:0;font-size:15px;font-weight:900;letter-spacing:-.04em;line-height:1.3;color:#FFF6DC}
+.w365inv-sub{margin:4px 0 0;padding:0;font-size:11.5px;font-weight:700;letter-spacing:-.02em;line-height:1.5;color:#C9DCD2}
+.w365inv-sub b{color:#FFE7A3;font-weight:900}
+.w365inv-btns{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+.w365inv button.w365inv-btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:44px;margin:0;padding:9px 12px;border-radius:12px;border:1.5px solid rgba(212,175,55,.62);background:rgba(255,255,255,.08);color:#FFF0C8;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.02em;line-height:1.25;text-align:center;cursor:pointer;appearance:none;-webkit-appearance:none;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.w365inv button.w365inv-btn.gold{background:linear-gradient(145deg,#FBEAAD,#E3C25A 58%,#D4AF37);border-color:#B8962B;color:#082923;box-shadow:0 10px 22px -14px rgba(0,0,0,.75)}
+.w365inv button.w365inv-btn:hover{filter:brightness(1.05)}
+.w365inv button.w365inv-btn:active{transform:translateY(1px)}
+.w365inv button.w365inv-btn:focus-visible{outline:2px solid #F3D878;outline-offset:2px}
+@media(min-width:560px){.w365inv-btns{grid-template-columns:1fr 1fr}}
+
+/* ── 토스트 (복사 완료 · 초대장 전송) ─────────────────────────────── */
+#w365InvToast{position:fixed;left:50%;transform:translate(-50%,8px);bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:2147482400;width:max-content;max-width:calc(100vw - 28px);margin:0;padding:11px 16px;border-radius:999px;background:rgba(8,41,35,.97);border:1px solid rgba(212,175,55,.75);color:#FFF4CE;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.35;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;box-sizing:border-box}
+#w365InvToast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── 홈 화면 저장 1줄 안내 모달 (iPhone · Android · 인앱 브라우저) ── */
+#w365InvModal{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:2147482450;display:none;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+#w365InvModal.show{display:flex}
+#w365InvModal .w365inv-ov{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(4,18,15,.64)}
+#w365InvModal .w365inv-panel{position:relative;z-index:1;width:100%;max-width:330px;padding:20px 16px 14px;border-radius:20px;border:1.5px solid #D4AF37;color:#F4E7C2;text-align:center;box-sizing:border-box;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;letter-spacing:-.02em;word-break:keep-all;background:radial-gradient(300px 140px at 100% 0%,rgba(212,175,55,.30),transparent 72%),linear-gradient(160deg,#0B3D2E 0%,#0A302B 55%,#06211C 100%);box-shadow:0 24px 50px -12px rgba(0,0,0,.65)}
+#w365InvModal .w365inv-m-ico{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;font-size:24px;line-height:1;background:linear-gradient(145deg,#FBEAAD,#E3C25A 58%,#D4AF37);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+#w365InvModal .w365inv-m-t{margin:9px 0 0;padding:0;font-size:17px;font-weight:900;letter-spacing:-.04em;line-height:1.3;color:#FFF6DC}
+#w365InvModal .w365inv-m-line{margin:9px 0 0;padding:10px 10px;border-radius:12px;border:1.5px dashed rgba(212,175,55,.7);background:rgba(255,255,255,.07);font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.4;color:#FFE7A3}
+#w365InvModal .w365inv-m-note{margin:8px 0 0;padding:0;font-size:11px;font-weight:700;line-height:1.5;color:#C9DCD2}
+#w365InvModal button.w365inv-m-ok{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:14px 0 0;padding:10px 12px;border-radius:12px;border:1px solid #B8962B;background:linear-gradient(145deg,#FBEAAD,#E3C25A 58%,#D4AF37);color:#082923;font-family:inherit;font-size:14px;font-weight:900;letter-spacing:-.02em;cursor:pointer;appearance:none;-webkit-appearance:none}
+#w365InvModal button.w365inv-m-ok:active{transform:translateY(1px)}
+@media (prefers-reduced-motion: reduce){#w365InvToast{transition:none}}
+@media print{#w365InvModal,#w365InvToast{display:none !important}}
