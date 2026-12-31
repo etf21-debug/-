@@ -370,7 +370,7 @@
       '· 내 포인트 ' + fmt(state.points) + 'P (무료 학습 포인트 · 현금화·환전 없음)',
       '· AI 예측 평균 ' + DATA.summary.aiAvg + '% vs 내 예측 투표 ' + vs.n + '문항' + (vs.n ? (' (출제될 듯 ' + vs.pct + '%)') : ' (아직 투표 없음)'),
       '출처: wangpro.kr · 기출이 뜨기 전, AI와 한판! 승부 결과는 시험날 공개!',
-      'https://wangpro.kr/pass/predict.html'
+      'https://wangpro.kr/pass/predict-duel.html'
     ];
     return lines.join('\n');
   }
