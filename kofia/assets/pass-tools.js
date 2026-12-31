@@ -22,7 +22,7 @@
   var PREFS_KEY = 'kofia.tools.prefs.v1';
   var MARKS_KEY = 'kofia.tools.marks.v1';
   var TERMS_URL = 'data/terms-1000.json';
-  var BLANK_URL = 'data/blank-400.json';
+  var BLANK_URL = 'data/blank-400.json?v=20261231b';
   var V = '?v=kftools1226a';
 
   var CERT_KEYS = ['fund', 'sec', 'der', 'cim'];
