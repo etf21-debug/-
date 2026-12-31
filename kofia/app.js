@@ -291,8 +291,9 @@
   };
 
   /* 📑 실전모의고사 회차별 클릭 목차 (2026-12-31 · 사용자 지시 "합격 모의고사 목차가 없어요. 클릭하고 시험풀게 해요")
-     · 앱에 실려 있는 무료 문항은 자격증별 '무료 암기노트 100선'(data/blank-400.json)뿐 → 그 무료 체험 회차만 바로 응시가 열린다.
-     · 유료 PDF 수록 회차(제1~15회 · 제1~20회)는 문항 JSON을 앱에 넣지 않고(유료 PDF 원문 노출 금지) 🔒 + 누르면 수강 코드 입력·유료 안내로 이동.
+     · ⭐ 제1회 = '제1회 무료 체험' 확장판 CBT(4지선다 100문항) — 자격증별 data/free_cbt_r1_{cert}.json · freecbt.js
+       (문항·해설마다 기본서 코드/쪽수 배지 + 해당 페이지 열기 모달 · 사용자 승인 #88458 로 제1회만 공개)
+     · 제2회~ 유료 PDF 수록 회차는 원문을 앱에 넣지 않고(유료 PDF 원문 노출 금지) 🔒 + 누르면 수강 코드 입력·유료 안내로 이동.
      · 회차당 100문항 · 권당 5회 — 펀드·증권·파생 3권 15회(1,500문항) / 투운사 4권 20회(2,000문항) */
   var MOCK_ROUNDS = {
     fund: { total: 15, perVol: 5, qPerRound: 100 },
@@ -2920,29 +2921,44 @@
      · 홈 '합격 실전모의고사' 클릭 → 무료 암기노트·용어 탭 혼합 화면 대신 이 모달로 바로 입장
      · 위: 해당 자격증 모의고사 문제집 구성 + 바로 풀기(무료 암기노트 100선)
      · 아래: 해당 자격증 모의고사 해설 동영상 강의 목록 (미업로드 → 순차 공개 예정) ---------- */
-  /* 📑 회차별 목차 그리드 — 무료 체험 회차(암기노트 100선 → 바로 응시) + 권별 회차 버튼(🔒 → 수강 코드 입력) */
+  /* 📑 회차별 목차 그리드 (2026-12-31 개편) — ⭐ 제1회 = '제1회 무료 체험' 확장판 CBT(4지선다 100문항 · 기본서 해당 페이지 열기) → freecbt.js
+     · 제2회~ 는 유료 회차(🔒 → 수강 코드 입력)
+     · 아래 '무료 암기노트 100선(빈칸 암기)' 버튼은 기존 빈칸 학습으로 그대로 연결 */
+  function mockLockBtn(n, R, key) {
+    return '<button type="button" class="mkround" data-mock-act="round" data-mock-round="' + n + '" data-mock-cert="' + key + '" aria-label="제' + n + '회 실전모의고사 — 유료 회차 · 누르면 수강 코드 입력으로 이동">'
+      + '<span class="mkround-no">제' + n + '회</span>'
+      + '<span class="mkround-meta"><span class="mkround-q">' + R.qPerRound + '문항</span><span class="mkround-lock" aria-hidden="true">🔒</span></span></button>';
+  }
   function mockTocHtml(key) {
     var R = MOCK_ROUNDS[key]; if (!R) return '';
     var c = CERT[key], totalQ = fmtNum(R.total * R.qPerRound);
     var h = '<section class="mktoc" id="mockToc" aria-label="' + esc(c.full) + ' 실전모의고사 회차별 목차">'
-      + '<div class="mktoc-head"><h3 class="mktoc-title">📑 회차별 목차 <small>회차를 누르면 바로 응시</small></h3><span class="mktoc-total">' + R.total + '회 · ' + totalQ + '문항</span></div>'
-      + '<button type="button" class="mktoc-free" id="mockOvFree" data-mock-act="free" aria-label="무료 체험 회차 — ' + esc(c.full) + ' 무료 암기노트 100선 100문항 바로 응시">'
-      + '<span class="mktoc-free-ico" aria-hidden="true">🎁</span>'
-      + '<span class="mktoc-free-tx"><b>무료 체험 회차 · 무료 암기노트 100선</b><small>100문항 · 채점·해설·오답노트 자동 저장</small></span>'
-      + '<span class="mktoc-free-go">▶ 바로 응시</span></button>';
+      + '<div class="mktoc-head"><h3 class="mktoc-title">📑 회차별 목차 <small>회차를 누르면 바로 응시</small></h3><span class="mktoc-total">' + R.total + '회 · ' + totalQ + '문항</span></div>';
     var vols = Math.ceil(R.total / R.perVol);
     for (var v = 0; v < vols; v++) {
       var from = v * R.perVol + 1, to = Math.min(R.total, (v + 1) * R.perVol);
-      h += '<div class="mktoc-vol"><div class="mktoc-volh"><b>제' + (v + 1) + '권</b><span>제' + from + '~' + to + '회 · ' + fmtNum((to - from + 1) * R.qPerRound) + '문항</span></div>'
-        + '<div class="mktoc-grid" role="group" aria-label="제' + (v + 1) + '권 제' + from + '~' + to + '회">';
-      for (var n = from; n <= to; n++) {
-        h += '<button type="button" class="mkround" data-mock-act="round" data-mock-round="' + n + '" data-mock-cert="' + key + '" aria-label="제' + n + '회 실전모의고사 — 유료 회차 · 누르면 수강 코드 입력으로 이동">'
-          + '<span class="mkround-no">제' + n + '회</span>'
-          + '<span class="mkround-meta"><span class="mkround-q">' + R.qPerRound + '문항</span><span class="mkround-lock" aria-hidden="true">🔒</span></span></button>';
+      h += '<div class="mktoc-vol"><div class="mktoc-volh"><b>제' + (v + 1) + '권</b><span>제' + from + '~' + to + '회 · ' + fmtNum((to - from + 1) * R.qPerRound) + '문항</span></div>';
+      if (v === 0) {
+        /* ⭐ 제1회 = 무료 체험 확장판 CBT (골드 배지 · ▶ 바로 응시) */
+        h += '<button type="button" class="mkfree1" id="mockRound1Free" data-mock-act="r1cbt" data-mock-cert="' + key + '" aria-label="' + esc(c.full) + ' 제1회 무료 체험 CBT — 4지선다 100문항 바로 응시">'
+          + '<span class="mkfree1-ico" aria-hidden="true">🎁</span>'
+          + '<span class="mkfree1-tx"><b>제1회 무료 체험 <span class="mkfree1-badge">CBT 100문항</span></b><small>실전 4지선다 · 정답·해설 · 기본서 해당 페이지 열기 · 오답 자동 저장</small></span>'
+          + '<span class="mkfree1-go">▶ 바로 응시</span></button>';
+        h += '<div class="mktoc-grid mktoc-grid-4" role="group" aria-label="제1권 제' + (from + 1) + '~' + to + '회">';
+        for (var n2 = from + 1; n2 <= to; n2++) h += mockLockBtn(n2, R, key);
+        h += '</div>';
+      } else {
+        h += '<div class="mktoc-grid" role="group" aria-label="제' + (v + 1) + '권 제' + from + '~' + to + '회">';
+        for (var n = from; n <= to; n++) h += mockLockBtn(n, R, key);
+        h += '</div>';
       }
-      h += '</div></div>';
+      h += '</div>';
     }
-    h += '<p class="mktoc-note" id="mockTocNote">🔒 표시 회차는 유료 실전모의고사 PDF(' + R.total + '회 · ' + totalQ + '문항)에 수록 — 회차를 누르면 수강 코드 입력 · 유료 안내로 바로 이동합니다. 지금은 <b>무료 체험 회차(무료 암기노트 100선)</b>로 바로 응시할 수 있습니다.</p>'
+    h += '<button type="button" class="mktoc-blank" id="mockOvFree" data-mock-act="free" aria-label="무료 암기노트 100선 빈칸 암기 바로 풀기">'
+      + '<span class="mktoc-blank-ico" aria-hidden="true">📝</span>'
+      + '<span class="mktoc-blank-tx"><b>무료 암기노트 100선 (빈칸 암기)</b><small>빈칸 채우기 100문항 — 4지선다 CBT 전에 빠르게 점검</small></span>'
+      + '<span class="mktoc-blank-go">바로 풀기 ›</span></button>';
+    h += '<p class="mktoc-note" id="mockTocNote">🎁 <b>제1회는 무료 체험 확장판 CBT</b>(4지선다 100문항) — 누구나 바로 응시하고 문항·해설마다 <b>기본서 해당 페이지</b>를 열 수 있습니다. 🔒 제2회~' + R.total + '회는 유료 실전모의고사 PDF 수록 — 회차를 누르면 수강 코드 입력 · 유료 안내로 바로 이동합니다.</p>'
       + '</section>';
     return h;
   }
@@ -2972,7 +2988,7 @@
     } else {
       if (eb) eb.textContent = '📝 합격 실전모의고사 4종 현황';
       if (tt) tt.textContent = '합격 실전모의고사 4종 — 13권 65회 6,500문항';
-      var a = '<p class="booknote booknote-top" id="mockOvAllNote">현재 <b>4종 13권 65회 6,500문항 전원 완결</b> — 투자자산운용사 제1~4권 20회 2,000문항 · 펀드·증권·파생 제1~3권 15회 1,500문항. 자격증을 누르면 <b>회차별 목차(제1회~제15회·제20회)</b>가 열리고, 회차를 눌러 수강 코드 입력으로 이동하거나 무료 체험 회차로 바로 응시합니다.</p><div class="booklist">';
+      var a = '<p class="booknote booknote-top" id="mockOvAllNote">현재 <b>4종 13권 65회 6,500문항 전원 완결</b> — 투자자산운용사 제1~4권 20회 2,000문항 · 펀드·증권·파생 제1~3권 15회 1,500문항. 자격증을 누르면 <b>회차별 목차(제1회~제15회·제20회)</b>가 열리고, <b>제1회 무료 체험 CBT(4지선다 100문항 · 기본서 해당 페이지 열기)</b>로 바로 응시하거나 유료 회차를 눌러 수강 코드 입력으로 이동합니다.</p><div class="booklist">';
       var order = ['fund', 'cim', 'sec', 'der'];
       for (var i = 0; i < order.length; i++) {
         var k = order[i], mi = MOCK_INFO[k], ci = CERT[k];
@@ -3011,6 +3027,12 @@
           var k = t.getAttribute('data-mock-cert');
           if (k && CERT[k]) { setCertMode(k); renderMockOv(); }
         } else if (act === 'free') { closeMockOv(); openLearn('blank', { push: true }); }
+        else if (act === 'r1cbt') {
+          /* 🎁 제1회 무료 체험 확장판 CBT — 4지선다 100문항 + 기본서 해당 페이지 열기 (freecbt.js) */
+          var fc = t.getAttribute('data-mock-cert') || certMode;
+          closeMockOv();
+          if (window.FreeCBT) window.FreeCBT.open(fc);
+        }
         else if (act === 'round') {
           /* 🔒 유료 회차 클릭 → 수강 코드 입력·유료 안내 화면으로 바로 이동 (유료 PDF 원문은 앱에 넣지 않음) */
           var rn = parseInt(t.getAttribute('data-mock-round'), 10);
@@ -3689,6 +3711,13 @@
     initHomeViews();
     initFundVideo();
     initInvmgrVideo();
+    /* 🔗 무료 체험 CBT(freecbt.js) → 유료 수강 코드 화면 · 인앱 강의실 연결 훅 */
+    window.KofiaHook = {
+      paidUnlock: goPaidUnlock,
+      fundLecture: openFundLecture,
+      invmgrLecture: openInvmgrLecture,
+      closeCbt: function () { if (window.FreeCBT) window.FreeCBT.close(); }
+    };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
