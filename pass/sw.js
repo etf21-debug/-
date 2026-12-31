@@ -13,7 +13,7 @@
 'use strict';
 
 const SCOPE_PATH = '/pass/';
-const VERSION = 'passpwa-1226b';
+const VERSION = 'passpwa-1231a';
 
 const SHELL_CACHE = 'pass-shell-' + VERSION;
 const HTML_CACHE  = 'pass-html-' + VERSION;
