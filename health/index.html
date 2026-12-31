@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>큰 글씨 혈당·혈압·복약 수첩 | 안심 365</title>
+<meta name="description" content="506070 시니어도 보기 편한 큰 글씨 혈당·혈압·복약 기록 수첩. 병원 진료용 7일 요약 화면 제공, 모든 기록은 내 기기에만 저장됩니다.">
+<link rel="canonical" href="https://wangpro.kr/health/">
+<style>
+  :root {
+    --fs: 17px;
+    --bg: #f3f7f5;
+    --card: #ffffff;
+    --text: #102119;
+    --muted: #4b6157;
+    --line: #d3e0da;
+    --brand: #0e4a38;
+    --brand2: #176c52;
+    --gold: #c69a3b;
+    --gold-bg: #fbf5e6;
+    --ok: #15803d;
+    --ok-bg: #ecfdf3;
+    --warn: #b45309;
+    --warn-bg: #fff7ed;
+    --shadow: 0 4px 16px rgba(14,74,56,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1612;
+      --card: #13231d;
+      --text: #eef6f2;
+      --muted: #a4b9af;
+      --line: #243d33;
+      --brand: #1c6b53;
+      --brand2: #248b6d;
+      --gold: #dfb354;
+      --gold-bg: #262013;
+      --ok: #4ade80;
+      --ok-bg: #102a1d;
+      --warn: #fbbf24;
+      --warn-bg: #2c2110;
+      --shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: var(--fs); }
+  body {
+    margin: 0; padding: 0 0 calc(28px + env(safe-area-inset-bottom));
+    background: var(--bg); color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5; overflow-x: hidden;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 12px 14px; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .brand-mini { font-size: 0.85rem; font-weight: 800; color: var(--brand2); text-decoration: none; }
+  .fs-group { display: flex; gap: 4px; }
+  .fs-btn {
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 10px; padding: 6px 10px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; min-height: 36px;
+  }
+  .fs-btn.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+  .hero {
+    background: linear-gradient(135deg, var(--brand), #0a3327);
+    color: #fff; border-radius: 20px; padding: 18px; box-shadow: var(--shadow);
+  }
+  .hero-badge {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; color: #f6e3b1;
+    border: 1px solid rgba(246,227,177,0.45); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.38rem; line-height: 1.28; }
+  .hero p { margin: 0; font-size: 0.86rem; color: rgba(255,255,255,0.9); }
+
+  .notice {
+    background: var(--warn-bg); border: 1px solid rgba(180,83,9,0.28);
+    color: var(--text); border-radius: 14px; padding: 10px 12px; margin-top: 10px;
+    font-size: 0.8rem; line-height: 1.45;
+  }
+
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+  .tab {
+    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    border-radius: 14px; padding: 10px 4px; font-size: 0.85rem; font-weight: 800;
+    cursor: pointer; min-height: 48px; text-align: center;
+  }
+  .tab.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 16px; margin-top: 12px; box-shadow: var(--shadow);
+  }
+  .card h2 { margin: 0 0 10px; font-size: 1.08rem; font-weight: 800; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  input, select {
+    width: 100%; min-height: 48px; padding: 10px 12px;
+    border: 1.5px solid var(--line); border-radius: 12px;
+    background: var(--bg); color: var(--text); font-size: 1rem; font-family: inherit;
+  }
+  .btn {
+    width: 100%; min-height: 50px; border: none; border-radius: 14px;
+    background: var(--gold); color: #1b1608; font-size: 1rem; font-weight: 800;
+    cursor: pointer; margin-top: 4px;
+  }
+  .btn-sub { background: var(--bg); color: var(--text); border: 1.5px solid var(--line); font-weight: 700; }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .stat {
+    background: var(--gold-bg); border: 1px solid rgba(198,154,59,0.3);
+    border-radius: 14px; padding: 12px; text-align: center;
+  }
+  .stat-l { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .stat-v { font-size: 1.32rem; font-weight: 900; color: var(--brand); margin-top: 2px; }
+
+  .log-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px;
+  }
+  .log-main { flex: 1; min-width: 0; }
+  .log-val { font-size: 1.05rem; font-weight: 800; }
+  .log-meta { font-size: 0.78rem; color: var(--muted); }
+  .del {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 1.1rem; cursor: pointer; min-width: 40px; min-height: 40px;
+  }
+
+  .med-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px; border: 1.5px solid var(--line); border-radius: 14px;
+    margin-bottom: 8px; cursor: pointer; min-height: 52px;
+  }
+  .med-item.done { background: var(--ok-bg); border-color: rgba(21,128,61,0.35); }
+  .chk {
+    width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0;
+    border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center;
+    font-weight: 900; color: transparent;
+  }
+  .med-item.done .chk { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .med-name { font-size: 1rem; font-weight: 800; }
+  .med-item.done .med-name { text-decoration: line-through; opacity: 0.75; }
+  .med-time { font-size: 0.8rem; color: var(--muted); }
+
+  .summary-box {
+    border: 2px solid var(--brand); border-radius: 16px; padding: 14px; background: var(--card);
+  }
+  .copy-box {
+    margin-top: 10px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px;
+    background: var(--bg); font-size: 0.88rem; white-space: pre-wrap;
+    user-select: all; -webkit-user-select: all; display: none;
+  }
+  .hidden { display: none; }
+  .empty { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 12px 0; }
+  .foot { margin-top: 14px; font-size: 0.78rem; color: var(--muted); text-align: center; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand-mini" href="https://wangpro.kr/">← 왕365 홈</a>
+    <div class="fs-group" aria-label="글자 크기">
+      <button class="fs-btn on" data-fs="17">보통</button>
+      <button class="fs-btn" data-fs="19">크게</button>
+      <button class="fs-btn" data-fs="21">아주 크게</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <span class="hero-badge">안심 365 무료 건강 수첩 · 기기 내 단독 저장</span>
+    <h1>🩸 큰 글씨 혈당·혈압·복약 수첩</h1>
+    <p>매일 기록하고, 병원 가실 때 <b>「병원 요약」</b> 탭을 그대로 보여주세요.</p>
+  </div>
+
+  <div class="notice">
+    ※ 개인 건강 기록용 무료 도구입니다. 의학적 진단·치료·처방을 대신하지 않으며, 이상 수치가 지속되면 반드시 담당 의사·약사와 상담하세요.
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="sugar">🩸 혈당</button>
+    <button class="tab" data-tab="bp">💓 혈압</button>
+    <button class="tab" data-tab="med">💊 복약</button>
+    <button class="tab" data-tab="sum">📋 병원 요약</button>
+  </div>
+
+  <!-- 혈당 -->
+  <section id="p-sugar" class="card">
+    <h2>🩸 오늘 혈당 기록하기</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="sgTiming">측정 시점</label>
+        <select id="sgTiming">
+          <option value="공복">공복</option>
+          <option value="식전">식전</option>
+          <option value="식후 2시간">식후 2시간</option>
+          <option value="취침 전">취침 전</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sgVal">수치 (mg/dL)</label>
+        <input id="sgVal" type="number" inputmode="numeric" placeholder="예: 105">
+      </div>
+    </div>
+    <div class="field">
+      <label for="sgMemo">메모 (선택)</label>
+      <input id="sgMemo" type="text" maxlength="40" placeholder="예: 산책 30분 후, 저녁 식사">
+    </div>
+    <button class="btn" id="sgSaveBtn">+ 혈당 기록 저장</button>
+
+    <div class="stat-grid" style="margin-top:14px;">
+      <div class="stat"><div class="stat-l">최근 7일 평균</div><div class="stat-v" id="sgAvg">-</div></div>
+      <div class="stat"><div class="stat-l">7일 최고 / 최저</div><div class="stat-v" id="sgHL">-</div></div>
+    </div>
+    <h2>최근 혈당 기록</h2>
+    <div id="sgList"></div>
+  </section>
+
+  <!-- 혈압 -->
+  <section id="p-bp" class="card hidden">
+    <h2>💓 오늘 혈압·맥박 기록하기</h2>
+    <div class="row3">
+      <div class="field">
+        <label for="bpSys">최고(수축)</label>
+        <input id="bpSys" type="number" inputmode="numeric" placeholder="120">
+      </div>
+      <div class="field">
+        <label for="bpDia">최저(이완)</label>
+        <input id="bpDia" type="number" inputmode="numeric" placeholder="80">
+      </div>
+      <div class="field">
+        <label for="bpPul">맥박</label>
+        <input id="bpPul" type="number" inputmode="numeric" placeholder="72">
+      </div>
+    </div>
+    <button class="btn" id="bpSaveBtn">+ 혈압 기록 저장</button>
+
+    <div class="stat-grid" style="margin-top:14px;">
+      <div class="stat"><div class="stat-l">최근 7일 평균 혈압</div><div class="stat-v" id="bpAvg">-</div></div>
+      <div class="stat"><div class="stat-l">7일 평균 맥박</div><div class="stat-v" id="bpPulAvg">-</div></div>
+    </div>
+    <h2>최근 혈압 기록</h2>
+    <div id="bpList"></div>
+  </section>
+
+  <!-- 복약 -->
+  <section id="p-med" class="card hidden">
+    <h2>💊 오늘 복약 체크 (<span id="todayLabel"></span>)</h2>
+    <div id="medList"></div>
+    <div class="field" style="margin-top:12px;">
+      <label>새 약 추가</label>
+      <div class="row2">
+        <select id="medTime">
+          <option value="아침 식후">아침 식후</option>
+          <option value="점심 식후">점심 식후</option>
+          <option value="저녁 식후">저녁 식후</option>
+          <option value="취침 전">취침 전</option>
+        </select>
+        <input id="medName" type="text" maxlength="25" placeholder="예: 혈압약">
+      </div>
+    </div>
+    <button class="btn btn-sub" id="medAddBtn">+ 복약 항목 추가</button>
+  </section>
+
+  <!-- 병원 요약 -->
+  <section id="p-sum" class="card hidden">
+    <div class="summary-box">
+      <h2 style="margin-bottom:6px;">📋 의사 선생님 보여주기 (최근 7일)</h2>
+      <p style="margin:0 0 12px;font-size:0.84rem;color:var(--muted);">생성일: <b id="sumDate"></b></p>
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-l">혈당 7일 평균</div><div class="stat-v" id="sumSgAvg">-</div></div>
+        <div class="stat"><div class="stat-l">혈당 최고/최저</div><div class="stat-v" id="sumSgHL">-</div></div>
+        <div class="stat"><div class="stat-l">혈압 7일 평균</div><div class="stat-v" id="sumBpAvg">-</div></div>
+        <div class="stat"><div class="stat-l">오늘 복약 체크</div><div class="stat-v" id="sumMed">-</div></div>
+      </div>
+      <div id="sumCounts" style="font-size:0.88rem;color:var(--muted);margin-bottom:8px;"></div>
+      <button class="btn" id="sumTextBtn">요약 문구 펼치기 (길게 눌러 복사)</button>
+      <div class="copy-box" id="sumCopyBox"></div>
+    </div>
+  </section>
+
+  <p class="foot">※ 모든 기록은 브라우저(`localStorage`) 안 내 기기에만 저장되며 외부 서버로 전송되지 않습니다.<br>안심 365 무료 건강 기록 수첩 · 의학적 진단·처방 아님</p>
+</div>
+
+<script>
+(function(){
+  const LS_SG = "health365_sugar_v1";
+  const LS_BP = "health365_bp_v1";
+  const LS_MED = "health365_meds_v1";
+  const LS_FS = "health365_fs_v1";
+  const todayKey = () => {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  };
+  const nowLabel = () => {
+    const d = new Date();
+    return (d.getMonth()+1) + "/" + d.getDate() + " " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  };
+  const esc = s => String(s || "").replace(/[<>&"]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+  const load = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v !== null ? v : fb; } catch(e){ return fb; } };
+  const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  const sevenDaysAgo = () => Date.now() - 7 * 24 * 60 * 60 * 1000;
+
+  function applyFS(px){
+    document.documentElement.style.setProperty("--fs", px + "px");
+    document.querySelectorAll(".fs-btn").forEach(b => b.classList.toggle("on", Number(b.dataset.fs) === Number(px)));
+    localStorage.setItem(LS_FS, String(px));
+  }
+  const savedFS = localStorage.getItem(LS_FS);
+  if (savedFS) applyFS(savedFS);
+  document.querySelectorAll(".fs-btn").forEach(b => b.addEventListener("click", () => applyFS(b.dataset.fs)));
+
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("on"));
+      btn.classList.add("on");
+      const k = btn.dataset.tab;
+      ["sugar","bp","med","sum"].forEach(p => document.getElementById("p-" + p).classList.toggle("hidden", p !== k));
+      renderAll();
+    });
+  });
+
+  function getMeds(){
+    return load(LS_MED, [
+      { id:"m1", time:"아침 식후", name:"아침 복용약 (수정 가능)" },
+      { id:"m2", time:"저녁 식후", name:"저녁 복용약 (수정 가능)" }
+    ]);
+  }
+  function medCheckedKey(){ return "health365_medchk_" + todayKey(); }
+
+  function renderSugar(){
+    const arr = load(LS_SG, []);
+    const recent = arr.filter(x => x.ts >= sevenDaysAgo());
+    if (recent.length){
+      const vals = recent.map(x => Number(x.val));
+      const avg = Math.round(vals.reduce((a,b)=>a+b,0) / vals.length);
+      document.getElementById("sgAvg").textContent = avg + " mg/dL";
+      document.getElementById("sgHL").textContent = Math.max(...vals) + " / " + Math.min(...vals);
+    } else {
+      document.getElementById("sgAvg").textContent = "-";
+      document.getElementById("sgHL").textContent = "-";
+    }
+    const list = document.getElementById("sgList");
+    if (!arr.length){ list.innerHTML = `<div class="empty">아직 기록이 없어요. 위에서 첫 혈당을 입력해 보세요.</div>`; return; }
+    list.innerHTML = "";
+    arr.slice(0, 20).forEach((x, idx) => {
+      const div = document.createElement("div");
+      div.className = "log-item";
+      div.innerHTML = `<div class="log-main"><div class="log-val">${x.val} mg/dL <span style="font-size:0.82rem;color:var(--brand2);">(${esc(x.timing)})</span></div><div class="log-meta">${esc(x.label)}${x.memo ? " · " + esc(x.memo) : ""}</div></div><button class="del" aria-label="삭제">×</button>`;
+      div.querySelector(".del").addEventListener("click", () => {
+        const next = load(LS_SG, []); next.splice(idx, 1); save(LS_SG, next); renderAll();
+      });
+      list.appendChild(div);
+    });
+  }
+
+  function renderBP(){
+    const arr = load(LS_BP, []);
+    const recent = arr.filter(x => x.ts >= sevenDaysAgo());
+    if (recent.length){
+      const sys = Math.round(recent.reduce((a,b)=>a+Number(b.sys),0) / recent.length);
+      const dia = Math.round(recent.reduce((a,b)=>a+Number(b.dia),0) / recent.length);
+      const puls = recent.filter(x => Number(x.pul) > 0);
+      document.getElementById("bpAvg").textContent = `${sys} / ${dia}`;
+      document.getElementById("bpPulAvg").textContent = puls.length ? Math.round(puls.reduce((a,b)=>a+Number(b.pul),0)/puls.length) + "회" : "-";
+    } else {
+      document.getElementById("bpAvg").textContent = "-";
+      document.getElementById("bpPulAvg").textContent = "-";
+    }
+    const list = document.getElementById("bpList");
+    if (!arr.length){ list.innerHTML = `<div class="empty">아직 혈압 기록이 없어요. 위에서 입력해 보세요.</div>`; return; }
+    list.innerHTML = "";
+    arr.slice(0, 20).forEach((x, idx) => {
+      const div = document.createElement("div");
+      div.className = "log-item";
+      div.innerHTML = `<div class="log-main"><div class="log-val">${x.sys} / ${x.dia} mmHg ${x.pul ? `<span style="font-size:0.82rem;color:var(--muted);">맥박 ${x.pul}</span>` : ""}</div><div class="log-meta">${esc(x.label)}</div></div><button class="del" aria-label="삭제">×</button>`;
+      div.querySelector(".del").addEventListener("click", () => {
+        const next = load(LS_BP, []); next.splice(idx, 1); save(LS_BP, next); renderAll();
+      });
+      list.appendChild(div);
+    });
+  }
+
+  function renderMeds(){
+    document.getElementById("todayLabel").textContent = todayKey();
+    const meds = getMeds();
+    const chk = load(medCheckedKey(), {});
+    const box = document.getElementById("medList");
+    box.innerHTML = "";
+    meds.forEach((m, idx) => {
+      const done = !!chk[m.id];
+      const div = document.createElement("div");
+      div.className = "med-item" + (done ? " done" : "");
+      div.innerHTML = `<div class="chk">✓</div><div style="flex:1;min-width:0;"><div class="med-name">${esc(m.name)}</div><div class="med-time">${esc(m.time)}</div></div><button class="del" aria-label="삭제">×</button>`;
+      div.addEventListener("click", e => {
+        if (e.target.classList.contains("del")) return;
+        const c = load(medCheckedKey(), {});
+        c[m.id] = !c[m.id];
+        save(medCheckedKey(), c);
+        renderAll();
+      });
+      div.querySelector(".del").addEventListener("click", () => {
+        const list = getMeds(); list.splice(idx, 1); save(LS_MED, list); renderAll();
+      });
+      box.appendChild(div);
+    });
+  }
+
+  function renderSummary(){
+    document.getElementById("sumDate").textContent = todayKey();
+    const sgRecent = load(LS_SG, []).filter(x => x.ts >= sevenDaysAgo());
+    const bpRecent = load(LS_BP, []).filter(x => x.ts >= sevenDaysAgo());
+    const meds = getMeds();
+    const chk = load(medCheckedKey(), {});
+    const medDone = meds.filter(m => chk[m.id]).length;
+
+    let sgAvgTxt = "-", sgHLTxt = "-";
+    if (sgRecent.length){
+      const vals = sgRecent.map(x => Number(x.val));
+      sgAvgTxt = Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) + " mg/dL";
+      sgHLTxt = Math.max(...vals) + " / " + Math.min(...vals);
+    }
+    let bpAvgTxt = "-";
+    if (bpRecent.length){
+      bpAvgTxt = Math.round(bpRecent.reduce((a,b)=>a+Number(b.sys),0)/bpRecent.length) + " / " + Math.round(bpRecent.reduce((a,b)=>a+Number(b.dia),0)/bpRecent.length);
+    }
+    document.getElementById("sumSgAvg").textContent = sgAvgTxt;
+    document.getElementById("sumSgHL").textContent = sgHLTxt;
+    document.getElementById("sumBpAvg").textContent = bpAvgTxt;
+    document.getElementById("sumMed").textContent = `${medDone} / ${meds.length}`;
+    document.getElementById("sumCounts").textContent = `최근 7일 기록: 혈당 ${sgRecent.length}회 · 혈압 ${bpRecent.length}회`;
+  }
+
+  function renderAll(){ renderSugar(); renderBP(); renderMeds(); renderSummary(); }
+
+  document.getElementById("sgSaveBtn").addEventListener("click", () => {
+    const val = parseInt(document.getElementById("sgVal").value, 10);
+    if (!val || val < 20 || val > 700) return;
+    const timing = document.getElementById("sgTiming").value;
+    const memo = document.getElementById("sgMemo").value.trim();
+    const arr = load(LS_SG, []);
+    arr.unshift({ val, timing, memo, ts: Date.now(), label: nowLabel() });
+    save(LS_SG, arr);
+    document.getElementById("sgVal").value = "";
+    document.getElementById("sgMemo").value = "";
+    renderAll();
+  });
+
+  document.getElementById("bpSaveBtn").addEventListener("click", () => {
+    const sys = parseInt(document.getElementById("bpSys").value, 10);
+    const dia = parseInt(document.getElementById("bpDia").value, 10);
+    const pul = parseInt(document.getElementById("bpPul").value, 10) || 0;
+    if (!sys || !dia || sys < 40 || dia < 20) return;
+    const arr = load(LS_BP, []);
+    arr.unshift({ sys, dia, pul, ts: Date.now(), label: nowLabel() });
+    save(LS_BP, arr);
+    document.getElementById("bpSys").value = "";
+    document.getElementById("bpDia").value = "";
+    document.getElementById("bpPul").value = "";
+    renderAll();
+  });
+
+  document.getElementById("medAddBtn").addEventListener("click", () => {
+    const name = document.getElementById("medName").value.trim();
+    const time = document.getElementById("medTime").value;
+    if (!name) return;
+    const list = getMeds();
+    list.push({ id: "m" + Date.now(), time, name });
+    save(LS_MED, list);
+    document.getElementById("medName").value = "";
+    renderAll();
+  });
+
+  document.getElementById("sumTextBtn").addEventListener("click", () => {
+    const box = document.getElementById("sumCopyBox");
+    box.textContent = `[최근 7일 건강 기록 요약 · ${todayKey()}]\n- 혈당 평균: ${document.getElementById("sumSgAvg").textContent} (최고/최저 ${document.getElementById("sumSgHL").textContent})\n- 혈압 평균: ${document.getElementById("sumBpAvg").textContent}\n- 오늘 복약 체크: ${document.getElementById("sumMed").textContent}\n※ 개인 기록이며 진단·처방 자료가 아닙니다.`;
+    box.style.display = "block";
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
