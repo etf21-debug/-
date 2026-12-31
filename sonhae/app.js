@@ -1071,6 +1071,8 @@
       : '예측 ' + items.length + '문항 · 내 예측 ' + predMineCount() + '건';
   }
   function renderPredict() {
+    /* 2026-12-31: 예측시스템(#tab-predict)이 1차 과목별 5회 × 25문항(375문항)으로 개편 — 기존 10문항 YES/NO 보드 DOM 제거됨 */
+    if (!$('predPoints')) return;
     renderPredHero();
     renderPredList();
   }
@@ -1304,7 +1306,7 @@
     drill:    { anchor: '#tab-practice', title: '✍️ 오늘의 2차 서술형' },
     exam1:    { anchor: '#tab-exam1',    title: '📘 1차 객관식 CBT (정식 오픈)' },
     past:     { anchor: '#tab-past',     title: '📚 기출문제 — 기출형 · 서술형 · 사진 채점' },
-    predict:  { anchor: '#tab-predict',  title: '🎯 2027 출제 확률 예측 보드' },
+    predict:  { anchor: '#tab-predict',  title: '🎯 1차 합격 예측시스템 — 과목별 5회 × 25문항' },
     schedule: { anchor: '#tab-schedule', title: '📅 시험 안내 · D-DAY · 2027 일정' },
     flowmap:  { anchor: '#flowmapSec',   title: '🗺️ 상품별 암기 흐름도' },
     envelope: { anchor: '#envelopeSec',  title: '📦 봉투 모의고사' },

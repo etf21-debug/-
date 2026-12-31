@@ -9,8 +9,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>손해평가사 PASS — 1차 합격기본서 · 2차 합격요약집 · 실전모의고사 | 기출 PASS 손해평가사</title>
-<meta name="description" content="2027년 제13회 손해평가사 시험 한눈에 — 1차 합격기본서 61쪽 · 2차 합격요약집 58코드 25쪽 · 1차 실전모의고사 20회 1,500문항 · 2차 20회 400문항 · 매일 2차 서술형 · 무료 빈칸 200문항 · 유료 빈칸 400제 · 사진 찍어 채점 · 2027 출제 확률 예측 보드. wangpro.kr/sonhae/">
-<meta name="keywords" content="손해평가사, 손해평가사 2차, 손해평가사 시험일정, 매일 1서술형, 손해평가사 기출, 농작물재해보험, 2027 제13회 손해평가사, 2028 손해평가사 개편, 손해평가사 합격기본서, 손해평가사 합격요약집">
+<meta name="description" content="2027년 제13회 손해평가사 시험 한눈에 — 1차 합격기본서 61쪽 · 2차 합격요약집 58코드 25쪽 · 1차 실전모의고사 20회 1,500문항 · 2차 20회 400문항 · 매일 2차 서술형 · 무료 빈칸 200문항 · 유료 빈칸 400제 · 사진 찍어 채점 · 1차 과목별 합격 예측시스템 375문항(과목별 5회 × 25문항). wangpro.kr/sonhae/">
+<meta name="keywords" content="손해평가사, 손해평가사 2차, 손해평가사 시험일정, 매일 1서술형, 손해평가사 기출, 농작물재해보험, 2027 제13회 손해평가사, 2028 손해평가사 개편, 손해평가사 합격기본서, 손해평가사 합격요약집, 손해평가사 예측시스템, 손해평가사 1차 예측문제">
 <link rel="canonical" href="https://wangpro.kr/sonhae/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -37,8 +37,10 @@
 <link rel="stylesheet" href="style.css?v=20261231a">
 <!-- 🎯 합격 예측시스템 최상단 히어로 배너 (2026-12-31) -->
 <link rel="stylesheet" href="predict-hero.css?v=20261231a">
+<link rel="stylesheet" href="predict5.css?v=20261231a">
 <link rel="stylesheet" href="assets/pass-tools.css?v=shtools1226a">
 <script src="app.js?v=20261231a" defer></script>
+<script src="predict5.js?v=20261231a" defer></script>
 <script src="ubbang-notice.js?v=20261230a" defer></script>
 <script src="assets/pass-tools.js?v=shtools1226a" defer></script>
 <!-- 📊 유입 채널 자동 추적 (?src= / utm_source → localStorage wang365.src.v1 · 외부 전송 0 · 화면 표시 없음 · 2026-12-27) -->
@@ -989,50 +991,45 @@
       </section>
     </div>
 
-    <!-- ── 🎯 2027 출제 확률 예측 보드 (기존 PREDICT 패널) ── -->
+    <!-- ── 🎯 1차 과목별 합격 예측시스템 — 과목별 5회 × 25문항 = 375문항 (2026-12-31 · 기존 10문항 YES/NO 보드 대체) ── -->
     <div class="dv" id="dv-predict" data-dv="predict" hidden>
-      <section class="panel is-active" id="panel-predict">
+      <section class="panel is-active" id="panel-predict" aria-labelledby="p5Title">
         <div class="sec-head">
           <div>
-            <p class="eyebrow dark">손해평가사 2027 제13회 · 무료 가상 포인트</p>
-            <h2 class="sec-title">🎯 2027 출제 확률 예측 보드</h2>
+            <p class="eyebrow dark">손해평가사 2027 제13회 · 1차 3과목</p>
+            <h2 class="sec-title" id="p5Title">🎯 1차 합격 예측시스템</h2>
+          </div>
+          <span class="count-badge">3과목 × 5회 × 25문항 = 375문항</span>
+        </div>
+
+        <p class="p5-lead">과목을 고르고 <b>예측 제1회~제5회</b> 중 한 회차를 누르면 실제 시험과 같은 <b>25문항</b>이 바로 시작됩니다. 문항마다 <b>난이도(하·중·상) · 빈출 별점(★1~5) · 기본서 쪽수</b> 배지가 붙고, 채점하면 <b>과목 40점 과락선 · 평균 60점 합격선</b> 대비 <b>참고 예측 점수</b>와 <b>약점 단원</b>을 자동으로 집계합니다.</p>
+        <p class="p5-notice">※ 기출·자체 문항 데이터 기반 참고 지표이며 합격을 보장하지 않습니다.</p>
+
+        <div id="p5Home">
+          <div class="p5-msg" id="p5Msg" aria-live="polite">🎯 1차 과목별 예측 375문항을 불러오는 중…</div>
+          <div id="p5Body" hidden>
+            <div class="p5-subjbar" id="p5SubjBar" role="tablist" aria-label="손해평가사 1차 3과목 선택 — 상법 · 농해법 · 농학개론"></div>
+            <p class="p5-subjcap" id="p5SubjCap"></p>
+            <div class="p5-rounds" id="p5Rounds" role="list" aria-label="예측 회차 — 제1회~제5회 (회당 25문항)"></div>
+            <p class="p5-tip">💡 회차를 누르면 <b>즉시 25문항 응시</b>가 시작됩니다 · 보기를 누르면 바로 채점되고 <b>정답·해설</b>이 열립니다 · 회차 기록은 이 브라우저에만 저장됩니다.</p>
+
+            <section class="p5-total" id="p5Total" aria-label="3과목 참고 예측 점수"></section>
+
+            <section class="p5-wait" id="p5Wait2" aria-label="2차 예측문제 — 2027 업방 공개 후 구성 예정">
+              <div class="p5-wait-head">
+                <span class="p5-wait-ico" aria-hidden="true">🕓</span>
+                <div class="p5-wait-body">
+                  <h3 class="p5-wait-title">2차 예측문제 — 2027년 2~3월 농금원 업무방법서(업방) 공개 후 최신 기준 구성 예정</h3>
+                  <p class="p5-wait-sub">손해평가사 <b>2차 예측문제</b>는 <b>2027년 2~3월 농금원 업무방법서(업방)</b>가 공개되면 최신 기준으로 구성합니다. 새 2차 예측 문항은 지금 만들지 않습니다 — 그 전까지는 위 <b>1차 과목별 예측 375문항</b>으로 먼저 준비하세요.</p>
+                </div>
+              </div>
+              <button type="button" class="p5-wait-btn" id="p5UpbangBtn" aria-haspopup="dialog" aria-controls="ubbangModal">🔔 2027 업방 공개 알림 신청</button>
+            </section>
           </div>
         </div>
 
-        <section class="card pred-hero" aria-label="예측 보드 안내">
-          <p class="pred-safety"><span aria-hidden="true">🎈</span><span>무료 가상 포인트 · 환전/베팅 없음 (합격 감각 놀이)</span></p>
-          <div class="pred-bal-row">
-            <div class="pred-bal">
-              <span class="pred-bal-label">내 가상 포인트</span>
-              <strong class="pred-bal-value" id="predPoints">1,000 P</strong>
-            </div>
-            <button type="button" class="btn btn-ghost pred-cheer" id="predCheer">🎁 오늘의 응원 체크 +50 P</button>
-          </div>
-          <div class="pred-tier-row">
-            <span class="pred-tier" id="predTier">🌱 예측 시작 전</span>
-            <span class="pred-tier-next" id="predTierNext">첫 예측을 남기면 ‘입문 감각’ 배지!</span>
-          </div>
-          <div class="pred-badges" id="predBadges" aria-label="참여 배지"></div>
-          <p class="pred-explain">
-            최초 진입 시 <strong>1,000 P</strong>를 무료로 드려요. 걸 가상 포인트(<strong>10 · 25 · 50 · 100 P</strong>)를 고르고 카드의 <strong>YES / NO</strong>를 한 번 누르면 예측 완료! 결과 확정 전까지 포인트는 <strong>미정산</strong>이며, <strong>내 예측</strong>에서 언제든 취소·전액 환급할 수 있어요.
-          </p>
-          <p class="pred-fine">확률은 출제 중요도와 최근 개정 이슈를 바탕으로 한 <strong>초기 참고 확률</strong>이며, 실제 출제 예측이나 투자·베팅 상품이 아니에요. 게이지의 확률 변화는 이 브라우저에 남긴 내 예측만 반영한 로컬 참고치예요. 모든 기록은 이 브라우저에만 저장돼요.</p>
-        </section>
-
-        <div class="pred-stake-row" role="group" aria-labelledby="predStakeK">
-          <span class="pred-stake-k" id="predStakeK">💰 걸 가상 포인트</span>
-          <div class="pred-stake-opts" id="predStakes">
-            <button type="button" class="pred-stake" data-amount="10" aria-pressed="false">10 P</button>
-            <button type="button" class="pred-stake is-on" data-amount="25" aria-pressed="true">25 P</button>
-            <button type="button" class="pred-stake" data-amount="50" aria-pressed="false">50 P</button>
-            <button type="button" class="pred-stake" data-amount="100" aria-pressed="false">100 P</button>
-          </div>
-        </div>
-
-        <div class="pred-filters" id="predFilters" role="group" aria-label="예측 주제 필터"></div>
-        <p class="pred-count" id="predCount" aria-live="polite">예측 10문항</p>
-        <div class="pred-list" id="predList"></div>
-        <p class="pred-empty" id="predEmpty" hidden>아직 내 예측이 없어요 — 카드에서 YES / NO를 눌러 첫 예측을 남겨보세요.</p>
+        <div class="p5-quiz" id="p5Quiz" hidden aria-live="polite"></div>
+        <noscript><p class="p5-msg">이 예측시스템은 JavaScript가 필요합니다 — 손해평가사 1차 3과목 × 5회 × 25문항 = 375문항.</p></noscript>
       </section>
     </div>
 
