@@ -1299,7 +1299,7 @@
      ===================================================================== */
   var VIEW_META = {
     book:     { anchor: '#bookSec',      title: '📘 합격기본서 · 요약집' },
-    mock:     { anchor: '#mockSec',      title: '📝 합격 실전모의고사 — 무료 체험 · 상세' },
+    mock:     { anchor: '#mockSec',      title: '📝 합격 실전모의고사 — 회차 목차 · 해설 강의' },
     paid:     { anchor: '#paidPlans',    title: '💎 구독서비스 · 가격표 · 계좌' },
     drill:    { anchor: '#tab-practice', title: '✍️ 오늘의 2차 서술형' },
     exam1:    { anchor: '#tab-exam1',    title: '📘 1차 객관식 CBT (정식 오픈)' },
@@ -1329,8 +1329,8 @@
   var examMode = null;      /* null | '1' | '2' — 1차·2차 시험 선택(강조 · 상세 필터) */
   var EXAM_KEY = 'sonhae.exam.v1';
   var EXAM_NOTE = {
-    '1': '<b>📘 1차 시험 선택됨</b> — 1차 합격기본서 61쪽 · 1차 실전모의고사 20회 1,500 강조 · 상세 화면도 1차 기준으로 필터됩니다 (다시 누르면 해제)',
-    '2': '<b>✍️ 2차 시험 선택됨</b> — 2차 합격요약집 58코드 25쪽 · 2차 실전모의고사 20회 400 강조 · 상세 화면도 2차 기준으로 필터됩니다 (다시 누르면 해제)'
+    '1': '<b>📘 1차 시험 선택됨</b> — 1차 합격기본서 61쪽 · 실전모의고사 20회 1,500. 합격기본서·모의고사를 누르면 1차만 바로 열립니다 (다시 누르면 해제)',
+    '2': '<b>✍️ 2차 시험 선택됨</b> — 2차 합격요약집 58코드 25쪽 · 실전모의고사 20회 400. 합격기본서·모의고사를 누르면 2차만 바로 열립니다 (다시 누르면 해제)'
   };
 
   function setViewHash(hash) {
@@ -1353,6 +1353,7 @@
     var dvs = document.querySelectorAll('#detailView .dv');
     for (var i = 0; i < dvs.length; i++) dvs[i].hidden = dvs[i].getAttribute('data-dv') !== name;
     if ($('dvTitle')) $('dvTitle').textContent = opts.title || meta.title;
+    syncExamScopedViews();
     var hash = opts.hash || meta.anchor;
     if (opts.push) pushViewHash(hash); else setViewHash(hash);
     if (opts.fold && $('paidUnlockFold')) $('paidUnlockFold').open = true;
@@ -1414,11 +1415,47 @@
       if (examMode) { note.innerHTML = EXAM_NOTE[examMode]; note.hidden = false; }
       else { note.textContent = ''; note.hidden = true; }
     }
+    syncExamScopedViews();
   }
   function setExamMode(v) {
     examMode = (v === '1' || v === '2') ? v : null;
     saveExamMode();
     applyExamUI();
+  }
+
+  /* 🎯 1차·2차 선택에 맞춰 기본서·모의고사 상세를 그 시험만 바로 표시 (2026-12-31 · 누르면 바로 나오게) */
+  function examScopedTitle(name) {
+    if (name === 'book') {
+      if (examMode === '1') return '📘 1차 합격기본서 · 동영상 강의 16강';
+      if (examMode === '2') return '📗 2차 합격요약집 · 2027 업방 후 반영';
+      return '📘 합격기본서 · 요약집 — 1차·2차 선택';
+    }
+    if (name === 'mock') {
+      if (examMode === '1') return '📝 1차 실전모의고사 · 제1~20회 목차';
+      if (examMode === '2') return '📝 2차 실전모의고사 · 제1~20회 목차';
+      return '📝 합격 실전모의고사 — 1차·2차 선택';
+    }
+    return null;
+  }
+  function syncExamScopedViews() {
+    var e = examMode;
+    var bp = $('bookPick'), mp = $('mockPick');
+    if (bp) bp.hidden = !!e;
+    if (mp) mp.hidden = !!e;
+    var b1 = $('bookDetail1'), b2 = $('bookDetail2'), m1 = $('mockDetail1'), m2 = $('mockDetail2');
+    if (b1) b1.hidden = e !== '1';
+    if (b2) b2.hidden = e !== '2';
+    if (m1) m1.hidden = e !== '1';
+    if (m2) m2.hidden = e !== '2';
+    var bt = $('bookTitle'), mt = $('mockTitle'), bb = $('bookBadge'), mb = $('mockBadge');
+    if (bt) bt.textContent = e === '1' ? '📘 1차 합격기본서' : (e === '2' ? '📗 2차 합격요약집 [S2 코드]' : '📘 합격기본서 · 요약집');
+    if (mt) mt.textContent = e === '1' ? '📝 1차 실전모의고사' : (e === '2' ? '📝 2차 실전모의고사' : '📝 합격 실전모의고사');
+    if (bb) bb.textContent = e === '1' ? '1차 61쪽 · 동영상 강의 16강' : (e === '2' ? '2차 58코드 25쪽 · 2027 업방 후 반영' : '1차 61쪽 · 2차 58코드 25쪽');
+    if (mb) mb.textContent = e === '1' ? '1차 20회 1,500문항' : (e === '2' ? '2차 20회 400문항' : '1차 20회 1,500 · 2차 20회 400');
+    if ($('dvTitle') && (currentView === 'book' || currentView === 'mock')) {
+      var t = examScopedTitle(currentView);
+      if (t) $('dvTitle').textContent = t;
+    }
   }
 
   /* 🤝 친구 추천 양쪽 1만 원 — 카톡으로 보낼 추천 문구 (링크만 · 개인번호 없음) */
@@ -1463,6 +1500,26 @@
     if (bPaid) bPaid.addEventListener('click', function () { openView('paid', { push: true, fold: true }); });
     var bPast = $('pastBtn');
     if (bPast) bPast.addEventListener('click', function () { openView('past', { push: true }); });
+
+    /* 📘📝 기본서·모의고사 — 시험 미선택 시 1차·2차 선택 버튼 (누르면 바로 그 시험만 표시 · 2026-12-31) */
+    var picks = document.querySelectorAll('#detailView [data-exam-pick]');
+    for (var pi = 0; pi < picks.length; pi++) {
+      (function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-exam-pick');
+          if (v !== '1' && v !== '2') return;
+          setExamMode(v);
+          scrollTopNow();
+          showToast(v === '1' ? '📘 1차 시험 선택 — 1차 기본서 61쪽 · 모의고사 20회 1,500' : '✍️ 2차 시험 선택 — 2차 요약집 58코드 25쪽 · 모의고사 20회 400', 2400);
+        });
+      })(picks[pi]);
+    }
+    /* 📗 2차 요약집 — 2027 업방 공개 알림 모달 바로 열기 (홈의 알림 버튼 재사용) */
+    var bUbbang = $('bookUbbangBtn');
+    if (bUbbang) bUbbang.addEventListener('click', function () {
+      var nb = $('ubbangNotifyBtn');
+      if (nb) nb.click();
+    });
 
     /* 🧩 소형 배너 타일 — 상세 화면 전환 (링크 타일 daily·blank·blankpro 는 HTML 기본 이동) */
     var tiles = document.querySelectorAll('#homeTiles .tile[data-view]');

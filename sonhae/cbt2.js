@@ -53,6 +53,7 @@
       $('setupSource').textContent = '실전 모의고사 20회 400문항 + 큐넷 공개 기출 12회 240문항 = 총 ' + total + '문항 · 100% 무료 · 로그인 없음 · 기기(브라우저)에만 저장';
       $('step1Note').textContent = '모의 20회 · 기출 12회';
       updateWrongCount();
+      applyUrlParams();
       document.documentElement.setAttribute('data-cbt2-ready', '1');
     }).catch(function (e) {
       $('loadError').hidden = false;
@@ -138,6 +139,29 @@
       grid.appendChild(b);
     });
     $('step2Note').textContent = sel.track === 'mock' ? '20회 중 선택 · 회차당 20문항 200점' : '제1회(2015)~제12회(2026) · 회차당 20문항 200점';
+  }
+
+  /* 📝 목차에서 회차를 누르면 바로 응시 — ?track=mock&round=N&autostart=1 (2026-12-31) */
+  function applyUrlParams() {
+    try {
+      var p = new URLSearchParams(location.search);
+      var tr = p.get('track');
+      if (tr !== 'mock' && tr !== 'past') return;
+      var rd = parseInt(p.get('round') || '', 10);
+      sel.track = tr;
+      Array.prototype.forEach.call(document.querySelectorAll('#trackGrid [data-track]'), function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-track') === tr ? 'true' : 'false');
+      });
+      var exists = IDX[tr].rounds.some(function (x) { return x.round === rd; });
+      sel.round = exists ? rd : null;
+      sel.scope = 'full';
+      Array.prototype.forEach.call(document.querySelectorAll('#scopeGrid [data-scope]'), function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-scope') === 'full' ? 'true' : 'false');
+      });
+      renderRounds();
+      updateSummary();
+      if (p.get('autostart') === '1' && exists) startExam({ track: tr, round: rd, scope: 'full', mode: 'exam' });
+    } catch (e) { /* 구형 브라우저·파라미터 오류는 무시하고 설정 화면 유지 */ }
   }
 
   function bindSetup() {

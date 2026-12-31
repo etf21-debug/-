@@ -34,9 +34,9 @@
 <meta name="twitter:image" content="https://wangpro.kr/sonhae/og-image.png">
 <link rel="stylesheet" href="assets/sonhae-shield.css">
 <script src="assets/sonhae-shield.js"></script>
-<link rel="stylesheet" href="style.css?v=20261230b">
+<link rel="stylesheet" href="style.css?v=20261231a">
 <link rel="stylesheet" href="assets/pass-tools.css?v=shtools1226a">
-<script src="app.js?v=20261230a" defer></script>
+<script src="app.js?v=20261231a" defer></script>
 <script src="ubbang-notice.js?v=20261230a" defer></script>
 <script src="assets/pass-tools.js?v=shtools1226a" defer></script>
 <!-- 📊 유입 채널 자동 추적 (?src= / utm_source → localStorage wang365.src.v1 · 외부 전송 0 · 화면 표시 없음 · 2026-12-27) -->
@@ -109,12 +109,12 @@
         <button type="button" class="str str-book" id="strBtnBook" data-str="book" aria-controls="dv-book">
           <span class="str-ico" aria-hidden="true">📘</span>
           <span class="str-tx"><b class="str-name">합격기본서 · 요약집</b><small class="str-sub" id="strBookSub"><span class="ex ex1" data-exam="1">1차 61쪽</span> · <span class="ex ex2" data-exam="2">2차 58코드 25쪽</span></small></span>
-          <span class="str-go" aria-hidden="true">구성 보기 ›</span>
+          <span class="str-go" aria-hidden="true">책 · 강의 보기 ›</span>
         </button>
         <button type="button" class="str str-mock" id="strBtnMock" data-str="mock" aria-controls="dv-mock">
           <span class="str-ico" aria-hidden="true">📝</span>
           <span class="str-tx"><b class="str-name">합격 실전모의고사</b><small class="str-sub" id="strMockSub"><span class="ex ex1" data-exam="1">1차 20회 1,500</span> · <span class="ex ex2" data-exam="2">2차 20회 400</span></small></span>
-          <span class="str-go" aria-hidden="true">무료 체험 ›</span>
+          <span class="str-go" aria-hidden="true">목차 · 강의 보기 ›</span>
         </button>
         <button type="button" class="str str-paid" id="strBtnPaid" data-str="paid" aria-controls="dv-paid">
           <span class="str-ico" aria-hidden="true">💎</span>
@@ -238,7 +238,7 @@
       <span class="dvtitle" id="dvTitle">상세</span>
     </div>
 
-    <!-- ── 📘 합격기본서 · 요약집 (① 카드) ── -->
+    <!-- ── 📘 합격기본서 · 요약집 (① 카드 · 2026-12-31 개편: 선택한 시험의 책 + 바로 아래 동영상 강의) ── -->
     <div class="dv" id="dv-book" data-dv="book" hidden>
       <section class="sec booksec" id="bookSec" aria-labelledby="bookTitle">
         <div class="sec-head">
@@ -246,12 +246,28 @@
             <p class="eyebrow dark">합격 시리즈 · 100% 자체 제작</p>
             <h2 class="sec-title" id="bookTitle">📘 합격기본서 · 요약집</h2>
           </div>
-          <span class="count-badge">1차 61쪽 · 2차 58코드 25쪽</span>
+          <span class="count-badge" id="bookBadge">1차 61쪽 · 2차 58코드 25쪽</span>
         </div>
-        <p class="sec-sub">공개 법령·고시·일반 손해평가 이론만으로 직접 쓴 합격 시리즈 — 어떤 학원·교재의 문장도 복제하지 않았습니다.</p>
+        <p class="sec-sub" id="bookSub">공개 법령·고시·일반 손해평가 이론만으로 직접 쓴 합격 시리즈 — 어떤 학원·교재의 문장도 복제하지 않았습니다.</p>
 
-        <div class="book-grid">
-          <article class="book-card" data-exam="1">
+        <!-- 시험 미선택: 1차·2차 중 하나를 누르면 바로 그 책과 동영상 강의가 열립니다 -->
+        <div class="expick" id="bookPick" hidden role="group" aria-label="기본서를 볼 시험 선택 — 누르면 바로 그 책과 동영상 강의가 열립니다">
+          <p class="expick-cap">📘 어느 시험의 기본서를 볼까요? <b>누르면 바로</b> 그 책과 동영상 강의가 열립니다.</p>
+          <button type="button" class="expick-btn" data-exam-pick="1">
+            <span class="expick-ico" aria-hidden="true">📘</span>
+            <span class="expick-tx"><b>1차 합격기본서</b><small>A4 61쪽 · 법조항 중심 · 동영상 강의 16강</small></span>
+            <span class="expick-go" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="expick-btn" data-exam-pick="2">
+            <span class="expick-ico" aria-hidden="true">✍️</span>
+            <span class="expick-tx"><b>2차 합격요약집</b><small>25쪽 · 58코드 · 2027 업방 공개 후 반영</small></span>
+            <span class="expick-go" aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <!-- ══════════ 📘 1차 합격기본서 ══════════ -->
+        <div class="exdetail" id="bookDetail1" data-exam="1" hidden>
+          <article class="book-card book-card-single">
             <div class="book-head">
               <span class="book-badge">1차</span>
               <h3 class="book-name">📘 1차 합격기본서</h3>
@@ -264,9 +280,42 @@
               <li><span>기준</span><b>2027년 시행 법령 · 1차 2027-05-08</b></li>
             </ul>
             <p class="book-note">1차 객관식 3과목 75문항 — 법조항·숫자·기준일을 한 권으로 회독.</p>
+            <div class="book-cta-row">
+              <a class="book-cta" href="#paidPlans">🔓 수강 코드 입력 · 구독 가격표 보기 ›</a>
+            </div>
           </article>
 
-          <article class="book-card" data-exam="2">
+          <!-- 🎬 책 바로 아래: 1차 합격기본서 동영상 강의 (전 16강) -->
+          <section class="lecsec" id="lecBook1" aria-labelledby="lecBook1Title">
+            <div class="lec-head">
+              <h3 class="lec-title" id="lecBook1Title">🎬 1차 합격기본서 동영상 강의 <span class="lec-count">전 16강 완강</span></h3>
+              <p class="lec-sub">기본서 61쪽 단원 순서 그대로 · 4인 전담 강사 · 1강당 12~14분 · 가로 16:9</p>
+            </div>
+            <p class="lec-note">✅ 제1~16강 제작 완료 · 유튜브 순차 공개 예정 — 공개되는 대로 이 목록에서 바로 재생됩니다.</p>
+            <ol class="lec-list">
+              <li class="lec-row is-soon"><span class="lec-ep">1강</span><span class="lec-tx"><b class="lec-name">오리엔테이션 + 「상법」 보험편 ① — 보험계약의 성립·보험료·고지의무·위험변경·해지</b><small class="lec-meta">유옥 대표 · 12:04</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">2강</span><span class="lec-tx"><b class="lec-name">전체 뼈대 요약 + 농해법 ① 총칙 — 3과목 4주 로드맵·목적·정의·기본계획·심의회</b><small class="lec-meta">3D 금융 멘토 · 12:23</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">3강</span><span class="lec-tx"><b class="lec-name">제3과목 농학개론 ① — 작물의 기초·분류 (3-0 출제 지도 + 3-1)</b><small class="lec-meta">완스타·안교완 대표 · 12:25</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">4강</span><span class="lec-tx"><b class="lec-name">계산 특강 ① — 「상법」 보험편 통칙 숫자 지도</b><small class="lec-meta">안교성 님 · 11:55</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">5강</span><span class="lec-tx"><b class="lec-name">「상법」 보험편 ② 1-3·1-4 — 통지·지급·면책·시효 + 보험가액 3형제·증권·중복·일부보험</b><small class="lec-meta">유옥 대표 · 13:02</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">6강</span><span class="lec-tx"><b class="lec-name">농어업재해보험법령 2-2 재해보험사업 — 4종·목적물·보상범위·사업자·약정·보험료율·보험모집</b><small class="lec-meta">3D 금융 멘토 · 13:23</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">7강</span><span class="lec-tx"><b class="lec-name">제3과목 농학개론 ② 3-2 토양·수분·양분 — 입단·pF·요수량·pH·필수원소 16종·탄질비</b><small class="lec-meta">완스타·안교완 대표 · 13:39</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">8강</span><span class="lec-tx"><b class="lec-name">계산 특강 ② — 손해보험 계산 (초과보험 감액·기평가/미평가·중복보험 연대·일부보험 비례보상·손해액 산정·대위 비율)</b><small class="lec-meta">안교성 님 · 12:59</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">9강</span><span class="lec-tx"><b class="lec-name">「상법」 보험편 ③ 1-5·1-6 — 손해액·체납 보험료·면책·목적 양도·손해방지·보험대위 + 화재보험·집합보험·동전</b><small class="lec-meta">유옥 대표 · 13:41</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">10강</span><span class="lec-tx"><b class="lec-name">농어업재해보험법령 2-3 손해평가·손해평가사 — 시험·면제·합격·자격취소·업무정지 + 손해평가인·손해평가반</b><small class="lec-meta">3D 금융 멘토 · 13:16</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">11강</span><span class="lec-tx"><b class="lec-name">농어업재해보험법령 2-4 수급권·양도·업무위탁·회계·분쟁조정·재정지원·사업관리</b><small class="lec-meta">3D 금융 멘토 · 13:15</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">12강</span><span class="lec-tx"><b class="lec-name">농어업재해보험법령 2-5 재보험·기금·통계·시범사업·벌칙·과태료</b><small class="lec-meta">3D 금융 멘토 · 13:53</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">13강</span><span class="lec-tx"><b class="lec-name">농어업재해보험법령 2-6 손해평가요령 — 손해평가인·평가반·평가단위·보험가액·별표 산식</b><small class="lec-meta">3D 금융 멘토 · 13:42</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">14강</span><span class="lec-tx"><b class="lec-name">「상법」 보험편 ④ 1-7 마무리 — 숫자·주체 치트시트 + 제1과목 최종 점검 OX 15</b><small class="lec-meta">유옥 대표 · 13:23</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">15강</span><span class="lec-tx"><b class="lec-name">농어업재해보험법령 2-7 제2과목 마무리 — 숫자 치트시트 + 최종 점검 OX 15</b><small class="lec-meta">3D 금융 멘토 · 13:45</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">16강</span><span class="lec-tx"><b class="lec-name">제3과목 농학개론 마무리 — 수치 치트시트 16줄 + 최종 OX 10 · 1차 전 과목 최종 정리 (완강)</b><small class="lec-meta">완스타·안교완 대표 · 13:35</small></span><span class="lec-state">공개 예정</span></li>
+            </ol>
+          </section>
+        </div>
+
+        <!-- ══════════ 📗 2차 합격요약집 ══════════ -->
+        <div class="exdetail" id="bookDetail2" data-exam="2" hidden>
+          <article class="book-card book-card-single">
             <div class="book-head">
               <span class="book-badge">2차</span>
               <h3 class="book-name">📗 2차 합격요약집 [S2 코드]</h3>
@@ -279,19 +328,41 @@
               <li><span>연동</span><b>실전모의고사 해설 · 흐름도 [S2-XX]</b></li>
             </ul>
             <p class="book-note">2차 주관식 2과목 20문항 — 58코드로 압축한 핵심요약집.</p>
+            <div class="book-cta-row">
+              <button type="button" class="book-cta" id="bookUbbangBtn">🔔 2027 업방 공개 알림 신청 ›</button>
+              <a class="book-cta2" href="#paidPlans">💎 구독서비스 가격표 보기 ›</a>
+            </div>
           </article>
-        </div>
+          <p class="hold-note">📌 2차 합격요약집 본권·새 강의는 <b>2027년 2~3월 농금원 업무방법서(업방) 공개</b> 후 최신 기준으로 반영·오픈 예정입니다.</p>
 
-        <div class="book-cta-row">
-          <a class="book-cta" href="#paidPlans">💎 구독서비스 가격표 보기 ›</a>
-          <button type="button" class="book-cta2" data-open-view="flowmap">🗺️ 상품별 암기 흐름도 보기 ›</button>
+          <!-- 🎬 책 바로 아래: 2차 합격요약집 동영상 강의 -->
+          <section class="lecsec" id="lecBook2" aria-labelledby="lecBook2Title">
+            <div class="lec-head">
+              <h3 class="lec-title" id="lecBook2Title">🎬 2차 합격요약집 동영상 강의 <span class="lec-count">2027 업방 후 공개</span></h3>
+              <p class="lec-sub">요약집 58코드 [S2-XX] 단원별 강의 — 2027 업방 공개 후 최신 기준으로 순차 공개 예정</p>
+            </div>
+            <p class="lec-empty">순차 공개 예정 — 2차 요약집 새 강의는 아직 유튜브에 공개되지 않았습니다. 업방 공개 후 이 자리에서 바로 볼 수 있습니다.</p>
+            <p class="lec-sub2">지금 볼 수 있는 2차 공개 강의 (기존)</p>
+            <ul class="lec-list">
+              <li class="lec-row is-ready">
+                <span class="lec-ep">2과목 5강</span>
+                <span class="lec-tx"><b class="lec-name">손해평가사 2차 제2과목 5강 — 공개 강의</b><small class="lec-meta">기존 공개 강의 · YouTube</small></span>
+                <a class="lec-go" href="https://youtu.be/jVgb25l8eQE" target="_blank" rel="noopener noreferrer" aria-label="손해평가사 2차 제2과목 5강 유튜브에서 보기 (새 창)">▶ 바로 보기</a>
+              </li>
+              <li class="lec-row is-ready">
+                <span class="lec-ep">계산 특강</span>
+                <span class="lec-tx"><b class="lec-name">2차 수확감소보험금 계산문제 3단계 풀이</b><small class="lec-meta">쇼츠 1:18 · YouTube</small></span>
+                <a class="lec-go" href="https://youtu.be/M5ICklxcI-c" target="_blank" rel="noopener noreferrer" aria-label="손해평가사 2차 수확감소보험금 계산문제 3단계 풀이 유튜브에서 보기 (새 창)">▶ 바로 보기</a>
+              </li>
+            </ul>
+          </section>
         </div>
 
         <p class="book-law">※ 합격기본서·요약집 PDF는 유료 구독 상품입니다. 무료 직접 다운로드·가짜 링크는 제공하지 않으며, 입금 확인 후 안내받은 수강 코드(SP-XXXX-XXXX)를 입력하면 이 브라우저에서 열립니다.</p>
       </section>
     </div>
 
-    <!-- ── 📝 합격 실전모의고사 (② 카드 · 무료 체험·상세) ── -->
+    <!-- ── 📝 합격 실전모의고사 (② 카드 · 2026-12-31 개편: 회차별 목차 → 누르면 바로 응시 + 바로 아래 해설 강의) ── -->
     <div class="dv" id="dv-mock" data-dv="mock" hidden>
       <section class="sec" id="mockSec" aria-labelledby="mockTitle">
         <div class="sec-head">
@@ -299,37 +370,28 @@
             <p class="eyebrow dark">100% 자체 제작 · 페이지 배지 연동</p>
             <h2 class="sec-title" id="mockTitle">📝 합격 실전모의고사</h2>
           </div>
-          <span class="count-badge">1차 20회 1,500 · 2차 20회 400</span>
+          <span class="count-badge" id="mockBadge">1차 20회 1,500 · 2차 20회 400</span>
         </div>
-        <p class="sec-sub">해설마다 합격기본서·요약집의 쪽수 배지(예: 📘 → 요약 [S2-17] p.09)를 연결해, 틀린 문제를 바로 찾아 회독합니다.</p>
+        <p class="sec-sub" id="mockSub">해설마다 합격기본서·요약집의 쪽수 배지(예: 📘 → 요약 [S2-17] p.09)를 연결해, 틀린 문제를 바로 찾아 회독합니다.</p>
 
-        <h3 class="sub-k">🎁 무료 체험 — 지금 바로</h3>
-        <div class="free-grid">
-          <button type="button" class="free-card" data-open-view="drill">
-            <span class="free-name">✍️ 오늘의 2차 서술형</span>
-            <small class="free-sub">매일 1문항 · 15분 타이머 · 키워드 자가 채점 · 무료</small>
-            <span class="free-go" aria-hidden="true">시작 ›</span>
+        <!-- 시험 미선택: 1차·2차 중 하나를 누르면 바로 그 시험의 회차 목차와 해설 강의가 열립니다 -->
+        <div class="expick" id="mockPick" hidden role="group" aria-label="모의고사를 볼 시험 선택 — 누르면 바로 회차 목차와 해설 강의가 열립니다">
+          <p class="expick-cap">📝 어느 시험의 모의고사를 볼까요? <b>누르면 바로</b> 회차 목차와 해설 강의가 열립니다.</p>
+          <button type="button" class="expick-btn" data-exam-pick="1">
+            <span class="expick-ico" aria-hidden="true">📘</span>
+            <span class="expick-tx"><b>1차 실전모의고사</b><small>20회 1,500문항 · 회차별 75문항 90분 · 목차 20회</small></span>
+            <span class="expick-go" aria-hidden="true">›</span>
           </button>
-          <a class="free-card" href="./blank.html">
-            <span class="free-name">🧩 무료 빈칸 200문항</span>
-            <small class="free-sub">2차 주관식 · 1과목 100 · 2과목 100 · 빈칸 485개 · 터치·타이핑 채점</small>
-            <span class="free-go" aria-hidden="true">›</span>
-          </a>
-          <a class="free-card" href="./daily-grade.html">
-            <span class="free-name">📷 2차 사진 찍어 채점</span>
-            <small class="free-sub">일일문제 스마트 채점 · 200문항 루브릭</small>
-            <span class="free-go" aria-hidden="true">›</span>
-          </a>
-          <button type="button" class="free-card" data-open-view="predict">
-            <span class="free-name">🎯 2027 출제 확률 예측 보드</span>
-            <small class="free-sub">무료 가상 포인트 1,000 P · 10문항</small>
-            <span class="free-go" aria-hidden="true">›</span>
+          <button type="button" class="expick-btn" data-exam-pick="2">
+            <span class="expick-ico" aria-hidden="true">✍️</span>
+            <span class="expick-tx"><b>2차 실전모의고사</b><small>20회 400문항 · 회차별 20문항 120분 · 2027 업방 공개 후 반영</small></span>
+            <span class="expick-go" aria-hidden="true">›</span>
           </button>
         </div>
 
-        <h3 class="sub-k">📝 실전모의고사 구성</h3>
-        <div class="mock-grid">
-          <article class="mock-card" data-exam="1">
+        <!-- ══════════ 📝 1차 실전모의고사 ══════════ -->
+        <div class="exdetail" id="mockDetail1" data-exam="1" hidden>
+          <article class="mock-card mock-card-single">
             <div class="mock-head"><span class="book-badge">1차</span><h3 class="mock-name">1차 실전모의고사</h3><span class="mock-count">20회 1,500문항</span></div>
             <ul class="book-rows">
               <li><span>문항</span><b>3과목 × 25문항 × 20회 = 1,500문항</b></li>
@@ -337,19 +399,128 @@
               <li><span>보강</span><b>기본서 범위 밖 상법 §688~§739 65문항 자체 제작</b></li>
               <li><span>포함</span><b>1차 입문 패스 9,900원 (1차 시험일까지)</b></li>
             </ul>
-            <button type="button" class="mock-more" data-open-view="exam1">🖥️ 1차 객관식 CBT 바로 응시 — 기출 900 + 모의 1,500 ›</button>
+            <p class="mock-note">제1~10회 난이도 2단계(기본·응용) · 제11~20회 난이도 하·중·상 + 빈출 ★☆☆☆☆~★★★★★ 표시.</p>
           </article>
-          <article class="mock-card" data-exam="2">
+
+          <!-- 🗂️ 회차별 목차 — 누르면 바로 그 회차 CBT 응시 -->
+          <section class="tocsec" aria-labelledby="toc1Title">
+            <div class="toc-head">
+              <h3 class="toc-title" id="toc1Title">📝 1차 실전모의고사 목차 <span class="toc-count">제1~20회 · 1,500문항</span></h3>
+              <p class="toc-sub">회차를 누르면 <b>바로 그 회차 75문항 90분 CBT</b>가 시작됩니다.</p>
+            </div>
+            <div class="toc-grid" role="group" aria-label="1차 실전모의고사 회차별 목차 — 누르면 바로 응시">
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=1&amp;autostart=1"><b>제1회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=2&amp;autostart=1"><b>제2회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=3&amp;autostart=1"><b>제3회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=4&amp;autostart=1"><b>제4회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=5&amp;autostart=1"><b>제5회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=6&amp;autostart=1"><b>제6회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=7&amp;autostart=1"><b>제7회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=8&amp;autostart=1"><b>제8회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=9&amp;autostart=1"><b>제9회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=10&amp;autostart=1"><b>제10회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=11&amp;autostart=1"><b>제11회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=12&amp;autostart=1"><b>제12회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=13&amp;autostart=1"><b>제13회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=14&amp;autostart=1"><b>제14회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=15&amp;autostart=1"><b>제15회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=16&amp;autostart=1"><b>제16회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=17&amp;autostart=1"><b>제17회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=18&amp;autostart=1"><b>제18회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=19&amp;autostart=1"><b>제19회</b><small>75문항</small></a>
+              <a class="toc-round" href="./cbt.html?track=mock&amp;round=20&amp;autostart=1"><b>제20회</b><small>75문항</small></a>
+            </div>
+            <div class="toc-foot">
+              <a class="toc-all" href="./cbt.html">🖥️ 1차 CBT 시험장 열기 — 공식 기출 12회 900문항 포함 ›</a>
+            </div>
+          </section>
+
+          <!-- 🎬 바로 아래: 1차 실전모의고사 해설 동영상 -->
+          <section class="lecsec" id="lecMock1" aria-labelledby="lecMock1Title">
+            <div class="lec-head">
+              <h3 class="lec-title" id="lecMock1Title">🎬 1차 실전모의고사 해설 동영상 <span class="lec-count">제11~20회 · 30편 완성</span></h3>
+              <p class="lec-sub">회차별 3편(1과목 상법 · 2과목 농해법 · 3과목 농학개론 25문항씩 전수 풀이) · 750문항</p>
+            </div>
+            <p class="lec-note">✅ 제11~20회 30편 제작 완료 · 유튜브 순차 공개 예정 — 공개되는 대로 이 목록에서 바로 재생됩니다. 제1~10회 해설 영상은 제작 전입니다.</p>
+            <ol class="lec-list">
+              <li class="lec-row is-soon"><span class="lec-ep">제11회</span><span class="lec-tx"><b class="lec-name">1과목 15:24 · 2과목 17:34 · 3과목 17:22</b><small class="lec-meta">3편 완강 · 75문항 전수 풀이</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">제12회</span><span class="lec-tx"><b class="lec-name">1과목 17:38 · 2과목 17:38 · 3과목 17:05</b><small class="lec-meta">3편 완강 · 75문항 전수 풀이</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">제13회</span><span class="lec-tx"><b class="lec-name">1과목 18:53 · 2과목 18:00 · 3과목 16:28</b><small class="lec-meta">3편 완강 · 75문항 전수 풀이</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">제14회</span><span class="lec-tx"><b class="lec-name">1과목 20:13 · 2과목 19:00 · 3과목 17:00</b><small class="lec-meta">3편 완강 · 75문항 전수 풀이</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">제15회</span><span class="lec-tx"><b class="lec-name">1과목 19:45 · 2과목 21:08 · 3과목 17:17</b><small class="lec-meta">3편 완강 · 75문항 전수 풀이</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">제16회</span><span class="lec-tx"><b class="lec-name">1과목 21:10 · 2과목 22:02 · 3과목 17:29</b><small class="lec-meta">3편 완강 · 75문항 전수 풀이</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">제17회</span><span class="lec-tx"><b class="lec-name">1과목 19:25 · 2과목 22:38 · 3과목 18:40</b><small class="lec-meta">3편 완강 · 75문항 전수 풀이</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">제18회</span><span class="lec-tx"><b class="lec-name">1과목 19:06 · 2과목 22:28 · 3과목 17:44</b><small class="lec-meta">3편 완강 · 75문항 전수 풀이</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">제19회</span><span class="lec-tx"><b class="lec-name">1과목 22:03 · 2과목 23:14 · 3과목 17:32</b><small class="lec-meta">3편 완강 · 75문항 전수 풀이</small></span><span class="lec-state">공개 예정</span></li>
+              <li class="lec-row is-soon"><span class="lec-ep">제20회</span><span class="lec-tx"><b class="lec-name">1과목 21:59 · 2과목 23:54 · 3과목 19:37</b><small class="lec-meta">3편 완강 · 75문항 전수 풀이</small></span><span class="lec-state">공개 예정</span></li>
+            </ol>
+          </section>
+        </div>
+
+        <!-- ══════════ ✍️ 2차 실전모의고사 ══════════ -->
+        <div class="exdetail" id="mockDetail2" data-exam="2" hidden>
+          <p class="hold-note">📌 2차 모의고사는 <b>2027년 2~3월 농금원 업무방법서(업방) 공개 후 최신 기준 반영</b> 예정입니다. 현재 보유 문제(2026-12-25 현행 법령·고시 기준)로 지금 바로 풀 수 있습니다.</p>
+          <article class="mock-card mock-card-single">
             <div class="mock-head"><span class="book-badge">2차</span><h3 class="mock-name">2차 실전모의고사</h3><span class="mock-count">20회 400문항</span></div>
             <ul class="book-rows">
               <li><span>문항</span><b>제1과목 20회 200 · 제2과목 20회 200</b></li>
-              <li><span>회차 구성</span><b>회차 10문항 100점 · 단답·서술·계산</b></li>
+              <li><span>회차 구성</span><b>회차 20문항 200점 · 단답·서술·계산</b></li>
               <li><span>채점</span><b>참고 답안 자체 작성 · 3단계 루브릭</b></li>
               <li><span>포함</span><b>2차 실전 프리미엄 149,000원 (2027-08-14까지)</b></li>
             </ul>
             <p class="mock-note">※ 큐넷은 2차 확정답안을 공개하지 않아 참고 답안은 자체 작성이며, 실제 채점 기준과 다를 수 있습니다.</p>
-            <a class="mock-more" href="./cbt2.html" style="display:block;text-align:center;text-decoration:none">✍️ 2차 주관식 CBT 실전 응시 — 모의 20회 400 · 기출 12회 240 ›</a>
           </article>
+
+          <!-- 🗂️ 회차별 목차 — 누르면 바로 그 회차 CBT 응시 -->
+          <section class="tocsec" aria-labelledby="toc2Title">
+            <div class="toc-head">
+              <h3 class="toc-title" id="toc2Title">📝 2차 실전모의고사 목차 <span class="toc-count">제1~20회 · 400문항</span></h3>
+              <p class="toc-sub">회차를 누르면 <b>바로 그 회차 20문항 200점 120분 CBT</b>가 시작됩니다. <span class="toc-hold">2027 업방 공개 후 반영</span></p>
+            </div>
+            <div class="toc-grid" role="group" aria-label="2차 실전모의고사 회차별 목차 — 누르면 바로 응시">
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=1&amp;autostart=1"><b>제1회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=2&amp;autostart=1"><b>제2회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=3&amp;autostart=1"><b>제3회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=4&amp;autostart=1"><b>제4회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=5&amp;autostart=1"><b>제5회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=6&amp;autostart=1"><b>제6회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=7&amp;autostart=1"><b>제7회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=8&amp;autostart=1"><b>제8회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=9&amp;autostart=1"><b>제9회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=10&amp;autostart=1"><b>제10회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=11&amp;autostart=1"><b>제11회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=12&amp;autostart=1"><b>제12회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=13&amp;autostart=1"><b>제13회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=14&amp;autostart=1"><b>제14회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=15&amp;autostart=1"><b>제15회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=16&amp;autostart=1"><b>제16회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=17&amp;autostart=1"><b>제17회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=18&amp;autostart=1"><b>제18회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=19&amp;autostart=1"><b>제19회</b><small>20문항</small></a>
+              <a class="toc-round" href="./cbt2.html?track=mock&amp;round=20&amp;autostart=1"><b>제20회</b><small>20문항</small></a>
+            </div>
+            <div class="toc-foot">
+              <a class="toc-all" href="./cbt2.html">✍️ 2차 주관식 CBT 시험장 열기 — 공식 기출 12회 240문항 포함 ›</a>
+            </div>
+            <p class="toc-quick">무료 체험 — <button type="button" class="toc-linkbtn" data-open-view="drill">✍️ 오늘의 2차 서술형</button> · <a href="./blank.html">🧩 무료 빈칸 200문항</a> · <a href="./daily-grade.html">📷 2차 사진 찍어 채점</a></p>
+          </section>
+
+          <!-- 🎬 바로 아래: 2차 실전모의고사 해설 동영상 -->
+          <section class="lecsec" id="lecMock2" aria-labelledby="lecMock2Title">
+            <div class="lec-head">
+              <h3 class="lec-title" id="lecMock2Title">🎬 2차 실전모의고사 해설 동영상 <span class="lec-count">2027 업방 후 공개</span></h3>
+              <p class="lec-sub">2차 20회 400문항 해설 강의 — 2027 업방 공개 후 최신 기준으로 순차 공개 예정</p>
+            </div>
+            <p class="lec-empty">순차 공개 예정 — 2차 실전모의고사 해설 동영상은 아직 유튜브에 공개되지 않았습니다. 공개되는 대로 이 자리에서 바로 볼 수 있습니다.</p>
+            <p class="lec-sub2">지금 볼 수 있는 2차 공개 강의 (기존)</p>
+            <ul class="lec-list">
+              <li class="lec-row is-ready">
+                <span class="lec-ep">계산 특강</span>
+                <span class="lec-tx"><b class="lec-name">2차 수확감소보험금 계산문제 3단계 풀이</b><small class="lec-meta">쇼츠 1:18 · YouTube</small></span>
+                <a class="lec-go" href="https://youtu.be/M5ICklxcI-c" target="_blank" rel="noopener noreferrer" aria-label="손해평가사 2차 수확감소보험금 계산문제 3단계 풀이 유튜브에서 보기 (새 창)">▶ 바로 보기</a>
+              </li>
+            </ul>
+          </section>
         </div>
 
         <p class="book-law">※ 모의고사 PDF는 유료 구독 상품입니다. 무료 직접 다운로드·가짜 링크는 제공하지 않으며, 입금 확인 후 안내받은 수강 코드(SP-XXXX-XXXX)를 입력하면 열립니다.</p>
