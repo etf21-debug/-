@@ -33,6 +33,8 @@
   const S = {
     manifest: null,
     urlApplied: false,
+    autoStart: false,
+    autoRound: null,
     sel: { track: null, round: null },
     noteFilter: 'all',
     tracks: {},
@@ -339,6 +341,11 @@
     }
     renderRoundDetail(el);
     updateStartBar();
+    /* 📝 목차에서 회차를 누르면 바로 응시 — ?track=mock&round=N&autostart=1 (2026-12-31) */
+    if (S.autoStart) {
+      S.autoStart = false;
+      if (S.sel.round === S.autoRound && currentStartConfig()) onStartClick();
+    }
   }
 
   function renderRoundDetail(el) {
@@ -1552,7 +1559,9 @@
     if (isFinite(rd) && rd >= 1) {
       if (!S.sel.track) S.sel.track = 'mock';
       S.sel.round = rd;
+      S.autoRound = rd;
     }
+    if (p.get('autostart') === '1') S.autoStart = true;
   }
 
   /* ============================================================
@@ -1781,7 +1790,8 @@
     await loadManifestAndRender();
     if (S.manifest) {
       if (location.hash === '#notes') { goNotes(S.noteFilter); return; }
-      if (tryRestore()) return;
+      /* 📝 목차 클릭(?autostart=1)은 이전에 남은 진행중 시험 복원보다 우선 — 누르면 그 회차 바로 시작 (2026-12-31) */
+      if (!S.autoStart && tryRestore()) return;
     }
     showScreen('setup');
   }
