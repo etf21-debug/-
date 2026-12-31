@@ -14,7 +14,7 @@
 
   var KEY = 'kofia.p300.v1';
   var PAID_KEY = 'kofia.paid.unlock.v1';
-  var DATA_URL = 'data/blank-400.json';
+  var DATA_URL = 'data/blank-400.json?v=20261231b';
 
   var CERTS = [
     { key: 'fund', name: '펀드', full: '펀드투자권유대행인', icon: '💰', pass: 60, passNote: '100문항 · 120분 · 과락 40% · 전체 60%' },
