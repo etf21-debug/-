@@ -39,7 +39,7 @@
   var SUGGEST = ['듀레이션', '샤프지수', '델타', 'VaR', '집합투자기구', '채권', '옵션', '펀드'];
 
   /* 사이트에 안내된 출간·문항 수(유료 PDF · kofia/app.js BOOK_INFO·MOCK_STRIP 과 동일 값) */
-  var BOOK_PAGES = { fund: '182쪽', sec: '123쪽', der: '133쪽', cim: '312쪽(3권)' };
+  var BOOK_PAGES = { fund: '182쪽', sec: '196쪽', der: '198쪽', cim: '312쪽(3권)' };
   var MOCK = {
     fund: { rounds: 15, q: 1500 }, sec: { rounds: 15, q: 1500 },
     der: { rounds: 15, q: 1500 }, cim: { rounds: 20, q: 2000 }
@@ -867,7 +867,7 @@
         '<li>실전모의고사 <b>' + mk.rounds + '회 ' + fmtNum(mk.q) + '문항</b> <small>유료 PDF</small></li>' +
         '</ul></div>';
     });
-    h += '</div><p class="kft-st-note">합계 — 금융용어 <b>' + fmtNum(S.terms) + '</b> · 무료 암기노트 <b>' + fmtNum(S.blanks) + '</b>(빈출 ★4+ <b>' + fmtNum(S.hi) + '</b>) · 합격요약집 4종 <b>750쪽</b> · 실전모의고사 65회 <b>6,500문항</b> · 이 웹앱에서 바로 여는 원문은 <b>용어 ' + fmtNum(S.terms) + ' + 암기노트 ' + fmtNum(S.blanks) + ' = ' + fmtNum(S.terms + S.blanks) + '항목</b>입니다.</p></section>';
+    h += '</div><p class="kft-st-note">합계 — 금융용어 <b>' + fmtNum(S.terms) + '</b> · 무료 암기노트 <b>' + fmtNum(S.blanks) + '</b>(빈출 ★4+ <b>' + fmtNum(S.hi) + '</b>) · 합격요약집 4종 <b>888쪽</b> · 실전모의고사 65회 <b>6,500문항</b> · 이 웹앱에서 바로 여는 원문은 <b>용어 ' + fmtNum(S.terms) + ' + 암기노트 ' + fmtNum(S.blanks) + ' = ' + fmtNum(S.terms + S.blanks) + '항목</b>입니다.</p></section>';
 
     h += '<section class="kft-st-sec"><h4 class="kft-sth">⭐ 빈출 별점 분포 — 암기노트 ' + fmtNum(S.blanks) + '선</h4>';
     var srows = [];
