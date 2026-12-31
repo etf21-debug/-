@@ -224,6 +224,72 @@
     der: '합격 파생 실전모의고사 — <b>제1~3권 완결 15회 1,500문항</b> (3권 382쪽 · SVG 손익 개형 18문항 · 유료 PDF) · 2027 대비 최신 법령 반영 · 지금은 무료 암기노트 <b>100선</b>'
   };
 
+  /* 합격 실전모의고사 문제집 구성 — 전용 모달(#mockOv · 2026-12-31) · 실제 출간 권수·회차·쪽수만 정직 표기 */
+  var MOCK_INFO = {
+    fund: {
+      key: 'fund', full: '펀드', icon: '💰',
+      name: '합격 펀드투자권유대행인 실전모의고사 — 제1~3권',
+      statusTxt: '완결', sub: '3권 15회 · 1,500문항 · 365쪽',
+      lead: '제1~3권 완결 · <b>15회 1,500문항</b> · 3권 365쪽 (유료 PDF)',
+      rows: [
+        ['제1권', '제1~5회 · 500문항'],
+        ['제2권', '제6~10회 · 500문항'],
+        ['제3권', '제11~15회 · 500문항'],
+        ['합계', '3권 15회 · 1,500문항 · 365쪽'],
+        ['회차 구성', '문제편 → OMR → 정답표 → 자가채점 → 전 문항 상세 해설'],
+        ['해설 연결', '해설마다 요약집 위치 배지 [F-XX] p.YY']
+      ],
+      note: '「합격 시리즈」 합격 펀드투자권유대행인 실전모의고사 · 2027 대비 최신 법령 반영 · 난이도 하·중·상 · 빈출 ★☆☆☆☆~★★★★★ · 100% 자체 제작'
+    },
+    cim: {
+      key: 'cim', full: '투자자산운용사', icon: '🏆',
+      name: '합격 투자자산운용사 실전모의고사 — 제1~4권',
+      statusTxt: '완결', sub: '4권 20회 · 2,000문항 · 268쪽',
+      lead: '제1~4권 완결 · <b>20회 2,000문항</b> · 4권 268쪽 (유료 PDF)',
+      rows: [
+        ['제1권', '제1~5회 · 500문항'],
+        ['제2권', '제6~10회 · 500문항'],
+        ['제3권', '제11~15회 · 500문항'],
+        ['제4권', '제16~20회 · 500문항'],
+        ['합계', '4권 20회 · 2,000문항 · 268쪽'],
+        ['회차 구성', '문제편 → OMR → 정답표 → 자가채점 → 전 문항 상세 해설'],
+        ['해설 연결', '해설마다 요약집 위치 배지 [C-XX] p.YY']
+      ],
+      note: '「합격 시리즈」 합격 투자자산운용사 실전모의고사 · 2027 대비 최신 법령 반영 · 난이도 하·중·상 · 빈출 ★☆☆☆☆~★★★★★ · 100% 자체 제작'
+    },
+    sec: {
+      key: 'sec', full: '증권', icon: '📈',
+      name: '합격 증권투자권유대행인 실전모의고사 — 제1~3권',
+      statusTxt: '완결', sub: '3권 15회 · 1,500문항 · 360쪽',
+      lead: '제1~3권 완결 · <b>15회 1,500문항</b> · 3권 360쪽 (유료 PDF)',
+      rows: [
+        ['제1권', '제1~5회 · 500문항'],
+        ['제2권', '제6~10회 · 500문항'],
+        ['제3권', '제11~15회 · 500문항'],
+        ['합계', '3권 15회 · 1,500문항 · 360쪽'],
+        ['회차 구성', '문제편 → OMR → 정답표 → 자가채점 → 전 문항 상세 해설'],
+        ['해설 연결', '해설마다 요약집 위치 배지 [S-XX] p.YY']
+      ],
+      note: '「합격 시리즈」 합격 증권투자권유대행인 실전모의고사 · 2027 대비 최신 법령 반영 · 난이도 하·중·상 · 빈출 ★☆☆☆☆~★★★★★ · 100% 자체 제작'
+    },
+    der: {
+      key: 'der', full: '파생', icon: '⚡',
+      name: '합격 파생상품투자권유자문인력 실전모의고사 — 제1~3권',
+      statusTxt: '완결', sub: '3권 15회 · 1,500문항 · 382쪽',
+      lead: '제1~3권 완결 · <b>15회 1,500문항</b> · 3권 382쪽 · SVG 손익 개형 18문항 (유료 PDF)',
+      rows: [
+        ['제1권', '제1~5회 · 500문항'],
+        ['제2권', '제6~10회 · 500문항'],
+        ['제3권', '제11~15회 · 500문항'],
+        ['합계', '3권 15회 · 1,500문항 · 382쪽'],
+        ['부록', 'SVG 손익 개형 18문항'],
+        ['회차 구성', '문제편 → OMR → 정답표 → 자가채점 → 전 문항 상세 해설'],
+        ['해설 연결', '해설마다 요약집 위치 배지 [D-XX] p.YY']
+      ],
+      note: '「합격 시리즈」 합격 파생상품투자권유자문인력 실전모의고사 · 2027 대비 최신 법령 반영 · 난이도 하·중·상 · 빈출 ★☆☆☆☆~★★★★★ · 100% 자체 제작'
+    }
+  };
+
   /* =====================================================================
      ① 무료 암기노트 400선 — data/blank-400.json 을 lazy-fetch 후 메모리 캐시(BLANKS)
         💰 펀드 100 · 📈 증권 100 · ⚡ 파생 100 · 🏆 투운사 100 = 400문항 (100% 자체 작성)
@@ -2684,7 +2750,7 @@
     if (ex) ex.textContent = q.exam;
     var b1 = $('strBtnBook'), b2 = $('strBtnMock'), b3 = $('strBtnPaid');
     if (b1) b1.setAttribute('aria-label', '합격요약집 — ' + q.book + ' · 상세 구성 보기');
-    if (b2) b2.setAttribute('aria-label', '합격 실전모의고사 — ' + q.mock + ' · 무료 체험으로 이동');
+    if (b2) b2.setAttribute('aria-label', '합격 실전모의고사 — ' + q.mock + ' · 문제집 구성과 해설 강의 보기');
     if (b3) b3.setAttribute('aria-label', '구독서비스 — 요약집 · 모의고사 · 시즌권 (1회 결제) · 가격표 보기');
   }
 
@@ -2693,6 +2759,101 @@
     var h = '<ul class="bookrows">';
     for (var i = 0; i < rows.length; i++) h += '<li><span>' + esc(rows[i][0]) + '</span><b>' + esc(rows[i][1]) + '</b></li>';
     return h + '</ul>';
+  }
+
+  /* ---------- 📘 합격요약집 · 📝 실전모의고사 모달 안의 동영상 강의 목록 (2026-12-31) ----------
+     · 사용자 지시: "합격 기본서 클릭 시 해당 책 아래 동영상 강의 나오게 · 합격 모의고사 클릭 시 해당 책 나오고 아래 강의 나오게"
+     · 실제 확인된 유튜브 링크(FUND_LECTURES 11강 · INVMGR_LECTURES 요약 1~2강)만 연결
+     · 미업로드 강의는 '순차 공개 예정'으로 사실 그대로 표기 (가짜·미확인 URL 0) ---------- */
+  function bvlecFundRowsHtml() {
+    var h = '';
+    for (var i = 0; i < FUND_LECTURES.length; i++) {
+      var L = FUND_LECTURES[i], st = fundLectureState(i);
+      h += '<li class="bvlec-row is-' + st + '">'
+        + '<span class="bvlec-ep">' + esc(L.ep) + '강</span>'
+        + '<span class="bvlec-tx"><b class="bvlec-rng">' + esc(L.code) + (L.dur ? ' <small>· ' + esc(L.dur) + '</small>' : '') + '</b>'
+        + '<small class="bvlec-part">' + esc(L.title) + '</small></span>';
+      if (st === 'ready') h += '<button type="button" class="bvlec-go" data-fv-ep="' + esc(L.ep) + '">▶ 바로 보기</button>';
+      else if (st === 'upcoming') h += '<button type="button" class="bvlec-go is-upcoming" data-fv-ep="' + esc(L.ep) + '">' + esc(L.at) + ' 공개 예정</button>';
+      else h += '<span class="bvlec-state">' + (st === 'prep' ? '업로드 준비 중' : '순차 제작 중') + '</span>';
+      h += '</li>';
+    }
+    return h;
+  }
+  function bvlecFundSectionHtml() {
+    return '<section class="bvlec" aria-label="펀드 합격요약집 동영상 강의">'
+      + '<h3 class="bvlec-title">🎬 펀드 합격요약집 동영상 강의 <span class="bvlec-count">전체 ' + FUND_LECTURES.length + '강</span></h3>'
+      + '<p class="bvlec-sub">F-01~F-88 · 가로 16:9 · 요약집 코드 [F-XX]와 직결 · 누르면 앱 안에서 바로 재생됩니다.</p>'
+      + '<ol class="bvlec-list">' + bvlecFundRowsHtml() + '</ol></section>';
+  }
+  function bvlecInvmgrBookSectionHtml() {
+    var h = '<section class="bvlec" aria-label="투자자산운용사 합격요약집 동영상 강의">'
+      + '<h3 class="bvlec-title">🎬 투자자산운용사 합격요약집 동영상 강의 <span class="bvlec-count">요약 16강 편성</span></h3>'
+      + '<p class="bvlec-sub">C-01~C-48 · 요약 1~2강 공개 · 요약 3~16강은 순차 공개 예정 · 누르면 앱 안에서 바로 재생됩니다.</p>'
+      + '<ol class="bvlec-list">';
+    for (var i = 0; i < INVMGR_LECTURES.length; i++) {
+      var L = INVMGR_LECTURES[i];
+      h += '<li class="bvlec-row is-ready">'
+        + '<span class="bvlec-ep">요약 ' + esc(L.ep) + '강</span>'
+        + '<span class="bvlec-tx"><b class="bvlec-rng">' + esc(L.code) + (L.dur ? ' <small>· ' + esc(L.dur) + '</small>' : '') + '</b>'
+        + '<small class="bvlec-part">' + esc(L.title) + '</small></span>'
+        + '<button type="button" class="bvlec-go" data-iv-ep="' + esc(L.ep) + '">▶ 바로 보기</button></li>';
+    }
+    h += '<li class="bvlec-row is-soon"><span class="bvlec-ep">요약 3~16강</span><span class="bvlec-tx"><b class="bvlec-rng">C-04A~C-48</b><small class="bvlec-part">금융소득세·양도세·절세계좌·법규·거시·포트폴리오·주식·채권·파생·리스크</small></span><span class="bvlec-state">순차 공개 예정</span></li>';
+    return h + '</ol></section>';
+  }
+  function bvlecInvmgrMockSectionHtml() {
+    var h = '<section class="bvlec" aria-label="투자자산운용사 실전모의고사 해설 동영상">'
+      + '<h3 class="bvlec-title">🎬 투자자산운용사 실전모의고사 해설 동영상 <span class="bvlec-count">100문항 전수</span></h3>'
+      + '<p class="bvlec-sub">실전모의고사 1~100번 전 문항 풀이 영상입니다. 완성된 회차부터 유튜브에 순차 공개됩니다.</p>'
+      + '<ol class="bvlec-list">';
+    for (var j = 0; j < INVMGR_MOCK_ROUNDS.length; j++) {
+      var R = INVMGR_MOCK_ROUNDS[j];
+      h += '<li class="bvlec-row is-' + esc(R.state) + '">'
+        + '<span class="bvlec-ep">' + esc(R.badge) + '</span>'
+        + '<span class="bvlec-tx"><b class="bvlec-rng">100문항 전수 ' + esc(R.eps) + (R.time ? ' <small>· ' + esc(R.time) + '</small>' : '') + '</b>'
+        + '<small class="bvlec-part">' + esc(R.round) + ' 1~100번 전 문항 풀이</small></span>'
+        + '<span class="bvlec-state">' + esc(R.stateTxt) + '</span></li>';
+    }
+    h += '</ol><p class="bvlec-sub bvlec-sub2">지금 바로 볼 수 있는 요약 강의</p><div class="bvlec-quick">';
+    for (var i = 0; i < INVMGR_LECTURES.length; i++) {
+      var L = INVMGR_LECTURES[i];
+      h += '<button type="button" class="bvlec-go" data-iv-ep="' + esc(L.ep) + '">▶ 요약 ' + esc(L.ep) + '강 <small>' + esc(L.code) + '</small></button>';
+    }
+    return h + '</div></section>';
+  }
+  function bvlecMockFundSectionHtml() {
+    return '<section class="bvlec" aria-label="펀드 실전모의고사 해설 동영상">'
+      + '<h3 class="bvlec-title">🎬 펀드 실전모의고사 해설 동영상</h3>'
+      + '<p class="bvlec-empty">순차 공개 예정 — 펀드 실전모의고사 15회 해설 동영상은 아직 유튜브에 공개되지 않았습니다. 공개되는 대로 이 목록에서 바로 볼 수 있습니다.</p></section>'
+      + '<section class="bvlec" aria-label="지금 볼 수 있는 펀드 동영상 강의">'
+      + '<h3 class="bvlec-title">🎬 지금 바로 볼 수 있는 펀드 동영상 강의 <span class="bvlec-count">합격요약집 ' + FUND_LECTURES.length + '강</span></h3>'
+      + '<p class="bvlec-sub">F-01~F-88 · 누르면 앱 안에서 바로 재생됩니다.</p>'
+      + '<ol class="bvlec-list">' + bvlecFundRowsHtml() + '</ol></section>';
+  }
+  function bvlecSoonSectionHtml(full) {
+    return '<section class="bvlec" aria-label="' + esc(full) + ' 동영상 강의">'
+      + '<h3 class="bvlec-title">🎬 ' + esc(full) + ' 동영상 강의</h3>'
+      + '<p class="bvlec-empty">순차 공개 예정 — ' + esc(full) + ' 동영상 강의는 아직 유튜브에 공개되지 않았습니다. 공개되는 대로 이 자리에서 바로 볼 수 있습니다.</p></section>';
+  }
+  function bvlecAllSectionHtml() {
+    var h = '<section class="bvlec" aria-label="지금 바로 볼 수 있는 동영상 강의"><h3 class="bvlec-title">🎬 지금 바로 볼 수 있는 동영상 강의</h3><ol class="bvlec-list">';
+    var Lf = FUND_LECTURES[0], stf = fundLectureState(0);
+    if (Lf) {
+      h += '<li class="bvlec-row is-' + stf + '"><span class="bvlec-ep">펀드 ' + esc(Lf.ep) + '강</span>'
+        + '<span class="bvlec-tx"><b class="bvlec-rng">' + esc(Lf.code) + (Lf.dur ? ' <small>· ' + esc(Lf.dur) + '</small>' : '') + '</b>'
+        + '<small class="bvlec-part">' + esc(Lf.title) + '</small></span>'
+        + (stf === 'ready' ? '<button type="button" class="bvlec-go" data-fv-ep="' + esc(Lf.ep) + '">▶ 바로 보기</button>' : '<span class="bvlec-state">' + (stf === 'upcoming' ? esc(Lf.at) + ' 공개 예정' : '순차 공개 예정') + '</span>') + '</li>';
+    }
+    for (var i = 0; i < INVMGR_LECTURES.length; i++) {
+      var L = INVMGR_LECTURES[i];
+      if (!L.id) continue;
+      h += '<li class="bvlec-row is-ready"><span class="bvlec-ep">투운사 ' + esc(L.ep) + '강</span>'
+        + '<span class="bvlec-tx"><b class="bvlec-rng">' + esc(L.code) + (L.dur ? ' <small>· ' + esc(L.dur) + '</small>' : '') + '</b>'
+        + '<small class="bvlec-part">' + esc(L.title) + '</small></span>'
+        + '<button type="button" class="bvlec-go" data-iv-ep="' + esc(L.ep) + '">▶ 바로 보기</button></li>';
+    }
+    return h + '</ol><p class="bvlec-sub">자격증을 선택하면 그 자격증 책과 전체 강의 목록이 함께 열립니다.</p></section>';
   }
 
   function renderBookOv() {
@@ -2707,10 +2868,14 @@
       h += '<div id="bookOvDetail">' + bookRowsHtml(b.rows) + '</div>';
       h += '<p class="booknote" id="bookOvNote">' + esc(b.note) + '</p>';
       if (b.status === 'out') {
-        h += '<div class="bookpay"><b class="bookpay-k">💳 유료 구독 상품</b><p class="bookpay-n">요약집 PDF는 유료 구독 상품입니다. 입금 확인 후 안내받은 <b>수강 코드(KF-XXXX-XXXX)</b>를 입력하면 이 브라우저에서 열립니다. 무료 직접 다운로드·가짜 링크는 제공하지 않습니다.</p></div>';
+        h += '<div class="bookpay"><b class="bookpay-k">💳 유료 구독 상품</b><p class="bookpay-n">요약집 PDF는 유료 구독 상품입니다. 입금 확인 후 안내받은 <b>수강 코드(KF-XXXX-XXXX)</b>를 입력하면 이 브라우저에서 열립니다. 무료 직접 다운로드·가짜 링크는 제공하지 않습니다.</p><button type="button" class="bookact bookact-main" id="bookOvOpen" data-book-act="paid">🔓 수강 코드 입력하고 바로 열기 ›</button></div>';
       } else {
-        h += '<div class="bookfree"><b class="bookfree-k">🎁 지금 무료로 시작</b><p>요약집이 나오기 전에는 무료 ' + esc(c.full) + ' 금융용어 250개와 무료 암기노트 100선으로 먼저 시작해 보세요.</p><div class="bookfree-btns"><button type="button" class="bookact" data-book-act="terms">📖 ' + esc(c.full) + ' 용어 250</button><button type="button" class="bookact" data-book-act="mock">📝 무료 암기노트 100선</button></div></div>';
+        h += '<div class="bookfree"><b class="bookfree-k">🎁 지금 무료로 시작</b><p>요약집이 나오기 전에는 무료 ' + esc(c.full) + ' 금융용어 250개와 무료 암기노트 100선으로 먼저 시작해 보세요.</p><div class="bookfree-btns"><button type="button" class="bookact" data-book-act="terms">📖 ' + esc(c.full) + ' 용어 250</button><button type="button" class="bookact" data-book-act="free">📝 무료 암기노트 100선</button></div></div>';
       }
+      /* 책 바로 아래 동영상 강의 목록 */
+      if (key === 'fund') h += bvlecFundSectionHtml();
+      else if (key === 'cim') h += bvlecInvmgrBookSectionHtml();
+      else h += bvlecSoonSectionHtml(c.full);
       body.innerHTML = h;
     } else {
       if (eb) eb.textContent = '📘 합격 요약집 4종 현황';
@@ -2721,12 +2886,13 @@
         var k = order[i], bi = BOOK_INFO[k], ci = CERT[k];
         a += '<button type="button" class="bookitem" data-book-act="cert" data-book-cert="' + k + '"><span class="bookitem-ico" aria-hidden="true">' + ci.icon + '</span><span class="bookitem-tx"><b>' + esc(ci.full) + '</b><small>' + esc(bi.sub) + '</small></span><span class="bookbadge ' + (bi.status === 'out' ? 'out' : 'prep') + '">' + esc(bi.statusTxt) + '</span><span class="bookitem-go" aria-hidden="true">›</span></button>';
       }
-      a += '</div>';
+      a += '</div>' + bvlecAllSectionHtml();
       body.innerHTML = a;
     }
   }
 
   function openBookOv() {
+    if (typeof closeMockOv === 'function') closeMockOv();
     renderBookOv();
     var ov = $('bookOv'); if (!ov) return;
     ov.hidden = false;
@@ -2737,6 +2903,80 @@
     var ov = $('bookOv'); if (!ov || ov.hidden) return;
     ov.hidden = true;
     document.body.classList.remove('kf-sheet-open');
+  }
+
+  /* ---------- 📝 합격 실전모의고사 전용 모달 (#mockOv · 2026-12-31) ----------
+     · 홈 '합격 실전모의고사' 클릭 → 무료 암기노트·용어 탭 혼합 화면 대신 이 모달로 바로 입장
+     · 위: 해당 자격증 모의고사 문제집 구성 + 바로 풀기(무료 암기노트 100선)
+     · 아래: 해당 자격증 모의고사 해설 동영상 강의 목록 (미업로드 → 순차 공개 예정) ---------- */
+  function renderMockOv() {
+    var body = $('mockOvBody'); if (!body) return;
+    var eb = $('mockOvEyebrow'), tt = $('mockOvTitle');
+    var key = certMode;
+    if (key && MOCK_INFO[key]) {
+      var m = MOCK_INFO[key], c = CERT[key];
+      if (eb) eb.textContent = c.icon + ' ' + c.full + ' · 합격 실전모의고사';
+      if (tt) tt.textContent = m.name;
+      var h = '<div class="bookstatus"><span class="bookbadge out" id="mockOvBadge">' + esc(m.statusTxt) + '</span><span class="booklead" id="mockOvLead">' + m.lead + '</span></div>';
+      h += '<div id="mockOvDetail">' + bookRowsHtml(m.rows) + '</div>';
+      h += '<p class="booknote" id="mockOvNote">' + esc(m.note) + '</p>';
+      h += '<div class="mockgo">'
+        + '<button type="button" class="bookcta" id="mockOvFree" data-mock-act="free">📝 무료 암기노트 100선 바로 풀기 ›</button>'
+        + '<button type="button" class="bookact" data-mock-act="paid">💳 유료 PDF · 수강 코드 안내</button>'
+        + '</div>';
+      if (key === 'fund') h += bvlecMockFundSectionHtml();
+      else if (key === 'cim') h += bvlecInvmgrMockSectionHtml();
+      else h += bvlecSoonSectionHtml(c.full);
+      body.innerHTML = h;
+    } else {
+      if (eb) eb.textContent = '📝 합격 실전모의고사 4종 현황';
+      if (tt) tt.textContent = '합격 실전모의고사 4종 — 13권 65회 6,500문항';
+      var a = '<p class="booknote booknote-top" id="mockOvAllNote">현재 <b>4종 13권 65회 6,500문항 전원 완결</b> — 투자자산운용사 제1~4권 20회 2,000문항 · 펀드·증권·파생 제1~3권 15회 1,500문항. 자격증을 누르면 해당 문제집 구성과 해설 강의 목록이 열립니다.</p><div class="booklist">';
+      var order = ['fund', 'cim', 'sec', 'der'];
+      for (var i = 0; i < order.length; i++) {
+        var k = order[i], mi = MOCK_INFO[k], ci = CERT[k];
+        a += '<button type="button" class="bookitem" data-mock-act="cert" data-mock-cert="' + k + '"><span class="bookitem-ico" aria-hidden="true">' + ci.icon + '</span><span class="bookitem-tx"><b>' + esc(ci.full) + '</b><small>' + esc(mi.sub) + '</small></span><span class="bookbadge out">' + esc(mi.statusTxt) + '</span><span class="bookitem-go" aria-hidden="true">›</span></button>';
+      }
+      a += '</div>' + bvlecAllSectionHtml();
+      body.innerHTML = a;
+    }
+  }
+  function openMockOv() {
+    closeBookOv();
+    renderMockOv();
+    var ov = $('mockOv'); if (!ov) return;
+    ov.hidden = false;
+    document.body.classList.add('kf-sheet-open');
+    try { $('mockOvClose').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeMockOv() {
+    var ov = $('mockOv'); if (!ov || ov.hidden) return;
+    ov.hidden = true;
+    document.body.classList.remove('kf-sheet-open');
+  }
+  function initMockOv() {
+    var ov = $('mockOv');
+    if (ov) {
+      ov.addEventListener('click', function (e) {
+        if (e.target === ov) { closeMockOv(); return; }
+        var fv = e.target && e.target.closest ? e.target.closest('[data-fv-ep]') : null;
+        if (fv) { var ep = parseInt(fv.getAttribute('data-fv-ep'), 10); if (ep) { closeMockOv(); openFundLecture(ep); return; } }
+        var iv = e.target && e.target.closest ? e.target.closest('[data-iv-ep]') : null;
+        if (iv) { var ep2 = parseInt(iv.getAttribute('data-iv-ep'), 10); if (ep2) { closeMockOv(); openInvmgrLecture(ep2); return; } }
+        var t = e.target && e.target.closest ? e.target.closest('[data-mock-act]') : null;
+        if (!t) return;
+        var act = t.getAttribute('data-mock-act');
+        if (act === 'cert') {
+          var k = t.getAttribute('data-mock-cert');
+          if (k && CERT[k]) { setCertMode(k); renderMockOv(); }
+        } else if (act === 'free') { closeMockOv(); openLearn('blank', { push: true }); }
+        else if (act === 'paid') { closeMockOv(); goPaidPlans(); }
+      });
+    }
+    var x1 = $('mockOvClose'), x2 = $('mockOvClose2');
+    if (x1) x1.addEventListener('click', closeMockOv);
+    if (x2) x2.addEventListener('click', closeMockOv);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMockOv(); });
   }
 
   function flashSec(el) {
@@ -2755,8 +2995,7 @@
       openLearn('terms', { push: true });
       toast('📖 ' + (certMode ? CERT[certMode].full + ' 250용어' : '금융용어 1,000용어') + ' 사전으로 이동');
     } else if (kind === 'mock') {
-      openLearn('blank', { push: true });
-      toast('📝 ' + (certMode ? CERT[certMode].full + ' 무료 암기노트 100선' : '무료 암기노트 400선') + ' 문제풀이로 이동');
+      openMockOv();
     } else if (kind === 'book') {
       openBookOv();
     }
@@ -2772,6 +3011,10 @@
       ov.addEventListener('click', function (e) {
         if (e.target === ov) { closeBookOv(); return; }
         var t = e.target && e.target.closest ? e.target.closest('[data-book-act]') : null;
+        var fv = e.target && e.target.closest ? e.target.closest('[data-fv-ep]') : null;
+        if (fv) { var epF = parseInt(fv.getAttribute('data-fv-ep'), 10); if (epF) { closeBookOv(); openFundLecture(epF); return; } }
+        var iv = e.target && e.target.closest ? e.target.closest('[data-iv-ep]') : null;
+        if (iv) { var epI = parseInt(iv.getAttribute('data-iv-ep'), 10); if (epI) { closeBookOv(); openInvmgrLecture(epI); return; } }
         if (!t) return;
         var act = t.getAttribute('data-book-act');
         if (act === 'cert') {
@@ -2779,6 +3022,7 @@
           if (k && CERT[k]) { setCertMode(k); renderBookOv(); }
         } else if (act === 'terms') { closeBookOv(); goQuick('terms'); }
         else if (act === 'mock') { closeBookOv(); goQuick('mock'); }
+        else if (act === 'free') { closeBookOv(); openLearn('blank', { push: true }); }
         else if (act === 'paid') { closeBookOv(); goPaidPlans(); }
       });
     }
@@ -2808,7 +3052,7 @@
   };
   var LEARN_TITLES = {
     terms: '📖 금융용어 사전 · 터치 카드',
-    blank: '📝 무료 암기노트 400선 · 합격 실전모의고사',
+    blank: '📝 무료 암기노트 400선',
     diag:  '📊 과목별 약점 진단 · 오답 복습'
   };
   /* 해시(기존 앵커 id) → 상세 화면 매핑 */
@@ -2956,7 +3200,7 @@
     /* 🔥 3대 강점 주력 카드 */
     var bBook = $('strBtnBook'), bMock = $('strBtnMock'), bPaid = $('strBtnPaid');
     if (bBook) bBook.addEventListener('click', function () { openBookOv(); });
-    if (bMock) bMock.addEventListener('click', function () { goQuick('mock'); });
+    if (bMock) bMock.addEventListener('click', function () { openMockOv(); });
     if (bPaid) bPaid.addEventListener('click', function () { goPaidPlans(); });
     /* 🧩 소형 배너 타일 — 누르면 상세 화면 (그룹 문의 타일 #groupBannerBtn 은 initGroupInquiry 가 연결) */
     var tiles = document.querySelectorAll('#homeTiles .tile[data-tile]');
@@ -3000,6 +3244,7 @@
     window.addEventListener('popstate', routeFromHash);
     applyQuickLabels(certMode ? CERT[certMode] : null);
     routeFromHash();
+    initMockOv();
   }
 
   /* =====================================================================
@@ -3184,7 +3429,7 @@
       });
       if ($('fvlExam')) $('fvlExam').addEventListener('click', function () {
         closeFundLecture();
-        if (typeof openView === 'function') openView('exam', { push: true });
+        openMockOv();
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !modal.hidden) closeFundLecture();
@@ -3204,11 +3449,14 @@
     { ep: 1, code: 'C-01A~C-02D', dur: '11:58', title: '금융상품 4유형·집합투자기구 6종 — 금융상품 및 세제 UNIT 01~02', id: 'W4wcY8Zkz2s', teacher: '3D 금융 멘토 · 투자자산운용사 이론·법규·세제' },
     { ep: 2, code: 'C-03A~C-03E', dur: '11:57', title: '집합투자기구의 기관·기준가격·환매·보수 — 금융상품 및 세제 UNIT 03', id: 'aRQSXuQ26Eo', teacher: '안교성 님 · 투자자산운용사 계산문제 전담' }
   ];
-  /* 실전모의고사 100문항 전수 편성 — 아직 유튜브 업로드 전(id 없음) → 상태 표시만 */
+  /* 실전모의고사 100문항 전수 편성 — 제1~5회(EP01~EP25) 완성 완강 · 유튜브 업로드 예정(id 없음) · 제6회(EP26~) 제작 진행 중 → 상태 표시만 (2026-12-31 정리) */
   var INVMGR_MOCK_ROUNDS = [
     { round: '제1회', badge: '1회', eps: 'EP01~05', time: '완강 1시간 39분', state: 'upcoming', stateTxt: '유튜브 업로드 예정' },
     { round: '제2회', badge: '2회', eps: 'EP06~10', time: '완강 1시간 39분', state: 'upcoming', stateTxt: '유튜브 업로드 예정' },
-    { round: '제3회', badge: '3회', eps: 'EP11~', time: '', state: 'prep', stateTxt: '제작 진행 중' }
+    { round: '제3회', badge: '3회', eps: 'EP11~15', time: '완강', state: 'upcoming', stateTxt: '유튜브 업로드 예정' },
+    { round: '제4회', badge: '4회', eps: 'EP16~20', time: '완강', state: 'upcoming', stateTxt: '유튜브 업로드 예정' },
+    { round: '제5회', badge: '5회', eps: 'EP21~25', time: '완강', state: 'upcoming', stateTxt: '유튜브 업로드 예정' },
+    { round: '제6회', badge: '6회', eps: 'EP26~', time: '', state: 'prep', stateTxt: '제작 진행 중' }
   ];
   var invmgrLectureNow = -1;   /* 투운사 인앱 강의실 모달에 열려 있는 강의 인덱스(0-based) */
   function invmgrEmbed(L) { return 'https://www.youtube-nocookie.com/embed/' + L.id + '?rel=0&cc_load_policy=0&modestbranding=1&playsinline=1'; }
@@ -3221,7 +3469,7 @@
       if (cta) cta.innerHTML = '<span aria-hidden="true">▶</span> 요약 ' + esc(L0.ep) + '강 바로 보기 <small>' + esc(L0.code) + ' · ' + esc(L0.dur) + '</small>';
     }
     var line = $('ivbanLine');
-    if (line) line.textContent = '요약 1~2강 공개 · 요약 3~16강 제작 예정 · 실전모의고사 100문항 전수 제1회~2회(EP01~EP10) 유튜브 업로드 예정 · 제3회(EP11~) 제작 진행 중';
+    if (line) line.textContent = '요약 1~2강 공개 · 요약 3~16강 제작 예정 · 실전모의고사 100문항 전수 제1~5회(EP01~EP25) 완성 · 유튜브 업로드 예정 · 제6회(EP26~) 제작 진행 중';
     /* 펼침 패널 — 요약 1~2강(바로 보기) + 요약 3~16강 + 실전모의고사 100문항 전수 제1~3회 */
     var list = $('ivbanList');
     if (list) {
@@ -3328,7 +3576,7 @@
       });
       if ($('ivlExam')) $('ivlExam').addEventListener('click', function () {
         closeInvmgrLecture();
-        if (typeof openView === 'function') openView('exam', { push: true });
+        openMockOv();
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !modal.hidden) closeInvmgrLecture();

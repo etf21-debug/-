@@ -31,7 +31,7 @@
 <meta name="twitter:title" content="금융자격증 PASS — 펀드·증권·파생·투자자산운용사">
 <meta name="twitter:description" content="2025 PQI 공식 통계 · 무료 암기노트 400선(쪽수 표기) · 과목별 약점 진단 · 2027 출제동형 적중 예상 100선.">
 <meta name="twitter:image" content="https://wangpro.kr/pass/og-image.png">
-<link rel="stylesheet" href="style.css?v=20261229d">
+<link rel="stylesheet" href="style.css?v=20261231a">
 <!-- 🎯 자체 예측 시스템 · 2027 출제동형 적중 예상 100선 — 전용 모듈 (2026-12-29) -->
 <link rel="stylesheet" href="predict100.css?v=20261229b">
 <!-- 🧰 수험생 5대 도구 (검색·별표·요약·다크·글자크기 · 유사 추천) — 독립 모듈 -->
@@ -43,7 +43,7 @@
 <script src="assets/textbook-ref.js?v=tb1231a"></script>
 <script src="predict100.js?v=20261229a" defer></script>
 <script src="predict100-ui.js?v=20261229b" defer></script>
-<script src="app.js?v=20261229c" defer></script>
+<script src="app.js?v=20261231a" defer></script>
 <script src="assets/pass-tools.js?v=kftools1226a" defer></script>
 <!-- 📊 유입 채널 자동 추적 (?src= / utm_source → localStorage wang365.src.v1 · 외부 전송 0 · 화면 표시 없음 · 2026-12-27) -->
 <script src="/assets/wang365-src.js?v=20261227"></script>
@@ -98,10 +98,10 @@
           <span class="str-tx"><b class="str-name">합격요약집</b><small class="str-sub" id="strBookSub">전체 4종 750쪽</small></span>
           <span class="str-go" aria-hidden="true">구성 보기 ›</span>
         </button>
-        <button type="button" class="str str-mock" id="strBtnMock" data-str="mock" aria-controls="blankPanel">
+        <button type="button" class="str str-mock" id="strBtnMock" data-str="mock" aria-haspopup="dialog" aria-controls="mockOv">
           <span class="str-ico" aria-hidden="true">📝</span>
           <span class="str-tx"><b class="str-name">합격 실전모의고사</b><small class="str-sub" id="strMockSub">6,500문항 · 4종 완결 · ★★★★★</small></span>
-          <span class="str-go" aria-hidden="true">무료 체험 ›</span>
+          <span class="str-go" aria-hidden="true">문제집 보기 ›</span>
         </button>
         <button type="button" class="str str-paid" id="strBtnPaid" data-str="paid" aria-controls="paidPlans">
           <span class="str-ico" aria-hidden="true">💎</span>
@@ -267,7 +267,7 @@
           <button type="button" class="fvl-btn" id="ivlNext">다음 강 ▶</button>
         </div>
         <button type="button" class="fvl-exam" id="ivlExam">📝 투자자산운용사 실전모의고사 풀러 가기</button>
-        <p class="fvl-links">합격요약집 3권 C-01~C-48 · 요약 1~2강 공개 · 요약 3~16강 제작 예정<br>실전모의고사 100문항 전수 제1회~2회(EP01~EP10) 유튜브 업로드 예정 · 제3회(EP11~) 제작 진행 중</p>
+        <p class="fvl-links">합격요약집 3권 C-01~C-48 · 요약 1~2강 공개 · 요약 3~16강 제작 예정<br>실전모의고사 100문항 전수 제1~5회(EP01~EP25) 완성 · 유튜브 업로드 예정 · 제6회(EP26~) 제작 진행 중</p>
       </div>
     </div>
 
@@ -369,13 +369,6 @@
             <h3 class="lm-subtitle" id="blankTitle">📝 무료 암기노트 400선 <span class="count-badge">400문항</span></h3>
             <p class="sec-sub" id="blankSub">펀드 100 · 증권 100 · 파생 100 · 투운사 100 — 문항당 빈칸 2~3개 · 쪽수 표기 · 100% 자체 제작 · 외부 전송 0</p>
           </div>
-
-          <!-- ══ 📝 모의고사 문제집 안내 — 자격증별 정직 표기 (3종 바로가기 '모의고사'의 착지 패널) ══ -->
-          <p class="mockstrip" id="mockStrip" role="note">
-            <b class="mockstrip-k" id="mockStripK">📝 모의고사 문제집</b>
-            <span class="mockstrip-t" id="mockStripTxt">합격 실전모의고사 <b>4종 13권 전원 완결 · 총 65회 6,500문항</b> — 투자자산운용사 <b>제1~4권 완결 20회 2,000문항</b> · 펀드·증권·파생 <b>제1~3권 완결 각 15회 1,500문항</b> · 2027 대비 최신 법령 반영 · 난이도 하·중·상 · 빈출 ★☆☆☆☆~★★★★★ · 지금은 무료 암기노트 <b>400선</b></span>
-            <a class="mockstrip-a" href="#paidPlans">💳 유료 구독·수강 코드 안내 ›</a>
-          </p>
 
           <!-- 과목별 정답률 · 약점 진단 -->
         <div class="diag" id="diagCard" aria-live="polite">
@@ -1270,6 +1263,25 @@
       <button type="button" class="bookclose2" id="bookOvClose2">닫기</button>
     </div>
     <p class="booklaw">※ 요약집 PDF는 유료 구독 상품입니다. 무료 직접 다운로드·가짜 링크는 제공하지 않으며, 입금 확인 후 안내받은 수강 코드(KF-XXXX-XXXX)를 입력하면 열립니다.</p>
+  </div>
+</div>
+
+<!-- ══════════ 📝 합격 실전모의고사 전용 모달 (2026-12-31) — 문제집 구성 · 바로 풀기 · 책 바로 아래 해설 강의 목록 (무료 암기노트 화면과 분리) ══════════ -->
+<div id="mockOv" class="bookov" hidden role="dialog" aria-modal="true" aria-labelledby="mockOvTitle">
+  <div class="bookbox">
+    <div class="bookhead">
+      <div>
+        <div class="bookeyebrow" id="mockOvEyebrow">📝 합격 실전모의고사</div>
+        <h2 class="booktitle" id="mockOvTitle">합격 실전모의고사</h2>
+      </div>
+      <button type="button" class="bookx" id="mockOvClose" aria-label="실전모의고사 안내 닫기">✕</button>
+    </div>
+    <div class="bookbody" id="mockOvBody"></div>
+    <div class="bookfoot">
+      <button type="button" class="bookcta" id="mockOvPaid" data-mock-act="paid">💳 유료 구독 · 수강 코드 안내 보기</button>
+      <button type="button" class="bookclose2" id="mockOvClose2">닫기</button>
+    </div>
+    <p class="booklaw">※ 실전모의고사 PDF는 유료 구독 상품입니다. 무료 직접 다운로드·가짜 링크는 제공하지 않으며, 지금은 무료 암기노트 100선으로 먼저 체험할 수 있습니다.</p>
   </div>
 </div>
 
