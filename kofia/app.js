@@ -139,23 +139,23 @@
   var HOME_META = {
     all: {
       terms: '전체', book: '전체 4종 750쪽', mock: '6,500문항 · 4종 완결 · ★★★★★',
-      blank: '과목당 100선 · 쪽수 표기', predict: '무료 1,000 P · 100선', exam: '4종 응시·합격률 통계'
+      blank: '과목당 100선 · 쪽수 표기', predict: '무료 100 · 유료 300', exam: '4종 응시·합격률 통계'
     },
     fund: {
       terms: '펀드', book: '완결판 182쪽', mock: '15회 · 1,500문항 완결 ★★★★★',
-      blank: '100선 · 쪽수 표기', predict: '15문항 · 무료 1,000 P', exam: '펀드 시험 구조·D-DAY'
+      blank: '100선 · 쪽수 표기', predict: '무료 100 · 유료 300', exam: '펀드 시험 구조·D-DAY'
     },
     cim: {
       terms: '투운사', book: '3권 312쪽', mock: '20회 · 2,000문항 완결 ★★★★★',
-      blank: '100선 · 쪽수 표기', predict: '55문항 · 무료 1,000 P', exam: '투운사 시험 구조·D-DAY'
+      blank: '100선 · 쪽수 표기', predict: '무료 100 · 유료 300', exam: '투운사 시험 구조·D-DAY'
     },
     sec: {
       terms: '증권', book: '123쪽 · 80코드', mock: '15회 · 1,500문항 완결 ★★★★★',
-      blank: '100선 · 쪽수 표기', predict: '15문항 · 무료 1,000 P', exam: '증권 시험 구조·D-DAY'
+      blank: '100선 · 쪽수 표기', predict: '무료 100 · 유료 300', exam: '증권 시험 구조·D-DAY'
     },
     der: {
       terms: '파생', book: '133쪽 · SVG 19종', mock: '15회 · 1,500문항 완결 ★★★★★',
-      blank: '100선 · 쪽수 표기', predict: '15문항 · 무료 1,000 P', exam: '파생 시험 구조·D-DAY'
+      blank: '100선 · 쪽수 표기', predict: '무료 100 · 유료 300', exam: '파생 시험 구조·D-DAY'
     }
   };
 
@@ -473,7 +473,7 @@
     return false;
   }
 
-  /* ② 2027 예측 보드는 별도 모듈로 분리 — predict100.js(자체 제작 100문항 데이터) · predict100-ui.js(게임 UI) */
+  /* ② 자격증별 합격 예측시스템은 별도 모듈 — predict300-meta.js(정밀 200 메타 인덱스) · predict300-ui.js(무료 100 진단 + 유료 300) */
 
   /* =====================================================================
      ③ 2027 시험 일정 (목표 D-DAY)
@@ -1808,7 +1808,7 @@
   }
 
   /* =====================================================================
-     ⑦ 자체 예측 시스템 · 2027 출제동형 적중 예상 100선 (predict100.js · predict100-ui.js 별도 모듈)
+     ⑦ 자격증별 합격 예측시스템 — 무료 100문제 진단 / 유료 정밀 300문제 (predict300-meta.js · predict300-ui.js 별도 모듈)
         · 기존 12문항 예측 보드 → 자체 제작 100문항 게임 보드로 전면 교체 (2026-12-29)
         · app.js 는 자격증 독립 모드(certMode)와 UI 모듈을 연결하는 얇은 브리지만 담당
      ===================================================================== */
@@ -2567,7 +2567,7 @@
         if (k === 'exp') { if (l) l.textContent = c.expLabel; if (v) v.textContent = c.expVal; if (s) s.textContent = c.expSub; }
         else if (k === 'rate') { if (l) l.textContent = '합격률'; if (v) v.textContent = c.rateVal; if (s) s.textContent = c.rateSub; }
         else if (k === 'free') { if (v) v.textContent = '100선'; if (s) s.textContent = c.freeSub; }
-        else if (k === 'pred') { if (v) v.textContent = (c.key === 'cim' ? '55문항' : '15문항'); if (s) s.textContent = '무료 학습 포인트'; }
+        else if (k === 'pred') { if (v) v.textContent = '100+300'; if (s) s.textContent = '무료 100 · 유료 300'; }
       }
     } else {
       h1.innerHTML = d.heroH1;
@@ -2599,10 +2599,10 @@
       var lb = document.querySelector('#lmTabBlank small'); if (lb) lb.textContent = '100문항';
       if ($('blankTitle')) $('blankTitle').innerHTML = '📝 무료 암기노트 400선 <span class="count-badge">' + c.full + ' 100선</span>';
       if ($('blankSub')) $('blankSub').innerHTML = c.icon + ' ' + c.full + ' 100문항 — 문항당 빈칸 2~3개 · 쪽수 표기 · 100% 자체 제작 · 외부 전송 0';
-      if ($('predictSub')) $('predictSub').textContent = c.icon + ' ' + c.full + ' ' + (c.key === 'cim' ? 55 : 15) + '문항 집중 필터 · 무료 학습 포인트(P) 전용 · 현금화·환전 없음';
+      if ($('predictSub')) $('predictSub').textContent = c.icon + ' ' + c.full + ' — 무료 100문제 진단 · 유료 정밀 300문제 예측(수강 코드)';
       if (pn) {
         pn.hidden = false;
-        pn.innerHTML = '🎯 <b>' + c.full + ' 독립 학습 모드</b> — 무료: 암기노트 <b>100선</b> · 금융용어 <b>250용어</b> · 예측 보드 <b>100선</b> / 유료: ' + c.paid + ' · ' + c.priceLine + ' · 전 4종 올인원 시즌권 149,000원';
+        pn.innerHTML = '🎯 <b>' + c.full + ' 독립 학습 모드</b> — 무료: 암기노트 <b>100선</b> · 금융용어 <b>250용어</b> · 예측시스템 <b>100문제</b> / 유료: ' + c.paid + ' · ' + c.priceLine + ' · 전 4종 올인원 시즌권 149,000원';
       }
       if (scopeT) { scopeT.hidden = false; scopeT.textContent = '🔒 ' + c.full + ' 전용 · 250용어'; }
       if (scopeB) { scopeB.hidden = false; scopeB.textContent = '🔒 ' + c.full + ' 전용 · 100문항'; }
@@ -3098,7 +3098,7 @@
   var VIEW_META = {
     learn:   { anchor: '#termsSec',     title: '📖 금융용어 사전 · 터치 카드' },
     exam:    { anchor: '#examTabs',     title: '📚 4종 시험 안내 · D-DAY · 통계' },
-    predict: { anchor: '#predictBoard', title: '🎯 자체 예측 시스템 · 2027 출제동형 적중 예상 100선' },
+    predict: { anchor: '#predictBoard', title: '🎯 자격증별 합격 예측시스템 — 무료 100 · 유료 300' },
     paid:    { anchor: '#paidPlans',    title: '💎 구독서비스 · 가격표 · 계좌' },
     referral:{ anchor: '#referral',     title: '🤝 친구 추천 이벤트 — 양쪽 1만 원!' },
     liveMock:{ anchor: '#liveMock',     title: '🔥 D-14 봉투 모의고사 3회 · 1+1' },

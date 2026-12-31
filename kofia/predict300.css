@@ -1,0 +1,221 @@
+/* =====================================================================
+   🎯 자격증별 합격 예측시스템 — 무료 100문제 진단 · 유료 정밀 300문제 (2026-12-31)
+   딥 에메랄드 #0b3d2e · 샴페인 골드 #c9a96e · 390×844 최적화
+   · #predictBoard 안에서만 사용 (.p300- 접두) · 기존 탭/기능 무수정
+   ===================================================================== */
+.p300{--p-em:#0b3d2e;--p-em2:#06271d;--p-em3:#12523f;--p-gold:#c9a96e;--p-gold-d:#8a6a2d;--p-gold-l:#f3e3bd;--p-gold-s:#faf3e1;--p-paper:#fffdf7;--p-line:#e6d9b8;--p-ink:#15231f;--p-ink2:#33423c;--p-muted:#7a7a6a;--p-ok:#0f7a55;--p-ok-bg:#eaf7f1;--p-ok-line:#a9d8c3;--p-bad:#b23a3a;--p-bad-bg:#fceded;--p-bad-line:#eab5b5;margin-top:8px;padding-bottom:8px;scroll-margin-top:70px}
+.p300 *{box-sizing:border-box}
+
+/* ── 상단 히어로 ── */
+.p300-hero{position:relative;margin:0 0 6px;padding:10px 12px 9px;border-radius:20px;overflow:hidden;color:#f6fbf8;background:radial-gradient(120% 150% at 100% 0%,rgba(201,169,110,.42),rgba(201,169,110,0) 48%),linear-gradient(152deg,#041b15 0%,#0b3d2e 52%,#12523f 100%);border:1.5px solid rgba(201,169,110,.72);box-shadow:0 14px 30px rgba(4,24,18,.28)}
+.p300-hero::after{content:"";position:absolute;right:-34px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.26),transparent 68%);pointer-events:none}
+.p300-slogan{position:relative;margin:0;font-size:15px;font-weight:900;line-height:1.33;letter-spacing:-.02em;color:#fff7e2;word-break:keep-all;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.p300-slogan b{color:#f3d991}
+.p300-title{position:relative;margin:4px 0 0;font-size:12.4px;font-weight:900;line-height:1.4;letter-spacing:-.01em;color:#f0dfb2;word-break:keep-all}
+.p300-legal{position:relative;margin:4px 0 0;padding:4px 8px;border-radius:10px;background:rgba(4,22,17,.42);border:1px solid rgba(201,169,110,.34);font-size:9.5px;font-weight:800;line-height:1.42;color:#cfe3da;word-break:keep-all}
+.p300-sub{position:relative;margin:3px 0 0;font-size:10px;font-weight:800;line-height:1.44;color:#b8d3c8;word-break:keep-all}
+
+/* ── 자격증 선택 칩 ── */
+.p300-chips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0 6px}
+.p300-chip{appearance:none;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:900;line-height:1.25;color:#5a4d2c;background:var(--p-paper);border:1.5px solid var(--p-line);border-radius:999px;padding:8px 6px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.p300-chip b{font-weight:900;color:var(--p-gold-d);font-size:10px}
+.p300-chip.on{background:linear-gradient(145deg,#0b3d2e,#12523f);border-color:#0b3d2e;color:#fff4d2}
+.p300-chip.on b{color:#f3d991}
+.p300-chip:focus-visible{outline:2px solid var(--p-gold);outline-offset:2px}
+
+/* ── 무료 / 유료 모드 카드 2종 ── */
+.p300-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 7px}
+.p300-mode{appearance:none;cursor:pointer;font-family:inherit;text-align:left;min-width:0;display:flex;flex-direction:column;gap:3px;padding:9px 9px 8px;border-radius:16px;border:1.5px solid var(--p-line);background:var(--p-paper);color:var(--p-ink);box-shadow:0 6px 14px rgba(10,44,35,.06);-webkit-tap-highlight-color:transparent}
+.p300-mode-top{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.p300-mode-ico{font-size:15px;line-height:1}
+.p300-mode-tag{font-size:9.6px;font-weight:900;letter-spacing:.01em;color:#8a7a52}
+.p300-lock{margin-left:auto;font-size:12px;line-height:1}
+.p300-mode-name{font-size:13px;font-weight:900;line-height:1.3;letter-spacing:-.02em;color:var(--p-em);word-break:keep-all}
+.p300-mode-desc{font-size:9.4px;font-weight:800;line-height:1.4;color:#7b7a6c;word-break:keep-all}
+.p300-mode-go{margin-top:auto;display:block;font-size:10.4px;font-weight:900;line-height:1.35;color:#5a4d2c;word-break:keep-all}
+.p300-mode.on.is-free{background:linear-gradient(160deg,#fffaf0,#fdf3d9);border-color:#c9a96e;box-shadow:0 10px 22px rgba(120,90,20,.18)}
+.p300-mode.on.is-free .p300-mode-go{color:#7a5a12}
+.p300-mode.on.is-paid{background:linear-gradient(152deg,#041b15,#0b3d2e 58%,#12523f);border-color:rgba(201,169,110,.72)}
+.p300-mode.on.is-paid .p300-mode-tag{color:#a9c6bc}
+.p300-mode.on.is-paid .p300-mode-name{color:#fff4d2}
+.p300-mode.on.is-paid .p300-mode-desc{color:#9fb8af}
+.p300-mode.on.is-paid .p300-mode-go{color:#f3d991}
+.p300-mode:focus-visible{outline:2px solid var(--p-gold);outline-offset:2px}
+
+/* ── HUD ── */
+.p300-hud{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 6px}
+.p300-hc{min-width:0;padding:6px 9px 5px;border-radius:14px;background:var(--p-paper);border:1px solid var(--p-line);box-shadow:0 6px 14px rgba(10,44,35,.06)}
+.p300-hc .k{display:block;font-size:9.5px;font-weight:900;color:#8a7a52;letter-spacing:.01em;line-height:1.3}
+.p300-hc .v{display:block;margin-top:1px;font-size:16px;font-weight:900;line-height:1.15;letter-spacing:-.02em;color:var(--p-em);font-variant-numeric:tabular-nums}
+.p300-hc .s{display:block;margin-top:1px;font-size:9px;font-weight:800;color:#8c8a7c;line-height:1.35;word-break:keep-all}
+.p300-hc.hc-est{background:linear-gradient(150deg,#06271d,#0b3d2e 58%,#12523f);border-color:rgba(201,169,110,.62)}
+.p300-hc.hc-est .k{color:#a9c6bc}
+.p300-hc.hc-est .v{color:#fff4d2}
+.p300-hc.hc-est .s{color:#9fb8af}
+.p300-hc.hc-pass{background:linear-gradient(160deg,#fffaf0,#fdf3d9);border-color:#e6cf94}
+.p300-hc.hc-pass .v{color:#7a5a12}
+.p300-hc .v.ok{color:#0f7a55}
+.p300-hc .v.bad{color:#b23a3a}
+
+/* ── 문제 카드 ── */
+.p300-cardhost{scroll-margin-top:calc(var(--topdock-h,81px) + 62px)}
+.p300-card{background:var(--p-paper);border:1.5px solid var(--p-line);border-radius:18px;padding:9px 10px 10px;box-shadow:0 12px 26px rgba(10,44,35,.08);overflow:hidden}
+.p300-card.is-ok{border-color:var(--p-ok-line)}
+.p300-card.is-bad{border-color:var(--p-bad-line)}
+.p300-chead{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.p300-exam{font-size:10.3px;font-weight:900;color:#fff4d2;background:linear-gradient(140deg,#0b3d2e,#155744);border-radius:999px;padding:3px 8px;line-height:1.35;white-space:nowrap}
+.p300-subj{font-size:10.2px;font-weight:800;color:#7a6f52;line-height:1.35;word-break:keep-all}
+.p300-idx{margin-left:auto;font-size:10.5px;font-weight:900;color:var(--p-gold-d);white-space:nowrap;font-variant-numeric:tabular-nums}
+.p300-bar{display:block;height:6px;border-radius:99px;background:#efe3c2;overflow:hidden;margin-top:5px}
+.p300-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9a96e,#e9c978);transition:width .28s ease}
+.p300-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px}
+.p300-tag{font-size:10px;font-weight:900;border-radius:999px;padding:2px 8px;line-height:1.5;white-space:nowrap;border:1px solid var(--p-line);letter-spacing:.01em}
+.p300-tag.d-low{background:#e9f7f1;color:#0f6a4c;border-color:#b7dfcf}
+.p300-tag.d-mid{background:#fdf4d8;color:#7a5b12;border-color:#e6cf94}
+.p300-tag.d-high{background:#fceded;color:#8c2f42;border-color:#e7c5c8}
+.p300-tag.st{background:#faf3e1;color:#8a6a2d;border-color:#e6cf94;letter-spacing:.06em}
+.p300-tag.code{background:linear-gradient(140deg,#0b3d2e,#155744);color:#fff0c9;border-color:#0b3d2e;letter-spacing:.02em}
+.p300-stem{margin:7px 0 0;font-size:14px;font-weight:900;line-height:1.7;letter-spacing:-.01em;color:var(--p-ink);word-break:keep-all}
+.p300-blnk{display:inline-block;min-width:44px;margin:0 2px;padding:0 6px;border-radius:8px;border:1.5px dashed #c9a96e;background:#fdf3d9;color:#8a6a2d;font-size:12px;font-weight:900;line-height:1.5;text-align:center;vertical-align:baseline}
+.p300-blnk.on{border-style:solid;border-color:#0b3d2e;background:#0b3d2e;color:#fff4d2}
+.p300-hint{margin:7px 0 0;padding:6px 9px;border-radius:11px;background:#fbf8ee;border:1px solid #e6d9b8;font-size:11.3px;font-weight:800;color:#6b5a2c;line-height:1.5;word-break:keep-all}
+.p300-explain{margin:7px 0 0;padding:9px 10px;border-radius:11px;background:#f4f8f5;border:1px solid #d6e5dd;font-size:11.8px;font-weight:700;line-height:1.6;color:#1f3b33;word-break:keep-all}
+.p300-explain .lab{display:block;margin-bottom:2px;font-size:10px;font-weight:900;color:var(--p-gold-d);letter-spacing:.01em}
+.p300-src{margin:6px 0 0;font-size:10.5px;font-weight:800;color:#7a6f52}
+.p300-weakline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px;font-size:10.5px;font-weight:800;color:#7a6f52}
+.p300-weakline .c{font-size:10px;font-weight:900;color:#fff0c9;background:#0b3d2e;border-radius:999px;padding:2px 8px;line-height:1.45}
+
+/* ── 풀이 버튼 (정답 보기 · 알았어요 · 몰랐어요) ── */
+.p300-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.p300-btn{appearance:none;cursor:pointer;font-family:inherit;min-height:44px;font-size:12.6px;font-weight:900;line-height:1.25;border-radius:13px;padding:10px 6px;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+.p300-btn.full{grid-column:1 / -1}
+.p300-btn.reveal{color:#1e1803;background:linear-gradient(145deg,#f7e2ae,#d4af37);border:1.5px solid #b8962b}
+.p300-btn.ok{color:#0b5c44;background:var(--p-ok-bg);border:1.5px solid var(--p-ok)}
+.p300-btn.bad{color:#8c2f2a;background:var(--p-bad-bg);border:1.5px solid var(--p-bad)}
+.p300-btn.ghost{color:#143a31;background:#fff;border:1.5px solid #d9c693}
+.p300-btn.primary{color:#f7e7bc;background:linear-gradient(145deg,#0b3d2e,#12523f);border:1.5px solid #0b3d2e}
+.p300-btn:disabled{opacity:.42;cursor:not-allowed}
+.p300-btn:focus-visible{outline:2px solid var(--p-gold);outline-offset:2px}
+.p300-result{margin-top:9px;padding:8px 11px;border-radius:13px;border:1.5px solid;font-size:11.8px;font-weight:800;line-height:1.5;word-break:keep-all}
+.p300-result.ok{background:var(--p-ok-bg);border-color:var(--p-ok-line);color:#0c5a41}
+.p300-result.bad{background:var(--p-bad-bg);border-color:var(--p-bad-line);color:#8c2f2a}
+.p300-result .r1{display:block;font-size:12.8px;font-weight:900;line-height:1.4}
+.p300-result .r2{display:block;margin-top:2px;font-size:11px;font-weight:800;color:#4b5d56}
+.p300-result.bad .r2{color:#7c3d3d}
+.p300-nav{display:flex;gap:6px;margin-top:9px}
+.p300-navbtn{flex:1 1 0;min-width:0;appearance:none;cursor:pointer;font-family:inherit;font-size:11.8px;font-weight:900;line-height:1.25;color:#143a31;background:#fff;border:1.5px solid #d9c693;border-radius:12px;padding:10px 6px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.p300-navbtn.primary{background:linear-gradient(145deg,#0b3d2e,#12523f);border-color:#0b3d2e;color:#f7e7bc}
+.p300-navbtn:disabled{opacity:.4;cursor:not-allowed}
+.p300-msg{min-height:16px;margin:7px 2px 0;font-size:11px;font-weight:900;color:#6b4d08;line-height:1.5;word-break:keep-all}
+.p300-msg.ok{color:#0c5a41}
+.p300-msg.bad{color:#8c2f2a}
+
+/* ── 약점 진단 ── */
+.p300-diag{margin-top:8px;padding:9px 11px 10px;border-radius:16px;background:var(--p-paper);border:1.5px solid var(--p-line);box-shadow:0 8px 18px rgba(10,44,35,.06)}
+.p300-diag-h{display:flex;align-items:center;gap:6px;margin:0 0 6px}
+.p300-diag-h b{font-size:12.4px;font-weight:900;color:var(--p-em);letter-spacing:-.02em}
+.p300-diag-h small{margin-left:auto;font-size:9.6px;font-weight:800;color:#8c8a7c}
+.p300-drow{display:grid;grid-template-columns:minmax(70px,1.15fr) 2fr auto;align-items:center;gap:6px;margin-top:5px}
+.p300-dname{font-size:10.8px;font-weight:900;color:#33423c;line-height:1.3;word-break:keep-all;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p300-dbar{display:block;height:8px;border-radius:99px;background:#efe9d8;overflow:hidden}
+.p300-dbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0b3d2e,#1d6a55)}
+.p300-dbar i.low{background:linear-gradient(90deg,#b23a3a,#d97070)}
+.p300-dbar i.mid{background:linear-gradient(90deg,#c9a96e,#e9c978)}
+.p300-dval{font-size:10.3px;font-weight:900;color:#5a4d2c;white-space:nowrap;font-variant-numeric:tabular-nums}
+.p300-dempty{margin:4px 0 0;font-size:10.8px;font-weight:800;color:#8c8a7c;line-height:1.5;word-break:keep-all}
+.p300-wcodes{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.p300-wcode{font-size:10px;font-weight:900;color:#8c2f2a;background:var(--p-bad-bg);border:1px solid var(--p-bad-line);border-radius:999px;padding:2px 8px;line-height:1.5;white-space:nowrap}
+.p300-wcode b{font-weight:900}
+
+/* ── 완료 CTA ── */
+.p300-done{margin-top:8px;padding:10px 12px 11px;border-radius:16px;border:1.5px solid #c9a96e;background:linear-gradient(160deg,#fffaf0,#fdf3d9);box-shadow:0 10px 22px rgba(120,90,20,.16)}
+.p300-done[hidden]{display:none}
+.p300-done b.t{display:block;font-size:13.6px;font-weight:900;color:#0b3d2e;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.p300-done p{margin:4px 0 0;font-size:11.4px;font-weight:800;color:#4b4636;line-height:1.55;word-break:keep-all}
+.p300-done .p300-done-btn{display:block;width:100%;margin-top:9px;appearance:none;cursor:pointer;font-family:inherit;font-size:12.8px;font-weight:900;line-height:1.3;color:#fff4d2;background:linear-gradient(145deg,#0b3d2e,#12523f);border:1.5px solid #0b3d2e;border-radius:13px;padding:12px 8px;word-break:keep-all;text-align:center}
+
+/* ── 유료 패널 ── */
+.p300-paid{margin-top:8px;padding:10px 11px 11px;border-radius:18px;background:linear-gradient(152deg,#041b15,#0b3d2e 58%,#12523f);border:1.5px solid rgba(201,169,110,.72);color:#f6fbf8;box-shadow:0 14px 30px rgba(4,24,18,.28)}
+.p300-paid[hidden]{display:none}
+.p300-paid-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.p300-paid-h b{font-size:13.6px;font-weight:900;color:#fff4d2;letter-spacing:-.02em}
+.p300-paid-pill{margin-left:auto;font-size:9.8px;font-weight:900;border-radius:999px;padding:3px 9px;line-height:1.4;white-space:nowrap;background:rgba(4,22,17,.6);border:1px solid rgba(201,169,110,.5);color:#f3d991}
+.p300-paid-pill.open{background:#eaf7f1;color:#0b5c44;border-color:#a9d8c3}
+.p300-paid-sub{margin:5px 0 0;font-size:10.6px;font-weight:800;line-height:1.5;color:#b8d3c8;word-break:keep-all}
+.p300-comp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:8px}
+.p300-compc{padding:7px 7px 6px;border-radius:12px;background:rgba(4,22,17,.5);border:1px solid rgba(201,169,110,.4);text-align:center}
+.p300-compc .k{display:block;font-size:9.4px;font-weight:900;color:#a9c6bc;line-height:1.3}
+.p300-compc .v{display:block;margin-top:1px;font-size:17px;font-weight:900;color:#fff4d2;line-height:1.15;font-variant-numeric:tabular-nums}
+.p300-compc .s{display:block;margin-top:1px;font-size:9px;font-weight:800;color:#9fb8af;line-height:1.3}
+.p300-compc.sum{background:linear-gradient(150deg,#c9a96e,#a8853f);border-color:#e6cf94}
+.p300-compc.sum .k,.p300-compc.sum .s{color:#2a2108}
+.p300-compc.sum .v{color:#1e1803}
+.p300-metabox{margin-top:8px;padding:8px 9px 9px;border-radius:13px;background:rgba(4,22,17,.42);border:1px solid rgba(201,169,110,.34)}
+.p300-metabox h3{margin:0 0 5px;font-size:11.2px;font-weight:900;color:#f0dfb2;letter-spacing:.01em}
+.p300-prow{display:grid;grid-template-columns:minmax(70px,1.3fr) 2fr auto;align-items:center;gap:6px;margin-top:4px}
+.p300-pname{font-size:10.2px;font-weight:800;color:#d9e8e1;line-height:1.3;word-break:keep-all;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p300-pbar{display:block;height:7px;border-radius:99px;background:rgba(201,169,110,.22);overflow:hidden}
+.p300-pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9a96e,#e9c978)}
+.p300-pval{font-size:10px;font-weight:900;color:#f3d991;white-space:nowrap;font-variant-numeric:tabular-nums}
+.p300-pstats{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.p300-pstat{font-size:9.8px;font-weight:900;border-radius:999px;padding:2px 8px;line-height:1.5;background:rgba(201,169,110,.16);border:1px solid rgba(201,169,110,.42);color:#f0dfb2;white-space:nowrap}
+
+/* ── 300문제 인덱스 그리드 ── */
+.p300-gridbox{margin-top:8px}
+.p300-gridh{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.p300-gridh b{font-size:11.2px;font-weight:900;color:#f0dfb2}
+.p300-gridh small{margin-left:auto;font-size:9.4px;font-weight:800;color:#9fb8af}
+.p300-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.p300-cell{appearance:none;cursor:pointer;font-family:inherit;min-width:0;padding:5px 0;border-radius:7px;font-size:9.6px;font-weight:900;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+.p300-cell.free{background:#eaf7f1;border:1px solid #a9d8c3;color:#0b5c44}
+.p300-cell.free.done{background:linear-gradient(145deg,#0b3d2e,#1d6a55);border-color:#0b3d2e;color:#f3d991}
+.p300-cell.paid{background:rgba(4,22,17,.55);border:1px solid rgba(201,169,110,.34);color:#8fa9a0}
+.p300-cell.paid.open{background:rgba(201,169,110,.22);border-color:rgba(201,169,110,.6);color:#f3d991}
+.p300-cell:focus-visible{outline:2px solid var(--p-gold);outline-offset:1px}
+.p300-gridnote{margin:6px 0 0;font-size:9.8px;font-weight:800;line-height:1.5;color:#b8d3c8;word-break:keep-all}
+
+/* ── 유료 CTA 버튼 ── */
+.p300-paidcta{display:grid;gap:6px;margin-top:9px}
+.p300-paidbtn{appearance:none;cursor:pointer;font-family:inherit;display:block;width:100%;text-align:center;font-size:12.6px;font-weight:900;line-height:1.3;border-radius:13px;padding:12px 8px;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+.p300-paidbtn.main{color:#1e1803;background:linear-gradient(145deg,#f3dfa6,#c9a96e 62%,#a8853f);border:1.5px solid #8a6a2d;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.p300-paidbtn.sub{color:#f7e7bc;background:rgba(4,22,17,.5);border:1.5px solid rgba(201,169,110,.5)}
+.p300-paidnote{margin:8px 0 0;font-size:9.6px;font-weight:800;line-height:1.5;color:#9fb8af;word-break:keep-all}
+
+/* ── 성적표 공유 · 초기화 ── */
+.p300-actions{display:flex;gap:6px;margin-top:8px}
+.p300-share{flex:1 1 auto;appearance:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:900;line-height:1.25;color:#1e1803;background:linear-gradient(145deg,#f3dfa6,#c9a96e 62%,#a8853f);border:1.5px solid #8a6a2d;border-radius:13px;padding:11px 10px;box-shadow:0 8px 18px rgba(120,90,20,.22)}
+.p300-reset{flex:0 0 auto;appearance:none;cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:900;line-height:1.25;color:#5a4d2c;background:var(--p-paper);border:1.5px solid var(--p-line);border-radius:13px;padding:11px 10px;white-space:nowrap}
+.p300-share:focus-visible,.p300-reset:focus-visible{outline:2px solid var(--p-gold);outline-offset:2px}
+
+/* ── 하단 CTA ── */
+.p300-cta{display:grid;gap:6px;margin-top:10px}
+.p300-cta-btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:12px;font-weight:900;line-height:1.3;color:#143a31;background:var(--p-paper);border:1.5px solid var(--p-line);border-radius:13px;padding:10px 10px;text-align:center;word-break:keep-all}
+.p300-cta-btn:hover{border-color:var(--p-gold)}
+.p300-cta-btn b{color:#8a6a2d}
+.p300-cta-btn.p300-cta-main{background:linear-gradient(145deg,#0b3d2e,#12523f);border-color:#0b3d2e;color:#fff4d2}
+.p300-cta-btn.p300-cta-main b{color:#f3d991}
+
+/* ── 하단 고지 ── */
+.p300-notice{position:static;margin:12px 0 6px;padding:5px 9px;border-radius:11px;background:rgba(6,35,27,.95);border:1px solid rgba(201,169,110,.6);color:#ecdfc2;font-size:9.2px;font-weight:800;line-height:1.4;text-align:center;word-break:keep-all;box-shadow:0 3px 10px rgba(0,0,0,.16)}
+
+/* ── 성적표 공유 모달 ── */
+.p300-modal{position:fixed;inset:0;z-index:10120;display:flex;align-items:flex-end;justify-content:center;padding:0;background:rgba(4,20,15,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.p300-modal[hidden]{display:none}
+.p300-modalbox{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;background:#fffdf7;border:2px solid #c9a96e;border-bottom:0;border-radius:22px 22px 0 0;padding:12px 14px 16px;box-shadow:0 -18px 50px rgba(0,0,0,.42)}
+.p300-modalhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.p300-modalhead b{flex:1 1 auto;min-width:0;font-size:14px;font-weight:900;color:#0b3d2e;letter-spacing:-.02em}
+.p300-modalx{flex:0 0 auto;appearance:none;cursor:pointer;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--p-line);background:#fff;color:#5a4d2c;font-size:14px;font-weight:900;line-height:1}
+.p300-sharetext{display:block;width:100%;min-height:170px;resize:vertical;padding:10px 11px;border-radius:12px;border:1.5px solid var(--p-line);background:#faf7ee;font-family:inherit;font-size:11.8px;font-weight:700;line-height:1.6;color:#1c2c27;white-space:pre-wrap}
+.p300-copy{display:block;width:100%;margin-top:9px;appearance:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:900;color:#1e1803;background:linear-gradient(145deg,#f3dfa6,#c9a96e 62%,#a8853f);border:1.5px solid #8a6a2d;border-radius:12px;padding:12px 10px;line-height:1.25}
+.p300-copyms{min-height:16px;margin:7px 0 0;font-size:11.5px;font-weight:900;color:#0c5a41;text-align:center;line-height:1.45;word-break:keep-all}
+
+@media (max-width:360px){
+  .p300-slogan{font-size:14px}
+  .p300-hc .v{font-size:15px}
+  .p300-mode-name{font-size:12.2px}
+  .p300-stem{font-size:13.2px}
+  .p300-cell{font-size:9px;padding:4px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .p300-bar i{transition:none}
+}
