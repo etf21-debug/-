@@ -290,6 +290,17 @@
     }
   };
 
+  /* 📑 실전모의고사 회차별 클릭 목차 (2026-12-31 · 사용자 지시 "합격 모의고사 목차가 없어요. 클릭하고 시험풀게 해요")
+     · 앱에 실려 있는 무료 문항은 자격증별 '무료 암기노트 100선'(data/blank-400.json)뿐 → 그 무료 체험 회차만 바로 응시가 열린다.
+     · 유료 PDF 수록 회차(제1~15회 · 제1~20회)는 문항 JSON을 앱에 넣지 않고(유료 PDF 원문 노출 금지) 🔒 + 누르면 수강 코드 입력·유료 안내로 이동.
+     · 회차당 100문항 · 권당 5회 — 펀드·증권·파생 3권 15회(1,500문항) / 투운사 4권 20회(2,000문항) */
+  var MOCK_ROUNDS = {
+    fund: { total: 15, perVol: 5, qPerRound: 100 },
+    cim:  { total: 20, perVol: 5, qPerRound: 100 },
+    sec:  { total: 15, perVol: 5, qPerRound: 100 },
+    der:  { total: 15, perVol: 5, qPerRound: 100 }
+  };
+
   /* =====================================================================
      ① 무료 암기노트 400선 — data/blank-400.json 을 lazy-fetch 후 메모리 캐시(BLANKS)
         💰 펀드 100 · 📈 증권 100 · ⚡ 파생 100 · 🏆 투운사 100 = 400문항 (100% 자체 작성)
@@ -2909,6 +2920,39 @@
      · 홈 '합격 실전모의고사' 클릭 → 무료 암기노트·용어 탭 혼합 화면 대신 이 모달로 바로 입장
      · 위: 해당 자격증 모의고사 문제집 구성 + 바로 풀기(무료 암기노트 100선)
      · 아래: 해당 자격증 모의고사 해설 동영상 강의 목록 (미업로드 → 순차 공개 예정) ---------- */
+  /* 📑 회차별 목차 그리드 — 무료 체험 회차(암기노트 100선 → 바로 응시) + 권별 회차 버튼(🔒 → 수강 코드 입력) */
+  function mockTocHtml(key) {
+    var R = MOCK_ROUNDS[key]; if (!R) return '';
+    var c = CERT[key], totalQ = fmtNum(R.total * R.qPerRound);
+    var h = '<section class="mktoc" id="mockToc" aria-label="' + esc(c.full) + ' 실전모의고사 회차별 목차">'
+      + '<div class="mktoc-head"><h3 class="mktoc-title">📑 회차별 목차 <small>회차를 누르면 바로 응시</small></h3><span class="mktoc-total">' + R.total + '회 · ' + totalQ + '문항</span></div>'
+      + '<button type="button" class="mktoc-free" id="mockOvFree" data-mock-act="free" aria-label="무료 체험 회차 — ' + esc(c.full) + ' 무료 암기노트 100선 100문항 바로 응시">'
+      + '<span class="mktoc-free-ico" aria-hidden="true">🎁</span>'
+      + '<span class="mktoc-free-tx"><b>무료 체험 회차 · 무료 암기노트 100선</b><small>100문항 · 채점·해설·오답노트 자동 저장</small></span>'
+      + '<span class="mktoc-free-go">▶ 바로 응시</span></button>';
+    var vols = Math.ceil(R.total / R.perVol);
+    for (var v = 0; v < vols; v++) {
+      var from = v * R.perVol + 1, to = Math.min(R.total, (v + 1) * R.perVol);
+      h += '<div class="mktoc-vol"><div class="mktoc-volh"><b>제' + (v + 1) + '권</b><span>제' + from + '~' + to + '회 · ' + fmtNum((to - from + 1) * R.qPerRound) + '문항</span></div>'
+        + '<div class="mktoc-grid" role="group" aria-label="제' + (v + 1) + '권 제' + from + '~' + to + '회">';
+      for (var n = from; n <= to; n++) {
+        h += '<button type="button" class="mkround" data-mock-act="round" data-mock-round="' + n + '" data-mock-cert="' + key + '" aria-label="제' + n + '회 실전모의고사 — 유료 회차 · 누르면 수강 코드 입력으로 이동">'
+          + '<span class="mkround-no">제' + n + '회</span>'
+          + '<span class="mkround-meta"><span class="mkround-q">' + R.qPerRound + '문항</span><span class="mkround-lock" aria-hidden="true">🔒</span></span></button>';
+      }
+      h += '</div></div>';
+    }
+    h += '<p class="mktoc-note" id="mockTocNote">🔒 표시 회차는 유료 실전모의고사 PDF(' + R.total + '회 · ' + totalQ + '문항)에 수록 — 회차를 누르면 수강 코드 입력 · 유료 안내로 바로 이동합니다. 지금은 <b>무료 체험 회차(무료 암기노트 100선)</b>로 바로 응시할 수 있습니다.</p>'
+      + '</section>';
+    return h;
+  }
+  /* 권별 안내 줄(제1권·제2권…)은 회차별 목차 그리드로 바뀌었으므로 나머지 요약 줄만 남긴다 */
+  function mockSummaryRows(rows) {
+    var out = [];
+    for (var i = 0; i < rows.length; i++) if (!/^제\d+권$/.test(rows[i][0])) out.push(rows[i]);
+    return out;
+  }
+
   function renderMockOv() {
     var body = $('mockOvBody'); if (!body) return;
     var eb = $('mockOvEyebrow'), tt = $('mockOvTitle');
@@ -2918,12 +2962,9 @@
       if (eb) eb.textContent = c.icon + ' ' + c.full + ' · 합격 실전모의고사';
       if (tt) tt.textContent = m.name;
       var h = '<div class="bookstatus"><span class="bookbadge out" id="mockOvBadge">' + esc(m.statusTxt) + '</span><span class="booklead" id="mockOvLead">' + m.lead + '</span></div>';
-      h += '<div id="mockOvDetail">' + bookRowsHtml(m.rows) + '</div>';
+      h += mockTocHtml(key);
+      h += '<div id="mockOvDetail">' + bookRowsHtml(mockSummaryRows(m.rows)) + '</div>';
       h += '<p class="booknote" id="mockOvNote">' + esc(m.note) + '</p>';
-      h += '<div class="mockgo">'
-        + '<button type="button" class="bookcta" id="mockOvFree" data-mock-act="free">📝 무료 암기노트 100선 바로 풀기 ›</button>'
-        + '<button type="button" class="bookact" data-mock-act="paid">💳 유료 PDF · 수강 코드 안내</button>'
-        + '</div>';
       if (key === 'fund') h += bvlecMockFundSectionHtml();
       else if (key === 'cim') h += bvlecInvmgrMockSectionHtml();
       else h += bvlecSoonSectionHtml(c.full);
@@ -2931,7 +2972,7 @@
     } else {
       if (eb) eb.textContent = '📝 합격 실전모의고사 4종 현황';
       if (tt) tt.textContent = '합격 실전모의고사 4종 — 13권 65회 6,500문항';
-      var a = '<p class="booknote booknote-top" id="mockOvAllNote">현재 <b>4종 13권 65회 6,500문항 전원 완결</b> — 투자자산운용사 제1~4권 20회 2,000문항 · 펀드·증권·파생 제1~3권 15회 1,500문항. 자격증을 누르면 해당 문제집 구성과 해설 강의 목록이 열립니다.</p><div class="booklist">';
+      var a = '<p class="booknote booknote-top" id="mockOvAllNote">현재 <b>4종 13권 65회 6,500문항 전원 완결</b> — 투자자산운용사 제1~4권 20회 2,000문항 · 펀드·증권·파생 제1~3권 15회 1,500문항. 자격증을 누르면 <b>회차별 목차(제1회~제15회·제20회)</b>가 열리고, 회차를 눌러 수강 코드 입력으로 이동하거나 무료 체험 회차로 바로 응시합니다.</p><div class="booklist">';
       var order = ['fund', 'cim', 'sec', 'der'];
       for (var i = 0; i < order.length; i++) {
         var k = order[i], mi = MOCK_INFO[k], ci = CERT[k];
@@ -2970,6 +3011,15 @@
           var k = t.getAttribute('data-mock-cert');
           if (k && CERT[k]) { setCertMode(k); renderMockOv(); }
         } else if (act === 'free') { closeMockOv(); openLearn('blank', { push: true }); }
+        else if (act === 'round') {
+          /* 🔒 유료 회차 클릭 → 수강 코드 입력·유료 안내 화면으로 바로 이동 (유료 PDF 원문은 앱에 넣지 않음) */
+          var rn = parseInt(t.getAttribute('data-mock-round'), 10);
+          var rk = t.getAttribute('data-mock-cert') || certMode;
+          var rc = (rk && CERT[rk]) ? CERT[rk] : null;
+          closeMockOv();
+          toast('🔒 ' + (rc ? rc.full + ' ' : '') + '제' + rn + '회 — 유료 실전모의고사 수록 · 수강 코드 입력으로 이동합니다', 3000);
+          goPaidUnlock();
+        }
         else if (act === 'paid') { closeMockOv(); goPaidPlans(); }
       });
     }
@@ -3002,6 +3052,10 @@
   }
   function goPaidPlans() {
     openView('paid', { push: true, fold: true });
+  }
+  /* 🔒 유료 회차 클릭 → 구독서비스 화면의 '수강 코드 입력' 칸을 펼쳐 바로 보여 준다 */
+  function goPaidUnlock() {
+    openView('paid', { push: true, fold: true, scrollTo: 'paidUnlockFold', flash: 'paidUnlockFold' });
   }
 
   function initQuickNav() {
