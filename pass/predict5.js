@@ -614,6 +614,13 @@
     }
   }
 
+  function subjectFromHash() {
+    var h = String(location.hash || '').replace(/^#/, '').toLowerCase();
+    if (SMAP[h]) return h;
+    try { var q = new URLSearchParams(location.search).get('subject'); if (q && SMAP[q]) return q; } catch (e) {}
+    return null;
+  }
+
   function init() {
     document.addEventListener('click', onClick);
     $('examBack').addEventListener('click', showHome);
@@ -621,6 +628,10 @@
     $('noteModal').addEventListener('click', function (e) { if (e.target === $('noteModal')) closeNote(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('noteModal').hidden) closeNote(); });
     showHome();
+    /* 합격기본서 표지 카드의 「과목별 예측시스템 바로 풀기」 → predict.html#<과목> · predict.html?subject=<과목> */
+    var hs = subjectFromHash();
+    if (hs && hs !== state.active) setActive(hs);
+    window.addEventListener('hashchange', function () { var h2 = subjectFromHash(); if (h2 && h2 !== state.active) setActive(h2); });
   }
 
   /* 검증용 읽기 전용 API (외부 전송 없음 · 로컬 계산만) */
