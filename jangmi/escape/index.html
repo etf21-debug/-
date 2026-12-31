@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>월세 탈출 시뮬레이터 · 내 집 마련 게임 | 여수 장미부동산</title>
+<meta name="description" content="60개월(5년) 안에 종잣돈을 모아 월세를 탈출해 보세요! 사회초년생·신혼·자취 3가지 모드, 4가지 전략, 8가지 돌발 이벤트로 익히는 무료 내 집 마련 가상 시뮬레이션 — 여수 장미부동산.">
+<meta name="theme-color" content="#0D3B34">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wangpro.kr/jangmi/escape/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="여수 장미부동산">
+<meta property="og:url" content="https://wangpro.kr/jangmi/escape/">
+<meta property="og:title" content="월세 탈출 시뮬레이터 · 내 집 마련 게임">
+<meta property="og:description" content="60개월(5년) 안에 종잣돈을 모아 월세를 탈출해 보세요! 3가지 모드 · 4가지 전략 · 돌발 이벤트로 익히는 무료 내 집 마련 가상 시뮬레이션.">
+<meta property="og:image" content="https://wangpro.kr/jangmi/icon-512.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="192x192" href="/jangmi/icon-192.png">
+<link rel="apple-touch-icon" href="/jangmi/apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#f4f7f5;--card:#ffffff;--ink:#132a23;--muted:#566b64;--line:#dce5e0;
+    --em:#0d473a;--em2:#176654;--gold:#c9a24d;--goldbg:#fbf5e6;--bad:#b9382c;--good:#137a52;
+    --shadow:0 6px 22px rgba(13,71,58,.08);
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#0d1a16;--card:#142620;--ink:#edf4f1;--muted:#9cb3aa;--line:#264037;
+      --em:#1f7a64;--em2:#2b987e;--gold:#e0bd6e;--goldbg:#2a2515;--bad:#e56b5f;--good:#48c78e;
+      --shadow:0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.45}
+  body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  .wrap{max-width:560px;margin:0 auto;padding:14px 14px 20px}
+  .hero{background:linear-gradient(135deg,#0b3b30,#145a49 65%,#1e6c56);color:#fff;border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-28px;top:-28px;width:110px;height:110px;border-radius:50%;background:rgba(201,162,77,.18)}
+  .badge{display:inline-block;background:rgba(224,189,110,.22);border:1px solid rgba(224,189,110,.55);color:#f7df9f;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+  .hero h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:6px 0 0;font-size:13px;color:rgba(255,255,255,.86)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;box-shadow:var(--shadow)}
+  .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center}
+  .stat .k{font-size:11px;color:var(--muted);font-weight:600}
+  .stat .v{font-size:15px;font-weight:800;margin-top:2px;color:var(--ink)}
+  .stat.gold .v{color:#9a7420}
+  @media(prefers-color-scheme:dark){.stat.gold .v{color:var(--gold)}}
+  .bar-wrap{background:var(--line);height:11px;border-radius:999px;overflow:hidden;margin-top:8px}
+  .bar{height:100%;background:linear-gradient(90deg,var(--em),var(--gold));border-radius:999px;transition:width .35s ease}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .small{font-size:12px;color:var(--muted)}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;background:var(--em);color:#fff;padding:12px 14px;transition:transform .08s,opacity .15s}
+  .btn:active{transform:scale(.98)}
+  .btn.gold{background:linear-gradient(135deg,#c9a24d,#b08935);color:#142620}
+  .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);font-weight:700}
+  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .mode{border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;background:var(--card);color:var(--ink);min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+  .mode.on{border-color:var(--em);background:rgba(13,71,58,.08)}
+  @media(prefers-color-scheme:dark){.mode.on{background:rgba(43,152,126,.22)}}
+  .mode .t{font-size:13px;font-weight:800}
+  .mode .s{font-size:11px;color:var(--muted)}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .ch{border:1.5px solid var(--line);border-radius:14px;padding:12px 11px;text-align:left;cursor:pointer;background:var(--card);color:var(--ink);min-height:92px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .08s,border-color .15s}
+  .ch:active{transform:scale(.97);border-color:var(--em)}
+  .ch .emoji{font-size:20px}
+  .ch .ct{font-size:14px;font-weight:800;margin-top:4px}
+  .ch .cd{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+  .event-box{background:var(--goldbg);border:1px solid rgba(201,162,77,.45);border-radius:12px;padding:11px 12px;margin-top:10px;font-size:13px}
+  .event-box strong{display:block;font-size:13.5px;margin-bottom:3px;color:var(--ink)}
+  .log{max-height:170px;overflow-y:auto;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  .log-item{font-size:12px;padding:4px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+  .log-item:last-child{border-bottom:none}
+  .good{color:var(--good);font-weight:700}
+  .bad{color:var(--bad);font-weight:700}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(13,71,58,.1);color:var(--em)}
+  @media(prefers-color-scheme:dark){.tag{background:rgba(43,152,126,.22);color:#9ee8cf}}
+  .hide{display:none!important}
+  .score-big{font-size:28px;font-weight:900;color:var(--em);margin:6px 0 2px}
+  @media(prefers-color-scheme:dark){.score-big{color:var(--gold)}}
+  .best{font-size:12px;color:var(--muted);margin-top:6px;text-align:center}
+  .disc{font-size:11px;color:var(--muted);margin-top:12px;text-align:center;line-height:1.45}
+  /* ── 장미부동산 연결 (jangmi/escape · 2026-12-31) ── */
+  .backlink{display:inline-flex;align-items:center;gap:3px;margin:0 0 8px;font-size:12px;font-weight:800;color:var(--muted);text-decoration:none;letter-spacing:-.2px}
+  .backlink:active{opacity:.65}
+  .cta-head{margin:14px 0 0;font-size:12px;font-weight:800;color:var(--muted);text-align:center;letter-spacing:-.2px}
+  .cta-card{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:8px;padding:12px 12px;border-radius:13px;font-size:14.5px;font-weight:900;letter-spacing:-.03em;line-height:1.3;text-align:center;text-decoration:none;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+  .cta-card:active{transform:scale(.985)}
+  .cta-card.cta-em{background:linear-gradient(135deg,#0d473a,#176654);color:#fff;border:1.5px solid rgba(201,162,77,.75);box-shadow:0 6px 18px rgba(13,71,58,.22)}
+  .cta-card.cta-gold{background:linear-gradient(135deg,#e6c97c,#c9a24d 60%,#b08935);color:#132a23;border:1.5px solid #9a7a2c;box-shadow:0 6px 18px rgba(176,137,53,.25)}
+  .foot-office{margin-top:10px;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.5;letter-spacing:-.2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="backlink" id="backJangmi" href="/jangmi/" aria-label="장미부동산으로 돌아가기">← 장미부동산으로 돌아가기</a>
+  <div class="hero">
+    <div class="badge">🎮 2027 내 집 마련 생존 시뮬레이터</div>
+    <h1>🏠 월세 탈출 시뮬레이터</h1>
+    <p>60개월(5년) 안에 종잣돈을 모아 월세를 탈출해 보세요! 매달 선택이 내 집 마련 시기를 바꿉니다.</p>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startView">
+    <div class="card">
+      <div style="font-size:14px;font-weight:800">내 출발 조건 고르기</div>
+      <div class="small" style="margin-top:3px">현실감 있는 시뮬레이션용 가상 시나리오입니다.</div>
+      <div class="modes" id="modeList">
+        <button type="button" class="mode on" data-mode="social">
+          <div class="t">💼 사회초년생</div>
+          <div class="s">종잣돈 1,200만<br>목표 6,000만</div>
+        </button>
+        <button type="button" class="mode" data-mode="couple">
+          <div class="t">💍 신혼·맞벌이</div>
+          <div class="s">종잣돈 3,500만<br>목표 1억 2,000만</div>
+        </button>
+        <button type="button" class="mode" data-mode="solo">
+          <div class="t">🔑 실속 자취</div>
+          <div class="s">종잣돈 2,000만<br>목표 8,000만</div>
+        </button>
+      </div>
+      <div id="modeDetail" class="small" style="margin-top:10px;padding:10px;border-radius:10px;background:rgba(13,71,58,.06)"></div>
+      <button type="button" class="btn gold" id="btnStart" style="margin-top:12px">월세 탈출 도전 시작하기 ›</button>
+      <div id="bestStart" class="best"></div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13.5px;font-weight:800;margin-bottom:6px">이 게임으로 익히는 4가지 습관</div>
+      <div class="small" style="display:grid;gap:6px">
+        <div>• <b>고정비 방어</b>: 월세·소비 누수를 줄일수록 탈출 속도가 빨라집니다.</div>
+        <div>• <b>복리·분산 학습</b>: 단기 몰빵 대신 꾸준한 적립과 비상금의 차이를 체감해요.</div>
+        <div>• <b>컨디션 관리</b>: 체력·멘탈이 바닥나면 의료비·번아웃 이벤트가 옵니다.</div>
+        <div>• <b>청약·발품 가산점</b>: 주거 공부가 쌓이면 계약 단계에서 유리해져요.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAY SCREEN -->
+  <div id="playView" class="hide">
+    <div class="hud">
+      <div class="stat"><div class="k">진행</div><div class="v" id="hMonth">1/60</div></div>
+      <div class="stat gold"><div class="k">내 자산</div><div class="v" id="hAsset">1,200만</div></div>
+      <div class="stat"><div class="k">누적 월세</div><div class="v" id="hRent">0만</div></div>
+      <div class="stat"><div class="k">멘탈</div><div class="v" id="hHp">85</div></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div><span class="tag" id="hModeTag">사회초년생</span> <strong id="hMonthTitle" style="font-size:14.5px;margin-left:4px">1개월 차</strong></div>
+        <div class="small"><b id="hPct">20%</b> 달성</div>
+      </div>
+      <div class="bar-wrap"><div class="bar" id="hBar" style="width:20%"></div></div>
+      <div class="row small" style="margin-top:6px">
+        <span id="hMonthly">월급 260만 · 월세 60만</span>
+        <span>목표 <b id="hGoal">6,000만</b></span>
+      </div>
+      <div class="row small" style="margin-top:4px">
+        <span>🏠 주거·청약 점수: <b id="hStudy">0</b>점</span>
+        <span>📈 적립 투자액: <b id="hInv">0만</b></span>
+      </div>
+
+      <div id="eventBox" class="event-box hide">
+        <strong id="evTitle"></strong>
+        <div id="evDesc"></div>
+      </div>
+
+      <div style="font-size:13.5px;font-weight:800;margin-top:13px">이번 달 전략을 고르세요</div>
+      <div class="choices">
+        <button type="button" class="ch" data-act="save">
+          <div><div class="emoji">🏦</div><div class="ct">알뜰 적립 모드</div><div class="cd">생활비 절약·안전 저축 극대화<br>(안정↑ 멘탈 소폭↓)</div></div>
+          <div class="small good" id="lblSave">+135만 예상</div>
+        </button>
+        <button type="button" class="ch" data-act="invest">
+          <div><div class="emoji">📊</div><div class="ct">꾸준 적립 학습</div><div class="cd">적립형 자산 변동 체험(가상)<br>(변동성 있음 · 장기 유리)</div></div>
+          <div class="small" style="color:var(--em);font-weight:700" id="lblInv">적립+변동</div>
+        </button>
+        <button type="button" class="ch" data-act="hustle">
+          <div><div class="emoji">🔥</div><div class="ct">부업·야근 도전</div><div class="cd">추가 수입 확보 기회<br>(수입↑ 멘탈 크게↓)</div></div>
+          <div class="small good" id="lblHustle">+55~110만 추가</div>
+        </button>
+        <button type="button" class="ch" data-act="study">
+          <div><div class="emoji">🧭</div><div class="ct">청약·임장 휴식</div><div class="cd">주거 점수 상승 + 멘탈 회복<br>(계약 시 목표 할인 효과)</div></div>
+          <div class="small" style="color:var(--gold);font-weight:700">멘탈+18 · 점수+12</div>
+        </button>
+      </div>
+
+      <div class="log" id="logList"></div>
+      <button type="button" class="btn ghost" id="btnResetInPlay" style="margin-top:10px;min-height:42px;font-size:13px">처음부터 다시 하기</button>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="endView" class="hide">
+    <div class="card" style="text-align:center">
+      <div id="endEmoji" style="font-size:42px">🎉</div>
+      <div class="tag" id="endBadge" style="margin-top:4px">월세 탈출 성공!</div>
+      <div class="score-big" id="endTitle">38개월 만에 탈출!</div>
+      <div id="endSub" class="small" style="margin-bottom:12px"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;background:rgba(13,71,58,.05);padding:12px;border-radius:12px;font-size:13px">
+        <div><span class="small">최종 자산</span><br><b id="eAsset"></b></div>
+        <div><span class="small">총 낸 월세</span><br><b id="eRent"></b></div>
+        <div><span class="small">주거·청약 점수</span><br><b id="eStudy"></b></div>
+        <div><span class="small">등급</span><br><b id="eGrade"></b></div>
+      </div>
+      <div id="eTip" class="event-box" style="text-align:left;margin-top:12px"></div>
+      <!-- 🌹 장미부동산 맞춤 CTA (END_CTA · 2026-12-31) — 탈출 성공·종료 모두 표시 -->
+      <div id="endCta" aria-label="장미부동산 다음 단계">
+        <div class="cta-head">🏠 여기서 끝이 아니라 — 실제 여수 내 집 마련으로 이어가기</div>
+        <a class="cta-card cta-em" id="ctaJangmi" href="https://wangpro.kr/jangmi/?src=escape">🌹 실제 여수 매물 보러 가기 ›</a>
+        <a class="cta-card cta-gold" id="ctaUmilynn" href="https://wangpro.kr/umilynn/?src=escape">🏢 우미린 계약금 1,000만 원 정액 조건 보기 ›</a>
+      </div>
+      <button type="button" class="btn gold" id="btnReplay" style="margin-top:12px">다른 전략으로 다시 도전하기 ›</button>
+      <button type="button" class="btn ghost" id="btnCopyRes" style="margin-top:8px;min-height:44px;font-size:13.5px">내 기록 텍스트 복사</button>
+      <div id="copyMsg" class="small good hide" style="margin-top:6px">기록을 아래 칸에 표시했어요! 길게 눌러 복사하세요.</div>
+      <textarea id="shareText" class="hide" readonly style="width:100%;height:74px;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px;background:var(--bg);color:var(--ink)"></textarea>
+    </div>
+  </div>
+
+  <div class="disc">
+    ※ 재미와 자산관리 습관 학습을 위한 무료 가상 시뮬레이션입니다.<br>
+    실제 부동산 가격·투자 수익·청약 당첨을 보장하지 않습니다. 투자 권유가 아닙니다.
+  </div>
+  <div class="foot-office">🌹 장미공인중개사사무소 · 대표 유옥 · 061-684-2220 · 등록번호 46130-2022-00047</div>
+</div>
+
+<script>
+(function(){
+  const MODES = {
+    social:{name:'사회초년생',asset:1200,goal:6000,salary:260,rent:60,living:115,desc:'월급 260만 · 월세 60만 · 생활비 115만. 첫 종잣돈 1,200만 원으로 5년 안에 전세·내 집 마련 계약금을 모읍니다.'},
+    couple:{name:'신혼·맞벌이',asset:3500,goal:12000,salary:510,rent:95,living:215,desc:'합산 월급 510만 · 월세 95만 · 생활비 215만. 신혼부부 종잣돈 3,500만 원으로 1억 2,000만 원 목표에 도전합니다.'},
+    solo:{name:'실속 자취',asset:2000,goal:8000,salary:320,rent:55,living:130,desc:'월급 320만 · 월세 55만 · 생활비 130만. 고정비를 잘 방어해 8,000만 원 내 집 마련 자금을 달성해 보세요.'}
+  };
+  const EVENTS = [
+    {t:'🎁 연말정산 환급!',d:'꼼꼼한 공제 체크로 85만 원을 돌려받았습니다.',a:85,h:8,s:0},
+    {t:'🔧 가전 수리·병원비',d:'갑작스런 지출로 90만 원이 나갔습니다.',a:-90,h:-8,s:0},
+    {t:'📈 성과급·보너스',d:'업무 성과로 150만 원 보너스가 입금됐어요!',a:150,h:10,s:0},
+    {t:'🏠 집주인 월세 인상 요구',d:'재계약 시 월세가 5만 원 올랐습니다.',rentAdd:5,a:0,h:-7,s:0},
+    {t:'📚 지인의 청약 노하우',d:'현장 이야기를 듣고 주거·청약 점수가 올랐어요.',a:0,h:4,s:10},
+    {t:'🚗 경조사·여행 모임',d:'축의금·모임비로 65만 원을 썼습니다.',a:-65,h:6,s:0},
+    {t:'💡 공과금 절약 성공',d:'관리비·통신비를 줄여 45만 원을 아꼈습니다.',a:45,h:5,s:0},
+    {t:'⚠️ 번아웃 주의보',d:'체력이 떨어져 잠깐 쉬어야 할 것 같아요.',a:-35,h:-12,s:0}
+  ];
+
+  const BEST_KEY = 're_escape_best_v1';
+  let selMode = 'social';
+  let S = null;
+
+  const $ = id => document.getElementById(id);
+  const fmt = n => Math.round(n).toLocaleString('ko-KR') + '만';
+
+  function loadBest(){
+    try{ return JSON.parse(localStorage.getItem(BEST_KEY)||'{}'); }catch(e){ return {}; }
+  }
+  function saveBest(mode, months){
+    const b = loadBest();
+    if(!b[mode] || months < b[mode]){
+      b[mode] = months;
+      try{ localStorage.setItem(BEST_KEY, JSON.stringify(b)); }catch(e){}
+      return true;
+    }
+    return false;
+  }
+
+  function renderModeInfo(){
+    const m = MODES[selMode];
+    $('modeDetail').textContent = m.desc;
+    const b = loadBest();
+    $('bestStart').textContent = b[selMode] ? ('🏆 ' + m.name + ' 최고 기록: ' + b[selMode] + '개월 만에 탈출!') : '아직 기록이 없어요. 첫 기록을 세워 보세요!';
+  }
+
+  document.querySelectorAll('.mode').forEach(el=>{
+    el.addEventListener('click',()=>{
+      document.querySelectorAll('.mode').forEach(x=>x.classList.remove('on'));
+      el.classList.add('on');
+      selMode = el.dataset.mode;
+      renderModeInfo();
+    });
+  });
+
+  function effectiveGoal(){
+    // 주거·청약 점수 100점당 최대 6% 목표 완화(발품·특공·계약 조건 학습 효과 반영)
+    const discount = Math.min(0.12, Math.floor(S.study / 25) * 0.02);
+    return Math.round(S.goal * (1 - discount));
+  }
+
+  function updateHUD(){
+    const g = effectiveGoal();
+    const pct = Math.min(100, Math.max(0, Math.round(S.asset / g * 100)));
+    $('hMonth').textContent = S.month + '/60';
+    $('hMonthTitle').textContent = S.month + '개월 차';
+    $('hAsset').textContent = fmt(S.asset);
+    $('hRent').textContent = fmt(S.rentPaid);
+    $('hHp').textContent = S.hp;
+    $('hHp').style.color = S.hp <= 25 ? 'var(--bad)' : '';
+    $('hModeTag').textContent = S.name;
+    $('hPct').textContent = pct + '%';
+    $('hBar').style.width = pct + '%';
+    $('hMonthly').textContent = '월급 ' + fmt(S.salary) + ' · 월세 ' + fmt(S.rent);
+    $('hGoal').textContent = fmt(g) + (g < S.goal ? ' (할인!)' : '');
+    $('hStudy').textContent = S.study;
+    $('hInv').textContent = fmt(S.inv);
+    const net = S.salary - S.rent - S.living;
+    $('lblSave').textContent = '+' + Math.round(net + 25) + '만 예상';
+    $('lblInv').textContent = '기본 +' + Math.round(net) + '만 + 변동';
+    $('lblHustle').textContent = '+' + Math.round(net + 65) + '~' + Math.round(net + 115) + '만';
+  }
+
+  function addLog(m, text, delta){
+    const div = document.createElement('div');
+    div.className = 'log-item';
+    const cls = delta > 0 ? 'good' : (delta < 0 ? 'bad' : '');
+    const dStr = delta === 0 ? '-' : ((delta > 0 ? '+' : '') + fmt(delta));
+    div.innerHTML = '<span><b>' + m + 'M</b> ' + text + '</span><span class="' + cls + '">' + dStr + '</span>';
+    $('logList').prepend(div);
+  }
+
+  function startGame(){
+    const m = MODES[selMode];
+    S = {mode:selMode,name:m.name,month:1,asset:m.asset,goal:m.goal,salary:m.salary,rent:m.rent,living:m.living,rentPaid:0,hp:85,study:0,inv:0,logs:[]};
+    $('startView').classList.add('hide');
+    $('endView').classList.add('hide');
+    $('playView').classList.remove('hide');
+    $('eventBox').classList.add('hide');
+    $('logList').innerHTML = '';
+    updateHUD();
+  }
+
+  function endGame(win, isNewBest){
+    $('playView').classList.add('hide');
+    $('endView').classList.remove('hide');
+    const g = effectiveGoal();
+    let grade = 'C (분발 필요)';
+    if(win){
+      if(S.month <= 30) grade = 'S+ (전설의 탈출러)';
+      else if(S.month <= 42) grade = 'S (고속 탈출)';
+      else if(S.month <= 52) grade = 'A (안정 성공)';
+      else grade = 'B (극적 성공)';
+    }
+    $('endEmoji').textContent = win ? '🎉' : '💪';
+    $('endBadge').textContent = win ? (isNewBest ? '🏆 신기록 달성 · 월세 탈출 성공!' : '월세 탈출 성공!') : '60개월 도전 종료';
+    $('endTitle').textContent = win ? (S.month + '개월 만에 월세 탈출!') : ('목표까지 ' + fmt(Math.max(0, g - S.asset)) + ' 남았어요');
+    $('endSub').textContent = win ? ('총 ' + fmt(S.rentPaid) + '의 월세를 지나 내 집 마련 문턱을 넘었습니다.') : ('고정비 방어와 적립 비율을 조금만 더 높여 다시 도전해 보세요!');
+    $('eAsset').textContent = fmt(S.asset);
+    $('eRent').textContent = fmt(S.rentPaid);
+    $('eStudy').textContent = S.study + '점';
+    $('eGrade').textContent = grade;
+    $('eTip').innerHTML = win
+      ? '<strong>💡 현실 팁</strong>가상 시뮬레이션처럼 <b>초기 계약금·중도금·발코니/인지세 등 초기 비용</b>을 미리 계산해 두면 실제 내 집 마련 시 흔들리지 않습니다.'
+      : '<strong>💡 다음 전략 팁</strong>멘탈이 30 이하일 때는 <b>청약·임장 휴식</b>으로 회복하고, 주거 점수를 50점 이상 쌓으면 목표 부담을 줄일 수 있어요!';
+    $('copyMsg').classList.add('hide');
+    $('shareText').classList.add('hide');
+  }
+
+  function step(act){
+    const net = S.salary - S.rent - S.living;
+    let delta = 0, label = '';
+    S.rentPaid += S.rent;
+
+    // 기존 투자액 소폭 가상 변동 (-4.5% ~ +6.5%)
+    let invGain = 0;
+    if(S.inv > 0){
+      const r = (Math.random() * 0.11 - 0.045);
+      invGain = Math.round(S.inv * r);
+      S.inv = Math.max(0, S.inv + invGain);
+    }
+
+    if(act === 'save'){
+      delta = net + 25 + invGain;
+      S.hp = Math.max(10, S.hp - 4);
+      label = '알뜰 적립';
+    } else if(act === 'invest'){
+      const add = Math.max(0, net);
+      S.inv += add;
+      delta = add + invGain;
+      S.hp = Math.max(10, S.hp - 2);
+      label = '꾸준 적립 학습';
+    } else if(act === 'hustle'){
+      const bonus = 55 + Math.round(Math.random() * 55);
+      delta = net + bonus + invGain;
+      S.hp = Math.max(5, S.hp - 15);
+      label = '부업·야근(+' + bonus + '만)';
+    } else if(act === 'study'){
+      delta = Math.round(net * 0.55) + invGain;
+      S.hp = Math.min(100, S.hp + 18);
+      S.study += 12;
+      label = '청약·임장 휴식(+12점)';
+    }
+
+    // 멘탈 낮으면 추가 지출 페널티
+    if(S.hp <= 15){
+      delta -= 50;
+      label += ' · 과로 병원비(-50만)';
+      S.hp = Math.min(100, S.hp + 12);
+    }
+
+    S.asset = Math.max(0, S.asset + delta);
+
+    // 랜덤 이벤트 (35% 확률)
+    if(Math.random() < 0.35){
+      const ev = EVENTS[Math.floor(Math.random()*EVENTS.length)];
+      if(ev.a) S.asset = Math.max(0, S.asset + ev.a);
+      if(ev.h) S.hp = Math.min(100, Math.max(5, S.hp + ev.h));
+      if(ev.s) S.study += ev.s;
+      if(ev.rentAdd) S.rent += ev.rentAdd;
+      $('evTitle').textContent = ev.t;
+      $('evDesc').textContent = ev.d;
+      $('eventBox').classList.remove('hide');
+    } else {
+      $('eventBox').classList.add('hide');
+    }
+
+    addLog(S.month, label, delta);
+
+    if(S.asset >= effectiveGoal()){
+      const isNew = saveBest(S.mode, S.month);
+      endGame(true, isNew);
+      return;
+    }
+    if(S.month >= 60){
+      endGame(false, false);
+      return;
+    }
+    S.month += 1;
+    updateHUD();
+  }
+
+  $('btnStart').addEventListener('click', startGame);
+  $('btnReplay').addEventListener('click', ()=>{
+    $('endView').classList.add('hide');
+    $('startView').classList.remove('hide');
+    renderModeInfo();
+  });
+  $('btnResetInPlay').addEventListener('click', ()=>{
+    $('playView').classList.add('hide');
+    $('startView').classList.remove('hide');
+    renderModeInfo();
+  });
+  document.querySelectorAll('.ch').forEach(btn=>{
+    btn.addEventListener('click', ()=>step(btn.dataset.act));
+  });
+  $('btnCopyRes').addEventListener('click', ()=>{
+    const g = effectiveGoal();
+    const ok = S.asset >= g;
+    const txt = '[월세 탈출 시뮬레이터]\n모드: ' + S.name + '\n결과: ' + (ok ? S.month + '개월 만에 탈출!' : '60개월 도전 종료') + '\n최종 자산: ' + fmt(S.asset) + ' / 총 낸 월세: ' + fmt(S.rentPaid) + '\n등급: ' + $('eGrade').textContent;
+    $('shareText').value = txt;
+    $('shareText').classList.remove('hide');
+    $('copyMsg').classList.remove('hide');
+    $('shareText').select();
+  });
+
+  renderModeInfo();
+})();
+</script>
+</body>
+</html>
