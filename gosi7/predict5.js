@@ -71,7 +71,7 @@
       sub: false, retrying: false, doneAt: 0, score: 0, correct: 0, startedAt: Date.now()
     };
   }
-  function blankState() { return { v: 1, active: 'adminlaw', instant: false, attempts: {} }; }
+  function blankState() { return { v: 1, active: 'adminlaw', instant: true, attempts: {} }; }
   function loadState() {
     var raw = null, s = null;
     try { raw = localStorage.getItem(KEY); } catch (e) {}
@@ -79,7 +79,7 @@
     var out = blankState();
     if (!s || typeof s !== 'object') return out;
     if (SMAP[s.active]) out.active = s.active;
-    out.instant = !!s.instant;
+    out.instant = (typeof s.instant === 'boolean') ? s.instant : true;
     if (s.attempts && typeof s.attempts === 'object') {
       Object.keys(s.attempts).forEach(function (k) {
         var m = /^(adminlaw|econ|adminsci|const)-([1-5])$/.exec(k);
