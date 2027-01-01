@@ -9274,6 +9274,10 @@ body.umi-admin .uadm-badge{display:inline-flex}
 .ucl-tag.vid{background:#E3F3EE;border-color:#B7DCCF;color:#0F5E52}
 .ucl-tag.local{background:#EDE9FF;border-color:#B9B0E8;color:#3C2F87}
 .ucl-meta{margin-top:3px;font-size:10.8px;font-weight:700;color:#44514A;line-height:1.55;word-break:break-all;font-variant-numeric:tabular-nums}
+.ucl-payline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
+.ucl-pay{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px;max-width:100%;font-size:11.4px;font-weight:900;border-radius:8px;padding:3px 8px;border:1px solid #B8962B;background:linear-gradient(145deg,#FFF5D6,#F7E2AE);color:#5A4308;line-height:1.45;word-break:keep-all;font-variant-numeric:tabular-nums}
+.ucl-pay b{font-size:12.4px;font-weight:900;color:#3A2A04}
+.ucl-when{display:inline-flex;align-items:center;gap:3px;max-width:100%;font-size:11px;font-weight:900;border-radius:8px;padding:3px 8px;border:1px solid #2E7D6B;background:#E3F3EE;color:#0F5E52;line-height:1.45;word-break:keep-all;font-variant-numeric:tabular-nums}
 .ucl-rnote{margin-top:2px;font-size:10.4px;font-weight:700;color:#7A7568;line-height:1.5;word-break:keep-all}
 .ucl-rule{margin:6px 0 0;padding:6px 8px;border:1px solid #E7D6A6;border-radius:9px;background:#FBF3DC;font-size:10.6px;font-weight:800;color:#5A4308;line-height:1.55;word-break:keep-all}
 .ucl-rule b{color:#0D3B34}
@@ -11016,6 +11020,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
 <script>
 /* ===== 📊 계약현황 요약(내부 교육용) · 📒 계약 원장 (UMICL) — 2026-12-27 · 💬 희망 P 3단계 일괄 입력 2026-12-28 =====
    · 🔑 관리자 PIN 인증(body.umi-admin)일 때만 복호화·렌더 · 잠그면 즉시 삭제(purge) · 일반 방문자 화면 0
+   · 2027-01-01 : 카드에 💵 가계약금(p·25건) · ⏰ 완료예정(e·9건) 배지 줄 추가(복호화된 관리자 카드에만) — 암호문·PIN·복호화 로직 무변경
    · 자료 = 2026-12-27 기준 148세대 + 2026-12-30 단톡방 영상에서 새로 확인한 8세대 = 누적 156세대
      (영상에서 다시 확인된 기존 세대는 중복 제외 · 같은 세대에 새 가계약 카드가 다시 올라온 5세대는 1건으로 합치고 이력(r)으로 보존 — 이중 집계 0)
    · 요약 카드·복사본은 가계약/정계약 구분 없이 '계약' · 본부·팀·담당자·계약자명·날짜 0
@@ -11199,13 +11204,22 @@ body.umi-admin .uadm-badge{display:inline-flex}
     if (!e || !e.x || !TIER_LABEL[e.x]) return "";
     return '<div class="ucl-prem"><span class="ucl-tag tier-' + esc(e.x) + '">' + TIER_NAME[e.x] + '</span> 💬 희망 P ' + esc(TIER_LABEL[e.x]) + '</div>';
   }
+  /* 💵 가계약금(p) · ⏰ 완료예정(e) 배지 줄 — 복호화된 관리자 카드에만 렌더(2027-01-01) */
+  function payHtml(e){
+    if (!e || (!e.p && !e.e)) return "";
+    var h = '<div class="ucl-payline">', pv = String(e.p == null ? "" : e.p).trim();
+    if (pv){
+      if (/^[0-9,]+$/.test(pv)) h += '<span class="ucl-pay">💵 가계약금 <b>' + esc(pv) + '원</b></span>';
+      else h += '<span class="ucl-pay">💵 <b>' + esc(pv) + '</b></span>';
+    }
+    if (e.e) h += '<span class="ucl-when">⏰ ' + esc(e.e) + '</span>';
+    return h + '</div>';
+  }
   function rowHtml(e){
     var meta = [];
     if (e.b) meta.push("🏢 " + esc(e.b));
     if (e.m) meta.push("담당 " + esc(e.m));
     if (e.c) meta.push("계약자 " + esc(e.c));
-    if (e.p) meta.push("입금 " + esc(e.p));
-    if (e.e) meta.push("⏳ " + esc(e.e));
     if (e.d) meta.push("📅 " + esc(e.d));
     var tags = "";
     if (e.t) tags += '<span class="ucl-tag type">' + esc(e.t) + '</span>';
@@ -11216,6 +11230,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
     return '<div class="ucl-row' + (e.n ? " new" : (e.v ? " vid" : "")) + '">' +
       '<div class="ucl-rtop"><b class="ucl-ru">' + esc(e.u) + '</b>' + tags + '</div>' +
       (meta.length ? '<div class="ucl-meta">' + meta.join(" · ") + '</div>' : '') +
+      payHtml(e) +
       premHtml(e) +
       (e.r ? '<div class="ucl-rnote">' + esc(e.r) + '</div>' : '') +
       '</div>';
