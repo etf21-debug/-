@@ -201,6 +201,14 @@ details.unit-box[open] summary::after{content:"▴"}
 .q-exp .ex-head{font-weight:900;color:var(--ok);font-size:12.5px;margin-bottom:3px}
 .q-exp .ex-head .ans{color:var(--em-900)}
 .q-exp .ex-note{color:#8E2F2A}
+/* 📖 합격요약집 쪽수 배지(SBRef) — 매핑 문항은 .tbref-btn 재사용, 미매핑은 정직한 「쪽수 매핑 순차 확장」 칩 */
+.sbref-btn{border-color:#0D3B34;background:linear-gradient(135deg,#0D3B34 0%,#145247 100%);color:#FEF3C7;box-shadow:0 2px 7px rgba(8,41,35,.18)}
+.sbref-btn:active{background:linear-gradient(135deg,#0a2d27 0%,#0D3B34 100%)}
+.sbref-btn .tbref-arrow{color:#F3D878}
+.sbref-wait{display:flex;align-items:center;gap:6px;width:100%;min-height:40px;margin:8px 0 6px;padding:8px 11px;border-radius:12px;border:1.5px dashed #b9c9c1;background:#f5f9f7;color:#3f5a52;font-size:12px;font-weight:800;line-height:1.4;text-decoration:none;box-sizing:border-box}
+.sbref-wait .sw-tx{flex:1;min-width:0}
+.sbref-wait b{color:#0D3B34}
+.sbref-wait .sw-go{flex:0 0 auto;color:#9a7a2e;font-weight:900;font-size:14px}
 .q-law{margin:0 12px 12px;border-radius:13px;background:var(--gold-bg);border:1px solid var(--gold-line);padding:10px 11px;font-size:12px;line-height:1.6;color:#3C5550;word-break:keep-all;overflow-wrap:anywhere}
 .q-law .law-head{font-weight:900;color:#5A4300;font-size:12px;margin-bottom:2px}
 .q-law .law-eff{color:#8E2F2A;font-size:11px;font-weight:800;margin-bottom:3px}
@@ -360,6 +368,9 @@ details.unit-box[open] summary::after{content:"▴"}
 <link rel="stylesheet" href="assets/textbook-ref.css?v=tb1231a">
 <script src="data/textbook-map.js?v=tb1231a"></script>
 <script src="assets/textbook-ref.js?v=tb1231a"></script>
+<!-- 📖 합격요약집 2027 중량판(5권 561쪽 · 3,676항목) 쪽수 배지 · 바로 보기 (mock2 고난도 해설 전용 · 2027-01-01) -->
+<script src="data/summary-qmap.js?v=sb0101a"></script>
+<script src="assets/summary-ref.js?v=sb0101a"></script>
 <script src="assets/textbook-badge.js?v=tb1224"></script>
 <script src="assets/similar.js?v=passup1223"></script>
 <script src="assets/score-report.js?v=sr0101a"></script>
@@ -482,6 +493,8 @@ function renderHome(){
       '<span class="hero-kicker">2027년 제38회 대비 · 2편 고난도 · 2026년 12월 현행 개정법령 반영</span>' +
       '<h1>공인중개사 <em>2편 고난도</em><br>과목별 실전모의고사 제1회 ~ 제10회</h1>' +
       '<p class="hero-sub">박스형·사례형·판례·계산·예외 조항 등 <b>최신 출제 경향의 고난도 문항을 우선 선발</b>해 10회차를 구성했습니다. <b>1편(2,000문항)과의 중복은 이론상 최소한(1,079문항)</b>으로 줄이고, 1편에 없던 921문항을 모두 담았습니다. 과목별 40문항 정답은 <b>8-8-8-8-8</b>입니다.</p>' +
+      '<p class="hero-sub">📖 <b>해설 쪽수 연동</b> — 해설마다 <b>합격기본서·합격요약집(2027 중량판 5권 561쪽)</b> 쪽수 배지와 해당 쪽 바로 이동이 붙습니다. 부동산학개론 400문항 · 민법 324문항(10회 합산 724문항) 즉시 지원, 2차 3과목은 <b>쪽수 매핑 순차 확장</b>입니다.</p>' +
+      '<p class="hero-sub">🧑‍🏫 <b>감정평가사 1차 기출(28~37회) 쟁점·유형 연계</b> — 고난도 10회 전 회차에 감정평가 관련 언급 309건이 반영되어 있고, 같은 앱에서 감정평가사 1차 기출 10회분 800문항(민법·부동산학원론)을 함께 풀 수 있습니다.</p>' +
       '<div class="hero-stats"><div class="hstat"><b>2편</b>고난도 10회</div><div class="hstat"><b>2,000</b>문항</div><div class="hstat"><b>921</b>신규 문항</div><div class="hstat"><b>8-8-8-8-8</b>정답 배분</div><div class="hstat"><b>0원</b>무료</div></div>' +
     '</div>' +
     '<section class="section"><div class="sec-head"><h2 class="sec-title">회차 선택 <small>2편 제1회 ~ 제10회 · 회차마다 5과목 200문항</small></h2><p class="sec-sub">회차를 누르면 1차·2차 과목별 실전 OMR·바로채점과 8-8-8-8-8 정답 분포표, 고난도 단원 배정표를 볼 수 있어요.</p></div>' +
@@ -491,10 +504,12 @@ function renderHome(){
       '① <b>고난도 우선 선발</b> — 지문·보기 길이, 판례·사례형, ㄱ/ㄴ/ㄷ 조합형, 계산형, 개정법령 문항에 가중 점수를 주어 어려운 문항부터 배정했습니다(1편 평균 4.23 → 2편 평균 4.45).<br>' +
       '② <b>1편과 중복 최소화</b> — 15개년 3,000문항 중 1편이 쓴 2,000문항을 피해 남은 921문항을 전부 새로 넣었습니다. 2,000문항을 채우려면 1,079문항은 1편과 겹칠 수밖에 없어, 그 최소한만 겹칩니다.<br>' +
       '③ <b>큐넷 실제 단원별 출제비중</b> — 부동산학 8단원·민법 4단원·중개사법 3단원·공법 6법·공시 2법·세법 8단원 비중에 맞췄고, 세법은 취득세·등록면허세·재산세·종부세·양도세까지 세분했습니다.<br>' +
-      '④ <b>8-8-8-8-8 · 50분 시간안배</b> — 50개 과목 세트 전부에서 정답 ①~⑤ 각 8개를 검증했습니다.</div>' +
-      '<div class="pill-row"><span class="pill">고난도 우선 선발</span><span class="pill">1편 중복 최소(1,079)</span><span class="pill">큐넷 단원 비중</span><span class="pill">실전 OMR · 50분 타이머</span><span class="pill">🔁 틀린 문제 유사문제 5문항</span><span class="pill">❌→⭕ 제37회 옳은 지문 변환</span></div></div></section>' +
+      '④ <b>8-8-8-8-8 · 50분 시간안배</b> — 50개 과목 세트 전부에서 정답 ①~⑤ 각 8개를 검증했습니다.<br>' +
+      '⑤ <b>감정평가사 1차 기출(28~37회) 쟁점·유형 연계</b> — 부동산 감정평가론 등 감정평가 관련 언급이 전 회차 309건 반영되어 있고, 같은 앱에서 감정평가사 1차 기출 10회분(제28~37회) 800문항(민법·부동산학원론)을 함께 풀 수 있습니다.<br>' +
+      '⑥ <b>해설 쪽수 연동</b> — 해설마다 합격기본서·합격요약집 쪽수 배지와 해당 쪽 바로 이동(부동산학개론·민법 724문항 즉시 지원 · 2차 3과목은 쪽수 매핑 순차 확장).</div>' +
+      '<div class="pill-row"><span class="pill">고난도 우선 선발</span><span class="pill">1편 중복 최소(1,079)</span><span class="pill">큐넷 단원 비중</span><span class="pill">실전 OMR · 50분 타이머</span><span class="pill">🔁 틀린 문제 유사문제 5문항</span><span class="pill">❌→⭕ 제37회 옳은 지문 변환</span><span class="pill">🧑‍🏫 감평 1차 28~37회 연계</span><span class="pill">📖 해설 쪽수 배지·이동</span></div></div></section>' +
     '<section class="section"><div class="card"><div class="tip"><b>공부 순서 추천</b><br>① 1편(<a href="./mock.html">과목별 실전모의고사 10회</a>)으로 기본기를 잡은 뒤 2편으로 실전 감각을 올립니다. ② <b>실전 OMR</b>로 과목당 50분을 재며 풀고, 채점 결과에서 틀린 문항마다 <b>🔁 유사문제 5문항 집중풀기</b>로 같은 단원의 비슷한 문항을 바로 복습합니다. ③ <b>📚 단원별 문제풀이</b>(<a href="./units.html">units.html</a>)로 약한 세부 단원을 15개년 전체에서 다시 뽑아 풉니다.</div></div></section>' +
-    '<div class="footer">왕교수 · 공인중개사 합격 캠퍼스 — <a href="./">공인중개사 합격 캠퍼스 홈</a> · <a href="./mock.html">📝 1편 과목별 실전모의고사 10회</a> · <a href="./units.html">📚 단원별 문제풀이</a> · <a href="./mnemonics.html">핵심 암기장</a><br>문항·정답은 한국산업인력공단(Q-Net) 공개 기출문제(공공누리 제1유형)를 바탕으로 하며, 해설과 개정법령 정리는 왕교수가 작성했습니다. 한국산업인력공단과 무관합니다.</div>';
+    '<div class="footer">왕교수 · 공인중개사 합격 캠퍼스 — <a href="./">공인중개사 합격 캠퍼스 홈</a> · <a href="./mock.html">📝 1편 과목별 실전모의고사 10회</a> · <a href="./units.html">📚 단원별 문제풀이</a> · <a href="./mnemonics.html">핵심 암기장</a> · <a href="./notices.html">📢 공지사항</a><br>문항·정답은 한국산업인력공단(Q-Net) 공개 기출문제(공공누리 제1유형)를 바탕으로 하며, 해설과 개정법령 정리는 왕교수가 작성했습니다. 한국산업인력공단과 무관합니다.</div>';
 }
 
 /* ---------- ROUND ---------- */
@@ -589,6 +604,16 @@ function renderRound(){
 /* ---------- question renderer ---------- */
 function tbBadge(qid){ return (window.PassTextbook && PassTextbook.badge) ? PassTextbook.badge(qid) : ''; }
 function tbRef(qid){ return (window.TBRef && qid) ? TBRef.btn(qid) : ''; }
+/* 📖 해설 쪽수 연동 (2027-01-01) — ① 부동산학개론: 기본서 1권 무료 PDF 쪽 바로 열기(TBRef) + 합격요약집 제1권 쪽수 배지(SBRef)
+   ② 민법: 합격요약집 제2권(2027 중량판 112쪽) 쪽수 배지(SBRef) · ③ 미매핑(2차 3과목 · 일부 민법)은 「쪽수 매핑 순차 확장」 칩 */
+function pageRefs(q){
+  const qid = srcQid(q); if (!qid) return '';
+  let h = '';
+  if (q.subject === 'realty') h += tbRef(qid);
+  if (window.SBRef && SBRef.btn) h += SBRef.btn(qid);
+  else if (q.subject !== 'realty') h += tbRef(qid);
+  return h;
+}
 function qHeadHTML(q, showAnswer){
   const sy = Number(q.sourceExam || q.exam || 0);
   return '<div class="q-head"><span class="qno">' + pad2(q.subjectNo) + '</span><span>번</span>' +
@@ -630,7 +655,7 @@ function fixHtmlFor(q){
 function explainHTML(q, selected, showWrongNote, timeSec){
   const ok = selected === q.answer;
   let h = '<div class="q-exp"><div class="ex-head">' + (showWrongNote ? (ok ? '<span style="color:var(--ok)">✓ 정답</span>' : '<span style="color:var(--bad)">✕ 오답</span> · ') : '') +
-    '정답 <span class="ans">' + CIRCLED[q.answer - 1] + '</span>' + (selected ? ' · 내 답 ' + (selected ? CIRCLED[selected - 1] : '-') : '') + '</div>' + tbRef(srcQid(q)) + (timeSec != null ? timeBadgeHTML(timeSec) : '') + escBr(q.explain || '') + '</div>';
+    '정답 <span class="ans">' + CIRCLED[q.answer - 1] + '</span>' + (selected ? ' · 내 답 ' + (selected ? CIRCLED[selected - 1] : '-') : '') + '</div>' + pageRefs(q) + (timeSec != null ? timeBadgeHTML(timeSec) : '') + escBr(q.explain || '') + '</div>';
   if (q.lawUpdate){
     const lw = q.lawUpdate;
     h += '<div class="q-law"><div class="law-head">◆ 개정법령 체크 — ' + esc(lw.title || '') + '</div><div class="law-eff">' + esc(lw.effective || '') + '</div>' + escBr(lw.detail || '') + '</div>';
