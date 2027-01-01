@@ -11204,7 +11204,7 @@ body.umi-admin .uadm-badge{display:inline-flex}
     var qd = q.replace(/[^0-9]/g, "");
     return list.filter(function(e){
       if (cTab === "g" && !isGyeYak(e.k)) return false;
-      if (cTab === "j" && !/정계약|직계약/.test(String(e.k || ""))) return false;
+      if (cTab === "j" && !(!isGyeYak(e.k) && /정계약|직계약/.test(String(e.k || "")))) return false;
       if (cTab === "mg" && !e.g) return false;
       if (cTab === "vid" && !e.v) return false;
       if (cTab === "new" && !e.n) return false;
