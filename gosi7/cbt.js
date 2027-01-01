@@ -1466,6 +1466,8 @@
     const subj = p.get('subject');
     const mode = p.get('mode');
     if (subj && S.manifest.subjects[subj]) S.sel.subject = subj;
+    const exam = p.get('exam');
+    if (exam) S.sel.examFilter = exam;
     if (mode === 'mock') {
       S.sel.subject = 'adminlaw';
       S.sel.mode = 'random';
