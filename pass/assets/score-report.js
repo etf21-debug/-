@@ -1,5 +1,5 @@
 /*!
- * 공인중개사 합격 캠퍼스 공통 — 시험 결과 상세보고서 · 유료 심층 분석보고서 (score-report.js)
+ * 공인중개사 합격 캠퍼스 공통 — 시험 결과 상세보고서 · 자동 분석 리포트(심층) (score-report.js)
  * 2026-12-26 · wangpro.kr/pass/assets/score-report.js
  * ---------------------------------------------------------------------------
  * · 1호 적용: pass/mock.html · pass/mock2.html (실전모의고사 성적표)
@@ -8,7 +8,7 @@
  * ① 무료 기본 상세보고서 — 채점 직후 자동 표시 (로그인·결제 불필요)
  *    총점·과목별 점수/정답률 막대 · 과락(40점 미만)/합격(평균 60점↑) 판정
  *    가장 약한 과목 1개 + 핵심 부족 영역 1줄 요약 · 오답 문항 번호 칩(누르면 해설 이동)
- * ② 유료 심층 분석보고서 — pass/index.html 의 유료 잠금 체계와 100% 동일한 기준 사용
+ * ② 자동 분석 리포트(심층) — pass/index.html 의 유료 잠금 체계와 100% 동일한 기준 사용
  *    · 열림 판정: localStorage['pass.paid.unlock.v1'] { on:true, until:'YYYY-MM-DD' } (만료 전)
  *    · 수강코드: localStorage['pass.admin.codes.v1'].items[] · CP-XXXX-XXXX (normCode 동일)
  *    · 잠금 첫 화면: 상단 1개 영역(단원별 정답률) 공개 + 블러 미리보기 + 열기 버튼
@@ -107,7 +107,7 @@
     var dl = daysLeft(cd.expire);
     if (dl != null && dl < 0) return { ok: false, err: 'expired', msg: '만료된 수강 코드입니다 (만료일 ' + cd.expire + ').' };
     setOpen({ on: true, until: cd.expire, code: cd.code, productId: cd.productId, productLabel: cd.productLabel, source: 'code' });
-    return { ok: true, cd: cd, msg: '✅ 유료 콘텐츠가 열렸습니다 · 만료 ' + cd.expire + ' — 아래 심층 분석보고서가 열렸습니다.' };
+    return { ok: true, cd: cd, msg: '✅ 유료 콘텐츠가 열렸습니다 · 만료 ' + cd.expire + ' — 아래 자동 분석 리포트(심층)가 열렸습니다.' };
   }
 
   /* ======================= 단원 인덱스(units-index.json) ======================= */
@@ -436,7 +436,7 @@
     return h;
   }
 
-  /* ======================= 유료 심층 분석보고서 — 공통 조각 ======================= */
+  /* ======================= 자동 분석 리포트(심층) — 공통 조각 ======================= */
   function renderUnitChart(M, s, full) {
     var h = '<div class="sr-u">';
     h += '<div class="sr-uhead"><span class="sr-uname">' + (full ? pbBadge(s.group) + ' ' + esc((s.icon ? s.icon + ' ' : '') + s.name) : esc(s.name)) + '</span>' +
@@ -592,12 +592,12 @@
     return h;
   }
 
-  /* ======================= 유료 심층 분석보고서 — 잠금 / 열림 ======================= */
+  /* ======================= 자동 분석 리포트(심층) — 잠금 / 열림 ======================= */
   function renderProLocked(M) {
     var cur = M.currentStat;
-    var h = '<section class="sr-pro locked" id="srPro" aria-label="유료 심층 분석보고서 — 잠금">';
+    var h = '<section class="sr-pro locked" id="srPro" aria-label="자동 분석 리포트(심층) — 잠금">';
     h += '<div class="sr-head">' +
-      '<div class="sr-titlerow"><span class="sr-kick">🔬 심층 분석보고서</span><span class="sr-tag pro">유료</span><span class="sr-tag locked">🔒 잠금</span></div>' +
+      '<div class="sr-titlerow"><span class="sr-kick">🔬 자동 분석 리포트(심층)</span><span class="sr-tag pro">유료</span><span class="sr-tag locked">🔒 잠금</span></div>' +
       '<h2 class="sr-h">단원별 정답률 상세 · 문항 유형 진단 · 취약 TOP 3 + 7일 처방전 · 페이스 요약</h2>' +
       '<p class="sr-sub">상단 1개 영역은 무료 미리보기 · 수강코드 인증 후 5개 영역 전체 열람 + 🖨️ 인쇄/PDF</p></div>';
     /* 상단 1개 영역 공개 — 현재 응시 과목 단원별 정답률 */
@@ -608,7 +608,7 @@
       renderTierSection(M, cur) + renderTop3Section(M) + renderPaceSection(M, true) +
       '</div><div class="sr-blur-cover"><span class="sr-blur-lock">🔒</span><b>나머지 4개 영역은 수강코드 인증 후 열람</b>' +
       '<span>문항 유형·핵심 실수 진단 · 취약 TOP 3 + 7일 약점 집중 처방전 · 소요 시간·과목별 페이스 요약 · 🖨️ 인쇄/PDF</span></div></div>';
-    h += '<div class="sr-cta"><button type="button" class="sr-btn gold big" data-sr-act="open-unlock">🔒 심층 분석보고서 열기 (수강코드 입력 · 입금 안내)</button>' +
+    h += '<div class="sr-cta"><button type="button" class="sr-btn gold big" data-sr-act="open-unlock">🔒 자동 분석 리포트(심층) 열기 (수강코드 입력 · 입금 안내)</button>' +
       '<div class="sr-acct">' + esc(BANK) + ' <b>' + esc(ACCOUNT_NO) + '</b> (' + esc(ACCOUNT_HOLDER) + ') <button type="button" class="sr-copy" data-sr-act="copy-account" data-copy="1">📋 복사</button></div>' +
       '<p class="sr-ctanote">입금 확인 후 안내받은 수강 코드(CP-XXXX-XXXX)를 입력하면 이 브라우저에서 열립니다.</p></div>';
     h += '</section>';
@@ -617,9 +617,9 @@
 
   function renderProUnlocked(M) {
     var open = M.open || {};
-    var h = '<section class="sr-pro unlocked" id="srPro" aria-label="유료 심층 분석보고서 — 열림">';
+    var h = '<section class="sr-pro unlocked" id="srPro" aria-label="자동 분석 리포트(심층) — 열림">';
     h += '<div class="sr-head">' +
-      '<div class="sr-titlerow"><span class="sr-kick">🔬 심층 분석보고서</span><span class="sr-tag pro">유료</span><span class="sr-tag open">🔓 열림 · 만료 ' + esc(open.until || '') + '</span>' + (open.source === 'admin' ? '<span class="sr-tag open">관리자 미리보기</span>' : '') + '</div>' +
+      '<div class="sr-titlerow"><span class="sr-kick">🔬 자동 분석 리포트(심층)</span><span class="sr-tag pro">유료</span><span class="sr-tag open">🔓 열림 · 만료 ' + esc(open.until || '') + '</span>' + (open.source === 'admin' ? '<span class="sr-tag open">관리자 미리보기</span>' : '') + '</div>' +
       '<h2 class="sr-h">' + esc(M.title) + ' · <em>' + esc(M.currentStat.name) + '</em></h2>' +
       '<p class="sr-sub">수강코드 인증 완료 · 5개 영역 전체 열람</p>' +
       '<div class="sr-toolbar sr-noprint"><button type="button" class="sr-btn em" data-sr-act="print">🖨️ 분석보고서 인쇄 / PDF 저장</button><button type="button" class="sr-btn ghost" data-sr-act="lock">🔒 이 기기에서 잠금</button></div></div>';
@@ -718,10 +718,10 @@
     m.className = 'sr-modal';
     m.setAttribute('role', 'dialog');
     m.setAttribute('aria-modal', 'true');
-    m.setAttribute('aria-label', '심층 분석보고서 열기 — 수강코드 입력 · 입금 안내');
+    m.setAttribute('aria-label', '자동 분석 리포트(심층) 열기 — 수강코드 입력 · 입금 안내');
     m.innerHTML = '<div class="sr-modal-box" role="document">' +
-      '<div class="sr-modal-head"><h3>🔒 심층 분석보고서 열기</h3><button type="button" class="sr-mx" data-sr-act="close-modal" aria-label="닫기">✕</button></div>' +
-      '<p class="sr-modal-p">① 아래 계좌로 입금 → ② 입금자명·상품을 안내 채널로 보내기 → ③ 확인 후 <b>수강 코드(CP-XXXX-XXXX)</b> 안내 → ④ 아래에 코드를 넣으면 이 브라우저에서 심층 분석보고서가 열립니다.</p>' +
+      '<div class="sr-modal-head"><h3>🔒 자동 분석 리포트(심층) 열기</h3><button type="button" class="sr-mx" data-sr-act="close-modal" aria-label="닫기">✕</button></div>' +
+      '<p class="sr-modal-p">① 아래 계좌로 입금 → ② 입금자명·상품을 안내 채널로 보내기 → ③ 확인 후 <b>수강 코드(CP-XXXX-XXXX)</b> 안내 → ④ 아래에 코드를 넣으면 이 브라우저에서 자동 분석 리포트(심층)가 열립니다.</p>' +
       '<div class="sr-acctbox"><span class="sr-bank">' + esc(BANK) + '</span><b class="sr-num">' + esc(ACCOUNT_NO) + '</b><span class="sr-holder">' + esc(ACCOUNT_HOLDER) + '</span>' +
       '<button type="button" class="sr-copy" data-sr-act="copy-account" data-copy="1">📋 복사</button></div>' +
       '<p class="sr-modal-note">공인중개사 합격 캠퍼스 기본 유료 패스 · 1차 입문 39,000원 · 2차 실전 69,000원 · 1+2차 동차 올인원 89,000원 — 2027 시험일까지 · 1회 결제 · 자동결제 없음</p>' +
