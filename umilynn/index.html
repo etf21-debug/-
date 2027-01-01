@@ -1707,8 +1707,8 @@ body.rs-typing .umi-ai-fab{opacity:0 !important;visibility:hidden !important;poi
 <link rel="stylesheet" href="/assets/wang365-src.css?v=20261226">
 <script src="/assets/copy-guard.js?v=20261221" defer></script>
 <script src="/assets/wang365-src.js?v=20261226" defer></script>
-<link rel="stylesheet" href="/assets/usim.css?v=20261230">
-<script src="/assets/usim.js?v=20261230" defer></script>
+<link rel="stylesheet" href="/assets/usim.css?v=20270101">
+<script src="/assets/usim.js?v=20270101" defer></script>
 <!-- 🤖 AI 검색·에이전트 인용 최적화 — JSON-LD (WebPage + RealEstateListing + ApartmentComplex + RealEstateAgent + FAQPage) 2026-12-24 -->
 <link rel="alternate" type="text/markdown" href="/umilynn/llms.txt" title="AI 비서·LLM용 핵심 팩트 요약">
 <script type="application/ld+json" id="sojeAiJsonLd">
@@ -9172,6 +9172,9 @@ body.umi-admin .uadm-badge{display:inline-flex}
 .obk-bar .uadm-btn{margin-left:auto}
 .obk-msg{min-height:15px;margin:6px 0 0;font-size:11px;font-weight:800;color:#0f766e;word-break:keep-all}
 .obk-msg.err{color:#A8433C}
+    #umiSvMsg{margin:7px 0 0;padding:0;border-radius:8px;font-size:11.5px;line-height:1.5;font-weight:800}
+    #umiSvMsg:not(:empty){padding:7px 9px;background:#E9F5F0;border:1px solid #B7DCCF;color:#0C4A3E}
+    #umiSvMsg.err:not(:empty){background:#FBEDEA;border-color:#E3B7AD;color:#8E2F27}
 .obk-list{display:grid;gap:6px;margin-top:4px}
 .obk-row{display:flex;align-items:center;gap:8px;border:1px solid #E7DEC8;border-radius:11px;padding:8px 9px;background:#fff}
 .obk-row.pos{border-left:4px solid #C85A53;background:linear-gradient(90deg,#FFF6E2,#fff 60%)}
@@ -9437,19 +9440,19 @@ body.umi-admin .uadm-badge{display:inline-flex}
       <section class="obk-card usvs-card" id="umiSvCard" data-usvs="umi" aria-labelledby="umiSvTitle">
         <span class="obk-kicker">🔒 관리자 전용 · PIN 인증 후에만 표시 · 저장본은 암호문만(평문 0) · 붙여넣은 내용은 서버·파일 저장 없음</span>
         <h3 id="umiSvTitle">📋 1분 설문 접수 현황 <small>🔥 재접수 고객 강조</small></h3>
-        <p class="obk-sub"><b>관리자 PIN 인증 → 시트에서 읽어 암호문으로 보관한 실제 설문 접수가 아래에 자동으로 복호화되어 보입니다</b>(2026-12-30 기준 · 응답 2건). 새 응답은 구글 설문 응답 시트에서 <b>응답 범위 복사</b> → 아래 칸에 붙여넣고 [🔎 분석]을 누르면 <b>1분 설문([1분설문]) 접수</b>만 골라 <b>같은 연락처·이름 2회 이상 재접수 고객을 맨 위 🔥</b>로 보여 줍니다.</p>
+        <p class="obk-sub"><b>관리자 PIN 인증 → 시트에서 읽어 암호문으로 보관한 실제 설문 접수가 아래에 자동으로 복호화되어 보입니다</b>(2027-01-01 21:15 기준 · 1분 설문 응답 4건). 새 응답은 구글 설문 응답 시트에서 <b>응답 범위 복사</b> → 아래 칸에 붙여넣고 [🔎 분석]을 누르면 <b>1분 설문([1분설문]) 접수</b>만 골라 <b>같은 연락처·이름 2회 이상 재접수 고객을 맨 위 🔥</b>로 보여 줍니다.</p>
         <div class="usvs-acts">
           <a class="uadm-btn sm" href="https://docs.google.com/spreadsheets/d/1UPB1UtoRjvFhvjF9BQLLhAHXJUDGdAvfnAVdPCM_g7A/edit" target="_blank" rel="noopener">📗 설문 응답 시트 열기 ↗</a>
           <button type="button" class="uadm-btn sm" id="umiSvSaved">🔐 저장된 실제 접수 보기</button>
           <button type="button" class="uadm-btn sm gold" id="umiSvPaste">📋 클립보드 붙여넣어 분석</button>
           <button type="button" class="uadm-btn sm" id="umiSvDemo">🧪 예시 보기</button>
         </div>
+        <p class="obk-msg" id="umiSvMsg" role="status" aria-live="polite"></p>
         <textarea id="umiSvTa" class="usvs-ta" rows="4" spellcheck="false" autocomplete="off" aria-label="설문 응답 붙여넣기" placeholder="구글 시트에서 응답 범위(A~F열)를 복사해 여기에 붙여넣으세요. 헤더 줄·빈 줄은 자동으로 건너뜁니다.&#10;예) 2026. 12. 27 오전 1:30:16	홍길동	010-0000-0000	[1분설문] 이번 주 가능	[1분설문] 접수번호 SV-… | 평형:84㎡ | 시기:… | 궁금:… | 방문:… | 마케팅동의:Y	동의합니다"></textarea>
         <div class="usvs-btns">
           <button type="button" class="uadm-btn gold" id="umiSvRun">🔎 분석</button>
           <button type="button" class="uadm-btn" id="umiSvClear">지우기</button>
         </div>
-        <p class="obk-msg" id="umiSvMsg" role="status" aria-live="polite"></p>
         <div class="usvs-sum" id="umiSvSum" role="status" aria-live="polite"></div>
         <div class="usvs-chips" id="umiSvChips" role="group" aria-label="설문 접수 필터" hidden>
           <button type="button" data-usvs-filter="all" class="on">전체</button>
@@ -11397,18 +11400,21 @@ body.umi-admin .uadm-badge{display:inline-flex}
 </script>
 <!-- UMI_SVS:START -->
 <script>
-/* ===== 📋 1분 설문 실제 접수 (UMISVS) — 2026-12-30 =====
+/* ===== 📋 1분 설문 실제 접수 (UMISVS) — 2027-01-01 =====
    · 구글 설문 응답 시트(탭 '설문지 응답 시트1' · ID 1UPB1UtoRjvFhvjF9BQLLhAHXJUDGdAvfnAVdPCM_g7A)에서
-     2026-12-30 KST 11:55 기준으로 읽은 1분 설문 응답 2건(헤더 포함 TSV)을 계약 원장(UMICL)과 같은
+     2027-01-01 21:15 KST 기준으로 읽은 1분 설문 응답 4건(헤더 포함 TSV)을 계약 원장(UMICL)과 같은
      PIN 유도 키(PBKDF2-SHA-256 · 310,000회 · PIN_V salt)로 만든 AES-256-GCM 암호문만 보관한다.
    · 공개 HTML 에는 암호문만 있다 — 응답자 이름·전화번호 평문 0 · 키 0 · 서버 전송 0 · localStorage 0.
    · PIN 인증 성공 → 같은 유도 키(dk)로 복호화 → window.USIM_SURVEY.showSaved(tsv) 로
      [📋 1분 설문 접수 현황] 카드에 자동 렌더 · [🔒 관리자 잠금] 시 즉시 메모리·DOM 삭제(purge).
-   · [🔐 저장된 실제 접수 보기] 버튼(umiSvSaved) → 복호화된 내용을 다시 표시(메모리에 있는 동안만).
+   · [🔐 저장된 실제 접수 보기] 버튼(umiSvSaved) → 목록을 펼쳐 #umiSvList 로 부드럽게 스크롤 + 골드 플래시.
+     cache 가 없으면 sessionStorage(WANGPRO_UMILYNN_ADMIN_KEY)의 dk 로 즉시 재복호화 시도,
+     그래도 안 되면 버튼 바로 아래(#umiSvMsg)에 PIN 재인증 안내를 또렷하게 표시한다.
    · 이 블록은 UMI_UCL:START~END 안에 있어 자그룹 앱 사본에서는 제거된다. */
 (function(){
   "use strict";
-  var USVS_ENC = {"v":1,"alg":"AES-256-GCM","iter":310000,"at":"2026-12-30T11:55:00+09:00","rows":2,"iv":"JvbACFwVSmlfl7KQ","ct":"+qbbOgbFew53Fkx19f6N9B8zyt2qxfGVp9WkqumKugkPmCNEj1L/GEp+OCt8D9JSb+DEQnkaGh1C4njLY6uCmxlTFfN0VaNQ5uM8PEG0UgAzTz/QWrmW4EimO/8BCQqHgP8s55+QdCX0o1PNLHpv3mAISaSr8u4uYfsL0DeTorbLeGFizF+bQCojK0egl2AKmVmzHOmcWoP1HuU2iG2rkSdsvv7+OMmAK6jAG6B7c42P2ehNtZL/VJ9w9MdL2kA5At5VU/PvWV6/lVUV8KmD6XoNytZQTubnil+YPXBF4dc5o3ZOO+P8m5VchJWheOk4sn7S0GT+6EbaQGJD51AWknUe2matO9Lw9sbo3Lk+zK9P/ft5bQanfCDBnT9R5r/f/cFleywnZZilTzz/gfJ5Iy44nttHKbPxuJCac6B3iciPl0GUuffTlJTZCL/KAe2m301+lsMkCLfS8a0U0TwUwBL+617u4tIzXJeIoAqTuy8vSrpGwBzgbNa1ZgWBatBwrAT6ahLHTJbRaEZkWjTxa024el0fAz11+CL6WC1ymekO5U1QzLRVp7mNypmHqIaQ6g6D8ksMCPHMdejkbqvBXobi9oPVUkOrmY3xM6lyZS7xMzgEUasJG14gjstXXtdeH6pCLQ6tEHbMxaeVwkPjaOd2YTV8e8CSWL+Bwm0kHEpcjc3uvbmIeMk8vQa7AsNj8ecMl1pySsV/g9Y7QF/ffoyVftgUmIXObUM1CGoBaMndcAG2qMOTVeexpkzrO47TWYIFhL2cAgrVNJEhjJyyyPcBxllAN4sujMBoFIerY5kFdXBtJzP7BmbSrpE8fMgYpzlUtTnhgzVLId8EvHlfXIO0kC2sBRpMC6WsxeAPHj9HwtRFuo9k+Qajz/hYBBqpHRnCGHxusYUl3u9xjNlJqLUdz4XgM8Oqm3xE5wmTRymipaei9CARYUyNbD6qlVyZeOq8X254o+ZGgbDHLhHUiKD88IgopBxS2sie3bVUhY9anKteVYMpSlodWyg7XdmWqkipVL0pIqkhFKCO2GeuNekfNQUkZzBkuZEZkRMItNLjOwJzjp5zHFq+6e0BInNuv8hhRk7WiwTlk53on90nzEQ9ROa4lW7nX2I8H8C09GaPEZb/Qksavfw1beiUuDzu"};
+  var USVS_ENC = {"v":1,"alg":"AES-256-GCM","iter":310000,"at":"2027-01-01T21:15:00+09:00","rows":4,"iv":"SepXYa4jf0eOYffL","ct":"g9rc48j6yHx2fU7O95v2YztO4doHJIpdhKIfVTrehbOSupU8Xrqtq5oROQ7PUcbDiqg+qKLwb1W2VJDODUUSyylPcHLMZ4oLPE2jSv9D3+QEyJFwDrmw+ugDcTKFFhojvK2fsjY7pJXgTnn/gJCLL0NUAhRVM5rIlRjZOEkzLkwoEW7zJsgLBlawH17ClEKl71Z8RSiwNMyJc5m9ssBrTj4eruf9hZtZdpMu0QVhTP1thkTBdzJabTcAxamDBeybAvxGth3WEex788zfviUGqA+6U1Rcnz3p/rz07uB74UG6xt+vtmFw0jvE2Ydok9QRQX7kvfMQUi7UXhlLSb9/WiGTWIIYOUekNdO2PBEwFnCRvQNB0mWzqYixGNv+53K07ViI9Vx9qjbcly9pEaWY+LvofOuvsgFIdGIr+oRqcD1F83EGN1FswlC7yVCfQmJjF9H2vVUHRKuzreAzKsM/0GOrhD3ID3yVZXbSlfaDI1NChLcS8CTcyeduM3cIiVwJdPMZEBRPIpPXyGB5B+whl4Vwyc0trz6btz9Uy9UazLiEuiJJb+MRFaa90C1WViFhbbDci8oZfpXHG++ThbEQTvm47rUohukYDNX5z8i/9dOw4CYlQ0O0fqAQKFsPERNMrqk1x50W3SCwmg+Ilzdw/Z9rNde+cMIbPNk6RwmxBrYvsMx8fSCF1tnesgIdg3gOTTfC6SDSVG7lI44AcOTpympjozzY5FZbLW08XcMgQkovqnmt65UxDVA3MF1lpA+AOcWrYjZ+95CR9ERtQN+Kpcj4kGzoQ9wmf6wU/VgevRXWEpz3JLT+3DfJo9ZL4y3nn7eJ3oTqOPw9nphOrWV3S67dl2ACTMBt9BUid0JF1zqI6mcr2pFVUV5IfdKaSs5QFIK+fvHWjplJn5jjZLLvjPxIcMxL8ik7ei4C5SrBhDEAMFRqrUfBRYFggY4Y6G31K+IF6p79Jg2anZlKFXiStOQfhcsF28uLua7/u7l3/pBOeJnUOfQmEJH8rMpQYbBAr6/mxb4VKmgFOdgbz5K/216HJcYrns3OJ2hTT/TXFohnKXB6bem+t+G8qZn2pzEXNT7sjFfQAdvV4IyUNn/xoXb2OOpAoe10VDFyxyCj31FAdrgwUdxPB7pMbJcw3BRBRcxbOk7ZS3BqSfdjI6+Ba4XWbeDVXWX/CdAIM33mYWP3xOoM0fMT1aC2tA7TgLPX5HKW5oTxS1Ndg08wBNUsTuDaUr61E9XWnNJIQU3K7igEMYeqYwZyf8VX2vyAoYHVO+FW1Xg/cI8aLDN8RFxKfA404Hru1apSw4eI9V2OMgfJepQHBvvH9EApc8iyAp+ny8rE48E8cGcASWudPScVK12V7gwzPay/Mul99IDxfjzZA/ChDDl/jrO0PpicWSMu6oC2G6E1sqCfb6IIZsWOgrpOAK6q1S3XqdhEYI3UHpvYJaehO/DXjjgUrfWSTAWCHqDvU6cdQF0VY5uwHtMaXYcD1AGLPlQdLynPpHOtNGzHHz2sU7IhlxBOsHMCNGZwD5vTmnTu8NkCMobbWoRfY0T8eu6KhjOzfVzM/m73P2D+CMNwsZWbcGcAQr8HMnhO8qAl1x3hqiKB+VW0s8rARAv5bfYoOwCeopdfkA5jvZK3X8RxyZy97zSTj/1mzeijRlZUSREd6dUQertYAqOBW3f46hNd8u0x+7JZrAwQXV1qJIpNyl5hYBC4tIYVk1BwQm3lEKgnuQeuyIzPgNUlKs3Z3dDXFvZaIxf3iIGVRrfuqwcRKEPKwUFgQehm6nJjsigbBGt1n+dd5RaQoPsNiQE/rGBScotA8bzAx4y9NQIBqz5IzpwEtA4FM5IC2xW1NpXnxOZjHPfoiqAyo8SSR6ziesh1XIXkh3qmqdGdmbH9ubmyAqRRA0LI1y7rkcjeCnQeFiwaCx7dVoNNwUJMjNWPKSaS0eypyq+oFgC+2n7Q1ix/URdBTy76aTS6yd8lNFPd3Io="};
+  var SS_KEY = "WANGPRO_UMILYNN_ADMIN_KEY";   /* 관리자 세션 dk (같은 탭 sessionStorage — 잠그면 삭제됨) */
   var cache = null;   /* 복호화된 TSV — PIN 인증 후에만 메모리에 존재 · 잠그면 즉시 폐기 */
   function b64ToBytes(s){
     s = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
@@ -11416,6 +11422,28 @@ body.umi-admin .uadm-badge{display:inline-flex}
     var bin = atob(s), out = new Uint8Array(bin.length), i;
     for (i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
     return out;
+  }
+  function notice(msg, warn){
+    try { if (window.USIM_SURVEY && window.USIM_SURVEY.notice) window.USIM_SURVEY.notice(msg, !!warn); } catch (e) {}
+  }
+  function dkFromSession(){
+    try {
+      var k = sessionStorage.getItem(SS_KEY);
+      if (!k) return null;
+      var dk = b64ToBytes(k);
+      return (dk && dk.length === 32) ? dk : null;
+    } catch (e) { return null; }
+  }
+  function reveal(opts){
+    opts = opts || {};
+    var list = document.getElementById("umiSvList");
+    if (!list) return false;
+    try { list.classList.remove("usvs-flash"); void list.offsetWidth; list.classList.add("usvs-flash"); } catch (e) {}
+    if (opts.scroll !== false) {
+      try { list.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      catch (e) { try { list.scrollIntoView(true); } catch (e2) {} }
+    }
+    return true;
   }
   function unlockWithKey(dk){
     cache = null;
@@ -11437,21 +11465,30 @@ body.umi-admin .uadm-badge{display:inline-flex}
   function showSaved(){
     if (!cache) return false;
     if (!(window.USIM_SURVEY && window.USIM_SURVEY.showSaved)) return false;
-    return window.USIM_SURVEY.showSaved(cache);
+    return !!window.USIM_SURVEY.showSaved(cache);
   }
   function purge(){ cache = null; }
+  function onSavedClick(){
+    if (!(document.body && document.body.classList && document.body.classList.contains("umi-admin"))) return;
+    if (showSaved()) { reveal(); return; }
+    var dk = dkFromSession();
+    if (dk && window.UMISVS && window.UMISVS.unlockWithKey) {
+      notice("🔐 저장된 실제 접수를 복호화하는 중입니다…", false);
+      window.UMISVS.unlockWithKey(dk).then(function(ok){
+        if (ok && showSaved()) { reveal(); }
+        else notice("🔐 저장된 실제 접수를 열지 못했습니다. [🔒 관리자 잠금] 후 관리자 버튼을 다시 눌러 PIN 인증을 해 주세요.", true);
+      });
+      return;
+    }
+    notice("🔐 저장된 실제 접수는 관리자 PIN 인증 직후에만 복호화됩니다. [🔒 관리자 잠금] 후 관리자 버튼을 다시 눌러 PIN 인증을 해 주세요.", true);
+  }
   function init(){
     var b = document.getElementById("umiSvSaved");
-    if (b) b.addEventListener("click", function(){
-      if (!(document.body && document.body.classList && document.body.classList.contains("umi-admin"))) return;
-      if (!showSaved()){
-        try { if (window.USIM_SURVEY && window.USIM_SURVEY.notice) window.USIM_SURVEY.notice("🔐 저장된 실제 접수는 관리자 PIN 인증 직후에 복호화됩니다. 잠금 후에는 다시 PIN 인증이 필요합니다.", true); } catch (e) {}
-      }
-    });
+    if (b) b.addEventListener("click", onSavedClick);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
-  window.UMISVS = { unlockWithKey: unlockWithKey, showSaved: showSaved, purge: purge,
+  window.UMISVS = { unlockWithKey: unlockWithKey, showSaved: showSaved, purge: purge, reveal: reveal,
     hasData: function(){ return !!cache; },
     meta: (USVS_ENC ? { rows: USVS_ENC.rows, at: USVS_ENC.at } : null) };
 })();
