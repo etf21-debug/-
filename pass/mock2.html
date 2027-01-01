@@ -654,8 +654,9 @@ function fixHtmlFor(q){
 }
 function explainHTML(q, selected, showWrongNote, timeSec){
   const ok = selected === q.answer;
-  let h = '<div class="q-exp"><div class="ex-head">' + (showWrongNote ? (ok ? '<span style="color:var(--ok)">✓ 정답</span>' : '<span style="color:var(--bad)">✕ 오답</span> · ') : '') +
-    '정답 <span class="ans">' + CIRCLED[q.answer - 1] + '</span>' + (selected ? ' · 내 답 ' + (selected ? CIRCLED[selected - 1] : '-') : '') + '</div>' + pageRefs(q) + (timeSec != null ? timeBadgeHTML(timeSec) : '') + escBr(q.explain || '') + '</div>';
+  const headPre = showWrongNote ? (ok ? '<span style="color:var(--ok)">✓ 정답</span> ' : '<span style="color:var(--bad)">✕ 오답</span> · 정답 ') : '정답 ';
+  let h = '<div class="q-exp"><div class="ex-head">' + headPre +
+    '<span class="ans">' + CIRCLED[q.answer - 1] + '</span>' + (selected ? ' · 내 답 ' + (selected ? CIRCLED[selected - 1] : '-') : '') + '</div>' + pageRefs(q) + (timeSec != null ? timeBadgeHTML(timeSec) : '') + escBr(q.explain || '') + '</div>';
   if (q.lawUpdate){
     const lw = q.lawUpdate;
     h += '<div class="q-law"><div class="law-head">◆ 개정법령 체크 — ' + esc(lw.title || '') + '</div><div class="law-eff">' + esc(lw.effective || '') + '</div>' + escBr(lw.detail || '') + '</div>';

@@ -1501,6 +1501,7 @@ body[data-exam="2"] .pstb-btn[data-exam="2"]{border-color:#f7e2ae;background:lin
 
 /* ===== 📘 합격기본서 1~5권 완간 — 표지 카드 리스트 · 책 상세 모달 · 유료 안내 (2026-12-31) =====
    · 실측: 제1권 부동산학개론 335쪽 · 제2권 민법 234쪽 · 제3권 공인중개사법 191쪽 · 제4권 부동산공법 246쪽 · 제5권 공시법·세법 207쪽 (총 1,213쪽)
+   · 제1권 부동산학개론은 상·하권 분권 출간(2027-01-01): 상권 1~4편 127쪽(총론·경제론·시장론·정책론) / 하권 5~8편 212쪽(투자론·금융론·개발·관리·마케팅·감정평가론) · 합본 335쪽 완간판 보존
    · 합격요약집 중량판 5권(2027-01-01): 99·112·113·119·118쪽 = 총 561쪽 · 쪽수 매핑 3,676항목(1권 학개론 세분화 873항목 · data/summary_page_map/)
    · 표지 = assets/covers/book{1~5}_*.webp (PDF 1쪽 표지 렌더 · 원본 PDF는 공개 경로에 없음) */
 .gbb{margin:8px 12px 0;padding:11px 12px 11px;border-radius:18px;background:radial-gradient(120% 150% at 100% 100%,rgba(212,175,55,.22) 0%,rgba(212,175,55,0) 55%),linear-gradient(135deg,#07261f 0%,#0c3d33 48%,#17614f 100%);border:1.5px solid rgba(212,175,55,.74);color:#fff;box-shadow:0 10px 24px rgba(5,32,28,.22);position:relative;overflow:hidden}
@@ -1829,7 +1830,7 @@ const EXAM_NOTE = {
    · 1차: 개론(realty) · 민법(civil) / 2차: 중개사법(brokerlaw) · 공법(publiclaw) · 공시·세법(registry = 제5권 공시법·세법 통합) */
 const EXAM_SUBJECT_BANNERS = {
   '1': [
-    { id:'realty', ico:'📘', nm:'개론', full:'부동산학개론', sub:'요약집 99쪽 · 기본서 335쪽' },
+    { id:'realty', ico:'📘', nm:'개론', full:'부동산학개론', sub:'요약집 99쪽 · 기본서 상권 127·하권 212쪽' },
     { id:'civil',  ico:'⚖️', nm:'민법', full:'민법 및 민사특별법', sub:'요약집 112쪽 · 기본서 234쪽' }
   ],
   '2': [
@@ -3947,7 +3948,7 @@ function freeContentBannerHTML(){
 }
 /* ===== 📚 과목별 합격요약집 · 합격기본서 배너 (2026-12-26 → 2027-01-01 요약집 5권 완간 갱신) — 💎 유료 구독 가격표 바로 아래 =====
    · 1차 2과목(①부동산학개론 ②민법 및 민사특별법) + 2차 4과목(③공인중개사법령 및 중개실무 ④부동산공법 ⑤부동산공시법 ⑥부동산세법)
-   · 합격기본서 = 제1~5권 완간(2026-12-31 실측): 1권 부동산학개론 335쪽 · 2권 민법 234쪽 · 3권 공인중개사법 191쪽 · 4권 부동산공법 246쪽 · 5권 공시법·세법 207쪽 (총 1,213쪽)
+   · 합격기본서 = 제1~5권 완간(2026-12-31 실측): 1권 부동산학개론 335쪽(상·하권 분권: 상권 1~4편 127쪽 · 하권 5~8편 212쪽 · 합본 335쪽 보존) · 2권 민법 234쪽 · 3권 공인중개사법 191쪽 · 4권 부동산공법 246쪽 · 5권 공시법·세법 207쪽 (총 1,213쪽)
    · 합격요약집 중량판 = 제1~5권 완간(2027-01-01 실측): 1권 부동산학개론 99쪽 · 2권 민법 112쪽 · 3권 공인중개사법령 113쪽 · 4권 부동산공법 119쪽 · 5권 공시법·세법 118쪽 (총 561쪽 · 쪽수 매핑 3,676항목 · 1권 학개론 세분화 873항목)
    · 쪽수 매핑 JSON: data/summary_page_map/{index,realty,civil,brokerlaw,publiclaw,registry}.json — 항목별 page(#page=N / #nameddest=id 직결용) · PDF 원본은 비공개(유료 패스 포함)
    · 터치 → #sbbModal 안내(쪽수·구성·과목별 예측시스템 바로가기·수강 코드) / 합격기본서 표지 카드 → #gbModal 책 상세 */
@@ -3956,8 +3957,8 @@ const PASS_SUBJECT_BOOKS = [
   { id:'realty', no:'①', part:'1차', name:'부동산학개론', predict:'realty',
     sum: { out:true, title:'합격요약집 제1권', pages:'99쪽', count:873, map:'realty.json',
       pts:['2027 대비 중량판(v2) · 제1~8장 89주제 + 부록 A-1~A-11 · 쪽수 매핑 873항목(#page=N·#nameddest=id 직결)','핵심 공식 치트시트 · 감정평가 3방식 비교표 · 빈출 OX 100선 · 실전 모의고사 24문항'] },
-    book: { out:true, title:'합격기본서 제1권', pages:'335쪽',
-      pts:['1~8편 63개 소주제 완간 · 공인 15개년 600문항 + 감평 1차 400문항 실측','감평 1차 연계 344문항 특별부록 · 핵심 공식 치트시트 · SVG 도해 50여 종'] } },
+    book: { out:true, title:'합격기본서 제1권', pages:'상권 127 · 하권 212쪽',
+      pts:['📚 상·하권 분권 출간 — 상권 1~4편 127쪽(총론·경제론·시장론·정책론) / 하권 5~8편 212쪽(투자론·금융론·개발·관리·마케팅·감정평가론)','합본 335쪽 완간판(1~8편) 보존 · 공인 15개년 600문항 + 감평 1차 400문항 실측','감평 1차 연계 344문항 특별부록 · 핵심 공식 치트시트 · SVG 도해 50여 종'] } },
   { id:'civil', no:'②', part:'1차', name:'민법 및 민사특별법', predict:'civil',
     sum: { out:true, title:'합격요약집 제2권', pages:'112쪽', count:557, map:'civil.json',
       pts:['2027-10-30 시험일 시행 법령 기준 · 제1~4편 22절 · 핵심 조문 206 · 변경 판례 10건','리듬 암기 두문자 43카드 · SVG 도해 22종 · 기출 선지 OX · 부록 A~D · 쪽수 매핑 557항목'] },
@@ -4004,7 +4005,7 @@ function subjectBookBannerHTML(){
     '<div class="sbb-head"><span class="sbb-title"><span aria-hidden="true">📚</span> 과목별 합격요약집 · 합격기본서</span><span class="sbb-tag">1·2차 6과목</span></div>' +
     '<p class="sbb-sub">과목을 누르면 출간 상태 · 쪽수 · 구성 · 수강 코드 안내가 열립니다.</p>' +
     '<div class="sbb-grid">' + cards + '</div>' +
-    '<p class="sbb-note">※ 합격요약집·합격기본서 PDF는 유료 패스(1차 입문·2차 실전·1+2차 동차 올인원)에 포함됩니다. 신한은행 110-554-361994 (예금주 유옥) 입금 확인 후 안내받은 수강 코드(CP-XXXX-XXXX)로 열람합니다. 합격기본서 1~5권(총 1,213쪽)과 합격요약집 1~5권(총 561쪽 · 쪽수 매핑 3,676항목)이 모두 완간되었습니다.</p>' +
+    '<p class="sbb-note">※ 합격요약집·합격기본서 PDF는 유료 패스(1차 입문·2차 실전·1+2차 동차 올인원)에 포함됩니다. 신한은행 110-554-361994 (예금주 유옥) 입금 확인 후 안내받은 수강 코드(CP-XXXX-XXXX)로 열람합니다. 합격기본서 1~5권(총 1,213쪽)과 합격요약집 1~5권(총 561쪽 · 쪽수 매핑 3,676항목)이 모두 완간되었습니다. 제1권 부동산학개론 합격기본서는 상권(1~4편 127쪽) / 하권(5~8편 212쪽)으로 분권했습니다(합본 335쪽 완간판 보존).</p>' +
   '</section>';
 }
 function sbbModalHTML(id){
@@ -4078,11 +4079,12 @@ function sbbGotoCode(){
 }
 /* ===== 📘 합격기본서 1~5권 완간 (2026-12-31) — 표지 assets/covers/*.webp · 실측 쪽수 · 핵심 목차 · 예측시스템 연결 =====
    · 실측 원본: downloads/기출PASS_{1~5}권_*_합격기본서_완간판_v1_2026-12-31.pdf
-     → 제1권 부동산학개론 335쪽 · 제2권 민법 234쪽 · 제3권 공인중개사법 191쪽 · 제4권 부동산공법 246쪽 · 제5권 공시법·세법 207쪽 = 총 1,213쪽
+     → 제1권 부동산학개론 335쪽(상권 1~4편 127쪽 · 하권 5~8편 212쪽 분권 · 합본 335쪽 보존) · 제2권 민법 234쪽 · 제3권 공인중개사법 191쪽 · 제4권 부동산공법 246쪽 · 제5권 공시법·세법 207쪽 = 총 1,213쪽
    · 유료 PDF 원본은 공개 경로에 올리지 않는다 — 공개하는 것은 1쪽 표지 썸네일뿐(PDF 링크 없음)
    · 표지 카드 터치 → #gbModal 책 상세(표지·실측 쪽수·2027 배지·전체 목차·특별부록·유료 안내) · 카드 아래 버튼 → ./predict.html#<과목> */
 const PASS_BOOK_VOLS = [
-  { id:'v1', no:'제1권', part:'1차', name:'부동산학개론', pages:335, meta:'1~8편 · 63개 소주제 완간',
+  { id:'v1', no:'제1권', part:'1차', name:'부동산학개론', pages:335, pagesShort:'상 127 · 하 212쪽', meta:'1~8편 완간 · 상권 127쪽 / 하권 212쪽 분권',
+    split:['📚 상·하권 분권 — 상권 1~4편 127쪽(부동산학 총론·경제론·시장론·정책론) · 하권 5~8편 212쪽(투자론·금융론·개발·관리·마케팅·감정평가론)','합본 335쪽 완간판(1~8편)은 그대로 보존 — 들고 다니며 회독하기 편하도록 두 권으로 나눈 분권판','상권 = 앞머리 2쪽(표지·구성) + 제1분책 66쪽 + 제2분책 61쪽 = 127쪽 / 하권 = 앞머리 2쪽 + 제3분책 89쪽 + 제4분책 123쪽 = 212쪽'],
     cover:'assets/covers/book1_realty.webp', predict:'realty', predictName:'부동산학개론',
     lead:'공인 15개년 600문항 + 감정평가사 1차 10개년 400문항을 전수 실측해 8개 편 63개 소주제로 나눈 완간판. 감평 1차 연계 344문항(직접 220 · 심화 124)과 계산 연습 60여 문항, 자체 SVG 도해 50여 종을 담았습니다.',
     toc:['1편 부동산학 총론 — 53문항', '2편 부동산 경제론 — 80문항', '3편 부동산 시장론 — 79문항', '4편 부동산 정책론 — 69문항'],
@@ -4182,7 +4184,7 @@ function gbBooksHTML(){
       '<button type="button" class="gb-open" data-gbv-open="' + v.id + '" aria-label="' + esc(v.no + ' ' + v.name + ' 합격기본서 ' + v.pages + '쪽 책 상세 보기') + '">' +
         '<img class="gb-cover" src="' + v.cover + '" width="360" height="510" alt="' + esc(v.no + ' ' + v.name + ' 합격기본서 완간판 표지') + '" loading="lazy" decoding="async">' +
         '<span class="gb-info">' +
-          '<span class="gb-top"><span class="gb-no">' + v.no + '</span><span class="gb-part p' + (v.part === '1차' ? '1' : '2') + '">' + v.part + '</span><span class="gb-pages">' + v.pages + '쪽</span></span>' +
+          '<span class="gb-top"><span class="gb-no">' + v.no + '</span><span class="gb-part p' + (v.part === '1차' ? '1' : '2') + '">' + v.part + '</span><span class="gb-pages">' + (v.pagesShort || (v.pages + '쪽')) + '</span></span>' +
           '<b class="gb-name">' + esc(v.name) + '</b>' +
           '<span class="gb-meta">' + esc(v.meta) + '</span>' +
           '<span class="gb-badge">2027 대비 · 최신 법령 개정 반영</span>' +
@@ -4193,9 +4195,9 @@ function gbBooksHTML(){
       '<a class="gb-predict" href="./predict.html#' + v.predict + '" aria-label="' + esc(v.predictName) + ' 과목별 예측시스템 바로 풀기">🎯 과목별 예측시스템 바로 풀기 <span aria-hidden="true">›</span></a>' +
     '</article>';
   }).join('');
-  return '<section class="gbb" id="gbBooks" aria-label="합격기본서 1~5권 완간 — 1차 2권 · 2차 3권 · 총 1,213쪽">' +
+  return '<section class="gbb" id="gbBooks" aria-label="합격기본서 1~5권 완간 — 1차 2권 · 2차 3권 · 총 1,213쪽 · 제1권 부동산학개론 상·하권 분권(127쪽·212쪽)">' +
     '<div class="gbb-head"><span class="gbb-title"><span aria-hidden="true">📘</span> 합격기본서 1~5권 완간</span><span class="gbb-tag">1차 2권 · 2차 3권</span></div>' +
-    '<p class="gbb-sub">표지를 누르면 책 상세(전체 목차 · 특별부록 · 유료 안내)가 열리고, 카드 아래 버튼으로 그 과목 <b>예측시스템</b>을 바로 풀 수 있습니다. · 실측 합계 1,213쪽</p>' +
+    '<p class="gbb-sub">표지를 누르면 책 상세(전체 목차 · 특별부록 · 유료 안내)가 열리고, 카드 아래 버튼으로 그 과목 <b>예측시스템</b>을 바로 풀 수 있습니다. · 실측 합계 1,213쪽 · <b>제1권 부동산학개론은 상권(1~4편 · 127쪽) / 하권(5~8편 · 212쪽) 분권</b>(합본 335쪽 완간판 보존)</p>' +
     '<div class="gbb-list">' + cards + '</div>' +
     '<p class="gbb-note">※ 합격기본서 1~5권 PDF 원본은 유료 패스에 포함됩니다. 공개 페이지에는 1쪽 표지 미리보기만 두고, 원본 PDF 다운로드 링크는 제공하지 않습니다.</p>' +
   '</section>';
@@ -4233,11 +4235,12 @@ function gbModalHTML(id){
         '<div class="gbm-heroinfo">' +
           '<span class="gbm-no">' + v.no + ' · ' + v.part + '</span>' +
           '<b class="gbm-name">' + esc(v.name) + '</b>' +
-          '<div class="gbm-pages">실측 ' + v.pages + '쪽 <small>· ' + esc(v.meta) + '</small></div>' +
+          '<div class="gbm-pages">실측 ' + v.pages + '쪽' + (v.split ? ' <small>· 상·하권 분권: 상권 127쪽 / 하권 212쪽</small>' : ' <small>· ' + esc(v.meta) + '</small>') + '</div>' +
           '<span class="gbm-badge">2027 대비 · 최신 법령 개정 반영</span>' +
           '<p class="gbm-meta">' + esc(v.lead) + '</p>' +
         '</div>' +
       '</div>' +
+      (v.split ? '<div class="sbbm-prod out" style="margin-top:9px"><div class="sbbm-prod-top"><span class="sbbm-prod-k">📚 상·하권 분권 출간</span><span class="sbbm-badge out">합본 335쪽 보존</span></div><ul class="gbm-pts">' + v.split.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>' : '') +
       '<div class="sbbm-prod out" style="margin-top:9px"><div class="sbbm-prod-top"><span class="sbbm-prod-k">📑 핵심 목차</span><span class="sbbm-badge out">' + v.pages + '쪽</span></div>' +
         '<ol class="gbm-pts">' + v.tocAll.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol></div>' +
       '<div class="sbbm-prod out" style="margin-top:8px"><div class="sbbm-prod-top"><span class="sbbm-prod-k">🎁 특별부록</span></div>' +
@@ -4294,7 +4297,7 @@ function paidUnlockHTML(){
       '<div class="plu-chk">' +
         '<div class="plu-k">✅ 학습 체크리스트</div>' +
         '<ul class="plu-list">' +
-          '<li><label><input type="checkbox" data-paid-chk="book" disabled><span>합격기본서 1권 335쪽 1회독 — 출제빈도 높은 단원부터</span></label></li>' +
+          '<li><label><input type="checkbox" data-paid-chk="book" disabled><span>합격기본서 1권(상권 127쪽 · 하권 212쪽 분권) 1회독 — 출제빈도 높은 단원부터</span></label></li>' +
           '<li><label><input type="checkbox" data-paid-chk="summary" disabled><span>합격요약집 1권 p.XX 페이지로 기출 문항 연결 복습</span></label></li>' +
           '<li><label><input type="checkbox" data-paid-chk="mock" disabled><span>실전모의고사 10회 — 50분 타이머로 풀고 오답노트 정리</span></label></li>' +
           '<li><label><input type="checkbox" data-paid-chk="mock2" disabled><span>고난도 실전 모의고사 문제집 10회(감평 1차 28~37회 연계) — 과락 과목 집중 보완</span></label></li>' +
