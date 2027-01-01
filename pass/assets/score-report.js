@@ -724,7 +724,7 @@
       '<p class="sr-modal-p">① 아래 계좌로 입금 → ② 입금자명·상품을 안내 채널로 보내기 → ③ 확인 후 <b>수강 코드(CP-XXXX-XXXX)</b> 안내 → ④ 아래에 코드를 넣으면 이 브라우저에서 심층 분석보고서가 열립니다.</p>' +
       '<div class="sr-acctbox"><span class="sr-bank">' + esc(BANK) + '</span><b class="sr-num">' + esc(ACCOUNT_NO) + '</b><span class="sr-holder">' + esc(ACCOUNT_HOLDER) + '</span>' +
       '<button type="button" class="sr-copy" data-sr-act="copy-account" data-copy="1">📋 복사</button></div>' +
-      '<p class="sr-modal-note">공인중개사 합격 캠퍼스 유료 패스 · 1차 입문 29,000원 · 2차 실전 79,000원 · 1+2차 동차 올인원 89,000원 — 2027 시험일까지 · 1회 결제 · 자동결제 없음</p>' +
+      '<p class="sr-modal-note">공인중개사 합격 캠퍼스 기본 유료 패스 · 1차 입문 39,000원 · 2차 실전 69,000원 · 1+2차 동차 올인원 89,000원 — 2027 시험일까지 · 1회 결제 · 자동결제 없음</p>' +
       '<label class="sr-lab" for="srCodeInput">수강 코드</label>' +
       '<div class="sr-inrow"><input type="text" class="sr-inp" id="srCodeInput" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CP-XXXX-XXXX" aria-label="수강 코드 입력">' +
       '<button type="button" class="sr-btn gold sm" data-sr-act="apply-code">🔓 유료 콘텐츠 열기</button></div>' +
