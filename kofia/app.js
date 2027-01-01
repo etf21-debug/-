@@ -2776,7 +2776,7 @@
   /* ---------- 📘 합격요약집 · 📝 실전모의고사 모달 안의 동영상 강의 목록 (2026-12-31) ----------
      · 사용자 지시: "합격 기본서 클릭 시 해당 책 아래 동영상 강의 나오게 · 합격 모의고사 클릭 시 해당 책 나오고 아래 강의 나오게"
      · 실제 확인된 유튜브 링크(FUND_LECTURES 11강 · INVMGR_LECTURES 요약 1~2강)만 연결
-     · 미업로드 강의는 '순차 공개 예정'으로 사실 그대로 표기 (가짜·미확인 URL 0) ---------- */
+     · 미업로드 강의는 사실 그대로 표기 — 투운사 요약 전 16강 제작 완강 · 1~2강 유튜브 공개 · 3~16강 업로드 대기 (가짜·미확인 URL 0) ---------- */
   function bvlecFundRowsHtml() {
     var h = '';
     for (var i = 0; i < FUND_LECTURES.length; i++) {
@@ -2800,24 +2800,24 @@
   }
   function bvlecInvmgrBookSectionHtml() {
     var h = '<section class="bvlec" aria-label="투자자산운용사 합격요약집 동영상 강의">'
-      + '<h3 class="bvlec-title">🎬 투자자산운용사 합격요약집 동영상 강의 <span class="bvlec-count">요약 16강 편성</span></h3>'
-      + '<p class="bvlec-sub">C-01~C-48 · 요약 1~2강 공개 · 요약 3~16강은 순차 공개 예정 · 누르면 앱 안에서 바로 재생됩니다.</p>'
+      + '<h3 class="bvlec-title">🎬 투자자산운용사 합격요약집 동영상 강의 <span class="bvlec-count">전 16강 제작 완강</span></h3>'
+      + '<p class="bvlec-sub">C-01~C-48 · 전 16강 제작 완강 (1~2강 유튜브 공개 · 3~16강 업로드 대기) — 지금 볼 수 있는 강의는 누르면 앱 안에서 바로 재생됩니다.</p>'
       + '<ol class="bvlec-list">';
-    for (var i = 0; i < INVMGR_LECTURES.length; i++) {
-      var L = INVMGR_LECTURES[i];
-      h += '<li class="bvlec-row is-ready">'
+    for (var i = 0; i < INVMGR_SERIES.length; i++) {
+      var L = INVMGR_SERIES[i];
+      h += '<li class="bvlec-row ' + (L.id ? 'is-ready' : 'is-soon') + '">'
         + '<span class="bvlec-ep">요약 ' + esc(L.ep) + '강</span>'
         + '<span class="bvlec-tx"><b class="bvlec-rng">' + esc(L.code) + (L.dur ? ' <small>· ' + esc(L.dur) + '</small>' : '') + '</b>'
         + '<small class="bvlec-part">' + esc(L.title) + '</small></span>'
-        + '<button type="button" class="bvlec-go" data-iv-ep="' + esc(L.ep) + '">▶ 바로 보기</button></li>';
+        + (L.id ? '<button type="button" class="bvlec-go" data-iv-ep="' + esc(L.ep) + '">▶ 바로 보기</button>' : '<span class="bvlec-state">업로드 대기</span>') + '</li>';
     }
-    h += '<li class="bvlec-row is-soon"><span class="bvlec-ep">요약 3~16강</span><span class="bvlec-tx"><b class="bvlec-rng">C-04A~C-48</b><small class="bvlec-part">금융소득세·양도세·절세계좌·법규·거시·포트폴리오·주식·채권·파생·리스크</small></span><span class="bvlec-state">순차 공개 예정</span></li>';
-    return h + '</ol></section>';
+    h += '</ol><p class="bvlec-sub bvlec-sub2">최신판 v5.2 · 합본 616쪽 (정오 31건·요약집 9건 반영) — 외부 서점 교체 진행 중</p></section>';
+    return h;
   }
   function bvlecInvmgrMockSectionHtml() {
     var h = '<section class="bvlec" aria-label="투자자산운용사 실전모의고사 해설 동영상">'
-      + '<h3 class="bvlec-title">🎬 투자자산운용사 실전모의고사 해설 동영상 <span class="bvlec-count">100문항 전수</span></h3>'
-      + '<p class="bvlec-sub">실전모의고사 1~100번 전 문항 풀이 영상입니다. 완성된 회차부터 유튜브에 순차 공개됩니다.</p>'
+      + '<h3 class="bvlec-title">🎬 투자자산운용사 실전모의고사 해설 동영상 <span class="bvlec-count">20회 100편 · 2,000문항 완강</span></h3>'
+      + '<p class="bvlec-sub">실전모의고사 20회 100편 · 2,000문항 전수 제작 완강 — 유튜브에 순차 업로드 예정입니다. 요약 강의 1~2강은 지금 바로 볼 수 있습니다.</p>'
       + '<ol class="bvlec-list">';
     for (var j = 0; j < INVMGR_MOCK_ROUNDS.length; j++) {
       var R = INVMGR_MOCK_ROUNDS[j];
@@ -3517,22 +3517,53 @@
      ⑬ 🎬 3호 투자자산운용사 동영상 강의 배너·인앱 강의실 (2026-12-29)
         · 전체 보기 · 투운사(cim) 독립 학습 모드에서만 표시 (펀드·증권·파생 모드에서는 숨김)
         · 유튜브 공개 완료: 요약 1강 W4wcY8Zkz2s (11:58) · 요약 2강 aRQSXuQ26Eo (11:57) → 클릭 즉시 인앱 재생
-        · 실전모의고사 100문항 전수: 제1회 EP01~05 · 제2회 EP06~10 유튜브 업로드 예정(완강 1시간 39분) · 제3회 EP11~ 제작 진행 중
-        · 다음 강 공개 시 아래 INVMGR_LECTURES 의 id 한 줄을 채우면 '▶ 바로 보기'가 켜진다
+        · 2027-01-01 현황: 합격요약집 요약 전 16강 제작 완강(1~2강 유튜브 공개 · 3~16강 업로드 대기) · 실전모의고사 20회 100편(2,000문항) 전수 제작 완강(유튜브 순차 업로드 예정)
+        · 전 16강 편성은 아래 INVMGR_SERIES(제작 현황) · 실제 공개된 강의만 INVMGR_LECTURES(id 있음) → '▶ 바로 보기'가 켜진다
         · 편성 근거: reports/inv_mgr_lecture_series_plan_2026-12-28.md · reports/invmgr_mock_full100_plan_2026-12-29.md
      ===================================================================== */
   var INVMGR_LECTURES = [
     { ep: 1, code: 'C-01A~C-02D', dur: '11:58', title: '금융상품 4유형·집합투자기구 6종 — 금융상품 및 세제 UNIT 01~02', id: 'W4wcY8Zkz2s', teacher: '3D 금융 멘토 · 투자자산운용사 이론·법규·세제' },
     { ep: 2, code: 'C-03A~C-03E', dur: '11:57', title: '집합투자기구의 기관·기준가격·환매·보수 — 금융상품 및 세제 UNIT 03', id: 'aRQSXuQ26Eo', teacher: '안교성 님 · 투자자산운용사 계산문제 전담' }
   ];
-  /* 실전모의고사 100문항 전수 편성 — 제1~5회(EP01~EP25) 완성 완강 · 유튜브 업로드 예정(id 없음) · 제6회(EP26~) 제작 진행 중 → 상태 표시만 (2026-12-31 정리) */
+  /* 합격요약집 요약 강의 전 16강 편성·제작 현황 (2027-01-01 전 16강 제작 완강) — id 있는 1~2강만 유튜브 공개, 3~16강은 업로드 대기(가짜 링크 0) */
+  var INVMGR_SERIES = INVMGR_LECTURES.concat([
+    { ep: 3, code: 'C-04A~C-04D', dur: '12:42', title: '금융소득 과세 — 15.4% 원천징수·2,000만 원 종합과세', id: '', teacher: '3D 금융 멘토 · 투자자산운용사 이론·법규·세제' },
+    { ep: 4, code: 'C-05A~C-05E', dur: '12:34', title: '주식·펀드 매매차익 과세 — 양도소득세·증권거래세', id: '', teacher: '3D 금융 멘토 · 투자자산운용사 이론·법규·세제' },
+    { ep: 5, code: 'C-06A~C-06D', dur: '12:20', title: '절세계좌 3종 — ISA·연금저축·IRP', id: '', teacher: '3D 금융 멘토 · 투자자산운용사 이론·법규·세제' },
+    { ep: 6, code: 'C-42A~C-42F', dur: '11:53', title: '부동산 수익률 지표와 리츠·부동산 간접투자', id: '', teacher: '유옥 대표 · 투자권유대행인 · 장미공인중개사' },
+    { ep: 7, code: 'C-07~C-12', dur: '12:26', title: '직무윤리·자본시장법규 — 인가·등록·투자일임·자문·신탁·금소법', id: '', teacher: '3D 금융 멘토 · 투자자산운용사 이론·법규·세제' },
+    { ep: 8, code: 'C-13~C-18', dur: '11:54', title: '거시경제 — 국민소득·통화정책·재정정책·경기지표·금리·환율', id: '', teacher: '안교성 님 · 투자자산운용사 계산문제 전담' },
+    { ep: 9, code: 'C-19~C-24', dur: '11:58', title: '포트폴리오 이론 — 분산투자·CML·CAPM', id: '', teacher: '안교성 님 · 투자자산운용사 계산문제 전담' },
+    { ep: 10, code: 'C-25~C-30', dur: '11:43', title: '주식투자운용·전략 — 가치평가·DDM·RIM·듀퐁·EMH·스타일', id: '', teacher: '안교성 님 · 투자자산운용사 계산문제 전담' },
+    { ep: 11, code: 'C-31~C-36', dur: '11:41', title: '채권투자운용·전략 — 가격·YTM·듀레이션·컨벡시티·면역', id: '', teacher: '안교성 님 · 투자자산운용사 계산문제 전담' },
+    { ep: 12, code: 'C-37~C-40', dur: '11:50', title: '파생상품투자운용·전략 — 선물·옵션·스왑', id: '', teacher: '안교성 님 · 투자자산운용사 계산문제 전담' },
+    { ep: 13, code: 'C-41', dur: '12:05', title: '대안투자 ① — 헤지펀드·사모펀드·인프라·원자재', id: '', teacher: '유옥 대표 · 투자권유대행인 · 장미공인중개사' },
+    { ep: 14, code: 'C-46·C-48', dur: '11:27', title: '리스크 측정·관리 — VaR·CVaR·스트레스테스트', id: '', teacher: '안교성 님 · 투자자산운용사 계산문제 전담' },
+    { ep: 15, code: 'C-43·C-44', dur: '11:49', title: '자산배분과 리밸런싱 — SAA·TAA·IPS·리스크패리티', id: '', teacher: '안교완 대표 · 완스타 · 22세 개업' },
+    { ep: 16, code: 'C-45·C-47', dur: '11:42', title: '성과평가·성과귀속 — 샤프·트레이너·젠센 알파·Brinson·GIPS', id: '', teacher: '안교완 대표 · 완스타 · 22세 개업' }
+  ]);
+  /* 실전모의고사 100문항 전수 해설 — 20회 100편(EP01~EP100) · 2,000문항 전수 제작 완강 · 유튜브 순차 업로드 예정(id 없음) → 상태 표시만 (2027-01-01) */
   var INVMGR_MOCK_ROUNDS = [
-    { round: '제1회', badge: '1회', eps: 'EP01~05', time: '완강 1시간 39분', state: 'upcoming', stateTxt: '유튜브 업로드 예정' },
-    { round: '제2회', badge: '2회', eps: 'EP06~10', time: '완강 1시간 39분', state: 'upcoming', stateTxt: '유튜브 업로드 예정' },
-    { round: '제3회', badge: '3회', eps: 'EP11~15', time: '완강', state: 'upcoming', stateTxt: '유튜브 업로드 예정' },
-    { round: '제4회', badge: '4회', eps: 'EP16~20', time: '완강', state: 'upcoming', stateTxt: '유튜브 업로드 예정' },
-    { round: '제5회', badge: '5회', eps: 'EP21~25', time: '완강', state: 'upcoming', stateTxt: '유튜브 업로드 예정' },
-    { round: '제6회', badge: '6회', eps: 'EP26~', time: '', state: 'prep', stateTxt: '제작 진행 중' }
+    { round: '제1회', badge: '1회', eps: 'EP01~05', time: '완강 1시간 39분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제2회', badge: '2회', eps: 'EP06~10', time: '완강 1시간 39분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제3회', badge: '3회', eps: 'EP11~15', time: '완강 1시간 41분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제4회', badge: '4회', eps: 'EP16~20', time: '완강 1시간 48분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제5회', badge: '5회', eps: 'EP21~25', time: '완강 1시간 54분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제6회', badge: '6회', eps: 'EP26~30', time: '완강 2시간 2분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제7회', badge: '7회', eps: 'EP31~35', time: '완강 2시간 0분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제8회', badge: '8회', eps: 'EP36~40', time: '완강 2시간 2분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제9회', badge: '9회', eps: 'EP41~45', time: '완강 2시간 2분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제10회', badge: '10회', eps: 'EP46~50', time: '완강 2시간 2분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제11회', badge: '11회', eps: 'EP51~55', time: '완강 2시간 5분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제12회', badge: '12회', eps: 'EP56~60', time: '완강 2시간 4분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제13회', badge: '13회', eps: 'EP61~65', time: '완강 2시간 9분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제14회', badge: '14회', eps: 'EP66~70', time: '완강 2시간 7분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제15회', badge: '15회', eps: 'EP71~75', time: '완강 2시간 8분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제16회', badge: '16회', eps: 'EP76~80', time: '완강 2시간 9분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제17회', badge: '17회', eps: 'EP81~85', time: '완강 2시간 13분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제18회', badge: '18회', eps: 'EP86~90', time: '완강 2시간 14분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제19회', badge: '19회', eps: 'EP91~95', time: '완강 2시간 14분', state: 'upcoming', stateTxt: '업로드 대기' },
+    { round: '제20회', badge: '20회', eps: 'EP96~100', time: '완강 2시간 15분', state: 'upcoming', stateTxt: '업로드 대기' }
   ];
   var invmgrLectureNow = -1;   /* 투운사 인앱 강의실 모달에 열려 있는 강의 인덱스(0-based) */
   function invmgrEmbed(L) { return 'https://www.youtube-nocookie.com/embed/' + L.id + '?rel=0&cc_load_policy=0&modestbranding=1&playsinline=1'; }
@@ -3545,25 +3576,20 @@
       if (cta) cta.innerHTML = '<span aria-hidden="true">▶</span> 요약 ' + esc(L0.ep) + '강 바로 보기 <small>' + esc(L0.code) + ' · ' + esc(L0.dur) + '</small>';
     }
     var line = $('ivbanLine');
-    if (line) line.textContent = '요약 1~2강 공개 · 요약 3~16강 제작 예정 · 실전모의고사 100문항 전수 제1~5회(EP01~EP25) 완성 · 유튜브 업로드 예정 · 제6회(EP26~) 제작 진행 중';
-    /* 펼침 패널 — 요약 1~2강(바로 보기) + 요약 3~16강 + 실전모의고사 100문항 전수 제1~3회 */
+    if (line) line.textContent = '요약 1~16강 제작 완강 (1~2강 유튜브 공개 · 3~16강 업로드 대기) · 실전모의고사 20회 100편(2,000문항) 전수 완강 · 유튜브 순차 업로드 예정';
+    /* 펼침 패널 — 요약 16강 전 강(1~2강 바로 보기 · 3~16강 업로드 대기) + 실전모의고사 20회 100편 */
     var list = $('ivbanList');
     if (list) {
       var h = '';
-      for (var i = 0; i < INVMGR_LECTURES.length; i++) {
-        var L = INVMGR_LECTURES[i];
-        h += '<li class="fvban-row is-ready">'
+      for (var i = 0; i < INVMGR_SERIES.length; i++) {
+        var L = INVMGR_SERIES[i];
+        h += '<li class="fvban-row ' + (L.id ? 'is-ready' : 'is-soon') + '">'
           + '<span class="fvban-ep">요약 ' + esc(L.ep) + '강</span>'
           + '<span class="fvban-tx2"><b class="fvban-rng">' + esc(L.code) + (L.dur ? ' <small>· ' + esc(L.dur) + '</small>' : '') + '</b>'
           + '<small class="fvban-part">' + esc(L.title) + (L.teacher ? ' · ' + esc(L.teacher) : '') + '</small></span>'
-          + (L.id ? '<button type="button" class="fvban-go" data-iv-ep="' + esc(L.ep) + '">▶ 바로 보기</button>' : '<span class="fvban-state is-prep">제작 예정</span>')
+          + (L.id ? '<button type="button" class="fvban-go" data-iv-ep="' + esc(L.ep) + '">▶ 바로 보기</button>' : '<span class="fvban-state is-prep">업로드 대기</span>')
           + '</li>';
       }
-      h += '<li class="fvban-row is-soon">'
-        + '<span class="fvban-ep">요약</span>'
-        + '<span class="fvban-tx2"><b class="fvban-rng">3강~16강 <small>· C-04A~C-48</small></b>'
-        + '<small class="fvban-part">금융소득세·양도세·절세계좌·법규·거시·포트폴리오·주식·채권·파생·리스크</small></span>'
-        + '<span class="fvban-state is-prep">제작 예정</span></li>';
       for (var j = 0; j < INVMGR_MOCK_ROUNDS.length; j++) {
         var R = INVMGR_MOCK_ROUNDS[j];
         h += '<li class="fvban-row is-' + esc(R.state) + '">'
