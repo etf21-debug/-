@@ -1426,7 +1426,7 @@ body[data-exam="2"] .pstb-btn[data-exam="2"]{border-color:#f7e2ae;background:lin
 
 /* ===== 📘 합격기본서 1~5권 완간 — 표지 카드 리스트 · 책 상세 모달 · 유료 안내 (2026-12-31) =====
    · 실측: 제1권 부동산학개론 335쪽 · 제2권 민법 234쪽 · 제3권 공인중개사법 191쪽 · 제4권 부동산공법 246쪽 · 제5권 공시법·세법 207쪽 (총 1,213쪽)
-   · 합격요약집 중량판 5권(2027-01-01): 99·112·113·119·118쪽 = 총 561쪽 · 쪽수 매핑 2,903항목(data/summary_page_map/)
+   · 합격요약집 중량판 5권(2027-01-01): 99·112·113·119·118쪽 = 총 561쪽 · 쪽수 매핑 3,676항목(1권 학개론 세분화 873항목 · data/summary_page_map/)
    · 표지 = assets/covers/book{1~5}_*.webp (PDF 1쪽 표지 렌더 · 원본 PDF는 공개 경로에 없음) */
 .gbb{margin:8px 12px 0;padding:11px 12px 11px;border-radius:18px;background:radial-gradient(120% 150% at 100% 100%,rgba(212,175,55,.22) 0%,rgba(212,175,55,0) 55%),linear-gradient(135deg,#07261f 0%,#0c3d33 48%,#17614f 100%);border:1.5px solid rgba(212,175,55,.74);color:#fff;box-shadow:0 10px 24px rgba(5,32,28,.22);position:relative;overflow:hidden}
 .gbb::before{content:"";position:absolute;inset:0;border-radius:17px;box-shadow:inset 0 0 0 1px rgba(255,243,192,.12);pointer-events:none}
@@ -2497,7 +2497,7 @@ function dvBookHTML(){
       '<p class="dvsec-eyebrow">합격 시리즈 · 100% 자체 제작</p>' +
       '<h2 class="dvsec-title" id="bookTitle">📘 합격기본서 1~5권 완간</h2>' +
       '<p class="dvsec-badge">합격기본서 1~5권 1,213쪽 · 합격요약집 1~5권 561쪽 완간 · 2027 대비 · 최신 법령 개정 반영</p>' +
-      '<p class="dvsec-sub">공개 법령·기출 경향만으로 직접 쓴 합격 시리즈입니다. <b>합격기본서 1~5권(1차 2권 · 2차 3권, 총 1,213쪽)</b>과 <b>합격요약집 1~5권(중량판, 총 561쪽 · 쪽수 매핑 2,903항목)</b>이 모두 완간되었습니다.</p>' +
+      '<p class="dvsec-sub">공개 법령·기출 경향만으로 직접 쓴 합격 시리즈입니다. <b>합격기본서 1~5권(1차 2권 · 2차 3권, 총 1,213쪽)</b>과 <b>합격요약집 1~5권(중량판, 총 561쪽 · 쪽수 매핑 3,676항목)</b>이 모두 완간되었습니다.</p>' +
       '<div class="dvcta-row"><button type="button" class="dvcta" data-view="paid">💎 구독서비스 가격표 보기 ›</button><button type="button" class="dvcta2" data-view="mock">📝 기출 풀이 보기 ›</button></div>' +
     '</section>' +
     gbBooksHTML() +
@@ -3778,14 +3778,14 @@ function freeContentBannerHTML(){
 /* ===== 📚 과목별 합격요약집 · 합격기본서 배너 (2026-12-26 → 2027-01-01 요약집 5권 완간 갱신) — 💎 유료 구독 가격표 바로 아래 =====
    · 1차 2과목(①부동산학개론 ②민법 및 민사특별법) + 2차 4과목(③공인중개사법령 및 중개실무 ④부동산공법 ⑤부동산공시법 ⑥부동산세법)
    · 합격기본서 = 제1~5권 완간(2026-12-31 실측): 1권 부동산학개론 335쪽 · 2권 민법 234쪽 · 3권 공인중개사법 191쪽 · 4권 부동산공법 246쪽 · 5권 공시법·세법 207쪽 (총 1,213쪽)
-   · 합격요약집 중량판 = 제1~5권 완간(2027-01-01 실측): 1권 부동산학개론 99쪽 · 2권 민법 112쪽 · 3권 공인중개사법령 113쪽 · 4권 부동산공법 119쪽 · 5권 공시법·세법 118쪽 (총 561쪽 · 쪽수 매핑 2,903항목)
+   · 합격요약집 중량판 = 제1~5권 완간(2027-01-01 실측): 1권 부동산학개론 99쪽 · 2권 민법 112쪽 · 3권 공인중개사법령 113쪽 · 4권 부동산공법 119쪽 · 5권 공시법·세법 118쪽 (총 561쪽 · 쪽수 매핑 3,676항목 · 1권 학개론 세분화 873항목)
    · 쪽수 매핑 JSON: data/summary_page_map/{index,realty,civil,brokerlaw,publiclaw,registry}.json — 항목별 page(#page=N / #nameddest=id 직결용) · PDF 원본은 비공개(유료 패스 포함)
    · 터치 → #sbbModal 안내(쪽수·구성·과목별 예측시스템 바로가기·수강 코드) / 합격기본서 표지 카드 → #gbModal 책 상세 */
 const PASS_SUMMARY_MAP_BASE = 'data/summary_page_map/';
 const PASS_SUBJECT_BOOKS = [
   { id:'realty', no:'①', part:'1차', name:'부동산학개론', predict:'realty',
-    sum: { out:true, title:'합격요약집 제1권', pages:'99쪽', count:100, map:'realty.json',
-      pts:['2027 대비 중량판(v2) · 제1~8장 89주제 + 부록 A-1~A-11 · 쪽수 매핑 100항목(#page=N 직결)','핵심 공식 치트시트 · 감정평가 3방식 비교표 · 빈출 OX 100선 · 실전 모의고사 24문항'] },
+    sum: { out:true, title:'합격요약집 제1권', pages:'99쪽', count:873, map:'realty.json',
+      pts:['2027 대비 중량판(v2) · 제1~8장 89주제 + 부록 A-1~A-11 · 쪽수 매핑 873항목(#page=N·#nameddest=id 직결)','핵심 공식 치트시트 · 감정평가 3방식 비교표 · 빈출 OX 100선 · 실전 모의고사 24문항'] },
     book: { out:true, title:'합격기본서 제1권', pages:'335쪽',
       pts:['1~8편 63개 소주제 완간 · 공인 15개년 600문항 + 감평 1차 400문항 실측','감평 1차 연계 344문항 특별부록 · 핵심 공식 치트시트 · SVG 도해 50여 종'] } },
   { id:'civil', no:'②', part:'1차', name:'민법 및 민사특별법', predict:'civil',
@@ -3834,7 +3834,7 @@ function subjectBookBannerHTML(){
     '<div class="sbb-head"><span class="sbb-title"><span aria-hidden="true">📚</span> 과목별 합격요약집 · 합격기본서</span><span class="sbb-tag">1·2차 6과목</span></div>' +
     '<p class="sbb-sub">과목을 누르면 출간 상태 · 쪽수 · 구성 · 수강 코드 안내가 열립니다.</p>' +
     '<div class="sbb-grid">' + cards + '</div>' +
-    '<p class="sbb-note">※ 합격요약집·합격기본서 PDF는 유료 패스(1차 입문·2차 실전·1+2차 동차 올인원)에 포함됩니다. 신한은행 110-554-361994 (예금주 유옥) 입금 확인 후 안내받은 수강 코드(CP-XXXX-XXXX)로 열람합니다. 합격기본서 1~5권(총 1,213쪽)과 합격요약집 1~5권(총 561쪽 · 쪽수 매핑 2,903항목)이 모두 완간되었습니다.</p>' +
+    '<p class="sbb-note">※ 합격요약집·합격기본서 PDF는 유료 패스(1차 입문·2차 실전·1+2차 동차 올인원)에 포함됩니다. 신한은행 110-554-361994 (예금주 유옥) 입금 확인 후 안내받은 수강 코드(CP-XXXX-XXXX)로 열람합니다. 합격기본서 1~5권(총 1,213쪽)과 합격요약집 1~5권(총 561쪽 · 쪽수 매핑 3,676항목)이 모두 완간되었습니다.</p>' +
   '</section>';
 }
 function sbbModalHTML(id){
