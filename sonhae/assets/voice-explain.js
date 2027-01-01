@@ -1,5 +1,5 @@
 /*!
- * 🎧 voice-explain.js — 4대 PASS 공용 '음성 해설 바로 듣기' (2026-12-26 · v=ve1226a)
+ * 🎧 voice-explain.js — 4대 합격 캠퍼스 공용 '음성 해설 바로 듣기' (2026-12-26 · v=ve1226a)
  * ---------------------------------------------------------------------------
  *  wangpro.kr /sonhae/ · /kofia/ · /pass/ · /gosi7/ 공용 독립 모듈
  *  · 100% 브라우저 내장 Web Speech API(speechSynthesis, ko-KR) — 외부 TTS 서버·API 호출 0건 · 비용 0원
