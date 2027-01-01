@@ -6101,7 +6101,7 @@ function shortsCopy(kind) {
 <!-- 계산 결과 복사·공유 -->
 <div id="shareToast" class="share-toast" role="status" aria-live="polite"></div>
 <script>
-const SHARE_LINK = "";
+const SHARE_LINK = "https://wangpro.kr/etf21/";
 let shareToastTimer = null;
 
 function showShareToast(msg) {
@@ -6146,7 +6146,7 @@ function buildShareText() {
   if (!sim) return "";
   const p = sim.primary;
   const lines = [];
-  lines.push("[왕교수 주식재테크 · 적립 시뮬레이션]");
+  lines.push("[왕교수 주식 캠퍼스 · 적립 시뮬레이션]");
   lines.push(`· 종목: ${shareAssetLabel()}`);
   lines.push(`· 기간: ${state.startDate} ~ ${state.endDate}${sharePeriodYears()}`);
   lines.push(`· 방식: ${sharePlanLabel()}`);
@@ -6160,7 +6160,7 @@ function buildShareText() {
     lines.push("· 배율 비교: " + sim.results.map(x => `${displayName(state.idx, x.lev)} ${fmtExactWon(x.r.finalVal)}`).join(" / "));
   }
   lines.push("");
-  lines.push("왕교수 주식재테크 계산기 (과거 데이터 교육용 · 투자 권유 아님)");
+  lines.push("왕교수 주식 캠퍼스 (과거 데이터 기반 학습용 수치 시뮬레이션 · 투자 권유 아님 · 미래 수익 보장 아님)");
   if (SHARE_LINK) lines.push(SHARE_LINK);
   return lines.join("\n");
 }
@@ -6202,7 +6202,7 @@ async function shareResult() {
   }
   if (navigator.share) {
     try {
-      await navigator.share({ title: "왕교수 주식재테크 시뮬레이션 결과", text });
+      await navigator.share({ title: "왕교수 주식 캠퍼스 시뮬레이션 결과", text });
     } catch (e) {}
   }
 }
