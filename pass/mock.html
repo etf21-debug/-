@@ -363,6 +363,8 @@ details.unit-box[open] summary::after{content:"▴"}
 <script src="assets/textbook-badge.js?v=tb1224"></script>
 <script src="assets/similar.js?v=passup1223"></script>
 <script src="assets/score-report.js?v=sr0101a"></script>
+<!-- 📊 익명 오답 통계 보내기 (선택 · 개인정보 0건) — 버튼을 누를 때만 동작 · 기본 ENDPOINT='' 외부 전송 0건 (2027-01-01) -->
+<script src="assets/anon-wrong-stats.js?v=anon0101a"></script>
 <script>
 (function(){
 'use strict';
@@ -868,6 +870,18 @@ function mountScoreReport(mock, subj, res){
     onOpenSubject: srOpenSubject
   });
 }
+/* ---------- 📊 익명 오답 통계 보내기 (선택 · 개인정보 0건) — assets/anon-wrong-stats.js (2027-01-01) ----------
+   · 채점 결과 화면(resultBody)의 result-hero(정답·오답 요약) 바로 아래에 [📊 익명 오답 통계 보내기 (선택 · 개인정보 0건)] 카드를 붙인다.
+   · 보내는 값은 { subj, round, qNo, ok, ts } 5개뿐 — 이름·연락처·IP·기기식별자 없음. 버튼을 누를 때만 동작. ---------- */
+function mountAnonStats(mock, subj, res){
+  if (!window.PassAnonWrongStats) return;
+  const d = CACHE[mock]; if (!d) return;
+  const qs = qsOf(d, subj), meta = SUBJ_MAP[subj], answers = res.answers || {};
+  window.PassAnonWrongStats.mount('#resultBody', {
+    exam: 'mock1', subj: subj, subjName: meta.name, round: 'mock1-' + mock, sig: res.at || '', after: '.result-hero',
+    items: qs.map(q => ({ qNo: q.subjectNo, ok: answers[q.id] === q.answer ? 1 : 0 }))
+  });
+}
 function renderResult(mock, subj, res, filterWrong){
   const d = CACHE[mock]; if (!d) return;
   const qs = qsOf(d, subj), meta = SUBJ_MAP[subj];
@@ -930,6 +944,7 @@ function renderResult(mock, subj, res, filterWrong){
       '<button type="button" class="btn primary" data-act="go-round" data-round="' + mock + '">회차로</button>' +
     '</div>';
   mountScoreReport(mock, subj, res);
+  mountAnonStats(mock, subj, res);
   if (window.VoiceExplain) window.VoiceExplain.assign('#resultBody', '.qcard.review', reviewQs, veTextForQ);
 }
 

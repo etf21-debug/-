@@ -2506,11 +2506,11 @@ function homeViewHTML(){
     '<div class="strs" role="group" aria-label="3대 강점 — 누르면 상세로 이동">' +
       '<button type="button" class="str str-book" id="strBtnBook" data-str="book" data-view="book" aria-controls="dv-book">' +
         '<span class="str-ico" aria-hidden="true">📘</span>' +
-        '<span class="str-tx"><b class="str-name">합격기본서 · 요약집 · 동영상</b><small class="str-sub" id="strBookSub">' + (broker ? '기본서 5권 1,213쪽 · 요약집 5권 561쪽 · 강의 제작 현황' : '감정평가사 1차 교재 준비 중') + '</small></span>' +
+        '<span class="str-tx"><b class="str-name">합격기본서 · 요약집</b><small class="str-sub" id="strBookSub">' + (broker ? '기본서 5권 1,213쪽 · 요약집 5권 561쪽' : '감정평가사 1차 교재 준비 중') + '</small></span>' +
         '<span class="str-go" aria-hidden="true">구성 보기 ›</span></button>' +
       '<button type="button" class="str str-mock" id="strBtnMock" data-str="mock" data-view="mock" aria-controls="dv-mock">' +
         '<span class="str-ico" aria-hidden="true">📝</span>' +
-        '<span class="str-tx"><b class="str-name">합격 실전모의고사 · 동영상</b><small class="str-sub" id="strMockSub">15개년 3,000문항 · 문제풀기 · 해설 영상 안내</small></span>' +
+        '<span class="str-tx"><b class="str-name">기출문제집 · 실전모의고사</b><small class="str-sub" id="strMockSub">기출 15회 · 모의고사 · 온라인 실시간 풀이</small></span>' +
         '<span class="str-go" aria-hidden="true">무료 체험 ›</span></button>' +
       '<button type="button" class="str str-paid" id="strBtnPaid" data-str="paid" data-view="paid" aria-controls="dv-paid">' +
         '<span class="str-ico" aria-hidden="true">💎</span>' +
@@ -3829,8 +3829,8 @@ function passTalkBannerHTML(){
    · ① 1차 입문 패스 39,000원 — 2027 시험일까지 · 1차 2과목
    · ② 2차 실전 프리미엄 69,000원 — 2027 시험일까지 · 2차 과목
    · ③ 1+2차 동차 올인원 89,000원 (추천 · 골드 테두리) — 1차+2차 108,000원 대비 19,000원 할인 + 친구 추천 양쪽 1만 원
-   · 기본 패스 구성(지금 바로 이용 가능) : 15개년 과목별 기출문제집 + 실시간 모의고사 · 과목별 모의고사 문제집 10회 + 실시간 모의고사 ·
-     합격기본서·요약집 쪽수 연동(해설 내 쪽수 표시·해당 페이지 이동)
+   · 기본 패스 구성(지금 바로 이용 가능 · 동영상 제외 6종) : 1. 기본서 · 2. 요약집 · 3. 기출문제집 · 4. 온라인 실시간 기출문제 풀이 ·
+     5. 모의고사 문제집 · 6. 온라인 실시간 모의고사 풀이 (기본서·요약집은 쪽수 연동 — 해설 내 쪽수 표시·해당 페이지 이동)
    · 별도 유료(기본 패스 미포함) : 예측시스템 2~5회(과목별 1회 40문항 무료 · 오픈 가격 안내 예정) · 기본서 동영상 강의 · 문제집 해설 동영상 ·
      법개정 적용 최종 봉투모의고사 · 시험 전 최종 3회 전국 실시간 모의고사  ※ 전자책(PDF)·종이책은 별도 판매
    · 1회 결제 · 자동결제 없음 / 입금 계좌: 신한은행 110-554-361994 (예금주 유옥) — [📋 계좌 복사] 원클릭 + 토스트 */
@@ -3852,12 +3852,15 @@ function paidPriceBannerHTML(){
   return '<section class="ppb" id="paidPriceBanner" aria-label="공인중개사 합격 캠퍼스 기본 유료 패스 가격표 — 1차 입문 39,000 · 2차 실전 69,000 · 1+2차 동차 올인원 89,000 — 신한은행 110-554-361994 예금주 유옥">' +
     '<div class="ppb-head"><span class="ppb-title"><span aria-hidden="true">💎</span> 공인중개사 합격 캠퍼스 유료 패스 <em>가격표</em></span><span class="ppb-tag">3가지 패스 · 1회 결제</span></div>' +
     '<div class="ppb-plans">' + cards + '</div>' +
-    '<div class="ppb-incl" id="paidBaseSet" aria-label="기본 유료 패스 핵심 구성 3가지">' +
-      '<div class="ppb-incl-h"><span aria-hidden="true">📦</span> 기본 유료 패스 핵심 구성 <em>3가지</em></div>' +
+    '<div class="ppb-incl" id="paidBaseSet" aria-label="기본 유료 패스 핵심 구성 6가지">' +
+      '<div class="ppb-incl-h"><span aria-hidden="true">📦</span> 기본 유료 패스 핵심 구성 <em>6가지</em></div>' +
       '<ol class="ppb-core">' +
-        '<li><b>15개년 과목별 기출문제집 + 실시간 모의고사</b><span>3,000문항 · OMR · 바로채점</span></li>' +
-        '<li><b>과목별 모의고사 문제집 + 실시간 모의고사</b><span>10회분</span></li>' +
-        '<li><b>합격기본서·요약집 쪽수 연동</b><span>해설 내 쪽수 표시 · 해당 페이지 이동 — 합격기본서 5권 1,213쪽 · 합격요약집 5권 561쪽 · 현재 쪽수 배지 매핑 1,294문항(부동산학개론 600 · 민법 694, 2차 3과목은 순차 확장) · 요약집 5권 쪽수 매핑 3,676항목 구축(무료 공개 기본서 PDF는 해당 쪽 바로 열기)</span></li>' +
+        '<li><b>기본서</b><span>합격기본서 5권 1,213쪽 · 해설 내 쪽수 표시 · 해당 페이지 이동 — 현재 쪽수 배지 매핑 1,294문항(부동산학개론 600 · 민법 694, 2차 3과목은 순차 확장)</span></li>' +
+        '<li><b>요약집</b><span>합격요약집 5권 561쪽 · 쪽수 매핑 3,676항목 구축(무료 공개 요약집 PDF 해당 쪽 바로 열기)</span></li>' +
+        '<li><b>기출문제집</b><span>15개년 과목별 기출 3,000문항</span></li>' +
+        '<li><b>온라인 실시간 기출문제 풀이</b><span>실시간 OMR · 바로채점 · 풀이시간</span></li>' +
+        '<li><b>모의고사 문제집</b><span>과목별 모의고사 10회분</span></li>' +
+        '<li><b>온라인 실시간 모의고사 풀이</b><span>실시간 OMR · 바로채점 · 수험생 실시간 모의고사</span></li>' +
       '</ol>' +
     '</div>' +
     '<div class="ppb-later" id="paidLaterSet" aria-label="별도 유료 · 별도 판매 · 추후 별도 유료 — 기본 패스 미포함">' +
