@@ -199,7 +199,7 @@
           { t: '2027 출제 예측 보드', h: './predict.html' } ],
         [ { t: '최종 봉투 모의고사 — 과목별 10회 완주', h: './mock.html' },
           { t: '고난도 10회 완주 · 합격 깃발', h: './mock2.html' },
-          { t: 'PASS 합격톡에서 합격 인증 보기', h: './talk.html' } ]
+          { t: '합격톡에서 합격 인증 보기', h: './talk.html' } ]
       ],
       sets: [
         { id: 'b1', label: '공인중개사 1차', subs: [
@@ -616,7 +616,7 @@
       '<p class="pr-note">※ 개인정보·실명 저장·전송 0건 · 현금화·경품 없음 · 링크만 공유됩니다.</p>' +
     '</section>' +
 
-    '<p class="pr-foot">🛣️ 나만의 합격길 — ' + esc(CFG.name) + ' · <a href="' + esc(CFG.hub) + '">🎮 공부 게임 허브</a> · <a href="./">← PASS 홈</a><br>모든 기록은 이 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다. 서버비·로그인 0원. 합격률·합격선 수치는 각 시행기관 공식 발표 기준입니다.</p>' +
+    '<p class="pr-foot">🛣️ 나만의 합격길 — ' + esc(CFG.name) + ' · <a href="' + esc(CFG.hub) + '">🎮 공부 게임 허브</a> · <a href="./">← 합격 캠퍼스 홈</a><br>모든 기록은 이 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다. 서버비·로그인 0원. 합격률·합격선 수치는 각 시행기관 공식 발표 기준입니다.</p>' +
 
     /* ---------- 관문 바텀시트 ---------- */
     '<div class="pr-sheet" id="prSheet" hidden role="dialog" aria-modal="true" aria-labelledby="prSheetTitle">' +
