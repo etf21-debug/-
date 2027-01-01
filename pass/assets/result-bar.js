@@ -1,13 +1,13 @@
 /*!
- * 기출 PASS — 채점·정답·해설 화면 상단 3종 순환 슬림 바 (2026-12-24)
+ * 공인중개사 합격 캠퍼스 — 채점·정답·해설 화면 상단 3종 순환 슬림 바 (2026-12-24)
  * ---------------------------------------------------------------------------
  * · index.html · units.html · mock.html · mock2.html 공용 (defer 로 불러옴)
  * · 문제를 풀기 전(홈·OMR 시험·보기 선택 전)에는 절대 노출하지 않는다.
  * · 채점 결과 / 정답·해설 / 오답노트 / 학습 완료 화면이 실제로 열렸을 때만
  *   기존 상단 고정 바 바로 아래에 1줄 슬림 바(position:sticky)로 나타난다.
  * · 3종 안내가 5초마다 자연스럽게 순환:
- *     ① 💳 공인중개사 PASS 유료 패스 안내 — 1차 29,000원 · 2차 79,000원 · 동차 89,000원 · 1회 결제 · 신한은행 110-554-361994 (유옥) [복사]
- *     ② 💬 혼자 공부 외로울 땐? — PASS 합격톡 입장 (6386) [입장 ›]
+ *     ① 💳 공인중개사 합격 캠퍼스 유료 패스 안내 — 1차 29,000원 · 2차 79,000원 · 동차 89,000원 · 1회 결제 · 신한은행 110-554-361994 (유옥) [복사]
+ *     ② 💬 혼자 공부 외로울 땐? — 합격톡 입장 (6386) [입장 ›]
  *     ③ 🏢 합격 후 실무 · 여수 소식 — 우미린 분양 · 장미앱 둘러보기 [보기 ›]
  * · 좌우 스와이프 · 점 터치로 직접 넘길 수 있고, alert/confirm/prompt 없음.
  * · 모든 DOM 은 createElement / textContent 로만 생성(XSS 안전).
@@ -20,8 +20,8 @@
   var ACCOUNT = '110-554-361994';
   var ROTATE_MS = 5000;
   var SLIDES = [
-    { icon: '💳', title: '공인중개사 PASS 유료 패스 안내', sub: '1차 29,000원 · 2차 79,000원 · 동차 89,000원 · 1회 결제', act: '복사', kind: 'copy' },
-    { icon: '💬', title: '혼자 공부 외로울 땐?', sub: 'PASS 합격톡 입장 (6386)', act: '입장 ›', kind: 'link', href: './talk.html', blank: false },
+    { icon: '💳', title: '공인중개사 합격 캠퍼스 유료 패스 안내', sub: '1차 29,000원 · 2차 79,000원 · 동차 89,000원 · 1회 결제', act: '복사', kind: 'copy' },
+    { icon: '💬', title: '혼자 공부 외로울 땐?', sub: '합격톡 입장 (6386)', act: '입장 ›', kind: 'link', href: './talk.html', blank: false },
     { icon: '🏢', title: '합격 후 실무 · 여수 소식', sub: '우미린 분양 · 장미앱 둘러보기', act: '보기 ›', kind: 'link', href: 'https://wangpro.kr/soje/?src=pass_res', blank: true }
   ];
 
@@ -66,7 +66,7 @@
     bar.className = 'pass-rb';
     bar.id = 'passResultBar';
     bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', '기출 PASS 채점 화면 안내 — 공인중개사 PASS 유료 구독 안내 · PASS 합격톡 · 우미린 분양');
+    bar.setAttribute('aria-label', '공인중개사 합격 캠퍼스 채점 화면 안내 — 공인중개사 합격 캠퍼스 유료 구독 안내 · 합격톡 · 우미린 분양');
 
     inner = document.createElement('div');
     inner.className = 'pass-rb-in';
@@ -166,7 +166,7 @@
       b.className = 'pass-rb-act';
       b.id = 'passRbCopy';
       b.textContent = sl.act;
-      b.setAttribute('aria-label', '신한은행 계좌번호 ' + ACCOUNT + ' 복사 — 공인중개사 PASS 유료 구독 안내 (예금주 유옥)');
+      b.setAttribute('aria-label', '신한은행 계좌번호 ' + ACCOUNT + ' 복사 — 공인중개사 합격 캠퍼스 유료 구독 안내 (예금주 유옥)');
       b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); copyAccount(b); });
       actWrap.appendChild(b);
     } else {
@@ -175,7 +175,7 @@
       a.href = sl.href;
       a.textContent = sl.act;
       if (sl.blank) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-      if (sl.href === './talk.html') a.setAttribute('aria-label', 'PASS 합격톡 입장 — 입장코드 6386');
+      if (sl.href === './talk.html') a.setAttribute('aria-label', '합격톡 입장 — 입장코드 6386');
       else a.setAttribute('aria-label', '우미린 분양 · 장미앱 둘러보기 — 새 창으로 열기');
       a.addEventListener('click', function () { pauseTimer(); setTimeout(resumeTimer, 400); });
       actWrap.appendChild(a);

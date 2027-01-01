@@ -155,7 +155,7 @@
 
   var TOTAL = QUESTIONS.length;      /* 10문항 × 10점 = 100점 */
   var TIME_LIMIT = 180;              /* 3분 */
-  var SRC_LINE = '출처: wangpro.kr · 투자자산운용사 무료 3분 실력 진단기 (금융자격증 PASS)';
+  var SRC_LINE = '출처: wangpro.kr · 투자자산운용사 무료 3분 실력 진단기 (금융자격증4종 합격 캠퍼스)';
   var VIDEOS = {
     1: { title: '요약 1강', id: 'W4wcY8Zkz2s', sub: '금융상품 4유형·집합투자기구 6종 — 금융상품 및 세제 UNIT 01~02 · 11:58' },
     2: { title: '요약 2강', id: 'aRQSXuQ26Eo', sub: '집합투자기구의 기관·기준가격·환매·보수 — 금융상품 및 세제 UNIT 03 · 11:57' }

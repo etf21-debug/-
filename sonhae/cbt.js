@@ -19,7 +19,7 @@
   const CUTOFF = 40;
   const AVG_CUT = 60;
   const MIN_PER_Q = 1.2; /* 90분 ÷ 75문항 */
-  const DEFAULT_TITLE = '손해평가사 1차 온라인 CBT 시험장 — 공식 기출 900 · 실전 모의고사 1,500 · 90분 · 과락 판정 | 기출 PASS 손해평가사';
+  const DEFAULT_TITLE = '손해평가사 1차 온라인 CBT 시험장 — 공식 기출 900 · 실전 모의고사 1,500 · 90분 · 과락 판정 | 손해평가사 합격 캠퍼스';
   const SCREEN_ID = { setup: '#screenSetup', exam: '#screenExam', result: '#screenResult', notes: '#screenNotes' };
 
   const $ = (s, r = document) => r.querySelector(s);

@@ -1,5 +1,5 @@
 /*!
- * 기출 PASS 공통 — 시험 결과 상세보고서 · 유료 심층 분석보고서 (score-report.js)
+ * 공인중개사 합격 캠퍼스 공통 — 시험 결과 상세보고서 · 유료 심층 분석보고서 (score-report.js)
  * 2026-12-26 · wangpro.kr/pass/assets/score-report.js
  * ---------------------------------------------------------------------------
  * · 1호 적용: pass/mock.html · pass/mock2.html (실전모의고사 성적표)
@@ -636,7 +636,7 @@
 
     h += '<div class="sr-sec"><div class="sr-sec-t">④ 소요 시간 · 과목별 페이스 요약<small>실전 OMR 타이머 실측</small></div>' + renderPaceSection(M, false) + '</div>';
 
-    h += '<div class="sr-foot">※ 모든 정답률·난이도·소요 시간은 이번 회차에서 실제로 저장된 응답·타이머 기록으로만 계산했습니다. 데이터가 없는 항목은 추정하지 않고 표시하지 않습니다. · 왕교수 공인중개사 기출 PASS (wangpro.kr/pass)</div>';
+    h += '<div class="sr-foot">※ 모든 정답률·난이도·소요 시간은 이번 회차에서 실제로 저장된 응답·타이머 기록으로만 계산했습니다. 데이터가 없는 항목은 추정하지 않고 표시하지 않습니다. · 왕교수 공인중개사 합격 캠퍼스 (wangpro.kr/pass)</div>';
     h += '</section>';
     return h;
   }
@@ -724,7 +724,7 @@
       '<p class="sr-modal-p">① 아래 계좌로 입금 → ② 입금자명·상품을 안내 채널로 보내기 → ③ 확인 후 <b>수강 코드(CP-XXXX-XXXX)</b> 안내 → ④ 아래에 코드를 넣으면 이 브라우저에서 심층 분석보고서가 열립니다.</p>' +
       '<div class="sr-acctbox"><span class="sr-bank">' + esc(BANK) + '</span><b class="sr-num">' + esc(ACCOUNT_NO) + '</b><span class="sr-holder">' + esc(ACCOUNT_HOLDER) + '</span>' +
       '<button type="button" class="sr-copy" data-sr-act="copy-account" data-copy="1">📋 복사</button></div>' +
-      '<p class="sr-modal-note">공인중개사 PASS 유료 패스 · 1차 입문 29,000원 · 2차 실전 79,000원 · 1+2차 동차 올인원 89,000원 — 2027 시험일까지 · 1회 결제 · 자동결제 없음</p>' +
+      '<p class="sr-modal-note">공인중개사 합격 캠퍼스 유료 패스 · 1차 입문 29,000원 · 2차 실전 79,000원 · 1+2차 동차 올인원 89,000원 — 2027 시험일까지 · 1회 결제 · 자동결제 없음</p>' +
       '<label class="sr-lab" for="srCodeInput">수강 코드</label>' +
       '<div class="sr-inrow"><input type="text" class="sr-inp" id="srCodeInput" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CP-XXXX-XXXX" aria-label="수강 코드 입력">' +
       '<button type="button" class="sr-btn gold sm" data-sr-act="apply-code">🔓 유료 콘텐츠 열기</button></div>' +

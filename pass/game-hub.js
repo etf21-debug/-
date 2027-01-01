@@ -1,5 +1,5 @@
 /*!
- * 🎮 공인중개사 PASS — 학습 게임 허브 (wangpro.kr/pass/game-hub.html · 2026-12-29)
+ * 🎮 공인중개사 합격 캠퍼스 — 학습 게임 허브 (wangpro.kr/pass/game-hub.html · 2026-12-29)
  * ---------------------------------------------------------------------------
  * kofia/game-hub.js 기준 원본 복제 — 「공부 게임 3종 세트」
  *   ① 🔥 연속 출석 + 🛡️ 얼음 방패  · ② ⚔️ 오답 보스전  · ③ ⚡ 60초 타임어택
@@ -535,7 +535,7 @@
 
   /* ================= ⚔️ 스터디 오답 보스전 도전장 + 📋 오답 전체 복사 (2026-12-30) ================= */
   var CH_MIN = 3, CH_MAX = 15, CH_SAMPLE = 5, CH_NICK_DEF = '스터디원';
-  var CH_APP = '공인중개사 PASS';
+  var CH_APP = '공인중개사 합격 캠퍼스';
   var CH_URL = 'https://wangpro.kr/pass/game-hub.html';
   var challenge = null;   // 지금 풀고 있는 도전장 {ids, qs, from, target}
   var chQuiz = null;      // 진행 중인 도전장/내 점수 매기기/오답 다시 풀기 퀴즈
@@ -1391,7 +1391,7 @@
     var s = speed;
     var w = loadP100();
     var lines = [];
-    lines.push('⚡ 60초 타임어택 — 공인중개사 PASS');
+    lines.push('⚡ 60초 타임어택 — 공인중개사 합격 캠퍼스');
     lines.push('');
     lines.push('점수 ' + s.score + '점 · 정답 ' + s.correct + ' / ' + s.answered + ' · 최고 콤보 ' + s.maxCombo + '연속');
     lines.push('🏆 내 BEST SCORE ' + state.bestSpeed + '점');

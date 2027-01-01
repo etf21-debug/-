@@ -1,5 +1,5 @@
 /* =====================================================================
-   금융자격증 PASS — wangpro.kr/kofia/ app.js (2026-12-26)
+   금융자격증4종 합격 캠퍼스 — wangpro.kr/kofia/ app.js (2026-12-26)
    · 4종 자격시험 탭 · D-DAY 목표 · 무료 암기노트 400선(과목당 100선 · 요약집 쪽수 표기 · 100% 자체 작성)
    · 과목별 정답률·약점 진단 · 2027 예측 보드(가상 포인트 1,000 P)
    · 유료 구독 수강 코드(KF-XXXX-XXXX) 잠금 · 관리자 모드(공용 PIN 해시)
@@ -83,7 +83,7 @@
   var CERT = {
     fund: {
       key: 'fund', full: '펀드', icon: '💰',
-      h1: '펀드 <span>PASS</span>',
+      h1: '펀드 <span>합격 캠퍼스</span>',
       sub: '펀드투자권유대행인 · 펀드투자권유자문인력',
       lead: '펀드투자권유대행인·펀드투자권유자문인력 <b>2종 시험</b>을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 15,447명 · 합격률 34.7%)와 시험 구조, <b>펀드 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제동형 적중 예상 100선</b>까지 무료로 집중 학습하세요.',
       expLabel: '펀드 응시', expVal: '15,447명', expSub: '2025 PQI 합산',
@@ -94,7 +94,7 @@
     },
     sec: {
       key: 'sec', full: '증권', icon: '📈',
-      h1: '증권 <span>PASS</span>',
+      h1: '증권 <span>합격 캠퍼스</span>',
       sub: '증권투자권유대행인 · 증권투자권유자문인력',
       lead: '증권투자권유대행인·증권투자권유자문인력 <b>2종 시험</b>을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 7,845명 · 합격률 38.0%)와 시험 구조, <b>증권 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제동형 적중 예상 100선</b>까지 무료로 집중 학습하세요.',
       expLabel: '증권 응시', expVal: '7,845명', expSub: '2025 PQI 합산',
@@ -105,7 +105,7 @@
     },
     der: {
       key: 'der', full: '파생', icon: '⚡',
-      h1: '파생 <span>PASS</span>',
+      h1: '파생 <span>합격 캠퍼스</span>',
       sub: '파생상품투자권유자문인력 · 100문항 · 120분 · 70점 합격',
       lead: '파생상품투자권유자문인력 시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 9,725명 · 합격률 33.7%)와 시험 구조, <b>파생 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제동형 적중 예상 100선</b>까지 무료로 집중 학습하세요.',
       expLabel: '파생 응시', expVal: '9,725명', expSub: '2025 PQI 합산',
@@ -116,7 +116,7 @@
     },
     cim: {
       key: 'cim', full: '투자자산운용사', icon: '🏆',
-      h1: '투자자산운용사 <span>PASS</span>',
+      h1: '투자자산운용사 <span>합격 캠퍼스</span>',
       sub: '투자자산운용사 · 100문항 · 120분 · 70점 합격',
       lead: '투자자산운용사 시험을 한 곳에서. <span class="gold">2025 PQI 공식 통계</span>(응시 32,297명 · 합격률 36.4%)와 시험 구조, <b>투자자산운용사 금융용어 250용어 터치 카드</b>, <b>100% 자체 제작 무료 암기노트 100선(쪽수 표기)</b>, <b>2027 출제동형 적중 예상 100선</b>까지 무료로 집중 학습하세요.',
       expLabel: '투자자산운용사 응시', expVal: '32,297명', expSub: '2025 PQI 합산',
@@ -1660,14 +1660,14 @@
      ===================================================================== */
   function groupInqText() {
     return [
-      '[금융자격증 PASS] 금융권 지점·연수팀 단체(10인+) 수강 문의',
+      '[금융자격증4종 합격 캠퍼스] 금융권 지점·연수팀 단체(10인+) 수강 문의',
       '· 기관/지점명 : ',
       '· 담당자 : ',
       '· 응시 인원(10인 이상) : ',
       '· 준비 자격 : (예: 펀드투자권유대행인 · 증권투자권유자문인력 · 투자자산운용사)',
       '· 희망 시작일 : ',
       '',
-      '안녕하세요. 금융자격증 PASS 단체(10인+) 패키지를 문의드립니다.',
+      '안녕하세요. 금융자격증4종 합격 캠퍼스 단체(10인+) 패키지를 문의드립니다.',
       '· 구성 : 15회/20회 모의고사 · 3과목 요약집 · 전용 코드 일괄 발급 · 웹앱 맞춤 견적',
       '· 연락처 : 061-684-2220 · etf21@naver.com'
     ].join('\n');
@@ -2053,7 +2053,7 @@
 
   function guideText(cd) {
     var lines = [];
-    lines.push('[금융자격증 PASS] 유료 콘텐츠 수강 코드 안내');
+    lines.push('[금융자격증4종 합격 캠퍼스] 유료 콘텐츠 수강 코드 안내');
     lines.push('');
     lines.push('· 수강 코드 : ' + cd.code);
     if (cd.productLabel) lines.push('· 상품 : ' + cd.productLabel);
@@ -2346,7 +2346,7 @@
     if ($('kofiaAdmPinOv')) $('kofiaAdmPinOv').addEventListener('click', function (e) { if (e.target === $('kofiaAdmPinOv')) closePin(); });
     if ($('kofiaAdmOv')) $('kofiaAdmOv').addEventListener('click', function (e) { if (e.target === $('kofiaAdmOv')) closePanel(); });
 
-    /* 2026-12-27 — 푸터 저작권 문구(금융자격증 PASS · wangpro.kr/kofia/) 5회 연속 탭(2.5초 이내) → 관리자 PIN 모달 (화면 노출 버튼 0) */
+    /* 2026-12-27 — 푸터 저작권 문구(금융자격증4종 합격 캠퍼스 · wangpro.kr/kofia/) 5회 연속 탭(2.5초 이내) → 관리자 PIN 모달 (화면 노출 버튼 0) */
     var copyTaps = [], COPY_TAP_NEED = 5, COPY_TAP_MS = 2500;
     document.addEventListener('click', function (e) {
       var tc = e.target && e.target.closest ? e.target.closest('.foot-copy') : null;
@@ -2407,7 +2407,7 @@
      ===================================================================== */
   function paidConfirmText() {
     return [
-      '[금융자격증 PASS] 입금 확인 요청',
+      '[금융자격증4종 합격 캠퍼스] 입금 확인 요청',
       '· 상품 : (예: 단과 시즌권 49,000원 · 3종 통합 시즌권 99,000원 · 전 4종 올인원 시즌권 149,000원)',
       '· 입금자명 : (수험생 본인 이름)',
       '· 입금일 : ' + kstToday(),
@@ -2420,7 +2420,7 @@
   /* 🤝 친구 추천 양쪽 1만 원 — 카톡으로 보낼 추천 문구 (링크만 깔끔히 · 연락처 없음) */
   function referralCopyText() {
     return [
-      '[금융자격증 PASS] 🤝 친구 추천 이벤트 — 양쪽 1만 원!',
+      '[금융자격증4종 합격 캠퍼스] 🤝 친구 추천 이벤트 — 양쪽 1만 원!',
       '펀드·증권·파생·투자자산운용사 — 합격 시리즈로 한 번에!',
       '',
       '🎟️ 단과·통합·올인원 시즌권(49,000원 이상) 결제 시',
@@ -2437,7 +2437,7 @@
   /* 🔥 D-14 봉투 모의고사 3회 · 1+1 — 스터디 1+1 초대 문구 (링크만 · 개인번호 없음) */
   function liveMockCopyText() {
     return [
-      '[금융자격증 PASS] 🔥 D-14 봉투 모의고사 3회 — 1+1 같이 풀기!',
+      '[금융자격증4종 합격 캠퍼스] 🔥 D-14 봉투 모의고사 3회 — 1+1 같이 풀기!',
       '펀드·증권·파생·투자자산운용사 시험 2주 전, 전국 온라인 실시간 봉투 모의고사 3회',
       '',
       '· 혼자 19,000원 → 친구랑 둘이 1+1 = 19,000원 (인당 9,500원!)',
@@ -2608,7 +2608,7 @@
       if (scopeT) { scopeT.hidden = false; scopeT.textContent = '🔒 ' + c.full + ' 전용 · 250용어'; }
       if (scopeB) { scopeB.hidden = false; scopeB.textContent = '🔒 ' + c.full + ' 전용 · 100문항'; }
       if ($('mockStripTxt')) $('mockStripTxt').innerHTML = MOCK_STRIP[c.key] || MOCK_STRIP.all;
-      document.title = c.full + ' PASS — 금융자격증 PASS | 합격 시리즈 · AI 스마트';
+      document.title = c.full + ' — 금융자격증4종 합격 캠퍼스 | 합격 시리즈 · AI 스마트';
     } else {
       if ($('examTabsTitle')) $('examTabsTitle').innerHTML = d.examTitle;
       if ($('termsTitle')) $('termsTitle').innerHTML = d.termsTitle;

@@ -63,7 +63,7 @@
   /* ================= 4대 앱 설정 ================= */
   var APPS = {
     kofia: {
-      name: '금융자격증 PASS',
+      name: '금융자격증4종 합격 캠퍼스',
       sub: '펀드·증권·파생·투자자산운용사 4종',
       shareUrl: 'https://wangpro.kr/kofia/roadmap.html',
       hub: './game-hub.html',
@@ -116,7 +116,7 @@
       honest: '점수는 이 브라우저에 내가 기록한 모의 점수, 합격률은 실제 시험 응시자 대비 합격 비율입니다. 단위가 달라 단순 비교는 참고용입니다.'
     },
     sonhae: {
-      name: '손해평가사 PASS',
+      name: '손해평가사 합격 캠퍼스',
       sub: '1차 객관식 75문항 · 2차 주관식',
       shareUrl: 'https://wangpro.kr/sonhae/roadmap.html',
       hub: './game-hub.html',
@@ -172,7 +172,7 @@
       honest: '점수는 이 브라우저에 내가 기록한 모의 점수, 합격률은 실제 시험 응시자 대비 합격 비율입니다. 단위가 달라 단순 비교는 참고용입니다.'
     },
     pass: {
-      name: '공인중개사·감정평가사 PASS',
+      name: '공인중개사·감정평가사 합격 캠퍼스',
       sub: '공인중개사 15개년 3,000문항 · 감정평가사 1차',
       shareUrl: 'https://wangpro.kr/pass/roadmap.html',
       hub: './game-hub.html',
@@ -239,7 +239,7 @@
       honest: '점수는 이 브라우저에 내가 기록한 모의 점수, 합격률은 실제 시험 응시자 대비 합격 비율입니다. 단위가 달라 단순 비교는 참고용입니다.'
     },
     gosi7: {
-      name: '공무원 PASS',
+      name: '공무원 합격 캠퍼스',
       sub: '7급 행정직 · 국회 8급',
       shareUrl: 'https://wangpro.kr/gosi7/roadmap.html',
       hub: './game-hub.html',

@@ -1,5 +1,5 @@
 /*!
- * 기출 PASS · 손해평가사 — wangpro.kr/sonhae/ (2026-12-25)
+ * 손해평가사 합격 캠퍼스 — wangpro.kr/sonhae/ (2026-12-25)
  * 매일 1서술형 챌린지(D-232) · 유료 구독 전환 (상단 가격표 배너 · 신한은행 110-554-361994 유옥)
  * · 2차 서술형 3문항(drills.json) · 15분 타이머 · 당일 인증코드 · 답안 localStorage 자동 저장
  * · 키워드 자가 채점 루브릭 · 참고 답안 토글 · Streak · 복붙/탭 이탈/초고속 제출 감지
@@ -807,7 +807,7 @@
   /* ---------- 📨 입금 확인 문구 복사 ---------- */
   function copyPaidConfirm() {
     var btn = $('paidConfirmCopy');
-    var text = '[손해평가사 PASS 유료 구독 입금 확인]\n· 구독 상품: \n· 입금자명: \n· 입금일: \n· 수험생 이름: ';
+    var text = '[손해평가사 합격 캠퍼스 유료 구독 입금 확인]\n· 구독 상품: \n· 입금자명: \n· 입금일: \n· 수험생 이름: ';
     var done = function (ok) {
       if (ok && btn) {
         btn.textContent = '✅ 복사 완료!';
@@ -1463,7 +1463,7 @@
   /* 🤝 친구 추천 양쪽 1만 원 — 카톡으로 보낼 추천 문구 (링크만 · 개인번호 없음) */
   function referralCopyText() {
     return [
-      '[손해평가사 PASS] 🤝 친구 추천 이벤트 — 양쪽 1만 원!',
+      '[손해평가사 합격 캠퍼스] 🤝 친구 추천 이벤트 — 양쪽 1만 원!',
       '손해평가사 2차 합격요약집 · 실전모의고사 20회 400 · 상품별 암기 흐름도!',
       '',
       '🎟️ 1+2차 동차 올인원(159,000원) 결제 시 — 1차 + 2차 전부 + 친구 추천 양쪽 1만 원',
@@ -1648,7 +1648,7 @@
   }
 })();
 
-/* ===== 🔑 손해평가사 PASS 관리자 모드 (SONHAEADM) — 고객관리 · 유료 콘텐츠 열기/수강 코드 =====
+/* ===== 🔑 손해평가사 합격 캠퍼스 관리자 모드 (SONHAEADM) — 고객관리 · 유료 콘텐츠 열기/수강 코드 =====
    · PIN : /umilynn/ · /soje/ 관리자 모드와 같은 소금·해시 재사용 (평문 PIN 0 · 새 비밀번호 0)
    · 저장 : 브라우저 localStorage 전용 (sonhae.admin.customers.v1 · sonhae.admin.codes.v1 · sonhae.paid.unlock.v1)
    · 외부 전송 0 · 실제 고객 개인정보 · 시트 ID/URL 하드코딩 0 */
@@ -1936,7 +1936,7 @@
 
   function guideText(cd){
     var lines = [];
-    lines.push("[손해평가사 PASS] 유료 콘텐츠 수강 코드 안내");
+    lines.push("[손해평가사 합격 캠퍼스] 유료 콘텐츠 수강 코드 안내");
     lines.push("");
     lines.push("· 수강 코드 : " + cd.code);
     if (cd.productLabel) lines.push("· 상품 : " + cd.productLabel);

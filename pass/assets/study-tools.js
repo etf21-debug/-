@@ -1,5 +1,5 @@
 /* ============================================================================
-   기출 PASS — ⚙️ 풀이 설정 · 🎯 맞춤 출제 · 🔎 검색 · 📝 메모 · 🌙 다크 (2026-12-24)
+   공인중개사 합격 캠퍼스 — ⚙️ 풀이 설정 · 🎯 맞춤 출제 · 🔎 검색 · 📝 메모 · 🌙 다크 (2026-12-24)
    ---------------------------------------------------------------------------
    공용 모듈: index.html · units.html · mock.html · mock2.html
      <link rel="stylesheet" href="assets/study-tools.css?v=studytools1224">
@@ -282,7 +282,7 @@
     d.className = 'pst-dock' + (SET.mini ? ' mini' : '');
     d.id = 'pstDock';
     d.setAttribute('role', 'toolbar');
-    d.setAttribute('aria-label', '기출 PASS 학습 도구 — 풀이 설정·검색·맞춤 출제·메모·다크');
+    d.setAttribute('aria-label', '공인중개사 합격 캠퍼스 학습 도구 — 풀이 설정·검색·맞춤 출제·메모·다크');
     d.innerHTML =
       '<button type="button" class="pst-dock-btn toggle" data-pst-dock="mini" aria-label="학습 도구 접기·펼치기">🧰</button>' +
       '<button type="button" class="pst-dock-btn" data-pst-dock="settings" aria-label="풀이 설정 7종"><span>⚙️</span><small>설정</small></button>' +

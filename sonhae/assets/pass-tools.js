@@ -1,5 +1,5 @@
 /* ============================================================================
-   손해평가사 PASS — 🧰 수험생 5대 도구 (2026-12-26 · ?v=shtools1226a)
+   손해평가사 합격 캠퍼스 — 🧰 수험생 5대 도구 (2026-12-26 · ?v=shtools1226a)
    ---------------------------------------------------------------------------
    공용 모듈: index.html · cbt.html  (한 쌍: assets/pass-tools.css)
      <link rel="stylesheet" href="assets/pass-tools.css?v=shtools1226a">
@@ -437,7 +437,7 @@
       '<div class="sh-sheet" role="dialog" aria-modal="true" aria-labelledby="shSheetTitle">' +
         '<div class="sh-head">' +
           '<button type="button" class="sh-head-x" data-sh-close="1" aria-label="닫기">✕</button>' +
-          '<div class="sh-kicker" id="shKicker">🧰 수험생 도구 · 손해평가사 PASS</div>' +
+          '<div class="sh-kicker" id="shKicker">🧰 수험생 도구 · 손해평가사 합격 캠퍼스</div>' +
           '<h2 class="sh-title" id="shSheetTitle"></h2>' +
           '<p class="sh-sub" id="shSheetSub"></p>' +
           '<div class="sh-tabs" id="shTabs" role="tablist" aria-label="수험생 도구 탭">' +
