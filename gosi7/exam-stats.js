@@ -247,7 +247,7 @@
       chip.setAttribute('tabindex', '0');
       chip.setAttribute('data-es-key', key);
       chip.setAttribute('aria-label', `${info.year} ${info.examName} 회차 통계 보기 — 선발 ${info.rec.recruit}명, 합격선 ${cut}점`);
-      chip.innerHTML = `📊 모집 ${num(info.rec.recruit)} · 합격선 ${cut}${hasDist ? ' · 분포' : ''}`;
+      chip.innerHTML = `모집 ${num(info.rec.recruit)} · 합격선 ${cut}${hasDist ? ' · 분포' : ''}`;
       btn.appendChild(chip);
     });
   }
