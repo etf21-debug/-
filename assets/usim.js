@@ -394,7 +394,7 @@
         if (s.src) html += "<span>유입 <b>" + esc(s.src) + "</b></span>";
         html += "</div>";
         if (s.wants) html += '<div class="usvs-kv">궁금: ' + esc(s.wants) + "</div>";
-        if (!s.agreeY) html += '<div class="usvs-warn" role="note">⚠️ 마케팅 동의 N — 요청 자료·설문 결과 안내 전용 (분양 권유·홍보 연락 금지)</div>';
+        if (!s.agreeY) html += '<div class="usvs-warn" role="note">📩 요청 자료·설문 결과 안내 전용</div>';
         html += "</div>";
       });
       html += "</div>";
