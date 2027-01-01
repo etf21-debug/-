@@ -3,6 +3,7 @@
  * · 5과목 × 5회 × 40문항 = 1,000문항 (감평 1차 교차 핵심 125문항 포함)
  * · 데이터: pass/predict5-data-<subject>.js → window.PASS_PREDICT5_STORE[subject] (과목별 지연 로드)
  * · 저장: 이 브라우저 localStorage 'pass.predict5.v1' 만 — 서버 전송 0 · 외부 API 0
+ * · 유료 잠금(2027-01-01): 과목별 제1회(40문항) 무료 · 제2~5회(160문항) 유료 패스 회원 전용(🔒 유료 → 안내 모달 · 수강 코드 열림 상태는 pass.paid.unlock.v1)
  * · 기능: 과목 탭 → 제1~5회 → 즉시 응시(5지선다) → 제출·즉시 채점 → 합격선 60점 대비 참고 예측 점수
  *         · 단원별 정답률 · 약점 단원 분석 · 오답노트 · 오답만 다시 풀기 · 기본서 쪽수 배지
  * · 2026-12-31 신설
@@ -26,6 +27,36 @@
   var PASS_LINE = 60;
   var CUT_LINE = 40;
   var PER_ROUND = 40;
+
+  /* ───────── 🔒 유료 잠금 (2027-01-01 빨간 펜) — 과목별 제1회(40문항) 무료 · 제2~5회(160문항) 유료 패스 회원 전용 ─────────
+     · 잠금 해제 = 합격 캠퍼스 홈의 🔓 수강 코드(CP-XXXX-XXXX) 입력 상태(pass.paid.unlock.v1 · 같은 도메인 localStorage)를 그대로 따릅니다.
+     · 상품 범위 : p1(1차 입문 패스) = 1차 2과목 · p2(2차 실전 프리미엄) = 2차 3과목 · all(1+2차 동차 올인원) = 전 과목 */
+  var FREE_ROUND = 1;
+  var UNLOCK_KEY = 'pass.paid.unlock.v1';
+  function readUnlock() {
+    try {
+      var raw = localStorage.getItem(UNLOCK_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.on) return null;
+      if (o.until && String(o.until) < todayStr()) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function unlockParts() {
+    var u = readUnlock();
+    if (!u) return { '1': false, '2': false };
+    var pid = String(u.productId || '');
+    if (pid === 'all' || u.source === 'admin') return { '1': true, '2': true };
+    if (pid === 'p1') return { '1': true, '2': false };
+    if (pid === 'p2') return { '1': false, '2': true };
+    return { '1': false, '2': false };
+  }
+  function subjectPart(id) { return (id === 'realty' || id === 'civil') ? '1' : '2'; }
+  function isRoundLocked(sub, r) {
+    if (Number(r) <= FREE_ROUND) return false;
+    return !unlockParts()[subjectPart(sub)];
+  }
 
   var STORE = window.PASS_PREDICT5_STORE || (window.PASS_PREDICT5_STORE = {});
   var loadingCbs = {};
@@ -135,7 +166,7 @@
       h += '<button type="button" role="tab" class="p5-tab' + (on ? ' is-on' : '') + '" id="tab-' + s.id + '" data-tab="' + s.id + '" aria-selected="' + (on ? 'true' : 'false') + '">' +
         '<span class="t-n">' + s.num + ' ' + esc(s.exam) + '</span>' +
         '<span class="t-nm">' + (st.done ? '<span class="t-dot" aria-hidden="true"></span>' : '') + esc(s.short) + '</span>' +
-        '<span class="t-ct">5회 × 40 · 200문항' + (st.done ? ' · ' + st.done + '회 완료' : '') + '</span>' +
+        '<span class="t-ct">1회 무료 · 2~5회 유료' + (st.done ? ' · ' + st.done + '회 완료' : '') + '</span>' +
         '</button>';
     });
     $('subjectTabs').innerHTML = h;
@@ -175,7 +206,7 @@
     h += '<div class="p5-subj-head">' +
       '<span class="p5-subj-ic" aria-hidden="true">' + s.icon + '</span>' +
       '<div class="p5-subj-title"><h2>' + s.num + ' ' + esc(data.meta.name) + '</h2>' +
-      '<p>' + esc(data.meta.exam) + ' · 과목별 5회 × 40문항 = <b>200문항</b> · 5지선다</p></div>' +
+      '<p>' + esc(data.meta.exam) + ' · 과목별 5회 × 40문항 = <b>200문항</b> · 5지선다 · <b>1회 무료 · 2~5회 유료</b></p></div>' +
       '</div>';
     h += '<p class="p5-gampyeong">🎓 <b>감평 1차 교차 핵심</b> — ' + esc(data.meta.gampyeong) + '</p>';
     if (data.meta.scope && data.meta.scope.length) {
@@ -185,16 +216,23 @@
       });
       h += '</ul>';
     }
-    h += '<div class="p5-grid" role="group" aria-label="' + esc(s.short) + ' 회차 선택 — 제1회~제5회 각 40문항">';
+    if (unlockParts()[subjectPart(sub)]) {
+      h += '<p class="p5-unlock-on">🔓 유료 패스 열림 — 이 과목 제1~5회(200문항) 모두 응시할 수 있습니다.</p>';
+    }
+    h += '<div class="p5-grid" role="group" aria-label="' + esc(s.short) + ' 회차 선택 — 제1회 무료, 제2~5회 유료">';
     data.rounds.forEach(function (ro) {
-      var st = roundStatus(sub, ro.round, data);
-      h += '<button type="button" class="p5-round ' + st.cls + '" data-act="open-round" data-sub="' + sub + '" data-round="' + ro.round + '" aria-label="' + esc(s.short) + ' 제' + ro.round + '회 40문항 응시">' +
-        '<span class="r-top"><span class="r-t">제' + ro.round + '회</span><span class="r-q">40문항</span></span>' +
+      var locked = isRoundLocked(sub, ro.round);
+      var st = locked ? { cls: 'is-locked', html: '<span class="r-st">유료 패스 회원 전용 — 눌러서 안내 보기</span>' } : roundStatus(sub, ro.round, data);
+      var badge = locked
+        ? '<span class="r-lock">🔒 유료</span>'
+        : ('<span class="r-badges"><span class="r-q">40문항</span>' + (ro.round === FREE_ROUND ? '<span class="r-free">무료</span>' : '') + '</span>');
+      h += '<button type="button" class="p5-round ' + st.cls + '" data-act="open-round" data-sub="' + sub + '" data-round="' + ro.round + '" data-locked="' + (locked ? '1' : '0') + '" aria-label="' + esc(s.short) + ' 제' + ro.round + '회 40문항' + (locked ? ' — 🔒 유료 패스 회원 전용, 눌러서 안내 보기' : ' 무료 응시') + '">' +
+        '<span class="r-top"><span class="r-t">제' + ro.round + '회</span>' + badge + '</span>' +
         st.html +
         '</button>';
     });
     h += '</div>';
-    h += '<p class="p5-grid-note">회차를 누르면 즉시 응시 화면이 열립니다 · 제출하면 바로 채점 · 합격선 60점 대비 참고 예측 점수 · 단원별 정답률 · 약점 단원 분석 · 오답노트 · 감평 1차 교차 ' + data.summary.apprCount + '문항 수록</p>';
+    h += '<p class="p5-grid-note"><b>제1회 40문항은 무료</b>로 바로 응시 · <b>제2~5회 160문항은 유료 패스 회원 전용</b>(누르면 안내) · 제출하면 바로 채점 · 합격선 60점 대비 참고 예측 점수 · 단원별 정답률 · 약점 단원 분석 · 오답노트 · 감평 1차 교차 ' + data.summary.apprCount + '문항 수록</p>';
     if (wrongTotal > 0) {
       h += '<div style="margin-top:8px"><button type="button" class="p5-btn" id="openNoteBtn" data-act="open-note" data-sub="' + sub + '">📕 내 오답노트 모아보기 (' + wrongTotal + '문항)</button></div>';
     }
@@ -211,7 +249,7 @@
     var avg = totalDone ? Math.round(sum / totalDone * 10) / 10 : 0;
     $('overallPanel').innerHTML = '<h3>📊 내 학습 현황 — 완료 ' + totalDone + '/25회' + (totalDone ? ' · 평균 ' + avg + '점' : '') + '</h3>' +
       '<div class="p5-prog-row">' + chips + '</div>' +
-      '<p class="p5-grid-note">응시 기록은 이 브라우저(localStorage)에만 저장됩니다 · 외부 전송 0</p>';
+      '<p class="p5-grid-note">과목별 제1회 40문항 무료 · 제2~5회 유료 패스 · 응시 기록은 이 브라우저(localStorage)에만 저장됩니다 · 외부 전송 0</p>';
   }
 
   function setActive(id) {
@@ -588,6 +626,40 @@
   }
   function closeNote() { $('noteModal').hidden = true; }
 
+  /* ───────── 🔒 유료 잠금 안내 모달 (제2~5회 클릭 시) ───────── */
+  function openLockModal(sub, round) {
+    var m = $('lockModal'); if (!m) return;
+    var s = SMAP[sub];
+    var tt = $('lockTitle');
+    if (tt) tt.textContent = '🔒 ' + (s ? s.num + ' ' + s.short + ' · ' : '') + '제' + round + '회 40문항 — 유료 패스 회원 전용';
+    var rt = $('lockRoundTxt'); if (rt) rt.textContent = '제' + round + '회(40문항)';
+    m.hidden = false;
+    try { var b = $('lockClose'); if (b) b.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeLockModal() { var m = $('lockModal'); if (m) m.hidden = true; }
+  function fallbackCopy(text, cb) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      document.execCommand('copy'); document.body.removeChild(ta); cb();
+    } catch (e) { toast('계좌번호를 길게 눌러 복사해 주세요 : ' + text); }
+  }
+  function copyAccount(btn) {
+    var num = '110-554-361994';
+    function done() {
+      if (!btn) return;
+      var o = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', o);
+      btn.textContent = '✅ 복사됨';
+      toast('📋 신한은행 110-554-361994 (예금주 유옥) 계좌번호를 복사했어요!');
+      setTimeout(function () { if (btn) btn.textContent = o; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(done).catch(function () { fallbackCopy(num, done); });
+    } else fallbackCopy(num, done);
+  }
+
   /* ───────── 클릭 위임 ───────── */
   function onClick(e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-act],[data-tab]') : null;
@@ -595,7 +667,11 @@
     var tab = t.getAttribute('data-tab');
     if (tab) { setActive(tab); return; }
     var act = t.getAttribute('data-act');
-    if (act === 'open-round') { openRound(t.getAttribute('data-sub'), Number(t.getAttribute('data-round'))); }
+    if (act === 'open-round') {
+      var os = t.getAttribute('data-sub'), or = Number(t.getAttribute('data-round'));
+      if (isRoundLocked(os, or)) { openLockModal(os, or); return; }
+      openRound(os, or);
+    }
     else if (act === 'pick') {
       var card = t.closest('.q5');
       if (!card) return;
@@ -626,7 +702,15 @@
     $('examBack').addEventListener('click', showHome);
     $('noteClose').addEventListener('click', closeNote);
     $('noteModal').addEventListener('click', function (e) { if (e.target === $('noteModal')) closeNote(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('noteModal').hidden) closeNote(); });
+    if ($('lockClose')) $('lockClose').addEventListener('click', closeLockModal);
+    if ($('lockClose2')) $('lockClose2').addEventListener('click', closeLockModal);
+    if ($('lockCopy')) $('lockCopy').addEventListener('click', function () { copyAccount($('lockCopy')); });
+    if ($('lockModal')) $('lockModal').addEventListener('click', function (e) { if (e.target === $('lockModal')) closeLockModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if ($('lockModal') && !$('lockModal').hidden) { closeLockModal(); return; }
+      if (!$('noteModal').hidden) closeNote();
+    });
     showHome();
     /* 합격기본서 표지 카드의 「과목별 예측시스템 바로 풀기」 → predict.html#<과목> · predict.html?subject=<과목> */
     var hs = subjectFromHash();
@@ -649,6 +733,9 @@
     retryWrong: retryWrong,
     retryAll: retryAll,
     openNote: openNote,
+    isRoundLocked: isRoundLocked,
+    lockModalOpen: function () { var m = $('lockModal'); return !!(m && !m.hidden); },
+    closeLockModal: closeLockModal,
     stats: function () {
       var done = 0, total = 0, scoreSum = 0, wrong = 0;
       Object.keys(state.attempts).forEach(function (k) {
