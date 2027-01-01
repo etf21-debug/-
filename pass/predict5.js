@@ -414,11 +414,24 @@
     if (at && at.sub) {
       $('resultPanel').hidden = false;
       $('resultPanel').innerHTML = resultPanelHTML(at);
+      mountAnonStats(at);
       $('barTopCount').textContent = String(n);
     } else {
       $('resultPanel').hidden = true;
       $('resultPanel').innerHTML = '';
     }
+  }
+
+  /* ───────── 📊 익명 오답 통계 보내기 (선택) — assets/anon-wrong-stats.js (2027-01-01) ─────────
+     · 채점 완료된 예측시스템 결과 패널 안에 [📊 익명 오답 통계 보내기 (선택 · 개인정보 0건)] 카드를 붙인다.
+     · 보내는 값은 { subj, round, qNo, ok, ts } 5개뿐 — 버튼을 누를 때만 동작 · 기본 ENDPOINT='' 외부 전송 0건. */
+  function mountAnonStats(at) {
+    if (!window.PassAnonWrongStats || !cur) return;
+    var items = cur.questions.map(function (q, i) { return { qNo: Number(q.no) || (i + 1), ok: at.a[i] === q.answer ? 1 : 0 }; });
+    window.PassAnonWrongStats.mount('#resultPanel', {
+      exam: 'predict', subj: cur.sub, subjName: SMAP[cur.sub].name, round: 'predict-' + cur.round,
+      sig: 'p-' + cur.sub + '-' + cur.round + '-' + (at.doneAt || 0), flush: true, items: items
+    });
   }
 
   function unitStats(at) {
