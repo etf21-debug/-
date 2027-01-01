@@ -15,7 +15,7 @@
   const CIRC = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧'];
   const EXAM_ORDER = ['국가직 7급', '지방직 7급', '국회 8급', '국가직 9급', '지방직 9급'];
   const CUTOFF = 40;
-  const DEFAULT_TITLE = '온라인 CBT 시험장 — 7급 행정직 · 국회 8급 실제 기출·모의고사 실전 응시 | gosi7';
+  const DEFAULT_TITLE = '온라인 CBT 시험장 — 7급 행정직 · 국회 8급 실제 기출·모의고사 실전 응시 | 공무원 합격 캠퍼스';
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -487,6 +487,8 @@
     </div>`;
     const note = $('#step3Note');
     if (note) note.textContent = `${filtered.length}개 회차 · 연도·직렬 선택`;
+    /* 회차별 모집인원·합격선·득점 분포 1줄 통계 칩 (exam-stats.js) */
+    if (window.Gosi7ExamStats) window.Gosi7ExamStats.enhanceSetup(el);
   }
 
   function renderRandomDetail(el) {
@@ -1215,6 +1217,13 @@
     renderResultTable();
     renderResultReview();
     renderResultActions();
+    /* 내 점수 실력 검증 — 공식 합격선·득점 구간 분포 비교 (exam-stats.js) */
+    if (window.Gosi7ExamStats) {
+      window.Gosi7ExamStats.renderResult($('#resStatsBox'), {
+        subject: ex.subject, mode: ex.mode, sessionKey: ex.sessionKey,
+        score: ex.score, correctN: ex.correctN, n: ex.n, label: ex.label
+      });
+    }
   }
 
   function renderResultSaveBox() {
